@@ -1,0 +1,375 @@
+"""One sandbox cycle (run every ~5 minutes).
+
+1. Read each watched trader's new trades since the last cycle.
+2. BUY (first entry, price 15-85c): paper-buy up to the book's stake by walking the live
+   order book, never paying more than trader price + 2c; charge the market's taker fee.
+3. SELL by a trader we copied: sell the same fraction of our shares into the live bids.
+4. Settle positions whose market has resolved (winning shares -> $1, losers -> $0).
+5. For each new copy, note whether the event exists on Polymarket US and its price there.
+All paper money; nothing is ever sent to an exchange.
+"""
+import csv
+import datetime as dt
+import json
+import os
+import re
+import time
+
+from . import api, config as C
+
+PORTFOLIO = os.path.join(C.STATE, "portfolio.json")
+FILLS = os.path.join(C.STATE, "fills.csv")
+MARKETS = os.path.join(C.STATE, "market_cache.json")
+FILL_FIELDS = ["time_utc", "book", "action", "trader", "title", "outcome", "category", "trader_price",
+               "our_price", "shares", "usdc", "fee", "pnl", "note", "us_listed", "us_market", "us_price",
+               "condition_id", "token_id", "event_slug", "market_slug", "tx"]
+
+
+def now_ts():
+    return int(time.time())
+
+
+def iso(ts):
+    return dt.datetime.fromtimestamp(ts, dt.timezone.utc).strftime("%Y-%m-%d %H:%M")
+
+
+def load(path, default):
+    if os.path.exists(path):
+        with open(path) as f:
+            return json.load(f)
+    return default
+
+
+def save(path, obj):
+    tmp = path + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(obj, f, indent=1, sort_keys=True)
+    os.replace(tmp, path)
+
+
+def log_fill(row):
+    new = not os.path.exists(FILLS)
+    with open(FILLS, "a", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=FILL_FIELDS, extrasaction="ignore")
+        if new:
+            w.writeheader()
+        w.writerow(row)
+
+
+# ---- market metadata cache ---------------------------------------------------
+_cache = None
+
+
+def market_info(condition_id, event_slug):
+    global _cache
+    if _cache is None:
+        _cache = load(MARKETS, {})
+    m = _cache.get(condition_id)
+    if m is None:
+        gm = api.market_by_condition(condition_id) or {}
+        tags = api.event_tags(event_slug) if event_slug else []
+        order = ["Sports", "Politics", "Elections", "Geopolitics", "Crypto", "Economy", "Finance",
+                 "Business", "Tech", "Science", "Weather", "Culture", "Pop Culture", "Mentions"]
+        m = {"fee_rate": api.fee_rate(gm),
+             "category": next((c for c in order if c in tags), tags[0] if tags else "Unknown"),
+             "question": gm.get("question", ""), "end_date": gm.get("endDate") or ""}
+        _cache[condition_id] = m
+    return m
+
+
+# ---- order book fills ------------------------------------------------------
+def fill_buy(token_id, low_px, limit_px, budget, rate):
+    """Walk asks between low_px and limit_px spending <= budget (price + fee). Returns shares, cost, fee."""
+    asks, _ = api.book(token_id)
+    shares = cost = fee = 0.0
+    for px, size in asks:
+        if px > limit_px + 1e-9:
+            break
+        if px < low_px - 1e-9:
+            continue  # price collapsed since their trade: not the same bet any more
+        unit = px + rate * px * (1 - px)
+        take = min(size, (budget - cost - fee) / unit)
+        if take <= 0:
+            break
+        shares += take
+        cost += take * px
+        fee += take * rate * px * (1 - px)
+    return shares, cost, fee
+
+
+def fill_sell(token_id, shares, floor_px, rate):
+    """Sell into bids down to floor_px; any remainder is assumed sold at floor_px."""
+    _, bids = api.book(token_id)
+    left, proceeds, fee = shares, 0.0, 0.0
+    for px, size in bids:
+        if px < floor_px - 1e-9 or left <= 0:
+            break
+        take = min(size, left)
+        proceeds += take * px
+        fee += take * rate * px * (1 - px)
+        left -= take
+    note = ""
+    if left > 1e-9:
+        px = max(floor_px, 0.0)
+        proceeds += left * px
+        fee += left * rate * px * (1 - px)
+        note = f"{left:.1f} sh beyond book depth assumed at {px:.3f}"
+    return proceeds, fee, note
+
+
+# ---- Polymarket US matching ----------------------------------------------------
+_us_cache = {}
+
+
+def _tokens(s):
+    return set(t for t in re.split(r"[^a-z0-9]+", (s or "").lower()) if t)
+
+
+def us_match(event_slug, market_slug, outcome):
+    """Find the same event on Polymarket US (event slugs are shared) and the closest market."""
+    if event_slug not in _us_cache:
+        _us_cache[event_slug] = api.us_event(event_slug)
+    ev = _us_cache[event_slug]
+    if not ev:
+        return False, "", ""
+    want = _tokens(market_slug)
+    nums = {t for t in want if any(ch.isdigit() for ch in t) and "pt" in t}
+    best, best_score = None, 0.0
+    for m in ev.get("markets") or []:
+        have = _tokens(m.get("slug", "").split("-", 1)[-1])
+        if nums and not nums <= have:
+            continue
+        score = len(want & have) / max(len(want | have), 1)
+        if score > best_score:
+            best, best_score = m, score
+    if not best:
+        return True, "(event listed, market not matched)", ""
+    price = ""
+    sides = best.get("marketSides") or []
+    bid = (best.get("bestBidQuote") or {}).get("value")
+    ask = (best.get("bestAskQuote") or {}).get("value")
+    if sides and outcome:
+        if outcome.lower() in (sides[0].get("description") or "").lower() and ask:
+            price = ask
+        elif len(sides) > 1 and outcome.lower() in (sides[1].get("description") or "").lower() and bid:
+            price = f"{1 - float(bid):.3f}"
+    return True, best.get("question", "")[:120], price
+
+
+# ---- main cycle ----------------------------------------------------------------
+def book_wallets(name, cfg):
+    if cfg.get("source") == "watchlist":
+        return load(os.path.join(C.STATE, "watchlist.json"), {}).get("wallets", {})
+    if cfg.get("source") == "watchlist_all":
+        wl = load(os.path.join(C.STATE, "watchlist.json"), {})
+        return wl.get("wallets_all") or wl.get("wallets", {})
+    return cfg.get("wallets", {})
+
+
+def main():
+    os.makedirs(C.STATE, exist_ok=True)
+    pf = load(PORTFOLIO, {"books": {}, "cursor": {}, "created_utc": iso(now_ts())})
+    for name, cfg in C.BOOKS.items():
+        pf["books"].setdefault(name, {"cash": cfg["start_cash"], "start_cash": cfg["start_cash"],
+                                      "realized_pnl": 0.0, "fees": 0.0, "positions": {}})
+        pf["books"][name].setdefault("pending", {})
+    t0 = now_ts()
+    activity = {}  # wallet -> trades since the oldest cursor any book holds for it
+
+    def trades_for(wallet, since):
+        if wallet not in activity:
+            oldest = min(v for k, v in pf["cursor"].items() if k.endswith(":" + wallet))
+            activity[wallet] = api.activity_since(wallet, oldest)
+        return [t for t in activity[wallet] if t["timestamp"] > since]
+
+    # 1-3: new trades
+    for bname, cfg in C.BOOKS.items():
+        bk = pf["books"][bname]
+        for wallet, trader in book_wallets(bname, cfg).items():
+            ckey = f"{bname}:{wallet}"
+            if ckey not in pf["cursor"]:
+                pf["cursor"][ckey] = t0  # start fresh: don't copy history
+                continue
+            try:
+                trades = trades_for(wallet, pf["cursor"][ckey])
+            except Exception as e:
+                print(f"[{bname}] {trader}: activity error {e}")
+                continue
+            for tr in trades:
+                pf["cursor"][ckey] = max(pf["cursor"][ckey], tr["timestamp"])
+                try:
+                    handle(bk, bname, cfg, wallet, trader, tr)
+                except Exception as e:
+                    print(f"[{bname}] {trader}: error on {tr.get('title')}: {e}")
+
+    # 3b: resting limit orders (maker books)
+    for bname, bk in pf["books"].items():
+        for pid, o in list(bk["pending"].items()):
+            try:
+                check_limit(bk, bname, pid, o)
+            except Exception as e:
+                print(f"[{bname}] limit check error {o['title']}: {e}")
+
+    # 4: settlement (one gamma call per 40 markets)
+    conds = sorted({p["condition_id"] for bk in pf["books"].values() for p in bk["positions"].values()})
+    mk = {}
+    for i in range(0, len(conds), 40):
+        try:
+            for m in api.closed_markets_by_conditions(conds[i:i + 40]):
+                mk[m.get("conditionId")] = m
+        except Exception as e:
+            print(f"settlement lookup error: {e}")
+    for bname, bk in pf["books"].items():
+        for pid, p in list(bk["positions"].items()):
+            try:
+                settle(bk, bname, pid, p, mk.get(p["condition_id"]))
+            except Exception as e:
+                print(f"[{bname}] settle error {p['title']}: {e}")
+
+    pf["last_run_utc"] = iso(now_ts())
+    save(PORTFOLIO, pf)
+    if _cache is not None:
+        save(MARKETS, _cache)
+    for bname, bk in pf["books"].items():
+        locked = sum(p["cost"] + p["fee"] for p in bk["positions"].values())
+        print(f"[{bname}] cash ${bk['cash']:.2f}  open {len(bk['positions'])} (${locked:.2f} tied up)  "
+              f"resting orders {len(bk['pending'])}  "
+              f"realized ${bk['realized_pnl']:.2f}")
+
+
+def handle(bk, bname, cfg, wallet, trader, tr):
+    token, cond = str(tr["token_id"]), tr["condition_id"]
+    pid = f"{wallet}:{token}"
+    base = {"time_utc": iso(tr["timestamp"]), "book": bname, "trader": trader, "title": tr.get("title", ""),
+            "outcome": tr.get("outcome", ""), "trader_price": tr["price"], "condition_id": cond,
+            "token_id": token, "event_slug": tr.get("event_slug", ""), "market_slug": tr.get("slug", ""),
+            "tx": tr.get("transaction_hash", "")}
+    if tr["side"] == "BUY":
+        if pid in bk["positions"] or pid in bk["pending"]:
+            return  # we only copy the first entry; adds are ignored
+        if not (C.MIN_ENTRY_PRICE <= tr["price"] <= C.MAX_ENTRY_PRICE):
+            return
+        mi = market_info(cond, tr.get("event_slug"))
+        if mi["category"] in cfg.get("exclude_categories", []):
+            return
+        if cfg.get("min_days_to_end"):
+            try:
+                end = dt.datetime.fromisoformat(mi["end_date"].replace("Z", "+00:00")).timestamp()
+            except ValueError:
+                return
+            if (end - tr["timestamp"]) / 86400 < cfg["min_days_to_end"]:
+                return
+        stake = min(cfg["stake"], bk["cash"])
+        if stake < 1:
+            log_fill({**base, "action": "SKIP", "category": mi["category"], "note": "out of paper cash"})
+            return
+        age_min = (now_ts() - tr["timestamp"]) / 60
+        if age_min > C.MAX_TRADE_AGE_MIN:
+            log_fill({**base, "action": "SKIP", "category": mi["category"],
+                      "note": f"seen too late ({age_min:.0f} min after their trade)"})
+            return
+        if cfg.get("mode") == "maker":
+            bk["cash"] -= stake  # reserve cash while the order rests
+            bk["pending"][pid] = {**base, "wallet": wallet, "category": mi["category"], "bid": tr["price"],
+                                  "budget": stake, "posted_ts": now_ts(), "trade_ts": tr["timestamp"],
+                                  "outcome": base["outcome"]}
+            return
+        try:
+            shares, cost, fee = fill_buy(token, tr["price"] - C.MAX_PRICE_DROP, tr["price"] + C.MAX_SLIPPAGE,
+                                         stake, mi["fee_rate"])
+        except Exception:
+            shares = 0  # no order book (market closed / delisted)
+        if shares < 1:
+            log_fill({**base, "action": "SKIP", "category": mi["category"],
+                      "note": "no liquidity near trader price (-3c/+2c)"})
+            return
+        us_listed, us_market, us_price = us_match(tr.get("event_slug"), tr.get("slug"), tr.get("outcome"))
+        bk["cash"] -= cost + fee
+        bk["fees"] += fee
+        bk["positions"][pid] = {"wallet": wallet, "trader": trader, "title": base["title"],
+                                "outcome": base["outcome"], "category": mi["category"], "condition_id": cond,
+                                "token_id": token, "shares": shares, "cost": cost, "fee": fee,
+                                "fee_rate": mi["fee_rate"], "opened_utc": base["time_utc"],
+                                "trader_price": tr["price"], "event_slug": base["event_slug"]}
+        log_fill({**base, "action": "BUY", "category": mi["category"], "our_price": round(cost / shares, 4),
+                  "shares": round(shares, 2), "usdc": round(cost, 2), "fee": round(fee, 4),
+                  "us_listed": us_listed, "us_market": us_market, "us_price": us_price})
+    elif tr["side"] == "SELL" and pid in bk["pending"]:
+        o = bk["pending"].pop(pid)
+        bk["cash"] += o["budget"]
+        log_fill({**base, "action": "SKIP", "category": o["category"], "note": "limit cancelled: trader sold first"})
+    elif tr["side"] == "SELL" and pid in bk["positions"]:
+        p = bk["positions"][pid]
+        remaining = api.position_size(wallet, cond, token)
+        frac = min(1.0, float(tr["size"]) / (float(tr["size"]) + remaining)) if remaining >= 0 else 1.0
+        if remaining < 1:
+            frac = 1.0
+        sh = p["shares"] * frac
+        proceeds, fee, note = fill_sell(token, sh, tr["price"] - C.FALLBACK_EXIT_SLIPPAGE, p["fee_rate"])
+        basis = (p["cost"] + p["fee"]) * frac
+        pnl = proceeds - fee - basis
+        bk["cash"] += proceeds - fee
+        bk["fees"] += fee
+        bk["realized_pnl"] += pnl
+        p["shares"] -= sh
+        p["cost"] *= 1 - frac
+        p["fee"] *= 1 - frac
+        log_fill({**base, "action": "SELL", "category": p["category"], "our_price": round(proceeds / sh, 4) if sh else "",
+                  "shares": round(sh, 2), "usdc": round(proceeds, 2), "fee": round(fee, 4), "pnl": round(pnl, 2),
+                  "note": f"trader sold {frac:.0%} of position. {note}".strip()})
+        if p["shares"] < 0.01:
+            del bk["positions"][pid]
+
+
+def check_limit(bk, bname, pid, o):
+    """Fill a resting limit buy if anyone traded this outcome at or below our price after we posted."""
+    fills = api.market_trades_since(o["condition_id"], o["posted_ts"])
+    hit = [f for f in fills if str(f["token_id"]) == o["token_id"] and float(f["price"]) <= o["bid"] + 1e-9]
+    if hit:
+        shares = o["budget"] / o["bid"]
+        avail = sum(float(f["size"]) for f in hit)
+        shares = min(shares, avail)  # we can't fill more than traded through our price
+        cost = shares * o["bid"]
+        bk["cash"] += o["budget"] - cost  # release unused reservation
+        first = min(f["timestamp"] for f in hit)
+        us_listed, us_market, us_price = us_match(o.get("event_slug"), o.get("market_slug"), o.get("outcome"))
+        bk["positions"][pid] = {"wallet": o["wallet"], "trader": o["trader"], "title": o["title"],
+                                "outcome": o["outcome"], "category": o["category"], "condition_id": o["condition_id"],
+                                "token_id": o["token_id"], "shares": shares, "cost": cost, "fee": 0.0,
+                                "fee_rate": market_info(o["condition_id"], o.get("event_slug"))["fee_rate"],
+                                "opened_utc": iso(first), "trader_price": o["bid"], "event_slug": o.get("event_slug", "")}
+        del bk["pending"][pid]
+        log_fill({**{k: o[k] for k in FILL_FIELDS if k in o}, "action": "BUY", "our_price": o["bid"],
+                  "shares": round(shares, 2), "usdc": round(cost, 2), "fee": 0,
+                  "note": f"limit filled {(first - o['trade_ts']) / 60:.0f} min after their trade",
+                  "us_listed": us_listed, "us_market": us_market, "us_price": us_price})
+    elif now_ts() - o["posted_ts"] > C.MAKER_ORDER_TTL_MIN * 60:
+        bk["cash"] += o["budget"]
+        del bk["pending"][pid]
+        log_fill({**{k: o[k] for k in FILL_FIELDS if k in o}, "action": "SKIP",
+                  "note": f"limit not filled within {C.MAKER_ORDER_TTL_MIN} min"})
+
+
+def settle(bk, bname, pid, p, m):
+    if not m or not m.get("closed"):
+        return
+    prices = api.outcome_prices(m)
+    toks = json.loads(m.get("clobTokenIds") or "[]")
+    if p["token_id"] not in toks or not prices:
+        return
+    px = prices[toks.index(p["token_id"])]
+    if px not in (0.0, 1.0) and not (0.0 < px < 1.0 and m.get("umaResolutionStatus") == "resolved"):
+        return  # closed but not final yet
+    proceeds = p["shares"] * px
+    pnl = proceeds - p["cost"] - p["fee"]
+    bk["cash"] += proceeds
+    bk["realized_pnl"] += pnl
+    log_fill({"time_utc": iso(now_ts()), "book": bname, "action": "SETTLE", "trader": p["trader"],
+              "title": p["title"], "outcome": p["outcome"], "category": p["category"], "our_price": px,
+              "shares": round(p["shares"], 2), "usdc": round(proceeds, 2), "pnl": round(pnl, 2),
+              "condition_id": p["condition_id"], "token_id": p["token_id"], "event_slug": p.get("event_slug", "")})
+    del bk["positions"][pid]
+
+
+if __name__ == "__main__":
+    main()

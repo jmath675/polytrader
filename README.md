@@ -1,1 +1,48 @@
 # polytrader
+
+A **paper-trading sandbox** that copies the trades of consistently profitable Polymarket
+traders. It uses public data only and never places a real order.
+
+## How it works
+
+| Job | Schedule | What it does |
+|---|---|---|
+| `weekly-trader-pick` | Mondays 12:00 UTC | Scores the top 300 traders on the weekly and monthly leaderboards over the last 45 days and writes `state/watchlist.json` |
+| `sandbox-cycle` | every ~5 min | Reads new trades from watched wallets and paper-copies them (see below). Commits `state/` |
+| `daily-digest` | 16:00 UTC (8am PT) | Writes `reports/YYYY-MM-DD.md` and emails it |
+
+**Trader rule** (it held up in a walk-forward backtest; see the research log): over 45 days a trader needs
+≥20 settled bets, ≤30 bets/day, ≥70% profitable weeks, >3% return on cost, and no single bet
+supplying more than half their profit. Unredeemed losing bets on ended markets count as losses.
+
+**Copy rules:**
+- We copy only the first entry into a market, and only when it's priced 15 to 85c.
+- We buy by walking the **live order book** and never pay more than the trader's price + 2c. If nothing is available within that range, the trade is logged as a SKIP.
+- We charge the market's real taker fee: `rate × p × (1-p)` per share.
+- **When the trader sells, we sell the same fraction** into the live bids.
+- Resolved markets settle at $1 or $0.
+- Each copy records whether the event is also listed on **Polymarket US**, and at what price.
+
+**Books** (`polytrader/config.py`), each with $10,000 of paper money:
+- `consistent`: $100 per bet. Buys at market from the top-20 watchlist (taker fee, up to +2c). This is the control.
+- `consistent_limit`: the same traders, but places a **limit buy at the trader's own price** (maker: no fee, no slippage). It fills only if someone trades at or below that price within 30 minutes; otherwise it's logged as a SKIP.
+- `nonsports_limit`: up to 50 passing traders, but only **non-sports markets ending more than 7 days out**. Uses limit orders.
+- `homerunhazard`: $10 per bet, HomeRunHazard only, at market (for comparison).
+
+Why the limit-order books: a rolling 16-week backtest found that picked traders keep a real but small edge (+2 to 5% per bet). Buying at market costs about 6 to 7% (slippage plus taker fee), which wipes it out. The limit books test whether copying at their price, with no fee, keeps the edge, and how often those orders actually fill.
+
+## Files
+- `state/portfolio.json`: cash, open positions and realized P&L per book.
+- `state/fills.csv`: every paper BUY / SELL / SETTLE / SKIP, with prices, fees and the US match.
+- `state/watchlist.json`: the current traders and their stats.
+- `reports/`: the daily digests.
+
+## Setup
+1. Repo → Settings → Actions → General → Workflow permissions: **Read and write**.
+2. Repo → Settings → Secrets and variables → Actions → add:
+   - `GMAIL_USER`: the Gmail address that sends the digest.
+   - `GMAIL_APP_PASSWORD`: a Gmail [app password](https://myaccount.google.com/apppasswords) (needs 2-step verification).
+   - `DIGEST_TO`: where to send it (comma-separated for several).
+3. Actions tab → run **weekly-trader-pick** once by hand, then **sandbox-cycle** starts copying.
+
+Run locally: `pip install -r requirements.txt && python -m polytrader.pick && python -m polytrader.run`

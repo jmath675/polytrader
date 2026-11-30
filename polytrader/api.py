@@ -1,0 +1,128 @@
+"""Thin wrappers around the public Polymarket endpoints we use (no keys needed)."""
+import json
+import time
+
+import requests
+
+DATA = "https://data-api.polymarket.com/v2"
+GAMMA = "https://gamma-api.polymarket.com"
+CLOB = "https://clob.polymarket.com"
+US = "https://gateway.polymarket.us/v1"
+
+_S = requests.Session()
+_S.headers["User-Agent"] = "polytrader-sandbox/0.1"
+
+
+def get(url, params=None, tries=5):
+    for i in range(tries):
+        try:
+            r = _S.get(url, params=params, timeout=30)
+            if r.status_code == 429 or r.status_code >= 500:
+                time.sleep(2 ** i)
+                continue
+            r.raise_for_status()
+            return r.json()
+        except requests.RequestException:
+            if i == tries - 1:
+                raise
+            time.sleep(2 ** i)
+    raise RuntimeError(f"GET failed: {url} {params}")
+
+
+def paged(path, params, stop=None, max_rows=50000):
+    """Cursor pagination on data-api v2. stop(row) -> True ends early."""
+    rows, cursor = [], None
+    while True:
+        p = dict(params)
+        if cursor:
+            p["cursor"] = cursor
+        d = get(f"{DATA}/{path}", p)
+        batch = d.get("data", [])
+        for r in batch:
+            if stop and stop(r):
+                return rows
+            rows.append(r)
+        pg = d.get("pagination", {})
+        if not pg.get("has_more") or not batch or len(rows) >= max_rows:
+            return rows
+        cursor = pg.get("next_cursor")
+
+
+# ---- data-api ---------------------------------------------------------------
+def leaderboard(period, limit=300, category="overall"):
+    return paged("leaderboard", {"time_period": period, "category": category, "limit": min(limit, 500)},
+                 max_rows=limit)
+
+
+def activity_since(wallet, since_ts, max_rows=5000):
+    """Trades by wallet newer than since_ts, oldest first."""
+    rows = paged("activity", {"user": wallet, "limit": 500},
+                 stop=lambda r: r["timestamp"] <= since_ts, max_rows=max_rows)
+    return [r for r in reversed(rows) if r.get("type") == "TRADE"]
+
+
+def market_trades_since(condition_id, since_ts, max_rows=5000):
+    """All fills on a market newer than since_ts (newest first)."""
+    return paged("trades", {"condition": condition_id, "limit": 1000},
+                 stop=lambda r: r["timestamp"] <= since_ts, max_rows=max_rows)
+
+
+def position_size(wallet, condition_id, token_id):
+    d = get(f"{DATA}/positions", {"user": wallet, "condition": condition_id})
+    for p in d.get("data", []):
+        if str(p["token_id"]) == str(token_id):
+            return float(p.get("current_size") or 0)
+    return 0.0
+
+
+# ---- gamma (market metadata, fees, resolution) ----------------------------
+def market_by_condition(condition_id):
+    d = get(f"{GAMMA}/markets", {"condition_ids": condition_id})
+    if not d:  # gamma hides closed markets unless asked
+        d = get(f"{GAMMA}/markets", {"condition_ids": condition_id, "closed": "true"})
+    return d[0] if d else None
+
+
+def closed_markets_by_conditions(condition_ids):
+    """Only returns the markets among condition_ids that have closed."""
+    params = [("condition_ids", c) for c in condition_ids] + [("closed", "true"), ("limit", 100)]
+    return get(f"{GAMMA}/markets", params)
+
+
+def event_tags(event_slug):
+    d = get(f"{GAMMA}/events", {"slug": event_slug})
+    if not d:
+        return []
+    return [t.get("label", "") for t in (d[0].get("tags") or [])]
+
+
+def fee_rate(market):
+    if not market or not market.get("feesEnabled"):
+        return 0.0
+    fs = market.get("feeSchedule") or {}
+    return float(fs.get("rate") or 0.0)
+
+
+def outcome_prices(market):
+    try:
+        return [float(x) for x in json.loads(market.get("outcomePrices") or "[]")]
+    except (TypeError, ValueError):
+        return []
+
+
+# ---- order book ------------------------------------------------------------
+def book(token_id):
+    d = get(f"{CLOB}/book", {"token_id": str(token_id)})
+    asks = sorted((float(a["price"]), float(a["size"])) for a in d.get("asks", []))
+    bids = sorted(((float(b["price"]), float(b["size"])) for b in d.get("bids", [])), reverse=True)
+    return asks, bids
+
+
+# ---- Polymarket US public catalog ------------------------------------------
+def us_event(event_slug):
+    try:
+        d = get(f"{US}/events", {"slug": event_slug}, tries=2)
+    except Exception:
+        return None
+    evs = d.get("events") or []
+    return evs[0] if evs and evs[0].get("slug") == event_slug else None
