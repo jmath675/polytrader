@@ -1,17 +1,19 @@
 name: sandbox-cycle
+# GitHub's 5-minute cron is unreliable (often delayed or skipped), so each run starts
+# hourly and loops a paper cycle every ~5 minutes for ~55 minutes.
 on:
   schedule:
-    - cron: "*/5 * * * *"   # GitHub may start these a few minutes late
+    - cron: "7 * * * *"
   workflow_dispatch:
 concurrency:
-  group: state-writer
+  group: sandbox-cycle
   cancel-in-progress: false
 permissions:
   contents: write
 jobs:
   cycle:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,11 +21,18 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python -m polytrader.run
-      - name: Commit state
+      - name: Paper cycles every ~5 min
         run: |
           git config user.name "polytrader-bot"
           git config user.email "polytrader-bot@users.noreply.github.com"
-          git add state
-          git diff --cached --quiet || git commit -m "cycle $(date -u +%Y-%m-%dT%H:%MZ)"
-          git pull --rebase -q && git push -q
+          end=$(( $(date +%s) + 55*60 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            git pull --rebase -q || true
+            python -m polytrader.run || echo "cycle failed, continuing"
+            git add state
+            if ! git diff --cached --quiet; then
+              git commit -q -m "cycle $(date -u +%Y-%m-%dT%H:%MZ)"
+              git pull --rebase -q && git push -q || echo "push failed, will retry next cycle"
+            fi
+            sleep 270
+          done

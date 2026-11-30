@@ -8,7 +8,7 @@ traders. It uses public data only and never places a real order.
 | Job | Schedule | What it does |
 |---|---|---|
 | `weekly-trader-pick` | Mondays 12:00 UTC | Scores the top 300 traders on the weekly and monthly leaderboards over the last 45 days and writes `state/watchlist.json` |
-| `sandbox-cycle` | every ~5 min | Reads new trades from watched wallets and paper-copies them (see below). Commits `state/` |
+| `sandbox-cycle` | starts hourly, then cycles every ~5 min | Reads new trades from watched wallets and paper-copies them (see below). Commits `state/` |
 | `daily-digest` | 16:00 UTC (8am PT) | Writes `reports/YYYY-MM-DD.md` and emails it |
 
 **Trader rule** (it held up in a walk-forward backtest; see the research log): over 45 days a trader needs

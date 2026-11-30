@@ -4,7 +4,7 @@ on:
     - cron: "0 16 * * *"    # 16:00 UTC = 8am PT (9am during daylight time)
   workflow_dispatch:
 concurrency:
-  group: state-writer
+  group: daily-digest
   cancel-in-progress: false
 permissions:
   contents: write

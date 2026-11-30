@@ -4,7 +4,7 @@ on:
     - cron: "0 12 * * 1"    # Mondays 12:00 UTC (4am PT)
   workflow_dispatch:
 concurrency:
-  group: state-writer
+  group: weekly-pick
   cancel-in-progress: false
 permissions:
   contents: write
