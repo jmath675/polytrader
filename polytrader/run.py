@@ -276,7 +276,10 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                 return
             if (end - tr["timestamp"]) / 86400 < cfg["min_days_to_end"]:
                 return
-        stake = min(cfg["stake"], bk["cash"])
+        stake = cfg["stake"]
+        if cfg.get("losing_week_mult") and trailing_pnl(wallet) < 0:
+            stake *= cfg["losing_week_mult"]
+        stake = min(stake, bk["cash"])
         if stake < 1:
             log_fill({**base, "action": "SKIP", "category": mi["category"], "note": "out of paper cash"})
             return
