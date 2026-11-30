@@ -1,10 +1,26 @@
 {
  "books": {
   "consistent": {
-   "cash": 7709.279309499938,
-   "fees": 53.140774067086774,
+   "cash": 7609.279309499938,
+   "fees": 56.24154926088522,
    "pending": {},
    "positions": {
+    "0x12ec6d71325afac2b4d25b3de94185e2c48d41ae:73081989607610450645517203876589080714543704289978335718390835352630827376820": {
+     "category": "Sports",
+     "condition_id": "0xd4cbab4c70d4db22b9b0e79341110cb0c0facc117d4730405d6b020419b62cda",
+     "cost": 96.89922480620156,
+     "event_slug": "nba-den-det-2026-11-30",
+     "fee": 3.1007751937984502,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-11-30 23:48",
+     "outcome": "Nuggets",
+     "shares": 269.1645133505599,
+     "title": "Nuggets vs. Pistons",
+     "token_id": "73081989607610450645517203876589080714543704289978335718390835352630827376820",
+     "trader": "olegio",
+     "trader_price": 0.35,
+     "wallet": "0x12ec6d71325afac2b4d25b3de94185e2c48d41ae"
+    },
     "0x44b637282c62c62eb96f79ab8952b9bb0c63672a:18236282101032571041687542383014244998331605657694317777338463667476366813455": {
      "category": "Sports",
      "condition_id": "0x0ebc63c04732622eb8101fd85c93a1315851eea924f23612c8cda70895783691",
@@ -378,9 +394,28 @@
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 8443.516372143744,
+   "cash": 8438.579572143744,
    "fees": 0.0,
    "pending": {
+    "0x12ec6d71325afac2b4d25b3de94185e2c48d41ae:73081989607610450645517203876589080714543704289978335718390835352630827376820": {
+     "bid": 0.35,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0xd4cbab4c70d4db22b9b0e79341110cb0c0facc117d4730405d6b020419b62cda",
+     "event_slug": "nba-den-det-2026-11-30",
+     "market_slug": "nba-den-det-2026-11-30",
+     "outcome": "Nuggets",
+     "posted_ts": 1796082745,
+     "time_utc": "2026-11-30 23:48",
+     "title": "Nuggets vs. Pistons",
+     "token_id": "73081989607610450645517203876589080714543704289978335718390835352630827376820",
+     "trade_ts": 1796082521,
+     "trader": "olegio",
+     "trader_price": 0.35,
+     "tx": "0xb81da9380157f563f226b2c32ff075f076e527653ba0ab0e6315d46fd418d9bb",
+     "wallet": "0x12ec6d71325afac2b4d25b3de94185e2c48d41ae"
+    },
     "0x620f9b1d13960f1380fc7abd7d556dedfe52512b:42512610498640781484110936587154172041086147132446355665782964524512647834472": {
      "bid": 0.42,
      "book": "consistent_limit",
@@ -512,25 +547,6 @@
      "trader": "hewhodoesit",
      "trader_price": 0.49,
      "tx": "0x4b614339c2508e09ff5420b322f3d7ec02eb4602a3bf38a9ed73195005539b8e",
-     "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
-    },
-    "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:96256951386336642569816892878288986507659500125208096746943413138639365433665": {
-     "bid": 0.51,
-     "book": "consistent_limit",
-     "budget": 100.0,
-     "category": "Sports",
-     "condition_id": "0x482c12c632b5c92404fb211bfb1edc9455a05ade031c7d740283ea10aa30426c",
-     "event_slug": "nba-was-cha-2026-11-30",
-     "market_slug": "nba-was-cha-2026-11-30-spread-home-3pt5",
-     "outcome": "Hornets",
-     "posted_ts": 1796081542,
-     "time_utc": "2026-11-30 23:31",
-     "title": "Spread: Hornets (-3.5)",
-     "token_id": "96256951386336642569816892878288986507659500125208096746943413138639365433665",
-     "trade_ts": 1796081516,
-     "trader": "hewhodoesit",
-     "trader_price": 0.51,
-     "tx": "0x9997dc8d871a2fd62e2a892394f6e331e9bf34ef5537547da5ab8978f3abd231",
      "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
     }
    },
@@ -726,14 +742,30 @@
      "trader": "hewhodoesit",
      "trader_price": 0.5900000025,
      "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
+    },
+    "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:96256951386336642569816892878288986507659500125208096746943413138639365433665": {
+     "category": "Sports",
+     "condition_id": "0x482c12c632b5c92404fb211bfb1edc9455a05ade031c7d740283ea10aa30426c",
+     "cost": 4.9368,
+     "event_slug": "nba-was-cha-2026-11-30",
+     "fee": 0.0,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-11-30 23:50",
+     "outcome": "Hornets",
+     "shares": 9.68,
+     "title": "Spread: Hornets (-3.5)",
+     "token_id": "96256951386336642569816892878288986507659500125208096746943413138639365433665",
+     "trader": "hewhodoesit",
+     "trader_price": 0.51,
+     "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
     }
    },
    "realized_pnl": 0.0,
    "start_cash": 10000.0
   },
   "homerunhazard": {
-   "cash": 9280.0,
-   "fees": 17.030631333317157,
+   "cash": 9230.0,
+   "fees": 18.14387084131953,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:100258383943231211681431252439207711557864143911063615760088444873757466293465": {
@@ -830,6 +862,38 @@
      "token_id": "105669297936904737175373880951575053033613075437504467423321399743648509199398",
      "trader": "HomeRunHazard",
      "trader_price": 0.54,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:107492059168021330408519453447600489315118716697151876669124046212851124461736": {
+     "category": "Sports",
+     "condition_id": "0xc761c0bc9d455c8dd9b52c5570924c02206aae2197657c0690b37d363c41dd5d",
+     "cost": 9.756097560975611,
+     "event_slug": "nba-bos-dal-2026-11-30",
+     "fee": 0.2439024390243903,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-11-30 23:51",
+     "outcome": "Under",
+     "shares": 19.512195121951223,
+     "title": "Celtics vs. Mavericks: O/U 219.5",
+     "token_id": "107492059168021330408519453447600489315118716697151876669124046212851124461736",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.49,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:109843826390483452029213869701425140537785795566042435854969273340671913820088": {
+     "category": "Sports",
+     "condition_id": "0xec98ef52f282dbe3ff73aa2496e9ca37973ed15c2f68ec8561dd9b010f87e5fe",
+     "cost": 9.756097560975611,
+     "event_slug": "nba-bos-dal-2026-11-30",
+     "fee": 0.2439024390243903,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-11-30 23:50",
+     "outcome": "Mavericks",
+     "shares": 19.512195121951223,
+     "title": "Spread: Celtics (-2.5)",
+     "token_id": "109843826390483452029213869701425140537785795566042435854969273340671913820088",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.49,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:110020778389383097465309933745851067960372078792452452593758095542285935269267": {
@@ -1120,6 +1184,22 @@
      "trader_price": 0.3900000884,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:30100466663553047757861018844278089214523274393730654761637996002307623174619": {
+     "category": "Sports",
+     "condition_id": "0x8b85e93b80a62d7f56fd9b8e694e3a2095af29fa824a49db55bafa9c89b23b95",
+     "cost": 9.727626459143968,
+     "event_slug": "nba-was-cha-2026-11-30",
+     "fee": 0.27237354085603116,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-11-30 23:51",
+     "outcome": "Wizards",
+     "shares": 22.10824195259993,
+     "title": "Spread: Hornets (-1.5)",
+     "token_id": "30100466663553047757861018844278089214523274393730654761637996002307623174619",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.43,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:32593679206884272957890479016361441861922467911110003912677596219457957536999": {
      "category": "Sports",
      "condition_id": "0x7dff2ad8cb09c4cf61d15bc322b3dc48a6fb1e8fe375155cc316bd21c0f8eea1",
@@ -1408,6 +1488,22 @@
      "trader_price": 0.4900000038,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:49756546153201635490702436025511664969802798645254290890004200906494900874487": {
+     "category": "Sports",
+     "condition_id": "0xe08964e4ad452cc5e9c46b7f17837d16f4ce1c57956a8912144dca13ca29e9cb",
+     "cost": 9.770395701025892,
+     "event_slug": "nba-was-cha-2026-11-30",
+     "fee": 0.22960429897410847,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-11-30 23:49",
+     "outcome": "Over",
+     "shares": 18.434708869860174,
+     "title": "Wizards vs. Hornets: O/U 212.5",
+     "token_id": "49756546153201635490702436025511664969802798645254290890004200906494900874487",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.52,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:50237027380789804125891369100832698823029171230932995921741799097420350237862": {
      "category": "Sports",
      "condition_id": "0x35f14720e382df5ec8dddda113ba188d17fdf183108909a334c576babeefd55f",
@@ -1502,6 +1598,22 @@
      "token_id": "62959644803382633717807191030431945546763574506674686000882375376962733849553",
      "trader": "HomeRunHazard",
      "trader_price": 0.61,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:64904681421464975075067222133308205543950055613220103564088036710784544005455": {
+     "category": "Sports",
+     "condition_id": "0xa3f8e31d1d1cd0958c677601c04595a04bd4c56814109e35a61a42dfe8c58a06",
+     "cost": 9.876543209876544,
+     "event_slug": "nba-okc-bkn-2026-11-30",
+     "fee": 0.12345679012345681,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-11-30 23:49",
+     "outcome": "Thunder",
+     "shares": 13.168724279835391,
+     "title": "Thunder vs. Nets",
+     "token_id": "64904681421464975075067222133308205543950055613220103564088036710784544005455",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.7400000013,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:66401761259747926127067648408336379892638356447938348629219979010208046203832": {
@@ -2121,7 +2233,7 @@
   "consistent:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "consistent:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796077486,
   "consistent:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796077486,
-  "consistent:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796077486,
+  "consistent:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796082521,
   "consistent:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "consistent:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796077486,
   "consistent:0x2b3d1e9bdf941d435dc91a8b974b86f7064c8db7": 1796077486,
@@ -2137,11 +2249,11 @@
   "consistent:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796077486,
   "consistent:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
   "consistent:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796077486,
-  "consistent:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796082438,
+  "consistent:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796082714,
   "consistent_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "consistent_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796077486,
   "consistent_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796077486,
-  "consistent_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796077486,
+  "consistent_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796082521,
   "consistent_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "consistent_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796077486,
   "consistent_limit:0x2b3d1e9bdf941d435dc91a8b974b86f7064c8db7": 1796077486,
@@ -2157,9 +2269,9 @@
   "consistent_limit:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796077486,
   "consistent_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
   "consistent_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796077486,
-  "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796082438,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796082455,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796082455,
+  "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796082714,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796082734,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796082734,
   "nonsports_limit:0x000d257d2dc7616feaef4ae0f14600fdf50a758e": 1796077486,
   "nonsports_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "nonsports_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796077486,
@@ -2167,7 +2279,7 @@
   "nonsports_limit:0x052f4191cd324a348835a846d34df5b0061e53fb": 1796077486,
   "nonsports_limit:0x0b0e1eb890038cc0f98d26d34842bbe4d1434826": 1796077486,
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796077486,
-  "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796077486,
+  "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796082521,
   "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796077486,
   "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796082176,
   "nonsports_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
@@ -2208,8 +2320,8 @@
   "nonsports_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796077486,
   "nonsports_limit:0xe899b5ea69afb161da7a35597b6fe70398860899": 1796077486,
   "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796077486,
-  "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796082438,
+  "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796082714,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796077486
  },
- "last_run_utc": "2026-11-30 23:47"
+ "last_run_utc": "2026-11-30 23:52"
 }
