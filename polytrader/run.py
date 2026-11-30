@@ -72,7 +72,8 @@ def market_info(condition_id, event_slug):
                  "Business", "Tech", "Science", "Weather", "Culture", "Pop Culture", "Mentions"]
         m = {"fee_rate": api.fee_rate(gm),
              "category": next((c for c in order if c in tags), tags[0] if tags else "Unknown"),
-             "question": gm.get("question", ""), "end_date": gm.get("endDate") or ""}
+             "question": gm.get("question", ""), "end_date": gm.get("endDate") or "",
+             "game_start": gm.get("gameStartTime") or ""}
         _cache[condition_id] = m
     return m
 
@@ -252,6 +253,22 @@ def handle(bk, bname, cfg, wallet, trader, tr):
         mi = market_info(cond, tr.get("event_slug"))
         if mi["category"] in cfg.get("exclude_categories", []):
             return
+        if cfg.get("pregame_only"):
+            gs = mi.get("game_start", "")
+            try:
+                gs = gs.replace(" ", "T").replace("Z", "+00:00")
+                if re.search(r"[+-]\d\d$", gs):
+                    gs += ":00"
+                start = dt.datetime.fromisoformat(gs).timestamp()
+            except ValueError:
+                return  # no game start time: can't tell pre-game from in-game
+            if tr["timestamp"] >= start:
+                return
+        if cfg.get("skip_if_other_side") and api.holds_other_side(wallet, cond, token):
+            return
+        if cfg.get("hot_7d_pnl") and trailing_pnl(wallet) > cfg["hot_7d_pnl"]:
+            log_fill({**base, "action": "SKIP", "category": mi["category"], "note": "paused: trader on a hot week"})
+            return
         if cfg.get("min_days_to_end"):
             try:
                 end = dt.datetime.fromisoformat(mi["end_date"].replace("Z", "+00:00")).timestamp()
@@ -319,6 +336,29 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                   "note": f"trader sold {frac:.0%} of position. {note}".strip()})
         if p["shares"] < 0.01:
             del bk["positions"][pid]
+
+
+_pnl_cache = {}
+
+
+def trailing_pnl(wallet, days=7):
+    """Trader's realized P&L over the last `days` (closed positions + ended-but-unredeemed losers). Cached 1h."""
+    hit = _pnl_cache.get(wallet)
+    if hit and now_ts() - hit[0] < 3600:
+        return hit[1]
+    cut = now_ts() - days * 86400
+    closed = api.paged("positions", {"user": wallet, "status": "CLOSED", "sort_by": "TIMESTAMP", "limit": 500},
+                       stop=lambda r: (r.get("last_event_at") or 0) < cut, max_rows=20000)
+    pnl = sum(p.get("realized_pnl") or 0 for p in closed)
+    opn = api.paged("positions", {"user": wallet, "sort_by": "TIMESTAMP", "limit": 500},
+                    stop=lambda r: (r.get("last_event_at") or 0) < cut, max_rows=20000)
+    today = iso(now_ts())[:10]
+    for p in opn:
+        if (p.get("end_date") or "9999")[:10] < today and (p.get("current_value") or 0) < 0.01:
+            pnl -= (p.get("total_size") or 0) * (p.get("avg_price") or 0)
+    _pnl_cache[wallet] = (now_ts(), pnl)
+    print(f"trailing {days}d P&L for {wallet[:8]}: ${pnl:,.0f}")
+    return pnl
 
 
 def check_limit(bk, bname, pid, o):

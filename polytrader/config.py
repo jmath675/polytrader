@@ -34,6 +34,11 @@ BOOKS = {
     # Up to 50 passing traders, non-sports markets ending >7 days out only; limit orders.
     "nonsports_limit": {"start_cash": 10_000.0, "stake": 100.0, "source": "watchlist_all", "mode": "maker",
                         "exclude_categories": ["Sports"], "min_days_to_end": 7},
+    # HomeRunHazard, filtered by the Nov 30 deep dive: pre-game fills only, skip markets where he
+    # already holds the other side (hedging / market-making), and pause after his hot weeks.
+    "hrh_filtered": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker",
+                     "wallets": {"0x5268527977f700f9bf9b6d5cd843859e4e70135d": "HomeRunHazard"},
+                     "pregame_only": True, "skip_if_other_side": True, "hot_7d_pnl": 210_000},
     "homerunhazard": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker",
                       "wallets": {"0x5268527977f700f9bf9b6d5cd843859e4e70135d": "HomeRunHazard"}},
 }

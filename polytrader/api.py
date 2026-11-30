@@ -67,6 +67,12 @@ def market_trades_since(condition_id, since_ts, max_rows=5000):
                  stop=lambda r: r["timestamp"] <= since_ts, max_rows=max_rows)
 
 
+def holds_other_side(wallet, condition_id, token_id):
+    d = get(f"{DATA}/positions", {"user": wallet, "condition": condition_id})
+    return any(str(p["token_id"]) != str(token_id) and float(p.get("current_size") or 0) > 0
+               for p in d.get("data", []))
+
+
 def position_size(wallet, condition_id, token_id):
     d = get(f"{DATA}/positions", {"user": wallet, "condition": condition_id})
     for p in d.get("data", []):
