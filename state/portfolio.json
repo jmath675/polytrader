@@ -1,8 +1,8 @@
 {
  "books": {
   "consistent": {
-   "cash": 8409.279309499938,
-   "fees": 38.670083223394734,
+   "cash": 8309.279309499938,
+   "fees": 41.109107613638635,
    "pending": {},
    "positions": {
     "0x44b637282c62c62eb96f79ab8952b9bb0c63672a:18236282101032571041687542383014244998331605657694317777338463667476366813455": {
@@ -260,13 +260,29 @@
      "trader": "hewhodoesit",
      "trader_price": 0.2300000047,
      "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
+    },
+    "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:90165402922457383000301780806551407306859417024650506787814241572653653834918": {
+     "category": "Sports",
+     "condition_id": "0x163f91e3dc2fdf8783c53d7243dc421a3ae9aaac5834f49c4f9f0940cd71a337",
+     "cost": 97.5609756097561,
+     "event_slug": "nba-lal-hou-2026-11-30",
+     "fee": 2.439024390243903,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-11-30 23:23",
+     "outcome": "Lakers",
+     "shares": 195.1219512195122,
+     "title": "Spread: Rockets (-5.5)",
+     "token_id": "90165402922457383000301780806551407306859417024650506787814241572653653834918",
+     "trader": "hewhodoesit",
+     "trader_price": 0.49,
+     "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
     }
    },
    "realized_pnl": -1.1452439544383584,
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 8965.718699649178,
+   "cash": 8865.718699649178,
    "fees": 0.0,
    "pending": {
     "0x44b637282c62c62eb96f79ab8952b9bb0c63672a:18236282101032571041687542383014244998331605657694317777338463667476366813455": {
@@ -401,6 +417,25 @@
      "trader_price": 0.5900000025,
      "tx": "0x79c07cac0b8f2a9fa99b4191fe1103e7de0950aa2a26a71116f9c317434186eb",
      "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
+    },
+    "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:90165402922457383000301780806551407306859417024650506787814241572653653834918": {
+     "bid": 0.49,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0x163f91e3dc2fdf8783c53d7243dc421a3ae9aaac5834f49c4f9f0940cd71a337",
+     "event_slug": "nba-lal-hou-2026-11-30",
+     "market_slug": "nba-lal-hou-2026-11-30-spread-home-5pt5",
+     "outcome": "Lakers",
+     "posted_ts": 1796081242,
+     "time_utc": "2026-11-30 23:23",
+     "title": "Spread: Rockets (-5.5)",
+     "token_id": "90165402922457383000301780806551407306859417024650506787814241572653653834918",
+     "trade_ts": 1796081022,
+     "trader": "hewhodoesit",
+     "trader_price": 0.49,
+     "tx": "0x4b614339c2508e09ff5420b322f3d7ec02eb4602a3bf38a9ed73195005539b8e",
+     "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
     }
    },
    "positions": {
@@ -505,8 +540,8 @@
    "start_cash": 10000.0
   },
   "homerunhazard": {
-   "cash": 9570.0,
-   "fees": 10.221204857536113,
+   "cash": 9540.0,
+   "fees": 10.986107669154553,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:100258383943231211681431252439207711557864143911063615760088444873757466293465": {
@@ -861,6 +896,22 @@
      "trader_price": 0.48,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:36437422672785272532198912158658694807662598362135669565845762239117356314730": {
+     "category": "Sports",
+     "condition_id": "0xc761c0bc9d455c8dd9b52c5570924c02206aae2197657c0690b37d363c41dd5d",
+     "cost": 9.751340809361286,
+     "event_slug": "nba-bos-dal-2026-11-30",
+     "fee": 0.24865919063871286,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-11-30 23:25",
+     "outcome": "Over",
+     "shares": 19.90069552930875,
+     "title": "Celtics vs. Mavericks: O/U 219.5",
+     "token_id": "36437422672785272532198912158658694807662598362135669565845762239117356314730",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.4800000019,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:37216991410257851073774524446109089317737860916248464958506189530925560068227": {
      "category": "Sports",
      "condition_id": "0x058d4b0dc124879c5892068e5a688867aa66772b32139b34e5534ae619b61a8a",
@@ -875,6 +926,22 @@
      "token_id": "37216991410257851073774524446109089317737860916248464958506189530925560068227",
      "trader": "HomeRunHazard",
      "trader_price": 0.49,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:40259118064143261880452533812119729233290188837407479040247329099124285908632": {
+     "category": "Sports",
+     "condition_id": "0x942445917bf7a1090eed85db1a748cd1468b9f0cc4b28bb2af3779059423e16a",
+     "cost": 9.722897423432183,
+     "event_slug": "cfb-loutch-gas-2026-12-04",
+     "fee": 0.2771025765678173,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-11-30 23:24",
+     "outcome": "Louisiana Tech",
+     "shares": 22.611389356819032,
+     "title": "Louisiana Tech vs. Georgia Southern",
+     "token_id": "40259118064143261880452533812119729233290188837407479040247329099124285908632",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.4200000232,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:4083534102713191716773256131895715815319883524179271014837599092704862443054": {
@@ -1196,21 +1263,70 @@
      "trader": "HomeRunHazard",
      "trader_price": 0.4200000027,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:99449962305739077827943142612524309967071078566151546239711545538898108676922": {
+     "category": "Sports",
+     "condition_id": "0x313ce3282546f18eb1138e3a64dd23646e296e0b3fe15d627524e0c4ff0f672f",
+     "cost": 9.760858955588091,
+     "event_slug": "cbb-rider-uconn-2026-11-30",
+     "fee": 0.23914104441190825,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-11-30 23:26",
+     "outcome": "Rider Broncs",
+     "shares": 19.1389391286041,
+     "title": "Spread: Connecticut Huskies (-42.5)",
+     "token_id": "99449962305739077827943142612524309967071078566151546239711545538898108676922",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.49,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     }
    },
    "realized_pnl": 0.0,
    "start_cash": 10000.0
   },
   "hrh_filtered": {
-   "cash": 10000.0,
-   "fees": 0.0,
+   "cash": 9980.0,
+   "fees": 0.5162436209797255,
    "pending": {},
-   "positions": {},
+   "positions": {
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:40259118064143261880452533812119729233290188837407479040247329099124285908632": {
+     "category": "Sports",
+     "condition_id": "0x942445917bf7a1090eed85db1a748cd1468b9f0cc4b28bb2af3779059423e16a",
+     "cost": 9.722897423432183,
+     "event_slug": "cfb-loutch-gas-2026-12-04",
+     "fee": 0.2771025765678173,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-11-30 23:24",
+     "outcome": "Louisiana Tech",
+     "shares": 22.611389356819032,
+     "title": "Louisiana Tech vs. Georgia Southern",
+     "token_id": "40259118064143261880452533812119729233290188837407479040247329099124285908632",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.4200000232,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:99449962305739077827943142612524309967071078566151546239711545538898108676922": {
+     "category": "Sports",
+     "condition_id": "0x313ce3282546f18eb1138e3a64dd23646e296e0b3fe15d627524e0c4ff0f672f",
+     "cost": 9.760858955588091,
+     "event_slug": "cbb-rider-uconn-2026-11-30",
+     "fee": 0.23914104441190825,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-11-30 23:26",
+     "outcome": "Rider Broncs",
+     "shares": 19.1389391286041,
+     "title": "Spread: Connecticut Huskies (-42.5)",
+     "token_id": "99449962305739077827943142612524309967071078566151546239711545538898108676922",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.49,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    }
+   },
    "realized_pnl": 0.0,
    "start_cash": 10000.0
   },
   "nonsports_limit": {
-   "cash": 9596.2625,
+   "cash": 9496.2625,
    "fees": 0.0,
    "pending": {
     "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:95916585603067835523623786992185684644261109595098803694342901511962853831368": {
@@ -1250,6 +1366,25 @@
      "trader_price": 0.2318636231,
      "tx": "0x18386bda4d32347e297faa1cbdef9276381f49df4e2b20ae42fc7afac38f469d",
      "wallet": "0x853c37a959a5791b849e3f3225c7f5963746bd03"
+    },
+    "0xb5d19b53c973be1097119c9ddc48fcb18fff6e35:11757632442906872075873289411824889013105987655747527211681949526321998978169": {
+     "bid": 0.29,
+     "book": "nonsports_limit",
+     "budget": 100.0,
+     "category": "Politics",
+     "condition_id": "0xd2e96e78b5a59e12b4d60d6b8426aa93dc6edf2ed7d711509481050c347856b3",
+     "event_slug": "how-low-will-trumps-approval-rating-go-in-2026",
+     "market_slug": "will-trumps-approval-rating-hit-35-in-2026",
+     "outcome": "Yes",
+     "posted_ts": 1796081245,
+     "time_utc": "2026-11-30 23:26",
+     "title": "Will Trump's approval rating hit 35% in 2026?",
+     "token_id": "11757632442906872075873289411824889013105987655747527211681949526321998978169",
+     "trade_ts": 1796081166,
+     "trader": "lastminwin",
+     "trader_price": 0.29,
+     "tx": "0x22534d9c8840572242069d701560f2bda952328ae7ea4f9ac9821fef3ea194b7",
+     "wallet": "0xb5d19b53c973be1097119c9ddc48fcb18fff6e35"
     },
     "0xd1049158a102840ce595efc6ab683a0cb6fbacef:13887983551129862992605123088744175927084435631400400451585519366058907542147": {
      "bid": 0.301,
@@ -1330,7 +1465,7 @@
   "consistent:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796077486,
   "consistent:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
   "consistent:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796077486,
-  "consistent:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796080943,
+  "consistent:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796081235,
   "consistent_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "consistent_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796077486,
   "consistent_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796077486,
@@ -1350,9 +1485,9 @@
   "consistent_limit:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796077486,
   "consistent_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
   "consistent_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796077486,
-  "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796080943,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796080935,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796080935,
+  "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796081235,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796081213,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796081213,
   "nonsports_limit:0x000d257d2dc7616feaef4ae0f14600fdf50a758e": 1796077486,
   "nonsports_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "nonsports_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796077486,
@@ -1362,7 +1497,7 @@
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796077486,
   "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796077486,
   "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796077486,
-  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796080173,
+  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796081142,
   "nonsports_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "nonsports_limit:0x2a97e8680fbed0ffcb4661cac73b066dd3e12ffb": 1796077486,
   "nonsports_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796077486,
@@ -1382,27 +1517,27 @@
   "nonsports_limit:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "nonsports_limit:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796077486,
   "nonsports_limit:0x94e4c271a84d72f9efc8326606cee80b6e7c87e0": 1796077486,
-  "nonsports_limit:0x99aa00fde98f1ee632a3a60c7d13cf0d14716c5a": 1796080319,
+  "nonsports_limit:0x99aa00fde98f1ee632a3a60c7d13cf0d14716c5a": 1796081216,
   "nonsports_limit:0xa080dadd87036ad01dbf5e9c254b0c3dbdba234f": 1796079570,
   "nonsports_limit:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796077486,
   "nonsports_limit:0xa30e451354cb41cfd46689a065defed989ea49d5": 1796077486,
   "nonsports_limit:0xb1ca909e848cc24ec4e220ce1c453bc290c51705": 1796077486,
   "nonsports_limit:0xb320a88b354b77e5d6e26580b82105c976141acb": 1796077486,
   "nonsports_limit:0xb4f2310271b208f35b543bde10522db44cf67851": 1796077486,
-  "nonsports_limit:0xb5d19b53c973be1097119c9ddc48fcb18fff6e35": 1796080619,
+  "nonsports_limit:0xb5d19b53c973be1097119c9ddc48fcb18fff6e35": 1796081166,
   "nonsports_limit:0xb74e920c94f3d41843c5da4090b3d6155d5f62fd": 1796077486,
   "nonsports_limit:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796077486,
   "nonsports_limit:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796077486,
   "nonsports_limit:0xd1049158a102840ce595efc6ab683a0cb6fbacef": 1796080086,
   "nonsports_limit:0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2": 1796078097,
-  "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796080304,
+  "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796081009,
   "nonsports_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
   "nonsports_limit:0xe5b70fd855af9258d9463992e4f1ed7987905ee3": 1796077486,
   "nonsports_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796077486,
   "nonsports_limit:0xe899b5ea69afb161da7a35597b6fe70398860899": 1796077486,
   "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796077486,
-  "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796080943,
+  "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796081235,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796077486
  },
- "last_run_utc": "2026-11-30 23:22"
+ "last_run_utc": "2026-11-30 23:27"
 }
