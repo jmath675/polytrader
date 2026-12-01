@@ -47,6 +47,7 @@ BOOKS = {
     # $1M+ all-time traders whose pre-game, one-sided entries beat copying costs Aug-Oct and held up
     # out of sample in Oct-Nov. Replayed on real minute prices (replay_prices.py), dropping traders whose
     # markets move too fast to copy (CandleHammerDrums, justdance, Sharky6999) or who lost (BreakTheBank).
+    # Dec 1: user swapped aenews2 (most winners moved >2c before we could copy) for HomeRunHazard.
     "millionaires": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "skip_in_game": True,
                      "skip_if_other_side": True,
                      "wallets": {
@@ -56,7 +57,7 @@ BOOKS = {
                          "0xf705fa045201391d9632b7f3cde06a5e24453ca7": "0xf705fa04",
                          "0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": "Car",
                          "0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": "lava-lava",
-                         "0x44c1dfe43260c94ed4f1d00de2e1f80fb113ebc1": "aenews2",
+                         "0x5268527977f700f9bf9b6d5cd843859e4e70135d": "HomeRunHazard",
                      }},
     "homerunhazard": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker",
                       "wallets": {"0x5268527977f700f9bf9b6d5cd843859e4e70135d": "HomeRunHazard"}},
