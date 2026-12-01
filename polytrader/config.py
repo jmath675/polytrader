@@ -45,21 +45,18 @@ BOOKS = {
                             "pregame_only": True, "skip_if_other_side": True, "hot_7d_pnl": 210_000,
                             "losing_week_mult": 1.5},
     # $1M+ all-time traders whose pre-game, one-sided entries beat copying costs Aug-Oct and held up
-    # out of sample in Oct-Nov (+7.4%/copy after 1c and fees). Dec 1 study, big_analysis.py.
+    # out of sample in Oct-Nov. Replayed on real minute prices (replay_prices.py), dropping traders whose
+    # markets move too fast to copy (CandleHammerDrums, justdance, Sharky6999) or who lost (BreakTheBank).
     "millionaires": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "skip_in_game": True,
                      "skip_if_other_side": True,
                      "wallets": {
                          "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": "primm",
-                         "0xcc500cbcc8b7cf5bd21975ebbea34f21b5644c82": "justdance",
                          "0x924379a79c64b77ad5816ad362122a5f6228658e": "Kch-Temp",
                          "0xa19cbababc312f9df185e49d7004c249ed1ade6b": "Tokor",
                          "0xf705fa045201391d9632b7f3cde06a5e24453ca7": "0xf705fa04",
                          "0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": "Car",
                          "0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": "lava-lava",
                          "0x44c1dfe43260c94ed4f1d00de2e1f80fb113ebc1": "aenews2",
-                         "0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": "CandleHammerDrums",
-                         "0x751a2b86cab503496efd325c8344e10159349ea1": "Sharky6999",
-                         "0xf0318c32136c2db7fec88b84869aee6a1106c80c": "BreakTheBank",
                      }},
     "homerunhazard": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker",
                       "wallets": {"0x5268527977f700f9bf9b6d5cd843859e4e70135d": "HomeRunHazard"}},

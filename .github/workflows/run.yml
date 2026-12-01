@@ -1,6 +1,6 @@
 name: sandbox-cycle
 # GitHub's 5-minute cron is unreliable (often delayed or skipped), so each run starts
-# hourly and loops a paper cycle every ~5 minutes for ~55 minutes, then starts the next run itself.
+# hourly and loops a paper cycle every ~2 minutes for ~55 minutes, then starts the next run itself.
 on:
   schedule:
     - cron: "7 * * * *"
@@ -22,7 +22,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Paper cycles every ~5 min
+      - name: Paper cycles every ~2 min
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
@@ -48,7 +48,7 @@ jobs:
               git commit -q -m "cycle $(date -u +%Y-%m-%dT%H:%MZ)"
               git pull --rebase -q && git push -q || echo "push failed, will retry next cycle"
             fi
-            sleep 270
+            sleep 90
           done
       - name: Start the next run (GitHub's schedule alone is unreliable)
         if: always()
