@@ -1,6 +1,6 @@
 name: sandbox-cycle
 # GitHub's 5-minute cron is unreliable (often delayed or skipped), so each run starts
-# hourly and loops a paper cycle every ~5 minutes for ~55 minutes.
+# hourly and loops a paper cycle every ~5 minutes for ~55 minutes, then starts the next run itself.
 on:
   schedule:
     - cron: "7 * * * *"
@@ -10,6 +10,7 @@ concurrency:
   cancel-in-progress: false
 permissions:
   contents: write
+  actions: write
 jobs:
   cycle:
     runs-on: ubuntu-latest
@@ -36,3 +37,11 @@ jobs:
             fi
             sleep 270
           done
+      - name: Start the next run (GitHub's schedule alone is unreliable)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -sf -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/run.yml/dispatches" \
+            -d '{"ref":"main"}' && echo "next run requested"
