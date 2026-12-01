@@ -59,6 +59,19 @@ BOOKS = {
                          "0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": "lava-lava",
                          "0x5268527977f700f9bf9b6d5cd843859e4e70135d": "HomeRunHazard",
                      }},
+    # Dec 1 monthly-board scan (month_analysis.py): high copyable ROI on real-price replay, positive both
+    # before and during Nov. Mostly politics/elections (BigRabbit, FakePolls, 0xa751) and CFB (lightotunnel35).
+    "monthly_picks": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "skip_in_game": True,
+                      "skip_if_other_side": True,
+                      "wallets": {
+                          "0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": "BigRabbit",
+                          "0xeecca68c6ba447d104fe8945aa143344dd858392": "lightotunnel35",
+                          "0xd24b95551eb288ff82bb625dcd7f32f62abdef76": "FakePolls",
+                          "0x23d81ba9371e576015c1e562db09c689f56b0288": "flawfence",
+                          "0x76eca4109d0dfe8649d5e3861dfccac67ae7d630": "hqb.prediction",
+                          "0xe234959595e01dacd391a9502a6ad0edf4e3304a": "0xa7517ed7",
+                          "0x6139c42e48cf190e67a0a85d492413b499336b7a": "RememberAmalek",
+                      }},
     "homerunhazard": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker",
                       "wallets": {"0x5268527977f700f9bf9b6d5cd843859e4e70135d": "HomeRunHazard"}},
 }
