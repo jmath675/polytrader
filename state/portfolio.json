@@ -266,48 +266,9 @@
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 8797.777519660911,
+   "cash": 8897.777519660911,
    "fees": 7.025844225390576,
-   "pending": {
-    "0x44b637282c62c62eb96f79ab8952b9bb0c63672a:77805343567298838370158084184449046198730239200397969835036484319276267668195": {
-     "bid": 0.5291147237,
-     "book": "consistent_limit",
-     "budget": 100.0,
-     "category": "Sports",
-     "condition_id": "0xfd4ee404f62a3e60c7dfa96553497aca75c8e3167b48b3c847811f66ca06e95b",
-     "event_slug": "cbb-cita-chsou-2026-12-01",
-     "market_slug": "cbb-cita-chsou-2026-12-01-total-149pt5",
-     "outcome": "Over",
-     "posted_ts": 1796167385,
-     "time_utc": "2026-12-01 23:21",
-     "title": "The Citadel Bulldogs vs. Charleston Southern Buccaneers: O/U 149.5",
-     "token_id": "77805343567298838370158084184449046198730239200397969835036484319276267668195",
-     "trade_ts": 1796167303,
-     "trader": "tigerz",
-     "trader_price": 0.5291147237,
-     "tx": "0xdd87574e7c10aa22478fca9d320eebce0a05cf0a0095b7a155b53e0fdfc550f2",
-     "wallet": "0x44b637282c62c62eb96f79ab8952b9bb0c63672a"
-    },
-    "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:85276292490426299486939726941169011616352331358640704759592006823199118453596": {
-     "bid": 0.5,
-     "book": "consistent_limit",
-     "budget": 100.0,
-     "category": "Sports",
-     "condition_id": "0x1fcfae6177773d1db1fb3eeae4851fcf4db63cc1eea7fbcc80a84de588246821",
-     "event_slug": "nba-ind-cle-2026-12-01",
-     "market_slug": "nba-ind-cle-2026-12-01-spread-home-1pt5",
-     "outcome": "Cavaliers",
-     "posted_ts": 1796168546,
-     "time_utc": "2026-12-01 23:41",
-     "title": "Spread: Cavaliers (-1.5)",
-     "token_id": "85276292490426299486939726941169011616352331358640704759592006823199118453596",
-     "trade_ts": 1796168510,
-     "trader": "hewhodoesit",
-     "trader_price": 0.5,
-     "tx": "0x87a04c89dac3cae7e66094829b9cb7d454402584e78786ab5b68f5789c025217",
-     "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
-    }
-   },
+   "pending": {},
    "positions": {
     "0x12ec6d71325afac2b4d25b3de94185e2c48d41ae:21472324680996687106635949634123701910660870286849302024658715047879733772245": {
      "category": "Sports",
@@ -404,14 +365,30 @@
      "trader": "hewhodoesit",
      "trader_price": 0.4000000007,
      "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
+    },
+    "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:85276292490426299486939726941169011616352331358640704759592006823199118453596": {
+     "category": "Sports",
+     "condition_id": "0x1fcfae6177773d1db1fb3eeae4851fcf4db63cc1eea7fbcc80a84de588246821",
+     "cost": 100.0,
+     "event_slug": "nba-ind-cle-2026-12-01",
+     "fee": 0.0,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-01 23:47",
+     "outcome": "Cavaliers",
+     "shares": 200.0,
+     "title": "Spread: Cavaliers (-1.5)",
+     "token_id": "85276292490426299486939726941169011616352331358640704759592006823199118453596",
+     "trader": "hewhodoesit",
+     "trader_price": 0.5,
+     "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
     }
    },
    "realized_pnl": -659.6247757744061,
    "start_cash": 10000.0
   },
   "homerunhazard": {
-   "cash": 5099.7958770881705,
-   "fees": 148.7316217406145,
+   "cash": 5079.7958770881705,
+   "fees": 149.19082567512083,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:100326652122541739384828145897647377399007453844273247563395963916761269064217": {
@@ -4254,6 +4231,22 @@
      "trader_price": 0.4100000003,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:5076415694299315592690206493600137420917492180684332377643365496074596121947": {
+     "category": "Sports",
+     "condition_id": "0x0a05c5dca2b3364ffc6408789a6221963176a45697d803334450abd3cffd6c87",
+     "cost": 9.775171065493646,
+     "event_slug": "cbb-arlr-jaxst-2026-12-01",
+     "fee": 0.22482893450635386,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-01 23:52",
+     "outcome": "Jacksonville State Gamecocks",
+     "shares": 18.102168639803047,
+     "title": "Spread: Jacksonville State Gamecocks (-3.5)",
+     "token_id": "5076415694299315592690206493600137420917492180684332377643365496074596121947",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.52,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:50783709032592216576422585501765543775950967904328232299132938435930952710298": {
      "category": "Sports",
      "condition_id": "0x64078c19c9a9d9658ca62b324b992525f1acbead9796886881c629b43458cd0e",
@@ -6510,6 +6503,22 @@
      "trader_price": 0.48,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:79891176990925746808713821803060066977921461148478287238397098522117222454076": {
+     "category": "Sports",
+     "condition_id": "0x25e468945719888ada9d26966402fd819e9db0dd108c775d9b96ae3f96a75adf",
+     "cost": 9.765625,
+     "event_slug": "cbb-woff-lasal-2026-12-01",
+     "fee": 0.234375,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-01 23:52",
+     "outcome": "Over",
+     "shares": 18.780048076923077,
+     "title": "Wofford Terriers vs. La Salle Explorers: O/U 156.5",
+     "token_id": "79891176990925746808713821803060066977921461148478287238397098522117222454076",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.51,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:80359910645263218968814572848934826153242461250058918894666944083627870177676": {
      "category": "Sports",
      "condition_id": "0xe0cfdf3a026256607e40d98ddf0813d4b2875120f1ef5f75363e5a4a2c833992",
@@ -8051,8 +8060,8 @@
    "start_cash": 10000.0
   },
   "hrh_filtered": {
-   "cash": 6984.291571782946,
-   "fees": 73.62502381390678,
+   "cash": 6974.291571782946,
+   "fees": 73.85939881390678,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:100824897148187845107676018053677069168392930809308125157953945809427074426986": {
@@ -11783,6 +11792,22 @@
      "trader_price": 0.48,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:79891176990925746808713821803060066977921461148478287238397098522117222454076": {
+     "category": "Sports",
+     "condition_id": "0x25e468945719888ada9d26966402fd819e9db0dd108c775d9b96ae3f96a75adf",
+     "cost": 9.765625,
+     "event_slug": "cbb-woff-lasal-2026-12-01",
+     "fee": 0.234375,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-01 23:52",
+     "outcome": "Over",
+     "shares": 18.780048076923077,
+     "title": "Wofford Terriers vs. La Salle Explorers: O/U 156.5",
+     "token_id": "79891176990925746808713821803060066977921461148478287238397098522117222454076",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.51,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:80359910645263218968814572848934826153242461250058918894666944083627870177676": {
      "category": "Sports",
      "condition_id": "0xe0cfdf3a026256607e40d98ddf0813d4b2875120f1ef5f75363e5a4a2c833992",
@@ -12812,8 +12837,8 @@
    "start_cash": 10000.0
   },
   "hrh_filtered_scaled": {
-   "cash": 5505.570129873676,
-   "fees": 107.86989777444867,
+   "cash": 5490.570129873676,
+   "fees": 108.22146027444867,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:100824897148187845107676018053677069168392930809308125157953945809427074426986": {
@@ -16528,6 +16553,22 @@
      "trader_price": 0.48,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:79891176990925746808713821803060066977921461148478287238397098522117222454076": {
+     "category": "Sports",
+     "condition_id": "0x25e468945719888ada9d26966402fd819e9db0dd108c775d9b96ae3f96a75adf",
+     "cost": 14.6484375,
+     "event_slug": "cbb-woff-lasal-2026-12-01",
+     "fee": 0.35156250000000006,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-01 23:52",
+     "outcome": "Over",
+     "shares": 28.170072115384613,
+     "title": "Wofford Terriers vs. La Salle Explorers: O/U 156.5",
+     "token_id": "79891176990925746808713821803060066977921461148478287238397098522117222454076",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.51,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:80359910645263218968814572848934826153242461250058918894666944083627870177676": {
      "category": "Sports",
      "condition_id": "0xe0cfdf3a026256607e40d98ddf0813d4b2875120f1ef5f75363e5a4a2c833992",
@@ -17557,8 +17598,8 @@
    "start_cash": 10000.0
   },
   "millionaires": {
-   "cash": 8550.0,
-   "fees": 31.44068926451762,
+   "cash": 8540.0,
+   "fees": 31.67506426451762,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:100824897148187845107676018053677069168392930809308125157953945809427074426986": {
@@ -19241,6 +19282,22 @@
      "trader_price": 0.70000006,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:79891176990925746808713821803060066977921461148478287238397098522117222454076": {
+     "category": "Sports",
+     "condition_id": "0x25e468945719888ada9d26966402fd819e9db0dd108c775d9b96ae3f96a75adf",
+     "cost": 9.765625,
+     "event_slug": "cbb-woff-lasal-2026-12-01",
+     "fee": 0.234375,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-01 23:52",
+     "outcome": "Over",
+     "shares": 18.780048076923077,
+     "title": "Wofford Terriers vs. La Salle Explorers: O/U 156.5",
+     "token_id": "79891176990925746808713821803060066977921461148478287238397098522117222454076",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.51,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:80359910645263218968814572848934826153242461250058918894666944083627870177676": {
      "category": "Sports",
      "condition_id": "0xe0cfdf3a026256607e40d98ddf0813d4b2875120f1ef5f75363e5a4a2c833992",
@@ -19943,9 +20000,28 @@
    "start_cash": 10000.0
   },
   "nonsports_limit": {
-   "cash": 8138.9090276885045,
+   "cash": 8038.9090276885045,
    "fees": 0.16548262123921154,
    "pending": {
+    "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:30329922364684464355834849079657514685759809348162294798960572243861858209516": {
+     "bid": 0.62,
+     "book": "nonsports_limit",
+     "budget": 100.0,
+     "category": "Politics",
+     "condition_id": "0x2babfad04bfc361eb85f62620b5cab6ffc8a0164e5a2b1ded9338d2ad156460f",
+     "event_slug": "us-iran-effective-ceasefire-continues-throughptptpt-20261130",
+     "market_slug": "us-x-iran-effective-ceasefire-continues-through-december-31-20261130",
+     "outcome": "No",
+     "posted_ts": 1796169185,
+     "time_utc": "2026-12-01 23:52",
+     "title": "US x Iran effective ceasefire continues through December 31, 2026?",
+     "token_id": "30329922364684464355834849079657514685759809348162294798960572243861858209516",
+     "trade_ts": 1796169134,
+     "trader": "rainbowlilies",
+     "trader_price": 0.62,
+     "tx": "0x5468af3a2b69f12c4fc605c41fb5714e978cc3cd1f1b34e6cb10b588671df328",
+     "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
+    },
     "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:67107752082379953611751272962697762548048101828941107181552954948358843694943": {
      "bid": 0.25,
      "book": "nonsports_limit",
@@ -20494,17 +20570,17 @@
   "consistent_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
   "consistent_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796168918,
   "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796168857,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796169062,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796169062,
-  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796169062,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796169181,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796169181,
+  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796169181,
   "millionaires:0x44c1dfe43260c94ed4f1d00de2e1f80fb113ebc1": 1796151890,
-  "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796169062,
+  "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796169181,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796168740,
   "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796167351,
   "millionaires:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796151890,
-  "millionaires:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796168846,
+  "millionaires:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796169137,
   "millionaires:0xcc500cbcc8b7cf5bd21975ebbea34f21b5644c82": 1796152525,
   "millionaires:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796151890,
   "millionaires:0xf0318c32136c2db7fec88b84869aee6a1106c80c": 1796151890,
@@ -20525,7 +20601,7 @@
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796099016,
   "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796165945,
   "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796141233,
-  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796168602,
+  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796169134,
   "nonsports_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "nonsports_limit:0x2a97e8680fbed0ffcb4661cac73b066dd3e12ffb": 1796134816,
   "nonsports_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796161831,
@@ -20541,7 +20617,7 @@
   "nonsports_limit:0x6e1cff963c1947552e597a52beb572d543eb4707": 1796165939,
   "nonsports_limit:0x709e8dcb133555794decc598e07f2c923b8366f5": 1796077486,
   "nonsports_limit:0x853c37a959a5791b849e3f3225c7f5963746bd03": 1796095325,
-  "nonsports_limit:0x906fd5683ec51f215164f55b06bbee2b0f1288b4": 1796169055,
+  "nonsports_limit:0x906fd5683ec51f215164f55b06bbee2b0f1288b4": 1796169175,
   "nonsports_limit:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "nonsports_limit:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796129768,
   "nonsports_limit:0x94e4c271a84d72f9efc8326606cee80b6e7c87e0": 1796163020,
@@ -20567,5 +20643,5 @@
   "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796168857,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796163913
  },
- "last_run_utc": "2026-12-01 23:51"
+ "last_run_utc": "2026-12-01 23:53"
 }
