@@ -1,8 +1,8 @@
 {
  "books": {
   "consistent": {
-   "cash": 7562.995494301785,
-   "fees": 69.67105890534958,
+   "cash": 7466.005747068996,
+   "fees": 71.6529145915885,
    "pending": {},
    "positions": {
     "0x12ec6d71325afac2b4d25b3de94185e2c48d41ae:73081989607610450645517203876589080714543704289978335718390835352630827376820": {
@@ -229,6 +229,22 @@
      "trader_price": 0.5,
      "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
     },
+    "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:51666024630319955134405655802069692005461249812072641143551569369857161214636": {
+     "category": "Sports",
+     "condition_id": "0x49feeb600a9d3896d9b6aa3b35d61475e2aec5241cc31ba09e5c88db0166fee0",
+     "cost": 98.13542688910697,
+     "event_slug": "nba-lal-hou-2026-11-30",
+     "fee": 1.8645731108930326,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-01 01:07",
+     "outcome": "Rockets",
+     "shares": 158.2829465953338,
+     "title": "Lakers vs. Rockets",
+     "token_id": "51666024630319955134405655802069692005461249812072641143551569369857161214636",
+     "trader": "hewhodoesit",
+     "trader_price": 0.62,
+     "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
+    },
     "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:57632424622588705966826137780121836025036731400349673681679082779433171067": {
      "category": "Sports",
      "condition_id": "0x482c12c632b5c92404fb211bfb1edc9455a05ade031c7d740283ea10aa30426c",
@@ -376,13 +392,13 @@
     "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:89395543846109503761328479421067448631938078871460918983040338878948266493992": {
      "category": "Sports",
      "condition_id": "0x51bc9dea0b00c0556e75e51f0113a3eb9a68546e71f7e5130579c6ffd3b34266",
-     "cost": 16.63240448795792,
+     "cost": 13.504869145401154,
      "event_slug": "nba-sas-mil-2026-11-30",
-     "fee": 0.6237151682984221,
+     "fee": 0.5064325929525434,
      "fee_rate": 0.05,
      "opened_utc": "2026-11-30 22:45",
      "outcome": "Bucks",
-     "shares": 66.52961795183171,
+     "shares": 54.01947658160463,
      "title": "Spurs vs. Bucks",
      "token_id": "89395543846109503761328479421067448631938078871460918983040338878948266493992",
      "trader": "hewhodoesit",
@@ -422,11 +438,11 @@
      "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
     }
    },
-   "realized_pnl": -12.364857050958436,
+   "realized_pnl": -12.599422201650192,
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 8727.902137422585,
+   "cash": 8627.902137422585,
    "fees": 1.3203805731498839,
    "pending": {
     "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:105669297936904737175373880951575053033613075437504467423321399743648509199398": {
@@ -448,27 +464,27 @@
      "tx": "0x48b9ab0041785b22499ee99e7e9ad83190faa220b4ccf3298e3a1d73f6203983",
      "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
     },
-    "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:73081989607610450645517203876589080714543704289978335718390835352630827376820": {
-     "bid": 0.26,
+    "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:51666024630319955134405655802069692005461249812072641143551569369857161214636": {
+     "bid": 0.62,
      "book": "consistent_limit",
      "budget": 100.0,
      "category": "Sports",
-     "condition_id": "0xd4cbab4c70d4db22b9b0e79341110cb0c0facc117d4730405d6b020419b62cda",
-     "event_slug": "nba-den-det-2026-11-30",
-     "market_slug": "nba-den-det-2026-11-30",
-     "outcome": "Nuggets",
-     "posted_ts": 1796087134,
-     "time_utc": "2026-12-01 01:01",
-     "title": "Nuggets vs. Pistons",
-     "token_id": "73081989607610450645517203876589080714543704289978335718390835352630827376820",
-     "trade_ts": 1796086878,
+     "condition_id": "0x49feeb600a9d3896d9b6aa3b35d61475e2aec5241cc31ba09e5c88db0166fee0",
+     "event_slug": "nba-lal-hou-2026-11-30",
+     "market_slug": "nba-lal-hou-2026-11-30",
+     "outcome": "Rockets",
+     "posted_ts": 1796087445,
+     "time_utc": "2026-12-01 01:07",
+     "title": "Lakers vs. Rockets",
+     "token_id": "51666024630319955134405655802069692005461249812072641143551569369857161214636",
+     "trade_ts": 1796087223,
      "trader": "hewhodoesit",
-     "trader_price": 0.26,
-     "tx": "0x49148da5a8061fcd7e47b7d6dcd035420d25c1d602a090716a415280b2389ef7",
+     "trader_price": 0.62,
+     "tx": "0xe6f508faf14b4d4365f0caa46b839ed792fcbf62b4f432e681bbb55adb26d957",
      "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
     },
     "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:89395543846109503761328479421067448631938078871460918983040338878948266493992": {
-     "bid": 0.2400000001,
+     "bid": 0.24,
      "book": "consistent_limit",
      "budget": 100.0,
      "category": "Sports",
@@ -476,14 +492,14 @@
      "event_slug": "nba-sas-mil-2026-11-30",
      "market_slug": "nba-sas-mil-2026-11-30",
      "outcome": "Bucks",
-     "posted_ts": 1796087134,
-     "time_utc": "2026-12-01 01:04",
+     "posted_ts": 1796087445,
+     "time_utc": "2026-12-01 01:08",
      "title": "Spurs vs. Bucks",
      "token_id": "89395543846109503761328479421067448631938078871460918983040338878948266493992",
-     "trade_ts": 1796087046,
+     "trade_ts": 1796087328,
      "trader": "hewhodoesit",
-     "trader_price": 0.2400000001,
-     "tx": "0x9b7daf0e7d2ccb098b11939ca5baac30e335ae21164b026b7d0113aae46d2564",
+     "trader_price": 0.24,
+     "tx": "0x00805c2154189fffe1072f2a237029fcad104d485e92f2e9a165c16c671fb37f",
      "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
     }
    },
@@ -728,6 +744,22 @@
      "trader_price": 0.48,
      "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
     },
+    "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:73081989607610450645517203876589080714543704289978335718390835352630827376820": {
+     "category": "Sports",
+     "condition_id": "0xd4cbab4c70d4db22b9b0e79341110cb0c0facc117d4730405d6b020419b62cda",
+     "cost": 100.0,
+     "event_slug": "nba-den-det-2026-11-30",
+     "fee": 0.0,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-01 01:05",
+     "outcome": "Nuggets",
+     "shares": 384.6153846153846,
+     "title": "Nuggets vs. Pistons",
+     "token_id": "73081989607610450645517203876589080714543704289978335718390835352630827376820",
+     "trader": "hewhodoesit",
+     "trader_price": 0.26,
+     "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
+    },
     "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:84315030697724813377642635909204638422978786942895253980981946742863387229869": {
      "category": "Sports",
      "condition_id": "0xa3f8e31d1d1cd0958c677601c04595a04bd4c56814109e35a61a42dfe8c58a06",
@@ -781,8 +813,8 @@
    "start_cash": 10000.0
   },
   "homerunhazard": {
-   "cash": 8630.775,
-   "fees": 32.22565331332593,
+   "cash": 8620.775,
+   "fees": 32.46955575235032,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:100258383943231211681431252439207711557864143911063615760088444873757466293465": {
@@ -2529,6 +2561,22 @@
      "trader_price": 0.51,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:80739495464126741658209904845508594618160970137875102812565835498493261977853": {
+     "category": "Sports",
+     "condition_id": "0xf6ac88168fa3864d09f9382089032c8be92b18c94d0009070b18003c467086d8",
+     "cost": 9.756097560975611,
+     "event_slug": "cbb-mont-arzst-2026-11-30",
+     "fee": 0.2439024390243903,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-01 01:05",
+     "outcome": "Over",
+     "shares": 19.512195121951223,
+     "title": "Montana Grizzlies vs. Arizona State Sun Devils: O/U 142.5",
+     "token_id": "80739495464126741658209904845508594618160970137875102812565835498493261977853",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.49,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:80748444194651834465466129053271206964623634810304016704230834799366351932988": {
      "category": "Sports",
      "condition_id": "0xec98ef52f282dbe3ff73aa2496e9ca37973ed15c2f68ec8561dd9b010f87e5fe",
@@ -3496,46 +3544,27 @@
    "start_cash": 10000.0
   },
   "nonsports_limit": {
-   "cash": 9494.792848937337,
+   "cash": 9594.792848937337,
    "fees": 0.009977220141688333,
    "pending": {
-    "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:6023569756321635482548497472350367724996826411036011814996236949196539118399": {
-     "bid": 0.18,
+    "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:6264893265706810312830190108276932346478301525529938465925141052263414534658": {
+     "bid": 0.58,
      "book": "nonsports_limit",
      "budget": 100.0,
-     "category": "Tech",
-     "condition_id": "0x3ef79d70029b940333820a001f1dd1765967ec2711930be30cc293a0a74f9f7f",
-     "event_slug": "nvidia-resumes-china-ai-chip-shipments-by",
-     "market_slug": "nvidia-resumes-china-ai-chip-shipments-by-march-31-2027",
+     "category": "Finance",
+     "condition_id": "0x53a280561a220196cdbc9f01a3749ef2c7e389495a3261094f7dc1b583394d91",
+     "event_slug": "h100-average-rental-price-in-january-2027",
+     "market_slug": "h100-average-rental-price-in-january-2027-above-2pt90",
      "outcome": "Yes",
-     "posted_ts": 1796085389,
-     "time_utc": "2026-12-01 00:33",
-     "title": "Will NVIDIA resume China AI chip shipments by March 31, 2027?",
-     "token_id": "6023569756321635482548497472350367724996826411036011814996236949196539118399",
-     "trade_ts": 1796085207,
+     "posted_ts": 1796087457,
+     "time_utc": "2026-12-01 01:08",
+     "title": "Will the average Ornn H100 rental price in January 2027 be above $2.90?",
+     "token_id": "6264893265706810312830190108276932346478301525529938465925141052263414534658",
+     "trade_ts": 1796087312,
      "trader": "rainbowlilies",
-     "trader_price": 0.18,
-     "tx": "0x8a4cc62e62ff6d05bf67ddb12e46a1514819f126d2e177051fdedabcac31ae30",
+     "trader_price": 0.58,
+     "tx": "0xde1fcd7b695c65b2592c714bbd7491f02b54f7a1a7eb794575546f9177670cbf",
      "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
-    },
-    "0xd1049158a102840ce595efc6ab683a0cb6fbacef:13887983551129862992605123088744175927084435631400400451585519366058907542147": {
-     "bid": 0.301,
-     "book": "nonsports_limit",
-     "budget": 100.0,
-     "category": "Crypto",
-     "condition_id": "0xce3c54c3e773e8b3bf73e4c12af93205b21195d03b9c386e22f274b9acfc2c56",
-     "event_slug": "what-price-will-bitcoin-hit-before-2027",
-     "market_slug": "will-bitcoin-dip-to-50000-by-december-31-2026-454-325-222-878-949-487-451-853-523-111",
-     "outcome": "Yes",
-     "posted_ts": 1796085383,
-     "time_utc": "2026-12-01 00:32",
-     "title": "Will Bitcoin dip to $50,000 by December 31, 2026?",
-     "token_id": "13887983551129862992605123088744175927084435631400400451585519366058907542147",
-     "trade_ts": 1796085147,
-     "trader": "soft4never",
-     "trader_price": 0.301,
-     "tx": "0x868f70509db7c3336900e6b2e960287f973219bc3a3c080c0de30b582b67d075",
-     "wallet": "0xd1049158a102840ce595efc6ab683a0cb6fbacef"
     }
    },
    "positions": {
@@ -3645,7 +3674,7 @@
   "consistent:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796077486,
   "consistent:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
   "consistent:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796084786,
-  "consistent:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796087109,
+  "consistent:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796087336,
   "consistent_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "consistent_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796077486,
   "consistent_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796077486,
@@ -3665,10 +3694,10 @@
   "consistent_limit:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796077486,
   "consistent_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
   "consistent_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796084786,
-  "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796087109,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796087130,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796087130,
-  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796087130,
+  "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796087336,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796087406,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796087406,
+  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796087406,
   "nonsports_limit:0x000d257d2dc7616feaef4ae0f14600fdf50a758e": 1796077486,
   "nonsports_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "nonsports_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796077486,
@@ -3677,8 +3706,8 @@
   "nonsports_limit:0x0b0e1eb890038cc0f98d26d34842bbe4d1434826": 1796077486,
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796077486,
   "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796082521,
-  "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796086305,
-  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796086322,
+  "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796087312,
+  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796087312,
   "nonsports_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "nonsports_limit:0x2a97e8680fbed0ffcb4661cac73b066dd3e12ffb": 1796077486,
   "nonsports_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796077486,
@@ -3699,26 +3728,26 @@
   "nonsports_limit:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796077486,
   "nonsports_limit:0x94e4c271a84d72f9efc8326606cee80b6e7c87e0": 1796077486,
   "nonsports_limit:0x99aa00fde98f1ee632a3a60c7d13cf0d14716c5a": 1796081318,
-  "nonsports_limit:0xa080dadd87036ad01dbf5e9c254b0c3dbdba234f": 1796087097,
+  "nonsports_limit:0xa080dadd87036ad01dbf5e9c254b0c3dbdba234f": 1796087444,
   "nonsports_limit:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796077486,
   "nonsports_limit:0xa30e451354cb41cfd46689a065defed989ea49d5": 1796077486,
   "nonsports_limit:0xb1ca909e848cc24ec4e220ce1c453bc290c51705": 1796077486,
   "nonsports_limit:0xb320a88b354b77e5d6e26580b82105c976141acb": 1796077486,
   "nonsports_limit:0xb4f2310271b208f35b543bde10522db44cf67851": 1796077486,
-  "nonsports_limit:0xb5d19b53c973be1097119c9ddc48fcb18fff6e35": 1796086547,
+  "nonsports_limit:0xb5d19b53c973be1097119c9ddc48fcb18fff6e35": 1796087214,
   "nonsports_limit:0xb74e920c94f3d41843c5da4090b3d6155d5f62fd": 1796077486,
   "nonsports_limit:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796077486,
   "nonsports_limit:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796082254,
   "nonsports_limit:0xd1049158a102840ce595efc6ab683a0cb6fbacef": 1796086700,
   "nonsports_limit:0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2": 1796087090,
-  "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796087115,
+  "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796087429,
   "nonsports_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
   "nonsports_limit:0xe5b70fd855af9258d9463992e4f1ed7987905ee3": 1796085902,
   "nonsports_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796084786,
   "nonsports_limit:0xe899b5ea69afb161da7a35597b6fe70398860899": 1796077486,
   "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796077486,
-  "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796087109,
+  "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796087336,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796077486
  },
- "last_run_utc": "2026-12-01 01:05"
+ "last_run_utc": "2026-12-01 01:10"
 }
