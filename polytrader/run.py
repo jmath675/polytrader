@@ -253,16 +253,18 @@ def handle(bk, bname, cfg, wallet, trader, tr):
         mi = market_info(cond, tr.get("event_slug"))
         if mi["category"] in cfg.get("exclude_categories", []):
             return
-        if cfg.get("pregame_only"):
-            gs = mi.get("game_start", "")
+        if cfg.get("pregame_only") or cfg.get("skip_in_game"):
+            gs = mi.get("game_start") or ""
             try:
                 gs = gs.replace(" ", "T").replace("Z", "+00:00")
                 if re.search(r"[+-]\d\d$", gs):
                     gs += ":00"
                 start = dt.datetime.fromisoformat(gs).timestamp()
             except ValueError:
-                return  # no game start time: can't tell pre-game from in-game
-            if tr["timestamp"] >= start:
+                start = None  # no game start time (most non-sports markets)
+            if start is None and cfg.get("pregame_only"):
+                return  # can't tell pre-game from in-game
+            if start is not None and tr["timestamp"] >= start:
                 return
         if cfg.get("skip_if_other_side") and api.holds_other_side(wallet, cond, token):
             return
