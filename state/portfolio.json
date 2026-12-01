@@ -1,26 +1,10 @@
 {
  "books": {
   "consistent": {
-   "cash": 9136.63739320197,
-   "fees": 80.66224427797616,
+   "cash": 9235.644348495058,
+   "fees": 82.76406234849526,
    "pending": {},
    "positions": {
-    "0x44b637282c62c62eb96f79ab8952b9bb0c63672a:97233589722809344884008280337317599936384352646265427292566728144393928596466": {
-     "category": "Sports",
-     "condition_id": "0x1a12a4f9b9b435ecf8872a89ecbf1fbcbd30ba43384d8af5c1887a59a2072cad",
-     "cost": 97.51340809361287,
-     "event_slug": "cbb-washst-murst-2026-11-30",
-     "fee": 2.4865919063871282,
-     "fee_rate": 0.05,
-     "opened_utc": "2026-12-01 00:13",
-     "outcome": "Under",
-     "shares": 199.0069552930875,
-     "title": "Washington State Cougars vs. Murray State Racers: O/U 158.5",
-     "token_id": "97233589722809344884008280337317599936384352646265427292566728144393928596466",
-     "trader": "tigerz",
-     "trader_price": 0.48,
-     "wallet": "0x44b637282c62c62eb96f79ab8952b9bb0c63672a"
-    },
     "0x620f9b1d13960f1380fc7abd7d556dedfe52512b:108624653162498051724567391387034243401488272547178371483089613801927447038388": {
      "category": "Sports",
      "condition_id": "0x17d61cb875a0e5d6b0d71e672d9030804125e3f15e8b8d6c1962324bd6f322c6",
@@ -53,6 +37,22 @@
      "trader_price": 0.53,
      "wallet": "0x620f9b1d13960f1380fc7abd7d556dedfe52512b"
     },
+    "0xb320a88b354b77e5d6e26580b82105c976141acb:75685053377385282020003815295449574118654167196321633739143588538299390952162": {
+     "category": "Sports",
+     "condition_id": "0x61d51c70e699aecf21f6bb73dac152f7d31f9e999b76309e51c993f4051f8128",
+     "cost": 97.8981819294809,
+     "event_slug": "nba-nop-sac-2026-11-30",
+     "fee": 2.101818070519099,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-01 05:15",
+     "outcome": "Under",
+     "shares": 171.5701412577257,
+     "title": "Pelicans vs. Kings: O/U 218.5",
+     "token_id": "75685053377385282020003815295449574118654167196321633739143588538299390952162",
+     "trader": "arhamgod",
+     "trader_price": 0.5970230284,
+     "wallet": "0xb320a88b354b77e5d6e26580b82105c976141acb"
+    },
     "0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8:108624653162498051724567391387034243401488272547178371483089613801927447038388": {
      "category": "Sports",
      "condition_id": "0x17d61cb875a0e5d6b0d71e672d9030804125e3f15e8b8d6c1962324bd6f322c6",
@@ -70,13 +70,33 @@
      "wallet": "0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8"
     }
    },
-   "realized_pnl": -463.36260679803047,
+   "realized_pnl": -364.355651504943,
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 9531.19668369827,
+   "cash": 9431.19668369827,
    "fees": 1.3203805731498839,
-   "pending": {},
+   "pending": {
+    "0xb320a88b354b77e5d6e26580b82105c976141acb:75685053377385282020003815295449574118654167196321633739143588538299390952162": {
+     "bid": 0.5970230284,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0x61d51c70e699aecf21f6bb73dac152f7d31f9e999b76309e51c993f4051f8128",
+     "event_slug": "nba-nop-sac-2026-11-30",
+     "market_slug": "nba-nop-sac-2026-11-30-total-218pt5",
+     "outcome": "Under",
+     "posted_ts": 1796102208,
+     "time_utc": "2026-12-01 05:15",
+     "title": "Pelicans vs. Kings: O/U 218.5",
+     "token_id": "75685053377385282020003815295449574118654167196321633739143588538299390952162",
+     "trade_ts": 1796102154,
+     "trader": "arhamgod",
+     "trader_price": 0.5970230284,
+     "tx": "0xad39150097960cb36e7ae90eccc9f6038664ff4d8d953a17ba023672aa629768",
+     "wallet": "0xb320a88b354b77e5d6e26580b82105c976141acb"
+    }
+   },
    "positions": {
     "0x620f9b1d13960f1380fc7abd7d556dedfe52512b:37865562872171899324119231361166218271524522581399760666334836094936331797062": {
      "category": "Sports",
@@ -1991,22 +2011,6 @@
      "trader_price": 0.7900000034,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
-    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:87360391854192044793661451765987011533705017572592653670944923886731539876868": {
-     "category": "Sports",
-     "condition_id": "0x1a12a4f9b9b435ecf8872a89ecbf1fbcbd30ba43384d8af5c1887a59a2072cad",
-     "cost": 9.770395701025892,
-     "event_slug": "cbb-washst-murst-2026-11-30",
-     "fee": 0.22960429897410847,
-     "fee_rate": 0.05,
-     "opened_utc": "2026-11-30 22:36",
-     "outcome": "Over",
-     "shares": 18.434708869860174,
-     "title": "Washington State Cougars vs. Murray State Racers: O/U 158.5",
-     "token_id": "87360391854192044793661451765987011533705017572592653670944923886731539876868",
-     "trader": "HomeRunHazard",
-     "trader_price": 0.51,
-     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:87592928328912264090972461260045372954937715372631123086594035727708736701236": {
      "category": "Sports",
      "condition_id": "0x1978f80eae98b1428b9f6215fe542f7cf7a6a7ec1ee75040a5afe219ad719674",
@@ -2264,7 +2268,7 @@
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     }
    },
-   "realized_pnl": -118.24092713018722,
+   "realized_pnl": -128.24092713018723,
    "start_cash": 10000.0
   },
   "hrh_filtered": {
@@ -4561,25 +4565,6 @@
    "cash": 9552.986278238497,
    "fees": 0.01906712354168833,
    "pending": {
-    "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:69550006361300442255740630879898778360562630404384102523132970622998321685641": {
-     "bid": 0.17,
-     "book": "nonsports_limit",
-     "budget": 100.0,
-     "category": "Finance",
-     "condition_id": "0x17a23af3302282f27b9a2d6d3c7012b4fd72d40e50b81c021d8e8a8273ebadb0",
-     "event_slug": "b200-average-rental-price-in-march-2027",
-     "market_slug": "b200-average-rental-price-in-march-2027-above-7pt00",
-     "outcome": "No",
-     "posted_ts": 1796100160,
-     "time_utc": "2026-12-01 04:39",
-     "title": "Will the average Ornn B200 rental price in March 2027 be above $7.00?",
-     "token_id": "69550006361300442255740630879898778360562630404384102523132970622998321685641",
-     "trade_ts": 1796099942,
-     "trader": "rainbowlilies",
-     "trader_price": 0.17,
-     "tx": "0xf3ce02737c6fdd571150f69d6bd761779b961822f45dcf173626f01b6fb79020",
-     "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
-    },
     "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:90174833046765743799784518616305527998379914324157868693192028049029048731365": {
      "bid": 0.67,
      "book": "nonsports_limit",
@@ -4598,6 +4583,25 @@
      "trader_price": 0.67,
      "tx": "0x814e7ea1a93a25aead95690e36bcb45371045971d0ca680e2ee95c8b342e84b3",
      "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
+    },
+    "0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2:95857328899006698426560952919509163544152315663112942013127648104914930931076": {
+     "bid": 0.829,
+     "book": "nonsports_limit",
+     "budget": 100.0,
+     "category": "Culture",
+     "condition_id": "0xe4f4b614a6c2b4ecd8eb700d19c0e6533d3fbd1bc28193b2255394ef74006e6f",
+     "event_slug": "highest-grossing-movie-in-2026",
+     "market_slug": "will-avengers-doomsday-be-the-top-grossing-movie-of-2026",
+     "outcome": "No",
+     "posted_ts": 1796102217,
+     "time_utc": "2026-12-01 05:14",
+     "title": "Will Avengers: Doomsday be the top grossing movie of 2026?",
+     "token_id": "95857328899006698426560952919509163544152315663112942013127648104914930931076",
+     "trade_ts": 1796102046,
+     "trader": "0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2",
+     "trader_price": 0.829,
+     "tx": "0xbf833d5ff20264d17a95c96305273f572e4c0e35258d24352ce9d1459544c605",
+     "wallet": "0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2"
     }
    },
    "positions": {
@@ -4718,8 +4722,8 @@
   "consistent:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "consistent:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796077486,
   "consistent:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796077486,
-  "consistent:0xb320a88b354b77e5d6e26580b82105c976141acb": 1796093840,
-  "consistent:0xb74e920c94f3d41843c5da4090b3d6155d5f62fd": 1796077486,
+  "consistent:0xb320a88b354b77e5d6e26580b82105c976141acb": 1796102154,
+  "consistent:0xb74e920c94f3d41843c5da4090b3d6155d5f62fd": 1796102202,
   "consistent:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796092811,
   "consistent:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
   "consistent:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796092821,
@@ -4738,15 +4742,15 @@
   "consistent_limit:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "consistent_limit:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796077486,
   "consistent_limit:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796077486,
-  "consistent_limit:0xb320a88b354b77e5d6e26580b82105c976141acb": 1796093840,
-  "consistent_limit:0xb74e920c94f3d41843c5da4090b3d6155d5f62fd": 1796077486,
+  "consistent_limit:0xb320a88b354b77e5d6e26580b82105c976141acb": 1796102154,
+  "consistent_limit:0xb74e920c94f3d41843c5da4090b3d6155d5f62fd": 1796102202,
   "consistent_limit:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796092811,
   "consistent_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
   "consistent_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796092821,
   "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796093150,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796101910,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796101910,
-  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796101910,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796102004,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796102004,
+  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796102004,
   "nonsports_limit:0x000d257d2dc7616feaef4ae0f14600fdf50a758e": 1796077486,
   "nonsports_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "nonsports_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796077486,
@@ -4755,7 +4759,7 @@
   "nonsports_limit:0x0b0e1eb890038cc0f98d26d34842bbe4d1434826": 1796077486,
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796099016,
   "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796082521,
-  "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796101143,
+  "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796102067,
   "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796101914,
   "nonsports_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "nonsports_limit:0x2a97e8680fbed0ffcb4661cac73b066dd3e12ffb": 1796077486,
@@ -4769,27 +4773,27 @@
   "nonsports_limit:0x686beac4a954696574277b0fdd353f1d9708a463": 1796077486,
   "nonsports_limit:0x6acc53b652be5105fe12e90abe825b24bcfe6a11": 1796080733,
   "nonsports_limit:0x6bab66c4bb24c96ed14dcca0f0979b38a6830fe5": 1796089190,
-  "nonsports_limit:0x6e1cff963c1947552e597a52beb572d543eb4707": 1796101910,
+  "nonsports_limit:0x6e1cff963c1947552e597a52beb572d543eb4707": 1796102106,
   "nonsports_limit:0x709e8dcb133555794decc598e07f2c923b8366f5": 1796077486,
   "nonsports_limit:0x853c37a959a5791b849e3f3225c7f5963746bd03": 1796095325,
   "nonsports_limit:0x906fd5683ec51f215164f55b06bbee2b0f1288b4": 1796077486,
   "nonsports_limit:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "nonsports_limit:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796077486,
   "nonsports_limit:0x94e4c271a84d72f9efc8326606cee80b6e7c87e0": 1796099466,
-  "nonsports_limit:0x99aa00fde98f1ee632a3a60c7d13cf0d14716c5a": 1796100794,
+  "nonsports_limit:0x99aa00fde98f1ee632a3a60c7d13cf0d14716c5a": 1796102156,
   "nonsports_limit:0xa080dadd87036ad01dbf5e9c254b0c3dbdba234f": 1796087561,
   "nonsports_limit:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796077486,
   "nonsports_limit:0xa30e451354cb41cfd46689a065defed989ea49d5": 1796077486,
   "nonsports_limit:0xb1ca909e848cc24ec4e220ce1c453bc290c51705": 1796077486,
-  "nonsports_limit:0xb320a88b354b77e5d6e26580b82105c976141acb": 1796093840,
+  "nonsports_limit:0xb320a88b354b77e5d6e26580b82105c976141acb": 1796102154,
   "nonsports_limit:0xb4f2310271b208f35b543bde10522db44cf67851": 1796077486,
-  "nonsports_limit:0xb5d19b53c973be1097119c9ddc48fcb18fff6e35": 1796097294,
-  "nonsports_limit:0xb74e920c94f3d41843c5da4090b3d6155d5f62fd": 1796077486,
+  "nonsports_limit:0xb5d19b53c973be1097119c9ddc48fcb18fff6e35": 1796102106,
+  "nonsports_limit:0xb74e920c94f3d41843c5da4090b3d6155d5f62fd": 1796102202,
   "nonsports_limit:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796092811,
   "nonsports_limit:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796100906,
   "nonsports_limit:0xd1049158a102840ce595efc6ab683a0cb6fbacef": 1796096358,
-  "nonsports_limit:0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2": 1796093456,
-  "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796101679,
+  "nonsports_limit:0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2": 1796102046,
+  "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796102177,
   "nonsports_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
   "nonsports_limit:0xe5b70fd855af9258d9463992e4f1ed7987905ee3": 1796095985,
   "nonsports_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796092821,
@@ -4798,5 +4802,5 @@
   "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796093150,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796077486
  },
- "last_run_utc": "2026-12-01 05:12"
+ "last_run_utc": "2026-12-01 05:17"
 }
