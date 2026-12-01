@@ -5378,9 +5378,48 @@
    "start_cash": 10000.0
   },
   "nonsports_limit": {
-   "cash": 9610.921477998498,
+   "cash": 9410.921477998498,
    "fees": 0.01906712354168833,
-   "pending": {},
+   "pending": {
+    "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:13394696100182000159316053576482363237755253341615031461653020046207420190222": {
+     "bid": 0.82,
+     "book": "nonsports_limit",
+     "budget": 100.0,
+     "category": "Finance",
+     "condition_id": "0x920c28752e96c005444ca2d0d087399ffecdb96a7413865a47e6d4536ae4bb73",
+     "event_slug": "b200-average-rental-price-in-december-2026",
+     "market_slug": "b200-average-rental-price-in-december-2026-above-8pt40",
+     "outcome": "Yes",
+     "posted_ts": 1796109545,
+     "time_utc": "2026-12-01 07:15",
+     "title": "Will the average Ornn B200 rental price in December 2026 be above $8.40?",
+     "token_id": "13394696100182000159316053576482363237755253341615031461653020046207420190222",
+     "trade_ts": 1796109336,
+     "trader": "rainbowlilies",
+     "trader_price": 0.82,
+     "tx": "0x77b0821917b07ffc5320efd481cd6664925c593f16feabd5e21ecbc17fa71fda",
+     "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
+    },
+    "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:62552701104852842143449749284315849416832767639277689198687878922815736834854": {
+     "bid": 0.25,
+     "book": "nonsports_limit",
+     "budget": 100.0,
+     "category": "Finance",
+     "condition_id": "0x3bfb3be9c7b188fb8411e4d59a410ba7e076beb2ef79bfd72e307d049796e317",
+     "event_slug": "b200-average-rental-price-in-december-2026",
+     "market_slug": "b200-average-rental-price-in-december-2026-above-9pt80",
+     "outcome": "Yes",
+     "posted_ts": 1796109545,
+     "time_utc": "2026-12-01 07:14",
+     "title": "Will the average Ornn B200 rental price in December 2026 be above $9.80?",
+     "token_id": "62552701104852842143449749284315849416832767639277689198687878922815736834854",
+     "trade_ts": 1796109278,
+     "trader": "rainbowlilies",
+     "trader_price": 0.25,
+     "tx": "0x472b371672a15aff4cf212d888c3f55d67bb95a748f989921edee3b814b51d2a",
+     "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
+    }
+   },
    "positions": {
     "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:114802316518415579416464234749380818618474758480710224519857047611528293223832": {
      "category": "Finance",
@@ -5600,8 +5639,8 @@
   "nonsports_limit:0x0b0e1eb890038cc0f98d26d34842bbe4d1434826": 1796077486,
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796099016,
   "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796082521,
-  "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796108886,
-  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796108649,
+  "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796109297,
+  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796109336,
   "nonsports_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "nonsports_limit:0x2a97e8680fbed0ffcb4661cac73b066dd3e12ffb": 1796107022,
   "nonsports_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796077486,
@@ -5643,5 +5682,5 @@
   "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796093150,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796077486
  },
- "last_run_utc": "2026-12-01 07:14"
+ "last_run_utc": "2026-12-01 07:19"
 }
