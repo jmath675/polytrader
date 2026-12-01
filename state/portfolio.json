@@ -60,28 +60,24 @@
   "consistent_limit": {
    "cash": 9501.006776966311,
    "fees": 1.320847752602784,
-   "pending": {
+   "pending": {},
+   "positions": {
     "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:108389796215373356213470769402195100784648655969520544680394007561603439166771": {
-     "bid": 0.5255337618,
-     "book": "consistent_limit",
-     "budget": 100.0,
      "category": "Sports",
      "condition_id": "0x35f6adf0ff31e11a13d5d86c0e69a23e17c2e21ca59bb4538c46c23f65137965",
+     "cost": 100.0,
      "event_slug": "cs2-nemi1-mibr-2026-12-01",
-     "market_slug": "cs2-nemi1-mibr-2026-12-01-game1",
+     "fee": 0.0,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-01 06:01",
      "outcome": "MIBR",
-     "posted_ts": 1796104890,
-     "time_utc": "2026-12-01 05:57",
+     "shares": 190.282732088403,
      "title": "Counter-Strike: Nemiga vs MIBR - Map 1 Winner",
      "token_id": "108389796215373356213470769402195100784648655969520544680394007561603439166771",
-     "trade_ts": 1796104649,
      "trader": "fantasy7788",
      "trader_price": 0.5255337618,
-     "tx": "0x01531fecadb61caced1086acc29b7d0de79f0efe919f85b20e5d4cc80a7c5fe2",
      "wallet": "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e"
-    }
-   },
-   "positions": {
+    },
     "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:70878455243273905470880148918424428961848441243536788481753654667565126611788": {
      "category": "Sports",
      "condition_id": "0x40bcd3d26a4f4227cc41c0a5e0eef8ec2d98109f3b6f97f366e70488453dcedd",
@@ -119,10 +115,26 @@
    "start_cash": 10000.0
   },
   "homerunhazard": {
-   "cash": 8562.65747708817,
-   "fees": 66.33151430534146,
+   "cash": 8542.65747708817,
+   "fees": 66.77638279218249,
    "pending": {},
    "positions": {
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:100798584099877881480964967088876174708685154679032719020000015676749056307318": {
+     "category": "Sports",
+     "condition_id": "0xce762c93ded9903f46115fa0d445a8d843029d9963f3d5d20fef5e0b97b79f1c",
+     "cost": 9.770395701025892,
+     "event_slug": "cbb-miss-vtech-2026-12-01",
+     "fee": 0.22960429897410847,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-01 06:05",
+     "outcome": "Virginia Tech Hokies",
+     "shares": 18.434708869860174,
+     "title": "Ole Miss Rebels vs. Virginia Tech Hokies",
+     "token_id": "100798584099877881480964967088876174708685154679032719020000015676749056307318",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.51,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:101020728970760183948738679932037713351352724808597408525939772569484279921433": {
      "category": "Sports",
      "condition_id": "0xfdecc360e4394926a3f9c266f868feb0f9f9ebdaf7e63c4ed62cca4e7d9edad9",
@@ -1033,6 +1045,22 @@
      "token_id": "44211781130837875329210374969715737789982327381099822631880687316884950060730",
      "trader": "HomeRunHazard",
      "trader_price": 0.55000009,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:4499759070642298068677712716883455905328960639383575405521620921091603920047": {
+     "category": "Sports",
+     "condition_id": "0x3a6461d5dcebe29b7131a54a077e9a8eacc8a30a63697a70b81e3e8d01106c3a",
+     "cost": 9.784735812133073,
+     "event_slug": "nba-lac-phx-2026-12-01",
+     "fee": 0.2152641878669276,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-01 06:04",
+     "outcome": "Suns",
+     "shares": 17.4727425216662,
+     "title": "Spread: Suns (-5.5)",
+     "token_id": "4499759070642298068677712716883455905328960639383575405521620921091603920047",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.5500000001,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:4646834864060794112377216101611076115814831144813042597894785174373389539431": {
@@ -2224,8 +2252,8 @@
    "start_cash": 10000.0
   },
   "hrh_filtered": {
-   "cash": 9179.915321782946,
-   "fees": 22.201580317888414,
+   "cash": 9169.915321782946,
+   "fees": 22.416844505755343,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:101020728970760183948738679932037713351352724808597408525939772569484279921433": {
@@ -2834,6 +2862,22 @@
      "token_id": "43497106968787053549563730399797140889378466032049433823101766818337186565131",
      "trader": "HomeRunHazard",
      "trader_price": 0.52,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:4499759070642298068677712716883455905328960639383575405521620921091603920047": {
+     "category": "Sports",
+     "condition_id": "0x3a6461d5dcebe29b7131a54a077e9a8eacc8a30a63697a70b81e3e8d01106c3a",
+     "cost": 9.784735812133073,
+     "event_slug": "nba-lac-phx-2026-12-01",
+     "fee": 0.2152641878669276,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-01 06:04",
+     "outcome": "Suns",
+     "shares": 17.4727425216662,
+     "title": "Spread: Suns (-5.5)",
+     "token_id": "4499759070642298068677712716883455905328960639383575405521620921091603920047",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.5500000001,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:4646834864060794112377216101611076115814831144813042597894785174373389539431": {
@@ -3481,8 +3525,8 @@
    "start_cash": 10000.0
   },
   "hrh_filtered_scaled": {
-   "cash": 8793.350177923676,
-   "fees": 30.85623471921935,
+   "cash": 8778.350177923676,
+   "fees": 31.179131001019744,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:101020728970760183948738679932037713351352724808597408525939772569484279921433": {
@@ -4075,6 +4119,22 @@
      "token_id": "43497106968787053549563730399797140889378466032049433823101766818337186565131",
      "trader": "HomeRunHazard",
      "trader_price": 0.52,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:4499759070642298068677712716883455905328960639383575405521620921091603920047": {
+     "category": "Sports",
+     "condition_id": "0x3a6461d5dcebe29b7131a54a077e9a8eacc8a30a63697a70b81e3e8d01106c3a",
+     "cost": 14.677103718199609,
+     "event_slug": "nba-lac-phx-2026-12-01",
+     "fee": 0.32289628180039137,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-01 06:04",
+     "outcome": "Suns",
+     "shares": 26.209113782499298,
+     "title": "Spread: Suns (-5.5)",
+     "token_id": "4499759070642298068677712716883455905328960639383575405521620921091603920047",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.5500000001,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:4646834864060794112377216101611076115814831144813042597894785174373389539431": {
@@ -4722,28 +4782,9 @@
    "start_cash": 10000.0
   },
   "nonsports_limit": {
-   "cash": 9110.921477998498,
+   "cash": 9410.921477998498,
    "fees": 0.01906712354168833,
    "pending": {
-    "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:104818452489566025929560106847020232709650047441872600643891609961251455206582": {
-     "bid": 0.8,
-     "book": "nonsports_limit",
-     "budget": 100.0,
-     "category": "Finance",
-     "condition_id": "0x66724ca682bb4d0380d325127cce2294fd76ad95711ea2b1e4e7649fc9d4dd20",
-     "event_slug": "h200-average-rental-price-in-december-2026",
-     "market_slug": "h200-average-rental-price-in-december-2026-above-6pt00",
-     "outcome": "Yes",
-     "posted_ts": 1796103709,
-     "time_utc": "2026-12-01 05:41",
-     "title": "Will the average Ornn H200 rental price in December 2026 be above $6.00?",
-     "token_id": "104818452489566025929560106847020232709650047441872600643891609961251455206582",
-     "trade_ts": 1796103672,
-     "trader": "rainbowlilies",
-     "trader_price": 0.8,
-     "tx": "0x93ebe7bc32902d63d903201b6df350bfa27432f3d363021cea23c4bc018c5d3b",
-     "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
-    },
     "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:32985592980166216593633708229771368836076611693785099235329192265416500816716": {
      "bid": 0.16,
      "book": "nonsports_limit",
@@ -4761,44 +4802,6 @@
      "trader": "rainbowlilies",
      "trader_price": 0.16,
      "tx": "0x0ff9da8f3af8ca176f13f33b6f09b4222bf69230410474dfff8765b1ac363651",
-     "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
-    },
-    "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:41445733469751062000089842417000345103389521309584314972194289500735866965193": {
-     "bid": 0.42,
-     "book": "nonsports_limit",
-     "budget": 100.0,
-     "category": "Finance",
-     "condition_id": "0x28f53da84435e00edb8d574dcd998f7401ad0c88844ce2bfa24c388005396a6b",
-     "event_slug": "h100-average-rental-price-in-january-2027",
-     "market_slug": "h100-average-rental-price-in-january-2027-above-3pt10",
-     "outcome": "Yes",
-     "posted_ts": 1796103111,
-     "time_utc": "2026-12-01 05:27",
-     "title": "Will the average Ornn H100 rental price in January 2027 be above $3.10?",
-     "token_id": "41445733469751062000089842417000345103389521309584314972194289500735866965193",
-     "trade_ts": 1796102867,
-     "trader": "rainbowlilies",
-     "trader_price": 0.42,
-     "tx": "0x17ee441cc491dd3deaba593b7913fb575d1c1e3766ff1a0364404f65ed2fe1a5",
-     "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
-    },
-    "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:77874989287603079675127137981501130827173219616463894141552626555257662197425": {
-     "bid": 0.78,
-     "book": "nonsports_limit",
-     "budget": 100.0,
-     "category": "Finance",
-     "condition_id": "0x83ecdc2ce5a602322a3b569efe314dacf45c304016ce084741fea1aadefe9306",
-     "event_slug": "b200-average-rental-price-in-december-2026",
-     "market_slug": "b200-average-rental-price-in-december-2026-above-8pt60",
-     "outcome": "Yes",
-     "posted_ts": 1796103411,
-     "time_utc": "2026-12-01 05:33",
-     "title": "Will the average Ornn B200 rental price in December 2026 be above $8.60?",
-     "token_id": "77874989287603079675127137981501130827173219616463894141552626555257662197425",
-     "trade_ts": 1796103224,
-     "trader": "rainbowlilies",
-     "trader_price": 0.78,
-     "tx": "0x07ec79f657a77645080925d9ac4fce8405234ecd54c55915fa0ae45eab45cfd5",
      "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
     },
     "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:90967991537218254337791200511250876244121052365149234931227783019623245306605": {
@@ -5029,9 +5032,9 @@
   "consistent_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
   "consistent_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796092821,
   "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796093150,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796104895,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796104895,
-  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796104895,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796105148,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796105148,
+  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796105148,
   "nonsports_limit:0x000d257d2dc7616feaef4ae0f14600fdf50a758e": 1796077486,
   "nonsports_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "nonsports_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796077486,
@@ -5040,8 +5043,8 @@
   "nonsports_limit:0x0b0e1eb890038cc0f98d26d34842bbe4d1434826": 1796077486,
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796099016,
   "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796082521,
-  "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796104832,
-  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796104815,
+  "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796105136,
+  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796105109,
   "nonsports_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "nonsports_limit:0x2a97e8680fbed0ffcb4661cac73b066dd3e12ffb": 1796077486,
   "nonsports_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796077486,
@@ -5083,5 +5086,5 @@
   "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796093150,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796077486
  },
- "last_run_utc": "2026-12-01 06:01"
+ "last_run_utc": "2026-12-01 06:06"
 }
