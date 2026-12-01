@@ -44,28 +44,25 @@
   "consistent_limit": {
    "cash": 8965.345159475468,
    "fees": 3.101415002291789,
-   "pending": {
+   "pending": {},
+   "positions": {
     "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:10467024658371003462723242830958982049267128834024278439509372633902817131870": {
-     "bid": 0.38,
-     "book": "consistent_limit",
-     "budget": 100.0,
      "category": "Sports",
      "condition_id": "0x20ea89a883680052575528cbc5bf41cee2c97a145a676ef253bff090c6405555",
+     "cost": 99.99999999999999,
      "event_slug": "cs2-mglz-navi-2026-12-01",
-     "market_slug": "cs2-mglz-navi-2026-12-01-game1",
+     "fee": 0.0,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-01 11:16",
      "outcome": "TheMongolz",
-     "posted_ts": 1796123757,
-     "time_utc": "2026-12-01 11:15",
+     "shares": 263.1578947368421,
      "title": "Counter-Strike: TheMongolz vs Natus Vincere - Map 1 Winner",
      "token_id": "10467024658371003462723242830958982049267128834024278439509372633902817131870",
-     "trade_ts": 1796123739,
      "trader": "fantasy7788",
      "trader_price": 0.38,
-     "tx": "0xf9dcb8da90a8222aafe669570faac80dc0306369d43b2a2575f5f1ebdbd47d3d",
      "wallet": "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e"
     }
    },
-   "positions": {},
    "realized_pnl": -934.654840524531,
    "start_cash": 10000.0
   },
@@ -6657,9 +6654,29 @@
    "start_cash": 10000.0
   },
   "nonsports_limit": {
-   "cash": 9467.451979958842,
+   "cash": 9367.451979958842,
    "fees": 0.03603484138089984,
-   "pending": {},
+   "pending": {
+    "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:18492906098826275257265708139653302186193514680315105584504884174064446472383": {
+     "bid": 0.72,
+     "book": "nonsports_limit",
+     "budget": 100.0,
+     "category": "Finance",
+     "condition_id": "0xe992414a41f83529a51bab7cc7c176858cb33440775671ad6e522f6c5d9ce9a6",
+     "event_slug": "h100-average-rental-price-in-december-2026",
+     "market_slug": "h100-average-rental-price-in-december-2026-above-2pt90",
+     "outcome": "Yes",
+     "posted_ts": 1796124363,
+     "time_utc": "2026-12-01 11:21",
+     "title": "Will the average Ornn H100 rental price in December 2026 be above $2.90?",
+     "token_id": "18492906098826275257265708139653302186193514680315105584504884174064446472383",
+     "trade_ts": 1796124111,
+     "trader": "rainbowlilies",
+     "trader_price": 0.72,
+     "tx": "0x50d50bd66b96d8eb9b6b9fc113a7a1b21cd77c847ec49a051ef2d08bf9db7520",
+     "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
+    }
+   },
    "positions": {
     "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:101306277665866663774654718553332599830617871875632344662624602300639143501959": {
      "category": "Finance",
@@ -6884,19 +6901,19 @@
   "consistent_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
   "consistent_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796122061,
   "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796093150,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796124014,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796124014,
-  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796124014,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796124345,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796124345,
+  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796124345,
   "nonsports_limit:0x000d257d2dc7616feaef4ae0f14600fdf50a758e": 1796077486,
   "nonsports_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "nonsports_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796077486,
   "nonsports_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796123739,
-  "nonsports_limit:0x052f4191cd324a348835a846d34df5b0061e53fb": 1796124035,
+  "nonsports_limit:0x052f4191cd324a348835a846d34df5b0061e53fb": 1796124240,
   "nonsports_limit:0x0b0e1eb890038cc0f98d26d34842bbe4d1434826": 1796077486,
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796099016,
   "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796082521,
   "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796123639,
-  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796123877,
+  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796124356,
   "nonsports_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "nonsports_limit:0x2a97e8680fbed0ffcb4661cac73b066dd3e12ffb": 1796121578,
   "nonsports_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796077486,
@@ -6915,7 +6932,7 @@
   "nonsports_limit:0x906fd5683ec51f215164f55b06bbee2b0f1288b4": 1796077486,
   "nonsports_limit:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "nonsports_limit:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796077486,
-  "nonsports_limit:0x94e4c271a84d72f9efc8326606cee80b6e7c87e0": 1796121404,
+  "nonsports_limit:0x94e4c271a84d72f9efc8326606cee80b6e7c87e0": 1796124351,
   "nonsports_limit:0x99aa00fde98f1ee632a3a60c7d13cf0d14716c5a": 1796111277,
   "nonsports_limit:0xa080dadd87036ad01dbf5e9c254b0c3dbdba234f": 1796087561,
   "nonsports_limit:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796077486,
@@ -6929,7 +6946,7 @@
   "nonsports_limit:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796123586,
   "nonsports_limit:0xd1049158a102840ce595efc6ab683a0cb6fbacef": 1796122733,
   "nonsports_limit:0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2": 1796122572,
-  "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796123628,
+  "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796124144,
   "nonsports_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
   "nonsports_limit:0xe5b70fd855af9258d9463992e4f1ed7987905ee3": 1796095985,
   "nonsports_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796122061,
@@ -6938,5 +6955,5 @@
   "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796093150,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796077486
  },
- "last_run_utc": "2026-12-01 11:21"
+ "last_run_utc": "2026-12-01 11:26"
 }
