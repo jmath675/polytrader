@@ -1,8 +1,8 @@
 {
  "books": {
   "consistent": {
-   "cash": 8949.430405264582,
-   "fees": 147.7118364580985,
+   "cash": 8849.430405264582,
+   "fees": 150.0078794478396,
    "pending": {},
    "positions": {
     "0x2b344112f63e69a2e411b0cb7f200cbc0051176e:1878320436742358191093117248923731144462843926593924611373457201680317474127": {
@@ -19,6 +19,22 @@
      "token_id": "1878320436742358191093117248923731144462843926593924611373457201680317474127",
      "trader": "MAGATheeStallion",
      "trader_price": 0.42,
+     "wallet": "0x2b344112f63e69a2e411b0cb7f200cbc0051176e"
+    },
+    "0x2b344112f63e69a2e411b0cb7f200cbc0051176e:50005345995962121024410688717578335240251404096467573994327096737108060823874": {
+     "category": "Sports",
+     "condition_id": "0x6b3901bd20e4d37632b38a70cec920f7315843c8b323dd829fa2e9570924e6a1",
+     "cost": 97.70395701025892,
+     "event_slug": "nfl-gb-no-2026-12-06",
+     "fee": 2.2960429897410846,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-01 20:37",
+     "outcome": "Saints",
+     "shares": 184.34708869860174,
+     "title": "Spread: Packers (-7.5)",
+     "token_id": "50005345995962121024410688717578335240251404096467573994327096737108060823874",
+     "trader": "MAGATheeStallion",
+     "trader_price": 0.5239773521,
      "wallet": "0x2b344112f63e69a2e411b0cb7f200cbc0051176e"
     },
     "0xb320a88b354b77e5d6e26580b82105c976141acb:56014048241864676915717843778511257880795879670945489929514628680553060343796": {
@@ -74,9 +90,29 @@
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 9329.443016971294,
+   "cash": 9229.443016971294,
    "fees": 7.02453716206103,
-   "pending": {},
+   "pending": {
+    "0x2b344112f63e69a2e411b0cb7f200cbc0051176e:50005345995962121024410688717578335240251404096467573994327096737108060823874": {
+     "bid": 0.5239773521,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0x6b3901bd20e4d37632b38a70cec920f7315843c8b323dd829fa2e9570924e6a1",
+     "event_slug": "nfl-gb-no-2026-12-06",
+     "market_slug": "nfl-gb-no-2026-12-06-spread-away-7pt5",
+     "outcome": "Saints",
+     "posted_ts": 1796157532,
+     "time_utc": "2026-12-01 20:37",
+     "title": "Spread: Packers (-7.5)",
+     "token_id": "50005345995962121024410688717578335240251404096467573994327096737108060823874",
+     "trade_ts": 1796157442,
+     "trader": "MAGATheeStallion",
+     "trader_price": 0.5239773521,
+     "tx": "0x01c67e3daea88247e6dfd625ffb88dbb8267d2411d964cc95f5eb3c13462829f",
+     "wallet": "0x2b344112f63e69a2e411b0cb7f200cbc0051176e"
+    }
+   },
    "positions": {
     "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:74485199971804314990293655206893687733821087522046970152337408210371392683530": {
      "category": "Sports",
@@ -12831,7 +12867,7 @@
    "start_cash": 10000.0
   },
   "nonsports_limit": {
-   "cash": 8330.265326021505,
+   "cash": 8421.869027688505,
    "fees": 0.16548262123921154,
    "pending": {
     "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:55286506346784085254887922593150576307369363704374617618493466586073106349577": {
@@ -12852,25 +12888,6 @@
      "trader_price": 0.19,
      "tx": "0xcfd85fe35442669c0cd5f5cb987ebc4b3ca55c187d7dbce76b9bde448bd2e101",
      "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
-    },
-    "0xa30e451354cb41cfd46689a065defed989ea49d5:28161183422242370392388296744035422249088647252796713903067039294971789722479": {
-     "bid": 0.8396298333,
-     "book": "nonsports_limit",
-     "budget": 100.0,
-     "category": "Culture",
-     "condition_id": "0xc4b07998e8f9bf6b95f079d6dc0529f3c6f59698d4e168817ad5f99304de6c57",
-     "event_slug": "highest-grossing-movie-in-2026",
-     "market_slug": "will-spider-man-brand-new-day-be-the-top-grossing-movie-of-2026",
-     "outcome": "Yes",
-     "posted_ts": 1796157426,
-     "time_utc": "2026-12-01 20:35",
-     "title": "Will Spider-Man: Brand New Day be the top grossing movie of 2026?",
-     "token_id": "28161183422242370392388296744035422249088647252796713903067039294971789722479",
-     "trade_ts": 1796157316,
-     "trader": "SAPolitcsSeer",
-     "trader_price": 0.8396298333,
-     "tx": "0x1a9f573a586da9ea2873fb0bd40c4a474040c911d904d62f90c21f72780969f5",
-     "wallet": "0xa30e451354cb41cfd46689a065defed989ea49d5"
     }
    },
    "positions": {
@@ -13210,6 +13227,22 @@
      "trader_price": 0.7330000003,
      "wallet": "0x6bab66c4bb24c96ed14dcca0f0979b38a6830fe5"
     },
+    "0xa30e451354cb41cfd46689a065defed989ea49d5:28161183422242370392388296744035422249088647252796713903067039294971789722479": {
+     "category": "Culture",
+     "condition_id": "0xc4b07998e8f9bf6b95f079d6dc0529f3c6f59698d4e168817ad5f99304de6c57",
+     "cost": 8.396298332999999,
+     "event_slug": "highest-grossing-movie-in-2026",
+     "fee": 0.0,
+     "fee_rate": 0.01,
+     "opened_utc": "2026-12-01 20:37",
+     "outcome": "Yes",
+     "shares": 10.0,
+     "title": "Will Spider-Man: Brand New Day be the top grossing movie of 2026?",
+     "token_id": "28161183422242370392388296744035422249088647252796713903067039294971789722479",
+     "trader": "SAPolitcsSeer",
+     "trader_price": 0.8396298333,
+     "wallet": "0xa30e451354cb41cfd46689a065defed989ea49d5"
+    },
     "0xd1049158a102840ce595efc6ab683a0cb6fbacef:115462087336983275104521488923966022755348986822352694745153736621832003960847": {
      "category": "Crypto",
      "condition_id": "0x752fa61c93f16c4b15e85b0bd438d9c684176b0ea7b319a84c8aca34616e8a8c",
@@ -13286,7 +13319,7 @@
   "consistent:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796128066,
   "consistent:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796082521,
   "consistent:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
-  "consistent:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796147231,
+  "consistent:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796157442,
   "consistent:0x2b3d1e9bdf941d435dc91a8b974b86f7064c8db7": 1796077486,
   "consistent:0x40c5a949d84bbe1eecef2fb74a6d53c9a05f1c18": 1796077486,
   "consistent:0x44b637282c62c62eb96f79ab8952b9bb0c63672a": 1796084010,
@@ -13306,7 +13339,7 @@
   "consistent_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796128066,
   "consistent_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796082521,
   "consistent_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
-  "consistent_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796147231,
+  "consistent_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796157442,
   "consistent_limit:0x2b3d1e9bdf941d435dc91a8b974b86f7064c8db7": 1796077486,
   "consistent_limit:0x40c5a949d84bbe1eecef2fb74a6d53c9a05f1c18": 1796077486,
   "consistent_limit:0x44b637282c62c62eb96f79ab8952b9bb0c63672a": 1796084010,
@@ -13321,11 +13354,11 @@
   "consistent_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
   "consistent_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796155301,
   "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796157151,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796157278,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796157278,
-  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796157278,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796157482,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796157482,
+  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796157482,
   "millionaires:0x44c1dfe43260c94ed4f1d00de2e1f80fb113ebc1": 1796151890,
-  "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796157278,
+  "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796157482,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796157356,
   "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
@@ -13355,7 +13388,7 @@
   "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796157320,
   "nonsports_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "nonsports_limit:0x2a97e8680fbed0ffcb4661cac73b066dd3e12ffb": 1796134816,
-  "nonsports_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796147231,
+  "nonsports_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796157442,
   "nonsports_limit:0x2b3d1e9bdf941d435dc91a8b974b86f7064c8db7": 1796077486,
   "nonsports_limit:0x3e03eaee9fa9d188e2a15e8bfd9c34b95e44b571": 1796077486,
   "nonsports_limit:0x40c5a949d84bbe1eecef2fb74a6d53c9a05f1c18": 1796077486,
@@ -13384,8 +13417,8 @@
   "nonsports_limit:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796113185,
   "nonsports_limit:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796154968,
   "nonsports_limit:0xd1049158a102840ce595efc6ab683a0cb6fbacef": 1796154230,
-  "nonsports_limit:0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2": 1796157260,
-  "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796157397,
+  "nonsports_limit:0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2": 1796157484,
+  "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796157499,
   "nonsports_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
   "nonsports_limit:0xe5b70fd855af9258d9463992e4f1ed7987905ee3": 1796095985,
   "nonsports_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796155301,
@@ -13394,5 +13427,5 @@
   "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796157151,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796077486
  },
- "last_run_utc": "2026-12-01 20:37"
+ "last_run_utc": "2026-12-01 20:39"
 }
