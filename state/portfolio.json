@@ -1,8 +1,8 @@
 {
  "books": {
   "consistent": {
-   "cash": 9047.421357856569,
-   "fees": 98.37892546632735,
+   "cash": 8847.421357856569,
+   "fees": 103.12151016896873,
    "pending": {},
    "positions": {
     "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:17499884782842090652916775404822922849497927764453750047264101415584759561603": {
@@ -19,6 +19,38 @@
      "token_id": "17499884782842090652916775404822922849497927764453750047264101415584759561603",
      "trader": "fantasy7788",
      "trader_price": 0.38,
+     "wallet": "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e"
+    },
+    "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:47748919498813629851510087904158498664783869730969350862529096127427853296999": {
+     "category": "Sports",
+     "condition_id": "0x4e6ead9679782dd113a909663b581c6866e45aa2d2a9473d46505813167f4582",
+     "cost": 98.03921568627452,
+     "event_slug": "cs2-100t-fly-2026-12-01",
+     "fee": 1.9607843137254903,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-01 08:10",
+     "outcome": "FlyQuest",
+     "shares": 163.39869281045753,
+     "title": "Map Handicap: 100T (-1.5) vs FlyQuest (+1.5)",
+     "token_id": "47748919498813629851510087904158498664783869730969350862529096127427853296999",
+     "trader": "fantasy7788",
+     "trader_price": 0.6098974519,
+     "wallet": "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e"
+    },
+    "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:74742776930246843994036625970128221082392597793668507754246614692755700557585": {
+     "category": "Sports",
+     "condition_id": "0x20f81d575bea4eb07972ca04a7a5a7d1192a3b09ee626d690880a4e96f536570",
+     "cost": 97.2181996110841,
+     "event_slug": "cs2-100t-fly-2026-12-01",
+     "fee": 2.7818003889158973,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-01 08:11",
+     "outcome": "FlyQuest",
+     "shares": 227.31604560717236,
+     "title": "Counter-Strike: 100 Thieves vs FlyQuest - Map 1 Winner",
+     "token_id": "74742776930246843994036625970128221082392597793668507754246614692755700557585",
+     "trader": "fantasy7788",
+     "trader_price": 0.42,
      "wallet": "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e"
     },
     "0xb320a88b354b77e5d6e26580b82105c976141acb:17499884782842090652916775404822922849497927764453750047264101415584759561603": {
@@ -74,9 +106,48 @@
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 9202.692903636826,
+   "cash": 9002.692903636826,
    "fees": 1.393851672087784,
-   "pending": {},
+   "pending": {
+    "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:47748919498813629851510087904158498664783869730969350862529096127427853296999": {
+     "bid": 0.6098974519,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0x4e6ead9679782dd113a909663b581c6866e45aa2d2a9473d46505813167f4582",
+     "event_slug": "cs2-100t-fly-2026-12-01",
+     "market_slug": "cs2-100t-fly-2026-12-01-map-handicap-away-1pt5",
+     "outcome": "FlyQuest",
+     "posted_ts": 1796112727,
+     "time_utc": "2026-12-01 08:10",
+     "title": "Map Handicap: 100T (-1.5) vs FlyQuest (+1.5)",
+     "token_id": "47748919498813629851510087904158498664783869730969350862529096127427853296999",
+     "trade_ts": 1796112659,
+     "trader": "fantasy7788",
+     "trader_price": 0.6098974519,
+     "tx": "0x065f87fa256c6d262c77fbc1515ad7e0bc1dda8840723fae43b6540f9b449a16",
+     "wallet": "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e"
+    },
+    "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:74742776930246843994036625970128221082392597793668507754246614692755700557585": {
+     "bid": 0.42,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0x20f81d575bea4eb07972ca04a7a5a7d1192a3b09ee626d690880a4e96f536570",
+     "event_slug": "cs2-100t-fly-2026-12-01",
+     "market_slug": "cs2-100t-fly-2026-12-01-game1",
+     "outcome": "FlyQuest",
+     "posted_ts": 1796112727,
+     "time_utc": "2026-12-01 08:11",
+     "title": "Counter-Strike: 100 Thieves vs FlyQuest - Map 1 Winner",
+     "token_id": "74742776930246843994036625970128221082392597793668507754246614692755700557585",
+     "trade_ts": 1796112678,
+     "trader": "fantasy7788",
+     "trader_price": 0.42,
+     "tx": "0x628827bcc8a6c852a98d7904f0fae2c1a734f7ab52ff8fc1b9944a853d2f5e41",
+     "wallet": "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e"
+    }
+   },
    "positions": {
     "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:17499884782842090652916775404822922849497927764453750047264101415584759561603": {
      "category": "Sports",
@@ -5710,7 +5781,7 @@
    "start_cash": 10000.0
   },
   "nonsports_limit": {
-   "cash": 9410.921477998498,
+   "cash": 9310.921477998498,
    "fees": 0.01906712354168833,
    "pending": {
     "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:21992315940041049862637191770363874735783925408545131962691361358735504082866": {
@@ -5750,6 +5821,25 @@
      "trader_price": 0.5,
      "tx": "0x00f331de4d507fd91e01f1363274b85ce782b170b4ffe2bd308abb634debbf34",
      "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
+    },
+    "0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2:12158180184189429812531457342591452610883474686342531973728413744093391328224": {
+     "bid": 0.15,
+     "book": "nonsports_limit",
+     "budget": 100.0,
+     "category": "Tech",
+     "condition_id": "0x94f240d042917cabd55f0bcbcac7d4d2accd4436773bf91596f76572cac643cb",
+     "event_slug": "which-company-has-best-ai-model-end-of-2026",
+     "market_slug": "will-google-have-the-best-ai-model-at-the-end-of-december-2026",
+     "outcome": "No",
+     "posted_ts": 1796112733,
+     "time_utc": "2026-12-01 08:11",
+     "title": "Will Google have the best AI model at the end of December 2026?",
+     "token_id": "12158180184189429812531457342591452610883474686342531973728413744093391328224",
+     "trade_ts": 1796112704,
+     "trader": "0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2",
+     "trader_price": 0.15,
+     "tx": "0xb68559802bd480916661e83c2d331557a9970ab0659fee245cd7b6bf00b13c3c",
+     "wallet": "0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2"
     }
    },
    "positions": {
@@ -5922,7 +6012,7 @@
  "cursor": {
   "consistent:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "consistent:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796077486,
-  "consistent:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796107862,
+  "consistent:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796112678,
   "consistent:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796082521,
   "consistent:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "consistent:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796077486,
@@ -5942,7 +6032,7 @@
   "consistent:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796093150,
   "consistent_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "consistent_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796077486,
-  "consistent_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796107862,
+  "consistent_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796112678,
   "consistent_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796082521,
   "consistent_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "consistent_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796077486,
@@ -5960,18 +6050,18 @@
   "consistent_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
   "consistent_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796111909,
   "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796093150,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796112383,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796112383,
-  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796112383,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796112653,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796112653,
+  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796112653,
   "nonsports_limit:0x000d257d2dc7616feaef4ae0f14600fdf50a758e": 1796077486,
   "nonsports_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "nonsports_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796077486,
-  "nonsports_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796107862,
+  "nonsports_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796112678,
   "nonsports_limit:0x052f4191cd324a348835a846d34df5b0061e53fb": 1796109917,
   "nonsports_limit:0x0b0e1eb890038cc0f98d26d34842bbe4d1434826": 1796077486,
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796099016,
   "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796082521,
-  "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796112410,
+  "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796112654,
   "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796112096,
   "nonsports_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "nonsports_limit:0x2a97e8680fbed0ffcb4661cac73b066dd3e12ffb": 1796110344,
@@ -5991,7 +6081,7 @@
   "nonsports_limit:0x906fd5683ec51f215164f55b06bbee2b0f1288b4": 1796077486,
   "nonsports_limit:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "nonsports_limit:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796077486,
-  "nonsports_limit:0x94e4c271a84d72f9efc8326606cee80b6e7c87e0": 1796112389,
+  "nonsports_limit:0x94e4c271a84d72f9efc8326606cee80b6e7c87e0": 1796112456,
   "nonsports_limit:0x99aa00fde98f1ee632a3a60c7d13cf0d14716c5a": 1796111277,
   "nonsports_limit:0xa080dadd87036ad01dbf5e9c254b0c3dbdba234f": 1796087561,
   "nonsports_limit:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796077486,
@@ -6004,15 +6094,15 @@
   "nonsports_limit:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796104578,
   "nonsports_limit:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796109005,
   "nonsports_limit:0xd1049158a102840ce595efc6ab683a0cb6fbacef": 1796112327,
-  "nonsports_limit:0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2": 1796105979,
+  "nonsports_limit:0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2": 1796112704,
   "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796111694,
   "nonsports_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
   "nonsports_limit:0xe5b70fd855af9258d9463992e4f1ed7987905ee3": 1796095985,
   "nonsports_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796111909,
   "nonsports_limit:0xe899b5ea69afb161da7a35597b6fe70398860899": 1796112200,
-  "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796112261,
+  "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796112660,
   "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796093150,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796077486
  },
- "last_run_utc": "2026-12-01 08:07"
+ "last_run_utc": "2026-12-01 08:12"
 }
