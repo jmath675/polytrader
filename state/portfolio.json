@@ -60,27 +60,7 @@
   "consistent_limit": {
    "cash": 9302.692903636826,
    "fees": 1.393851672087784,
-   "pending": {
-    "0xb320a88b354b77e5d6e26580b82105c976141acb:70878455243273905470880148918424428961848441243536788481753654667565126611788": {
-     "bid": 0.3756942248,
-     "book": "consistent_limit",
-     "budget": 100.0,
-     "category": "Sports",
-     "condition_id": "0x40bcd3d26a4f4227cc41c0a5e0eef8ec2d98109f3b6f97f366e70488453dcedd",
-     "event_slug": "cs2-nemi1-mibr-2026-12-01",
-     "market_slug": "cs2-nemi1-mibr-2026-12-01",
-     "outcome": "MIBR",
-     "posted_ts": 1796109249,
-     "time_utc": "2026-12-01 07:13",
-     "title": "Counter-Strike: Nemiga vs MIBR (BO3) - PGL Major Singapore Stage 2",
-     "token_id": "70878455243273905470880148918424428961848441243536788481753654667565126611788",
-     "trade_ts": 1796109215,
-     "trader": "arhamgod",
-     "trader_price": 0.3756942248,
-     "tx": "0x7d67ed7f0e8ab1a5f693cbb4efb5dfc86799e08363c4955b110e6023e1189c38",
-     "wallet": "0xb320a88b354b77e5d6e26580b82105c976141acb"
-    }
-   },
+   "pending": {},
    "positions": {
     "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:17499884782842090652916775404822922849497927764453750047264101415584759561603": {
      "category": "Sports",
@@ -97,6 +77,22 @@
      "trader": "fantasy7788",
      "trader_price": 0.38,
      "wallet": "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e"
+    },
+    "0xb320a88b354b77e5d6e26580b82105c976141acb:70878455243273905470880148918424428961848441243536788481753654667565126611788": {
+     "category": "Sports",
+     "condition_id": "0x40bcd3d26a4f4227cc41c0a5e0eef8ec2d98109f3b6f97f366e70488453dcedd",
+     "cost": 100.0,
+     "event_slug": "cs2-nemi1-mibr-2026-12-01",
+     "fee": 0.0,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-01 07:20",
+     "outcome": "MIBR",
+     "shares": 266.1739079253475,
+     "title": "Counter-Strike: Nemiga vs MIBR (BO3) - PGL Major Singapore Stage 2",
+     "token_id": "70878455243273905470880148918424428961848441243536788481753654667565126611788",
+     "trader": "arhamgod",
+     "trader_price": 0.3756942248,
+     "wallet": "0xb320a88b354b77e5d6e26580b82105c976141acb"
     },
     "0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8:70878455243273905470880148918424428961848441243536788481753654667565126611788": {
      "category": "Sports",
@@ -5628,14 +5624,14 @@
   "consistent_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
   "consistent_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796092821,
   "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796093150,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796109630,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796109630,
-  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796109630,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796109957,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796109957,
+  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796109957,
   "nonsports_limit:0x000d257d2dc7616feaef4ae0f14600fdf50a758e": 1796077486,
   "nonsports_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "nonsports_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796077486,
   "nonsports_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796107862,
-  "nonsports_limit:0x052f4191cd324a348835a846d34df5b0061e53fb": 1796109819,
+  "nonsports_limit:0x052f4191cd324a348835a846d34df5b0061e53fb": 1796109917,
   "nonsports_limit:0x0b0e1eb890038cc0f98d26d34842bbe4d1434826": 1796077486,
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796099016,
   "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796082521,
@@ -5673,7 +5669,7 @@
   "nonsports_limit:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796109005,
   "nonsports_limit:0xd1049158a102840ce595efc6ab683a0cb6fbacef": 1796104740,
   "nonsports_limit:0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2": 1796105979,
-  "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796109186,
+  "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796110020,
   "nonsports_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
   "nonsports_limit:0xe5b70fd855af9258d9463992e4f1ed7987905ee3": 1796095985,
   "nonsports_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796092821,
@@ -5682,5 +5678,5 @@
   "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796093150,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796077486
  },
- "last_run_utc": "2026-12-01 07:23"
+ "last_run_utc": "2026-12-01 07:28"
 }
