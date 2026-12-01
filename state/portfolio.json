@@ -6814,7 +6814,7 @@
    "start_cash": 10000.0
   },
   "nonsports_limit": {
-   "cash": 9009.281979958841,
+   "cash": 8909.281979958841,
    "fees": 0.03603484138089984,
    "pending": {
     "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:18492906098826275257265708139653302186193514680315105584504884174064446472383": {
@@ -6836,6 +6836,25 @@
      "tx": "0x50d50bd66b96d8eb9b6b9fc113a7a1b21cd77c847ec49a051ef2d08bf9db7520",
      "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
     },
+    "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:42117052873294625637163261291966540537790549095919705670727190948256612770336": {
+     "bid": 0.5,
+     "book": "nonsports_limit",
+     "budget": 100.0,
+     "category": "Finance",
+     "condition_id": "0x037e860a7da63185b58c428f7ee30a4bf6a6d76578753e771d4dfb76e5b80320",
+     "event_slug": "b200-average-rental-price-in-march-2027",
+     "market_slug": "b200-average-rental-price-in-march-2027-above-9pt00",
+     "outcome": "Yes",
+     "posted_ts": 1796126142,
+     "time_utc": "2026-12-01 11:54",
+     "title": "Will the average Ornn B200 rental price in March 2027 be above $9.00?",
+     "token_id": "42117052873294625637163261291966540537790549095919705670727190948256612770336",
+     "trade_ts": 1796126080,
+     "trader": "rainbowlilies",
+     "trader_price": 0.5,
+     "tx": "0x5c4de0411e05c729217a54dc726d1011287c0fe04d4424183f5f4442f92df128",
+     "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
+    },
     "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:43884571528711451651872669238593090167663474027028637245302597397554664274219": {
      "bid": 0.17,
      "book": "nonsports_limit",
@@ -6853,25 +6872,6 @@
      "trader": "rainbowlilies",
      "trader_price": 0.17,
      "tx": "0x58ba258063954d5a2d9380579666a95f618d79343971c5629fa9635a068951e8",
-     "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
-    },
-    "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:66267245770464149085791972403237599859116013689939243879264057703507671827524": {
-     "bid": 0.43,
-     "book": "nonsports_limit",
-     "budget": 100.0,
-     "category": "Finance",
-     "condition_id": "0x6ce760db5cf57e8f1e9ce68bdc214370b9284b07b978e0fb8d892908d7b393da",
-     "event_slug": "b200-average-rental-price-in-march-2027",
-     "market_slug": "b200-average-rental-price-in-march-2027-above-9pt50",
-     "outcome": "Yes",
-     "posted_ts": 1796125839,
-     "time_utc": "2026-12-01 11:47",
-     "title": "Will the average Ornn B200 rental price in March 2027 be above $9.50?",
-     "token_id": "66267245770464149085791972403237599859116013689939243879264057703507671827524",
-     "trade_ts": 1796125626,
-     "trader": "rainbowlilies",
-     "trader_price": 0.43,
-     "tx": "0xe6a71aab2cbeabdbf5643f5747fabb7a4ef6768eea7b348c302e332c93880c3b",
      "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
     },
     "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:80285571912344104121392889730082724175391627266561997629836183123951221095466": {
@@ -6941,6 +6941,22 @@
      "token_id": "62018923934476877052502644969242138775356258840546621987364180601810585179530",
      "trader": "rainbowlilies",
      "trader_price": 0.39,
+     "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
+    },
+    "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:66267245770464149085791972403237599859116013689939243879264057703507671827524": {
+     "category": "Finance",
+     "condition_id": "0x6ce760db5cf57e8f1e9ce68bdc214370b9284b07b978e0fb8d892908d7b393da",
+     "cost": 100.0,
+     "event_slug": "b200-average-rental-price-in-march-2027",
+     "fee": 0.0,
+     "fee_rate": 0.0,
+     "opened_utc": "2026-12-01 11:50",
+     "outcome": "Yes",
+     "shares": 232.55813953488374,
+     "title": "Will the average Ornn B200 rental price in March 2027 be above $9.50?",
+     "token_id": "66267245770464149085791972403237599859116013689939243879264057703507671827524",
+     "trader": "rainbowlilies",
+     "trader_price": 0.43,
      "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
     },
     "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:79922920239939082786431935856133240719611208053861441598487243968852970704995": {
@@ -7141,12 +7157,12 @@
   "nonsports_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "nonsports_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796077486,
   "nonsports_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796123739,
-  "nonsports_limit:0x052f4191cd324a348835a846d34df5b0061e53fb": 1796125812,
+  "nonsports_limit:0x052f4191cd324a348835a846d34df5b0061e53fb": 1796126074,
   "nonsports_limit:0x0b0e1eb890038cc0f98d26d34842bbe4d1434826": 1796077486,
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796099016,
   "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796082521,
   "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796123639,
-  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796125626,
+  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796126080,
   "nonsports_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "nonsports_limit:0x2a97e8680fbed0ffcb4661cac73b066dd3e12ffb": 1796124890,
   "nonsports_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796077486,
@@ -7165,7 +7181,7 @@
   "nonsports_limit:0x906fd5683ec51f215164f55b06bbee2b0f1288b4": 1796077486,
   "nonsports_limit:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "nonsports_limit:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796077486,
-  "nonsports_limit:0x94e4c271a84d72f9efc8326606cee80b6e7c87e0": 1796125752,
+  "nonsports_limit:0x94e4c271a84d72f9efc8326606cee80b6e7c87e0": 1796126102,
   "nonsports_limit:0x99aa00fde98f1ee632a3a60c7d13cf0d14716c5a": 1796111277,
   "nonsports_limit:0xa080dadd87036ad01dbf5e9c254b0c3dbdba234f": 1796087561,
   "nonsports_limit:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796124593,
@@ -7173,13 +7189,13 @@
   "nonsports_limit:0xb1ca909e848cc24ec4e220ce1c453bc290c51705": 1796077486,
   "nonsports_limit:0xb320a88b354b77e5d6e26580b82105c976141acb": 1796113755,
   "nonsports_limit:0xb4f2310271b208f35b543bde10522db44cf67851": 1796077486,
-  "nonsports_limit:0xb5d19b53c973be1097119c9ddc48fcb18fff6e35": 1796125430,
+  "nonsports_limit:0xb5d19b53c973be1097119c9ddc48fcb18fff6e35": 1796125891,
   "nonsports_limit:0xb74e920c94f3d41843c5da4090b3d6155d5f62fd": 1796102202,
   "nonsports_limit:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796113185,
-  "nonsports_limit:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796123586,
+  "nonsports_limit:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796125833,
   "nonsports_limit:0xd1049158a102840ce595efc6ab683a0cb6fbacef": 1796122733,
   "nonsports_limit:0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2": 1796125179,
-  "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796125797,
+  "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796125987,
   "nonsports_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
   "nonsports_limit:0xe5b70fd855af9258d9463992e4f1ed7987905ee3": 1796095985,
   "nonsports_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796122061,
@@ -7188,5 +7204,5 @@
   "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796093150,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796077486
  },
- "last_run_utc": "2026-12-01 11:50"
+ "last_run_utc": "2026-12-01 11:55"
 }
