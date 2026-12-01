@@ -1,8 +1,8 @@
 {
  "books": {
   "consistent": {
-   "cash": 8647.421357856569,
-   "fees": 109.7913990041548,
+   "cash": 8547.421357856569,
+   "fees": 113.31286547786439,
    "pending": {},
    "positions": {
     "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:47748919498813629851510087904158498664783869730969350862529096127427853296999": {
@@ -53,6 +53,22 @@
      "trader_price": 0.31,
      "wallet": "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e"
     },
+    "0xb320a88b354b77e5d6e26580b82105c976141acb:56014048241864676915717843778511257880795879670945489929514628680553060343796": {
+     "category": "Sports",
+     "condition_id": "0x2f71da782c02286a1d9d1497b07b5cd912f00cbb1feb3cc9f5ce58b1c8e36e30",
+     "cost": 96.4785335262904,
+     "event_slug": "nba-nyk-chi-2026-12-01",
+     "fee": 3.5214664737096,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-01 08:23",
+     "outcome": "Bulls",
+     "shares": 357.3279019492237,
+     "title": "Knicks vs. Bulls",
+     "token_id": "56014048241864676915717843778511257880795879670945489929514628680553060343796",
+     "trader": "arhamgod",
+     "trader_price": 0.26,
+     "wallet": "0xb320a88b354b77e5d6e26580b82105c976141acb"
+    },
     "0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8:93562595191906300224778693118867902113438191170256818562361693153137754120823": {
      "category": "Sports",
      "condition_id": "0x875a921625fc6b1850bc6c084251048ef4ee5a5ff825172315f372b2111ab58a",
@@ -74,27 +90,27 @@
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 8878.12420087619,
+   "cash": 8778.12420087619,
    "fees": 1.393851672087784,
    "pending": {
-    "0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8:93562595191906300224778693118867902113438191170256818562361693153137754120823": {
-     "bid": 0.31,
+    "0xb320a88b354b77e5d6e26580b82105c976141acb:56014048241864676915717843778511257880795879670945489929514628680553060343796": {
+     "bid": 0.26,
      "book": "consistent_limit",
      "budget": 100.0,
      "category": "Sports",
-     "condition_id": "0x875a921625fc6b1850bc6c084251048ef4ee5a5ff825172315f372b2111ab58a",
-     "event_slug": "cs2-100t-fly-2026-12-01",
-     "market_slug": "cs2-100t-fly-2026-12-01",
-     "outcome": "FlyQuest",
-     "posted_ts": 1796113300,
-     "time_utc": "2026-12-01 08:19",
-     "title": "Counter-Strike: 100 Thieves vs FlyQuest (BO3) - PGL Major Singapore Stage 2",
-     "token_id": "93562595191906300224778693118867902113438191170256818562361693153137754120823",
-     "trade_ts": 1796113185,
-     "trader": "double6",
-     "trader_price": 0.31,
-     "tx": "0x2ab66700b236ecb71e7702a114e1ad75d54a40856e7ba9c6cbb03b767dd559f3",
-     "wallet": "0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8"
+     "condition_id": "0x2f71da782c02286a1d9d1497b07b5cd912f00cbb1feb3cc9f5ce58b1c8e36e30",
+     "event_slug": "nba-nyk-chi-2026-12-01",
+     "market_slug": "nba-nyk-chi-2026-12-01",
+     "outcome": "Bulls",
+     "posted_ts": 1796113590,
+     "time_utc": "2026-12-01 08:23",
+     "title": "Knicks vs. Bulls",
+     "token_id": "56014048241864676915717843778511257880795879670945489929514628680553060343796",
+     "trade_ts": 1796113382,
+     "trader": "arhamgod",
+     "trader_price": 0.26,
+     "tx": "0x1ffe4bca5d0e84d459bb08e507e66a192f67dfb1fdf491aaecaa317dcb01ab6b",
+     "wallet": "0xb320a88b354b77e5d6e26580b82105c976141acb"
     }
    },
    "positions": {
@@ -145,14 +161,30 @@
      "trader": "fantasy7788",
      "trader_price": 0.31,
      "wallet": "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e"
+    },
+    "0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8:93562595191906300224778693118867902113438191170256818562361693153137754120823": {
+     "category": "Sports",
+     "condition_id": "0x875a921625fc6b1850bc6c084251048ef4ee5a5ff825172315f372b2111ab58a",
+     "cost": 100.0,
+     "event_slug": "cs2-100t-fly-2026-12-01",
+     "fee": 0.0,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-01 08:22",
+     "outcome": "FlyQuest",
+     "shares": 322.5806451612903,
+     "title": "Counter-Strike: 100 Thieves vs FlyQuest (BO3) - PGL Major Singapore Stage 2",
+     "token_id": "93562595191906300224778693118867902113438191170256818562361693153137754120823",
+     "trader": "double6",
+     "trader_price": 0.31,
+     "wallet": "0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8"
     }
    },
    "realized_pnl": -797.3070963631737,
    "start_cash": 10000.0
   },
   "homerunhazard": {
-   "cash": 8302.65747708817,
-   "fees": 72.11569847518759,
+   "cash": 8292.65747708817,
+   "fees": 72.24403016324287,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:100798584099877881480964967088876174708685154679032719020000015676749056307318": {
@@ -2473,6 +2505,22 @@
      "token_id": "92017172079689025924734831493350517346771881915480671416078785089902623862782",
      "trader": "HomeRunHazard",
      "trader_price": 0.53,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:92166007150763428205445214280930918142888813469773166852875719973803228839670": {
+     "category": "Sports",
+     "condition_id": "0x2f71da782c02286a1d9d1497b07b5cd912f00cbb1feb3cc9f5ce58b1c8e36e30",
+     "cost": 9.871668311944719,
+     "event_slug": "nba-nyk-chi-2026-12-01",
+     "fee": 0.12833168805528136,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-01 08:23",
+     "outcome": "Knicks",
+     "shares": 13.34009231343881,
+     "title": "Knicks vs. Bulls",
+     "token_id": "92166007150763428205445214280930918142888813469773166852875719973803228839670",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.74,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:92950859510899275342209932730026692308751705816414098329127822316963644050838": {
@@ -5810,7 +5858,7 @@
    "start_cash": 10000.0
   },
   "nonsports_limit": {
-   "cash": 9210.921477998498,
+   "cash": 9310.921477998498,
    "fees": 0.01906712354168833,
    "pending": {
     "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:19980193062204370547309083633533629846535069961563823131974254703662157560388": {
@@ -5830,25 +5878,6 @@
      "trader": "rainbowlilies",
      "trader_price": 0.72,
      "tx": "0xb9c656aa8d7a5695123e0c1c8e56686a87abef4777978ebd08c93f307e472a63",
-     "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
-    },
-    "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:21992315940041049862637191770363874735783925408545131962691361358735504082866": {
-     "bid": 0.19,
-     "book": "nonsports_limit",
-     "budget": 100.0,
-     "category": "Politics",
-     "condition_id": "0x270b8e5dac0c25d7adf5f0df5472de74c1b0ad36260a67e403120d23006ccd3f",
-     "event_slug": "russia-x-ukraine-ceasefire-agreement-by",
-     "market_slug": "russia-x-ukraine-ceasefire-agreement-by-february-28-2027",
-     "outcome": "Yes",
-     "posted_ts": 1796111567,
-     "time_utc": "2026-12-01 07:52",
-     "title": "Russia x Ukraine ceasefire agreement by February 28, 2027?",
-     "token_id": "21992315940041049862637191770363874735783925408545131962691361358735504082866",
-     "trade_ts": 1796111553,
-     "trader": "rainbowlilies",
-     "trader_price": 0.19,
-     "tx": "0x20d528a050b8fe6fa36dcd139c5bca495185fe29af6e7ada5c1eff4fd7729742",
      "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
     },
     "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:85254962656314962064648492774584063365849461315753521676016468731069088672": {
@@ -6060,7 +6089,7 @@
  "cursor": {
   "consistent:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "consistent:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796077486,
-  "consistent:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796112966,
+  "consistent:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796113503,
   "consistent:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796082521,
   "consistent:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "consistent:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796077486,
@@ -6072,7 +6101,7 @@
   "consistent:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "consistent:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796077486,
   "consistent:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796077486,
-  "consistent:0xb320a88b354b77e5d6e26580b82105c976141acb": 1796110706,
+  "consistent:0xb320a88b354b77e5d6e26580b82105c976141acb": 1796113535,
   "consistent:0xb74e920c94f3d41843c5da4090b3d6155d5f62fd": 1796102202,
   "consistent:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796113185,
   "consistent:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
@@ -6080,7 +6109,7 @@
   "consistent:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796093150,
   "consistent_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "consistent_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796077486,
-  "consistent_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796112966,
+  "consistent_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796113503,
   "consistent_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796082521,
   "consistent_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "consistent_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796077486,
@@ -6092,27 +6121,27 @@
   "consistent_limit:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "consistent_limit:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796077486,
   "consistent_limit:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796077486,
-  "consistent_limit:0xb320a88b354b77e5d6e26580b82105c976141acb": 1796110706,
+  "consistent_limit:0xb320a88b354b77e5d6e26580b82105c976141acb": 1796113535,
   "consistent_limit:0xb74e920c94f3d41843c5da4090b3d6155d5f62fd": 1796102202,
   "consistent_limit:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796113185,
   "consistent_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
   "consistent_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796111909,
   "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796093150,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796113247,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796113247,
-  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796113247,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796113382,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796113382,
+  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796113382,
   "nonsports_limit:0x000d257d2dc7616feaef4ae0f14600fdf50a758e": 1796077486,
   "nonsports_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "nonsports_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796077486,
-  "nonsports_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796112966,
+  "nonsports_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796113503,
   "nonsports_limit:0x052f4191cd324a348835a846d34df5b0061e53fb": 1796109917,
   "nonsports_limit:0x0b0e1eb890038cc0f98d26d34842bbe4d1434826": 1796077486,
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796099016,
   "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796082521,
   "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796112654,
-  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796113100,
+  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796113400,
   "nonsports_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
-  "nonsports_limit:0x2a97e8680fbed0ffcb4661cac73b066dd3e12ffb": 1796110344,
+  "nonsports_limit:0x2a97e8680fbed0ffcb4661cac73b066dd3e12ffb": 1796113587,
   "nonsports_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796077486,
   "nonsports_limit:0x2b3d1e9bdf941d435dc91a8b974b86f7064c8db7": 1796077486,
   "nonsports_limit:0x3e03eaee9fa9d188e2a15e8bfd9c34b95e44b571": 1796077486,
@@ -6129,19 +6158,19 @@
   "nonsports_limit:0x906fd5683ec51f215164f55b06bbee2b0f1288b4": 1796077486,
   "nonsports_limit:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "nonsports_limit:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796077486,
-  "nonsports_limit:0x94e4c271a84d72f9efc8326606cee80b6e7c87e0": 1796113295,
+  "nonsports_limit:0x94e4c271a84d72f9efc8326606cee80b6e7c87e0": 1796113509,
   "nonsports_limit:0x99aa00fde98f1ee632a3a60c7d13cf0d14716c5a": 1796111277,
   "nonsports_limit:0xa080dadd87036ad01dbf5e9c254b0c3dbdba234f": 1796087561,
   "nonsports_limit:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796077486,
   "nonsports_limit:0xa30e451354cb41cfd46689a065defed989ea49d5": 1796077486,
   "nonsports_limit:0xb1ca909e848cc24ec4e220ce1c453bc290c51705": 1796077486,
-  "nonsports_limit:0xb320a88b354b77e5d6e26580b82105c976141acb": 1796110706,
+  "nonsports_limit:0xb320a88b354b77e5d6e26580b82105c976141acb": 1796113535,
   "nonsports_limit:0xb4f2310271b208f35b543bde10522db44cf67851": 1796077486,
-  "nonsports_limit:0xb5d19b53c973be1097119c9ddc48fcb18fff6e35": 1796111258,
+  "nonsports_limit:0xb5d19b53c973be1097119c9ddc48fcb18fff6e35": 1796113304,
   "nonsports_limit:0xb74e920c94f3d41843c5da4090b3d6155d5f62fd": 1796102202,
   "nonsports_limit:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796113185,
   "nonsports_limit:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796109005,
-  "nonsports_limit:0xd1049158a102840ce595efc6ab683a0cb6fbacef": 1796112848,
+  "nonsports_limit:0xd1049158a102840ce595efc6ab683a0cb6fbacef": 1796113563,
   "nonsports_limit:0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2": 1796112704,
   "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796111694,
   "nonsports_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
@@ -6152,5 +6181,5 @@
   "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796093150,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796077486
  },
- "last_run_utc": "2026-12-01 08:21"
+ "last_run_utc": "2026-12-01 08:26"
 }
