@@ -1,8 +1,8 @@
 {
  "books": {
   "consistent": {
-   "cash": 9049.430405264582,
-   "fees": 144.84636778398485,
+   "cash": 8949.430405264582,
+   "fees": 147.7118364580985,
    "pending": {},
    "positions": {
     "0x2b344112f63e69a2e411b0cb7f200cbc0051176e:1878320436742358191093117248923731144462843926593924611373457201680317474127": {
@@ -52,15 +52,51 @@
      "trader": "hewhodoesit",
      "trader_price": 0.56,
      "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
+    },
+    "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:81887972939459993189013739504637038314995425228452548428329304235556097901656": {
+     "category": "Sports",
+     "condition_id": "0xf01d6e0f5405a63c2d36c84fa7605e0e480dcd4fb6fd23a110c42ab7317bbc8c",
+     "cost": 97.13453132588636,
+     "event_slug": "nba-ind-cle-2026-12-01",
+     "fee": 2.865468674113648,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-01 19:13",
+     "outcome": "Pacers",
+     "shares": 236.91349103874722,
+     "title": "Pacers vs. Cavaliers",
+     "token_id": "81887972939459993189013739504637038314995425228452548428329304235556097901656",
+     "trader": "hewhodoesit",
+     "trader_price": 0.4000000007,
+     "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
     }
    },
    "realized_pnl": -650.5695947354227,
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 9330.643016973394,
+   "cash": 9230.643016973394,
    "fees": 7.02453716206103,
-   "pending": {},
+   "pending": {
+    "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:81887972939459993189013739504637038314995425228452548428329304235556097901656": {
+     "bid": 0.4000000007,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0xf01d6e0f5405a63c2d36c84fa7605e0e480dcd4fb6fd23a110c42ab7317bbc8c",
+     "event_slug": "nba-ind-cle-2026-12-01",
+     "market_slug": "nba-ind-cle-2026-12-01",
+     "outcome": "Pacers",
+     "posted_ts": 1796152484,
+     "time_utc": "2026-12-01 19:13",
+     "title": "Pacers vs. Cavaliers",
+     "token_id": "81887972939459993189013739504637038314995425228452548428329304235556097901656",
+     "trade_ts": 1796152391,
+     "trader": "hewhodoesit",
+     "trader_price": 0.4000000007,
+     "tx": "0x399ace9c9717dea2e8b7ce0e351237e3810120ded8867fbf7bc2f0a75a745fe5",
+     "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
+    }
+   },
    "positions": {
     "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:74485199971804314990293655206893687733821087522046970152337408210371392683530": {
      "category": "Sports",
@@ -83,10 +119,26 @@
    "start_cash": 10000.0
   },
   "homerunhazard": {
-   "cash": 6942.657477088171,
-   "fees": 104.53588073910814,
+   "cash": 6922.657477088171,
+   "fees": 104.97593644429912,
    "pending": {},
    "positions": {
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:100326652122541739384828145897647377399007453844273247563395963916761269064217": {
+     "category": "Sports",
+     "condition_id": "0xdfab5f7623ffadc4ee5a8502b44cfe09d139ac5991db149d1284c238d38f5040",
+     "cost": 9.79431929480901,
+     "event_slug": "nba-min-por-2026-12-01",
+     "fee": 0.20568070519098927,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-01 19:11",
+     "outcome": "Timberwolves",
+     "shares": 16.886757404843124,
+     "title": "Spread: Trail Blazers (-4.5)",
+     "token_id": "100326652122541739384828145897647377399007453844273247563395963916761269064217",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.57,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:100798584099877881480964967088876174708685154679032719020000015676749056307318": {
      "category": "Sports",
      "condition_id": "0xce762c93ded9903f46115fa0d445a8d843029d9963f3d5d20fef5e0b97b79f1c",
@@ -117,6 +169,22 @@
      "token_id": "101020728970760183948738679932037713351352724808597408525939772569484279921433",
      "trader": "HomeRunHazard",
      "trader_price": 0.56,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:101105096128742579878262589337006624385957447524440707271945833845269800959610": {
+     "category": "Sports",
+     "condition_id": "0xf5e402491bba204d4e4c264ab695c883be87a3a6723eff011fdb44ed9640d7c6",
+     "cost": 9.765625,
+     "event_slug": "cbb-alcst-iowast-2026-12-01",
+     "fee": 0.234375,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-01 19:12",
+     "outcome": "Iowa State Cyclones",
+     "shares": 18.780048076923077,
+     "title": "Spread: Iowa State Cyclones (-43.5)",
+     "token_id": "101105096128742579878262589337006624385957447524440707271945833845269800959610",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.5100000003,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:102524712754118849569233949249904560432895372105185625925705238267885040562649": {
@@ -4780,8 +4848,8 @@
    "start_cash": 10000.0
   },
   "hrh_filtered": {
-   "cash": 8059.915321782946,
-   "fees": 48.27681675305408,
+   "cash": 8049.915321782946,
+   "fees": 48.51119175305408,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:101020728970760183948738679932037713351352724808597408525939772569484279921433": {
@@ -4798,6 +4866,22 @@
      "token_id": "101020728970760183948738679932037713351352724808597408525939772569484279921433",
      "trader": "HomeRunHazard",
      "trader_price": 0.56,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:101105096128742579878262589337006624385957447524440707271945833845269800959610": {
+     "category": "Sports",
+     "condition_id": "0xf5e402491bba204d4e4c264ab695c883be87a3a6723eff011fdb44ed9640d7c6",
+     "cost": 9.765625,
+     "event_slug": "cbb-alcst-iowast-2026-12-01",
+     "fee": 0.234375,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-01 19:12",
+     "outcome": "Iowa State Cyclones",
+     "shares": 18.780048076923077,
+     "title": "Spread: Iowa State Cyclones (-43.5)",
+     "token_id": "101105096128742579878262589337006624385957447524440707271945833845269800959610",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.5100000003,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:102524712754118849569233949249904560432895372105185625925705238267885040562649": {
@@ -7829,8 +7913,8 @@
    "start_cash": 10000.0
   },
   "hrh_filtered_scaled": {
-   "cash": 7116.1938798736755,
-   "fees": 69.90743657904537,
+   "cash": 7101.1938798736755,
+   "fees": 70.25899907904537,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:101020728970760183948738679932037713351352724808597408525939772569484279921433": {
@@ -7847,6 +7931,22 @@
      "token_id": "101020728970760183948738679932037713351352724808597408525939772569484279921433",
      "trader": "HomeRunHazard",
      "trader_price": 0.56,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:101105096128742579878262589337006624385957447524440707271945833845269800959610": {
+     "category": "Sports",
+     "condition_id": "0xf5e402491bba204d4e4c264ab695c883be87a3a6723eff011fdb44ed9640d7c6",
+     "cost": 14.6484375,
+     "event_slug": "cbb-alcst-iowast-2026-12-01",
+     "fee": 0.35156250000000006,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-01 19:12",
+     "outcome": "Iowa State Cyclones",
+     "shares": 28.170072115384613,
+     "title": "Spread: Iowa State Cyclones (-43.5)",
+     "token_id": "101105096128742579878262589337006624385957447524440707271945833845269800959610",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.5100000003,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:102524712754118849569233949249904560432895372105185625925705238267885040562649": {
@@ -10862,10 +10962,27 @@
    "start_cash": 10000.0
   },
   "millionaires": {
-   "cash": 10000.0,
-   "fees": 0.0,
+   "cash": 9990.0,
+   "fees": 0.2652713555609637,
    "pending": {},
-   "positions": {},
+   "positions": {
+    "0x629bc4a1e53e1d475beb7ea3d388791e96dd995a:55764212211467781322980371912612507865974994976253196346176314491480419639168": {
+     "category": "Politics",
+     "condition_id": "0x8126317d621047fb13d508a2651eecc8d38305904671822a62309c5aabd353aa",
+     "cost": 9.734728644439036,
+     "event_slug": "next-french-presidential-election",
+     "fee": 0.2652713555609637,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-01 19:13",
+     "outcome": "Yes",
+     "shares": 21.395008009756122,
+     "title": "Will Marine Le Pen win the 2027 French presidential election?",
+     "token_id": "55764212211467781322980371912612507865974994976253196346176314491480419639168",
+     "trader": "lava-lava",
+     "trader_price": 0.454,
+     "wallet": "0x629bc4a1e53e1d475beb7ea3d388791e96dd995a"
+    }
+   },
    "realized_pnl": 0.0,
    "start_cash": 10000.0
   },
@@ -11268,7 +11385,7 @@
   "consistent:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796113185,
   "consistent:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
   "consistent:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796150278,
-  "consistent:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796148005,
+  "consistent:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796152391,
   "consistent_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "consistent_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796077486,
   "consistent_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796128066,
@@ -11288,14 +11405,14 @@
   "consistent_limit:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796113185,
   "consistent_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
   "consistent_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796150278,
-  "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796148005,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796152189,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796152189,
-  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796152189,
+  "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796152391,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796152451,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796152451,
+  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796152451,
   "millionaires:0x44c1dfe43260c94ed4f1d00de2e1f80fb113ebc1": 1796151890,
-  "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796151890,
-  "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152018,
-  "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796151890,
+  "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796152420,
+  "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
+  "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796151890,
   "millionaires:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796151890,
   "millionaires:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796151890,
@@ -11321,10 +11438,10 @@
   "nonsports_limit:0x40c5a949d84bbe1eecef2fb74a6d53c9a05f1c18": 1796077486,
   "nonsports_limit:0x44b637282c62c62eb96f79ab8952b9bb0c63672a": 1796084010,
   "nonsports_limit:0x620f9b1d13960f1380fc7abd7d556dedfe52512b": 1796093504,
-  "nonsports_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796148628,
+  "nonsports_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796152420,
   "nonsports_limit:0x686beac4a954696574277b0fdd353f1d9708a463": 1796150689,
   "nonsports_limit:0x6acc53b652be5105fe12e90abe825b24bcfe6a11": 1796080733,
-  "nonsports_limit:0x6bab66c4bb24c96ed14dcca0f0979b38a6830fe5": 1796148452,
+  "nonsports_limit:0x6bab66c4bb24c96ed14dcca0f0979b38a6830fe5": 1796152399,
   "nonsports_limit:0x6e1cff963c1947552e597a52beb572d543eb4707": 1796142353,
   "nonsports_limit:0x709e8dcb133555794decc598e07f2c923b8366f5": 1796077486,
   "nonsports_limit:0x853c37a959a5791b849e3f3225c7f5963746bd03": 1796095325,
@@ -11342,7 +11459,7 @@
   "nonsports_limit:0xb5d19b53c973be1097119c9ddc48fcb18fff6e35": 1796152076,
   "nonsports_limit:0xb74e920c94f3d41843c5da4090b3d6155d5f62fd": 1796133389,
   "nonsports_limit:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796113185,
-  "nonsports_limit:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796142509,
+  "nonsports_limit:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796152316,
   "nonsports_limit:0xd1049158a102840ce595efc6ab683a0cb6fbacef": 1796151082,
   "nonsports_limit:0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2": 1796147540,
   "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796152084,
@@ -11351,8 +11468,8 @@
   "nonsports_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796150278,
   "nonsports_limit:0xe899b5ea69afb161da7a35597b6fe70398860899": 1796140586,
   "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796148370,
-  "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796148005,
+  "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796152391,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796077486
  },
- "last_run_utc": "2026-12-01 19:10"
+ "last_run_utc": "2026-12-01 19:15"
 }
