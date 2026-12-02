@@ -1,8 +1,8 @@
 {
  "books": {
   "consistent": {
-   "cash": 8061.701642901077,
-   "fees": 227.4881855190753,
+   "cash": 7961.701642901077,
+   "fees": 230.63588527694455,
    "pending": {},
    "positions": {
     "0x2b344112f63e69a2e411b0cb7f200cbc0051176e:42997785376309078263734418176599503417950081131081511695369099189991683396950": {
@@ -149,6 +149,22 @@
      "trader_price": 0.53,
      "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
     },
+    "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:53646159311990253650275658313945639604572049692943612241617230260489486588977": {
+     "category": "Sports",
+     "condition_id": "0x1136dfc0b8977f50c4be50a461f822be20ca2b671d15f7a9edc03967ce0ec802",
+     "cost": 96.85230024213075,
+     "event_slug": "nba-uta-gsw-2026-12-01",
+     "fee": 3.14769975786925,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-02 04:56",
+     "outcome": "Warriors",
+     "shares": 276.72085783465934,
+     "title": "Jazz vs. Warriors",
+     "token_id": "53646159311990253650275658313945639604572049692943612241617230260489486588977",
+     "trader": "hewhodoesit",
+     "trader_price": 0.34,
+     "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
+    },
     "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:55668432660602696736408173110967733562992654743882892310912017285497584386010": {
      "category": "Sports",
      "condition_id": "0xa79f36b92bc8b6ff4d1119e650c3078abdb11875d9bda291670d4aa70a5ef6eb",
@@ -170,9 +186,29 @@
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 8626.872363174154,
+   "cash": 8526.872363174154,
    "fees": 7.026847065878852,
-   "pending": {},
+   "pending": {
+    "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:53646159311990253650275658313945639604572049692943612241617230260489486588977": {
+     "bid": 0.34,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0x1136dfc0b8977f50c4be50a461f822be20ca2b671d15f7a9edc03967ce0ec802",
+     "event_slug": "nba-uta-gsw-2026-12-01",
+     "market_slug": "nba-uta-gsw-2026-12-01",
+     "outcome": "Warriors",
+     "posted_ts": 1796187475,
+     "time_utc": "2026-12-02 04:56",
+     "title": "Jazz vs. Warriors",
+     "token_id": "53646159311990253650275658313945639604572049692943612241617230260489486588977",
+     "trade_ts": 1796187419,
+     "trader": "hewhodoesit",
+     "trader_price": 0.34,
+     "tx": "0x6874d30af3a6966ca8ec3e3d8a15d196c64becd5511c8130651e29f1be7f65a3",
+     "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
+    }
+   },
    "positions": {
     "0x2b344112f63e69a2e411b0cb7f200cbc0051176e:42997785376309078263734418176599503417950081131081511695369099189991683396950": {
      "category": "Sports",
@@ -3479,22 +3515,6 @@
      "trader_price": 0.48,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
-    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:71798650515120938291867244697056576739614443262165452868099288339123882413107": {
-     "category": "Sports",
-     "condition_id": "0x0ff70a9318d0a9d65edfbde8f0a90fe67dfc1725936b03595f895f6396159c65",
-     "cost": 9.756097560975611,
-     "event_slug": "cbb-nhvn-delst-2026-12-01",
-     "fee": 0.2439024390243903,
-     "fee_rate": 0.05,
-     "opened_utc": "2026-12-01 17:06",
-     "outcome": "New Haven Chargers",
-     "shares": 19.512195121951223,
-     "title": "Spread: New Haven Chargers (-1.5)",
-     "token_id": "71798650515120938291867244697056576739614443262165452868099288339123882413107",
-     "trader": "HomeRunHazard",
-     "trader_price": 0.4900001785,
-     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:71818983507790332437276477738285738675230900832518249858576289352589500275952": {
      "category": "Sports",
      "condition_id": "0x8f505ee376a2882750f39151cad52665f9ad59cea989b212a5f7bc4a51e6250c",
@@ -5016,7 +5036,7 @@
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     }
    },
-   "realized_pnl": -196.43909335032225,
+   "realized_pnl": -206.43909335032225,
    "start_cash": 10000.0
   },
   "hrh_filtered": {
@@ -7008,22 +7028,6 @@
      "trader_price": 0.48,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
-    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:71798650515120938291867244697056576739614443262165452868099288339123882413107": {
-     "category": "Sports",
-     "condition_id": "0x0ff70a9318d0a9d65edfbde8f0a90fe67dfc1725936b03595f895f6396159c65",
-     "cost": 9.756097560975611,
-     "event_slug": "cbb-nhvn-delst-2026-12-01",
-     "fee": 0.2439024390243903,
-     "fee_rate": 0.05,
-     "opened_utc": "2026-12-01 17:06",
-     "outcome": "New Haven Chargers",
-     "shares": 19.512195121951223,
-     "title": "Spread: New Haven Chargers (-1.5)",
-     "token_id": "71798650515120938291867244697056576739614443262165452868099288339123882413107",
-     "trader": "HomeRunHazard",
-     "trader_price": 0.4900001785,
-     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:71818983507790332437276477738285738675230900832518249858576289352589500275952": {
      "category": "Sports",
      "condition_id": "0x8f505ee376a2882750f39151cad52665f9ad59cea989b212a5f7bc4a51e6250c",
@@ -7969,7 +7973,7 @@
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     }
    },
-   "realized_pnl": -155.8659134749565,
+   "realized_pnl": -165.8659134749565,
    "start_cash": 10000.0
   },
   "hrh_filtered_scaled": {
@@ -9945,22 +9949,6 @@
      "trader_price": 0.48,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
-    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:71798650515120938291867244697056576739614443262165452868099288339123882413107": {
-     "category": "Sports",
-     "condition_id": "0x0ff70a9318d0a9d65edfbde8f0a90fe67dfc1725936b03595f895f6396159c65",
-     "cost": 14.634146341463415,
-     "event_slug": "cbb-nhvn-delst-2026-12-01",
-     "fee": 0.3658536585365854,
-     "fee_rate": 0.05,
-     "opened_utc": "2026-12-01 17:06",
-     "outcome": "New Haven Chargers",
-     "shares": 29.26829268292683,
-     "title": "Spread: New Haven Chargers (-1.5)",
-     "token_id": "71798650515120938291867244697056576739614443262165452868099288339123882413107",
-     "trader": "HomeRunHazard",
-     "trader_price": 0.4900001785,
-     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:71818983507790332437276477738285738675230900832518249858576289352589500275952": {
      "category": "Sports",
      "condition_id": "0x8f505ee376a2882750f39151cad52665f9ad59cea989b212a5f7bc4a51e6250c",
@@ -10906,7 +10894,7 @@
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     }
    },
-   "realized_pnl": -243.5322528369958,
+   "realized_pnl": -258.5322528369958,
    "start_cash": 10000.0
   },
   "millionaires": {
@@ -13915,7 +13903,7 @@
   "consistent:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796181718,
   "consistent:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
   "consistent:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796186417,
-  "consistent:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796186998,
+  "consistent:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796187419,
   "consistent_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "consistent_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796077486,
   "consistent_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796128066,
@@ -13935,7 +13923,7 @@
   "consistent_limit:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796181718,
   "consistent_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
   "consistent_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796186417,
-  "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796186998,
+  "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796187419,
   "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796187125,
   "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796187125,
   "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796187125,
@@ -13967,7 +13955,7 @@
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796099016,
   "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796165945,
   "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796186969,
-  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796186989,
+  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796187391,
   "nonsports_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "nonsports_limit:0x2a97e8680fbed0ffcb4661cac73b066dd3e12ffb": 1796134816,
   "nonsports_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796183768,
@@ -13986,7 +13974,7 @@
   "nonsports_limit:0x906fd5683ec51f215164f55b06bbee2b0f1288b4": 1796170166,
   "nonsports_limit:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "nonsports_limit:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796129768,
-  "nonsports_limit:0x94e4c271a84d72f9efc8326606cee80b6e7c87e0": 1796187290,
+  "nonsports_limit:0x94e4c271a84d72f9efc8326606cee80b6e7c87e0": 1796187382,
   "nonsports_limit:0x99aa00fde98f1ee632a3a60c7d13cf0d14716c5a": 1796175278,
   "nonsports_limit:0xa080dadd87036ad01dbf5e9c254b0c3dbdba234f": 1796087561,
   "nonsports_limit:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796137381,
@@ -14005,9 +13993,9 @@
   "nonsports_limit:0xe5b70fd855af9258d9463992e4f1ed7987905ee3": 1796187346,
   "nonsports_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796186417,
   "nonsports_limit:0xe899b5ea69afb161da7a35597b6fe70398860899": 1796178385,
-  "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796187248,
-  "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796186998,
+  "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796187410,
+  "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796187419,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796187098
  },
- "last_run_utc": "2026-12-02 04:56"
+ "last_run_utc": "2026-12-02 04:58"
 }
