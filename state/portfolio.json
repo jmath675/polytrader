@@ -1,10 +1,26 @@
 {
  "books": {
   "consistent": {
-   "cash": 9152.253286471007,
-   "fees": 280.8906154782789,
+   "cash": 9052.253286471007,
+   "fees": 284.31891098769466,
    "pending": {},
    "positions": {
+    "0x12ec6d71325afac2b4d25b3de94185e2c48d41ae:87815863188119100607937987141677867825338924725871725765360653751789071616766": {
+     "category": "Sports",
+     "condition_id": "0x151f341e6f66f4aa7864e6bd8ac9c872c6ac6ded4abda903fe5c03cdbcc910f1",
+     "cost": 96.57170449058427,
+     "event_slug": "nba-den-phi-2026-12-02",
+     "fee": 3.4282955094157415,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-02 18:08",
+     "outcome": "76ers",
+     "shares": 333.00587755373886,
+     "title": "Nuggets vs. 76ers",
+     "token_id": "87815863188119100607937987141677867825338924725871725765360653751789071616766",
+     "trader": "olegio",
+     "trader_price": 0.28,
+     "wallet": "0x12ec6d71325afac2b4d25b3de94185e2c48d41ae"
+    },
     "0x2b344112f63e69a2e411b0cb7f200cbc0051176e:50005345995962121024410688717578335240251404096467573994327096737108060823874": {
      "category": "Sports",
      "condition_id": "0x6b3901bd20e4d37632b38a70cec920f7315843c8b323dd829fa2e9570924e6a1",
@@ -186,9 +202,29 @@
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 9542.492727206738,
+   "cash": 9442.492727206738,
    "fees": 8.098821739998735,
-   "pending": {},
+   "pending": {
+    "0x12ec6d71325afac2b4d25b3de94185e2c48d41ae:87815863188119100607937987141677867825338924725871725765360653751789071616766": {
+     "bid": 0.28,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0x151f341e6f66f4aa7864e6bd8ac9c872c6ac6ded4abda903fe5c03cdbcc910f1",
+     "event_slug": "nba-den-phi-2026-12-02",
+     "market_slug": "nba-den-phi-2026-12-02",
+     "outcome": "76ers",
+     "posted_ts": 1796234994,
+     "time_utc": "2026-12-02 18:08",
+     "title": "Nuggets vs. 76ers",
+     "token_id": "87815863188119100607937987141677867825338924725871725765360653751789071616766",
+     "trade_ts": 1796234885,
+     "trader": "olegio",
+     "trader_price": 0.28,
+     "tx": "0xc040c899be3c3954418ccd523257417001dd2743f6721e314195856a607f24ef",
+     "wallet": "0x12ec6d71325afac2b4d25b3de94185e2c48d41ae"
+    }
+   },
    "positions": {
     "0x2b344112f63e69a2e411b0cb7f200cbc0051176e:8203525040113848950384854551879466379090029643299379715389696898900303651641": {
      "category": "Sports",
@@ -323,8 +359,8 @@
    "start_cash": 10000.0
   },
   "homerunhazard": {
-   "cash": 5589.757197800565,
-   "fees": 265.5683690545172,
+   "cash": 5579.757197800565,
+   "fees": 265.7836332423841,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:100252795905904571834665670379098379791180396337544933407981086494682582122336": {
@@ -1733,6 +1769,22 @@
      "token_id": "17771009125108516844916049771822875368130590857635760003899990619879149988045",
      "trader": "HomeRunHazard",
      "trader_price": 0.4500000705,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:17891169643977492641773161478854090571308515770888274053763096082005191650684": {
+     "category": "Sports",
+     "condition_id": "0x9f9033b85f850cad244fa084719323f2341dfd44c7f76d79260186994d679af7",
+     "cost": 9.784735812133071,
+     "event_slug": "cbb-tulane-soumis-2026-12-02",
+     "fee": 0.21526418786692758,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-02 18:08",
+     "outcome": "Southern Miss Golden Eagles",
+     "shares": 17.4727425216662,
+     "title": "Tulane Green Wave vs. Southern Miss Golden Eagles",
+     "token_id": "17891169643977492641773161478854090571308515770888274053763096082005191650684",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.54,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:18143315200884604959856737289049471377830600209185946759915929979421496913963": {
@@ -20816,7 +20868,7 @@
    "start_cash": 10000.0
   },
   "nonsports_limit": {
-   "cash": 7449.002869570371,
+   "cash": 7349.002869570371,
    "fees": 2.127124626353504,
    "pending": {
     "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:50952249782074242520210084316482578135511907837155224442164787888532252284144": {
@@ -20836,6 +20888,25 @@
      "trader": "rainbowlilies",
      "trader_price": 0.1500000011,
      "tx": "0x7a7344a57dcd8acecff5d1f50b9f4fadb21b1f98b0e490262f984c7f4d0d3c7b",
+     "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
+    },
+    "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:50956746667281377320483973950250589132647063461836232708535217474527337471377": {
+     "bid": 0.3500000003,
+     "book": "nonsports_limit",
+     "budget": 100.0,
+     "category": "Finance",
+     "condition_id": "0x1220fa4f180897f2e33739dbfa3d9ea3ccb01dfac21ad9d6d0b3208512cb6451",
+     "event_slug": "b300-average-rental-price-in-june-2027",
+     "market_slug": "b300-average-rental-price-in-june-2027-above-12pt00",
+     "outcome": "Yes",
+     "posted_ts": 1796235005,
+     "time_utc": "2026-12-02 18:09",
+     "title": "Will the average Ornn B300 rental price in June 2027 be above $12.00?",
+     "token_id": "50956746667281377320483973950250589132647063461836232708535217474527337471377",
+     "trade_ts": 1796234941,
+     "trader": "rainbowlilies",
+     "trader_price": 0.3500000003,
+     "tx": "0x7a70445e6af094eedbc9f5e1f7315d491ae08aa535041a5935b7ab3cc65c8360",
      "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
     }
    },
@@ -21522,7 +21593,7 @@
   "consistent:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "consistent:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796077486,
   "consistent:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796226604,
-  "consistent:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796165945,
+  "consistent:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796234980,
   "consistent:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "consistent:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796183768,
   "consistent:0x2b3d1e9bdf941d435dc91a8b974b86f7064c8db7": 1796210227,
@@ -21542,7 +21613,7 @@
   "consistent_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "consistent_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796077486,
   "consistent_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796226604,
-  "consistent_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796165945,
+  "consistent_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796234980,
   "consistent_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "consistent_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796183768,
   "consistent_limit:0x2b3d1e9bdf941d435dc91a8b974b86f7064c8db7": 1796210227,
@@ -21559,17 +21630,17 @@
   "consistent_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796230765,
   "consistent_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796234770,
   "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796191822,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796234870,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796234870,
-  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796234870,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796234984,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796234984,
+  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796234984,
   "millionaires:0x44c1dfe43260c94ed4f1d00de2e1f80fb113ebc1": 1796151890,
-  "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796234870,
+  "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796234984,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796230783,
   "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796233121,
   "millionaires:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796151890,
-  "millionaires:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796234648,
+  "millionaires:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796234924,
   "millionaires:0xcc500cbcc8b7cf5bd21975ebbea34f21b5644c82": 1796152525,
   "millionaires:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796151890,
   "millionaires:0xf0318c32136c2db7fec88b84869aee6a1106c80c": 1796151890,
@@ -21588,9 +21659,9 @@
   "nonsports_limit:0x052f4191cd324a348835a846d34df5b0061e53fb": 1796227574,
   "nonsports_limit:0x0b0e1eb890038cc0f98d26d34842bbe4d1434826": 1796077486,
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796099016,
-  "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796165945,
+  "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796234980,
   "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796230270,
-  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796234407,
+  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796234948,
   "nonsports_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "nonsports_limit:0x2a97e8680fbed0ffcb4661cac73b066dd3e12ffb": 1796227907,
   "nonsports_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796183768,
@@ -21632,5 +21703,5 @@
   "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796191822,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796211325
  },
- "last_run_utc": "2026-12-02 18:08"
+ "last_run_utc": "2026-12-02 18:10"
 }
