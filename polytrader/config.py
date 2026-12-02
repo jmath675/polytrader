@@ -50,6 +50,7 @@ BOOKS = {
     # Dec 1: aenews2 dropped (most winners moved >2c before we could copy). Dec 2: HomeRunHazard removed
     # (his volume drowned out the others; ~0 edge after costs). He is still tracked in the hrh_* books.
     "millionaires": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "skip_in_game": True,
+                     "include_promoted": True,
                      "skip_if_other_side": True,
                      "wallets": {
                          "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": "primm",
@@ -72,6 +73,10 @@ BOOKS = {
                           "0xe234959595e01dacd391a9502a6ad0edf4e3304a": "0xa7517ed7",
                           "0x6139c42e48cf190e67a0a85d492413b499336b7a": "RememberAmalek",
                       }},
+    # Weekly scout pool (polytrader/scout.py, state/scout.json): traders whose past 60-day copyable return on
+    # real prices is above 30%. Traders with 30+ settled bets here at >= +3% are promoted into millionaires.
+    "tryout": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "source": "scout",
+               "skip_in_game": True, "skip_if_other_side": True},
     "homerunhazard": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker",
                       "wallets": {"0x5268527977f700f9bf9b6d5cd843859e4e70135d": "HomeRunHazard"}},
 }

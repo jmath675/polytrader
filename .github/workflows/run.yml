@@ -58,3 +58,16 @@ jobs:
           curl -sf -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${{ github.repository }}/actions/workflows/run.yml/dispatches" \
             -d '{"ref":"main"}' && echo "next run requested"
+          # weekly scout: start it if the pool is more than 6 days old (GitHub's cron for it is unreliable)
+          git pull -q || true
+          last=$(python -c "import json;print(json.load(open('state/scout.json'))['updated_utc'][:10])" 2>/dev/null || echo 2000-01-01)
+          busy=0
+          for st in in_progress queued; do
+            n=$(curl -sf -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/${{ github.repository }}/actions/workflows/scout.yml/runs?status=$st" | python -c "import json,sys;print(json.load(sys.stdin)['total_count'])" 2>/dev/null || echo 0)
+            busy=$((busy + n))
+          done
+          if [ "$busy" -eq 0 ] && [ $(( ($(date +%s) - $(date -d "$last" +%s)) / 86400 )) -ge 7 ]; then
+            curl -sf -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${{ github.repository }}/actions/workflows/scout.yml/dispatches" \
+              -d '{"ref":"main"}' && echo "weekly scout requested"
+          fi

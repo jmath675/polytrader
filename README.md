@@ -30,6 +30,7 @@ supplying more than half their profit. Unredeemed losing bets on ended markets c
 - `homerunhazard`: $10 per bet, HomeRunHazard only, at market (for comparison).
 - `millionaires` (the main strategy): $10 per bet, 6 traders with $1M+ all-time profit, whose pre-game, one-sided entries beat copying costs out of sample (Dec 1 study). Skips in-game bets and markets where the trader already holds the other side.
 - `monthly_picks`: $10 per bet, 7 traders from the Dec 1 monthly-board scan (mostly politics/elections and college football), same filters as millionaires. A tryout pool before promoting anyone into millionaires.
+- `tryout`: $10 per bet, filled automatically by the weekly scout (`polytrader/scout.py`, `state/scout.json`): traders whose past 60-day copyable return on real prices is above 30%. After 30+ settled bets at +3% or better here, a trader is promoted into `millionaires`; at -10% or worse after 20 bets, dropped.
 
 Why the limit-order books: a rolling 16-week backtest found that picked traders keep a real but small edge (+2 to 5% per bet). Buying at market costs about 6 to 7% (slippage plus taker fee), which wipes it out. The limit books test whether copying at their price, with no fee, keeps the edge, and how often those orders actually fill.
 

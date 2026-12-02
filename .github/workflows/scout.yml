@@ -1,0 +1,32 @@
+name: weekly-scout
+# Scans the all-time ($1M+), monthly and weekly boards and replays candidates on real prices
+# (polytrader/scout.py). Writes state/scout.json, which feeds the `tryout` book and promotions.
+# Started by the sandbox-cycle loop once a week (GitHub's own cron is unreliable), or by hand.
+on:
+  schedule:
+    - cron: "0 13 * * 1"
+  workflow_dispatch:
+concurrency:
+  group: weekly-scout
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m polytrader.scout
+      - name: Commit scout results
+        run: |
+          git config user.name "polytrader-bot"
+          git config user.email "polytrader-bot@users.noreply.github.com"
+          git add state/scout.json
+          git diff --cached --quiet || git commit -m "weekly scout $(date -u +%Y-%m-%d)"
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 10; done

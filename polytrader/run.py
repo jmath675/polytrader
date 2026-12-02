@@ -164,7 +164,13 @@ def book_wallets(name, cfg):
     if cfg.get("source") == "watchlist_all":
         wl = load(os.path.join(C.STATE, "watchlist.json"), {})
         return wl.get("wallets_all") or wl.get("wallets", {})
-    return cfg.get("wallets", {})
+    scout = load(os.path.join(C.STATE, "scout.json"), {})
+    if cfg.get("source") == "scout":
+        return {w: v["name"] for w, v in scout.get("pool", {}).items()}
+    wallets = dict(cfg.get("wallets", {}))
+    if cfg.get("include_promoted"):
+        wallets.update({w: v["name"] for w, v in scout.get("promoted", {}).items()})
+    return wallets
 
 
 def main():
