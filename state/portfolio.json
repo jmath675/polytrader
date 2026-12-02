@@ -1,10 +1,26 @@
 {
  "books": {
   "consistent": {
-   "cash": 9254.582834700554,
-   "fees": 250.64062874993223,
+   "cash": 9154.582834700554,
+   "fees": 252.40880163794796,
    "pending": {},
    "positions": {
+    "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:12789712421666814419306009674507778524878559217574279436541110136411742868762": {
+     "category": "Sports",
+     "condition_id": "0x7fa5fa08c2c0ae016a241a1ffa2c7f50a9583199e6186d94c4e50d79476a2448",
+     "cost": 98.23182711198429,
+     "event_slug": "cs2-lgc-navi-2026-12-02",
+     "fee": 1.7681728880157175,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-02 10:05",
+     "outcome": "Legacy",
+     "shares": 153.48722986247543,
+     "title": "Counter-Strike: Legacy vs Natus Vincere - Map 1 Winner",
+     "token_id": "12789712421666814419306009674507778524878559217574279436541110136411742868762",
+     "trader": "fantasy7788",
+     "trader_price": 0.6625125604,
+     "wallet": "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e"
+    },
     "0x2b344112f63e69a2e411b0cb7f200cbc0051176e:50005345995962121024410688717578335240251404096467573994327096737108060823874": {
      "category": "Sports",
      "condition_id": "0x6b3901bd20e4d37632b38a70cec920f7315843c8b323dd829fa2e9570924e6a1",
@@ -90,10 +106,26 @@
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 9199.618649732125,
+   "cash": 9099.618649732125,
    "fees": 7.426780306549737,
    "pending": {},
    "positions": {
+    "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:12789712421666814419306009674507778524878559217574279436541110136411742868762": {
+     "category": "Sports",
+     "condition_id": "0x7fa5fa08c2c0ae016a241a1ffa2c7f50a9583199e6186d94c4e50d79476a2448",
+     "cost": 100.0,
+     "event_slug": "cs2-lgc-navi-2026-12-02",
+     "fee": 0.0,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-02 10:05",
+     "outcome": "Legacy",
+     "shares": 150.94053453058126,
+     "title": "Counter-Strike: Legacy vs Natus Vincere - Map 1 Winner",
+     "token_id": "12789712421666814419306009674507778524878559217574279436541110136411742868762",
+     "trader": "fantasy7788",
+     "trader_price": 0.6625125604,
+     "wallet": "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e"
+    },
     "0x2b344112f63e69a2e411b0cb7f200cbc0051176e:8203525040113848950384854551879466379090029643299379715389696898900303651641": {
      "category": "Sports",
      "condition_id": "0x2082a0e48c2028cf29b51e24e427b178780fe82b71cbacbdbd893ec93b6a60f0",
@@ -7936,9 +7968,28 @@
    "start_cash": 10000.0
   },
   "nonsports_limit": {
-   "cash": 7624.292346614378,
+   "cash": 7524.292346614378,
    "fees": 0.35103855040413656,
    "pending": {
+    "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:35510770251321461135065053203701389648325926941074848603265328169582582257291": {
+     "bid": 0.28,
+     "book": "nonsports_limit",
+     "budget": 100.0,
+     "category": "Finance",
+     "condition_id": "0x89acba2ccc0c97bf98eb52c4a83b0cdc59a010a9274cad06399b4b7d0248af01",
+     "event_slug": "h100-average-rental-price-in-december-2027",
+     "market_slug": "h100-average-rental-price-in-december-2027-above-4pt00",
+     "outcome": "Yes",
+     "posted_ts": 1796205962,
+     "time_utc": "2026-12-02 10:05",
+     "title": "Will the average Ornn H100 rental price in December 2027 be above $4.00?",
+     "token_id": "35510770251321461135065053203701389648325926941074848603265328169582582257291",
+     "trade_ts": 1796205935,
+     "trader": "rainbowlilies",
+     "trader_price": 0.28,
+     "tx": "0xdee678ab7088083c9d7c54189dcc2456430c3672b49e2ec5326f61d862041a35",
+     "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
+    },
     "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:37540594578820853603396231787993096728270804549415246910347579596662466383645": {
      "bid": 0.15,
      "book": "nonsports_limit",
@@ -8551,7 +8602,7 @@
  "cursor": {
   "consistent:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "consistent:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796077486,
-  "consistent:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796196362,
+  "consistent:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796205905,
   "consistent:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796165945,
   "consistent:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "consistent:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796183768,
@@ -8571,7 +8622,7 @@
   "consistent:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796191822,
   "consistent_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "consistent_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796077486,
-  "consistent_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796196362,
+  "consistent_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796205905,
   "consistent_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796165945,
   "consistent_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "consistent_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796183768,
@@ -8599,28 +8650,28 @@
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796202706,
   "millionaires:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796151890,
-  "millionaires:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796205802,
+  "millionaires:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796205962,
   "millionaires:0xcc500cbcc8b7cf5bd21975ebbea34f21b5644c82": 1796152525,
   "millionaires:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796151890,
   "millionaires:0xf0318c32136c2db7fec88b84869aee6a1106c80c": 1796151890,
   "millionaires:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796203612,
   "monthly_picks:0x23d81ba9371e576015c1e562db09c689f56b0288": 1796155720,
   "monthly_picks:0x6139c42e48cf190e67a0a85d492413b499336b7a": 1796162855,
-  "monthly_picks:0x76eca4109d0dfe8649d5e3861dfccac67ae7d630": 1796205823,
+  "monthly_picks:0x76eca4109d0dfe8649d5e3861dfccac67ae7d630": 1796205916,
   "monthly_picks:0xd24b95551eb288ff82bb625dcd7f32f62abdef76": 1796155720,
   "monthly_picks:0xe234959595e01dacd391a9502a6ad0edf4e3304a": 1796200813,
-  "monthly_picks:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1796204996,
+  "monthly_picks:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1796205916,
   "monthly_picks:0xeecca68c6ba447d104fe8945aa143344dd858392": 1796155720,
   "nonsports_limit:0x000d257d2dc7616feaef4ae0f14600fdf50a758e": 1796077486,
   "nonsports_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "nonsports_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796077486,
-  "nonsports_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796196362,
+  "nonsports_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796205905,
   "nonsports_limit:0x052f4191cd324a348835a846d34df5b0061e53fb": 1796135140,
   "nonsports_limit:0x0b0e1eb890038cc0f98d26d34842bbe4d1434826": 1796077486,
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796099016,
   "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796165945,
   "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796205701,
-  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796205788,
+  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796205935,
   "nonsports_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "nonsports_limit:0x2a97e8680fbed0ffcb4661cac73b066dd3e12ffb": 1796203108,
   "nonsports_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796183768,
@@ -8658,9 +8709,9 @@
   "nonsports_limit:0xe5b70fd855af9258d9463992e4f1ed7987905ee3": 1796188112,
   "nonsports_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796186417,
   "nonsports_limit:0xe899b5ea69afb161da7a35597b6fe70398860899": 1796178385,
-  "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796205778,
+  "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796205874,
   "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796191822,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796189189
  },
- "last_run_utc": "2026-12-02 10:04"
+ "last_run_utc": "2026-12-02 10:06"
 }
