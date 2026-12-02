@@ -1,8 +1,8 @@
 {
  "books": {
   "consistent": {
-   "cash": 8887.661456109461,
-   "fees": 238.9416713303516,
+   "cash": 8787.661456109461,
+   "fees": 241.42826323673873,
    "pending": {},
    "positions": {
     "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:48703857039341406036378100084242101883733049538531189792630452373288194165064": {
@@ -69,6 +69,22 @@
      "trader_price": 0.5599813299,
      "wallet": "0x2b344112f63e69a2e411b0cb7f200cbc0051176e"
     },
+    "0xa29a95714f8dd50a11ef1d80ce5b5485fa408264:69686914847496400427593242275464706007734090877465086316942759241323340431496": {
+     "category": "Sports",
+     "condition_id": "0xa82b3e6952bd4dbeab3297dbb9bea596b36974af829e17cad3397156dd203cfb",
+     "cost": 97.51340809361287,
+     "event_slug": "cs2-mouz-fut-2026-12-01",
+     "fee": 2.4865919063871282,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-02 07:35",
+     "outcome": "MOUZ",
+     "shares": 199.0069552930875,
+     "title": "Counter-Strike: MOUZ vs FUT Esports (BO3) - PGL Major Singapore Stage 3",
+     "token_id": "69686914847496400427593242275464706007734090877465086316942759241323340431496",
+     "trader": "superior30",
+     "trader_price": 0.5142438217,
+     "wallet": "0xa29a95714f8dd50a11ef1d80ce5b5485fa408264"
+    },
     "0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8:78268352125411519007433307336727362234666744168833775576471982186416192246745": {
      "category": "Sports",
      "condition_id": "0xa82b3e6952bd4dbeab3297dbb9bea596b36974af829e17cad3397156dd203cfb",
@@ -90,9 +106,29 @@
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 8932.649790540594,
+   "cash": 8832.649790540594,
    "fees": 7.026847065878852,
-   "pending": {},
+   "pending": {
+    "0xa29a95714f8dd50a11ef1d80ce5b5485fa408264:69686914847496400427593242275464706007734090877465086316942759241323340431496": {
+     "bid": 0.5142438217,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0xa82b3e6952bd4dbeab3297dbb9bea596b36974af829e17cad3397156dd203cfb",
+     "event_slug": "cs2-mouz-fut-2026-12-01",
+     "market_slug": "cs2-mouz-fut-2026-12-01",
+     "outcome": "MOUZ",
+     "posted_ts": 1796196989,
+     "time_utc": "2026-12-02 07:35",
+     "title": "Counter-Strike: MOUZ vs FUT Esports (BO3) - PGL Major Singapore Stage 3",
+     "token_id": "69686914847496400427593242275464706007734090877465086316942759241323340431496",
+     "trade_ts": 1796196953,
+     "trader": "superior30",
+     "trader_price": 0.5142438217,
+     "tx": "0xfa1f92571d856688106d1d7bb7cbd04975cc10bc1da3fdbcc4a3f42e5ddb6ca5",
+     "wallet": "0xa29a95714f8dd50a11ef1d80ce5b5485fa408264"
+    }
+   },
    "positions": {
     "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:48703857039341406036378100084242101883733049538531189792630452373288194165064": {
      "category": "Sports",
@@ -7224,7 +7260,7 @@
   "consistent:0x853c37a959a5791b849e3f3225c7f5963746bd03": 1796095325,
   "consistent:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "consistent:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796129768,
-  "consistent:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796137381,
+  "consistent:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796196953,
   "consistent:0xb320a88b354b77e5d6e26580b82105c976141acb": 1796181376,
   "consistent:0xb74e920c94f3d41843c5da4090b3d6155d5f62fd": 1796133389,
   "consistent:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796196392,
@@ -7244,7 +7280,7 @@
   "consistent_limit:0x853c37a959a5791b849e3f3225c7f5963746bd03": 1796095325,
   "consistent_limit:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "consistent_limit:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796129768,
-  "consistent_limit:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796137381,
+  "consistent_limit:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796196953,
   "consistent_limit:0xb320a88b354b77e5d6e26580b82105c976141acb": 1796181376,
   "consistent_limit:0xb74e920c94f3d41843c5da4090b3d6155d5f62fd": 1796133389,
   "consistent_limit:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796196392,
@@ -7281,8 +7317,8 @@
   "nonsports_limit:0x0b0e1eb890038cc0f98d26d34842bbe4d1434826": 1796077486,
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796099016,
   "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796165945,
-  "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796196371,
-  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796196574,
+  "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796196959,
+  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796196920,
   "nonsports_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "nonsports_limit:0x2a97e8680fbed0ffcb4661cac73b066dd3e12ffb": 1796196308,
   "nonsports_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796183768,
@@ -7304,7 +7340,7 @@
   "nonsports_limit:0x94e4c271a84d72f9efc8326606cee80b6e7c87e0": 1796196646,
   "nonsports_limit:0x99aa00fde98f1ee632a3a60c7d13cf0d14716c5a": 1796175278,
   "nonsports_limit:0xa080dadd87036ad01dbf5e9c254b0c3dbdba234f": 1796190584,
-  "nonsports_limit:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796137381,
+  "nonsports_limit:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796196953,
   "nonsports_limit:0xa30e451354cb41cfd46689a065defed989ea49d5": 1796157316,
   "nonsports_limit:0xb1ca909e848cc24ec4e220ce1c453bc290c51705": 1796077486,
   "nonsports_limit:0xb320a88b354b77e5d6e26580b82105c976141acb": 1796181376,
@@ -7320,9 +7356,9 @@
   "nonsports_limit:0xe5b70fd855af9258d9463992e4f1ed7987905ee3": 1796188112,
   "nonsports_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796186417,
   "nonsports_limit:0xe899b5ea69afb161da7a35597b6fe70398860899": 1796178385,
-  "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796196587,
+  "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796196899,
   "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796191822,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796189189
  },
- "last_run_utc": "2026-12-02 07:34"
+ "last_run_utc": "2026-12-02 07:36"
 }
