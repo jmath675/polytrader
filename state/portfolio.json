@@ -6336,9 +6336,29 @@
    "start_cash": 10000.0
   },
   "nonsports_limit": {
-   "cash": 7977.903014846322,
+   "cash": 7877.903014846322,
    "fees": 0.17299885616579655,
-   "pending": {},
+   "pending": {
+    "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:108834823725949411406986634524887915487564780154758510194651273396039131495085": {
+     "bid": 0.62,
+     "book": "nonsports_limit",
+     "budget": 100.0,
+     "category": "Finance",
+     "condition_id": "0x2cb15f57a6e890604fc45ca5d82cf2728f206b5be892f06d50fdc0dc32c73e7e",
+     "event_slug": "h100-average-rental-price-in-february-2027",
+     "market_slug": "h100-average-rental-price-in-february-2027-above-2pt80",
+     "outcome": "Yes",
+     "posted_ts": 1796195963,
+     "time_utc": "2026-12-02 07:18",
+     "title": "Will the average Ornn H100 rental price in February 2027 be above $2.80?",
+     "token_id": "108834823725949411406986634524887915487564780154758510194651273396039131495085",
+     "trade_ts": 1796195933,
+     "trader": "rainbowlilies",
+     "trader_price": 0.62,
+     "tx": "0x0480d67169d9f223d7d4d09c5b24daf5a66e1fd528b6cc0f0c08f65a7d7902b6",
+     "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
+    }
+   },
    "positions": {
     "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:101306277665866663774654718553332599830617871875632344662624602300639143501959": {
      "category": "Finance",
@@ -6945,8 +6965,8 @@
   "nonsports_limit:0x0b0e1eb890038cc0f98d26d34842bbe4d1434826": 1796077486,
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796099016,
   "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796165945,
-  "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796195786,
-  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796195044,
+  "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796195933,
+  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796195933,
   "nonsports_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "nonsports_limit:0x2a97e8680fbed0ffcb4661cac73b066dd3e12ffb": 1796193107,
   "nonsports_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796183768,
@@ -6984,9 +7004,9 @@
   "nonsports_limit:0xe5b70fd855af9258d9463992e4f1ed7987905ee3": 1796188112,
   "nonsports_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796186417,
   "nonsports_limit:0xe899b5ea69afb161da7a35597b6fe70398860899": 1796178385,
-  "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796191981,
+  "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796195950,
   "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796191822,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796189189
  },
- "last_run_utc": "2026-12-02 07:17"
+ "last_run_utc": "2026-12-02 07:19"
 }
