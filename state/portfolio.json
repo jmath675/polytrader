@@ -1,8 +1,8 @@
 {
  "books": {
   "consistent": {
-   "cash": 7553.596306200342,
-   "fees": 181.3868511843097,
+   "cash": 7353.596306200342,
+   "fees": 185.68983975245433,
    "pending": {},
    "positions": {
     "0x12ec6d71325afac2b4d25b3de94185e2c48d41ae:21472324680996687106635949634123701910660870286849302024658715047879733772245": {
@@ -229,6 +229,38 @@
      "trader_price": 0.48,
      "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
     },
+    "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:21472324680996687106635949634123701910660870286849302024658715047879733772245": {
+     "category": "Sports",
+     "condition_id": "0xf01d6e0f5405a63c2d36c84fa7605e0e480dcd4fb6fd23a110c42ab7317bbc8c",
+     "cost": 98.18360333824252,
+     "event_slug": "nba-ind-cle-2026-12-01",
+     "fee": 1.8163966617574867,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-02 00:19",
+     "outcome": "Cavaliers",
+     "shares": 155.84698942578177,
+     "title": "Pacers vs. Cavaliers",
+     "token_id": "21472324680996687106635949634123701910660870286849302024658715047879733772245",
+     "trader": "hewhodoesit",
+     "trader_price": 0.62,
+     "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
+    },
+    "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:39592768778723089263878651634070164593132649163338727334936965487117478338278": {
+     "category": "Sports",
+     "condition_id": "0x5a056222900f133bf230945f45b2ae248d8cea69674a3c492993b9d72a01f9ae",
+     "cost": 97.51340809361287,
+     "event_slug": "nba-atl-mia-2026-12-01",
+     "fee": 2.4865919063871282,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-02 00:19",
+     "outcome": "Hawks",
+     "shares": 199.0069552930875,
+     "title": "Spread: Heat (-2.5)",
+     "token_id": "39592768778723089263878651634070164593132649163338727334936965487117478338278",
+     "trader": "hewhodoesit",
+     "trader_price": 0.4800001049,
+     "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
+    },
     "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:41454664311177428443570835488463743639008197197751435042391025711914931387766": {
      "category": "Sports",
      "condition_id": "0x7ba496e5a283564d4c549478542fc3eab2537aecac2dc8584efe82828375fa0e",
@@ -298,9 +330,47 @@
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 8794.953011056252,
+   "cash": 8594.953011056252,
    "fees": 7.026847065878852,
    "pending": {
+    "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:21472324680996687106635949634123701910660870286849302024658715047879733772245": {
+     "bid": 0.62,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0xf01d6e0f5405a63c2d36c84fa7605e0e480dcd4fb6fd23a110c42ab7317bbc8c",
+     "event_slug": "nba-ind-cle-2026-12-01",
+     "market_slug": "nba-ind-cle-2026-12-01",
+     "outcome": "Cavaliers",
+     "posted_ts": 1796170896,
+     "time_utc": "2026-12-02 00:19",
+     "title": "Pacers vs. Cavaliers",
+     "token_id": "21472324680996687106635949634123701910660870286849302024658715047879733772245",
+     "trade_ts": 1796170792,
+     "trader": "hewhodoesit",
+     "trader_price": 0.62,
+     "tx": "0x035625485a05031359f614993fce68347162efae967336de9a1b52f3d541e715",
+     "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
+    },
+    "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:39592768778723089263878651634070164593132649163338727334936965487117478338278": {
+     "bid": 0.4800001049,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0x5a056222900f133bf230945f45b2ae248d8cea69674a3c492993b9d72a01f9ae",
+     "event_slug": "nba-atl-mia-2026-12-01",
+     "market_slug": "nba-atl-mia-2026-12-01-spread-home-2pt5",
+     "outcome": "Hawks",
+     "posted_ts": 1796170896,
+     "time_utc": "2026-12-02 00:19",
+     "title": "Spread: Heat (-2.5)",
+     "token_id": "39592768778723089263878651634070164593132649163338727334936965487117478338278",
+     "trade_ts": 1796170771,
+     "trader": "hewhodoesit",
+     "trader_price": 0.4800001049,
+     "tx": "0xc7d8a9f324e3a601f870619164ff284e12906bfb20ad0ba7bbd3de11296c0ae9",
+     "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
+    },
     "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:41454664311177428443570835488463743639008197197751435042391025711914931387766": {
      "bid": 0.52,
      "book": "consistent_limit",
@@ -455,8 +525,8 @@
    "start_cash": 10000.0
   },
   "homerunhazard": {
-   "cash": 4859.7958770881705,
-   "fees": 154.51223896642378,
+   "cash": 4849.7958770881705,
+   "fees": 154.75614140544818,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:100326652122541739384828145897647377399007453844273247563395963916761269064217": {
@@ -2441,6 +2511,22 @@
      "token_id": "21623642514255160912422572425389819907010115944541845522542517726901707393014",
      "trader": "HomeRunHazard",
      "trader_price": 0.78,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:21985290040064185867906087578518078855743844346657994168211435853502622493144": {
+     "category": "Sports",
+     "condition_id": "0xbfd8f89061737829b6d431c2bfbc36d422befe0a3b45027a014f2acd01fd1fec",
+     "cost": 9.756097560975611,
+     "event_slug": "cbb-no-arz-2026-12-01",
+     "fee": 0.2439024390243903,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-02 00:19",
+     "outcome": "New Orleans Privateers",
+     "shares": 19.512195121951223,
+     "title": "Spread: Arizona Wildcats (-36.5)",
+     "token_id": "21985290040064185867906087578518078855743844346657994168211435853502622493144",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.480000325,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:22159694060898105748079643269984657483922281356015214757872317092168924055304": {
@@ -18242,7 +18328,7 @@
    "start_cash": 10000.0
   },
   "millionaires": {
-   "cash": 8420.0,
+   "cash": 8453.653916678695,
    "fees": 34.44387598851773,
    "pending": {},
    "positions": {
@@ -20662,38 +20748,6 @@
      "trader_price": 0.78,
      "wallet": "0xa19cbababc312f9df185e49d7004c249ed1ade6b"
     },
-    "0xa19cbababc312f9df185e49d7004c249ed1ade6b:850962812190455062775827114238329980129118943055228323245954040887580295168": {
-     "category": "Crypto",
-     "condition_id": "0x01e1a0bcf846d85367e70c56bea470e12c000000000000000000000000000000",
-     "cost": 9.970595273706252,
-     "event_slug": "what-price-will-ethereum-hit-on-december-1-2026",
-     "fee": 0.029404726293748136,
-     "fee_rate": 0.01,
-     "opened_utc": "2026-12-01 22:37",
-     "outcome": "Yes",
-     "shares": 14.141683484093313,
-     "title": "Will Ethereum dip to $1,650 on December 1?",
-     "token_id": "850962812190455062775827114238329980129118943055228323245954040887580295168",
-     "trader": "Tokor",
-     "trader_price": 0.71,
-     "wallet": "0xa19cbababc312f9df185e49d7004c249ed1ade6b"
-    },
-    "0xa19cbababc312f9df185e49d7004c249ed1ade6b:855084188011244509255145076067887962681996354598495932314274783492587913216": {
-     "category": "Crypto",
-     "condition_id": "0x01e3f5e34b96ba593fc520cc874b945601000000000000000000000000000000",
-     "cost": 9.951238929246692,
-     "event_slug": "what-price-will-bitcoin-hit-on-december-1-2026",
-     "fee": 0.048761070753308794,
-     "fee_rate": 0.01,
-     "opened_utc": "2026-12-01 20:17",
-     "outcome": "Yes",
-     "shares": 19.512233194601354,
-     "title": "Will Bitcoin dip to $60,000 on December 1?",
-     "token_id": "855084188011244509255145076067887962681996354598495932314274783492587913216",
-     "trader": "Tokor",
-     "trader_price": 0.5284420916,
-     "wallet": "0xa19cbababc312f9df185e49d7004c249ed1ade6b"
-    },
     "0xa19cbababc312f9df185e49d7004c249ed1ade6b:875587356543980954196233223345675148386602499267616505031266486822648152064": {
      "category": "Crypto",
      "condition_id": "0x01ef909c1564e46b4c49eb2df685b9fdf7000000000000000000000000000000",
@@ -20775,7 +20829,7 @@
      "wallet": "0xf705fa045201391d9632b7f3cde06a5e24453ca7"
     }
    },
-   "realized_pnl": 0.0,
+   "realized_pnl": 13.653916678694667,
    "start_cash": 10000.0
   },
   "monthly_picks": {
@@ -20836,7 +20890,7 @@
    "start_cash": 10000.0
   },
   "nonsports_limit": {
-   "cash": 7949.365392366988,
+   "cash": 7749.365392366988,
    "fees": 0.16548262123921154,
    "pending": {
     "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:18492906098826275257265708139653302186193514680315105584504884174064446472383": {
@@ -20894,6 +20948,44 @@
      "trader": "rainbowlilies",
      "trader_price": 0.85,
      "tx": "0xed7b47017308d80ea8277e640602c539c1e067f54ba5f3f4ab59fb3919b14a1e",
+     "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
+    },
+    "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:47897082647377756393964128865698929731061924884775826975977864778588732858938": {
+     "bid": 0.18,
+     "book": "nonsports_limit",
+     "budget": 100.0,
+     "category": "Finance",
+     "condition_id": "0xdc738460652d488aadba749f8ec540afcbf1011bb004aea01d065a289e494630",
+     "event_slug": "another-nvidia-board-member-announced-resignation-or-removal-byptptpt",
+     "market_slug": "another-nvidia-board-member-announced-resignation-or-removal-by-december-15-2026",
+     "outcome": "Yes",
+     "posted_ts": 1796170907,
+     "time_utc": "2026-12-02 00:20",
+     "title": "Another NVIDIA board member announced resignation or removal by December 15, 2026?",
+     "token_id": "47897082647377756393964128865698929731061924884775826975977864778588732858938",
+     "trade_ts": 1796170822,
+     "trader": "rainbowlilies",
+     "trader_price": 0.18,
+     "tx": "0xf67110047508cbf9cf7e3d988588cc9f50088f0cbcf3603421d740dbde8e9cf6",
+     "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
+    },
+    "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:91064198099344673238668700285360429580242099308860478299957637569805578796260": {
+     "bid": 0.25,
+     "book": "nonsports_limit",
+     "budget": 100.0,
+     "category": "Finance",
+     "condition_id": "0xf7d8c139d43719d589f9b85946b18c015a85e2e527d758dcd30ce0ff06182541",
+     "event_slug": "nvidia-vp-kimberly-powell-announced-resignation-or-removal-byptptpt",
+     "market_slug": "kimberly-powell-announced-resignation-or-removal-by-december-31-2026",
+     "outcome": "Yes",
+     "posted_ts": 1796170907,
+     "time_utc": "2026-12-02 00:19",
+     "title": "Kimberly Powell announced resignation or removal by December 31, 2026?",
+     "token_id": "91064198099344673238668700285360429580242099308860478299957637569805578796260",
+     "trade_ts": 1796170765,
+     "trader": "rainbowlilies",
+     "trader_price": 0.25,
+     "tx": "0x0af37a25f96273968abbe175e12e481378a86edb600535ad548b04b68fdab6eb",
      "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
     }
    },
@@ -21404,7 +21496,7 @@
   "consistent:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796168399,
   "consistent:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
   "consistent:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796168918,
-  "consistent:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796170699,
+  "consistent:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796170792,
   "consistent_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "consistent_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796077486,
   "consistent_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796128066,
@@ -21424,13 +21516,13 @@
   "consistent_limit:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796168399,
   "consistent_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
   "consistent_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796168918,
-  "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796170699,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796170744,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796170744,
-  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796170744,
+  "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796170792,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796170889,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796170889,
+  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796170889,
   "millionaires:0x44c1dfe43260c94ed4f1d00de2e1f80fb113ebc1": 1796151890,
-  "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796170744,
-  "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796170715,
+  "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796170889,
+  "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796170861,
   "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796167351,
@@ -21456,7 +21548,7 @@
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796099016,
   "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796165945,
   "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796141233,
-  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796170739,
+  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796170822,
   "nonsports_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "nonsports_limit:0x2a97e8680fbed0ffcb4661cac73b066dd3e12ffb": 1796134816,
   "nonsports_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796161831,
@@ -21465,7 +21557,7 @@
   "nonsports_limit:0x40c5a949d84bbe1eecef2fb74a6d53c9a05f1c18": 1796077486,
   "nonsports_limit:0x44b637282c62c62eb96f79ab8952b9bb0c63672a": 1796167303,
   "nonsports_limit:0x620f9b1d13960f1380fc7abd7d556dedfe52512b": 1796093504,
-  "nonsports_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796170715,
+  "nonsports_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796170861,
   "nonsports_limit:0x686beac4a954696574277b0fdd353f1d9708a463": 1796150689,
   "nonsports_limit:0x6acc53b652be5105fe12e90abe825b24bcfe6a11": 1796169410,
   "nonsports_limit:0x6bab66c4bb24c96ed14dcca0f0979b38a6830fe5": 1796164093,
@@ -21489,14 +21581,14 @@
   "nonsports_limit:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796159753,
   "nonsports_limit:0xd1049158a102840ce595efc6ab683a0cb6fbacef": 1796154230,
   "nonsports_limit:0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2": 1796170348,
-  "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796170705,
+  "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796170864,
   "nonsports_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
   "nonsports_limit:0xe5b70fd855af9258d9463992e4f1ed7987905ee3": 1796095985,
   "nonsports_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796168918,
   "nonsports_limit:0xe899b5ea69afb161da7a35597b6fe70398860899": 1796168527,
   "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796167438,
-  "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796170699,
+  "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796170792,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796163913
  },
- "last_run_utc": "2026-12-02 00:19"
+ "last_run_utc": "2026-12-02 00:21"
 }
