@@ -1,7 +1,7 @@
 {
  "books": {
   "consistent": {
-   "cash": 9329.906808143318,
+   "cash": 9229.906808143318,
    "fees": 265.9209173594705,
    "pending": {},
    "positions": {
@@ -52,6 +52,22 @@
      "trader": "MAGATheeStallion",
      "trader_price": 0.5599813299,
      "wallet": "0x2b344112f63e69a2e411b0cb7f200cbc0051176e"
+    },
+    "0x853c37a959a5791b849e3f3225c7f5963746bd03:1507744758511144558263623459899956467548763419522526462308518027912401299177": {
+     "category": "Politics",
+     "condition_id": "0xdbe93b5a701f36076a560fa4b9ba59e365a6e8e2ea6a83764640010657277ca4",
+     "cost": 100.0,
+     "event_slug": "who-will-be-the-next-prime-minister-of-israel-after-the-next-election",
+     "fee": 0.0,
+     "fee_rate": 0.0,
+     "opened_utc": "2026-12-02 14:45",
+     "outcome": "No",
+     "shares": 579.4972,
+     "title": "Will Gadi Eizenkot be the next Prime Minister of Israel?",
+     "token_id": "1507744758511144558263623459899956467548763419522526462308518027912401299177",
+     "trader": "WarriorPooh",
+     "trader_price": 0.162587367,
+     "wallet": "0x853c37a959a5791b849e3f3225c7f5963746bd03"
     },
     "0xa29a95714f8dd50a11ef1d80ce5b5485fa408264:81164321416594578425376381030164757415636792168130811486019677454662420251380": {
      "category": "Sports",
@@ -122,9 +138,29 @@
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 9141.567189734711,
+   "cash": 9041.567189734711,
    "fees": 8.082827500815736,
-   "pending": {},
+   "pending": {
+    "0x853c37a959a5791b849e3f3225c7f5963746bd03:1507744758511144558263623459899956467548763419522526462308518027912401299177": {
+     "bid": 0.162587367,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Politics",
+     "condition_id": "0xdbe93b5a701f36076a560fa4b9ba59e365a6e8e2ea6a83764640010657277ca4",
+     "event_slug": "who-will-be-the-next-prime-minister-of-israel-after-the-next-election",
+     "market_slug": "will-gadi-eizenkot-be-the-next-prime-minister-of-israel",
+     "outcome": "No",
+     "posted_ts": 1796222840,
+     "time_utc": "2026-12-02 14:45",
+     "title": "Will Gadi Eizenkot be the next Prime Minister of Israel?",
+     "token_id": "1507744758511144558263623459899956467548763419522526462308518027912401299177",
+     "trade_ts": 1796222759,
+     "trader": "WarriorPooh",
+     "trader_price": 0.162587367,
+     "tx": "0xc052ebc54383e4ab57104cbc6bcdf8eaf29651c1bfd9d9d9564338142da0f5ab",
+     "wallet": "0x853c37a959a5791b849e3f3225c7f5963746bd03"
+    }
+   },
    "positions": {
     "0x2b344112f63e69a2e411b0cb7f200cbc0051176e:8203525040113848950384854551879466379090029643299379715389696898900303651641": {
      "category": "Sports",
@@ -227,8 +263,8 @@
    "start_cash": 10000.0
   },
   "homerunhazard": {
-   "cash": 6839.757197800565,
-   "fees": 235.71410137379593,
+   "cash": 6829.757197800565,
+   "fees": 235.98174127647232,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:100252795905904571834665670379098379791180396337544933407981086494682582122336": {
@@ -4069,6 +4105,22 @@
      "token_id": "81519198646513391801070342439669174699434223294724068567838124536119795769321",
      "trader": "HomeRunHazard",
      "trader_price": 0.47,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:8186611230978285447724466174404330297360673825403143567939993048281246974662": {
+     "category": "Sports",
+     "condition_id": "0xc2dba29758e9f4e0e2bdd90195ddf7a7cd6129dbd0307072682437ea822227e0",
+     "cost": 9.732360097323602,
+     "event_slug": "nba-ind-atl-2026-12-02",
+     "fee": 0.26763990267639903,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-02 14:47",
+     "outcome": "Over",
+     "shares": 21.627466882941334,
+     "title": "Pacers vs. Hawks: O/U 228.5",
+     "token_id": "8186611230978285447724466174404330297360673825403143567939993048281246974662",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.4300000159,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:82241164391366301161419504870806818843184040100584845761273940715557077369462": {
@@ -15989,7 +16041,7 @@
   "consistent:0x40c5a949d84bbe1eecef2fb74a6d53c9a05f1c18": 1796077486,
   "consistent:0x44b637282c62c62eb96f79ab8952b9bb0c63672a": 1796176235,
   "consistent:0x620f9b1d13960f1380fc7abd7d556dedfe52512b": 1796093504,
-  "consistent:0x853c37a959a5791b849e3f3225c7f5963746bd03": 1796095325,
+  "consistent:0x853c37a959a5791b849e3f3225c7f5963746bd03": 1796222759,
   "consistent:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "consistent:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796129768,
   "consistent:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796222450,
@@ -16009,7 +16061,7 @@
   "consistent_limit:0x40c5a949d84bbe1eecef2fb74a6d53c9a05f1c18": 1796077486,
   "consistent_limit:0x44b637282c62c62eb96f79ab8952b9bb0c63672a": 1796176235,
   "consistent_limit:0x620f9b1d13960f1380fc7abd7d556dedfe52512b": 1796093504,
-  "consistent_limit:0x853c37a959a5791b849e3f3225c7f5963746bd03": 1796095325,
+  "consistent_limit:0x853c37a959a5791b849e3f3225c7f5963746bd03": 1796222759,
   "consistent_limit:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "consistent_limit:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796129768,
   "consistent_limit:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796222450,
@@ -16019,17 +16071,17 @@
   "consistent_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796220571,
   "consistent_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796222054,
   "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796191822,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796222714,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796222714,
-  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796222714,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796222828,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796222828,
+  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796222828,
   "millionaires:0x44c1dfe43260c94ed4f1d00de2e1f80fb113ebc1": 1796151890,
-  "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796222714,
+  "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796222828,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796210888,
   "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796222482,
   "millionaires:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796151890,
-  "millionaires:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796220721,
+  "millionaires:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796222830,
   "millionaires:0xcc500cbcc8b7cf5bd21975ebbea34f21b5644c82": 1796152525,
   "millionaires:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796151890,
   "millionaires:0xf0318c32136c2db7fec88b84869aee6a1106c80c": 1796151890,
@@ -16065,7 +16117,7 @@
   "nonsports_limit:0x6bab66c4bb24c96ed14dcca0f0979b38a6830fe5": 1796185796,
   "nonsports_limit:0x6e1cff963c1947552e597a52beb572d543eb4707": 1796219857,
   "nonsports_limit:0x709e8dcb133555794decc598e07f2c923b8366f5": 1796077486,
-  "nonsports_limit:0x853c37a959a5791b849e3f3225c7f5963746bd03": 1796095325,
+  "nonsports_limit:0x853c37a959a5791b849e3f3225c7f5963746bd03": 1796222759,
   "nonsports_limit:0x906fd5683ec51f215164f55b06bbee2b0f1288b4": 1796170166,
   "nonsports_limit:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "nonsports_limit:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796129768,
@@ -16092,5 +16144,5 @@
   "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796191822,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796211325
  },
- "last_run_utc": "2026-12-02 14:45"
+ "last_run_utc": "2026-12-02 14:47"
 }
