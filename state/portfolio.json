@@ -202,28 +202,9 @@
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 9048.53695046084,
+   "cash": 9085.84077614084,
    "fees": 8.098821739998735,
    "pending": {
-    "0x853c37a959a5791b849e3f3225c7f5963746bd03:47749294763210975399772211538905568749154187819345394767334399567488682953705": {
-     "bid": 0.52,
-     "book": "consistent_limit",
-     "budget": 100.0,
-     "category": "Politics",
-     "condition_id": "0x82206d156b087469157276eb2f20d46e273795d208d57eca44dedbd675253ef7",
-     "event_slug": "us-iran-effective-ceasefire-continues-throughptptpt-20261130",
-     "market_slug": "us-x-iran-effective-ceasefire-continues-through-december-7-20261130",
-     "outcome": "No",
-     "posted_ts": 1796244474,
-     "time_utc": "2026-12-02 20:46",
-     "title": "US x Iran effective ceasefire continues through December 7, 2026?",
-     "token_id": "47749294763210975399772211538905568749154187819345394767334399567488682953705",
-     "trade_ts": 1796244403,
-     "trader": "WarriorPooh",
-     "trader_price": 0.52,
-     "tx": "0x58ba65c9155223f1a487621a0883561ef98705cae6baf7e014ca675810482a74",
-     "wallet": "0x853c37a959a5791b849e3f3225c7f5963746bd03"
-    },
     "0xb320a88b354b77e5d6e26580b82105c976141acb:112297872618881717411706945716671344071451346548312273652621576594827916684940": {
      "bid": 0.400000024,
      "book": "consistent_limit",
@@ -242,25 +223,6 @@
      "trader_price": 0.400000024,
      "tx": "0x528edf48487c5308068a6761ed06963013d4a70164c7b92ae609fc4190a48a13",
      "wallet": "0xb320a88b354b77e5d6e26580b82105c976141acb"
-    },
-    "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:89140966397647716021314291030613746963806554934986132889515534627917871882737": {
-     "bid": 0.51,
-     "book": "consistent_limit",
-     "budget": 100.0,
-     "category": "Sports",
-     "condition_id": "0x35f0b88c6d9b5a3e46c1715391b43aab4373e06977f0c7224bcd9ef3d83c5eb0",
-     "event_slug": "nba-min-lac-2026-12-02",
-     "market_slug": "nba-min-lac-2026-12-02-spread-away-5pt5",
-     "outcome": "Clippers",
-     "posted_ts": 1796245184,
-     "time_utc": "2026-12-02 20:58",
-     "title": "Spread: Timberwolves (-5.5)",
-     "token_id": "89140966397647716021314291030613746963806554934986132889515534627917871882737",
-     "trade_ts": 1796245138,
-     "trader": "hewhodoesit",
-     "trader_price": 0.51,
-     "tx": "0xea090f458244fe6011e743c56e59dfaa46b8c63ab92cebf86a96896f184f8ee5",
-     "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
     }
    },
    "positions": {
@@ -360,6 +322,22 @@
      "trader_price": 0.4945723629,
      "wallet": "0x853c37a959a5791b849e3f3225c7f5963746bd03"
     },
+    "0x853c37a959a5791b849e3f3225c7f5963746bd03:47749294763210975399772211538905568749154187819345394767334399567488682953705": {
+     "category": "Politics",
+     "condition_id": "0x82206d156b087469157276eb2f20d46e273795d208d57eca44dedbd675253ef7",
+     "cost": 62.696174320000004,
+     "event_slug": "us-iran-effective-ceasefire-continues-throughptptpt-20261130",
+     "fee": 0.0,
+     "fee_rate": 0.0,
+     "opened_utc": "2026-12-02 21:02",
+     "outcome": "No",
+     "shares": 120.56956600000001,
+     "title": "US x Iran effective ceasefire continues through December 7, 2026?",
+     "token_id": "47749294763210975399772211538905568749154187819345394767334399567488682953705",
+     "trader": "WarriorPooh",
+     "trader_price": 0.52,
+     "wallet": "0x853c37a959a5791b849e3f3225c7f5963746bd03"
+    },
     "0x853c37a959a5791b849e3f3225c7f5963746bd03:897730198897484305474772703621707620766316859642044522237143809678662165831": {
      "category": "Tech",
      "condition_id": "0x67e226dd269dd07f42412a17e2d89c0687e5ef0b57081c69d9bd57c2733369a5",
@@ -423,14 +401,30 @@
      "trader": "hewhodoesit",
      "trader_price": 0.47,
      "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
+    },
+    "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:89140966397647716021314291030613746963806554934986132889515534627917871882737": {
+     "category": "Sports",
+     "condition_id": "0x35f0b88c6d9b5a3e46c1715391b43aab4373e06977f0c7224bcd9ef3d83c5eb0",
+     "cost": 100.0,
+     "event_slug": "nba-min-lac-2026-12-02",
+     "fee": 0.0,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-02 20:59",
+     "outcome": "Clippers",
+     "shares": 196.078431372549,
+     "title": "Spread: Timberwolves (-5.5)",
+     "token_id": "89140966397647716021314291030613746963806554934986132889515534627917871882737",
+     "trader": "hewhodoesit",
+     "trader_price": 0.51,
+     "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
     }
    },
    "realized_pnl": -67.37718842719019,
    "start_cash": 10000.0
   },
   "homerunhazard": {
-   "cash": 4692.690084994264,
-   "fees": 288.8355790314229,
+   "cash": 4682.690084994264,
+   "fees": 289.04605382339554,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:100252795905904571834665670379098379791180396337544933407981086494682582122336": {
@@ -607,6 +601,22 @@
      "token_id": "10217274396963516194626332382534388176262925153098304773667332846489645584620",
      "trader": "HomeRunHazard",
      "trader_price": 0.53,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:102380422311714240460500889886734117009291398949682885243013599675139523942653": {
+     "category": "Sports",
+     "condition_id": "0xb012f2676eaca8e41f4796eb63042d9036d04627bff7113dee5aa82895ff4e8f",
+     "cost": 9.78952520802741,
+     "event_slug": "nba-min-lac-2026-12-02",
+     "fee": 0.21047479197258936,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-02 21:04",
+     "outcome": "Clippers",
+     "shares": 17.174605628118265,
+     "title": "Spread: Timberwolves (-6.5)",
+     "token_id": "102380422311714240460500889886734117009291398949682885243013599675139523942653",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.5600000008,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:103636656748984511048773326681255460428700342133020666343685066794150759147965": {
@@ -24058,7 +24068,7 @@
    "start_cash": 10000.0
   },
   "nonsports_limit": {
-   "cash": 7275.090369570372,
+   "cash": 7356.965368914121,
    "fees": 2.127124626353504,
    "pending": {
     "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:23904279319958378686709547826809954308513208716040707644335102793740512248279": {
@@ -24078,25 +24088,6 @@
      "trader": "rainbowlilies",
      "trader_price": 0.44,
      "tx": "0x43bcf00f9b283675c338882286bf990e4c2ffa17ff17e9d40c9512ab26d1880f",
-     "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
-    },
-    "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:86898259308091719491113439459802582219012500976549031861986824875598790380810": {
-     "bid": 0.580000021,
-     "book": "nonsports_limit",
-     "budget": 100.0,
-     "category": "Tech",
-     "condition_id": "0xe8ccfb67b98ca5a3b2669640605865a5e9b95f6ecd077ec914ec0d5efc2b5ac8",
-     "event_slug": "nvidia-resumes-china-ai-chip-shipments-by",
-     "market_slug": "nvidia-resumes-china-ai-chip-shipments-by-december-31-2027",
-     "outcome": "Yes",
-     "posted_ts": 1796245191,
-     "time_utc": "2026-12-02 20:59",
-     "title": "Will NVIDIA resume China AI chip shipments by December 31, 2027?",
-     "token_id": "86898259308091719491113439459802582219012500976549031861986824875598790380810",
-     "trade_ts": 1796245175,
-     "trader": "rainbowlilies",
-     "trader_price": 0.580000021,
-     "tx": "0xb9405451c8d615109ae5fdc40c49560d98e3a9fe96fe2fe235e5d19ea220be49",
      "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
     },
     "0xa080dadd87036ad01dbf5e9c254b0c3dbdba234f:59898770558538301164281524749298090983443596287632908842778429060491430865780": {
@@ -24504,6 +24495,22 @@
      "trader_price": 0.27,
      "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
     },
+    "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:86898259308091719491113439459802582219012500976549031861986824875598790380810": {
+     "category": "Tech",
+     "condition_id": "0xe8ccfb67b98ca5a3b2669640605865a5e9b95f6ecd077ec914ec0d5efc2b5ac8",
+     "cost": 18.125000656250002,
+     "event_slug": "nvidia-resumes-china-ai-chip-shipments-by",
+     "fee": 0.0,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-02 21:00",
+     "outcome": "Yes",
+     "shares": 31.25,
+     "title": "Will NVIDIA resume China AI chip shipments by December 31, 2027?",
+     "token_id": "86898259308091719491113439459802582219012500976549031861986824875598790380810",
+     "trader": "rainbowlilies",
+     "trader_price": 0.580000021,
+     "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
+    },
     "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:90174833046765743799784518616305527998379914324157868693192028049029048731365": {
      "category": "Finance",
      "condition_id": "0x87118d51ada49f950e55bde9ed823645a59a084ae5e77fcd5d8843da744c91d4",
@@ -24797,7 +24804,7 @@
   "consistent:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "consistent:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796129768,
   "consistent:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796224280,
-  "consistent:0xb320a88b354b77e5d6e26580b82105c976141acb": 1796245199,
+  "consistent:0xb320a88b354b77e5d6e26580b82105c976141acb": 1796245490,
   "consistent:0xb74e920c94f3d41843c5da4090b3d6155d5f62fd": 1796133389,
   "consistent:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796210234,
   "consistent:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796230765,
@@ -24817,17 +24824,17 @@
   "consistent_limit:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "consistent_limit:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796129768,
   "consistent_limit:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796224280,
-  "consistent_limit:0xb320a88b354b77e5d6e26580b82105c976141acb": 1796245199,
+  "consistent_limit:0xb320a88b354b77e5d6e26580b82105c976141acb": 1796245490,
   "consistent_limit:0xb74e920c94f3d41843c5da4090b3d6155d5f62fd": 1796133389,
   "consistent_limit:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796210234,
   "consistent_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796230765,
   "consistent_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796241760,
   "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796245138,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796245379,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796245379,
-  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796245379,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796245492,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796245492,
+  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796245492,
   "millionaires:0x44c1dfe43260c94ed4f1d00de2e1f80fb113ebc1": 1796151890,
-  "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796245379,
+  "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796245492,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796240039,
   "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
@@ -24837,7 +24844,7 @@
   "millionaires:0xcc500cbcc8b7cf5bd21975ebbea34f21b5644c82": 1796152525,
   "millionaires:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796151890,
   "millionaires:0xf0318c32136c2db7fec88b84869aee6a1106c80c": 1796151890,
-  "millionaires:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796243933,
+  "millionaires:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796245534,
   "monthly_picks:0x23d81ba9371e576015c1e562db09c689f56b0288": 1796155720,
   "monthly_picks:0x6139c42e48cf190e67a0a85d492413b499336b7a": 1796245387,
   "monthly_picks:0x76eca4109d0dfe8649d5e3861dfccac67ae7d630": 1796244175,
@@ -24879,7 +24886,7 @@
   "nonsports_limit:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796224280,
   "nonsports_limit:0xa30e451354cb41cfd46689a065defed989ea49d5": 1796157316,
   "nonsports_limit:0xb1ca909e848cc24ec4e220ce1c453bc290c51705": 1796223112,
-  "nonsports_limit:0xb320a88b354b77e5d6e26580b82105c976141acb": 1796245199,
+  "nonsports_limit:0xb320a88b354b77e5d6e26580b82105c976141acb": 1796245490,
   "nonsports_limit:0xb4f2310271b208f35b543bde10522db44cf67851": 1796077486,
   "nonsports_limit:0xb5d19b53c973be1097119c9ddc48fcb18fff6e35": 1796238331,
   "nonsports_limit:0xb74e920c94f3d41843c5da4090b3d6155d5f62fd": 1796133389,
@@ -24887,7 +24894,7 @@
   "nonsports_limit:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796241778,
   "nonsports_limit:0xd1049158a102840ce595efc6ab683a0cb6fbacef": 1796244328,
   "nonsports_limit:0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2": 1796242237,
-  "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796245405,
+  "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796245496,
   "nonsports_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796230765,
   "nonsports_limit:0xe5b70fd855af9258d9463992e4f1ed7987905ee3": 1796188112,
   "nonsports_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796241760,
@@ -24896,5 +24903,5 @@
   "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796245138,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796211325
  },
- "last_run_utc": "2026-12-02 21:03"
+ "last_run_utc": "2026-12-02 21:05"
 }
