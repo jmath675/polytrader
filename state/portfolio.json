@@ -1,8 +1,8 @@
 {
  "books": {
   "consistent": {
-   "cash": 8824.25279880426,
-   "fees": 249.01741182912554,
+   "cash": 8986.26954167413,
+   "fees": 250.64062874993223,
    "pending": {},
    "positions": {
     "0x2b344112f63e69a2e411b0cb7f200cbc0051176e:50005345995962121024410688717578335240251404096467573994327096737108060823874": {
@@ -53,6 +53,22 @@
      "trader_price": 0.5599813299,
      "wallet": "0x2b344112f63e69a2e411b0cb7f200cbc0051176e"
     },
+    "0xa29a95714f8dd50a11ef1d80ce5b5485fa408264:23900050341890873118887228505183262383131513232357482870289990969600942354908": {
+     "category": "Sports",
+     "condition_id": "0x156a8003c0f9fb1174b6232738f7865e0f99cc8634633525ad422606eea3bb22",
+     "cost": 98.37678307919332,
+     "event_slug": "cs2-vit-g2-2026-12-01",
+     "fee": 1.6232169208066898,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-02 09:23",
+     "outcome": "Vitality",
+     "shares": 146.83101952118403,
+     "title": "Counter-Strike: Vitality vs G2 - Map 1 Winner",
+     "token_id": "23900050341890873118887228505183262383131513232357482870289990969600942354908",
+     "trader": "superior30",
+     "trader_price": 0.6786894929,
+     "wallet": "0xa29a95714f8dd50a11ef1d80ce5b5485fa408264"
+    },
     "0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8:78268352125411519007433307336727362234666744168833775576471982186416192246745": {
      "category": "Sports",
      "condition_id": "0xa82b3e6952bd4dbeab3297dbb9bea596b36974af829e17cad3397156dd203cfb",
@@ -84,31 +100,35 @@
      "trader": "double6",
      "trader_price": 0.3,
      "wallet": "0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8"
-    },
-    "0xde6ac29d109206b9cec30e930115e912028b80dc:58790172412839635459231240786063412541033341978813857306272469320234570307167": {
-     "category": "Sports",
-     "condition_id": "0xb2be1683efdb408588c080a1686692b426ea18dd27e821527b221c983b0297f7",
-     "cost": 96.94619486185168,
-     "event_slug": "cs2-mouz-fut-2026-12-01",
-     "fee": 3.053805138148328,
-     "fee_rate": 0.05,
-     "opened_utc": "2026-12-02 08:04",
-     "outcome": "FUT Esports",
-     "shares": 262.0167428698694,
-     "title": "Counter-Strike: MOUZ vs FUT Esports - Map 2 Winner",
-     "token_id": "58790172412839635459231240786063412541033341978813857306272469320234570307167",
-     "trader": "sange772",
-     "trader_price": 0.37,
-     "wallet": "0xde6ac29d109206b9cec30e930115e912028b80dc"
     }
    },
-   "realized_pnl": -575.7472011957419,
+   "realized_pnl": -413.7304583258725,
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 8756.313331426854,
+   "cash": 8926.583601697124,
    "fees": 7.426780306549737,
-   "pending": {},
+   "pending": {
+    "0xa29a95714f8dd50a11ef1d80ce5b5485fa408264:23900050341890873118887228505183262383131513232357482870289990969600942354908": {
+     "bid": 0.6786894929,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0x156a8003c0f9fb1174b6232738f7865e0f99cc8634633525ad422606eea3bb22",
+     "event_slug": "cs2-vit-g2-2026-12-01",
+     "market_slug": "cs2-vit-g2-2026-12-01-game1",
+     "outcome": "Vitality",
+     "posted_ts": 1796203521,
+     "time_utc": "2026-12-02 09:23",
+     "title": "Counter-Strike: Vitality vs G2 - Map 1 Winner",
+     "token_id": "23900050341890873118887228505183262383131513232357482870289990969600942354908",
+     "trade_ts": 1796203432,
+     "trader": "superior30",
+     "trader_price": 0.6786894929,
+     "tx": "0x4d7491a6c544b3dcc5ecf13de5e11b26bc7746347825a2a5c2cffaa2e34edfa1",
+     "wallet": "0xa29a95714f8dd50a11ef1d80ce5b5485fa408264"
+    }
+   },
    "positions": {
     "0x2b344112f63e69a2e411b0cb7f200cbc0051176e:8203525040113848950384854551879466379090029643299379715389696898900303651641": {
      "category": "Sports",
@@ -173,25 +193,9 @@
      "trader": "double6",
      "trader_price": 0.3,
      "wallet": "0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8"
-    },
-    "0xde6ac29d109206b9cec30e930115e912028b80dc:58790172412839635459231240786063412541033341978813857306272469320234570307167": {
-     "category": "Sports",
-     "condition_id": "0xb2be1683efdb408588c080a1686692b426ea18dd27e821527b221c983b0297f7",
-     "cost": 100.0,
-     "event_slug": "cs2-mouz-fut-2026-12-01",
-     "fee": 0.0,
-     "fee_rate": 0.05,
-     "opened_utc": "2026-12-02 08:05",
-     "outcome": "FUT Esports",
-     "shares": 270.27027027027026,
-     "title": "Counter-Strike: MOUZ vs FUT Esports - Map 2 Winner",
-     "token_id": "58790172412839635459231240786063412541033341978813857306272469320234570307167",
-     "trader": "sange772",
-     "trader_price": 0.37,
-     "wallet": "0xde6ac29d109206b9cec30e930115e912028b80dc"
     }
    },
-   "realized_pnl": -743.6866685731427,
+   "realized_pnl": -573.4163983028725,
    "start_cash": 10000.0
   },
   "homerunhazard": {
@@ -7840,9 +7844,28 @@
    "start_cash": 10000.0
   },
   "nonsports_limit": {
-   "cash": 7756.196346614378,
+   "cash": 7656.196346614378,
    "fees": 0.35103855040413656,
    "pending": {
+    "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:58068742951936406373942451081461889722836248753336424843966880794435798860599": {
+     "bid": 0.32,
+     "book": "nonsports_limit",
+     "budget": 100.0,
+     "category": "Finance",
+     "condition_id": "0xc742eef5385c78a53322f9f193a43e6566f25b25dd4d4c331eda099b76da4370",
+     "event_slug": "h200-average-rental-price-in-december-2027",
+     "market_slug": "h200-average-rental-price-in-december-2027-above-8pt00",
+     "outcome": "Yes",
+     "posted_ts": 1796203532,
+     "time_utc": "2026-12-02 09:24",
+     "title": "Will the average Ornn H200 rental price in December 2027 be above $8.00?",
+     "token_id": "58068742951936406373942451081461889722836248753336424843966880794435798860599",
+     "trade_ts": 1796203499,
+     "trader": "rainbowlilies",
+     "trader_price": 0.32,
+     "tx": "0xfdacf98442e4b67759c6a74f6e62617d4c2de52cf60029300edffb56b4a8ac96",
+     "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
+    },
     "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:91478103100273854532627433416659116117983245522901652170318099852268482438807": {
      "bid": 0.66,
      "book": "nonsports_limit",
@@ -8431,7 +8454,7 @@
   "consistent:0x853c37a959a5791b849e3f3225c7f5963746bd03": 1796095325,
   "consistent:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "consistent:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796129768,
-  "consistent:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796202878,
+  "consistent:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796203432,
   "consistent:0xb320a88b354b77e5d6e26580b82105c976141acb": 1796181376,
   "consistent:0xb74e920c94f3d41843c5da4090b3d6155d5f62fd": 1796133389,
   "consistent:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796202989,
@@ -8451,7 +8474,7 @@
   "consistent_limit:0x853c37a959a5791b849e3f3225c7f5963746bd03": 1796095325,
   "consistent_limit:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "consistent_limit:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796129768,
-  "consistent_limit:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796202878,
+  "consistent_limit:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796203432,
   "consistent_limit:0xb320a88b354b77e5d6e26580b82105c976141acb": 1796181376,
   "consistent_limit:0xb74e920c94f3d41843c5da4090b3d6155d5f62fd": 1796133389,
   "consistent_limit:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796202989,
@@ -8489,7 +8512,7 @@
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796099016,
   "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796165945,
   "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796202803,
-  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796202940,
+  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796203499,
   "nonsports_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "nonsports_limit:0x2a97e8680fbed0ffcb4661cac73b066dd3e12ffb": 1796203108,
   "nonsports_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796183768,
@@ -8511,7 +8534,7 @@
   "nonsports_limit:0x94e4c271a84d72f9efc8326606cee80b6e7c87e0": 1796203136,
   "nonsports_limit:0x99aa00fde98f1ee632a3a60c7d13cf0d14716c5a": 1796175278,
   "nonsports_limit:0xa080dadd87036ad01dbf5e9c254b0c3dbdba234f": 1796190584,
-  "nonsports_limit:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796202878,
+  "nonsports_limit:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796203432,
   "nonsports_limit:0xa30e451354cb41cfd46689a065defed989ea49d5": 1796157316,
   "nonsports_limit:0xb1ca909e848cc24ec4e220ce1c453bc290c51705": 1796077486,
   "nonsports_limit:0xb320a88b354b77e5d6e26580b82105c976141acb": 1796181376,
@@ -8527,9 +8550,9 @@
   "nonsports_limit:0xe5b70fd855af9258d9463992e4f1ed7987905ee3": 1796188112,
   "nonsports_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796186417,
   "nonsports_limit:0xe899b5ea69afb161da7a35597b6fe70398860899": 1796178385,
-  "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796203279,
+  "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796203448,
   "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796191822,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796189189
  },
- "last_run_utc": "2026-12-02 09:23"
+ "last_run_utc": "2026-12-02 09:25"
 }
