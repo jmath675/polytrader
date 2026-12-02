@@ -1,10 +1,26 @@
 {
  "books": {
   "consistent": {
-   "cash": 9087.661456109461,
-   "fees": 233.21747319706145,
+   "cash": 8887.661456109461,
+   "fees": 238.9416713303516,
    "pending": {},
    "positions": {
+    "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:48703857039341406036378100084242101883733049538531189792630452373288194165064": {
+     "category": "Sports",
+     "condition_id": "0x01b4813fb677e75721695616582cbb560b06473d17296727d0525b48423ef9ac",
+     "cost": 97.37098344693281,
+     "event_slug": "cs2-mouz-fut-2026-12-01",
+     "fee": 2.6290165530671867,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-02 07:25",
+     "outcome": "FUT Esports",
+     "shares": 211.67605097159307,
+     "title": "Counter-Strike: MOUZ vs FUT Esports - Map 1 Winner",
+     "token_id": "48703857039341406036378100084242101883733049538531189792630452373288194165064",
+     "trader": "fantasy7788",
+     "trader_price": 0.4834029728,
+     "wallet": "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e"
+    },
     "0x2b344112f63e69a2e411b0cb7f200cbc0051176e:50005345995962121024410688717578335240251404096467573994327096737108060823874": {
      "category": "Sports",
      "condition_id": "0x6b3901bd20e4d37632b38a70cec920f7315843c8b323dd829fa2e9570924e6a1",
@@ -52,15 +68,70 @@
      "trader": "MAGATheeStallion",
      "trader_price": 0.5599813299,
      "wallet": "0x2b344112f63e69a2e411b0cb7f200cbc0051176e"
+    },
+    "0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8:78268352125411519007433307336727362234666744168833775576471982186416192246745": {
+     "category": "Sports",
+     "condition_id": "0xa82b3e6952bd4dbeab3297dbb9bea596b36974af829e17cad3397156dd203cfb",
+     "cost": 96.90481841977703,
+     "event_slug": "cs2-mouz-fut-2026-12-01",
+     "fee": 3.0951815802229765,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-02 07:26",
+     "outcome": "FUT Esports",
+     "shares": 268.3132930264244,
+     "title": "Counter-Strike: MOUZ vs FUT Esports (BO3) - PGL Major Singapore Stage 3",
+     "token_id": "78268352125411519007433307336727362234666744168833775576471982186416192246745",
+     "trader": "double6",
+     "trader_price": 0.3662533463,
+     "wallet": "0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8"
     }
    },
    "realized_pnl": -612.3385438905417,
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 9132.649790540594,
+   "cash": 8932.649790540594,
    "fees": 7.026847065878852,
-   "pending": {},
+   "pending": {
+    "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:48703857039341406036378100084242101883733049538531189792630452373288194165064": {
+     "bid": 0.4834029728,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0x01b4813fb677e75721695616582cbb560b06473d17296727d0525b48423ef9ac",
+     "event_slug": "cs2-mouz-fut-2026-12-01",
+     "market_slug": "cs2-mouz-fut-2026-12-01-game1",
+     "outcome": "FUT Esports",
+     "posted_ts": 1796196411,
+     "time_utc": "2026-12-02 07:25",
+     "title": "Counter-Strike: MOUZ vs FUT Esports - Map 1 Winner",
+     "token_id": "48703857039341406036378100084242101883733049538531189792630452373288194165064",
+     "trade_ts": 1796196346,
+     "trader": "fantasy7788",
+     "trader_price": 0.4834029728,
+     "tx": "0xe6495a22c01c5c35006cace6b34ac827527e0011ac736f2ca093d38ed0d091aa",
+     "wallet": "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e"
+    },
+    "0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8:78268352125411519007433307336727362234666744168833775576471982186416192246745": {
+     "bid": 0.3662533463,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0xa82b3e6952bd4dbeab3297dbb9bea596b36974af829e17cad3397156dd203cfb",
+     "event_slug": "cs2-mouz-fut-2026-12-01",
+     "market_slug": "cs2-mouz-fut-2026-12-01",
+     "outcome": "FUT Esports",
+     "posted_ts": 1796196411,
+     "time_utc": "2026-12-02 07:26",
+     "title": "Counter-Strike: MOUZ vs FUT Esports (BO3) - PGL Major Singapore Stage 3",
+     "token_id": "78268352125411519007433307336727362234666744168833775576471982186416192246745",
+     "trade_ts": 1796196392,
+     "trader": "double6",
+     "trader_price": 0.3662533463,
+     "tx": "0x7c8986b7e584a61ef236eb231c0350b3e1804e4f2ad2d3db8d5fdadf41cc0815",
+     "wallet": "0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8"
+    }
+   },
    "positions": {
     "0x2b344112f63e69a2e411b0cb7f200cbc0051176e:8203525040113848950384854551879466379090029643299379715389696898900303651641": {
      "category": "Sports",
@@ -6400,7 +6471,7 @@
    "start_cash": 10000.0
   },
   "nonsports_limit": {
-   "cash": 7994.867963766572,
+   "cash": 7694.867963766572,
    "fees": 0.17299885616579655,
    "pending": {
     "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:108834823725949411406986634524887915487564780154758510194651273396039131495085": {
@@ -6421,6 +6492,63 @@
      "trader_price": 0.62,
      "tx": "0x0480d67169d9f223d7d4d09c5b24daf5a66e1fd528b6cc0f0c08f65a7d7902b6",
      "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
+    },
+    "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:76237855376103834543522310779868891607894813778086105261874748189111807762969": {
+     "bid": 0.76,
+     "book": "nonsports_limit",
+     "budget": 100.0,
+     "category": "Finance",
+     "condition_id": "0x54609161f7c2c2bdb60c64f4b2f99b493259e27dcab906a301da454979c02b8f",
+     "event_slug": "h100-average-rental-price-in-january-2027",
+     "market_slug": "h100-average-rental-price-in-january-2027-above-3pt40",
+     "outcome": "No",
+     "posted_ts": 1796196421,
+     "time_utc": "2026-12-02 07:26",
+     "title": "Will the average Ornn H100 rental price in January 2027 be above $3.40?",
+     "token_id": "76237855376103834543522310779868891607894813778086105261874748189111807762969",
+     "trade_ts": 1796196404,
+     "trader": "rainbowlilies",
+     "trader_price": 0.76,
+     "tx": "0x93d2c3e45593698c35214017cebe92139e4d4edde6d0e16acc29a687eb317c7c",
+     "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
+    },
+    "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:99038564505867908098765730211218487526831366386410317150414256320821806549533": {
+     "bid": 0.32,
+     "book": "nonsports_limit",
+     "budget": 100.0,
+     "category": "Finance",
+     "condition_id": "0x2a89e32d2fce7d9c2d76dec7ed630fb381036eacc71143a8ec226cca817cc6de",
+     "event_slug": "b200-average-rental-price-in-december-2028",
+     "market_slug": "b200-average-rental-price-in-december-2028-above-3pt00",
+     "outcome": "No",
+     "posted_ts": 1796196421,
+     "time_utc": "2026-12-02 07:26",
+     "title": "Will the average Ornn B200 rental price in December 2028 be above $3.00?",
+     "token_id": "99038564505867908098765730211218487526831366386410317150414256320821806549533",
+     "trade_ts": 1796196383,
+     "trader": "rainbowlilies",
+     "trader_price": 0.32,
+     "tx": "0xfd05bd08c05eb16b432f94deecca7040ae2abf711eb36d13bfd649db2cfbba99",
+     "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
+    },
+    "0xd1049158a102840ce595efc6ab683a0cb6fbacef:63915287271940688064870172991436489775587541335457370355314489349033951709373": {
+     "bid": 0.22,
+     "book": "nonsports_limit",
+     "budget": 100.0,
+     "category": "Geopolitics",
+     "condition_id": "0x1c4c6a698f0591ddf0c96e1beb56f8c75112ef849331bf3b0388f14830a7421d",
+     "event_slug": "israel-x-iran-ceasefire-continues-throughptptpt-20260716224448963",
+     "market_slug": "israel-x-iran-ceasefire-continues-through-december-31-415",
+     "outcome": "No",
+     "posted_ts": 1796196414,
+     "time_utc": "2026-12-02 07:26",
+     "title": "Israel x Iran ceasefire continues through December 31?",
+     "token_id": "63915287271940688064870172991436489775587541335457370355314489349033951709373",
+     "trade_ts": 1796196401,
+     "trader": "soft4never",
+     "trader_price": 0.22,
+     "tx": "0xa0184509f9a30f2469fd3c70ed6bf6be8b9a314fbdafcf2e5b4a368dd9c65516",
+     "wallet": "0xd1049158a102840ce595efc6ab683a0cb6fbacef"
     }
    },
    "positions": {
@@ -6945,7 +7073,7 @@
  "cursor": {
   "consistent:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "consistent:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796077486,
-  "consistent:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796128066,
+  "consistent:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796196362,
   "consistent:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796165945,
   "consistent:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "consistent:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796183768,
@@ -6959,13 +7087,13 @@
   "consistent:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796137381,
   "consistent:0xb320a88b354b77e5d6e26580b82105c976141acb": 1796181376,
   "consistent:0xb74e920c94f3d41843c5da4090b3d6155d5f62fd": 1796133389,
-  "consistent:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796181718,
+  "consistent:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796196392,
   "consistent:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
   "consistent:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796186417,
   "consistent:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796191822,
   "consistent_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "consistent_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796077486,
-  "consistent_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796128066,
+  "consistent_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796196362,
   "consistent_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796165945,
   "consistent_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "consistent_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796183768,
@@ -6979,7 +7107,7 @@
   "consistent_limit:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796137381,
   "consistent_limit:0xb320a88b354b77e5d6e26580b82105c976141acb": 1796181376,
   "consistent_limit:0xb74e920c94f3d41843c5da4090b3d6155d5f62fd": 1796133389,
-  "consistent_limit:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796181718,
+  "consistent_limit:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796196392,
   "consistent_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
   "consistent_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796186417,
   "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796191822,
@@ -7008,15 +7136,15 @@
   "nonsports_limit:0x000d257d2dc7616feaef4ae0f14600fdf50a758e": 1796077486,
   "nonsports_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "nonsports_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796077486,
-  "nonsports_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796128066,
+  "nonsports_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796196362,
   "nonsports_limit:0x052f4191cd324a348835a846d34df5b0061e53fb": 1796135140,
   "nonsports_limit:0x0b0e1eb890038cc0f98d26d34842bbe4d1434826": 1796077486,
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796099016,
   "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796165945,
-  "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796196266,
-  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796196275,
+  "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796196371,
+  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796196407,
   "nonsports_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
-  "nonsports_limit:0x2a97e8680fbed0ffcb4661cac73b066dd3e12ffb": 1796193107,
+  "nonsports_limit:0x2a97e8680fbed0ffcb4661cac73b066dd3e12ffb": 1796196308,
   "nonsports_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796183768,
   "nonsports_limit:0x2b3d1e9bdf941d435dc91a8b974b86f7064c8db7": 1796193385,
   "nonsports_limit:0x3e03eaee9fa9d188e2a15e8bfd9c34b95e44b571": 1796077486,
@@ -7043,9 +7171,9 @@
   "nonsports_limit:0xb4f2310271b208f35b543bde10522db44cf67851": 1796077486,
   "nonsports_limit:0xb5d19b53c973be1097119c9ddc48fcb18fff6e35": 1796196202,
   "nonsports_limit:0xb74e920c94f3d41843c5da4090b3d6155d5f62fd": 1796133389,
-  "nonsports_limit:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796181718,
+  "nonsports_limit:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796196392,
   "nonsports_limit:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796193307,
-  "nonsports_limit:0xd1049158a102840ce595efc6ab683a0cb6fbacef": 1796195975,
+  "nonsports_limit:0xd1049158a102840ce595efc6ab683a0cb6fbacef": 1796196406,
   "nonsports_limit:0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2": 1796190365,
   "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796196149,
   "nonsports_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796077486,
@@ -7056,5 +7184,5 @@
   "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796191822,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796189189
  },
- "last_run_utc": "2026-12-02 07:25"
+ "last_run_utc": "2026-12-02 07:27"
 }
