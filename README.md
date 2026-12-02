@@ -28,7 +28,7 @@ supplying more than half their profit. Unredeemed losing bets on ended markets c
 - `consistent_limit`: the same traders, but places a **limit buy at the trader's own price** (maker: no fee, no slippage). It fills only if someone trades at or below that price within 30 minutes; otherwise it's logged as a SKIP.
 - `nonsports_limit`: up to 50 passing traders, but only **non-sports markets ending more than 7 days out**. Uses limit orders.
 - `homerunhazard`: $10 per bet, HomeRunHazard only, at market (for comparison).
-- `millionaires` (the main strategy): $10 per bet, 6 traders with $1M+ all-time profit plus HomeRunHazard, whose pre-game, one-sided entries beat copying costs out of sample (Dec 1 study). Skips in-game bets and markets where the trader already holds the other side.
+- `millionaires` (the main strategy): $10 per bet, 6 traders with $1M+ all-time profit, whose pre-game, one-sided entries beat copying costs out of sample (Dec 1 study). Skips in-game bets and markets where the trader already holds the other side.
 - `monthly_picks`: $10 per bet, 7 traders from the Dec 1 monthly-board scan (mostly politics/elections and college football), same filters as millionaires. A tryout pool before promoting anyone into millionaires.
 
 Why the limit-order books: a rolling 16-week backtest found that picked traders keep a real but small edge (+2 to 5% per bet). Buying at market costs about 6 to 7% (slippage plus taker fee), which wipes it out. The limit books test whether copying at their price, with no fee, keeps the edge, and how often those orders actually fill.
