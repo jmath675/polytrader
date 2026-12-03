@@ -10641,8 +10641,8 @@
    "start_cash": 10000.0
   },
   "tryout": {
-   "cash": 9773.503570265184,
-   "fees": 9.847660424591414,
+   "cash": 9763.503570265184,
+   "fees": 10.131281524679833,
    "pending": {},
    "positions": {
     "0x1e52bbdf389526f57abc62641d518868f4c5eb43:43407731199324846452980002310647571706772073377173128956454367234782940900516": {
@@ -10964,15 +10964,51 @@
      "trader": "cukkerman",
      "trader_price": 0.52,
      "wallet": "0xecc1a819084d80c7e53191eb2a59c1f6c2589717"
+    },
+    "0xecc1a819084d80c7e53191eb2a59c1f6c2589717:726444046508961049201035527678797772963099187903500917057655694969257590785": {
+     "category": "Sports",
+     "condition_id": "0x019b271b412135707583d50add0ff0046c000000000000000000000000000000",
+     "cost": 9.71637889991158,
+     "event_slug": "dota2-navi-1win-2026-12-03",
+     "fee": 0.28362110008841906,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-03 13:48",
+     "outcome": "1win",
+     "shares": 16.75237741364066,
+     "title": "Dota 2: Natus Vincere vs 1win (BO3) - DreamLeague Group Stage",
+     "token_id": "726444046508961049201035527678797772963099187903500917057655694969257590785",
+     "trader": "cukkerman",
+     "trader_price": 0.57,
+     "wallet": "0xecc1a819084d80c7e53191eb2a59c1f6c2589717"
     }
    },
    "realized_pnl": -30.105052384815732,
    "start_cash": 10000.0
   },
   "tryout_limit": {
-   "cash": 9987.733999976825,
+   "cash": 9977.733999976825,
    "fees": 0.0,
-   "pending": {},
+   "pending": {
+    "0xecc1a819084d80c7e53191eb2a59c1f6c2589717:726444046508961049201035527678797772963099187903500917057655694969257590785": {
+     "bid": 0.57,
+     "book": "tryout_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0x019b271b412135707583d50add0ff0046c000000000000000000000000000000",
+     "event_slug": "dota2-navi-1win-2026-12-03",
+     "market_slug": "dota2-navi-1win-2026-12-03",
+     "outcome": "1win",
+     "posted_ts": 1796305745,
+     "time_utc": "2026-12-03 13:48",
+     "title": "Dota 2: Natus Vincere vs 1win (BO3) - DreamLeague Group Stage",
+     "token_id": "726444046508961049201035527678797772963099187903500917057655694969257590785",
+     "trade_ts": 1796305727,
+     "trader": "cukkerman",
+     "trader_price": 0.57,
+     "tx": "0x3ca778bcda9ce7c1998be7cb862ca88e0da310eb4a453471e5a181dfc3ca791c",
+     "wallet": "0xecc1a819084d80c7e53191eb2a59c1f6c2589717"
+    }
+   },
    "positions": {
     "0xda3a9b7afff7b44ad4fd75308723194e0a11381f:43407731199324846452980002310647571706772073377173128956454367234782940900516": {
      "category": "Sports",
@@ -11011,8 +11047,8 @@
    "start_cash": 10000.0
   },
   "tryout_usgate": {
-   "cash": 9990.0,
-   "fees": 0.3293345131545228,
+   "cash": 9980.0,
+   "fees": 0.6195125427403503,
    "pending": {},
    "positions": {
     "0xecc1a819084d80c7e53191eb2a59c1f6c2589717:580943284296250122653787624565850409146132945693017992350645939426790735872": {
@@ -11029,6 +11065,22 @@
      "token_id": "580943284296250122653787624565850409146132945693017992350645939426790735872",
      "trader": "cukkerman",
      "trader_price": 0.53,
+     "wallet": "0xecc1a819084d80c7e53191eb2a59c1f6c2589717"
+    },
+    "0xecc1a819084d80c7e53191eb2a59c1f6c2589717:726444046508961049201035527678797772963099187903500917057655694969257590785": {
+     "category": "Sports",
+     "condition_id": "0x019b271b412135707583d50add0ff0046c000000000000000000000000000000",
+     "cost": 9.709821970414172,
+     "event_slug": "dota2-navi-1win-2026-12-03",
+     "fee": 0.29017802958582756,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-03 13:48",
+     "outcome": "1win",
+     "shares": 17.034775386691532,
+     "title": "Dota 2: Natus Vincere vs 1win (BO3) - DreamLeague Group Stage",
+     "token_id": "726444046508961049201035527678797772963099187903500917057655694969257590785",
+     "trader": "cukkerman",
+     "trader_price": 0.57,
      "wallet": "0xecc1a819084d80c7e53191eb2a59c1f6c2589717"
     }
    },
@@ -11153,7 +11205,7 @@
   "nonsports_limit:0xb74e920c94f3d41843c5da4090b3d6155d5f62fd": 1796305656,
   "nonsports_limit:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796296121,
   "nonsports_limit:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796251241,
-  "nonsports_limit:0xd1049158a102840ce595efc6ab683a0cb6fbacef": 1796305716,
+  "nonsports_limit:0xd1049158a102840ce595efc6ab683a0cb6fbacef": 1796305725,
   "nonsports_limit:0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2": 1796303837,
   "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796305556,
   "nonsports_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796304329,
@@ -11191,7 +11243,7 @@
   "tryout:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796305418,
   "tryout:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1796305542,
   "tryout:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1796304192,
-  "tryout:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1796305656,
+  "tryout:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1796305727,
   "tryout:0xf1f9a438f2697381b4ac8eb283d6f4dd772d1245": 1796256102,
   "tryout:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
   "tryout:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796267125,
@@ -11223,7 +11275,7 @@
   "tryout_limit:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796305418,
   "tryout_limit:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1796305542,
   "tryout_limit:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1796304192,
-  "tryout_limit:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1796305656,
+  "tryout_limit:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1796305727,
   "tryout_limit:0xf1f9a438f2697381b4ac8eb283d6f4dd772d1245": 1796288379,
   "tryout_limit:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
   "tryout_limit:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796288379,
@@ -11255,10 +11307,10 @@
   "tryout_usgate:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796305418,
   "tryout_usgate:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1796305542,
   "tryout_usgate:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1796304192,
-  "tryout_usgate:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1796305656,
+  "tryout_usgate:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1796305727,
   "tryout_usgate:0xf1f9a438f2697381b4ac8eb283d6f4dd772d1245": 1796288379,
   "tryout_usgate:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
   "tryout_usgate:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796288379
  },
- "last_run_utc": "2026-12-03 13:48"
+ "last_run_utc": "2026-12-03 13:49"
 }
