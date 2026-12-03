@@ -527,8 +527,8 @@
    "start_cash": 10000.0
   },
   "homerunhazard": {
-   "cash": 5777.05959318559,
-   "fees": 430.634677104431,
+   "cash": 5767.05959318559,
+   "fees": 430.8985741743508,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:100409449447954085043434452662461797379410630877215627497289416178838732672692": {
@@ -4993,6 +4993,22 @@
      "token_id": "76898924898001751157974728241093233541927385921495598877178757537993375173972",
      "trader": "HomeRunHazard",
      "trader_price": 0.4700000001,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:7732661627013215764274818326714217145920222979860852938742491611383206692289": {
+     "category": "Sports",
+     "condition_id": "0x249c55b7db21c3d5b0300a6acf4fc97b803e526be6560cca6d8f1003a5bc547d",
+     "cost": 9.736102930080177,
+     "event_slug": "nba-was-mia-2026-12-03",
+     "fee": 0.26389706991982326,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-03 22:16",
+     "outcome": "Heat",
+     "shares": 15.960824475541274,
+     "title": "Spread: Heat (-7.5)",
+     "token_id": "7732661627013215764274818326714217145920222979860852938742491611383206692289",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.6,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:77397837681279801274285470396692974260007123967581748827019412332353317234353": {
@@ -16114,26 +16130,10 @@
    "start_cash": 10000.0
   },
   "tryout": {
-   "cash": 9722.195966456411,
-   "fees": 13.459591579656161,
+   "cash": 9726.73235327548,
+   "fees": 13.86691012174199,
    "pending": {},
    "positions": {
-    "0x028602e5b0909dd7864f884f899ff287a72cf61d:790318318856229387229190556543667764029355700650674833377241499040944750592": {
-     "category": "Sports",
-     "condition_id": "0x01bf4de7b16a10def76f85cb9ae28d10fa000000000000000000000000000000",
-     "cost": 9.694915032362852,
-     "event_slug": "dota2-liquid-lgd-2026-12-03",
-     "fee": 0.30508496763714815,
-     "fee_rate": 0.0695,
-     "opened_utc": "2026-12-03 14:01",
-     "outcome": "Team Liquid",
-     "shares": 17.71802733156882,
-     "title": "Game Handicap: Liquid (-1.5) vs LGD Gaming (+1.5)",
-     "token_id": "790318318856229387229190556543667764029355700650674833377241499040944750592",
-     "trader": "forsenxd",
-     "trader_price": 0.5300000005,
-     "wallet": "0x028602e5b0909dd7864f884f899ff287a72cf61d"
-    },
     "0x028602e5b0909dd7864f884f899ff287a72cf61d:897632267036122500080706228390839874772896303054150897213035964602913914881": {
      "category": "Sports",
      "condition_id": "0x01fc0ab7426be43dbd1cc1a55daef1e05f000000000000000000000000000000",
@@ -16485,32 +16485,87 @@
      "trader": "JohnLKellyJr",
      "trader_price": 0.6685874492,
      "wallet": "0xddc38b82423310f5bbf2e2dc58745661a624029c"
+    },
+    "0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db:10634922769390331728560518777517009843981889943287488876853141053536555727548": {
+     "category": "Sports",
+     "condition_id": "0x0b64defaace9c5dfdac4ba0dea4c31512d4cea64fc6e0f7a47e96a8fb65fb80f",
+     "cost": 3.0645,
+     "event_slug": "cbb-rider-cans-2026-12-04",
+     "fee": 0.11714051250000003,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-03 22:16",
+     "outcome": "Under",
+     "shares": 6.81,
+     "title": "Rider Broncs vs. Canisius Golden Griffins: O/U 140.5",
+     "token_id": "10634922769390331728560518777517009843981889943287488876853141053536555727548",
+     "trader": "BetaShrimp",
+     "trader_price": 0.4314013726,
+     "wallet": "0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db"
+    },
+    "0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db:34351383882250482044224060128430652264133449747343058575288943121264173875658": {
+     "category": "Sports",
+     "condition_id": "0x9ef7fce5d139dd88d0e0de5a57fa3aacfd584ff0512a5bc3ca0f45027863eab6",
+     "cost": 9.709821970414172,
+     "event_slug": "cbb-hawaii-loymry-2026-12-04",
+     "fee": 0.29017802958582756,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-03 22:16",
+     "outcome": "Hawaii Rainbow Warriors",
+     "shares": 17.034775386691532,
+     "title": "Spread: Loyola Marymount Lions (-7.5)",
+     "token_id": "34351383882250482044224060128430652264133449747343058575288943121264173875658",
+     "trader": "BetaShrimp",
+     "trader_price": 0.5624308888,
+     "wallet": "0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db"
     }
    },
-   "realized_pnl": -51.41265619359019,
+   "realized_pnl": -43.69462886202137,
    "start_cash": 10000.0
   },
   "tryout_limit": {
-   "cash": 9949.512362127285,
+   "cash": 9948.380286637786,
    "fees": 0.00359884628927411,
-   "pending": {},
-   "positions": {
-    "0x028602e5b0909dd7864f884f899ff287a72cf61d:790318318856229387229190556543667764029355700650674833377241499040944750592": {
+   "pending": {
+    "0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db:10634922769390331728560518777517009843981889943287488876853141053536555727548": {
+     "bid": 0.4314013726,
+     "book": "tryout_limit",
+     "budget": 10.0,
      "category": "Sports",
-     "condition_id": "0x01bf4de7b16a10def76f85cb9ae28d10fa000000000000000000000000000000",
-     "cost": 10.0,
-     "event_slug": "dota2-liquid-lgd-2026-12-03",
-     "fee": 0.0,
-     "fee_rate": 0.0695,
-     "opened_utc": "2026-12-03 14:12",
-     "outcome": "Team Liquid",
-     "shares": 18.86792451050196,
-     "title": "Game Handicap: Liquid (-1.5) vs LGD Gaming (+1.5)",
-     "token_id": "790318318856229387229190556543667764029355700650674833377241499040944750592",
-     "trader": "forsenxd",
-     "trader_price": 0.5300000005,
-     "wallet": "0x028602e5b0909dd7864f884f899ff287a72cf61d"
+     "condition_id": "0x0b64defaace9c5dfdac4ba0dea4c31512d4cea64fc6e0f7a47e96a8fb65fb80f",
+     "event_slug": "cbb-rider-cans-2026-12-04",
+     "market_slug": "cbb-rider-cans-2026-12-04-total-140pt5",
+     "outcome": "Under",
+     "posted_ts": 1796336228,
+     "time_utc": "2026-12-03 22:16",
+     "title": "Rider Broncs vs. Canisius Golden Griffins: O/U 140.5",
+     "token_id": "10634922769390331728560518777517009843981889943287488876853141053536555727548",
+     "trade_ts": 1796336208,
+     "trader": "BetaShrimp",
+     "trader_price": 0.4314013726,
+     "tx": "0x9d9f5553c6b93826258b6db397d1431c34ecfc1ec8e8a4993b45e1a09c8af747",
+     "wallet": "0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db"
     },
+    "0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db:34351383882250482044224060128430652264133449747343058575288943121264173875658": {
+     "bid": 0.5624308888,
+     "book": "tryout_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0x9ef7fce5d139dd88d0e0de5a57fa3aacfd584ff0512a5bc3ca0f45027863eab6",
+     "event_slug": "cbb-hawaii-loymry-2026-12-04",
+     "market_slug": "cbb-hawaii-loymry-2026-12-04-spread-home-7pt5",
+     "outcome": "Hawaii Rainbow Warriors",
+     "posted_ts": 1796336228,
+     "time_utc": "2026-12-03 22:16",
+     "title": "Spread: Loyola Marymount Lions (-7.5)",
+     "token_id": "34351383882250482044224060128430652264133449747343058575288943121264173875658",
+     "trade_ts": 1796336214,
+     "trader": "BetaShrimp",
+     "trader_price": 0.5624308888,
+     "tx": "0xb8b6ce5e25fc30bbb5b95dc1e93c7e2dbb8ed6c5c2c4ba59b2a83bc768682509",
+     "wallet": "0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db"
+    }
+   },
+   "positions": {
     "0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f:107282411018088372966044550695909024280393420464664725708563807876713778787823": {
      "category": "Sports",
      "condition_id": "0x388c0355f52284f265a9722ed8d92d40ae30d78b3789f2497dec5b8acbd09203",
@@ -16608,7 +16663,7 @@
      "wallet": "0xddc38b82423310f5bbf2e2dc58745661a624029c"
     }
    },
-   "realized_pnl": 19.51236212728545,
+   "realized_pnl": 28.38028663778741,
    "start_cash": 10000.0
   },
   "tryout_usgate": {
@@ -16684,7 +16739,7 @@
   "consistent:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796296121,
   "consistent:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796319503,
   "consistent:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796336149,
-  "consistent:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796336151,
+  "consistent:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796336206,
   "consistent_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "consistent_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
   "consistent_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796316029,
@@ -16704,11 +16759,11 @@
   "consistent_limit:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796296121,
   "consistent_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796319503,
   "consistent_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796336149,
-  "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796336151,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796336187,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796336187,
-  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796336187,
-  "hrh_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796336187,
+  "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796336206,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796336220,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796336220,
+  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796336220,
+  "hrh_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796336220,
   "millionaires:0x44c1dfe43260c94ed4f1d00de2e1f80fb113ebc1": 1796151890,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
@@ -16788,7 +16843,7 @@
   "nonsports_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796336149,
   "nonsports_limit:0xe899b5ea69afb161da7a35597b6fe70398860899": 1796303810,
   "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796328948,
-  "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796336151,
+  "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796336206,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796323342,
   "tryout:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
   "tryout:0x028602e5b0909dd7864f884f899ff287a72cf61d": 1796328285,
@@ -16816,7 +16871,7 @@
   "tryout:0xc8b9a30184244d427169cf62485dde6041b2b836": 1796283462,
   "tryout:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796330068,
   "tryout:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796336152,
-  "tryout:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1796335518,
+  "tryout:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1796336214,
   "tryout:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1796328016,
   "tryout:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1796330545,
   "tryout:0xf1f9a438f2697381b4ac8eb283d6f4dd772d1245": 1796256102,
@@ -16848,7 +16903,7 @@
   "tryout_limit:0xc8b9a30184244d427169cf62485dde6041b2b836": 1796288379,
   "tryout_limit:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796330068,
   "tryout_limit:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796336152,
-  "tryout_limit:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1796335518,
+  "tryout_limit:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1796336214,
   "tryout_limit:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1796328016,
   "tryout_limit:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1796330545,
   "tryout_limit:0xf1f9a438f2697381b4ac8eb283d6f4dd772d1245": 1796288379,
@@ -16880,12 +16935,12 @@
   "tryout_usgate:0xc8b9a30184244d427169cf62485dde6041b2b836": 1796288379,
   "tryout_usgate:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796330068,
   "tryout_usgate:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796336152,
-  "tryout_usgate:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1796335518,
+  "tryout_usgate:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1796336214,
   "tryout_usgate:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1796328016,
   "tryout_usgate:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1796330545,
   "tryout_usgate:0xf1f9a438f2697381b4ac8eb283d6f4dd772d1245": 1796288379,
   "tryout_usgate:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
   "tryout_usgate:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796288379
  },
- "last_run_utc": "2026-12-03 22:16"
+ "last_run_utc": "2026-12-03 22:17"
 }
