@@ -49,6 +49,7 @@ MAX_POOL = 25
 # than past return did (rank corr 0.46 vs 0.24). Also admit traders with CLV > 2c on 10+ entries
 # (positive real copy return required): +9.7% next month broadly, +10.4% on US-listed bets (small sample).
 CLV_MIN_C = 2.0
+RULE = "return"  # "return": admit by return > 30% or CLV; "clv": admit by CLV only (python -m polytrader.scout --clv)
 CLV_MIN_N = 10
 
 # promotion from the tryout book into the main book, on live sandbox results
@@ -90,6 +91,57 @@ def candidates():
                 out.setdefault(r["user_id"], {"wallet": r["user_id"], "name": r.get("user_name") or r["user_id"][:10], "boards": []})
                 out[r["user_id"]]["boards"].append(period)
     return list(out.values())
+
+
+US_GW = "https://gateway.polymarket.us/v1/events"
+# not useful for copying: crypto up/down, table tennis, ITF/UTR tennis, e-sims, commodities, weather
+US_SKIP = re.compile(r"^(setka|itf|ebf|ebb|utr|czechligapro|wtt|gold|silver|wti|natgas|temp|ushr|modus|bskt3x3)")
+US_MIN_VOL, US_MIN_BET, US_MIN_EVENTS, US_MAX_WALLETS, MAX_ENTRIES = 20_000, 200, 8, 1500, 1000
+
+
+def us_events(since_ts, until_ts):
+    """All Polymarket US events ending in the window (slug, category). Also fills US_CACHE."""
+    a = dt.datetime.fromtimestamp(since_ts, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    b = dt.datetime.fromtimestamp(until_ts, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    out, off = {}, 0
+    while True:
+        with ThreadPoolExecutor(8) as ex:
+            pages = list(ex.map(lambda o: get(US_GW, {"limit": 100, "offset": o, "endDateMin": a, "endDateMax": b}), range(off, off + 4000, 100)))
+        for p in pages:
+            for e in (p or {}).get("events") or []:
+                if e.get("slug"): out[e["slug"]] = e.get("category")
+        if any(p is not None and len(p.get("events") or []) < 100 for p in pages) or off > 600_000: break
+        off += 4000
+    US_CACHE.update({s: True for s in out})
+    return out
+
+
+def us_market_candidates(since_ts, log=print):
+    """Wallets making $200+ buys in Polymarket US-listed markets ($20k+ volume) that ended since since_ts."""
+    import collections
+    evs = us_events(since_ts, time.time())
+    slugs = sorted(s for s, cat in evs.items() if cat != "crypto" and not US_SKIP.match(s))
+    log(f"{len(evs)} US events, {len(slugs)} after dropping crypto/table tennis/e-sims")
+
+    def conds(s):
+        d = get(f"{GAMMA}/events", {"slug": s})
+        return [(s, m["conditionId"]) for m in (d[0].get("markets") or [] if d else [])
+                if m.get("conditionId") and float(m.get("volume") or 0) >= US_MIN_VOL]
+    with ThreadPoolExecutor(8) as ex:
+        jobs = [j for js in ex.map(conds, slugs) for j in js]
+    log(f"{len(jobs)} markets with ${US_MIN_VOL:,}+ volume")
+
+    def big(j):
+        d = get(f"{DATA}/trades", {"condition": j[1], "limit": 500, "filter_amount": US_MIN_BET, "filter_type": "CASH", "side": "BUY"}) or {}
+        return j[0], {(r["proxy_wallet"], r.get("name") or r.get("pseudonym") or "") for r in d.get("data", [])}
+    seen, names = collections.defaultdict(set), {}
+    with ThreadPoolExecutor(8) as ex:
+        for s, ws in ex.map(big, jobs):
+            for w, n in ws:
+                seen[w].add(s); names[w] = n or names.get(w, "")
+    top = sorted((w for w in seen if len(seen[w]) >= US_MIN_EVENTS), key=lambda w: -len(seen[w]))[:US_MAX_WALLETS]
+    log(f"{len(seen)} wallets bet ${US_MIN_BET}+; {len(top)} kept ({US_MIN_EVENTS}+ US events)")
+    return [{"wallet": w, "name": names[w] or w[:10], "boards": ["us_markets"]} for w in top]
 
 
 def entries_for(wallet, since_ts):
@@ -275,7 +327,7 @@ def score(entries, mk, as_of, lookback=LOOKBACK_DAYS, replay=True, log=print, re
         clv = [c for c in (closing_value(x, mk[x["condition_id"]]) for x in s1[w]) if c is not None]
         st["clv_c"] = round(sum(clv) / len(clv), 2) if len(clv) >= CLV_MIN_N else None
         st["clv_n"] = len(clv)
-        by_ret = n >= S2_MIN_COPIES and fill >= MIN_FILL and mean > S2_MIN_RET and t >= MIN_T
+        by_ret = RULE == "return" and n >= S2_MIN_COPIES and fill >= MIN_FILL and mean > S2_MIN_RET and t >= MIN_T
         by_clv = st["clv_c"] is not None and st["clv_c"] > CLV_MIN_C and mean > 0
         st["admitted_by"] = "return>30%" if by_ret else ("closing line" if by_clv else "")
         if return_all or by_ret or by_clv:
@@ -343,5 +395,39 @@ def main():
         log(f"  {s['name'][:20]:20} copies {s['copies']:4}  fill {s['fill']:.0%}  ret {s['ret']:+.1%}  clv {s.get('clv_c')}c  via {s.get('admitted_by')}  $/day@10 {s['exp_profit_per_day_at_10']:.2f}")
 
 
+def main_clv():
+    """Closing-line scout (run side by side with main()): leaderboard + US-market candidates, admitted by CLV > 2c.
+    Writes state/scout_clv.json, which feeds the clv_tryout books."""
+    global RULE
+    RULE = "clv"
+    now = time.time()
+    log = lambda *a: print(*a, flush=True)
+    since = now - LOOKBACK_DAYS * 86400
+    cands = {c["wallet"]: c for c in candidates()}
+    for c in us_market_candidates(since, log=log):
+        cands.setdefault(c["wallet"], c)
+    log(f"{len(cands)} candidates (boards + US markets)")
+    ents = []
+    with ThreadPoolExecutor(8) as ex:
+        for i, es in enumerate(ex.map(lambda w: entries_for(w, since), list(cands))):
+            if len(es) <= MAX_ENTRIES: ents += es  # skip bots / market makers
+            if i % 200 == 0: log(i, len(ents))
+    mk = markets(sorted({e["condition_id"] for e in ents}))
+    log(f"{len(ents)} entries, {len(mk)} markets")
+    passed = score(ents, mk, now, log=log)
+    path = os.path.join(C.STATE, "scout_clv.json")
+    old = json.load(open(path)) if os.path.exists(path) else {}
+    today = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+    pool = {w: {"name": cands[w]["name"], "boards": cands[w]["boards"], **st,
+                "first_scouted": old.get("pool", {}).get(w, {}).get("first_scouted", today)} for w, st in passed.items()}
+    out = {"updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"), "rule": f"CLV > {CLV_MIN_C}c on {CLV_MIN_N}+ pre-game entries, positive real copy return",
+           "lookback_days": LOOKBACK_DAYS, "pool": pool, "live": live_results("clv_tryout")}
+    with open(path, "w") as f: json.dump(out, f, indent=1)
+    log(f"pool {len(pool)}")
+    for w, s in pool.items():
+        log(f"  {s['name'][:20]:20} copies {s['copies']:4}  ret {s['ret']:+.1%}  clv {s.get('clv_c')}c  $/day@10 {s['exp_profit_per_day_at_10']:.2f}")
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    main_clv() if "--clv" in sys.argv else main()

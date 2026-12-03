@@ -169,6 +169,9 @@ def book_wallets(name, cfg):
     scout = load(os.path.join(C.STATE, "scout.json"), {})
     if cfg.get("source") == "scout":
         return {w: v["name"] for w, v in scout.get("pool", {}).items()}
+    if cfg.get("source") == "scout_clv":
+        clv = load(os.path.join(C.STATE, "scout_clv.json"), {})
+        return {w: v["name"] for w, v in clv.get("pool", {}).items()}
     if cfg.get("wallets_from"):
         cfg = {**C.BOOKS[cfg["wallets_from"]], "include_promoted": cfg.get("include_promoted")}
     wallets = dict(cfg.get("wallets", {}))

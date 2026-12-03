@@ -97,6 +97,13 @@ BOOKS = {
                      "skip_in_game": True, "skip_if_other_side": True},
     "tryout_usgate": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "source": "scout", "us_price_gate": True,
                       "skip_in_game": True, "skip_if_other_side": True},
+    # Dec 3 (user chose "run both side by side"): closing-line scout. Candidates also come from scanning
+    # Polymarket US markets for $200+ bettors; admitted if they beat the pre-game price by > 2c on average.
+    # Walk-forward Sep 3 - Dec 1, US-only: +9.0% on 551 bets vs -4.6% for the >30% return rule on the same pool.
+    "clv_tryout": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "source": "scout_clv",
+                   "skip_in_game": True, "skip_if_other_side": True},
+    "clv_tryout_limit": {"start_cash": 10_000.0, "stake": 10.0, "mode": "maker", "source": "scout_clv",
+                         "skip_in_game": True, "skip_if_other_side": True},
     "hrh_usgate": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "us_price_gate": True,
                    "wallets": {"0x5268527977f700f9bf9b6d5cd843859e4e70135d": "HomeRunHazard"},
                    "pregame_only": True, "skip_if_other_side": True, "hot_7d_pnl": 210_000},
