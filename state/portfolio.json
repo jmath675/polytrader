@@ -1,8 +1,8 @@
 {
  "books": {
   "consistent": {
-   "cash": 9156.679569980424,
-   "fees": 392.21722494743483,
+   "cash": 9056.679569980424,
+   "fees": 393.7943196816868,
    "pending": {},
    "positions": {
     "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:12324538510586302159331147955166647284608965448276431080586801279411214265422": {
@@ -51,6 +51,22 @@
      "token_id": "64357995096710450378732598029818429403103210346494929978792798725348899667571",
      "trader": "fantasy7788",
      "trader_price": 0.4709739537,
+     "wallet": "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e"
+    },
+    "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:65307236392110121211788795600281747464931607320831248541491282318422376321295": {
+     "category": "Sports",
+     "condition_id": "0xa43ebfd5e5d558a051ed33c001320e1b0f91df95ebe537787c39d28f7e8031e3",
+     "cost": 98.42290526574803,
+     "event_slug": "cs2-bb3-lgc-2026-12-03",
+     "fee": 1.5770947342519683,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-03 06:57",
+     "outcome": "Legacy",
+     "shares": 144.84177244962945,
+     "title": "Map Handicap: BB (-1.5) vs Legacy (+1.5)",
+     "token_id": "65307236392110121211788795600281747464931607320831248541491282318422376321295",
+     "trader": "fantasy7788",
+     "trader_price": 0.6819924718,
      "wallet": "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e"
     },
     "0x2b344112f63e69a2e411b0cb7f200cbc0051176e:33614336374008446451156582915528599320704474780606195975846164380222008393234": {
@@ -202,7 +218,7 @@
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 10185.437786658655,
+   "cash": 10085.437786658655,
    "fees": 8.891667775137176,
    "pending": {
     "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:32840769350051469510832097607643596811096907748250855109802105273343354766044": {
@@ -241,6 +257,25 @@
      "trader": "fantasy7788",
      "trader_price": 0.4709739537,
      "tx": "0x173cd9668962b2e5c0d981648c268144ff940fda737a2a7b9bed02371e23e0c1",
+     "wallet": "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e"
+    },
+    "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:65307236392110121211788795600281747464931607320831248541491282318422376321295": {
+     "bid": 0.6819924718,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0xa43ebfd5e5d558a051ed33c001320e1b0f91df95ebe537787c39d28f7e8031e3",
+     "event_slug": "cs2-bb3-lgc-2026-12-03",
+     "market_slug": "cs2-bb3-lgc-2026-12-03-map-handicap-away-1pt5",
+     "outcome": "Legacy",
+     "posted_ts": 1796281074,
+     "time_utc": "2026-12-03 06:57",
+     "title": "Map Handicap: BB (-1.5) vs Legacy (+1.5)",
+     "token_id": "65307236392110121211788795600281747464931607320831248541491282318422376321295",
+     "trade_ts": 1796281047,
+     "trader": "fantasy7788",
+     "trader_price": 0.6819924718,
+     "tx": "0xc2e2ac56d32005905f6d935f149d2d16c9977453d9ee9b2280f42eb2d7d5f8b0",
      "wallet": "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e"
     }
    },
@@ -8279,28 +8314,9 @@
    "start_cash": 10000.0
   },
   "nonsports_limit": {
-   "cash": 7020.728767787261,
+   "cash": 7120.728767787261,
    "fees": 2.127124626353504,
    "pending": {
-    "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:23904279319958378686709547826809954308513208716040707644335102793740512248279": {
-     "bid": 0.42,
-     "book": "nonsports_limit",
-     "budget": 100.0,
-     "category": "Finance",
-     "condition_id": "0x293e3cbd90f8c7801359b2717bfe40707353fcaf72c1d93f29d3bea7816ef316",
-     "event_slug": "h200-average-rental-price-in-june-2027",
-     "market_slug": "h200-average-rental-price-in-june-2027-above-6pt00",
-     "outcome": "No",
-     "posted_ts": 1796279254,
-     "time_utc": "2026-12-03 06:27",
-     "title": "Will the average Ornn H200 rental price in June 2027 be above $6.00?",
-     "token_id": "23904279319958378686709547826809954308513208716040707644335102793740512248279",
-     "trade_ts": 1796279235,
-     "trader": "rainbowlilies",
-     "trader_price": 0.42,
-     "tx": "0x175c64648fc942177015a8c092f9b3d315fcefb551b3a46638c0d2b2161fa738",
-     "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
-    },
     "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:83245667978110413991728961617638694609533036765731888385929889826282318714461": {
      "bid": 0.48,
      "book": "nonsports_limit",
@@ -9316,7 +9332,7 @@
  "cursor": {
   "consistent:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "consistent:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
-  "consistent:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796281032,
+  "consistent:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796281047,
   "consistent:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796241925,
   "consistent:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "consistent:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796258035,
@@ -9336,7 +9352,7 @@
   "consistent:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796277648,
   "consistent_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "consistent_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
-  "consistent_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796281032,
+  "consistent_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796281047,
   "consistent_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796241925,
   "consistent_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "consistent_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796258035,
@@ -9379,7 +9395,7 @@
   "nonsports_limit:0x000d257d2dc7616feaef4ae0f14600fdf50a758e": 1796077486,
   "nonsports_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "nonsports_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
-  "nonsports_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796281032,
+  "nonsports_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796281047,
   "nonsports_limit:0x052f4191cd324a348835a846d34df5b0061e53fb": 1796280878,
   "nonsports_limit:0x0b0e1eb890038cc0f98d26d34842bbe4d1434826": 1796246284,
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796099016,
