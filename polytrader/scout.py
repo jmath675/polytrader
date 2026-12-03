@@ -44,6 +44,13 @@ SPREAD = 0.005
 SLIP = 0.01
 MAX_POOL = 25
 
+# Idea 3 (Dec 3 study, clv_consensus_study.py): closing line value = market price just before the game
+# minus the trader's price, on pre-game sports entries. Past CLV predicted next-month copy returns better
+# than past return did (rank corr 0.46 vs 0.24). Also admit traders with CLV > 2c on 10+ entries
+# (positive real copy return required): +9.7% next month broadly, +10.4% on US-listed bets (small sample).
+CLV_MIN_C = 2.0
+CLV_MIN_N = 10
+
 # promotion from the tryout book into the main book, on live sandbox results
 PROMOTE_MIN_SETTLED = 30
 PROMOTE_MIN_ROI = 0.03
@@ -201,6 +208,22 @@ def real_copy(e, m, delay=None):
     return True, e["payout"] / (px + fee(px, m["fee_rate"])) - 1
 
 
+CLOSE_CACHE = {}
+
+
+def closing_value(e, m):
+    """Cents the market moved toward the trader by game start (pre-game sports entries only), else None."""
+    gs = ts_of((m or {}).get("game_start"))
+    if gs is None or e["timestamp"] >= gs: return None
+    k = (e["token_id"], int(gs))
+    if k not in CLOSE_CACHE:
+        d = get(f"{CLOB}/prices-history", {"market": e["token_id"], "startTs": int(gs) - 3 * 3600, "endTs": int(gs), "fidelity": 1})
+        h = (d or {}).get("history") or []
+        CLOSE_CACHE[k] = h[-1]["p"] if h else None
+    c = CLOSE_CACHE[k]
+    return None if c is None else 100 * (c - e["price"])
+
+
 def hold_days(e, m):
     done = ts_of(m.get("closed_time")) or ts_of(m.get("end_date"))
     return max(0.25, (done - e["timestamp"]) / 86400) if done else 1.0
@@ -231,13 +254,15 @@ def score(entries, mk, as_of, lookback=LOOKBACK_DAYS, replay=True, log=print, re
     jobs = [(w, x) for w, xs in s1.items() for x in xs]
     with ThreadPoolExecutor(8) as ex:
         res = list(ex.map(lambda j: real_copy(j[1], mk[j[1]["condition_id"]]), jobs))
+    with ThreadPoolExecutor(8) as ex:  # warm the closing-price cache in parallel
+        list(ex.map(lambda j: closing_value(j[1], mk[j[1]["condition_id"]]), jobs))
     out = {}
     for w in s1:
         rs = [(r, j[1]) for j, r in zip(jobs, res) if j[0] == w and r[0] is not None]
         if not rs: continue
         rets = [(r[1], x) for r, x in rs if r[0]]
         n = len(rets)
-        if n < (2 if return_all else S2_MIN_COPIES): continue
+        if n < 2: continue
         mean = sum(r for r, _ in rets) / n
         sd = math.sqrt(sum((r - mean) ** 2 for r, _ in rets) / max(1, n - 1)) or 1e-9
         t = mean / (sd / math.sqrt(n))
@@ -247,9 +272,15 @@ def score(entries, mk, as_of, lookback=LOOKBACK_DAYS, replay=True, log=print, re
               "per_day": round(n / lookback, 2), "ret_per_30d": round(30 * sum(r for r, _ in rets) / dd, 4),
               "exp_profit_per_day_at_10": round(10 * mean * n / lookback, 2),
               "flat_ret": round(sum(x["flat"] for x in s1[w]) / len(s1[w]), 4)}
-        if return_all or (fill >= MIN_FILL and mean > S2_MIN_RET and t >= MIN_T):
+        clv = [c for c in (closing_value(x, mk[x["condition_id"]]) for x in s1[w]) if c is not None]
+        st["clv_c"] = round(sum(clv) / len(clv), 2) if len(clv) >= CLV_MIN_N else None
+        st["clv_n"] = len(clv)
+        by_ret = n >= S2_MIN_COPIES and fill >= MIN_FILL and mean > S2_MIN_RET and t >= MIN_T
+        by_clv = st["clv_c"] is not None and st["clv_c"] > CLV_MIN_C and mean > 0
+        st["admitted_by"] = "return>30%" if by_ret else ("closing line" if by_clv else "")
+        if return_all or by_ret or by_clv:
             out[w] = st
-    log(f"stage 2 (real prices): {len(out)} pass")
+    log(f"stage 2 (real prices + closing line): {len(out)} pass")
     return dict(sorted(out.items(), key=lambda kv: -kv[1]["exp_profit_per_day_at_10"])[:MAX_POOL])
 
 
@@ -309,7 +340,7 @@ def main():
     with open(path, "w") as f: json.dump(out, f, indent=1)
     log(f"pool {len(pool)}, promoted {len(promoted)}, dropped {len(dropped)}")
     for w, s in pool.items():
-        log(f"  {s['name'][:20]:20} copies {s['copies']:4}  fill {s['fill']:.0%}  ret {s['ret']:+.1%}  $/day@10 {s['exp_profit_per_day_at_10']:.2f}  per30d {s['ret_per_30d']:+.1%}")
+        log(f"  {s['name'][:20]:20} copies {s['copies']:4}  fill {s['fill']:.0%}  ret {s['ret']:+.1%}  clv {s.get('clv_c')}c  via {s.get('admitted_by')}  $/day@10 {s['exp_profit_per_day_at_10']:.2f}")
 
 
 if __name__ == "__main__":
