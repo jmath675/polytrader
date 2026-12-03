@@ -1,10 +1,26 @@
 {
  "books": {
   "consistent": {
-   "cash": 6857.842913783676,
-   "fees": 345.58581938996537,
+   "cash": 6757.842913783676,
+   "fees": 347.40221605172286,
    "pending": {},
    "positions": {
+    "0x018d6c652ca2f1d428a1186faafcf03b537eac8a:106849138187839200796236275483009579760098966762613167126941315427390636009634": {
+     "category": "Sports",
+     "condition_id": "0x5e0631b5ede1dd3a87b2b5241a4708e4be2d81771120b7cb9cf468a09fad9f64",
+     "cost": 98.18360333824252,
+     "event_slug": "bra-vas-vit-2026-12-02-more-markets",
+     "fee": 1.8163966617574867,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-03 00:25",
+     "outcome": "Over",
+     "shares": 155.84698942578177,
+     "title": "CR Vasco da Gama vs. EC Vit\u00f3ria: O/U 2.5",
+     "token_id": "106849138187839200796236275483009579760098966762613167126941315427390636009634",
+     "trader": "GetsOnBase",
+     "trader_price": 0.61,
+     "wallet": "0x018d6c652ca2f1d428a1186faafcf03b537eac8a"
+    },
     "0x018d6c652ca2f1d428a1186faafcf03b537eac8a:3174876372037643077135340831601491672128167922605676747214470972502648355197": {
      "category": "Sports",
      "condition_id": "0x7700507b2cd13518ecd390780964221ee43422f4144c02e4af27d1b68d7292d0",
@@ -474,46 +490,27 @@
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 8107.064009611105,
+   "cash": 8267.704126251105,
    "fees": 8.098821739998735,
    "pending": {
-    "0x44b637282c62c62eb96f79ab8952b9bb0c63672a:12740203247227911120931799026454501517334855285314016054145084425355666235260": {
-     "bid": 0.48,
+    "0x018d6c652ca2f1d428a1186faafcf03b537eac8a:106849138187839200796236275483009579760098966762613167126941315427390636009634": {
+     "bid": 0.61,
      "book": "consistent_limit",
      "budget": 100.0,
      "category": "Sports",
-     "condition_id": "0x368dcca79aa39734b03e00ea8af0a8775bbb172c13bfede04dd32a3ceb599eb4",
-     "event_slug": "cbb-flatl-flint-2026-12-02",
-     "market_slug": "cbb-flatl-flint-2026-12-02-total-163pt5",
-     "outcome": "Under",
-     "posted_ts": 1796255733,
-     "time_utc": "2026-12-02 23:54",
-     "title": "Florida Atlantic Owls vs. Florida International Golden Panthers: O/U 163.5",
-     "token_id": "12740203247227911120931799026454501517334855285314016054145084425355666235260",
-     "trade_ts": 1796255696,
-     "trader": "tigerz",
-     "trader_price": 0.48,
-     "tx": "0x147cb8fc98306ec41ce46523baf0227fe680e986ae9a711917bd12bd5283c7a1",
-     "wallet": "0x44b637282c62c62eb96f79ab8952b9bb0c63672a"
-    },
-    "0x44b637282c62c62eb96f79ab8952b9bb0c63672a:6401656815009057654373066879914216433152336998151123955126347578519019645811": {
-     "bid": 0.4560407611,
-     "book": "consistent_limit",
-     "budget": 100.0,
-     "category": "Sports",
-     "condition_id": "0x3678c86dc65178be0b9d1e14fc8c4e31e963b2d050c6918d722c67c6b6cf79bc",
-     "event_slug": "cbb-flatl-flint-2026-12-02",
-     "market_slug": "cbb-flatl-flint-2026-12-02-total-162pt5",
-     "outcome": "Under",
-     "posted_ts": 1796255733,
-     "time_utc": "2026-12-02 23:54",
-     "title": "Florida Atlantic Owls vs. Florida International Golden Panthers: O/U 162.5",
-     "token_id": "6401656815009057654373066879914216433152336998151123955126347578519019645811",
-     "trade_ts": 1796255672,
-     "trader": "tigerz",
-     "trader_price": 0.4560407611,
-     "tx": "0x710d1fb8df44b4588897bfafb76f739d7e6c53e6a59ff4e5fa5b66a8a939f646",
-     "wallet": "0x44b637282c62c62eb96f79ab8952b9bb0c63672a"
+     "condition_id": "0x5e0631b5ede1dd3a87b2b5241a4708e4be2d81771120b7cb9cf468a09fad9f64",
+     "event_slug": "bra-vas-vit-2026-12-02-more-markets",
+     "market_slug": "bra-vas-vit-2026-12-02-total-2pt5",
+     "outcome": "Over",
+     "posted_ts": 1796257622,
+     "time_utc": "2026-12-03 00:25",
+     "title": "CR Vasco da Gama vs. EC Vit\u00f3ria: O/U 2.5",
+     "token_id": "106849138187839200796236275483009579760098966762613167126941315427390636009634",
+     "trade_ts": 1796257550,
+     "trader": "GetsOnBase",
+     "trader_price": 0.61,
+     "tx": "0xcfb5b944396daec42f768e3424bbc0eaab97592ee1655c1b7a6ff637e96f8f21",
+     "wallet": "0x018d6c652ca2f1d428a1186faafcf03b537eac8a"
     },
     "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:114952185731411010461613697736746501623114153984756757517848351210780993802989": {
      "bid": 0.24,
@@ -570,25 +567,6 @@
      "trader": "hewhodoesit",
      "trader_price": 0.47,
      "tx": "0xb97934da80373590a4c6d6f66c3a71a74d726aaee8c715a1aa6c04abdabc8e6a",
-     "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
-    },
-    "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:94344129727253478926959813908646135477307207851274194469949432082741654909608": {
-     "bid": 0.32,
-     "book": "consistent_limit",
-     "budget": 100.0,
-     "category": "Sports",
-     "condition_id": "0x7544c9c8d1419e8fbebd7cf7a4f512df36f187df93b118aa9585d425c679575b",
-     "event_slug": "nba-nyk-mil-2026-12-02",
-     "market_slug": "nba-nyk-mil-2026-12-02",
-     "outcome": "Bucks",
-     "posted_ts": 1796255733,
-     "time_utc": "2026-12-02 23:54",
-     "title": "Knicks vs. Bucks",
-     "token_id": "94344129727253478926959813908646135477307207851274194469949432082741654909608",
-     "trade_ts": 1796255669,
-     "trader": "hewhodoesit",
-     "trader_price": 0.32,
-     "tx": "0x0133f1dcb498808c511e1ae285bbb7cbbfc72de52154525cb47a6e0770680cc5",
      "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
     }
    },
@@ -704,6 +682,22 @@
      "trader": "MAGATheeStallion",
      "trader_price": 0.41,
      "wallet": "0x2b344112f63e69a2e411b0cb7f200cbc0051176e"
+    },
+    "0x44b637282c62c62eb96f79ab8952b9bb0c63672a:12740203247227911120931799026454501517334855285314016054145084425355666235260": {
+     "category": "Sports",
+     "condition_id": "0x368dcca79aa39734b03e00ea8af0a8775bbb172c13bfede04dd32a3ceb599eb4",
+     "cost": 39.35988336,
+     "event_slug": "cbb-flatl-flint-2026-12-02",
+     "fee": 0.0,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-03 00:24",
+     "outcome": "Under",
+     "shares": 81.999757,
+     "title": "Florida Atlantic Owls vs. Florida International Golden Panthers: O/U 163.5",
+     "token_id": "12740203247227911120931799026454501517334855285314016054145084425355666235260",
+     "trader": "tigerz",
+     "trader_price": 0.48,
+     "wallet": "0x44b637282c62c62eb96f79ab8952b9bb0c63672a"
     },
     "0x44b637282c62c62eb96f79ab8952b9bb0c63672a:52408247379486004547281465338979451696675807369772783316465712984712007695741": {
      "category": "Sports",
@@ -902,8 +896,8 @@
    "start_cash": 10000.0
   },
   "homerunhazard": {
-   "cash": 3139.2968739860767,
-   "fees": 326.55064710344624,
+   "cash": 3109.2968739860767,
+   "fees": 327.23467530217584,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:100252795905904571834665670379098379791180396337544933407981086494682582122336": {
@@ -3272,6 +3266,22 @@
      "token_id": "18974827178306336462831034495032732729509165430585237736194727016745939493452",
      "trader": "HomeRunHazard",
      "trader_price": 0.47,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:19230516107271706607697437925800732775891388080029807063452198241042939347129": {
+     "category": "Sports",
+     "condition_id": "0x8f1f64a5eae78963b28e12d5e98698fccdc97763355e3d5db4f774333f51b520",
+     "cost": 9.765624999999998,
+     "event_slug": "cbb-samf-uab-2026-12-02",
+     "fee": 0.23437499999999997,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-03 00:27",
+     "outcome": "Samford Bulldogs",
+     "shares": 18.780048076923073,
+     "title": "Spread: UAB Blazers (-5.5)",
+     "token_id": "19230516107271706607697437925800732775891388080029807063452198241042939347129",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.5,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:19238450443329552452262873290505130346989376171341765697081946174200370367048": {
@@ -7338,6 +7348,22 @@
      "trader_price": 0.51,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:59164199122141978309003512736593773051100494526526403437847316919488892680769": {
+     "category": "Sports",
+     "condition_id": "0x983362d309479a7bf5a1413bc82d64a8a0e74ee59b6b67e3165fbf1ece957363",
+     "cost": 9.770395701025892,
+     "event_slug": "",
+     "fee": 0.22960429897410847,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-03 00:27",
+     "outcome": "Over",
+     "shares": 18.434708869860174,
+     "title": "Samford Bulldogs vs. UAB Blazers: O/U 158.5",
+     "token_id": "59164199122141978309003512736593773051100494526526403437847316919488892680769",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.51,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:59215503826392498634501813597939930868870028326753059945676725804682880343540": {
      "category": "Sports",
      "condition_id": "0xbf1f376abb832c00410ce33686feaf005eabfaffa87f7ca1cd5b4e0af928e0ba",
@@ -10154,6 +10180,22 @@
      "trader_price": 0.55,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:86885723902731902654716143562773919479711014281546350168872340908288239641513": {
+     "category": "Sports",
+     "condition_id": "0x550991b98ebdd122272aba655c1c590fdeb702aeac8224dff31874b559c6c99a",
+     "cost": 9.7799511002445,
+     "event_slug": "cbb-ala-mia-2026-12-02",
+     "fee": 0.2200488997555012,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-03 00:25",
+     "outcome": "Over",
+     "shares": 17.781729273171816,
+     "title": "Alabama Crimson Tide vs. Miami Hurricanes: O/U 166.5",
+     "token_id": "86885723902731902654716143562773919479711014281546350168872340908288239641513",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.54,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:87092859492484822520576132522052913912061998525921417586597496705638532006581": {
      "category": "Sports",
      "condition_id": "0x4df0a070b9404b4091429fed9b254c085002c5b5f59c086d35a324fcd479e142",
@@ -11567,8 +11609,8 @@
    "start_cash": 10000.0
   },
   "hrh_filtered": {
-   "cash": 5683.762058250764,
-   "fees": 174.17861931019178,
+   "cash": 5673.762058250764,
+   "fees": 174.3986682099473,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:100252795905904571834665670379098379791180396337544933407981086494682582122336": {
@@ -17251,6 +17293,22 @@
      "trader_price": 0.55,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:86885723902731902654716143562773919479711014281546350168872340908288239641513": {
+     "category": "Sports",
+     "condition_id": "0x550991b98ebdd122272aba655c1c590fdeb702aeac8224dff31874b559c6c99a",
+     "cost": 9.7799511002445,
+     "event_slug": "cbb-ala-mia-2026-12-02",
+     "fee": 0.2200488997555012,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-03 00:25",
+     "outcome": "Over",
+     "shares": 17.781729273171816,
+     "title": "Alabama Crimson Tide vs. Miami Hurricanes: O/U 166.5",
+     "token_id": "86885723902731902654716143562773919479711014281546350168872340908288239641513",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.54,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:87092859492484822520576132522052913912061998525921417586597496705638532006581": {
      "category": "Sports",
      "condition_id": "0x4df0a070b9404b4091429fed9b254c085002c5b5f59c086d35a324fcd479e142",
@@ -18088,8 +18146,8 @@
    "start_cash": 10000.0
   },
   "hrh_filtered_scaled": {
-   "cash": 3575.9822554241246,
-   "fees": 257.6208466831109,
+   "cash": 3560.9822554241246,
+   "fees": 257.9509200327442,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:100252795905904571834665670379098379791180396337544933407981086494682582122336": {
@@ -23722,6 +23780,22 @@
      "token_id": "86785271283972983707448315163633353787543709839497646474558149099042414022607",
      "trader": "HomeRunHazard",
      "trader_price": 0.55,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:86885723902731902654716143562773919479711014281546350168872340908288239641513": {
+     "category": "Sports",
+     "condition_id": "0x550991b98ebdd122272aba655c1c590fdeb702aeac8224dff31874b559c6c99a",
+     "cost": 14.669926650366747,
+     "event_slug": "cbb-ala-mia-2026-12-02",
+     "fee": 0.3300733496332518,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-03 00:25",
+     "outcome": "Over",
+     "shares": 26.67259390975772,
+     "title": "Alabama Crimson Tide vs. Miami Hurricanes: O/U 166.5",
+     "token_id": "86885723902731902654716143562773919479711014281546350168872340908288239641513",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.54,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:87092859492484822520576132522052913912061998525921417586597496705638532006581": {
@@ -31776,10 +31850,26 @@
    "start_cash": 10000.0
   },
   "tryout": {
-   "cash": 9960.0,
-   "fees": 1.0321127989081056,
+   "cash": 9940.0,
+   "fees": 1.471981416040294,
    "pending": {},
    "positions": {
+    "0x018d6c652ca2f1d428a1186faafcf03b537eac8a:106849138187839200796236275483009579760098966762613167126941315427390636009634": {
+     "category": "Sports",
+     "condition_id": "0x5e0631b5ede1dd3a87b2b5241a4708e4be2d81771120b7cb9cf468a09fad9f64",
+     "cost": 9.813542688910697,
+     "event_slug": "bra-vas-vit-2026-12-02-more-markets",
+     "fee": 0.18645731108930327,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-03 00:25",
+     "outcome": "Over",
+     "shares": 15.828294659533382,
+     "title": "CR Vasco da Gama vs. EC Vit\u00f3ria: O/U 2.5",
+     "token_id": "106849138187839200796236275483009579760098966762613167126941315427390636009634",
+     "trader": "GetsOnBase",
+     "trader_price": 0.61,
+     "wallet": "0x018d6c652ca2f1d428a1186faafcf03b537eac8a"
+    },
     "0x018d6c652ca2f1d428a1186faafcf03b537eac8a:80964387253528686054413296593222485485326223778314838498079009532910072134024": {
      "category": "Sports",
      "condition_id": "0x79a45e05595dab829a9513390cdea9434c0c9e07ef00b7d89f74f64793f85eac",
@@ -31843,6 +31933,22 @@
      "trader": "0x99F0d31fdced5B3A0e5Ee2867730A6644a6C9495-1779037126382",
      "trader_price": 0.5300000069,
      "wallet": "0x99f0d31fdced5b3a0e5ee2867730a6644a6c9495"
+    },
+    "0x9ba7ae7ae11df2477c567d6a5aeb5b3bc9cf00ef:84693267925103262908598693026389629341625453290844799432665845875464021596281": {
+     "category": "Sports",
+     "condition_id": "0xf70e408c3133ace7f030db0ba600b78cc7a4bef027a84aebca6b0e8f6752fac3",
+     "cost": 9.746588693957117,
+     "event_slug": "ufc-gab6-luk12-2026-12-05",
+     "fee": 0.25341130604288503,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-03 00:26",
+     "outcome": "Gabriel Santos",
+     "shares": 20.30539311241066,
+     "title": "UFC Fight Night: Gabriel Santos vs. Luke Riley (Featherweight, Main Card)",
+     "token_id": "84693267925103262908598693026389629341625453290844799432665845875464021596281",
+     "trader": "8DDD",
+     "trader_price": 0.47,
+     "wallet": "0x9ba7ae7ae11df2477c567d6a5aeb5b3bc9cf00ef"
     }
    },
    "realized_pnl": 0.0,
@@ -31852,7 +31958,7 @@
  "created_utc": "2026-11-30 22:24",
  "cursor": {
   "consistent:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
-  "consistent:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257459,
+  "consistent:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257550,
   "consistent:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796226604,
   "consistent:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796241925,
   "consistent:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
@@ -31870,9 +31976,9 @@
   "consistent:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796246342,
   "consistent:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796230765,
   "consistent:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796255659,
-  "consistent:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796257420,
+  "consistent:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796257610,
   "consistent_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
-  "consistent_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257459,
+  "consistent_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257550,
   "consistent_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796226604,
   "consistent_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796241925,
   "consistent_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
@@ -31890,10 +31996,10 @@
   "consistent_limit:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796246342,
   "consistent_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796230765,
   "consistent_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796255659,
-  "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796257420,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796257420,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796257420,
-  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796257420,
+  "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796257610,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796257627,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796257627,
+  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796257627,
   "millionaires:0x44c1dfe43260c94ed4f1d00de2e1f80fb113ebc1": 1796151890,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796240039,
@@ -31901,11 +32007,11 @@
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796257250,
   "millionaires:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796151890,
-  "millionaires:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796257399,
+  "millionaires:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796257586,
   "millionaires:0xcc500cbcc8b7cf5bd21975ebbea34f21b5644c82": 1796152525,
   "millionaires:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796151890,
   "millionaires:0xf0318c32136c2db7fec88b84869aee6a1106c80c": 1796151890,
-  "millionaires:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796254357,
+  "millionaires:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796257586,
   "monthly_picks:0x23d81ba9371e576015c1e562db09c689f56b0288": 1796155720,
   "monthly_picks:0x6139c42e48cf190e67a0a85d492413b499336b7a": 1796255459,
   "monthly_picks:0x76eca4109d0dfe8649d5e3861dfccac67ae7d630": 1796244175,
@@ -31915,14 +32021,14 @@
   "monthly_picks:0xeecca68c6ba447d104fe8945aa143344dd858392": 1796253118,
   "nonsports_limit:0x000d257d2dc7616feaef4ae0f14600fdf50a758e": 1796077486,
   "nonsports_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
-  "nonsports_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257459,
+  "nonsports_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257550,
   "nonsports_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796226604,
   "nonsports_limit:0x052f4191cd324a348835a846d34df5b0061e53fb": 1796238757,
   "nonsports_limit:0x0b0e1eb890038cc0f98d26d34842bbe4d1434826": 1796246284,
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796099016,
   "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796241925,
   "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796254789,
-  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796255363,
+  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796257547,
   "nonsports_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "nonsports_limit:0x2a97e8680fbed0ffcb4661cac73b066dd3e12ffb": 1796227907,
   "nonsports_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796252848,
@@ -31957,13 +32063,13 @@
   "nonsports_limit:0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2": 1796256542,
   "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796257243,
   "nonsports_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796230765,
-  "nonsports_limit:0xe5b70fd855af9258d9463992e4f1ed7987905ee3": 1796257492,
+  "nonsports_limit:0xe5b70fd855af9258d9463992e4f1ed7987905ee3": 1796257526,
   "nonsports_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796255659,
   "nonsports_limit:0xe899b5ea69afb161da7a35597b6fe70398860899": 1796178385,
   "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796236639,
-  "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796257420,
+  "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796257610,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796211325,
-  "tryout:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257459,
+  "tryout:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257550,
   "tryout:0x04fbd55b0626add23661c448710a0194fcd25968": 1796256102,
   "tryout:0x1e52bbdf389526f57abc62641d518868f4c5eb43": 1796256102,
   "tryout:0x23c8a4c266d10ba5846837eac391fea89ed6f293": 1796256102,
@@ -31978,8 +32084,8 @@
   "tryout:0x744c072005bde6ddab8764a7477f61d3d22ae37f": 1796256102,
   "tryout:0x7c37b52eb226bcb9411375ec48b0169663fb6aeb": 1796256102,
   "tryout:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796256102,
-  "tryout:0x99f0d31fdced5b3a0e5ee2867730a6644a6c9495": 1796257480,
-  "tryout:0x9ba7ae7ae11df2477c567d6a5aeb5b3bc9cf00ef": 1796256102,
+  "tryout:0x99f0d31fdced5b3a0e5ee2867730a6644a6c9495": 1796257621,
+  "tryout:0x9ba7ae7ae11df2477c567d6a5aeb5b3bc9cf00ef": 1796257580,
   "tryout:0xa974826f82380f9bb3d5b9c722c50f82fb1aef79": 1796256102,
   "tryout:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796256102,
   "tryout:0xc6fd646b15d976d7c3e9f410f3419f5c2452f43e": 1796256102,
@@ -31989,5 +32095,5 @@
   "tryout:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796256102,
   "tryout:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796256338
  },
- "last_run_utc": "2026-12-03 00:25"
+ "last_run_utc": "2026-12-03 00:27"
 }
