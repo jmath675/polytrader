@@ -456,8 +456,8 @@
    "start_cash": 10000.0
   },
   "homerunhazard": {
-   "cash": 5645.49430205545,
-   "fees": 435.7365061579187,
+   "cash": 5635.49430205545,
+   "fees": 436.0528236471335,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:100409449447954085043434452662461797379410630877215627497289416178838732672692": {
@@ -3930,6 +3930,22 @@
      "token_id": "60001737273752731577968584507367040722356502727556436596839951856681576050196",
      "trader": "HomeRunHazard",
      "trader_price": 0.5600000871,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:60841960850066965816135533576587266389440720881500121643607475466270835394213": {
+     "category": "Sports",
+     "condition_id": "0xf9de61688d8d0aef88209cd66aed8987f909bb736285657d8ac77ed108e82f31",
+     "cost": 9.683682510785202,
+     "event_slug": "nba-cle-chi-2026-12-03",
+     "fee": 0.31631748921479863,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-03 22:45",
+     "outcome": "Under",
+     "shares": 18.27109907695321,
+     "title": "Cavaliers vs. Bulls: O/U 236.5",
+     "token_id": "60841960850066965816135533576587266389440720881500121643607475466270835394213",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.52,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:60892169672204565871939496238416211079933729127932171982869952369180790294066": {
@@ -15605,29 +15621,9 @@
    "start_cash": 10000.0
   },
   "millionaires_limit": {
-   "cash": 9990.0,
+   "cash": 10000.0,
    "fees": 0.0,
-   "pending": {
-    "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029:24865290391462968871623340379530550896038600331477639100897717244389327588492": {
-     "bid": 0.5400002024,
-     "book": "millionaires_limit",
-     "budget": 10.0,
-     "category": "Sports",
-     "condition_id": "0x30d56c9fb278f585359e4925e6782bbabff7870a844994d74ba85343a9e97474",
-     "event_slug": "cfb-loutch-gas-2026-12-04",
-     "market_slug": "cfb-loutch-gas-2026-12-04-total-53pt5",
-     "outcome": "Under",
-     "posted_ts": 1796336157,
-     "time_utc": "2026-12-03 22:15",
-     "title": "Louisiana Tech vs. Georgia Southern: O/U 53.5",
-     "token_id": "24865290391462968871623340379530550896038600331477639100897717244389327588492",
-     "trade_ts": 1796336115,
-     "trader": "primm",
-     "trader_price": 0.5400002024,
-     "tx": "0xdaf0f896a3f39af159bd4ff03b656c7bdaef709dea21a8dd8de1c603057f7c8c",
-     "wallet": "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029"
-    }
-   },
+   "pending": {},
    "positions": {},
    "realized_pnl": 0.0,
    "start_cash": 10000.0
@@ -17265,10 +17261,10 @@
   "consistent_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796319503,
   "consistent_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796336149,
   "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796337850,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796337874,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796337874,
-  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796337874,
-  "hrh_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796337874,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796337951,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796337951,
+  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796337951,
+  "hrh_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796337951,
   "millionaires:0x44c1dfe43260c94ed4f1d00de2e1f80fb113ebc1": 1796151890,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
@@ -17447,5 +17443,5 @@
   "tryout_usgate:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
   "tryout_usgate:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796288379
  },
- "last_run_utc": "2026-12-03 22:45"
+ "last_run_utc": "2026-12-03 22:46"
 }
