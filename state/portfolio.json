@@ -458,7 +458,7 @@
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 8015.859010961104,
+   "cash": 8136.1190100011045,
    "fees": 8.098821739998735,
    "pending": {
     "0x018d6c652ca2f1d428a1186faafcf03b537eac8a:7322574024217055655538921676659403778136929168526125391257091993851526377737": {
@@ -497,25 +497,6 @@
      "trader": "GetsOnBase",
      "trader_price": 0.39,
      "tx": "0xe99f5a45d81ce76163bcd83affad1c3a18ebe74faefd468a5ca61c7a52791a5f",
-     "wallet": "0x018d6c652ca2f1d428a1186faafcf03b537eac8a"
-    },
-    "0x018d6c652ca2f1d428a1186faafcf03b537eac8a:94150017852375356450845642699117719784292332344322981178642976551590985344288": {
-     "bid": 0.53,
-     "book": "consistent_limit",
-     "budget": 100.0,
-     "category": "Sports",
-     "condition_id": "0x9c4304e12b531f196791382a32b6cd53800d8b2ca2f7da60c994a5b812e7515d",
-     "event_slug": "bra-cre-cor1-2026-12-02",
-     "market_slug": "bra-cre-cor1-2026-12-02-cor1",
-     "outcome": "Yes",
-     "posted_ts": 1796255852,
-     "time_utc": "2026-12-02 23:55",
-     "title": "Will SC Corinthians Paulista win on 2026-12-02?",
-     "token_id": "94150017852375356450845642699117719784292332344322981178642976551590985344288",
-     "trade_ts": 1796255758,
-     "trader": "GetsOnBase",
-     "trader_price": 0.53,
-     "tx": "0xbbf4bf3e250df6e8c360f671a039337b2628c6dd8c27c3e0bf54b41669e22dbb",
      "wallet": "0x018d6c652ca2f1d428a1186faafcf03b537eac8a"
     },
     "0x44b637282c62c62eb96f79ab8952b9bb0c63672a:12740203247227911120931799026454501517334855285314016054145084425355666235260": {
@@ -575,25 +556,6 @@
      "tx": "0x710d1fb8df44b4588897bfafb76f739d7e6c53e6a59ff4e5fa5b66a8a939f646",
      "wallet": "0x44b637282c62c62eb96f79ab8952b9bb0c63672a"
     },
-    "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:114952185731411010461613697736746501623114153984756757517848351210780993802989": {
-     "bid": 0.2400000912,
-     "book": "consistent_limit",
-     "budget": 100.0,
-     "category": "Sports",
-     "condition_id": "0xd321511a1ad6a71f4ea9ba4333ab7585f238aca8d60d74875f068bbbfa473da6",
-     "event_slug": "nba-sac-phx-2026-12-02",
-     "market_slug": "nba-sac-phx-2026-12-02",
-     "outcome": "Kings",
-     "posted_ts": 1796254403,
-     "time_utc": "2026-12-02 23:31",
-     "title": "Kings vs. Suns",
-     "token_id": "114952185731411010461613697736746501623114153984756757517848351210780993802989",
-     "trade_ts": 1796254306,
-     "trader": "hewhodoesit",
-     "trader_price": 0.2400000912,
-     "tx": "0xc454b262ffe47f3be94813b922c16493b8187dd82fc9e88df4f3f5c337b9f873",
-     "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
-    },
     "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:94344129727253478926959813908646135477307207851274194469949432082741654909608": {
      "bid": 0.32,
      "book": "consistent_limit",
@@ -645,6 +607,22 @@
      "token_id": "51896509056388852748127524659557978850716864591847037167565579808697047023594",
      "trader": "GetsOnBase",
      "trader_price": 0.4900000003,
+     "wallet": "0x018d6c652ca2f1d428a1186faafcf03b537eac8a"
+    },
+    "0x018d6c652ca2f1d428a1186faafcf03b537eac8a:94150017852375356450845642699117719784292332344322981178642976551590985344288": {
+     "category": "Sports",
+     "condition_id": "0x9c4304e12b531f196791382a32b6cd53800d8b2ca2f7da60c994a5b812e7515d",
+     "cost": 79.74000096,
+     "event_slug": "bra-cre-cor1-2026-12-02",
+     "fee": 0.0,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-02 23:59",
+     "outcome": "Yes",
+     "shares": 150.452832,
+     "title": "Will SC Corinthians Paulista win on 2026-12-02?",
+     "token_id": "94150017852375356450845642699117719784292332344322981178642976551590985344288",
+     "trader": "GetsOnBase",
+     "trader_price": 0.53,
      "wallet": "0x018d6c652ca2f1d428a1186faafcf03b537eac8a"
     },
     "0x12ec6d71325afac2b4d25b3de94185e2c48d41ae:87815863188119100607937987141677867825338924725871725765360653751789071616766": {
@@ -31532,10 +31510,27 @@
    "start_cash": 10000.0
   },
   "tryout": {
-   "cash": 10000.0,
-   "fees": 0.0,
+   "cash": 9990.0,
+   "fees": 0.22004889975550118,
    "pending": {},
-   "positions": {},
+   "positions": {
+    "0x99f0d31fdced5b3a0e5ee2867730a6644a6c9495:59228564438080499487938114310415390855207095016271346979355039775935382869522": {
+     "category": "Sports",
+     "condition_id": "0xd8af37101c2dbd99478ef0c1b8ed45091fee6a2ea016d8dd6eb1c8a9f8b50c5e",
+     "cost": 9.779951100244498,
+     "event_slug": "bra-pal-cor-2026-12-02",
+     "fee": 0.22004889975550118,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-03 00:02",
+     "outcome": "No",
+     "shares": 17.781729273171813,
+     "title": "Will SE Palmeiras win on 2026-12-02?",
+     "token_id": "59228564438080499487938114310415390855207095016271346979355039775935382869522",
+     "trader": "0x99F0d31fdced5B3A0e5Ee2867730A6644a6C9495-1779037126382",
+     "trader_price": 0.5300000069,
+     "wallet": "0x99f0d31fdced5b3a0e5ee2867730a6644a6c9495"
+    }
+   },
    "realized_pnl": 0.0,
    "start_cash": 10000.0
   }
@@ -31582,9 +31577,9 @@
   "consistent_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796230765,
   "consistent_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796255659,
   "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796255857,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796256110,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796256110,
-  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796256110,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796256211,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796256211,
+  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796256211,
   "millionaires:0x44c1dfe43260c94ed4f1d00de2e1f80fb113ebc1": 1796151890,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796240039,
@@ -31648,7 +31643,7 @@
   "nonsports_limit:0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2": 1796248972,
   "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796256088,
   "nonsports_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796230765,
-  "nonsports_limit:0xe5b70fd855af9258d9463992e4f1ed7987905ee3": 1796256070,
+  "nonsports_limit:0xe5b70fd855af9258d9463992e4f1ed7987905ee3": 1796256175,
   "nonsports_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796255659,
   "nonsports_limit:0xe899b5ea69afb161da7a35597b6fe70398860899": 1796178385,
   "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796236639,
@@ -31669,7 +31664,7 @@
   "tryout:0x744c072005bde6ddab8764a7477f61d3d22ae37f": 1796256102,
   "tryout:0x7c37b52eb226bcb9411375ec48b0169663fb6aeb": 1796256102,
   "tryout:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796256102,
-  "tryout:0x99f0d31fdced5b3a0e5ee2867730a6644a6c9495": 1796256102,
+  "tryout:0x99f0d31fdced5b3a0e5ee2867730a6644a6c9495": 1796256167,
   "tryout:0x9ba7ae7ae11df2477c567d6a5aeb5b3bc9cf00ef": 1796256102,
   "tryout:0xa974826f82380f9bb3d5b9c722c50f82fb1aef79": 1796256102,
   "tryout:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796256102,
@@ -31678,7 +31673,7 @@
   "tryout:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1796256102,
   "tryout:0xf1f9a438f2697381b4ac8eb283d6f4dd772d1245": 1796256102,
   "tryout:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796256102,
-  "tryout:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796256102
+  "tryout:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796256115
  },
- "last_run_utc": "2026-12-03 00:02"
+ "last_run_utc": "2026-12-03 00:04"
 }
