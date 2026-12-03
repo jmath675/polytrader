@@ -32439,9 +32439,29 @@
    "start_cash": 10000.0
   },
   "nonsports_limit": {
-   "cash": 7466.782367787261,
+   "cash": 7366.782367787261,
    "fees": 2.127124626353504,
-   "pending": {},
+   "pending": {
+    "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:4633780562854284765752971556000400857235270451032637740708988308329666559162": {
+     "bid": 0.8,
+     "book": "nonsports_limit",
+     "budget": 100.0,
+     "category": "Finance",
+     "condition_id": "0x4c7fbc4b5a4b1d772fccbe22d108e5e57461e326014554ef5f8e63b743ad3698",
+     "event_slug": "h100-average-rental-price-in-january-2027",
+     "market_slug": "h100-average-rental-price-in-january-2027-above-2pt50",
+     "outcome": "Yes",
+     "posted_ts": 1796261146,
+     "time_utc": "2026-12-03 01:25",
+     "title": "Will the average Ornn H100 rental price in January 2027 be above $2.50?",
+     "token_id": "4633780562854284765752971556000400857235270451032637740708988308329666559162",
+     "trade_ts": 1796261137,
+     "trader": "rainbowlilies",
+     "trader_price": 0.8,
+     "tx": "0x779900b4721817f15d345c3d261d84bc3eafe3436bd01c540a31f6b5aaafe52b",
+     "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
+    }
+   },
    "positions": {
     "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:101183572509739830920461977193178971829284053031900070691995596621139826511754": {
      "category": "Finance",
@@ -33522,7 +33542,7 @@
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796099016,
   "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796241925,
   "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796259848,
-  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796260593,
+  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796261137,
   "nonsports_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "nonsports_limit:0x2a97e8680fbed0ffcb4661cac73b066dd3e12ffb": 1796227907,
   "nonsports_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796258035,
