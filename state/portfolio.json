@@ -9041,8 +9041,8 @@
    "start_cash": 10000.0
   },
   "tryout": {
-   "cash": 9771.395328312585,
-   "fees": 9.163166480369272,
+   "cash": 9761.395328312585,
+   "fees": 9.531342935376616,
    "pending": {},
    "positions": {
     "0x1e52bbdf389526f57abc62641d518868f4c5eb43:43407731199324846452980002310647571706772073377173128956454367234782940900516": {
@@ -9412,15 +9412,51 @@
      "trader": "double6",
      "trader_price": 0.4489352154,
      "wallet": "0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8"
+    },
+    "0xda3a9b7afff7b44ad4fd75308723194e0a11381f:43407731199324846452980002310647571706772073377173128956454367234782940900516": {
+     "category": "Sports",
+     "condition_id": "0xc74717656aca4981f39935b32428802bf8269e983cf5c1f411b604927ed012ff",
+     "cost": 9.631823544992656,
+     "event_slug": "cs2-furia-navi-2026-12-03",
+     "fee": 0.36817645500734436,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-03 09:10",
+     "outcome": "Natus Vincere",
+     "shares": 21.404052322205903,
+     "title": "Counter-Strike: FURIA vs Natus Vincere (BO3) - PGL Major Singapore Stage 3",
+     "token_id": "43407731199324846452980002310647571706772073377173128956454367234782940900516",
+     "trader": "Gooooooollllllllll",
+     "trader_price": 0.4400000045,
+     "wallet": "0xda3a9b7afff7b44ad4fd75308723194e0a11381f"
     }
    },
    "realized_pnl": -4.214807068629074,
    "start_cash": 10000.0
   },
   "tryout_limit": {
-   "cash": 10000.0,
+   "cash": 9990.0,
    "fees": 0.0,
-   "pending": {},
+   "pending": {
+    "0xda3a9b7afff7b44ad4fd75308723194e0a11381f:43407731199324846452980002310647571706772073377173128956454367234782940900516": {
+     "bid": 0.4400000045,
+     "book": "tryout_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0xc74717656aca4981f39935b32428802bf8269e983cf5c1f411b604927ed012ff",
+     "event_slug": "cs2-furia-navi-2026-12-03",
+     "market_slug": "cs2-furia-navi-2026-12-03",
+     "outcome": "Natus Vincere",
+     "posted_ts": 1796289013,
+     "time_utc": "2026-12-03 09:10",
+     "title": "Counter-Strike: FURIA vs Natus Vincere (BO3) - PGL Major Singapore Stage 3",
+     "token_id": "43407731199324846452980002310647571706772073377173128956454367234782940900516",
+     "trade_ts": 1796289003,
+     "trader": "Gooooooollllllllll",
+     "trader_price": 0.4400000045,
+     "tx": "0x9a9485805b999d45aa26b0f1790937e57fcbbe4c95df7de79489b1aece90fa9c",
+     "wallet": "0xda3a9b7afff7b44ad4fd75308723194e0a11381f"
+    }
+   },
    "positions": {},
    "realized_pnl": 0.0,
    "start_cash": 10000.0
@@ -9585,7 +9621,7 @@
   "tryout:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796288927,
   "tryout:0xc6fd646b15d976d7c3e9f410f3419f5c2452f43e": 1796276562,
   "tryout:0xc8b9a30184244d427169cf62485dde6041b2b836": 1796283462,
-  "tryout:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796288927,
+  "tryout:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796289003,
   "tryout:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1796278871,
   "tryout:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1796288927,
   "tryout:0xf1f9a438f2697381b4ac8eb283d6f4dd772d1245": 1796256102,
@@ -9615,7 +9651,7 @@
   "tryout_limit:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796288927,
   "tryout_limit:0xc6fd646b15d976d7c3e9f410f3419f5c2452f43e": 1796288379,
   "tryout_limit:0xc8b9a30184244d427169cf62485dde6041b2b836": 1796288379,
-  "tryout_limit:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796288927,
+  "tryout_limit:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796289003,
   "tryout_limit:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1796288379,
   "tryout_limit:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1796288927,
   "tryout_limit:0xf1f9a438f2697381b4ac8eb283d6f4dd772d1245": 1796288379,
@@ -9645,12 +9681,12 @@
   "tryout_usgate:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796288927,
   "tryout_usgate:0xc6fd646b15d976d7c3e9f410f3419f5c2452f43e": 1796288379,
   "tryout_usgate:0xc8b9a30184244d427169cf62485dde6041b2b836": 1796288379,
-  "tryout_usgate:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796288927,
+  "tryout_usgate:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796289003,
   "tryout_usgate:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1796288379,
   "tryout_usgate:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1796288927,
   "tryout_usgate:0xf1f9a438f2697381b4ac8eb283d6f4dd772d1245": 1796288379,
   "tryout_usgate:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
   "tryout_usgate:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796288379
  },
- "last_run_utc": "2026-12-03 09:09"
+ "last_run_utc": "2026-12-03 09:10"
 }
