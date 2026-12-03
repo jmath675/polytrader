@@ -169,6 +169,8 @@ def book_wallets(name, cfg):
     scout = load(os.path.join(C.STATE, "scout.json"), {})
     if cfg.get("source") == "scout":
         return {w: v["name"] for w, v in scout.get("pool", {}).items()}
+    if cfg.get("wallets_from"):
+        cfg = {**C.BOOKS[cfg["wallets_from"]], "include_promoted": cfg.get("include_promoted")}
     wallets = dict(cfg.get("wallets", {}))
     if cfg.get("include_promoted"):
         wallets.update({w: v["name"] for w, v in scout.get("promoted", {}).items()})
@@ -326,11 +328,27 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                                   "budget": stake, "posted_ts": now_ts(), "trade_ts": tr["timestamp"],
                                   "outcome": base["outcome"]}
             return
-        try:
-            shares, cost, fee = fill_buy(token, tr["price"] - C.MAX_PRICE_DROP, tr["price"] + C.MAX_SLIPPAGE,
-                                         stake, mi["fee_rate"])
-        except Exception:
-            shares = 0  # no order book (market closed / delisted)
+        if cfg.get("us_price_gate"):
+            # buy on Polymarket US only if its current ask is at or below what the trader paid
+            _, _, usp = us_match(tr.get("event_slug"), tr.get("slug"), tr.get("outcome"))
+            try:
+                usp = float(usp)
+            except (TypeError, ValueError):
+                log_fill({**base, "action": "SKIP", "category": mi["category"], "note": "no US price for this outcome"})
+                return
+            if not (0 < usp <= tr["price"]):
+                log_fill({**base, "action": "SKIP", "category": mi["category"],
+                          "note": f"US price {usp:.3f} above trader's {tr['price']:.3f}"})
+                return
+            fee_ps = mi["fee_rate"] * usp * (1 - usp)
+            shares = stake / (usp + fee_ps)
+            cost, fee = shares * usp, shares * fee_ps
+        else:
+            try:
+                shares, cost, fee = fill_buy(token, tr["price"] - C.MAX_PRICE_DROP, tr["price"] + C.MAX_SLIPPAGE,
+                                             stake, mi["fee_rate"])
+            except Exception:
+                shares = 0  # no order book (market closed / delisted)
         if shares < 1:
             log_fill({**base, "action": "SKIP", "category": mi["category"],
                       "note": "no liquidity near trader price (-3c/+2c)"})

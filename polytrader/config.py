@@ -84,6 +84,22 @@ BOOKS = {
     # real prices is above 30%. Traders with 30+ settled bets here at >= +3% are promoted into millionaires.
     "tryout": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "source": "scout",
                "skip_in_game": True, "skip_if_other_side": True},
+    # Dec 3, cheaper buying on Polymarket US (user picked ideas 1 and 2):
+    # (1) *_limit: post a limit order at the trader's price instead of paying the taker fee + slippage
+    #     (30-min expiry; filled only if the market later trades at or below it).
+    # (2) *_usgate: buy only when Polymarket US's current ask is at or below the trader's price, at that ask.
+    "millionaires_limit": {"start_cash": 10_000.0, "stake": 10.0, "mode": "maker", "skip_in_game": True,
+                           "skip_if_other_side": True, "include_promoted": True, "wallets_from": "millionaires"},
+    "millionaires_usgate": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "us_price_gate": True,
+                            "skip_in_game": True, "skip_if_other_side": True, "include_promoted": True,
+                            "wallets_from": "millionaires"},
+    "tryout_limit": {"start_cash": 10_000.0, "stake": 10.0, "mode": "maker", "source": "scout",
+                     "skip_in_game": True, "skip_if_other_side": True},
+    "tryout_usgate": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "source": "scout", "us_price_gate": True,
+                      "skip_in_game": True, "skip_if_other_side": True},
+    "hrh_usgate": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "us_price_gate": True,
+                   "wallets": {"0x5268527977f700f9bf9b6d5cd843859e4e70135d": "HomeRunHazard"},
+                   "pregame_only": True, "skip_if_other_side": True, "hot_7d_pnl": 210_000},
     "homerunhazard": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker",
                       "wallets": {"0x5268527977f700f9bf9b6d5cd843859e4e70135d": "HomeRunHazard"}},
 }
