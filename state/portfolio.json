@@ -218,29 +218,9 @@
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 10139.76333312062,
+   "cash": 10212.032315500519,
    "fees": 8.891667775137176,
-   "pending": {
-    "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:65307236392110121211788795600281747464931607320831248541491282318422376321295": {
-     "bid": 0.6819924718,
-     "book": "consistent_limit",
-     "budget": 100.0,
-     "category": "Sports",
-     "condition_id": "0xa43ebfd5e5d558a051ed33c001320e1b0f91df95ebe537787c39d28f7e8031e3",
-     "event_slug": "cs2-bb3-lgc-2026-12-03",
-     "market_slug": "cs2-bb3-lgc-2026-12-03-map-handicap-away-1pt5",
-     "outcome": "Legacy",
-     "posted_ts": 1796281074,
-     "time_utc": "2026-12-03 06:57",
-     "title": "Map Handicap: BB (-1.5) vs Legacy (+1.5)",
-     "token_id": "65307236392110121211788795600281747464931607320831248541491282318422376321295",
-     "trade_ts": 1796281047,
-     "trader": "fantasy7788",
-     "trader_price": 0.6819924718,
-     "tx": "0xc2e2ac56d32005905f6d935f149d2d16c9977453d9ee9b2280f42eb2d7d5f8b0",
-     "wallet": "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e"
-    }
-   },
+   "pending": {},
    "positions": {
     "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:32840769350051469510832097607643596811096907748250855109802105273343354766044": {
      "category": "Sports",
@@ -272,6 +252,22 @@
      "token_id": "64357995096710450378732598029818429403103210346494929978792798725348899667571",
      "trader": "fantasy7788",
      "trader_price": 0.4709739537,
+     "wallet": "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e"
+    },
+    "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:65307236392110121211788795600281747464931607320831248541491282318422376321295": {
+     "category": "Sports",
+     "condition_id": "0xa43ebfd5e5d558a051ed33c001320e1b0f91df95ebe537787c39d28f7e8031e3",
+     "cost": 27.73101762010073,
+     "event_slug": "cs2-bb3-lgc-2026-12-03",
+     "fee": 0.0,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-03 07:02",
+     "outcome": "Legacy",
+     "shares": 40.661765,
+     "title": "Map Handicap: BB (-1.5) vs Legacy (+1.5)",
+     "token_id": "65307236392110121211788795600281747464931607320831248541491282318422376321295",
+     "trader": "fantasy7788",
+     "trader_price": 0.6819924718,
      "wallet": "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e"
     },
     "0x2b344112f63e69a2e411b0cb7f200cbc0051176e:8203525040113848950384854551879466379090029643299379715389696898900303651641": {
@@ -1611,22 +1607,6 @@
      "trader_price": 0.51,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
-    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:49314825535900764952978707268128074667316282597210947041474793600200026123993": {
-     "category": "Sports",
-     "condition_id": "0xd75b770c0a9764a7d16f8dc861b901a0b45e6383a58cd80f625b80b8bf75890e",
-     "cost": 9.80872976949485,
-     "event_slug": "cbb-gtech-mspst-2026-12-02",
-     "fee": 0.1912702305051496,
-     "fee_rate": 0.05,
-     "opened_utc": "2026-12-02 14:32",
-     "outcome": "Mississippi State Bulldogs",
-     "shares": 16.079884868024344,
-     "title": "Spread: Mississippi State Bulldogs (-11.5)",
-     "token_id": "49314825535900764952978707268128074667316282597210947041474793600200026123993",
-     "trader": "HomeRunHazard",
-     "trader_price": 0.59,
-     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:50514095924159794241857677416980342738121273066626698526200082212098918141414": {
      "category": "Sports",
      "condition_id": "0x9af6f5fe109b62382866f6c9d8b05e24d7da6d3a189e1eef79218fe0f0793e0b",
@@ -2459,22 +2439,6 @@
      "trader_price": 0.54,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
-    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:85505885164464651512022441531438664295979753499577567706106564453435714817414": {
-     "category": "Sports",
-     "condition_id": "0xac2ff2ceb838650f2f607856c898b198e8006163fbb725b3de87c9d7ccb5f074",
-     "cost": 9.727626459143968,
-     "event_slug": "cbb-ala-mia-2026-12-02",
-     "fee": 0.27237354085603116,
-     "fee_rate": 0.05,
-     "opened_utc": "2026-12-03 01:49",
-     "outcome": "Over",
-     "shares": 22.10824195259993,
-     "title": "Alabama Crimson Tide vs. Miami Hurricanes: O/U 170.5",
-     "token_id": "85505885164464651512022441531438664295979753499577567706106564453435714817414",
-     "trader": "HomeRunHazard",
-     "trader_price": 0.4300000003,
-     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:85848600039838890185267322958494319614565906200444113630549769110959688696495": {
      "category": "Sports",
      "condition_id": "0x7991085910358cd6d8bae786158661e6962a4beb07da0d377936ae34cd91ac18",
@@ -2844,7 +2808,7 @@
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     }
    },
-   "realized_pnl": -739.6046722617556,
+   "realized_pnl": -759.6046722617556,
    "start_cash": 10000.0
   },
   "hrh_filtered": {
@@ -3716,22 +3680,6 @@
      "trader_price": 0.51,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
-    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:49314825535900764952978707268128074667316282597210947041474793600200026123993": {
-     "category": "Sports",
-     "condition_id": "0xd75b770c0a9764a7d16f8dc861b901a0b45e6383a58cd80f625b80b8bf75890e",
-     "cost": 9.80872976949485,
-     "event_slug": "cbb-gtech-mspst-2026-12-02",
-     "fee": 0.1912702305051496,
-     "fee_rate": 0.05,
-     "opened_utc": "2026-12-02 14:32",
-     "outcome": "Mississippi State Bulldogs",
-     "shares": 16.079884868024344,
-     "title": "Spread: Mississippi State Bulldogs (-11.5)",
-     "token_id": "49314825535900764952978707268128074667316282597210947041474793600200026123993",
-     "trader": "HomeRunHazard",
-     "trader_price": 0.59,
-     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:50514095924159794241857677416980342738121273066626698526200082212098918141414": {
      "category": "Sports",
      "condition_id": "0x9af6f5fe109b62382866f6c9d8b05e24d7da6d3a189e1eef79218fe0f0793e0b",
@@ -4308,22 +4256,6 @@
      "trader_price": 0.72,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
-    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:85505885164464651512022441531438664295979753499577567706106564453435714817414": {
-     "category": "Sports",
-     "condition_id": "0xac2ff2ceb838650f2f607856c898b198e8006163fbb725b3de87c9d7ccb5f074",
-     "cost": 9.727626459143968,
-     "event_slug": "cbb-ala-mia-2026-12-02",
-     "fee": 0.27237354085603116,
-     "fee_rate": 0.05,
-     "opened_utc": "2026-12-03 01:49",
-     "outcome": "Over",
-     "shares": 22.10824195259993,
-     "title": "Alabama Crimson Tide vs. Miami Hurricanes: O/U 170.5",
-     "token_id": "85505885164464651512022441531438664295979753499577567706106564453435714817414",
-     "trader": "HomeRunHazard",
-     "trader_price": 0.4300000003,
-     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:85848600039838890185267322958494319614565906200444113630549769110959688696495": {
      "category": "Sports",
      "condition_id": "0x7991085910358cd6d8bae786158661e6962a4beb07da0d377936ae34cd91ac18",
@@ -4597,7 +4529,7 @@
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     }
    },
-   "realized_pnl": -740.0178948437822,
+   "realized_pnl": -760.0178948437822,
    "start_cash": 10000.0
   },
   "hrh_filtered_scaled": {
@@ -5453,22 +5385,6 @@
      "trader_price": 0.51,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
-    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:49314825535900764952978707268128074667316282597210947041474793600200026123993": {
-     "category": "Sports",
-     "condition_id": "0xd75b770c0a9764a7d16f8dc861b901a0b45e6383a58cd80f625b80b8bf75890e",
-     "cost": 14.713094654242276,
-     "event_slug": "cbb-gtech-mspst-2026-12-02",
-     "fee": 0.2869053457577244,
-     "fee_rate": 0.05,
-     "opened_utc": "2026-12-02 14:32",
-     "outcome": "Mississippi State Bulldogs",
-     "shares": 24.11982730203652,
-     "title": "Spread: Mississippi State Bulldogs (-11.5)",
-     "token_id": "49314825535900764952978707268128074667316282597210947041474793600200026123993",
-     "trader": "HomeRunHazard",
-     "trader_price": 0.59,
-     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:50514095924159794241857677416980342738121273066626698526200082212098918141414": {
      "category": "Sports",
      "condition_id": "0x9af6f5fe109b62382866f6c9d8b05e24d7da6d3a189e1eef79218fe0f0793e0b",
@@ -6045,22 +5961,6 @@
      "trader_price": 0.72,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
-    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:85505885164464651512022441531438664295979753499577567706106564453435714817414": {
-     "category": "Sports",
-     "condition_id": "0xac2ff2ceb838650f2f607856c898b198e8006163fbb725b3de87c9d7ccb5f074",
-     "cost": 14.591439688715955,
-     "event_slug": "cbb-ala-mia-2026-12-02",
-     "fee": 0.4085603112840468,
-     "fee_rate": 0.05,
-     "opened_utc": "2026-12-03 01:49",
-     "outcome": "Over",
-     "shares": 33.162362928899896,
-     "title": "Alabama Crimson Tide vs. Miami Hurricanes: O/U 170.5",
-     "token_id": "85505885164464651512022441531438664295979753499577567706106564453435714817414",
-     "trader": "HomeRunHazard",
-     "trader_price": 0.4300000003,
-     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:85848600039838890185267322958494319614565906200444113630549769110959688696495": {
      "category": "Sports",
      "condition_id": "0x7991085910358cd6d8bae786158661e6962a4beb07da0d377936ae34cd91ac18",
@@ -6334,12 +6234,12 @@
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     }
    },
-   "realized_pnl": -1118.3980566716502,
+   "realized_pnl": -1148.3980566716502,
    "start_cash": 10000.0
   },
   "millionaires": {
-   "cash": 8434.041772493203,
-   "fees": 125.3162478561558,
+   "cash": 8434.748386736688,
+   "fees": 125.35267601121733,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:101456456634718428645001575925455336505537480514498378113480812117375850503413": {
@@ -6612,22 +6512,6 @@
      "token_id": "4813478120147344890709921855686501664629852427446500954374565647268662553191",
      "trader": "HomeRunHazard",
      "trader_price": 0.55,
-     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-    },
-    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:49314825535900764952978707268128074667316282597210947041474793600200026123993": {
-     "category": "Sports",
-     "condition_id": "0xd75b770c0a9764a7d16f8dc861b901a0b45e6383a58cd80f625b80b8bf75890e",
-     "cost": 9.80872976949485,
-     "event_slug": "cbb-gtech-mspst-2026-12-02",
-     "fee": 0.1912702305051496,
-     "fee_rate": 0.05,
-     "opened_utc": "2026-12-02 14:32",
-     "outcome": "Mississippi State Bulldogs",
-     "shares": 16.079884868024344,
-     "title": "Spread: Mississippi State Bulldogs (-11.5)",
-     "token_id": "49314825535900764952978707268128074667316282597210947041474793600200026123993",
-     "trader": "HomeRunHazard",
-     "trader_price": 0.59,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:50514095924159794241857677416980342738121273066626698526200082212098918141414": {
@@ -7654,6 +7538,22 @@
      "trader_price": 0.7780000003,
      "wallet": "0xa19cbababc312f9df185e49d7004c249ed1ade6b"
     },
+    "0xa19cbababc312f9df185e49d7004c249ed1ade6b:79540344022703940737467420281676796962679325756483479476770263302055306535763": {
+     "category": "Crypto",
+     "condition_id": "0xd5f0019e17ef936a3ac9ea2ed69dd469f7f66be7c98aec3cbfd40920ee59157e",
+     "cost": 9.98272987731225,
+     "event_slug": "what-price-will-bitcoin-hit-november-30-december-6-2026",
+     "fee": 0.0172701226877502,
+     "fee_rate": 0.01,
+     "opened_utc": "2026-12-03 07:03",
+     "outcome": "No",
+     "shares": 12.071015571115176,
+     "title": "Will Bitcoin dip to $52,000 November 30-December 6?",
+     "token_id": "79540344022703940737467420281676796962679325756483479476770263302055306535763",
+     "trader": "Tokor",
+     "trader_price": 0.832,
+     "wallet": "0xa19cbababc312f9df185e49d7004c249ed1ade6b"
+    },
     "0xa19cbababc312f9df185e49d7004c249ed1ade6b:804333567434568117901185024691928631558150782381849335060711262470096814080": {
      "category": "Crypto",
      "condition_id": "0x01c73c9627c37b3a4a59e75e98a3573908000000000000000000000000000000",
@@ -7910,22 +7810,6 @@
      "trader_price": 0.35,
      "wallet": "0xf705fa045201391d9632b7f3cde06a5e24453ca7"
     },
-    "0xf705fa045201391d9632b7f3cde06a5e24453ca7:79540344022703940737467420281676796962679325756483479476770263302055306535763": {
-     "category": "Crypto",
-     "condition_id": "0xd5f0019e17ef936a3ac9ea2ed69dd469f7f66be7c98aec3cbfd40920ee59157e",
-     "cost": 9.976455564866914,
-     "event_slug": "what-price-will-bitcoin-hit-november-30-december-6-2026",
-     "fee": 0.023544435133085916,
-     "fee_rate": 0.01,
-     "opened_utc": "2026-12-03 06:13",
-     "outcome": "No",
-     "shares": 13.058187912129469,
-     "title": "Will Bitcoin dip to $52,000 November 30-December 6?",
-     "token_id": "79540344022703940737467420281676796962679325756483479476770263302055306535763",
-     "trader": "0xf705fa04",
-     "trader_price": 0.7586762887,
-     "wallet": "0xf705fa045201391d9632b7f3cde06a5e24453ca7"
-    },
     "0xf705fa045201391d9632b7f3cde06a5e24453ca7:83522449456651942266411189123044086780709652907896207552197194188281520810585": {
      "category": "Crypto",
      "condition_id": "0x91a14b7bc74000a360293e5f24a34f879b09eab069abbf57ea86520f88c7c796",
@@ -7959,7 +7843,7 @@
      "wallet": "0xf705fa045201391d9632b7f3cde06a5e24453ca7"
     }
    },
-   "realized_pnl": -564.6025846242609,
+   "realized_pnl": -573.8959703807764,
    "start_cash": 10000.0
   },
   "monthly_picks": {
@@ -9310,11 +9194,11 @@
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796280129,
   "millionaires:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796151890,
-  "millionaires:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796281302,
+  "millionaires:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796281388,
   "millionaires:0xcc500cbcc8b7cf5bd21975ebbea34f21b5644c82": 1796152525,
   "millionaires:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796151890,
   "millionaires:0xf0318c32136c2db7fec88b84869aee6a1106c80c": 1796151890,
-  "millionaires:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796281262,
+  "millionaires:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796281388,
   "monthly_picks:0x23d81ba9371e576015c1e562db09c689f56b0288": 1796155720,
   "monthly_picks:0x6139c42e48cf190e67a0a85d492413b499336b7a": 1796263401,
   "monthly_picks:0x76eca4109d0dfe8649d5e3861dfccac67ae7d630": 1796277842,
@@ -9330,7 +9214,7 @@
   "nonsports_limit:0x0b0e1eb890038cc0f98d26d34842bbe4d1434826": 1796246284,
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796099016,
   "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796241925,
-  "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796281337,
+  "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796281388,
   "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796281076,
   "nonsports_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "nonsports_limit:0x2a97e8680fbed0ffcb4661cac73b066dd3e12ffb": 1796278407,
@@ -9369,7 +9253,7 @@
   "nonsports_limit:0xe5b70fd855af9258d9463992e4f1ed7987905ee3": 1796264398,
   "nonsports_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796278895,
   "nonsports_limit:0xe899b5ea69afb161da7a35597b6fe70398860899": 1796178385,
-  "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796281248,
+  "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796281367,
   "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796277648,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796211325,
   "tryout:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
@@ -9398,5 +9282,5 @@
   "tryout:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796280840,
   "tryout:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796267125
  },
- "last_run_utc": "2026-12-03 07:02"
+ "last_run_utc": "2026-12-03 07:03"
 }
