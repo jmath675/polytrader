@@ -13632,9 +13632,29 @@
    "start_cash": 10000.0
   },
   "nonsports_limit": {
-   "cash": 7366.782367787261,
+   "cash": 7266.782367787261,
    "fees": 2.127124626353504,
-   "pending": {},
+   "pending": {
+    "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:4277975436191040150907455433275098562101667670491892480998405344061386820875": {
+     "bid": 0.26,
+     "book": "nonsports_limit",
+     "budget": 100.0,
+     "category": "Finance",
+     "condition_id": "0xe14a19354275ee2edd651a6965e93b64870f4365ac8a00af280eef19555423d7",
+     "event_slug": "b300-average-rental-price-in-june-2027",
+     "market_slug": "b300-average-rental-price-in-june-2027-above-8pt00",
+     "outcome": "No",
+     "posted_ts": 1796273103,
+     "time_utc": "2026-12-03 04:44",
+     "title": "Will the average Ornn B300 rental price in June 2027 be above $8.00?",
+     "token_id": "4277975436191040150907455433275098562101667670491892480998405344061386820875",
+     "trade_ts": 1796273096,
+     "trader": "rainbowlilies",
+     "trader_price": 0.26,
+     "tx": "0xe9d1ea9bf6db127ef33adfd872b166b5b34c132da5cfeed5d18617c873c87010",
+     "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
+    }
+   },
    "positions": {
     "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:101183572509739830920461977193178971829284053031900070691995596621139826511754": {
      "category": "Finance",
@@ -14699,7 +14719,7 @@
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796099016,
   "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796241925,
   "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796272946,
-  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796272430,
+  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796273096,
   "nonsports_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "nonsports_limit:0x2a97e8680fbed0ffcb4661cac73b066dd3e12ffb": 1796227907,
   "nonsports_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796258035,
@@ -14766,5 +14786,5 @@
   "tryout:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796270648,
   "tryout:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796267125
  },
- "last_run_utc": "2026-12-03 04:44"
+ "last_run_utc": "2026-12-03 04:45"
 }
