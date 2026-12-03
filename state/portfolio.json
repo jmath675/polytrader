@@ -8944,9 +8944,29 @@
    "start_cash": 10000.0
   },
   "nonsports_limit": {
-   "cash": 7332.054367787261,
+   "cash": 7232.054367787261,
    "fees": 2.127124626353504,
-   "pending": {},
+   "pending": {
+    "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:23904279319958378686709547826809954308513208716040707644335102793740512248279": {
+     "bid": 0.42,
+     "book": "nonsports_limit",
+     "budget": 100.0,
+     "category": "Finance",
+     "condition_id": "0x293e3cbd90f8c7801359b2717bfe40707353fcaf72c1d93f29d3bea7816ef316",
+     "event_slug": "h200-average-rental-price-in-june-2027",
+     "market_slug": "h200-average-rental-price-in-june-2027-above-6pt00",
+     "outcome": "No",
+     "posted_ts": 1796279254,
+     "time_utc": "2026-12-03 06:27",
+     "title": "Will the average Ornn H200 rental price in June 2027 be above $6.00?",
+     "token_id": "23904279319958378686709547826809954308513208716040707644335102793740512248279",
+     "trade_ts": 1796279235,
+     "trader": "rainbowlilies",
+     "trader_price": 0.42,
+     "tx": "0x175c64648fc942177015a8c092f9b3d315fcefb551b3a46638c0d2b2161fa738",
+     "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
+    }
+   },
    "positions": {
     "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:101183572509739830920461977193178971829284053031900070691995596621139826511754": {
      "category": "Finance",
@@ -9963,7 +9983,7 @@
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796099016,
   "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796241925,
   "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796278838,
-  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796279217,
+  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796279235,
   "nonsports_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "nonsports_limit:0x2a97e8680fbed0ffcb4661cac73b066dd3e12ffb": 1796278407,
   "nonsports_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796258035,
