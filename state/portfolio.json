@@ -1,8 +1,8 @@
 {
  "books": {
   "consistent": {
-   "cash": 6257.842913783676,
-   "fees": 362.0896105159671,
+   "cash": 6157.842913783676,
+   "fees": 364.4333605159671,
    "pending": {},
    "positions": {
     "0x018d6c652ca2f1d428a1186faafcf03b537eac8a:106849138187839200796236275483009579760098966762613167126941315427390636009634": {
@@ -517,6 +517,22 @@
      "trader_price": 0.3100000002,
      "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
     },
+    "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:66538944093026989587549720460486306709357276717388694391320474908909080054355": {
+     "category": "Sports",
+     "condition_id": "0x70903b69fc04b47c68f47254f32e820089e025350293e35244d51de2c354f9b0",
+     "cost": 97.65625,
+     "event_slug": "nba-sac-phx-2026-12-02",
+     "fee": 2.3437500000000004,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-03 01:14",
+     "outcome": "Kings",
+     "shares": 187.80048076923077,
+     "title": "Spread: Suns (-9.5)",
+     "token_id": "66538944093026989587549720460486306709357276717388694391320474908909080054355",
+     "trader": "hewhodoesit",
+     "trader_price": 0.51,
+     "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
+    },
     "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:87815863188119100607937987141677867825338924725871725765360653751789071616766": {
      "category": "Sports",
      "condition_id": "0x151f341e6f66f4aa7864e6bd8ac9c872c6ac6ded4abda903fe5c03cdbcc910f1",
@@ -570,7 +586,7 @@
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 8065.215826151103,
+   "cash": 7965.215826151103,
    "fees": 8.098821739998735,
    "pending": {
     "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:114952185731411010461613697736746501623114153984756757517848351210780993802989": {
@@ -609,6 +625,25 @@
      "trader": "hewhodoesit",
      "trader_price": 0.4900000002,
      "tx": "0xb4c6d0a8f3122d0f5a160337beb20abff60f36de8c164ee7652494e9fe0c6705",
+     "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
+    },
+    "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:66538944093026989587549720460486306709357276717388694391320474908909080054355": {
+     "bid": 0.51,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0x70903b69fc04b47c68f47254f32e820089e025350293e35244d51de2c354f9b0",
+     "event_slug": "nba-sac-phx-2026-12-02",
+     "market_slug": "nba-sac-phx-2026-12-02-spread-home-9pt5",
+     "outcome": "Kings",
+     "posted_ts": 1796260508,
+     "time_utc": "2026-12-03 01:14",
+     "title": "Spread: Suns (-9.5)",
+     "token_id": "66538944093026989587549720460486306709357276717388694391320474908909080054355",
+     "trade_ts": 1796260494,
+     "trader": "hewhodoesit",
+     "trader_price": 0.51,
+     "tx": "0x7f9d72712c97810a8ca6cfff87883b4c23488b0332a7251bd494d63f1d7af2da",
      "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
     }
    },
@@ -33250,7 +33285,7 @@
   "consistent:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796246342,
   "consistent:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796230765,
   "consistent:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796258866,
-  "consistent:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796260480,
+  "consistent:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796260494,
   "consistent_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "consistent_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
   "consistent_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796226604,
@@ -33270,7 +33305,7 @@
   "consistent_limit:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796246342,
   "consistent_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796230765,
   "consistent_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796258866,
-  "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796260480,
+  "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796260494,
   "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796260369,
   "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796260369,
   "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796260369,
@@ -33341,7 +33376,7 @@
   "nonsports_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796258866,
   "nonsports_limit:0xe899b5ea69afb161da7a35597b6fe70398860899": 1796178385,
   "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796236639,
-  "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796260480,
+  "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796260494,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796211325,
   "tryout:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
   "tryout:0x04fbd55b0626add23661c448710a0194fcd25968": 1796256102,
@@ -33369,5 +33404,5 @@
   "tryout:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796256102,
   "tryout:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796256338
  },
- "last_run_utc": "2026-12-03 01:14"
+ "last_run_utc": "2026-12-03 01:15"
 }
