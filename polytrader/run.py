@@ -189,6 +189,23 @@ def main():
             activity[wallet] = api.activity_since(wallet, oldest)
         return [t for t in activity[wallet] if t["timestamp"] > since]
 
+    # fetch every watched wallet's new activity in parallel (the slow part of a cycle)
+    from concurrent.futures import ThreadPoolExecutor
+    watched = {w for bname, cfg in C.BOOKS.items() for w in book_wallets(bname, cfg)
+               if f"{bname}:{w}" in pf["cursor"]}
+
+    def prefetch(w):
+        try:
+            oldest = min(v for k, v in pf["cursor"].items() if k.endswith(":" + w))
+            return w, api.activity_since(w, oldest)
+        except Exception as e:
+            print(f"prefetch {w[:10]}: {e}")
+            return w, None
+    with ThreadPoolExecutor(8) as ex:
+        for w, rows in ex.map(prefetch, watched):
+            if rows is not None:
+                activity[w] = rows
+
     # 1-3: new trades
     for bname, cfg in C.BOOKS.items():
         bk = pf["books"][bname]
