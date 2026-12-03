@@ -1,10 +1,26 @@
 {
  "books": {
   "consistent": {
-   "cash": 8827.169709731988,
-   "fees": 381.0081590081303,
+   "cash": 8727.169709731988,
+   "fees": 384.29636016867187,
    "pending": {},
    "positions": {
+    "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:12324538510586302159331147955166647284608965448276431080586801279411214265422": {
+     "category": "Sports",
+     "condition_id": "0x9a535c7240cd9424d510fa6e51ec4b54aa097b488436e3b88c9153fdf6be3ca3",
+     "cost": 96.71179883945841,
+     "event_slug": "cs2-ts7-nemi1-2026-12-03",
+     "fee": 3.2882011605415857,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-03 04:53",
+     "outcome": "Nemiga",
+     "shares": 302.2243713733075,
+     "title": "Counter-Strike: Spirit vs Nemiga - Map 2 Winner",
+     "token_id": "12324538510586302159331147955166647284608965448276431080586801279411214265422",
+     "trader": "fantasy7788",
+     "trader_price": 0.3155064614,
+     "wallet": "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e"
+    },
     "0x2b344112f63e69a2e411b0cb7f200cbc0051176e:21400426428293457492556350017983241471657842129529870795855247454180517967557": {
      "category": "Sports",
      "condition_id": "0x0187031093b0938c300c1e219626d1ba69275916f85cf6af2508cc7d561799e9",
@@ -234,9 +250,28 @@
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 10218.109180534426,
+   "cash": 10118.109180534426,
    "fees": 8.885304312756473,
    "pending": {
+    "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:12324538510586302159331147955166647284608965448276431080586801279411214265422": {
+     "bid": 0.3155064614,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0x9a535c7240cd9424d510fa6e51ec4b54aa097b488436e3b88c9153fdf6be3ca3",
+     "event_slug": "cs2-ts7-nemi1-2026-12-03",
+     "market_slug": "cs2-ts7-nemi1-2026-12-03-game2",
+     "outcome": "Nemiga",
+     "posted_ts": 1796273635,
+     "time_utc": "2026-12-03 04:53",
+     "title": "Counter-Strike: Spirit vs Nemiga - Map 2 Winner",
+     "token_id": "12324538510586302159331147955166647284608965448276431080586801279411214265422",
+     "trade_ts": 1796273612,
+     "trader": "fantasy7788",
+     "trader_price": 0.3155064614,
+     "tx": "0xc8742ebb4cb0e8687c56df2d02d61b79f5c8cdd9f3d3eeb4597b6857b196c6e6",
+     "wallet": "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e"
+    },
     "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:1684257210192983059457154926989041690891346841785191741743643481200290275402": {
      "bid": 0.82,
      "book": "consistent_limit",
@@ -439,7 +474,7 @@
    "start_cash": 10000.0
   },
   "homerunhazard": {
-   "cash": 6492.031063513482,
+   "cash": 6547.679372882196,
    "fees": 352.0379142920739,
    "pending": {},
    "positions": {
@@ -763,38 +798,6 @@
      "trader_price": 0.3400000081,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
-    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:106323362004856404737111831057721989741226383237981611457505278291772542882865": {
-     "category": "Sports",
-     "condition_id": "0xf55dcaa1dc44aef3543bc45b153a01d4dcbb29f8047c17fe3144e29e8e9e7253",
-     "cost": 9.760858955588091,
-     "event_slug": "cbb-illst-eill-2026-12-02",
-     "fee": 0.23914104441190825,
-     "fee_rate": 0.05,
-     "opened_utc": "2026-12-02 05:37",
-     "outcome": "Under",
-     "shares": 19.1389391286041,
-     "title": "Illinois State Redbirds vs. Eastern Illinois Panthers: O/U 139.5",
-     "token_id": "106323362004856404737111831057721989741226383237981611457505278291772542882865",
-     "trader": "HomeRunHazard",
-     "trader_price": 0.49,
-     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-    },
-    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:106685120687623945455741131263859190487198927138393838134044241298538422491527": {
-     "category": "Sports",
-     "condition_id": "0xee82471c86bac337ae562cd80688bf340f758bd38d552b21bd9a0ddc64ee4078",
-     "cost": 9.799118079372857,
-     "event_slug": "cbb-illst-eill-2026-12-02",
-     "fee": 0.20088192062714355,
-     "fee_rate": 0.05,
-     "opened_utc": "2026-12-02 05:37",
-     "outcome": "Under",
-     "shares": 16.608674710801452,
-     "title": "Illinois State Redbirds vs. Eastern Illinois Panthers: O/U 142.5",
-     "token_id": "106685120687623945455741131263859190487198927138393838134044241298538422491527",
-     "trader": "HomeRunHazard",
-     "trader_price": 0.57,
-     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:106726261196027116603533927169196238592627145847629478647729084351976332722713": {
      "category": "Sports",
      "condition_id": "0xf74e7f2ffcb15b88574f89e1b122c7e7586e0a9885badd0524f8b7a97c8ac6be",
@@ -1049,22 +1052,6 @@
      "token_id": "111334897971222738909319983236542008235747883780746252720280045402691126862417",
      "trader": "HomeRunHazard",
      "trader_price": 0.53,
-     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-    },
-    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:112259924943316872756183467153998251450989048608518968030481420521906910338312": {
-     "category": "Sports",
-     "condition_id": "0x9b4861c328c0d44adc030ec63ceb69ce4ac9fe1f16fa0cce57d858cacdafcbba",
-     "cost": 9.751340809361286,
-     "event_slug": "cbb-camp-longwd-2026-12-02",
-     "fee": 0.24865919063871283,
-     "fee_rate": 0.05,
-     "opened_utc": "2026-12-02 23:30",
-     "outcome": "Under",
-     "shares": 19.90069552930875,
-     "title": "Campbell Fighting Camels vs. Longwood Lancers: O/U 155.5",
-     "token_id": "112259924943316872756183467153998251450989048608518968030481420521906910338312",
-     "trader": "HomeRunHazard",
-     "trader_price": 0.4700000413,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:11247191266273710055882048537780249514657178399209731794727567697390245619937": {
@@ -1881,22 +1868,6 @@
      "token_id": "27179804493897616314510896621029357653242022507021613259757486041296335238339",
      "trader": "HomeRunHazard",
      "trader_price": 0.55,
-     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-    },
-    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:27777733461713799028650385205236978610567913533496379914314270015606615963699": {
-     "category": "Sports",
-     "condition_id": "0x9b4861c328c0d44adc030ec63ceb69ce4ac9fe1f16fa0cce57d858cacdafcbba",
-     "cost": 9.751340809361286,
-     "event_slug": "cbb-camp-longwd-2026-12-02",
-     "fee": 0.24865919063871286,
-     "fee_rate": 0.05,
-     "opened_utc": "2026-12-02 19:00",
-     "outcome": "Over",
-     "shares": 19.90069552930875,
-     "title": "Campbell Fighting Camels vs. Longwood Lancers: O/U 155.5",
-     "token_id": "27777733461713799028650385205236978610567913533496379914314270015606615963699",
-     "trader": "HomeRunHazard",
-     "trader_price": 0.48,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:28565226034407987691668190879429250857580681128479883268720420100451391721693": {
@@ -4539,22 +4510,6 @@
      "trader_price": 0.49,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
-    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:91814986292013226845328430875085895907502931610633559083477084432221651555646": {
-     "category": "Sports",
-     "condition_id": "0xf55dcaa1dc44aef3543bc45b153a01d4dcbb29f8047c17fe3144e29e8e9e7253",
-     "cost": 9.769125549584759,
-     "event_slug": "cbb-illst-eill-2026-12-02",
-     "fee": 0.2308744504152418,
-     "fee_rate": 0.05,
-     "opened_utc": "2026-12-02 23:01",
-     "outcome": "Over",
-     "shares": 18.5266519803486,
-     "title": "Illinois State Redbirds vs. Eastern Illinois Panthers: O/U 139.5",
-     "token_id": "91814986292013226845328430875085895907502931610633559083477084432221651555646",
-     "trader": "HomeRunHazard",
-     "trader_price": 0.51,
-     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:92017172079689025924734831493350517346771881915480671416078785089902623862782": {
      "category": "Sports",
      "condition_id": "0x91369bc66b766e0b4dd7300bb43bcf2e92702cf4bd830df7df1a4b668750da1c",
@@ -5020,11 +4975,11 @@
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     }
    },
-   "realized_pnl": -674.6157968865344,
+   "realized_pnl": -668.9674875178201,
    "start_cash": 10000.0
   },
   "hrh_filtered": {
-   "cash": 7449.88955186208,
+   "cash": 7485.637165701485,
    "fees": 189.80476684288053,
    "pending": {},
    "positions": {
@@ -5218,38 +5173,6 @@
      "token_id": "105634577942503093184342309729608399336677556170847598576035670931947240401512",
      "trader": "HomeRunHazard",
      "trader_price": 0.3400000081,
-     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-    },
-    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:106323362004856404737111831057721989741226383237981611457505278291772542882865": {
-     "category": "Sports",
-     "condition_id": "0xf55dcaa1dc44aef3543bc45b153a01d4dcbb29f8047c17fe3144e29e8e9e7253",
-     "cost": 9.760858955588091,
-     "event_slug": "cbb-illst-eill-2026-12-02",
-     "fee": 0.23914104441190825,
-     "fee_rate": 0.05,
-     "opened_utc": "2026-12-02 05:37",
-     "outcome": "Under",
-     "shares": 19.1389391286041,
-     "title": "Illinois State Redbirds vs. Eastern Illinois Panthers: O/U 139.5",
-     "token_id": "106323362004856404737111831057721989741226383237981611457505278291772542882865",
-     "trader": "HomeRunHazard",
-     "trader_price": 0.49,
-     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-    },
-    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:106685120687623945455741131263859190487198927138393838134044241298538422491527": {
-     "category": "Sports",
-     "condition_id": "0xee82471c86bac337ae562cd80688bf340f758bd38d552b21bd9a0ddc64ee4078",
-     "cost": 9.799118079372857,
-     "event_slug": "cbb-illst-eill-2026-12-02",
-     "fee": 0.20088192062714355,
-     "fee_rate": 0.05,
-     "opened_utc": "2026-12-02 05:37",
-     "outcome": "Under",
-     "shares": 16.608674710801452,
-     "title": "Illinois State Redbirds vs. Eastern Illinois Panthers: O/U 142.5",
-     "token_id": "106685120687623945455741131263859190487198927138393838134044241298538422491527",
-     "trader": "HomeRunHazard",
-     "trader_price": 0.57,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:106833398707543634159925140986091911503772960499365066354126295245539952129619": {
@@ -6002,22 +5925,6 @@
      "token_id": "26536788645547236674633855549471925951939060636895647514526351464793838813270",
      "trader": "HomeRunHazard",
      "trader_price": 0.5,
-     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-    },
-    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:27777733461713799028650385205236978610567913533496379914314270015606615963699": {
-     "category": "Sports",
-     "condition_id": "0x9b4861c328c0d44adc030ec63ceb69ce4ac9fe1f16fa0cce57d858cacdafcbba",
-     "cost": 9.751340809361286,
-     "event_slug": "cbb-camp-longwd-2026-12-02",
-     "fee": 0.24865919063871286,
-     "fee_rate": 0.05,
-     "opened_utc": "2026-12-02 19:00",
-     "outcome": "Over",
-     "shares": 19.90069552930875,
-     "title": "Campbell Fighting Camels vs. Longwood Lancers: O/U 155.5",
-     "token_id": "27777733461713799028650385205236978610567913533496379914314270015606615963699",
-     "trader": "HomeRunHazard",
-     "trader_price": 0.48,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:29978995316118809718000734270521681793384780560726192313953832794399143148971": {
@@ -7973,11 +7880,11 @@
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     }
    },
-   "realized_pnl": -731.6609585379279,
+   "realized_pnl": -725.9133446985223,
    "start_cash": 10000.0
   },
   "hrh_filtered_scaled": {
-   "cash": 6188.616523187126,
+   "cash": 6242.237943946235,
    "fees": 280.971420119456,
    "pending": {},
    "positions": {
@@ -8171,38 +8078,6 @@
      "token_id": "105634577942503093184342309729608399336677556170847598576035670931947240401512",
      "trader": "HomeRunHazard",
      "trader_price": 0.3400000081,
-     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-    },
-    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:106323362004856404737111831057721989741226383237981611457505278291772542882865": {
-     "category": "Sports",
-     "condition_id": "0xf55dcaa1dc44aef3543bc45b153a01d4dcbb29f8047c17fe3144e29e8e9e7253",
-     "cost": 14.641288433382137,
-     "event_slug": "cbb-illst-eill-2026-12-02",
-     "fee": 0.35871156661786235,
-     "fee_rate": 0.05,
-     "opened_utc": "2026-12-02 05:37",
-     "outcome": "Under",
-     "shares": 28.70840869290615,
-     "title": "Illinois State Redbirds vs. Eastern Illinois Panthers: O/U 139.5",
-     "token_id": "106323362004856404737111831057721989741226383237981611457505278291772542882865",
-     "trader": "HomeRunHazard",
-     "trader_price": 0.49,
-     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-    },
-    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:106685120687623945455741131263859190487198927138393838134044241298538422491527": {
-     "category": "Sports",
-     "condition_id": "0xee82471c86bac337ae562cd80688bf340f758bd38d552b21bd9a0ddc64ee4078",
-     "cost": 14.698677119059287,
-     "event_slug": "cbb-illst-eill-2026-12-02",
-     "fee": 0.3013228809407154,
-     "fee_rate": 0.05,
-     "opened_utc": "2026-12-02 05:37",
-     "outcome": "Under",
-     "shares": 24.91301206620218,
-     "title": "Illinois State Redbirds vs. Eastern Illinois Panthers: O/U 142.5",
-     "token_id": "106685120687623945455741131263859190487198927138393838134044241298538422491527",
-     "trader": "HomeRunHazard",
-     "trader_price": 0.57,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:106833398707543634159925140986091911503772960499365066354126295245539952129619": {
@@ -8955,22 +8830,6 @@
      "token_id": "26536788645547236674633855549471925951939060636895647514526351464793838813270",
      "trader": "HomeRunHazard",
      "trader_price": 0.5,
-     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-    },
-    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:27777733461713799028650385205236978610567913533496379914314270015606615963699": {
-     "category": "Sports",
-     "condition_id": "0x9b4861c328c0d44adc030ec63ceb69ce4ac9fe1f16fa0cce57d858cacdafcbba",
-     "cost": 14.62701121404193,
-     "event_slug": "cbb-camp-longwd-2026-12-02",
-     "fee": 0.3729887859580693,
-     "fee_rate": 0.05,
-     "opened_utc": "2026-12-02 19:00",
-     "outcome": "Over",
-     "shares": 29.851043293963123,
-     "title": "Campbell Fighting Camels vs. Longwood Lancers: O/U 155.5",
-     "token_id": "27777733461713799028650385205236978610567913533496379914314270015606615963699",
-     "trader": "HomeRunHazard",
-     "trader_price": 0.48,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:29978995316118809718000734270521681793384780560726192313953832794399143148971": {
@@ -10910,11 +10769,11 @@
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     }
    },
-   "realized_pnl": -1104.7062272128694,
+   "realized_pnl": -1096.084806453761,
    "start_cash": 10000.0
   },
   "millionaires": {
-   "cash": 8103.582937666391,
+   "cash": 8139.330551505796,
    "fees": 124.19492814364618,
    "pending": {},
    "positions": {
@@ -11012,38 +10871,6 @@
      "token_id": "105634577942503093184342309729608399336677556170847598576035670931947240401512",
      "trader": "HomeRunHazard",
      "trader_price": 0.3400000081,
-     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-    },
-    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:106323362004856404737111831057721989741226383237981611457505278291772542882865": {
-     "category": "Sports",
-     "condition_id": "0xf55dcaa1dc44aef3543bc45b153a01d4dcbb29f8047c17fe3144e29e8e9e7253",
-     "cost": 9.760858955588091,
-     "event_slug": "cbb-illst-eill-2026-12-02",
-     "fee": 0.23914104441190825,
-     "fee_rate": 0.05,
-     "opened_utc": "2026-12-02 05:37",
-     "outcome": "Under",
-     "shares": 19.1389391286041,
-     "title": "Illinois State Redbirds vs. Eastern Illinois Panthers: O/U 139.5",
-     "token_id": "106323362004856404737111831057721989741226383237981611457505278291772542882865",
-     "trader": "HomeRunHazard",
-     "trader_price": 0.49,
-     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-    },
-    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:106685120687623945455741131263859190487198927138393838134044241298538422491527": {
-     "category": "Sports",
-     "condition_id": "0xee82471c86bac337ae562cd80688bf340f758bd38d552b21bd9a0ddc64ee4078",
-     "cost": 9.799118079372857,
-     "event_slug": "cbb-illst-eill-2026-12-02",
-     "fee": 0.20088192062714355,
-     "fee_rate": 0.05,
-     "opened_utc": "2026-12-02 05:37",
-     "outcome": "Under",
-     "shares": 16.608674710801452,
-     "title": "Illinois State Redbirds vs. Eastern Illinois Panthers: O/U 142.5",
-     "token_id": "106685120687623945455741131263859190487198927138393838134044241298538422491527",
-     "trader": "HomeRunHazard",
-     "trader_price": 0.57,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:106833398707543634159925140986091911503772960499365066354126295245539952129619": {
@@ -11508,22 +11335,6 @@
      "token_id": "26536788645547236674633855549471925951939060636895647514526351464793838813270",
      "trader": "HomeRunHazard",
      "trader_price": 0.5,
-     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-    },
-    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:27777733461713799028650385205236978610567913533496379914314270015606615963699": {
-     "category": "Sports",
-     "condition_id": "0x9b4861c328c0d44adc030ec63ceb69ce4ac9fe1f16fa0cce57d858cacdafcbba",
-     "cost": 9.751340809361286,
-     "event_slug": "cbb-camp-longwd-2026-12-02",
-     "fee": 0.24865919063871286,
-     "fee_rate": 0.05,
-     "opened_utc": "2026-12-02 19:00",
-     "outcome": "Over",
-     "shares": 19.90069552930875,
-     "title": "Campbell Fighting Camels vs. Longwood Lancers: O/U 155.5",
-     "token_id": "27777733461713799028650385205236978610567913533496379914314270015606615963699",
-     "trader": "HomeRunHazard",
-     "trader_price": 0.48,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:30718098742893758251535876323560507984911052506323849694139693081217970431199": {
@@ -13111,11 +12922,11 @@
      "wallet": "0xf705fa045201391d9632b7f3cde06a5e24453ca7"
     }
    },
-   "realized_pnl": -537.556452020243,
+   "realized_pnl": -531.8088381808375,
    "start_cash": 10000.0
   },
   "monthly_picks": {
-   "cash": 9854.724072563968,
+   "cash": 9874.624768093276,
    "fees": 3.949187276538248,
    "pending": {},
    "positions": {
@@ -13359,22 +13170,6 @@
      "trader_price": 0.5199276675,
      "wallet": "0xeecca68c6ba447d104fe8945aa143344dd858392"
     },
-    "0xeecca68c6ba447d104fe8945aa143344dd858392:106323362004856404737111831057721989741226383237981611457505278291772542882865": {
-     "category": "Sports",
-     "condition_id": "0xf55dcaa1dc44aef3543bc45b153a01d4dcbb29f8047c17fe3144e29e8e9e7253",
-     "cost": 9.751340809361286,
-     "event_slug": "cbb-illst-eill-2026-12-02",
-     "fee": 0.2486591906387129,
-     "fee_rate": 0.05,
-     "opened_utc": "2026-12-02 23:01",
-     "outcome": "Under",
-     "shares": 19.90069552930875,
-     "title": "Illinois State Redbirds vs. Eastern Illinois Panthers: O/U 139.5",
-     "token_id": "106323362004856404737111831057721989741226383237981611457505278291772542882865",
-     "trader": "lightotunnel35",
-     "trader_price": 0.49,
-     "wallet": "0xeecca68c6ba447d104fe8945aa143344dd858392"
-    },
     "0xeecca68c6ba447d104fe8945aa143344dd858392:115223140740435165349064387780044951609477026716050208620938315117521155291904": {
      "category": "Sports",
      "condition_id": "0x5e95f2a491ee2d9601609edca4ad394add254cd293b471153662435805d0a0a9",
@@ -13424,7 +13219,7 @@
      "wallet": "0xeecca68c6ba447d104fe8945aa143344dd858392"
     }
    },
-   "realized_pnl": 38.275787932724995,
+   "realized_pnl": 48.176483462033744,
    "start_cash": 10000.0
   },
   "nonsports_limit": {
@@ -14350,7 +14145,7 @@
  "cursor": {
   "consistent:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "consistent:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
-  "consistent:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796272080,
+  "consistent:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796273612,
   "consistent:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796241925,
   "consistent:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "consistent:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796258035,
@@ -14367,10 +14162,10 @@
   "consistent:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796246342,
   "consistent:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796230765,
   "consistent:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796271348,
-  "consistent:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796273609,
+  "consistent:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796273628,
   "consistent_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "consistent_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
-  "consistent_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796272080,
+  "consistent_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796273612,
   "consistent_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796241925,
   "consistent_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "consistent_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796258035,
@@ -14387,7 +14182,7 @@
   "consistent_limit:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796246342,
   "consistent_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796230765,
   "consistent_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796271348,
-  "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796273609,
+  "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796273628,
   "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796273438,
   "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796273438,
   "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796273438,
@@ -14413,7 +14208,7 @@
   "nonsports_limit:0x000d257d2dc7616feaef4ae0f14600fdf50a758e": 1796077486,
   "nonsports_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "nonsports_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
-  "nonsports_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796272080,
+  "nonsports_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796273612,
   "nonsports_limit:0x052f4191cd324a348835a846d34df5b0061e53fb": 1796238757,
   "nonsports_limit:0x0b0e1eb890038cc0f98d26d34842bbe4d1434826": 1796246284,
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796099016,
@@ -14458,7 +14253,7 @@
   "nonsports_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796271348,
   "nonsports_limit:0xe899b5ea69afb161da7a35597b6fe70398860899": 1796178385,
   "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796236639,
-  "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796273609,
+  "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796273628,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796211325,
   "tryout:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
   "tryout:0x04fbd55b0626add23661c448710a0194fcd25968": 1796256102,
@@ -14468,7 +14263,7 @@
   "tryout:0x44d9200a6b0106d041f9460fa84d054736c14c1a": 1796256102,
   "tryout:0x48185887c8dc95de60ee89722f1d0ee7894cbf0b": 1796256102,
   "tryout:0x56280cd4cf8f902b3971338ddb04038e9dbfabbc": 1796273453,
-  "tryout:0x58b3380f71bd6c706dd398a5e60bde55fa3a653c": 1796273283,
+  "tryout:0x58b3380f71bd6c706dd398a5e60bde55fa3a653c": 1796273613,
   "tryout:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796267668,
   "tryout:0x6bab41a0dc40d6dd4c1a915b8c01969479fd1292": 1796256102,
   "tryout:0x73e35ce0b7e36ef3ce29ebd12b30b28007383239": 1796256102,
