@@ -158,7 +158,22 @@ def copyable(e, m):
 
 
 def fee(px, rate):
+    if C.US_MODE:
+        rate = C.US_TAKER_FEE  # Polymarket US API taker fee, every market
     return rate * px * (1 - px)
+
+
+US_CACHE = {}
+
+
+def us_listed(event_slug):
+    """Is this event listed on Polymarket US? (event slugs are shared; closed events are returned too)"""
+    if not event_slug: return False
+    if event_slug not in US_CACHE:
+        d = get("https://gateway.polymarket.us/v1/events", {"slug": event_slug})
+        evs = (d or {}).get("events") or []
+        US_CACHE[event_slug] = bool(evs and evs[0].get("slug") == event_slug) if d is not None else None
+    return US_CACHE[event_slug]
 
 
 def price_after(token, ts, delay=None):
@@ -204,6 +219,12 @@ def score(entries, mk, as_of, lookback=LOOKBACK_DAYS, replay=True, log=print, re
         if p is None: continue
         bp = e["price"] + SLIP
         by_w.setdefault(e["wallet"], []).append({**e, "payout": p, "flat": p / (bp + fee(bp, m["fee_rate"])) - 1})
+    if C.US_MODE:  # only bets we could place on Polymarket US
+        pre = {w: xs for w, xs in by_w.items() if len(xs) >= MIN_COPIES and sum(x["flat"] for x in xs) / len(xs) > S1_MIN_RET}
+        slugs = sorted({x["event_slug"] for xs in pre.values() for x in xs if x.get("event_slug")} - set(US_CACHE))
+        with ThreadPoolExecutor(8) as ex:
+            list(ex.map(us_listed, slugs))
+        by_w = {w: [x for x in xs if US_CACHE.get(x.get("event_slug"))] for w, xs in pre.items()}
     s1 = {w: xs for w, xs in by_w.items() if len(xs) >= MIN_COPIES and sum(x["flat"] for x in xs) / len(xs) > S1_MIN_RET}
     log(f"stage 1: {len(by_w)} traders with resolved copyable entries, {len(s1)} pass")
     if not replay: return {w: {"flat_ret": sum(x["flat"] for x in xs) / len(xs), "copies": len(xs)} for w, xs in s1.items()}
