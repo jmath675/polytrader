@@ -75,6 +75,8 @@ def market_info(condition_id, event_slug):
              "question": gm.get("question", ""), "end_date": gm.get("endDate") or "",
              "game_start": gm.get("gameStartTime") or ""}
         _cache[condition_id] = m
+    if C.US_MODE:  # we will trade on Polymarket US: its API taker fee applies to every market
+        return {**m, "fee_rate": C.US_TAKER_FEE}
     return m
 
 
@@ -300,6 +302,11 @@ def handle(bk, bname, cfg, wallet, trader, tr):
             except ValueError:
                 return
             if (end - tr["timestamp"]) / 86400 < cfg["min_days_to_end"]:
+                return
+        if C.US_MODE:
+            listed, us_mkt, _ = us_match(tr.get("event_slug"), tr.get("slug"), tr.get("outcome"))
+            if not listed or us_mkt.startswith("(event listed"):
+                log_fill({**base, "action": "SKIP", "category": mi["category"], "note": "not on Polymarket US"})
                 return
         stake = cfg["stake"]
         if cfg.get("losing_week_mult") and trailing_pnl(wallet) < 0:

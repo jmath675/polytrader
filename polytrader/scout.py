@@ -39,7 +39,7 @@ S2_MIN_RET = 0.30
 S2_MIN_COPIES = 10
 MIN_FILL = 0.0
 MIN_T = 0.0
-COPY_DELAY_S = 150
+COPY_DELAY_S = 30  # the sandbox copies ~20-30s after a trade since Dec 3 (was 150)
 SPREAD = 0.005
 SLIP = 0.01
 MAX_POOL = 25
@@ -161,7 +161,8 @@ def fee(px, rate):
     return rate * px * (1 - px)
 
 
-def price_after(token, ts, delay=COPY_DELAY_S):
+def price_after(token, ts, delay=None):
+    delay = delay or COPY_DELAY_S
     d = get(f"{CLOB}/prices-history", {"market": token, "startTs": int(ts) - 60, "endTs": int(ts) + delay + 300, "fidelity": 1})
     h = (d or {}).get("history") or []
     if not h: return None
@@ -172,7 +173,8 @@ def price_after(token, ts, delay=COPY_DELAY_S):
 PRICE_CACHE = {}
 
 
-def real_copy(e, m, delay=COPY_DELAY_S):
+def real_copy(e, m, delay=None):
+    delay = delay or COPY_DELAY_S
     """(filled, return) for one entry on real prices. Needs e['payout']."""
     k = (e["token_id"], int(e["timestamp"]), delay)
     if k not in PRICE_CACHE:

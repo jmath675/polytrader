@@ -26,6 +26,13 @@ FALLBACK_EXIT_SLIPPAGE = 0.02
 # Paper books. Each runs independently with its own cash.
 MAKER_ORDER_TTL_MIN = 30            # resting limit order at the trader's price expires after this
 
+# --- Polymarket US terms (where real bets will be placed) ---
+# Only copy bets whose market is also listed on Polymarket US, and charge the US API taker fee
+# (0.0695 x price x (1 - price) per contract, every market). The 70% API rebate through Dec 31, 2026
+# is deliberately ignored so results don't depend on a promotion.
+US_MODE = True
+US_TAKER_FEE = 0.0695
+
 BOOKS = {
     # Control: buy at market (taker fee, up to +2c) from the top-20 watchlist.
     "consistent": {"start_cash": 10_000.0, "stake": 100.0, "source": "watchlist", "mode": "taker"},
