@@ -1,8 +1,8 @@
 {
  "books": {
   "consistent": {
-   "cash": 6357.842913783676,
-   "fees": 359.6505861257232,
+   "cash": 6257.842913783676,
+   "fees": 362.0896105159671,
    "pending": {},
    "positions": {
     "0x018d6c652ca2f1d428a1186faafcf03b537eac8a:106849138187839200796236275483009579760098966762613167126941315427390636009634": {
@@ -485,6 +485,22 @@
      "trader_price": 0.47,
      "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
     },
+    "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:58728912875859146442828344479931013842934750730086263327048332756127731655320": {
+     "category": "Sports",
+     "condition_id": "0x195fd79d6dfb412ce3be11295ee635812ba7d93f9a1aa2e336830f6496ecd801",
+     "cost": 97.5609756097561,
+     "event_slug": "nba-lal-nop-2026-12-02",
+     "fee": 2.439024390243903,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-03 01:01",
+     "outcome": "Lakers",
+     "shares": 195.1219512195122,
+     "title": "Spread: Lakers (-8.5)",
+     "token_id": "58728912875859146442828344479931013842934750730086263327048332756127731655320",
+     "trader": "hewhodoesit",
+     "trader_price": 0.4900000002,
+     "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
+    },
     "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:63234107892075973252894556579763050283535055859503091414443970074757771467750": {
      "category": "Sports",
      "condition_id": "0x151f341e6f66f4aa7864e6bd8ac9c872c6ac6ded4abda903fe5c03cdbcc910f1",
@@ -554,7 +570,7 @@
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 8165.215826151103,
+   "cash": 8065.215826151103,
    "fees": 8.098821739998735,
    "pending": {
     "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:114952185731411010461613697736746501623114153984756757517848351210780993802989": {
@@ -612,6 +628,25 @@
      "trader": "hewhodoesit",
      "trader_price": 0.18,
      "tx": "0xf1af72728470b27a2c529f930b49cb78e0ad3a59870739dc51be82f1406d4670",
+     "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
+    },
+    "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:58728912875859146442828344479931013842934750730086263327048332756127731655320": {
+     "bid": 0.4900000002,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0x195fd79d6dfb412ce3be11295ee635812ba7d93f9a1aa2e336830f6496ecd801",
+     "event_slug": "nba-lal-nop-2026-12-02",
+     "market_slug": "nba-lal-nop-2026-12-02-spread-away-8pt5",
+     "outcome": "Lakers",
+     "posted_ts": 1796259727,
+     "time_utc": "2026-12-03 01:01",
+     "title": "Spread: Lakers (-8.5)",
+     "token_id": "58728912875859146442828344479931013842934750730086263327048332756127731655320",
+     "trade_ts": 1796259701,
+     "trader": "hewhodoesit",
+     "trader_price": 0.4900000002,
+     "tx": "0xb4c6d0a8f3122d0f5a160337beb20abff60f36de8c164ee7652494e9fe0c6705",
      "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
     }
    },
@@ -32010,7 +32045,7 @@
    "start_cash": 10000.0
   },
   "nonsports_limit": {
-   "cash": 7367.8823677872615,
+   "cash": 7267.8823677872615,
    "fees": 2.127124626353504,
    "pending": {
     "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:47393371026174662325162149566792176930167751036906798680425158484030893536966": {
@@ -32030,6 +32065,25 @@
      "trader": "rainbowlilies",
      "trader_price": 0.85,
      "tx": "0xed93387a0ca30763ad438e643f387681788e1227f0a09f93b044343e90d6025f",
+     "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
+    },
+    "0x21064fd320bfd5a86f8c92a94d3209edf4154dea:91064198099344673238668700285360429580242099308860478299957637569805578796260": {
+     "bid": 0.22,
+     "book": "nonsports_limit",
+     "budget": 100.0,
+     "category": "Finance",
+     "condition_id": "0xf7d8c139d43719d589f9b85946b18c015a85e2e527d758dcd30ce0ff06182541",
+     "event_slug": "nvidia-vp-kimberly-powell-announced-resignation-or-removal-byptptpt",
+     "market_slug": "kimberly-powell-announced-resignation-or-removal-by-december-31-2026",
+     "outcome": "Yes",
+     "posted_ts": 1796259727,
+     "time_utc": "2026-12-03 01:01",
+     "title": "Kimberly Powell announced resignation or removal by December 31, 2026?",
+     "token_id": "91064198099344673238668700285360429580242099308860478299957637569805578796260",
+     "trade_ts": 1796259701,
+     "trader": "rainbowlilies",
+     "trader_price": 0.22,
+     "tx": "0xb19a15fd2a1039898eabbb1986e13cd6acd8c091e9863108e65fd9d7d4cddd1f",
      "wallet": "0x21064fd320bfd5a86f8c92a94d3209edf4154dea"
     }
    },
@@ -33029,7 +33083,7 @@
   "consistent:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796246342,
   "consistent:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796230765,
   "consistent:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796258866,
-  "consistent:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796259604,
+  "consistent:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796259701,
   "consistent_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "consistent_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
   "consistent_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796226604,
@@ -33049,10 +33103,10 @@
   "consistent_limit:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796246342,
   "consistent_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796230765,
   "consistent_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796258866,
-  "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796259604,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796259688,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796259688,
-  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796259688,
+  "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796259701,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796259710,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796259710,
+  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796259710,
   "millionaires:0x44c1dfe43260c94ed4f1d00de2e1f80fb113ebc1": 1796151890,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796240039,
@@ -33081,7 +33135,7 @@
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796099016,
   "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796241925,
   "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796259512,
-  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796259029,
+  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796259701,
   "nonsports_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "nonsports_limit:0x2a97e8680fbed0ffcb4661cac73b066dd3e12ffb": 1796227907,
   "nonsports_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796258035,
@@ -33100,7 +33154,7 @@
   "nonsports_limit:0x906fd5683ec51f215164f55b06bbee2b0f1288b4": 1796234792,
   "nonsports_limit:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "nonsports_limit:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796129768,
-  "nonsports_limit:0x94e4c271a84d72f9efc8326606cee80b6e7c87e0": 1796259695,
+  "nonsports_limit:0x94e4c271a84d72f9efc8326606cee80b6e7c87e0": 1796259706,
   "nonsports_limit:0x99aa00fde98f1ee632a3a60c7d13cf0d14716c5a": 1796239276,
   "nonsports_limit:0xa080dadd87036ad01dbf5e9c254b0c3dbdba234f": 1796255527,
   "nonsports_limit:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796224280,
@@ -33120,7 +33174,7 @@
   "nonsports_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796258866,
   "nonsports_limit:0xe899b5ea69afb161da7a35597b6fe70398860899": 1796178385,
   "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796236639,
-  "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796259604,
+  "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796259701,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796211325,
   "tryout:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
   "tryout:0x04fbd55b0626add23661c448710a0194fcd25968": 1796256102,
@@ -33148,5 +33202,5 @@
   "tryout:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796256102,
   "tryout:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796256338
  },
- "last_run_utc": "2026-12-03 01:01"
+ "last_run_utc": "2026-12-03 01:02"
 }
