@@ -1,8 +1,8 @@
 {
  "books": {
   "consistent": {
-   "cash": 9356.679569980424,
-   "fees": 386.72301566809466,
+   "cash": 9156.679569980424,
+   "fees": 392.21722494743483,
    "pending": {},
    "positions": {
     "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:12324538510586302159331147955166647284608965448276431080586801279411214265422": {
@@ -19,6 +19,38 @@
      "token_id": "12324538510586302159331147955166647284608965448276431080586801279411214265422",
      "trader": "fantasy7788",
      "trader_price": 0.3155064614,
+     "wallet": "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e"
+    },
+    "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:32840769350051469510832097607643596811096907748250855109802105273343354766044": {
+     "category": "Sports",
+     "condition_id": "0x3ac50c55a94df0e990c132efc49a74964579811458b48a9d43b4a1c4f9ad3774",
+     "cost": 97.0873786407767,
+     "event_slug": "cs2-bb3-lgc-2026-12-03",
+     "fee": 2.912621359223301,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-03 06:57",
+     "outcome": "Legacy",
+     "shares": 242.71844660194174,
+     "title": "Counter-Strike: BetBoom Team vs Legacy (BO3) - PGL Major Singapore Stage 3",
+     "token_id": "32840769350051469510832097607643596811096907748250855109802105273343354766044",
+     "trader": "fantasy7788",
+     "trader_price": 0.4022695005,
+     "wallet": "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e"
+    },
+    "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:64357995096710450378732598029818429403103210346494929978792798725348899667571": {
+     "category": "Sports",
+     "condition_id": "0x064dfc46acb46fe5b4975a17a44c9349d005e28ea218e4c8a101c6fba506342a",
+     "cost": 97.41841207988311,
+     "event_slug": "cs2-bb3-lgc-2026-12-03",
+     "fee": 2.5815879201169025,
+     "fee_rate": 0.05,
+     "opened_utc": "2026-12-03 06:57",
+     "outcome": "Legacy",
+     "shares": 207.27321719124066,
+     "title": "Counter-Strike: BetBoom Team vs Legacy - Map 1 Winner",
+     "token_id": "64357995096710450378732598029818429403103210346494929978792798725348899667571",
+     "trader": "fantasy7788",
+     "trader_price": 0.4709739537,
      "wallet": "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e"
     },
     "0x2b344112f63e69a2e411b0cb7f200cbc0051176e:33614336374008446451156582915528599320704474780606195975846164380222008393234": {
@@ -170,9 +202,48 @@
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 10385.437786658655,
+   "cash": 10185.437786658655,
    "fees": 8.891667775137176,
-   "pending": {},
+   "pending": {
+    "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:32840769350051469510832097607643596811096907748250855109802105273343354766044": {
+     "bid": 0.4022695005,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0x3ac50c55a94df0e990c132efc49a74964579811458b48a9d43b4a1c4f9ad3774",
+     "event_slug": "cs2-bb3-lgc-2026-12-03",
+     "market_slug": "cs2-bb3-lgc-2026-12-03",
+     "outcome": "Legacy",
+     "posted_ts": 1796281052,
+     "time_utc": "2026-12-03 06:57",
+     "title": "Counter-Strike: BetBoom Team vs Legacy (BO3) - PGL Major Singapore Stage 3",
+     "token_id": "32840769350051469510832097607643596811096907748250855109802105273343354766044",
+     "trade_ts": 1796281025,
+     "trader": "fantasy7788",
+     "trader_price": 0.4022695005,
+     "tx": "0xcf3ed376692a7e924eb5755a501c9e9e2be757d0a32e9f40c8222d475163dee8",
+     "wallet": "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e"
+    },
+    "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:64357995096710450378732598029818429403103210346494929978792798725348899667571": {
+     "bid": 0.4709739537,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0x064dfc46acb46fe5b4975a17a44c9349d005e28ea218e4c8a101c6fba506342a",
+     "event_slug": "cs2-bb3-lgc-2026-12-03",
+     "market_slug": "cs2-bb3-lgc-2026-12-03-game1",
+     "outcome": "Legacy",
+     "posted_ts": 1796281052,
+     "time_utc": "2026-12-03 06:57",
+     "title": "Counter-Strike: BetBoom Team vs Legacy - Map 1 Winner",
+     "token_id": "64357995096710450378732598029818429403103210346494929978792798725348899667571",
+     "trade_ts": 1796281032,
+     "trader": "fantasy7788",
+     "trader_price": 0.4709739537,
+     "tx": "0x173cd9668962b2e5c0d981648c268144ff940fda737a2a7b9bed02371e23e0c1",
+     "wallet": "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e"
+    }
+   },
    "positions": {
     "0x2b344112f63e69a2e411b0cb7f200cbc0051176e:8203525040113848950384854551879466379090029643299379715389696898900303651641": {
      "category": "Sports",
@@ -9245,7 +9316,7 @@
  "cursor": {
   "consistent:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "consistent:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
-  "consistent:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796280894,
+  "consistent:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796281032,
   "consistent:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796241925,
   "consistent:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "consistent:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796258035,
@@ -9265,7 +9336,7 @@
   "consistent:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796277648,
   "consistent_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "consistent_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
-  "consistent_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796280894,
+  "consistent_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796281032,
   "consistent_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796241925,
   "consistent_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "consistent_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796258035,
@@ -9308,7 +9379,7 @@
   "nonsports_limit:0x000d257d2dc7616feaef4ae0f14600fdf50a758e": 1796077486,
   "nonsports_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "nonsports_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
-  "nonsports_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796280894,
+  "nonsports_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796281032,
   "nonsports_limit:0x052f4191cd324a348835a846d34df5b0061e53fb": 1796280878,
   "nonsports_limit:0x0b0e1eb890038cc0f98d26d34842bbe4d1434826": 1796246284,
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796099016,
@@ -9352,7 +9423,7 @@
   "nonsports_limit:0xe5b70fd855af9258d9463992e4f1ed7987905ee3": 1796264398,
   "nonsports_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796278895,
   "nonsports_limit:0xe899b5ea69afb161da7a35597b6fe70398860899": 1796178385,
-  "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796280689,
+  "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796281040,
   "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796277648,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796211325,
   "tryout:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
@@ -9371,7 +9442,7 @@
   "tryout:0x7c37b52eb226bcb9411375ec48b0169663fb6aeb": 1796256102,
   "tryout:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796256102,
   "tryout:0x99f0d31fdced5b3a0e5ee2867730a6644a6c9495": 1796280993,
-  "tryout:0x9ba7ae7ae11df2477c567d6a5aeb5b3bc9cf00ef": 1796280867,
+  "tryout:0x9ba7ae7ae11df2477c567d6a5aeb5b3bc9cf00ef": 1796281025,
   "tryout:0xa974826f82380f9bb3d5b9c722c50f82fb1aef79": 1796274348,
   "tryout:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796256102,
   "tryout:0xc6fd646b15d976d7c3e9f410f3419f5c2452f43e": 1796276562,
