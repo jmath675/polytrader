@@ -1,0 +1,51 @@
+name: llm-extract
+# Free pick + trend extraction with local open-source models (Ollama on the runner), one job per model x episode.
+on:
+  workflow_dispatch:
+    inputs:
+      models: {description: "JSON list of Ollama models", required: true, default: '["llama3.2:3b", "qwen2.5:3b"]'}
+      dates: {description: "JSON list of episode dates (blank = all transcripts)", required: false}
+permissions: {contents: write}
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs: {dates: "${{ steps.l.outputs.dates }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: |
+          d='${{ github.event.inputs.dates }}'
+          [ -z "$d" ] && d=$(ls state/podcasts/*.txt | xargs -n1 basename | sed 's/.txt//' | jq -R . | jq -sc .)
+          echo "dates=$d" >> "$GITHUB_OUTPUT"
+  extract:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        model: ${{ fromJson(github.event.inputs.models) }}
+        date: ${{ fromJson(needs.list.outputs.dates) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -fsSL https://ollama.com/install.sh | sh
+      - run: ollama pull ${{ matrix.model }}
+      - run: pip install requests && python tools/llm_extract.py "${{ matrix.model }}" ${{ matrix.date }}
+      - uses: actions/upload-artifact@v4
+        with: {name: "llm-${{ strategy.job-index }}", path: state/llm/, if-no-files-found: ignore}
+  commit:
+    needs: extract
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: /tmp/llm, pattern: "llm-*", merge-multiple: true}
+      - run: |
+          mkdir -p state/llm && cp -rn /tmp/llm/* state/llm/ || true
+          git config user.name "polytrader-bot"
+          git config user.email "polytrader-bot@users.noreply.github.com"
+          git add state/llm
+          git diff --cached --quiet || git commit -m "llm extraction results"
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 10; done
