@@ -15559,9 +15559,29 @@
    "start_cash": 10000.0
   },
   "tryout_limit": {
-   "cash": 9959.100778428061,
+   "cash": 9949.100778428061,
    "fees": 0.00359884628927411,
-   "pending": {},
+   "pending": {
+    "0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a:21134195014981103308856372452530906964992078974703983705698122513160114055741": {
+     "bid": 0.75,
+     "book": "tryout_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0xb3f2330be641fa590eb78fe570a00d427d31f3e9cf684fb7c9147a2d9da86d42",
+     "event_slug": "nba-phi-atl-2026-12-04",
+     "market_slug": "nba-phi-atl-2026-12-04-spread-away-10pt5",
+     "outcome": "Hawks",
+     "posted_ts": 1796405224,
+     "time_utc": "2026-12-04 17:27",
+     "title": "Spread: 76ers (-10.5)",
+     "token_id": "21134195014981103308856372452530906964992078974703983705698122513160114055741",
+     "trade_ts": 1796405223,
+     "trader": "BigRabbit",
+     "trader_price": 0.75,
+     "tx": "0xfa06699890abf404fb53b091884d0f1d058b503a690bf9875301998130964314",
+     "wallet": "0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a"
+    }
+   },
    "positions": {
     "0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f:765008757523142645291841472974613915448966628816115729402655003989025751040": {
      "category": "Sports",
@@ -15747,13 +15767,13 @@
   "monthly_picks:0x76eca4109d0dfe8649d5e3861dfccac67ae7d630": 1796404807,
   "monthly_picks:0xd24b95551eb288ff82bb625dcd7f32f62abdef76": 1796401566,
   "monthly_picks:0xe234959595e01dacd391a9502a6ad0edf4e3304a": 1796403247,
-  "monthly_picks:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1796405093,
+  "monthly_picks:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1796405223,
   "monthly_picks:0xeecca68c6ba447d104fe8945aa143344dd858392": 1796404636,
   "nonsports_limit:0x000d257d2dc7616feaef4ae0f14600fdf50a758e": 1796333301,
   "nonsports_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "nonsports_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
   "nonsports_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796398391,
-  "nonsports_limit:0x052f4191cd324a348835a846d34df5b0061e53fb": 1796404987,
+  "nonsports_limit:0x052f4191cd324a348835a846d34df5b0061e53fb": 1796405214,
   "nonsports_limit:0x0b0e1eb890038cc0f98d26d34842bbe4d1434826": 1796325422,
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796099016,
   "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796241925,
@@ -15828,7 +15848,7 @@
   "tryout:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796400614,
   "tryout:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796338702,
   "tryout:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1796403601,
-  "tryout:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1796405093,
+  "tryout:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1796405223,
   "tryout:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1796404513,
   "tryout:0xf1f9a438f2697381b4ac8eb283d6f4dd772d1245": 1796256102,
   "tryout:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
@@ -15862,7 +15882,7 @@
   "tryout_limit:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796400614,
   "tryout_limit:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796338702,
   "tryout_limit:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1796403601,
-  "tryout_limit:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1796405093,
+  "tryout_limit:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1796405223,
   "tryout_limit:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1796404513,
   "tryout_limit:0xf1f9a438f2697381b4ac8eb283d6f4dd772d1245": 1796288379,
   "tryout_limit:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
@@ -15896,11 +15916,11 @@
   "tryout_usgate:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796400614,
   "tryout_usgate:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796338702,
   "tryout_usgate:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1796403601,
-  "tryout_usgate:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1796405093,
+  "tryout_usgate:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1796405223,
   "tryout_usgate:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1796404513,
   "tryout_usgate:0xf1f9a438f2697381b4ac8eb283d6f4dd772d1245": 1796288379,
   "tryout_usgate:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
   "tryout_usgate:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796288379
  },
- "last_run_utc": "2026-12-04 17:26"
+ "last_run_utc": "2026-12-04 17:27"
 }
