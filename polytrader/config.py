@@ -56,17 +56,12 @@ BOOKS = {
     # markets move too fast to copy (CandleHammerDrums, justdance, Sharky6999) or who lost (BreakTheBank).
     # Dec 1: aenews2 dropped (most winners moved >2c before we could copy). Dec 2: HomeRunHazard removed
     # (his volume drowned out the others; ~0 edge after costs). He is still tracked in the hrh_* books.
+    # Dec 3 revamp (user: "I like how we're actively swapping out who we pick"): re-picked weekly by
+    # `python -m polytrader.scout --millionaires` -> state/scout_millionaires.json. All-time $250k+ traders,
+    # 30+ US-listed copies in 60 days at real prices, return > 3%, not losing to the closing line.
+    # (Old fixed list primm, Kch-Temp, Tokor, 0xf705fa04, Car, lava-lava: only primm bets on US-listed markets.)
     "millionaires": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "skip_in_game": True,
-                     "include_promoted": True,
-                     "skip_if_other_side": True,
-                     "wallets": {
-                         "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": "primm",
-                         "0x924379a79c64b77ad5816ad362122a5f6228658e": "Kch-Temp",
-                         "0xa19cbababc312f9df185e49d7004c249ed1ade6b": "Tokor",
-                         "0xf705fa045201391d9632b7f3cde06a5e24453ca7": "0xf705fa04",
-                         "0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": "Car",
-                         "0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": "lava-lava",
-                     }},
+                     "include_promoted": True, "skip_if_other_side": True, "source": "scout_millionaires"},
     # Dec 1 monthly-board scan (month_analysis.py): high copyable ROI on real-price replay, positive both
     # before and during Nov. Mostly politics/elections (BigRabbit, FakePolls, 0xa751) and CFB (lightotunnel35).
     "monthly_picks": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "skip_in_game": True,

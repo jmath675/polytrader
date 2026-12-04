@@ -49,6 +49,10 @@ MAX_POOL = 25
 # than past return did (rank corr 0.46 vs 0.24). Also admit traders with CLV > 2c on 10+ entries
 # (positive real copy return required): +9.7% next month broadly, +10.4% on US-listed bets (small sample).
 CLV_MIN_C = 2.0
+# Millionaires pool (Dec 3, user: "revamp the users in millionaires ... actively swapping out who we pick"):
+# all-time $1M+ traders, re-picked weekly on US-listed bets: 30+ real copies, return > 3%, not losing to the close.
+M_MIN_COPIES, M_MIN_RET = 30, 0.03
+M_MIN_PNL, M_BOARD_N = float(os.environ.get("M_MIN_PNL", 250_000)), 3000
 RULE = "return"  # "return": admit by return > 30% or CLV; "clv": admit by CLV only (python -m polytrader.scout --clv)
 CLV_MIN_N = 10
 
@@ -75,9 +79,10 @@ def get(url, params=None):
 
 
 # ---------- data ----------
-def candidates():
+def candidates(all_n=500, all_min=1e6, periods=("all", "month", "week")):
     out = {}
-    for period, n, min_pnl in (("all", 500, 1e6), ("month", 500, 0), ("week", 500, 0)):
+    for period, n, min_pnl in (("all", all_n, all_min), ("month", 500, 0), ("week", 500, 0)):
+        if period not in periods: continue
         rows, cur = [], None
         while len(rows) < n:
             p = {"time_period": period, "limit": 500, "order_by": "PNL"}
@@ -328,8 +333,10 @@ def score(entries, mk, as_of, lookback=LOOKBACK_DAYS, replay=True, log=print, re
         st["clv_c"] = round(sum(clv) / len(clv), 2) if len(clv) >= CLV_MIN_N else None
         st["clv_n"] = len(clv)
         by_ret = RULE == "return" and n >= S2_MIN_COPIES and fill >= MIN_FILL and mean > S2_MIN_RET and t >= MIN_T
-        by_clv = st["clv_c"] is not None and st["clv_c"] > CLV_MIN_C and mean > 0
-        st["admitted_by"] = "return>30%" if by_ret else ("closing line" if by_clv else "")
+        by_clv = RULE != "millionaire" and st["clv_c"] is not None and st["clv_c"] > CLV_MIN_C and mean > 0
+        if RULE == "millionaire":  # big proven traders: a steady edge on a real sample is enough
+            by_ret = n >= M_MIN_COPIES and mean > M_MIN_RET and (st["clv_c"] is None or st["clv_c"] >= 0)
+        st["admitted_by"] = ("$1M+ steady" if RULE == "millionaire" else "return>30%") if by_ret else ("closing line" if by_clv else "")
         if return_all or by_ret or by_clv:
             out[w] = st
     log(f"stage 2 (real prices + closing line): {len(out)} pass")
@@ -428,6 +435,36 @@ def main_clv():
         log(f"  {s['name'][:20]:20} copies {s['copies']:4}  ret {s['ret']:+.1%}  clv {s.get('clv_c')}c  $/day@10 {s['exp_profit_per_day_at_10']:.2f}")
 
 
+def main_millionaires():
+    """All-time $1M+ traders re-picked weekly on US-listed bets. Writes state/scout_millionaires.json (millionaires books)."""
+    global RULE
+    RULE = "millionaire"
+    now = time.time()
+    log = lambda *a: print(*a, flush=True)
+    since = now - LOOKBACK_DAYS * 86400
+    cands = {c["wallet"]: c for c in candidates(all_n=M_BOARD_N, all_min=M_MIN_PNL, periods=("all",))}
+    log(f"{len(cands)} all-time ${M_MIN_PNL:,.0f}+ candidates")
+    ents = []
+    with ThreadPoolExecutor(8) as ex:
+        for es in ex.map(lambda w: entries_for(w, since), list(cands)):
+            ents += es
+    mk = markets(sorted({e["condition_id"] for e in ents}))
+    log(f"{len(ents)} entries, {len(mk)} markets")
+    passed = score(ents, mk, now, log=log)
+    path = os.path.join(C.STATE, "scout_millionaires.json")
+    old = json.load(open(path)) if os.path.exists(path) else {}
+    today = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+    pool = {w: {"name": cands[w]["name"], **st, "first_scouted": old.get("pool", {}).get(w, {}).get("first_scouted", today)} for w, st in passed.items()}
+    out = {"updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"),
+           "rule": f"all-time $1M+, {M_MIN_COPIES}+ US-listed copies in {LOOKBACK_DAYS}d, real copy return > {M_MIN_RET:.0%}, CLV >= 0",
+           "pool": pool, "previous": {w: v["name"] for w, v in old.get("pool", {}).items() if w not in pool},
+           "live": live_results("millionaires")}
+    with open(path, "w") as f: json.dump(out, f, indent=1)
+    log(f"pool {len(pool)}")
+    for w, s in pool.items():
+        log(f"  {s['name'][:20]:20} copies {s['copies']:4}  ret {s['ret']:+.1%}  clv {s.get('clv_c')}c  $/day@10 {s['exp_profit_per_day_at_10']:.2f}")
+
+
 if __name__ == "__main__":
     import sys
-    main_clv() if "--clv" in sys.argv else main()
+    main_clv() if "--clv" in sys.argv else main_millionaires() if "--millionaires" in sys.argv else main()

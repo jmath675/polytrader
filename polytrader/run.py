@@ -161,6 +161,9 @@ def us_match(event_slug, market_slug, outcome):
 
 # ---- main cycle ----------------------------------------------------------------
 def book_wallets(name, cfg):
+    if cfg.get("wallets_from"):
+        base = C.BOOKS[cfg["wallets_from"]]
+        cfg = {**base, "include_promoted": cfg.get("include_promoted"), "wallets_from": None}
     if cfg.get("source") == "watchlist":
         return load(os.path.join(C.STATE, "watchlist.json"), {}).get("wallets", {})
     if cfg.get("source") == "watchlist_all":
@@ -172,9 +175,9 @@ def book_wallets(name, cfg):
     if cfg.get("source") == "scout_clv":
         clv = load(os.path.join(C.STATE, "scout_clv.json"), {})
         return {w: v["name"] for w, v in clv.get("pool", {}).items()}
-    if cfg.get("wallets_from"):
-        cfg = {**C.BOOKS[cfg["wallets_from"]], "include_promoted": cfg.get("include_promoted")}
     wallets = dict(cfg.get("wallets", {}))
+    if cfg.get("source") == "scout_millionaires":
+        wallets.update({w: v["name"] for w, v in load(os.path.join(C.STATE, "scout_millionaires.json"), {}).get("pool", {}).items()})
     if cfg.get("include_promoted"):
         wallets.update({w: v["name"] for w, v in scout.get("promoted", {}).items()})
     return wallets
