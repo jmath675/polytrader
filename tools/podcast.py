@@ -37,7 +37,11 @@ def main():
         f.write(requests.get(e["mp3"], headers=UA, timeout=600).content)
     from faster_whisper import WhisperModel
     model = WhisperModel("base.en", device="cpu", compute_type="int8")
-    segs, _ = model.transcribe("/tmp/ep.mp3", vad_filter=True)
+    import subprocess, numpy as np  # decode with the runner's ffmpeg (avoids PyAV version clashes)
+    raw = subprocess.run(["ffmpeg", "-nostdin", "-i", "/tmp/ep.mp3", "-f", "s16le", "-ac", "1", "-ar", "16000", "-"],
+                         capture_output=True, check=True).stdout
+    audio = np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
+    segs, _ = model.transcribe(audio, vad_filter=True)
     with open(path, "w") as f:
         f.write(f"# {e['title']}\n# published {e['date']:%Y-%m-%d %H:%M} UTC\n")
         for s in segs:
