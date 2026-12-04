@@ -21,9 +21,23 @@ If nothing, return empty lists. Transcript part:
 """
 
 
-def chunks(lines, size=120, overlap=10):
-    for i in range(0, len(lines), size - overlap):
-        yield i, lines[i:i + size]
+# Only send the model the parts that matter: named-bet segments and spoken stats (much faster, fewer mix-ups).
+CUE = re.compile(r"brass balls|chad'?s choice|simon says|round robin|sharp (versus|vs|v|or) square|final five|official|"
+                 r"reiterate|biggest bets?|discord|against the spread|\bats\b|straight up|\b\d+ and \d+\b|"
+                 r"\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)( and | of )(oh|zero|one|two|three|"
+                 r"four|five|six|seven|eight|nine|ten|eleven|twelve)\b|since 20\d\d|covered|cover", re.I)
+
+
+def chunks(lines, pad=6, size=70):
+    keep = sorted({j for i, l in enumerate(lines) if CUE.search(l) for j in range(max(0, i - pad), min(len(lines), i + pad + 1))})
+    part, start = [], None
+    for j in keep:
+        if part and (j != prev + 1 or len(part) >= size):
+            yield start, part
+            part = []
+        if not part: start = j
+        part.append(lines[j]); prev = j
+    if part: yield start, part
 
 
 def main():
