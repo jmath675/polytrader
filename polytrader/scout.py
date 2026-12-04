@@ -340,12 +340,17 @@ def hold_days(e, m):
 
 
 # ---------- scoring ----------
+# Dec 4 (user): judge traders without election bets; an edge there only pays every couple of years.
+ELECTION = re.compile(r"elect|midterm|senate|\bhouse\b|governor|congress|primary|mayor|ballot|democrat|republican|\bgop\b|uss-|ush-", re.I)
+
+
 def score(entries, mk, as_of, lookback=LOOKBACK_DAYS, replay=True, log=print, return_all=False):
     """entries: list of dicts for many wallets. Returns {wallet: stats} for traders passing both stages."""
     since = as_of - lookback * 86400
     by_w = {}
     for e in entries:
         if not (since <= e["timestamp"] < as_of): continue
+        if ELECTION.search(str(e.get("event_slug") or "")) or ELECTION.search(str(e.get("title") or "")): continue
         m = mk.get(e["condition_id"])
         if not copyable(e, m): continue
         p = payout(e, m, as_of)
