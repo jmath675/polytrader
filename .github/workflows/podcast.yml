@@ -3,9 +3,10 @@ name: podcast
 on:
   workflow_dispatch:
     inputs:
-      date: {description: "episode date YYYY-MM-DD (blank = latest Thursday)", required: false}
+      date: {description: "episode date YYYY-MM-DD (blank = pick shows from the last 8 days)", required: false}
   schedule:
-    - cron: "0 14 * * 5"  # Fridays 6-7 AM PT, after Thursday's show posts
+    - cron: "*/10 16-17 * * 0"  # Sundays ~8-10 AM PT: FINAL bets episode posts ~8:40 AM PT, done before kickoff
+    - cron: "*/30 18-23 * * 4"  # Thursdays: SHARP bets episode posts ~10 AM PT
 concurrency: {group: podcast, cancel-in-progress: false}
 permissions: {contents: write}
 jobs:
