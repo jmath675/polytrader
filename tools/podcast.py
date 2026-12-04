@@ -22,7 +22,7 @@ PICK_SHOWS = re.compile(r"^\s*(SHARP|FINAL) NFL", re.I)  # Thursday "SHARP ... B
 
 
 def main():
-    eps = list(episodes())[:20]
+    eps = list(episodes())[:20] if not (len(sys.argv) > 1) else list(episodes())
     for e in eps:
         print(e["date"].strftime("%a %Y-%m-%d %H:%M"), "|", e["title"])
     want = sys.argv[1] if len(sys.argv) > 1 else None  # optional YYYY-MM-DD; default: pick shows from the last 8 days
@@ -54,4 +54,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:2] == ["--list-since"]:  # backfill: JSON list of pick-show dates since a date
+        import json
+        print(json.dumps(sorted({e["date"].strftime("%Y-%m-%d") for e in episodes()
+                                 if e["mp3"] and PICK_SHOWS.match(e["title"] or "") and e["date"].strftime("%Y-%m-%d") >= sys.argv[2]})))
+    else:
+        main()
