@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-04 00:51",
+ "updated_utc": "2026-12-04 01:41",
  "rule": "all-time $1M+, 30+ US-listed copies in 60d, real copy return > 3%, CLV >= 0",
  "pool": {
   "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": {
@@ -12,6 +12,10 @@
    "ret_per_30d": 3.2375,
    "exp_profit_per_day_at_10": 11.6,
    "flat_ret": 0.0669,
+   "skip_slices": [
+    "bra moneyline",
+    "nfl spread"
+   ],
    "clv_c": 1.96,
    "clv_n": 745,
    "admitted_by": "$1M+ steady",
@@ -27,23 +31,9 @@
    "ret_per_30d": 2.8096,
    "exp_profit_per_day_at_10": 4.13,
    "flat_ret": 0.037,
+   "skip_slices": [],
    "clv_c": 0.9,
    "clv_n": 530,
-   "admitted_by": "$1M+ steady",
-   "first_scouted": "2026-12-04"
-  },
-  "0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": {
-   "name": "JabJabich",
-   "copies": 33,
-   "fill": 0.82,
-   "ret": 0.4797,
-   "t": 2.2,
-   "per_day": 0.55,
-   "ret_per_30d": 12.2987,
-   "exp_profit_per_day_at_10": 2.64,
-   "flat_ret": 0.3522,
-   "clv_c": 8.74,
-   "clv_n": 40,
    "admitted_by": "$1M+ steady",
    "first_scouted": "2026-12-04"
   },
@@ -57,6 +47,7 @@
    "ret_per_30d": 12.8673,
    "exp_profit_per_day_at_10": 1.49,
    "flat_ret": 0.2387,
+   "skip_slices": [],
    "clv_c": 0.2,
    "clv_n": 33,
    "admitted_by": "$1M+ steady",
@@ -72,6 +63,7 @@
    "ret_per_30d": 13.9099,
    "exp_profit_per_day_at_10": 1.2,
    "flat_ret": 0.0627,
+   "skip_slices": [],
    "clv_c": 2.0,
    "clv_n": 69,
    "admitted_by": "$1M+ steady",
@@ -87,13 +79,16 @@
    "ret_per_30d": 6.1909,
    "exp_profit_per_day_at_10": 1.18,
    "flat_ret": 0.2295,
+   "skip_slices": [],
    "clv_c": 1.68,
    "clv_n": 31,
    "admitted_by": "$1M+ steady",
    "first_scouted": "2026-12-04"
   }
  },
- "previous": {},
+ "previous": {
+  "0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": "JabJabich"
+ },
  "live": {
   "lava-lava": {
    "cost": 9.73,
@@ -122,6 +117,16 @@
   },
   "primm": {
    "cost": 67.49,
+   "pnl": 0.0,
+   "settled": 0
+  },
+  "VeryLucky888": {
+   "cost": 38.86,
+   "pnl": -0.8799999999999999,
+   "settled": 0
+  },
+  "Gooooooollllllllll": {
+   "cost": 9.57,
    "pnl": 0.0,
    "settled": 0
   }
