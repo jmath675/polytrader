@@ -116,7 +116,17 @@ BOOKS = {
                    "pregame_only": True, "skip_if_other_side": True, "hot_7d_pnl": 210_000},
     "homerunhazard": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker",
                       "wallets": {"0x5268527977f700f9bf9b6d5cd843859e4e70135d": "HomeRunHazard"}},
+    # Dec 4 (user): follow proven election bettors on election bets only, judged on 2 years of US election
+    # bets (python -m polytrader.scout --elections -> state/scout_elections.json).
+    "elections": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "source": "scout_elections",
+                  "only_elections": True, "skip_if_other_side": True},
 }
+
+# Dec 4 (user): sports pools are picked on sports bets only, so their books skip election bets
+# (those traders' election skill is judged separately in the elections book).
+for _b in BOOKS.values():
+    if _b.get("source") in ("scout", "scout_clv", "scout_millionaires") or _b.get("wallets_from"):
+        _b["sports_only"] = True
 
 # --- Digest email (GitHub secrets) ---
 SMTP_HOST = os.environ.get("SMTP_HOST", "smtp.gmail.com")

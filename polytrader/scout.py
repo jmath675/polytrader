@@ -163,10 +163,10 @@ def us_events(since_ts, until_ts):
     return out
 
 
-def us_market_candidates(since_ts, log=print):
+def us_market_candidates(since_ts, log=print, evs=None):
     """Wallets making $200+ buys in Polymarket US-listed markets ($20k+ volume) that ended since since_ts."""
     import collections
-    evs = us_events(since_ts, time.time())
+    evs = evs if evs is not None else us_events(since_ts, time.time())
     slugs = sorted(s for s, cat in evs.items() if cat != "crypto" and not US_SKIP.match(s))
     log(f"{len(evs)} US events, {len(slugs)} after dropping crypto/table tennis/e-sims")
 
@@ -341,7 +341,12 @@ def hold_days(e, m):
 
 # ---------- scoring ----------
 # Dec 4 (user): judge traders without election bets; an edge there only pays every couple of years.
-ELECTION = re.compile(r"elect|midterm|senate|\bhouse\b|governor|congress|primary|mayor|ballot|democrat|republican|\bgop\b|uss-|ush-", re.I)
+# Dec 4 (user): still follow proven election bettors in election season, judged on election bets only (--elections).
+ELECTION = re.compile(r"elect|midterm|senate|\bhouse\b|governor|congress|primary|mayor|ballot|democrat|republican|\bgop\b|uss-|ush-|usse-|usho-|usgub-", re.I)
+
+
+def is_election(e):
+    return bool(ELECTION.search(str(e.get("event_slug") or "")) or ELECTION.search(str(e.get("title") or "")))
 
 
 def score(entries, mk, as_of, lookback=LOOKBACK_DAYS, replay=True, log=print, return_all=False):
@@ -350,7 +355,7 @@ def score(entries, mk, as_of, lookback=LOOKBACK_DAYS, replay=True, log=print, re
     by_w = {}
     for e in entries:
         if not (since <= e["timestamp"] < as_of): continue
-        if ELECTION.search(str(e.get("event_slug") or "")) or ELECTION.search(str(e.get("title") or "")): continue
+        if is_election(e) != (RULE == "election"): continue  # sports and elections are judged separately
         m = mk.get(e["condition_id"])
         if not copyable(e, m): continue
         p = payout(e, m, as_of)
@@ -555,6 +560,44 @@ def main_millionaires():
         log(f"  {s['name'][:20]:20} copies {s['copies']:4}  ret {s['ret']:+.1%}  clv {s.get('clv_c')}c  $/day@10 {s['exp_profit_per_day_at_10']:.2f}")
 
 
+E_LOOKBACK_DAYS, E_MIN_COPIES, E_MIN_RET, E_MIN_EVENTS = 730, 10, 0.05, 3
+
+
+def main_elections():
+    """Election specialists, judged on election bets only over 2 years. Writes state/scout_elections.json
+    (elections book, which copies their election bets only)."""
+    global RULE, MIN_COPIES, S1_MIN_RET, US_MIN_EVENTS
+    RULE, MIN_COPIES, S1_MIN_RET, US_MIN_EVENTS = "election", E_MIN_COPIES, E_MIN_RET, E_MIN_EVENTS
+    now = time.time()
+    log = lambda *a: print(*a, flush=True)
+    since = now - E_LOOKBACK_DAYS * 86400
+    pol = {}
+    for a in range(int(since), int(now), 60 * 86400):  # the gateway returns nothing for very long date ranges
+        pol.update({s: c for s, c in us_events(a, min(now, a + 60 * 86400)).items()
+                    if c == "politics" and is_election({"event_slug": s})})
+    log(f"{len(pol)} US election events in {E_LOOKBACK_DAYS} days")
+    cands = {c["wallet"]: c for c in us_market_candidates(since, log, evs=pol)}
+    ents = []
+    with ThreadPoolExecutor(8) as ex:
+        for es in ex.map(lambda w: entries_for(w, since), list(cands)):
+            ents += [e for e in es if is_election(e)]
+    mk = markets(sorted({e["condition_id"] for e in ents}))
+    log(f"{len(ents)} election entries, {len(mk)} markets")
+    passed = score(ents, mk, now, lookback=E_LOOKBACK_DAYS, replay=False, log=log)
+    path = os.path.join(C.STATE, "scout_elections.json")
+    old = json.load(open(path)) if os.path.exists(path) else {}
+    pool = dict(sorted(({w: {"name": cands[w]["name"], "copies": st["copies"], "ret": round(st["flat_ret"], 4)}
+                         for w, st in passed.items()}).items(), key=lambda kv: -kv[1]["ret"] * kv[1]["copies"])[:MAX_POOL])
+    out = {"updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"),
+           "rule": f"US election bets only, {E_MIN_COPIES}+ copies in {E_LOOKBACK_DAYS}d, return > {E_MIN_RET:.0%} at trader price +1c + fee",
+           "pool": pool, "previous": {w: v["name"] for w, v in old.get("pool", {}).items() if w not in pool},
+           "live": live_results("elections")}
+    with open(path, "w") as f: json.dump(out, f, indent=1)
+    log(f"pool {len(pool)}")
+    for w, v in pool.items():
+        log(f"  {v['name'][:20]:20} copies {v['copies']:4}  ret {v['ret']:+.1%}")
+
+
 if __name__ == "__main__":
     import sys
-    main_clv() if "--clv" in sys.argv else main_millionaires() if "--millionaires" in sys.argv else main()
+    main_elections() if "--elections" in sys.argv else main_clv() if "--clv" in sys.argv else main_millionaires() if "--millionaires" in sys.argv else main()

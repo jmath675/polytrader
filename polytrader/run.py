@@ -173,6 +173,8 @@ def book_wallets(name, cfg):
     scout = load(os.path.join(C.STATE, "scout.json"), {})
     if cfg.get("source") == "scout":
         return {w: v["name"] for w, v in scout.get("pool", {}).items()}
+    if cfg.get("source") == "scout_elections":
+        return {w: v["name"] for w, v in load(os.path.join(C.STATE, "scout_elections.json"), {}).get("pool", {}).items()}
     if cfg.get("source") == "scout_clv":
         clv = load(os.path.join(C.STATE, "scout_clv.json"), {})
         return {w: v["name"] for w, v in clv.get("pool", {}).items()}
@@ -341,6 +343,10 @@ def handle(bk, bname, cfg, wallet, trader, tr):
         mi = market_info(cond, tr.get("event_slug"))
         if mi["category"] in cfg.get("exclude_categories", []):
             return
+        if cfg.get("only_elections") or cfg.get("sports_only"):
+            from .scout import is_election
+            if is_election(tr) != bool(cfg.get("only_elections")):
+                return  # sports and election skill are judged separately
         bench.record(wallet, trader, tr, mi.get("game_start"))
         if cfg.get("slice_filter"):
             from .scout import slice_of
