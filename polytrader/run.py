@@ -202,6 +202,14 @@ def drain_queue():
     return out
 
 
+def skip_slices(wallet):
+    """Sport/bet-type slices where the scout found this trader losing to the closing line (idea 2)."""
+    out = set()
+    for f in ("scout.json", "scout_clv.json", "scout_millionaires.json"):
+        out.update(load(os.path.join(C.STATE, f), {}).get("pool", {}).get(wallet, {}).get("skip_slices", []))
+    return out
+
+
 def main(fast=False):
     os.makedirs(C.STATE, exist_ok=True)
     pf = load(PORTFOLIO, {"books": {}, "cursor": {}, "created_utc": iso(now_ts())})
@@ -334,6 +342,13 @@ def handle(bk, bname, cfg, wallet, trader, tr):
         if mi["category"] in cfg.get("exclude_categories", []):
             return
         bench.record(wallet, trader, tr, mi.get("game_start"))
+        if cfg.get("slice_filter"):
+            from .scout import slice_of
+            sl = slice_of(tr)
+            if sl in skip_slices(wallet):
+                log_fill({**base, "action": "SKIP", "category": mi["category"],
+                          "note": f"skipped: trader loses to the closing line in {sl}"})
+                return
         if cfg.get("bench"):
             benched, avg, n = bench.is_benched(wallet)
             if benched:

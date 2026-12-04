@@ -282,6 +282,16 @@ def closing_value(e, m):
     return None if c is None or not 0.01 < c < 0.99 else 100 * (c - e["price"])
 
 
+def slice_of(e):
+    """Sport (event slug prefix) + bet type, e.g. 'nba total'. Idea 2: copy a trader only where they beat the close."""
+    t = str(e.get("title") or "")
+    bt = "total" if "O/U" in t else "spread" if t.lower().startswith("spread") else "moneyline"
+    return f"{str(e.get('event_slug') or '').split('-')[0]} {bt}"
+
+
+SLICE_MIN_N = 10
+
+
 def hold_days(e, m):
     done = ts_of(m.get("closed_time")) or ts_of(m.get("end_date"))
     return max(0.25, (done - e["timestamp"]) / 86400) if done else 1.0
@@ -330,7 +340,14 @@ def score(entries, mk, as_of, lookback=LOOKBACK_DAYS, replay=True, log=print, re
               "per_day": round(n / lookback, 2), "ret_per_30d": round(30 * sum(r for r, _ in rets) / dd, 4),
               "exp_profit_per_day_at_10": round(10 * mean * n / lookback, 2),
               "flat_ret": round(sum(x["flat"] for x in s1[w]) / len(s1[w]), 4)}
-        clv = [c for c in (closing_value(x, mk[x["condition_id"]]) for x in s1[w]) if c is not None]
+        pairs = [(slice_of(x), closing_value(x, mk[x["condition_id"]])) for x in s1[w]]
+        clv = [c for _, c in pairs if c is not None]
+        by_slice = {}
+        for k, c in pairs:
+            if c is not None: by_slice.setdefault(k, []).append(c)
+        # Dec 4 backtest (slice_backtest.py): in the CLV>2c pool, skipping slices with 10+ past entries and
+        # average CLV <= 0 moved next-week ROI from +9.0% to +9.9% and dropped ~7% of bets
+        st["skip_slices"] = sorted(k for k, cs in by_slice.items() if len(cs) >= SLICE_MIN_N and sum(cs) / len(cs) <= 0)
         st["clv_c"] = round(sum(clv) / len(clv), 2) if len(clv) >= CLV_MIN_N else None
         st["clv_n"] = len(clv)
         by_ret = RULE == "return" and n >= S2_MIN_COPIES and fill >= MIN_FILL and mean > S2_MIN_RET and t >= MIN_T
