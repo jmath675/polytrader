@@ -1,0 +1,13 @@
+name: probe-feeds
+# One-off check run by hand: latency of Polymarket's live trade feed and public Polygon RPCs (tools/probe_feeds.py)
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install websockets requests
+      - run: python tools/probe_feeds.py
