@@ -32,6 +32,8 @@ jobs:
           git config user.name "polytrader-bot"
           git config user.email "polytrader-bot@users.noreply.github.com"
           end=$(( $(date +%s) + 55*60 ))
+          # live trade feed: queues watched traders' trades ~1s after they happen (polytrader/live.py)
+          python -m polytrader.live 3360 > live.log 2>&1 &
           while [ "$(date +%s)" -lt "$end" ]; do
             git pull --rebase -q || true
             python -m polytrader.run || echo "cycle failed, continuing"
@@ -48,8 +50,14 @@ jobs:
               git commit -q -m "cycle $(date -u +%Y-%m-%dT%H:%MZ)"
               git pull --rebase -q && git push -q || echo "push failed, will retry next cycle"
             fi
-            sleep 15
+            # wait ~15s before the next full cycle, copying live-feed trades the moment they arrive
+            t=$(( $(date +%s) + 15 ))
+            while [ "$(date +%s)" -lt "$t" ]; do
+              if [ -s state/live_queue.jsonl ]; then python -m polytrader.run --fast || echo "fast cycle failed"; fi
+              sleep 0.5
+            done
           done
+          echo "--- live feed log (last 40 lines)"; tail -40 live.log || true
       - name: Start the next run (GitHub's schedule alone is unreliable)
         if: always()
         env:

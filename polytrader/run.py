@@ -15,7 +15,8 @@ import os
 import re
 import time
 
-from . import api, config as C
+from . import api
+from . import bench, config as C
 
 PORTFOLIO = os.path.join(C.STATE, "portfolio.json")
 FILLS = os.path.join(C.STATE, "fills.csv")
@@ -183,7 +184,25 @@ def book_wallets(name, cfg):
     return wallets
 
 
-def main():
+def drain_queue():
+    """Trades the live websocket listener (live.py) queued since the last cycle: [(wallet, trade), ...]."""
+    q = os.path.join(C.STATE, "live_queue.jsonl")
+    if not os.path.exists(q) or os.path.getsize(q) == 0:
+        return []
+    tmp = q + ".processing"
+    os.replace(q, tmp)
+    out = []
+    with open(tmp) as f:
+        for line in f:
+            try:
+                d = json.loads(line); out.append((d["wallet"], d["trade"]))
+            except (ValueError, KeyError):
+                pass
+    os.remove(tmp)
+    return out
+
+
+def main(fast=False):
     os.makedirs(C.STATE, exist_ok=True)
     pf = load(PORTFOLIO, {"books": {}, "cursor": {}, "created_utc": iso(now_ts())})
     for name, cfg in C.BOOKS.items():
@@ -191,6 +210,27 @@ def main():
                                       "realized_pnl": 0.0, "fees": 0.0, "positions": {}})
         pf["books"][name].setdefault("pending", {})
     t0 = now_ts()
+
+    # 0: trades seen on the live feed (about 1s after they happen), handled right away
+    for wallet, tr in drain_queue():
+        for bname, cfg in C.BOOKS.items():
+            names = {w.lower(): (w, n) for w, n in book_wallets(bname, cfg).items()}
+            if wallet not in names: continue
+            w, trader = names[wallet]
+            ckey = f"{bname}:{w}"
+            if ckey not in pf["cursor"] or tr["timestamp"] <= pf["cursor"][ckey]: continue
+            pf["cursor"][ckey] = tr["timestamp"]
+            try:
+                handle(pf["books"][bname], bname, cfg, w, trader, tr)
+            except Exception as e:
+                print(f"[{bname}] {trader}: live trade error on {tr.get('title')}: {e}")
+        print(f"live: {tr.get('side')} {tr.get('title', '')[:40]} handled {now_ts() - tr['timestamp']:.1f}s after the trade")
+    if fast:
+        save(PORTFOLIO, pf)
+        if _cache is not None:
+            save(MARKETS, _cache)
+        bench._save()
+        return
     activity = {}  # wallet -> trades since the oldest cursor any book holds for it
 
     def trades_for(wallet, since):
@@ -236,6 +276,12 @@ def main():
                 except Exception as e:
                     print(f"[{bname}] {trader}: error on {tr.get('title')}: {e}")
 
+    # 3a: closing prices for logged pre-game bets (bench rule)
+    try:
+        bench.update_closes()
+    except Exception as e:
+        print(f"bench update error: {e}")
+
     # 3b: resting limit orders (maker books)
     for bname, bk in pf["books"].items():
         for pid, o in list(bk["pending"].items()):
@@ -262,6 +308,7 @@ def main():
 
     pf["last_run_utc"] = iso(now_ts())
     save(PORTFOLIO, pf)
+    bench._save()
     if _cache is not None:
         save(MARKETS, _cache)
     for bname, bk in pf["books"].items():
@@ -286,6 +333,13 @@ def handle(bk, bname, cfg, wallet, trader, tr):
         mi = market_info(cond, tr.get("event_slug"))
         if mi["category"] in cfg.get("exclude_categories", []):
             return
+        bench.record(wallet, trader, tr, mi.get("game_start"))
+        if cfg.get("bench"):
+            benched, avg, n = bench.is_benched(wallet)
+            if benched:
+                log_fill({**base, "action": "SKIP", "category": mi["category"],
+                          "note": f"benched: last {n} bets average {avg:+.1f}c vs the closing line"})
+                return
         if cfg.get("pregame_only") or cfg.get("skip_in_game"):
             gs = mi.get("game_start") or ""
             try:
@@ -471,4 +525,5 @@ def settle(bk, bname, pid, p, m):
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(fast="--fast" in sys.argv)

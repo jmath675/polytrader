@@ -278,7 +278,8 @@ def closing_value(e, m):
         h = (d or {}).get("history") or []
         CLOSE_CACHE[k] = h[-1]["p"] if h else None
     c = CLOSE_CACHE[k]
-    return None if c is None else 100 * (c - e["price"])
+    # a price near 0 or 1 "before" the listed start means the listed start is wrong (game already decided)
+    return None if c is None or not 0.01 < c < 0.99 else 100 * (c - e["price"])
 
 
 def hold_days(e, m):
