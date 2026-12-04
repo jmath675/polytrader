@@ -364,28 +364,24 @@
   "consistent_limit": {
    "cash": 9764.528920533905,
    "fees": 11.708872491746625,
-   "pending": {
+   "pending": {},
+   "positions": {
     "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:812730504302943769953408459695485259458019736288865921761607095678020878337": {
-     "bid": 0.4671619235,
-     "book": "consistent_limit",
-     "budget": 100.0,
      "category": "Sports",
      "condition_id": "0x01cbfd39daa774f1ee3e426dffb57a91c0000000000000000000000000000000",
+     "cost": 100.0,
      "event_slug": "cs2-g2-lgc-2026-12-04",
-     "market_slug": "cs2-g2-lgc-2026-12-04-game1",
+     "fee": 0.0,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-04 03:59",
      "outcome": "Legacy",
-     "posted_ts": 1796356728,
-     "time_utc": "2026-12-04 03:58",
+     "shares": 214.0585415240932,
      "title": "Counter-Strike: G2 vs Legacy - Map 1 Winner",
      "token_id": "812730504302943769953408459695485259458019736288865921761607095678020878337",
-     "trade_ts": 1796356716,
      "trader": "fantasy7788",
      "trader_price": 0.4671619235,
-     "tx": "0x648554ca0cf1474163057e6bf6ee2d82e8080fea537303993687817312dc75ab",
      "wallet": "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e"
-    }
-   },
-   "positions": {
+    },
     "0x2b344112f63e69a2e411b0cb7f200cbc0051176e:20313484095282531524927248196624806400442484533755849718184647688318995789151": {
      "category": "Sports",
      "condition_id": "0xcb4c2e159c50a169f50fa739dc7fe6cdcb88a0e01715fb339c08c8b9e6a87885",
@@ -15497,25 +15493,6 @@
      "tx": "0xc0aacf9725583f89aad4f4ebd18889f138dc236cf0d214ab2b9debf1b1d9f017",
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:812730504302943769953408459695485259458019736288865921761607095678020878336": {
-     "bid": 0.55,
-     "book": "millionaires_limit",
-     "budget": 10.0,
-     "category": "Sports",
-     "condition_id": "0x01cbfd39daa774f1ee3e426dffb57a91c0000000000000000000000000000000",
-     "event_slug": "cs2-g2-lgc-2026-12-04",
-     "market_slug": "cs2-g2-lgc-2026-12-04-game1",
-     "outcome": "G2",
-     "posted_ts": 1796356728,
-     "time_utc": "2026-12-04 03:58",
-     "title": "Counter-Strike: G2 vs Legacy - Map 1 Winner",
-     "token_id": "812730504302943769953408459695485259458019736288865921761607095678020878336",
-     "trade_ts": 1796356716,
-     "trader": "VeryLucky888",
-     "trader_price": 0.55,
-     "tx": "0x648554ca0cf1474163057e6bf6ee2d82e8080fea537303993687817312dc75ab",
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:866318483028948848498233232052015979359107360650898786064186899199009226753": {
      "bid": 0.5200000003,
      "book": "millionaires_limit",
@@ -15624,6 +15601,22 @@
      "token_id": "63998817269740519990429004661335646884203940659228172630273093732664319348431",
      "trader": "VeryLucky888",
      "trader_price": 0.44,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:812730504302943769953408459695485259458019736288865921761607095678020878336": {
+     "category": "Sports",
+     "condition_id": "0x01cbfd39daa774f1ee3e426dffb57a91c0000000000000000000000000000000",
+     "cost": 10.0,
+     "event_slug": "cs2-g2-lgc-2026-12-04",
+     "fee": 0.0,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-04 03:58",
+     "outcome": "G2",
+     "shares": 18.18181818181818,
+     "title": "Counter-Strike: G2 vs Legacy - Map 1 Winner",
+     "token_id": "812730504302943769953408459695485259458019736288865921761607095678020878336",
+     "trader": "VeryLucky888",
+     "trader_price": 0.55,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029:87994032961508691013497337580946561671020883933179571822525699481552744958563": {
@@ -17354,7 +17347,7 @@
   "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796356997,
   "hrh_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796356997,
   "millionaires:0x44c1dfe43260c94ed4f1d00de2e1f80fb113ebc1": 1796151890,
-  "millionaires:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796357010,
+  "millionaires:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796357035,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
   "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796357010,
@@ -17370,7 +17363,7 @@
   "millionaires:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796355763,
   "millionaires:0xf0318c32136c2db7fec88b84869aee6a1106c80c": 1796151890,
   "millionaires:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
-  "millionaires_limit:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796357010,
+  "millionaires_limit:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796357035,
   "millionaires_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
   "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796357010,
   "millionaires_limit:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
@@ -17381,19 +17374,19 @@
   "millionaires_limit:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796356841,
   "millionaires_limit:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796355763,
   "millionaires_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
-  "millionaires_usgate1c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796357010,
+  "millionaires_usgate1c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796357035,
   "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796357010,
   "millionaires_usgate1c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796352760,
   "millionaires_usgate1c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate1c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796356841,
   "millionaires_usgate1c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796355763,
-  "millionaires_usgate2c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796357010,
+  "millionaires_usgate2c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796357035,
   "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796357010,
   "millionaires_usgate2c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796352760,
   "millionaires_usgate2c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate2c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796356841,
   "millionaires_usgate2c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796355763,
-  "millionaires_usgate:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796357010,
+  "millionaires_usgate:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796357035,
   "millionaires_usgate:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
   "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796357010,
   "millionaires_usgate:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
@@ -17564,5 +17557,5 @@
   "tryout_usgate:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
   "tryout_usgate:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796288379
  },
- "last_run_utc": "2026-12-04 04:03"
+ "last_run_utc": "2026-12-04 04:04"
 }
