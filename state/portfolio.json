@@ -15788,8 +15788,8 @@
    "start_cash": 10000.0
   },
   "millionaires": {
-   "cash": 8508.129378081105,
-   "fees": 129.88264353826975,
+   "cash": 8498.129378081105,
+   "fees": 130.03324090453947,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:101456456634718428645001575925455336505537480514498378113480812117375850503413": {
@@ -16287,6 +16287,22 @@
      "trader": "lava-lava",
      "trader_price": 0.454,
      "wallet": "0x629bc4a1e53e1d475beb7ea3d388791e96dd995a"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:31601546645633572863677598938815234231985421125839229088088257496281964303775": {
+     "category": "Sports",
+     "condition_id": "0xbe77b01ea249109a5620ca241e055c665c592ebe4b7d3c8aa40938dfbcd9339d",
+     "cost": 9.849402633730264,
+     "event_slug": "ucl-mnu-rbl-2026-12-08",
+     "fee": 0.15059736626973574,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-04 01:13",
+     "outcome": "No",
+     "shares": 12.62743927401316,
+     "title": "Will Manchester United FC vs. RB Leipzig end in a draw?",
+     "token_id": "31601546645633572863677598938815234231985421125839229088088257496281964303775",
+     "trader": "VeryLucky888",
+     "trader_price": 0.7700000483,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:64806316000966191789363939753956155277530269344376555155614646944642407599150": {
      "category": "Sports",
@@ -17253,9 +17269,28 @@
    "start_cash": 10000.0
   },
   "millionaires_limit": {
-   "cash": 9950.0,
+   "cash": 9940.0,
    "fees": 0.0,
    "pending": {
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:31601546645633572863677598938815234231985421125839229088088257496281964303775": {
+     "bid": 0.7700000483,
+     "book": "millionaires_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0xbe77b01ea249109a5620ca241e055c665c592ebe4b7d3c8aa40938dfbcd9339d",
+     "event_slug": "ucl-mnu-rbl-2026-12-08",
+     "market_slug": "ucl-mnu-rbl-2026-12-08-draw",
+     "outcome": "No",
+     "posted_ts": 1796346812,
+     "time_utc": "2026-12-04 01:13",
+     "title": "Will Manchester United FC vs. RB Leipzig end in a draw?",
+     "token_id": "31601546645633572863677598938815234231985421125839229088088257496281964303775",
+     "trade_ts": 1796346799,
+     "trader": "VeryLucky888",
+     "trader_price": 0.7700000483,
+     "tx": "0x0b6134e47a42001c9b8855a5080150c3972e077742be34ec8bc33a3917d3dcf0",
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:64806316000966191789363939753956155277530269344376555155614646944642407599150": {
      "bid": 0.4900001166,
      "book": "millionaires_limit",
@@ -19153,7 +19188,7 @@
   "millionaires:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796345545,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796346775,
+  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796346799,
   "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
@@ -19168,7 +19203,7 @@
   "millionaires:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_limit:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796345545,
   "millionaires_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796346775,
+  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796346799,
   "millionaires_limit:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_limit:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_limit:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -19179,7 +19214,7 @@
   "millionaires_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_usgate:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796345545,
   "millionaires_usgate:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796346775,
+  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796346799,
   "millionaires_usgate:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_usgate:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_usgate:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
