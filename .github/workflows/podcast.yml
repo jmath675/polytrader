@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
-      - run: pip install requests faster-whisper
+      - run: sudo apt-get install -y -qq ffmpeg && pip install requests faster-whisper
       - run: python tools/podcast.py ${{ github.event.inputs.date }}
       - name: Commit transcript
         run: |
