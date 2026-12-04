@@ -1,0 +1,177 @@
+"""Expert picks book (Dec 4, user): Sharp or Square podcast picks, paper-bet on Polymarket US spreads.
+
+tools/podcast.py transcribes the Thursday "SHARP ... Bets" and Sunday "FINAL ... Bets" shows into
+state/podcasts/<date>.txt. This module pulls the picks out by keywords (no AI, no API cost):
+  - Thursday: the "Sharp versus Square" segment near the end (one pick per host)
+  - Sunday: the "final five" recap ("Here's our final five...", "to reiterate, we did ...")
+Each pick (team + spread) is matched to the same line on Polymarket US (it lists every half-point alt
+spread), bought at the US ask when the run sees it, its last pre-game price kept as the close (CLV),
+and graded from the market's settlement. Rows: state/experts.csv. Picks whose game had started before
+we saw them are graded for the record only (no bet).
+"""
+import csv, datetime as dt, functools, glob, json, os, re, time
+
+from . import api, config as C
+
+STAKE = 10.0
+PATH = os.path.join(C.STATE, "experts.csv")
+FIELDS = ["episode", "show", "kind", "team", "line", "quote", "event_slug", "market_slug", "side", "game_start",
+          "seen_utc", "status", "entry", "close", "clv_c", "result", "pnl"]
+
+TEAMS = {
+    "ari": ["cardinals", "arizona"], "atl": ["falcons", "atlanta"], "bal": ["ravens", "baltimore"],
+    "buf": ["bills", "buffalo"], "car": ["panthers", "carolina"], "chi": ["bears", "chicago"],
+    "cin": ["bengals", "cincinnati"], "cle": ["browns", "cleveland"], "dal": ["cowboys", "dallas"],
+    "den": ["broncos", "denver"], "det": ["lions", "detroit"], "gb": ["packers", "green bay"],
+    "hou": ["texans", "houston"], "ind": ["colts", "indianapolis", "indy", "indie"],
+    "jax": ["jaguars", "jags", "jacksonville"], "kc": ["chiefs", "kansas city"],
+    "lv": ["raiders", "las vegas"], "lac": ["chargers"], "lar": ["rams"], "mia": ["dolphins", "miami"],
+    "min": ["vikings", "minnesota"], "ne": ["patriots", "pats", "new england"], "no": ["saints", "new orleans"],
+    "nyg": ["giants", "new york football giants"], "nyj": ["jets"], "phi": ["eagles", "philadelphia", "philly"],
+    "pit": ["steelers", "pittsburgh"], "sf": ["49ers", "niners", "forty niners", "san francisco"],
+    "sea": ["seahawks", "seattle"], "tb": ["buccaneers", "bucs", "bucks", "tampa bay", "tampa"],
+    "ten": ["titans", "tennessee"], "was": ["commanders", "washington"],
+}
+_NAME = sorted(((n, a) for a, ns in TEAMS.items() for n in ns), key=lambda x: -len(x[0]))
+_WORDS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen "
+                                     "fourteen fifteen sixteen seventeen eighteen nineteen twenty".split())}
+_NUM = r"(\d+(?:\.5)?|" + "|".join(sorted(_WORDS, key=len, reverse=True)) + r")"
+_PICK = re.compile(r"\b(" + "|".join(re.escape(n) for n, _ in _NAME) + r")\b[^.]{0,25}?\b(plus|minus|\+|-)\s*"
+                   + _NUM + r"(\s+and\s+a\s+half)?", re.I)
+
+
+def _num(tok, half):
+    v = float(tok) if tok[0].isdigit() else float(_WORDS[tok.lower()])
+    return v + (0.5 if half else 0.0)
+
+
+def parse(path):
+    """[(kind, team_abbr, line, quote)] from one transcript."""
+    lines = open(path).read().splitlines()
+    title = lines[0].lower() if lines else ""
+    body = [re.sub(r"^\[\s*\d+:\d\d\]\s*", "", l) for l in lines[2:]]
+    if "final" in title:
+        kind, anchor, span = "official_five", re.compile(r"final five|reiterate|picks? (are )?(in|confirmed)", re.I), 45
+    else:
+        kind, anchor, span = "sharp_vs_square", re.compile(r"sharp (versus|vs\.?|or) square\. we", re.I), 12
+    hits = [i for i, l in enumerate(body) if anchor.search(l)]
+    if not hits:
+        return []
+    if kind == "official_five":  # the recap is the last anchor that has picks right after it
+        hits = [i for i in hits if i > len(body) // 3]
+    out = []
+    for i in reversed(hits):
+        text = " ".join(body[i:i + span])
+        text = re.sub(r"[.,!?]", " ", text)  # "we did Seattle. Minus one and a half."
+        found, seen = [], set()
+        for m in _PICK.finditer(text):
+            abbr = dict(_NAME)[m.group(1).lower()]
+            if abbr in seen: continue
+            seen.add(abbr)
+            sign = -1 if m.group(2).lower() in ("minus", "-") else 1
+            found.append((kind, abbr, sign * _num(m.group(3), m.group(4)), m.group(0)))
+        want = 5 if kind == "official_five" else 2
+        if len(found) >= want:
+            out = found[:want]
+            break
+        out = out or found
+    return out
+
+
+@functools.lru_cache(maxsize=None)
+def _events(since, until):
+    a = dt.datetime.fromtimestamp(since, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    b = dt.datetime.fromtimestamp(until, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    out, off = [], 0
+    while off < 6000:
+        d = api.get(f"{api.US}/events", {"limit": 100, "offset": off, "endDateMin": a, "endDateMax": b}) or {}
+        evs = d.get("events") or []
+        out += [e["slug"] for e in evs if re.match(r"nfl-[a-z]+-[a-z]+-\d{4}-\d\d-\d\d$", e.get("slug", ""))]
+        if len(evs) < 100: break
+        off += 100
+    return out
+
+
+def _quote(m, side):
+    bid = float((m.get("bestBidQuote") or {}).get("value") or 0)
+    ask = float((m.get("bestAskQuote") or {}).get("value") or 0)
+    return (ask or None) if side == "long" else ((1 - bid) if bid else None)
+
+
+def match(abbr, line, ep_ts):
+    """(event, market, side) on Polymarket US for team abbr at spread line, game within 8 days of the episode."""
+    for slug in _events(ep_ts, ep_ts + 8 * 86400):
+        a, b = slug.split("-")[1:3]
+        if abbr not in (a, b): continue
+        ev = api.us_event(slug)
+        for m in (ev or {}).get("markets") or []:
+            if m.get("sportsMarketType") != "football_team_full_game_spread": continue
+            sides = m.get("marketSides") or []
+            long_team = next(((s.get("team") or {}).get("abbreviation") for s in sides if s.get("long")), None)
+            ln = float(m.get("line") or 0)
+            if long_team == abbr and abs(ln - line) < 1e-6:
+                return ev, m, "long"
+            if long_team and long_team != abbr and abs(ln + line) < 1e-6:
+                return ev, m, "short"
+        return ev, None, None
+    return None, None, None
+
+
+def _load():
+    if not os.path.exists(PATH): return []
+    with open(PATH) as f: return list(csv.DictReader(f))
+
+
+def _save(rows):
+    with open(PATH, "w", newline="") as f:
+        w = csv.DictWriter(f, FIELDS); w.writeheader(); w.writerows(rows)
+
+
+def update(log=print):
+    rows = _load()
+    have = {(r["episode"], r["team"]) for r in rows}
+    now = time.time()
+    for p in sorted(glob.glob(os.path.join(C.STATE, "podcasts", "*.txt"))):
+        ep = os.path.basename(p)[:-4]
+        head = open(p).readline().strip("# \n")
+        ep_ts = dt.datetime.strptime(ep, "%Y-%m-%d").replace(tzinfo=dt.timezone.utc).timestamp()
+        for kind, abbr, line, quote in parse(p):
+            if (ep, abbr) in have: continue
+            ev, m, side = match(abbr, line, ep_ts)
+            gs = (m or {}).get("gameStartTime") or (ev or {}).get("startTime") or ""
+            started = bool(gs) and dt.datetime.fromisoformat(gs.replace("Z", "+00:00")).timestamp() <= now
+            px = _quote(m, side) if m and not started else None
+            rows.append({"episode": ep, "show": head[:80], "kind": kind, "team": abbr, "line": line, "quote": quote,
+                         "event_slug": (ev or {}).get("slug", ""), "market_slug": (m or {}).get("slug", ""),
+                         "side": side or "", "game_start": gs, "seen_utc": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M"),
+                         "status": "no market" if not m else ("record only" if started or not px else "open"),
+                         "entry": f"{px:.3f}" if px else "", "close": "", "clv_c": "", "result": "", "pnl": ""})
+            have.add((ep, abbr))
+            log(f"experts: {ep} {kind} {abbr} {line:+} -> {rows[-1]['market_slug'] or 'no US market'} {rows[-1]['status']} {rows[-1]['entry']}")
+    for r in rows:  # closes and settlement
+        if r["result"] or not r["market_slug"]: continue
+        ev = api.us_event(r["event_slug"])
+        m = next((x for x in (ev or {}).get("markets") or [] if x.get("slug") == r["market_slug"]), None)
+        if not m: continue
+        gs = dt.datetime.fromisoformat(r["game_start"].replace("Z", "+00:00")).timestamp() if r["game_start"] else 0
+        if now < gs:
+            q = _quote(m, r["side"])
+            if q: r["close"] = f"{q:.3f}"
+            if r["entry"] and r["close"]:
+                r["clv_c"] = f"{100 * (float(r['close']) - float(r['entry'])):.1f}"
+        if m.get("closed") and m.get("outcomePrices"):
+            yes = float(json.loads(m["outcomePrices"])[0])
+            pay = yes if r["side"] == "long" else 1 - yes
+            r["result"] = "win" if pay > 0.5 else ("loss" if pay < 0.5 else "push")
+            if r["status"] == "open" and r["entry"]:
+                e = float(r["entry"])
+                cost = e + C.US_TAKER_FEE * e * (1 - e)
+                r["pnl"] = f"{STAKE * (pay / cost - 1):.2f}"
+                r["status"] = "settled"
+    _save(rows)
+    return rows
+
+
+if __name__ == "__main__":
+    for r in update():
+        print(r["episode"], r["kind"], r["team"], r["line"], r["status"], r["entry"], r["close"], r["result"], r["pnl"])

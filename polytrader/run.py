@@ -291,6 +291,11 @@ def main(fast=False):
         bench.update_closes()
     except Exception as e:
         print(f"bench update error: {e}")
+    try:  # Sharp or Square podcast picks (experts.py): place new picks, track closes, settle
+        from . import experts
+        experts.update()
+    except Exception as e:
+        print(f"experts update error: {e}")
 
     # 3b: resting limit orders (maker books)
     for bname, bk in pf["books"].items():
