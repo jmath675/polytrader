@@ -411,9 +411,10 @@ def handle(bk, bname, cfg, wallet, trader, tr):
             except (TypeError, ValueError):
                 log_fill({**base, "action": "SKIP", "category": mi["category"], "note": "no US price for this outcome"})
                 return
-            if not (0 < usp <= tr["price"]):
+            tol = cfg.get("us_price_tolerance", 0.0)  # Dec 4: allow paying up to this much more than the trader
+            if not (0 < usp <= tr["price"] + tol + 1e-9):
                 log_fill({**base, "action": "SKIP", "category": mi["category"],
-                          "note": f"US price {usp:.3f} above trader's {tr['price']:.3f}"})
+                          "note": f"US price {usp:.3f} above trader's {tr['price']:.3f}" + (f" +{tol:.2f}" if tol else "")})
                 return
             fee_ps = mi["fee_rate"] * usp * (1 - usp)
             shares = stake / (usp + fee_ps)

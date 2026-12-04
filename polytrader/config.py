@@ -99,6 +99,18 @@ BOOKS = {
                    "skip_in_game": True, "skip_if_other_side": True},
     "clv_tryout_limit": {"start_cash": 10_000.0, "stake": 10.0, "mode": "maker", "source": "scout_clv",
                          "skip_in_game": True, "skip_if_other_side": True},
+    # Dec 4: real US prices with a small premium allowed (usgate books found US cheaper-or-equal on only
+    # ~2-3% of signals). Measures whether paying +1c/+2c over the trader still pays.
+    "millionaires_usgate1c": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "us_price_gate": True,
+                              "us_price_tolerance": 0.01, "skip_in_game": True, "skip_if_other_side": True,
+                              "include_promoted": True, "wallets_from": "millionaires"},
+    "millionaires_usgate2c": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "us_price_gate": True,
+                              "us_price_tolerance": 0.02, "skip_in_game": True, "skip_if_other_side": True,
+                              "include_promoted": True, "wallets_from": "millionaires"},
+    "clv_usgate": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "source": "scout_clv", "us_price_gate": True,
+                   "skip_in_game": True, "skip_if_other_side": True},
+    "clv_usgate2c": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "source": "scout_clv", "us_price_gate": True,
+                     "us_price_tolerance": 0.02, "skip_in_game": True, "skip_if_other_side": True},
     "hrh_usgate": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "us_price_gate": True,
                    "wallets": {"0x5268527977f700f9bf9b6d5cd843859e4e70135d": "HomeRunHazard"},
                    "pregame_only": True, "skip_if_other_side": True, "hot_7d_pnl": 210_000},
