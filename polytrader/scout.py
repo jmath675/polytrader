@@ -66,7 +66,49 @@ _S = requests.Session()
 _S.headers["User-Agent"] = "polytrader-sandbox/0.1"
 
 
+# Shared on-disk cache for responses that can't change any more (Dec 4: repeat backtests re-downloaded the same
+# prices). Used when POLY_CACHE points at a sqlite file, or by default in the project analysis folder (not on GitHub).
+import sqlite3, threading, zlib
+_CPATH = os.environ.get("POLY_CACHE") or ("/mnt/project-files/polymarket/cache/http.sqlite"
+                                          if not os.environ.get("GITHUB_ACTIONS") and os.path.isdir("/mnt/project-files/polymarket/cache") else None)
+_CLOCK, _CDB = threading.Lock(), None
+
+
+def _cache_db():
+    global _CDB
+    if _CDB is None and _CPATH:
+        _CDB = sqlite3.connect(_CPATH, check_same_thread=False, timeout=60)
+        _CDB.execute("create table if not exists r (k text primary key, v blob)")
+    return _CDB
+
+
+def _final(url, params, data):
+    """True if this response is settled history that will never change."""
+    p = dict(params or {})
+    if url.endswith("/prices-history"):
+        return float(p.get("endTs", 9e12)) < time.time() - 3600
+    if url == "https://gateway.polymarket.us/v1/events" and "slug" in p:
+        evs = (data or {}).get("events") or []
+        return bool(evs) and all(e.get("closed") for e in evs)
+    return False
+
+
 def get(url, params=None):
+    db = _cache_db()
+    key = url + "?" + json.dumps(sorted((params or {}).items()) if isinstance(params, dict) else params, default=str) if db else None
+    if db:
+        with _CLOCK:
+            row = db.execute("select v from r where k=?", (key,)).fetchone()
+        if row: return json.loads(zlib.decompress(row[0]))
+    data = _get(url, params)
+    if db and data is not None and _final(url, params, data):
+        with _CLOCK:
+            db.execute("insert or replace into r values (?,?)", (key, zlib.compress(json.dumps(data).encode())))
+            db.commit()
+    return data
+
+
+def _get(url, params=None):
     for i in range(7):
         try:
             r = _S.get(url, params=params, timeout=40)
