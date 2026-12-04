@@ -12818,8 +12818,8 @@
    "start_cash": 10000.0
   },
   "millionaires": {
-   "cash": 7330.595095383613,
-   "fees": 198.7620973253656,
+   "cash": 7320.595095383613,
+   "fees": 199.1044139138855,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:108380949395271667396112400854260040211646042417990757342460869578803822347338": {
@@ -14630,6 +14630,22 @@
      "trader_price": 0.5400000172,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:75193167484960391361131425156518812056904256779564145933844300618208453635522": {
+     "category": "Sports",
+     "condition_id": "0x94d7f00400c1096a8d8bdbfc24b9f06ee4f2a2536b855a5cf2d5cade8a77b1f0",
+     "cost": 9.65768341148009,
+     "event_slug": "cfb-sdst-boise-2026-12-04",
+     "fee": 0.34231658851991176,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-04 23:38",
+     "outcome": "San Diego State",
+     "shares": 19.709557982612427,
+     "title": "Spread: Boise State (-16.5)",
+     "token_id": "75193167484960391361131425156518812056904256779564145933844300618208453635522",
+     "trader": "VeryLucky888",
+     "trader_price": 0.48,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:77715132780041746396614591812156536422888775680726738099904391626180130172156": {
      "category": "Sports",
      "condition_id": "0xf1198f6bb5b8f9cba195441d909650771a5e4f5f6a9d893c9cf3e230b225e1fa",
@@ -16283,7 +16299,7 @@
    "start_cash": 10000.0
   },
   "millionaires_limit": {
-   "cash": 9602.018934358908,
+   "cash": 9582.018934358908,
    "fees": 0.8114219706045208,
    "pending": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:10634922769390331728560518777517009843981889943287488876853141053536555727548": {
@@ -16419,6 +16435,25 @@
      "tx": "0x6d96c8976f4a3ec248d9989b5faebe7c2b1a05e3a03262f3c435215993ebaaf6",
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:75193167484960391361131425156518812056904256779564145933844300618208453635522": {
+     "bid": 0.48,
+     "book": "millionaires_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0x94d7f00400c1096a8d8bdbfc24b9f06ee4f2a2536b855a5cf2d5cade8a77b1f0",
+     "event_slug": "cfb-sdst-boise-2026-12-04",
+     "market_slug": "cfb-sdst-boise-2026-12-04-spread-home-16pt5",
+     "outcome": "San Diego State",
+     "posted_ts": 1796427535,
+     "time_utc": "2026-12-04 23:38",
+     "title": "Spread: Boise State (-16.5)",
+     "token_id": "75193167484960391361131425156518812056904256779564145933844300618208453635522",
+     "trade_ts": 1796427531,
+     "trader": "VeryLucky888",
+     "trader_price": 0.48,
+     "tx": "0x4d2f9b653c4ead8b7ebcbe3f884304efab4189f6f985ba1a54cd6e1a96bd1237",
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:80487821482589806384505393702612222758955779317035139244958770687556202315242": {
      "bid": 0.51,
      "book": "millionaires_limit",
@@ -16455,6 +16490,25 @@
      "trader": "VeryLucky888",
      "trader_price": 0.4200000017,
      "tx": "0xe3cf205375f0d36cd8c005d6f6db3e1ca73823f8d8ad6d2debb8f39d45e72ccc",
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:9929478240234394082006035593323871559677977232873345794971603553569327420103": {
+     "bid": 0.490000001632,
+     "book": "millionaires_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0xfab51b1f0171475baae477b789804dce13357fe9575d804bbb77185af2010ead",
+     "event_slug": "nba-phi-atl-2026-12-04",
+     "market_slug": "nba-phi-atl-2026-12-04-1q-spread-away-0pt5",
+     "outcome": "Hawks",
+     "posted_ts": 1796427548,
+     "time_utc": "2026-12-04 23:39",
+     "title": "1Q Spread: 76ers (-0.5)",
+     "token_id": "9929478240234394082006035593323871559677977232873345794971603553569327420103",
+     "trade_ts": 1796427547,
+     "trader": "VeryLucky888",
+     "trader_price": 0.490000001632,
+     "tx": "0xb3d0c1fdeb387c820c1a7825e0104bf2c03e1e22be956750eb2f8d5992e37120",
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029:24144626846591827659088853839890276268158039854653061734957727565917861464554": {
@@ -21174,15 +21228,15 @@
   "consistent_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796411582,
   "consistent_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796425309,
   "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796427399,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796427484,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796427484,
-  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796427484,
-  "hrh_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796427484,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796427534,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796427534,
+  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796427534,
+  "hrh_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796427534,
   "millionaires:0x44c1dfe43260c94ed4f1d00de2e1f80fb113ebc1": 1796151890,
   "millionaires:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796413711,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796427511,
+  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796427547,
   "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
@@ -21197,7 +21251,7 @@
   "millionaires:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_limit:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796413711,
   "millionaires_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796427511,
+  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796427547,
   "millionaires_limit:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_limit:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_limit:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -21207,20 +21261,20 @@
   "millionaires_limit:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796412877,
   "millionaires_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_usgate1c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796413711,
-  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796427511,
+  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796427547,
   "millionaires_usgate1c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796400251,
   "millionaires_usgate1c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate1c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796427307,
   "millionaires_usgate1c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796412877,
   "millionaires_usgate2c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796413711,
-  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796427511,
+  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796427547,
   "millionaires_usgate2c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796400251,
   "millionaires_usgate2c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate2c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796427307,
   "millionaires_usgate2c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796412877,
   "millionaires_usgate:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796413711,
   "millionaires_usgate:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796427511,
+  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796427547,
   "millionaires_usgate:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_usgate:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_usgate:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -21389,5 +21443,5 @@
   "tryout_usgate:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
   "tryout_usgate:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796288379
  },
- "last_run_utc": "2026-12-04 23:38"
+ "last_run_utc": "2026-12-04 23:39"
 }
