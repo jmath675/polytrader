@@ -15724,8 +15724,8 @@
    "start_cash": 10000.0
   },
   "millionaires": {
-   "cash": 8518.129378081105,
-   "fees": 129.5468136276633,
+   "cash": 8508.129378081105,
+   "fees": 129.88264353826975,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:101456456634718428645001575925455336505537480514498378113480812117375850503413": {
@@ -16223,6 +16223,22 @@
      "trader": "lava-lava",
      "trader_price": 0.454,
      "wallet": "0x629bc4a1e53e1d475beb7ea3d388791e96dd995a"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:64806316000966191789363939753956155277530269344376555155614646944642407599150": {
+     "category": "Sports",
+     "condition_id": "0x141a670526f3f5af69bdb5cb290bcb02dbc1d82cba19ed2ac4ae591ca2cc77aa",
+     "cost": 9.664170089393574,
+     "event_slug": "lal-ala-esp-2026-12-04",
+     "fee": 0.3358299106064267,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-04 01:04",
+     "outcome": "No",
+     "shares": 19.328340178787148,
+     "title": "Will Deportivo Alav\u00e9s win on 2026-12-04?",
+     "token_id": "64806316000966191789363939753956155277530269344376555155614646944642407599150",
+     "trader": "VeryLucky888",
+     "trader_price": 0.4900001166,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:866318483028948848498233232052015979359107360650898786064186899199009226753": {
      "category": "Sports",
@@ -17176,6 +17192,25 @@
    "cash": 9930.0,
    "fees": 0.0,
    "pending": {
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:64806316000966191789363939753956155277530269344376555155614646944642407599150": {
+     "bid": 0.4900001166,
+     "book": "millionaires_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0x141a670526f3f5af69bdb5cb290bcb02dbc1d82cba19ed2ac4ae591ca2cc77aa",
+     "event_slug": "lal-ala-esp-2026-12-04",
+     "market_slug": "lal-ala-esp-2026-12-04-ala",
+     "outcome": "No",
+     "posted_ts": 1796346301,
+     "time_utc": "2026-12-04 01:04",
+     "title": "Will Deportivo Alav\u00e9s win on 2026-12-04?",
+     "token_id": "64806316000966191789363939753956155277530269344376555155614646944642407599150",
+     "trade_ts": 1796346289,
+     "trader": "VeryLucky888",
+     "trader_price": 0.4900001166,
+     "tx": "0x9f459d906f9211b9c898263f5fb3acfe603aad945e6a276324917d5c8054b81b",
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:866318483028948848498233232052015979359107360650898786064186899199009226753": {
      "bid": 0.5200000738,
      "book": "millionaires_limit",
@@ -17250,25 +17285,6 @@
      "trader": "primm",
      "trader_price": 0.46,
      "tx": "0x797f2bc96e175ac4b5049409b8c586a60a1abd703131a0e3e84c836074af2768",
-     "wallet": "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029"
-    },
-    "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029:97308581172334641577075600783475732121891909396864298185361250006779087126313": {
-     "bid": 0.48,
-     "book": "millionaires_limit",
-     "budget": 10.0,
-     "category": "Sports",
-     "condition_id": "0x0f2b5ae1ccff916e389c9a9cc658cdeba4742e0a3bf28722e584c350716e6ab4",
-     "event_slug": "cfb-tx-ga-2026-12-05",
-     "market_slug": "cfb-tx-ga-2026-12-05-spread-home-7pt5",
-     "outcome": "Texas",
-     "posted_ts": 1796344498,
-     "time_utc": "2026-12-04 00:34",
-     "title": "Spread: Georgia (-7.5)",
-     "token_id": "97308581172334641577075600783475732121891909396864298185361250006779087126313",
-     "trade_ts": 1796344479,
-     "trader": "primm",
-     "trader_price": 0.48,
-     "tx": "0xdaf1c2a801489ce9e909ba742675fb5ff267f3b7cef82931ff05fc158bfb742c",
      "wallet": "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029"
     },
     "0xda3a9b7afff7b44ad4fd75308723194e0a11381f:780431502686176047042047418761543486349610582570256343780483273919062605824": {
@@ -19095,7 +19111,7 @@
   "millionaires:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796345545,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796346253,
+  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796346289,
   "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
@@ -19110,7 +19126,7 @@
   "millionaires:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_limit:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796345545,
   "millionaires_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796346253,
+  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796346289,
   "millionaires_limit:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_limit:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_limit:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -19121,7 +19137,7 @@
   "millionaires_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_usgate:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796345545,
   "millionaires_usgate:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796346253,
+  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796346289,
   "millionaires_usgate:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_usgate:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_usgate:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -19179,7 +19195,7 @@
   "nonsports_limit:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796336005,
   "nonsports_limit:0xd1049158a102840ce595efc6ab683a0cb6fbacef": 1796343186,
   "nonsports_limit:0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2": 1796346114,
-  "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796346252,
+  "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796346282,
   "nonsports_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796319503,
   "nonsports_limit:0xe5b70fd855af9258d9463992e4f1ed7987905ee3": 1796264398,
   "nonsports_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796345452,
@@ -19284,5 +19300,5 @@
   "tryout_usgate:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
   "tryout_usgate:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796288379
  },
- "last_run_utc": "2026-12-04 01:04"
+ "last_run_utc": "2026-12-04 01:05"
 }
