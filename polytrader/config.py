@@ -60,7 +60,7 @@ BOOKS = {
     # `python -m polytrader.scout --millionaires` -> state/scout_millionaires.json. All-time $250k+ traders,
     # 30+ US-listed copies in 60 days at real prices, return > 3%, not losing to the closing line.
     # (Old fixed list primm, Kch-Temp, Tokor, 0xf705fa04, Car, lava-lava: only primm bets on US-listed markets.)
-    "millionaires": {"bench": True, "slice_filter": True, "start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "skip_in_game": True,
+    "millionaires": {"bench": False, "slice_filter": True, "start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "skip_in_game": True,
                      "include_promoted": True, "skip_if_other_side": True, "source": "scout_millionaires"},
     # Dec 1 monthly-board scan (month_analysis.py): high copyable ROI on real-price replay, positive both
     # before and during Nov. Mostly politics/elections (BigRabbit, FakePolls, 0xa751) and CFB (lightotunnel35).
@@ -77,7 +77,7 @@ BOOKS = {
                       }},
     # Weekly scout pool (polytrader/scout.py, state/scout.json): traders whose past 60-day copyable return on
     # real prices is above 30%. Traders with 30+ settled bets here at >= +3% are promoted into millionaires.
-    "tryout": {"bench": True, "slice_filter": True, "start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "source": "scout",
+    "tryout": {"bench": False, "slice_filter": True, "start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "source": "scout",
                "skip_in_game": True, "skip_if_other_side": True},
     # Dec 3, cheaper buying on Polymarket US (user picked ideas 1 and 2):
     # (1) *_limit: post a limit order at the trader's price instead of paying the taker fee + slippage
@@ -95,7 +95,7 @@ BOOKS = {
     # Dec 3 (user chose "run both side by side"): closing-line scout. Candidates also come from scanning
     # Polymarket US markets for $200+ bettors; admitted if they beat the pre-game price by > 2c on average.
     # Walk-forward Sep 3 - Dec 1, US-only: +9.0% on 551 bets vs -4.6% for the >30% return rule on the same pool.
-    "clv_tryout": {"bench": True, "slice_filter": True, "start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "source": "scout_clv",
+    "clv_tryout": {"bench": False, "slice_filter": True, "start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "source": "scout_clv",
                    "skip_in_game": True, "skip_if_other_side": True},
     "clv_tryout_limit": {"start_cash": 10_000.0, "stake": 10.0, "mode": "maker", "source": "scout_clv",
                          "skip_in_game": True, "skip_if_other_side": True},
