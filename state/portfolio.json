@@ -184,8 +184,8 @@
    "start_cash": 10000.0
   },
   "consistent": {
-   "cash": 8430.21635372245,
-   "fees": 519.7476851441922,
+   "cash": 8330.21635372245,
+   "fees": 522.975988929901,
    "pending": {},
    "positions": {
     "0x2b344112f63e69a2e411b0cb7f200cbc0051176e:114604575019616256614917766743280956725941106568789573019085031560993765205890": {
@@ -443,15 +443,51 @@
      "trader": "hewhodoesit",
      "trader_price": 0.47,
      "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
+    },
+    "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:97947644558187219768063485034639417599914368897701520893380209428671848187367": {
+     "category": "Sports",
+     "condition_id": "0xcec5af1c47b55701f76d81659ecfb8e10b069b9a6c9ccb128f8dd6dacbceb251",
+     "cost": 96.77169621429124,
+     "event_slug": "nba-phi-atl-2026-12-04",
+     "fee": 3.2283037857087558,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-04 19:21",
+     "outcome": "76ers",
+     "shares": 186.0994157967139,
+     "title": "76ers vs. Hawks",
+     "token_id": "97947644558187219768063485034639417599914368897701520893380209428671848187367",
+     "trader": "hewhodoesit",
+     "trader_price": 0.51,
+     "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
     }
    },
    "realized_pnl": -88.92713379004213,
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 9659.915967590674,
+   "cash": 9559.915967590674,
    "fees": 14.592233048202177,
-   "pending": {},
+   "pending": {
+    "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:97947644558187219768063485034639417599914368897701520893380209428671848187367": {
+     "bid": 0.51,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0xcec5af1c47b55701f76d81659ecfb8e10b069b9a6c9ccb128f8dd6dacbceb251",
+     "event_slug": "nba-phi-atl-2026-12-04",
+     "market_slug": "nba-phi-atl-2026-12-04",
+     "outcome": "76ers",
+     "posted_ts": 1796412119,
+     "time_utc": "2026-12-04 19:21",
+     "title": "76ers vs. Hawks",
+     "token_id": "97947644558187219768063485034639417599914368897701520893380209428671848187367",
+     "trade_ts": 1796412110,
+     "trader": "hewhodoesit",
+     "trader_price": 0.51,
+     "tx": "0x509f9cc0ff8d4d35851bcecdb0c3426d27911bd3023df93bf99a12cca217101c",
+     "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
+    }
+   },
    "positions": {
     "0x2b344112f63e69a2e411b0cb7f200cbc0051176e:20313484095282531524927248196624806400442484533755849718184647688318995789151": {
      "category": "Sports",
@@ -9957,10 +9993,26 @@
    "start_cash": 10000.0
   },
   "hrh_usgate": {
-   "cash": 9915.354274948975,
-   "fees": 4.502656283456799,
+   "cash": 9905.354274948975,
+   "fees": 4.812452110854883,
    "pending": {},
    "positions": {
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:113257276395666691695369387811184837239892005154293168584862686815611782990725": {
+     "category": "Sports",
+     "condition_id": "0xba4c9317af875c16ad05516e160b78da1206559301e51257d45d84e2b45fcc0a",
+     "cost": 9.690204172601916,
+     "event_slug": "cfb-loutch-gas-2026-12-04",
+     "fee": 0.30979582739808326,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-04 19:21",
+     "outcome": "Under",
+     "shares": 17.944822541855398,
+     "title": "Louisiana Tech vs. Georgia Southern: O/U 51.5",
+     "token_id": "113257276395666691695369387811184837239892005154293168584862686815611782990725",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.54,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:114604575019616256614917766743280956725941106568789573019085031560993765205890": {
      "category": "Sports",
      "condition_id": "0x77830343bfc84debb00f4d6b7b05b9d8890a657aeba706cd2e8b268abe514a7c",
@@ -10078,8 +10130,8 @@
    "start_cash": 10000.0
   },
   "millionaires": {
-   "cash": 7493.400322307218,
-   "fees": 182.0940524572969,
+   "cash": 7494.05296440413,
+   "fees": 182.11852331964454,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:108380949395271667396112400854260040211646042417990757342460869578803822347338": {
@@ -11413,13 +11465,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:60915322854457066579184461631033779924195775999038445152081902173430663398966": {
      "category": "Sports",
      "condition_id": "0xd119bc0249cd32c8e4e136126172ddb05140b35e645c8bcf1620198d526ca25b",
-     "cost": 6.360410966766575,
+     "cost": 5.66919148752269,
      "event_slug": "nba-phi-atl-2026-12-04",
-     "fee": 0.22544476671704122,
+     "fee": 0.20094449227524172,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-04 17:46",
      "outcome": "Under",
-     "shares": 12.980430544421582,
+     "shares": 11.569778545964674,
      "title": "76ers vs. Hawks: O/U 226.5",
      "token_id": "60915322854457066579184461631033779924195775999038445152081902173430663398966",
      "trader": "VeryLucky888",
@@ -13187,7 +13239,7 @@
      "wallet": "0xf705fa045201391d9632b7f3cde06a5e24453ca7"
     }
    },
-   "realized_pnl": -654.0915101561893,
+   "realized_pnl": -654.1545878129633,
    "start_cash": 10000.0
   },
   "millionaires_limit": {
@@ -14811,8 +14863,8 @@
    "start_cash": 10000.0
   },
   "millionaires_usgate2c": {
-   "cash": 9355.9252910546,
-   "fees": 29.230566605544656,
+   "cash": 9356.577933151511,
+   "fees": 29.255037467892286,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:100432723473203752519429039306907420028374935529820787147896862991242717528029": {
@@ -15282,13 +15334,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:60915322854457066579184461631033779924195775999038445152081902173430663398966": {
      "category": "Sports",
      "condition_id": "0xd119bc0249cd32c8e4e136126172ddb05140b35e645c8bcf1620198d526ca25b",
-     "cost": 6.360410966766575,
+     "cost": 5.66919148752269,
      "event_slug": "nba-phi-atl-2026-12-04",
-     "fee": 0.22544476671704125,
+     "fee": 0.20094449227524175,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-04 17:46",
      "outcome": "Under",
-     "shares": 12.980430544421582,
+     "shares": 11.569778545964674,
      "title": "76ers vs. Hawks: O/U 226.5",
      "token_id": "60915322854457066579184461631033779924195775999038445152081902173430663398966",
      "trader": "VeryLucky888",
@@ -15840,7 +15892,7 @@
      "wallet": "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029"
     }
    },
-   "realized_pnl": -44.66221812887014,
+   "realized_pnl": -44.725295785644136,
    "start_cash": 10000.0
   },
   "monthly_picks": {
@@ -17102,7 +17154,7 @@
   "consistent:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796371491,
   "consistent:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796411582,
   "consistent:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796411223,
-  "consistent:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796405146,
+  "consistent:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796412110,
   "consistent_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "consistent_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
   "consistent_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796398391,
@@ -17122,16 +17174,16 @@
   "consistent_limit:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796371491,
   "consistent_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796411582,
   "consistent_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796411223,
-  "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796405146,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796412054,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796412054,
-  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796412054,
-  "hrh_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796412054,
+  "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796412110,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796412115,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796412115,
+  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796412115,
+  "hrh_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796412115,
   "millionaires:0x44c1dfe43260c94ed4f1d00de2e1f80fb113ebc1": 1796151890,
-  "millionaires:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796411993,
+  "millionaires:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796412109,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796412097,
+  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796412127,
   "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
@@ -17144,9 +17196,9 @@
   "millionaires:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796411344,
   "millionaires:0xf0318c32136c2db7fec88b84869aee6a1106c80c": 1796151890,
   "millionaires:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
-  "millionaires_limit:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796411993,
+  "millionaires_limit:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796412109,
   "millionaires_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796412097,
+  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796412127,
   "millionaires_limit:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_limit:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_limit:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -17155,21 +17207,21 @@
   "millionaires_limit:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796411363,
   "millionaires_limit:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796411344,
   "millionaires_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
-  "millionaires_usgate1c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796411993,
-  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796412097,
+  "millionaires_usgate1c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796412109,
+  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796412127,
   "millionaires_usgate1c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796400251,
   "millionaires_usgate1c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate1c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796411363,
   "millionaires_usgate1c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796411344,
-  "millionaires_usgate2c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796411993,
-  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796412097,
+  "millionaires_usgate2c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796412109,
+  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796412127,
   "millionaires_usgate2c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796400251,
   "millionaires_usgate2c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate2c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796411363,
   "millionaires_usgate2c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796411344,
-  "millionaires_usgate:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796411993,
+  "millionaires_usgate:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796412109,
   "millionaires_usgate:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796412097,
+  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796412127,
   "millionaires_usgate:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_usgate:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_usgate:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -17181,7 +17233,7 @@
   "monthly_picks:0x23d81ba9371e576015c1e562db09c689f56b0288": 1796155720,
   "monthly_picks:0x6139c42e48cf190e67a0a85d492413b499336b7a": 1796403640,
   "monthly_picks:0x76eca4109d0dfe8649d5e3861dfccac67ae7d630": 1796405708,
-  "monthly_picks:0xd24b95551eb288ff82bb625dcd7f32f62abdef76": 1796411881,
+  "monthly_picks:0xd24b95551eb288ff82bb625dcd7f32f62abdef76": 1796412123,
   "monthly_picks:0xe234959595e01dacd391a9502a6ad0edf4e3304a": 1796411324,
   "monthly_picks:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1796410952,
   "monthly_picks:0xeecca68c6ba447d104fe8945aa143344dd858392": 1796411993,
@@ -17233,7 +17285,7 @@
   "nonsports_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796411223,
   "nonsports_limit:0xe899b5ea69afb161da7a35597b6fe70398860899": 1796394333,
   "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796408457,
-  "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796405146,
+  "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796412110,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796400517,
   "tryout:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
   "tryout:0x028602e5b0909dd7864f884f899ff287a72cf61d": 1796328285,
@@ -17338,5 +17390,5 @@
   "tryout_usgate:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
   "tryout_usgate:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796288379
  },
- "last_run_utc": "2026-12-04 19:21"
+ "last_run_utc": "2026-12-04 19:22"
 }
