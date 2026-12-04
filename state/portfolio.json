@@ -28,28 +28,25 @@
   "clv_tryout_limit": {
    "cash": 9990.0,
    "fees": 0.0,
-   "pending": {
+   "pending": {},
+   "positions": {
     "0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f:765008757523142645291841472974613915448966628816115729402655003989025751040": {
-     "bid": 0.54,
-     "book": "clv_tryout_limit",
-     "budget": 10.0,
      "category": "Sports",
      "condition_id": "0x01b0fac7e32918a18a19b8aa04d1dd6fc2000000000000000000000000000000",
+     "cost": 10.000000000000002,
      "event_slug": "cs2-priv-mouzn-2026-12-04",
-     "market_slug": "cs2-priv-mouzn-2026-12-04-map-handicap-away-1pt5",
+     "fee": 0.0,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-04 14:09",
      "outcome": "PRIVATE",
-     "posted_ts": 1796393159,
-     "time_utc": "2026-12-04 13:51",
+     "shares": 18.51851851851852,
      "title": "Map Handicap: PRIV (-1.5) vs MOUZ NXT (+1.5)",
      "token_id": "765008757523142645291841472974613915448966628816115729402655003989025751040",
-     "trade_ts": 1796392263,
      "trader": "JabJabich",
      "trader_price": 0.54,
-     "tx": "0x5b1d88e887773312a7622882ae8c875aba242d72ffa67f164c0c039525bf88cf",
      "wallet": "0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f"
     }
    },
-   "positions": {},
    "realized_pnl": 0.0,
    "start_cash": 10000.0
   },
@@ -6509,8 +6506,8 @@
    "start_cash": 10000.0
   },
   "millionaires": {
-   "cash": 7991.04675493791,
-   "fees": 155.02020335076867,
+   "cash": 7981.04675493791,
+   "fees": 155.15053235625126,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:108380949395271667396112400854260040211646042417990757342460869578803822347338": {
@@ -7439,6 +7436,22 @@
      "token_id": "50514095924159794241857677416980342738121273066626698526200082212098918141414",
      "trader": "VeryLucky888",
      "trader_price": 0.71,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:51661688542514913916254126549300931707807728229121383758463646892708233744839": {
+     "category": "Sports",
+     "condition_id": "0x2ae093f5261230289a3474fbd3562eacab7b9d672cb736f9c5a4157df030f30f",
+     "cost": 9.8696709945174,
+     "event_slug": "cfb-jaxst-librty-2026-12-04",
+     "fee": 0.13032900548260223,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-04 14:11",
+     "outcome": "Liberty",
+     "shares": 12.184779005577035,
+     "title": "Jacksonville State vs. Liberty",
+     "token_id": "51661688542514913916254126549300931707807728229121383758463646892708233744839",
+     "trader": "VeryLucky888",
+     "trader_price": 0.8,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:53014916711074753337052451894867298252571715272597768248303706646570479116718": {
@@ -8838,7 +8851,7 @@
    "start_cash": 10000.0
   },
   "millionaires_limit": {
-   "cash": 9844.222999141328,
+   "cash": 9834.222999141328,
    "fees": 0.008965811348298065,
    "pending": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:11904766134015398262530955443865308610575505522221891312332088795259534185460": {
@@ -8936,6 +8949,25 @@
      "tx": "0x1b5f426dc8155ee0ba2368a915d9b815a71b44da1dbcd0195db62abe7b30b048",
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:51661688542514913916254126549300931707807728229121383758463646892708233744839": {
+     "bid": 0.8,
+     "book": "millionaires_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0x2ae093f5261230289a3474fbd3562eacab7b9d672cb736f9c5a4157df030f30f",
+     "event_slug": "cfb-jaxst-librty-2026-12-04",
+     "market_slug": "cfb-jaxst-librty-2026-12-04",
+     "outcome": "Liberty",
+     "posted_ts": 1796393490,
+     "time_utc": "2026-12-04 14:11",
+     "title": "Jacksonville State vs. Liberty",
+     "token_id": "51661688542514913916254126549300931707807728229121383758463646892708233744839",
+     "trade_ts": 1796393489,
+     "trader": "VeryLucky888",
+     "trader_price": 0.8,
+     "tx": "0xa9462779ca75d5e8460f921136e9d339f964e536564be373ba459bc45877e124",
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:53014916711074753337052451894867298252571715272597768248303706646570479116718": {
      "bid": 0.55,
      "book": "millionaires_limit",
@@ -8992,25 +9024,6 @@
      "trader_price": 0.49,
      "tx": "0xf90124c0e2fd894c1349bccff88c504650d76874324a82e5fc6b8d7fb8e08057",
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
-    "0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f:765008757523142645291841472974613915448966628816115729402655003989025751040": {
-     "bid": 0.54,
-     "book": "millionaires_limit",
-     "budget": 10.0,
-     "category": "Sports",
-     "condition_id": "0x01b0fac7e32918a18a19b8aa04d1dd6fc2000000000000000000000000000000",
-     "event_slug": "cs2-priv-mouzn-2026-12-04",
-     "market_slug": "cs2-priv-mouzn-2026-12-04-map-handicap-away-1pt5",
-     "outcome": "PRIVATE",
-     "posted_ts": 1796393149,
-     "time_utc": "2026-12-04 13:51",
-     "title": "Map Handicap: PRIV (-1.5) vs MOUZ NXT (+1.5)",
-     "token_id": "765008757523142645291841472974613915448966628816115729402655003989025751040",
-     "trade_ts": 1796392263,
-     "trader": "JabJabich",
-     "trader_price": 0.54,
-     "tx": "0x5b1d88e887773312a7622882ae8c875aba242d72ffa67f164c0c039525bf88cf",
-     "wallet": "0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f"
     },
     "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029:16659792005658343760597839087190483201662356875776600666391989378826147680962": {
      "bid": 0.25,
@@ -9128,6 +9141,22 @@
      "trader": "VeryLucky888",
      "trader_price": 0.79,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f:765008757523142645291841472974613915448966628816115729402655003989025751040": {
+     "category": "Sports",
+     "condition_id": "0x01b0fac7e32918a18a19b8aa04d1dd6fc2000000000000000000000000000000",
+     "cost": 10.000000000000002,
+     "event_slug": "cs2-priv-mouzn-2026-12-04",
+     "fee": 0.0,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-04 14:09",
+     "outcome": "PRIVATE",
+     "shares": 18.51851851851852,
+     "title": "Map Handicap: PRIV (-1.5) vs MOUZ NXT (+1.5)",
+     "token_id": "765008757523142645291841472974613915448966628816115729402655003989025751040",
+     "trader": "JabJabich",
+     "trader_price": 0.54,
+     "wallet": "0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f"
     },
     "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029:87994032961508691013497337580946561671020883933179571822525699481552744958563": {
      "category": "Sports",
@@ -11398,28 +11427,24 @@
   "tryout_limit": {
    "cash": 9959.100778428061,
    "fees": 0.00359884628927411,
-   "pending": {
+   "pending": {},
+   "positions": {
     "0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f:765008757523142645291841472974613915448966628816115729402655003989025751040": {
-     "bid": 0.54,
-     "book": "tryout_limit",
-     "budget": 10.0,
      "category": "Sports",
      "condition_id": "0x01b0fac7e32918a18a19b8aa04d1dd6fc2000000000000000000000000000000",
+     "cost": 10.000000000000002,
      "event_slug": "cs2-priv-mouzn-2026-12-04",
-     "market_slug": "cs2-priv-mouzn-2026-12-04-map-handicap-away-1pt5",
+     "fee": 0.0,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-04 14:09",
      "outcome": "PRIVATE",
-     "posted_ts": 1796393158,
-     "time_utc": "2026-12-04 13:51",
+     "shares": 18.51851851851852,
      "title": "Map Handicap: PRIV (-1.5) vs MOUZ NXT (+1.5)",
      "token_id": "765008757523142645291841472974613915448966628816115729402655003989025751040",
-     "trade_ts": 1796392263,
      "trader": "JabJabich",
      "trader_price": 0.54,
-     "tx": "0x5b1d88e887773312a7622882ae8c875aba242d72ffa67f164c0c039525bf88cf",
      "wallet": "0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f"
-    }
-   },
-   "positions": {
+    },
     "0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a:97947644558187219768063485034639417599914368897701520893380209428671848187367": {
      "category": "Sports",
      "condition_id": "0xcec5af1c47b55701f76d81659ecfb8e10b069b9a6c9ccb128f8dd6dacbceb251",
@@ -11536,7 +11561,7 @@
   "millionaires:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796393255,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796393471,
+  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796393489,
   "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
@@ -11551,7 +11576,7 @@
   "millionaires:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_limit:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796393255,
   "millionaires_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796393471,
+  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796393489,
   "millionaires_limit:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_limit:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_limit:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -11561,20 +11586,20 @@
   "millionaires_limit:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796390987,
   "millionaires_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_usgate1c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796393255,
-  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796393471,
+  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796393489,
   "millionaires_usgate1c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796393120,
   "millionaires_usgate1c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate1c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796393363,
   "millionaires_usgate1c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796390987,
   "millionaires_usgate2c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796393255,
-  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796393471,
+  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796393489,
   "millionaires_usgate2c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796393120,
   "millionaires_usgate2c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate2c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796393363,
   "millionaires_usgate2c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796390987,
   "millionaires_usgate:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796393255,
   "millionaires_usgate:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796393471,
+  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796393489,
   "millionaires_usgate:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_usgate:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_usgate:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -11637,7 +11662,7 @@
   "nonsports_limit:0xe5b70fd855af9258d9463992e4f1ed7987905ee3": 1796359960,
   "nonsports_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796392143,
   "nonsports_limit:0xe899b5ea69afb161da7a35597b6fe70398860899": 1796303810,
-  "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796393420,
+  "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796393474,
   "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796360395,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796337331,
   "tryout:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
