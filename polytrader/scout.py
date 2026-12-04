@@ -420,6 +420,30 @@ def live_results(book):
     return res
 
 
+# Dec 4 (user chose "make the re-pick stickier"): a trader already in a pool stays unless their longer record
+# breaks. Backtest (status_backtest.py): dropping on short slumps cost money; never-drop earned the most.
+STICKY_DAYS = 120
+
+
+def keep_sticky(old_pool, pool, now, log=print):
+    """Keep last week's traders who missed this week's cut if their 120-day US-listed record still holds
+    (passes stage 1 and has a positive real-price copy return). Adds them to `pool` in place."""
+    gone = {w: v for w, v in old_pool.items() if w not in pool}
+    if not gone: return
+    since = now - STICKY_DAYS * 86400
+    with ThreadPoolExecutor(8) as ex:
+        ents = [e for es in ex.map(lambda w: entries_for(w, since), list(gone)) for e in es]
+    mk = markets(sorted({e["condition_id"] for e in ents}))
+    st = score(ents, mk, now, lookback=STICKY_DAYS, return_all=True, log=lambda *a: None)
+    for w, v in gone.items():
+        x = st.get(w)
+        if x and x["ret"] > 0:
+            pool[w] = {**v, **{f"long_{k}": x[k] for k in ("copies", "ret", "clv_c")}, "admitted_by": f"kept ({STICKY_DAYS}-day record holds)"}
+            log(f"  kept {v['name']}: {STICKY_DAYS}-day copies {x['copies']}, return {x['ret']:+.1%}")
+        else:
+            log(f"  dropped {v['name']}: {STICKY_DAYS}-day record " + (f"return {x['ret']:+.1%}" if x else "no longer passes"))
+
+
 def main():
     now = time.time()
     log = lambda *a: print(*a, flush=True)
@@ -441,6 +465,7 @@ def main():
     old = json.load(open(path)) if os.path.exists(path) else {}
     pool = {w: {"name": names[w], "boards": boards[w], **st, "first_scouted": old.get("pool", {}).get(w, {}).get("first_scouted", dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"))}
             for w, st in passed.items()}
+    keep_sticky(old.get("pool", {}), pool, now, log)
     promoted = dict(old.get("promoted", {}))
     dropped = dict(old.get("dropped", {}))
     live = live_results("tryout")
@@ -450,9 +475,7 @@ def main():
         roi = r["pnl"] / r["cost"]
         if r["settled"] >= PROMOTE_MIN_SETTLED and roi >= PROMOTE_MIN_ROI and w not in promoted:
             promoted[w] = {"name": info["name"], "live_roi": round(roi, 4), "settled": r["settled"], "date": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")}
-        if r["settled"] >= DROP_MIN_SETTLED and roi <= DROP_MAX_ROI:
-            dropped[w] = {"name": info["name"], "live_roi": round(roi, 4), "settled": r["settled"], "date": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")}
-            pool.pop(w, None); promoted.pop(w, None)
+        # live ROI drop (20 settled at -10%) retired Dec 4: in the backtest it was the costliest rule
     for w in dropped: pool.pop(w, None)
     out = {"updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"), "lookback_days": LOOKBACK_DAYS,
            "pool": pool, "promoted": promoted, "dropped": dropped}
@@ -487,6 +510,7 @@ def main_clv():
     today = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
     pool = {w: {"name": cands[w]["name"], "boards": cands[w]["boards"], **st,
                 "first_scouted": old.get("pool", {}).get(w, {}).get("first_scouted", today)} for w, st in passed.items()}
+    keep_sticky(old.get("pool", {}), pool, now, log)
     out = {"updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"), "rule": f"CLV > {CLV_MIN_C}c on {CLV_MIN_N}+ pre-game entries, positive real copy return",
            "lookback_days": LOOKBACK_DAYS, "pool": pool, "live": live_results("clv_tryout")}
     with open(path, "w") as f: json.dump(out, f, indent=1)
@@ -515,6 +539,7 @@ def main_millionaires():
     old = json.load(open(path)) if os.path.exists(path) else {}
     today = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
     pool = {w: {"name": cands[w]["name"], **st, "first_scouted": old.get("pool", {}).get(w, {}).get("first_scouted", today)} for w, st in passed.items()}
+    keep_sticky(old.get("pool", {}), pool, now, log)
     out = {"updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"),
            "rule": f"all-time $1M+, {M_MIN_COPIES}+ US-listed copies in {LOOKBACK_DAYS}d, real copy return > {M_MIN_RET:.0%}, CLV >= 0",
            "pool": pool, "previous": {w: v["name"] for w, v in old.get("pool", {}).items() if w not in pool},
