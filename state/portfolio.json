@@ -642,8 +642,8 @@
    "start_cash": 10000.0
   },
   "homerunhazard": {
-   "cash": 5906.925843936572,
-   "fees": 534.0816430456288,
+   "cash": 5896.925843936572,
+   "fees": 534.4174729562352,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:10020253787103742737112498885790292088536941979548671584466593823782146141029": {
@@ -3540,6 +3540,22 @@
      "token_id": "52467719870904983291221930257887544762701243988499418898307905740132040412375",
      "trader": "HomeRunHazard",
      "trader_price": 0.5,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:53200966794891649869676034962461750234682214566912985033538275899308619262068": {
+     "category": "Sports",
+     "condition_id": "0x0b64defaace9c5dfdac4ba0dea4c31512d4cea64fc6e0f7a47e96a8fb65fb80f",
+     "cost": 9.664170089393574,
+     "event_slug": "cbb-rider-cans-2026-12-04",
+     "fee": 0.3358299106064267,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-04 23:29",
+     "outcome": "Over",
+     "shares": 19.328340178787148,
+     "title": "Rider Broncs vs. Canisius Golden Griffins: O/U 140.5",
+     "token_id": "53200966794891649869676034962461750234682214566912985033538275899308619262068",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.4900000784615264,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:53249959040194782475871477710493233545593910073917254806235788544638084944805": {
@@ -12822,8 +12838,8 @@
    "start_cash": 10000.0
   },
   "millionaires": {
-   "cash": 7380.227054591239,
-   "fees": 197.25536594914075,
+   "cash": 7370.227054591239,
+   "fees": 197.58470046229527,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:108380949395271667396112400854260040211646042417990757342460869578803822347338": {
@@ -13400,6 +13416,22 @@
      "token_id": "103917247981665637142988795206853042678004419194888277437050610763490667281503",
      "trader": "VeryLucky888",
      "trader_price": 0.45,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:10634922769390331728560518777517009843981889943287488876853141053536555727548": {
+     "category": "Sports",
+     "condition_id": "0x0b64defaace9c5dfdac4ba0dea4c31512d4cea64fc6e0f7a47e96a8fb65fb80f",
+     "cost": 9.670665486845477,
+     "event_slug": "cbb-rider-cans-2026-12-04",
+     "fee": 0.3293345131545228,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-04 23:29",
+     "outcome": "Under",
+     "shares": 18.962089189893092,
+     "title": "Rider Broncs vs. Canisius Golden Griffins: O/U 140.5",
+     "token_id": "10634922769390331728560518777517009843981889943287488876853141053536555727548",
+     "trader": "VeryLucky888",
+     "trader_price": 0.5,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:10641796390458013142865387233311436766882604874033084547578491886574094595510": {
@@ -16207,9 +16239,47 @@
    "start_cash": 10000.0
   },
   "millionaires_limit": {
-   "cash": 9672.018934358908,
+   "cash": 9652.018934358908,
    "fees": 0.8114219706045208,
    "pending": {
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:10634922769390331728560518777517009843981889943287488876853141053536555727548": {
+     "bid": 0.5,
+     "book": "millionaires_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0x0b64defaace9c5dfdac4ba0dea4c31512d4cea64fc6e0f7a47e96a8fb65fb80f",
+     "event_slug": "cbb-rider-cans-2026-12-04",
+     "market_slug": "cbb-rider-cans-2026-12-04-total-140pt5",
+     "outcome": "Under",
+     "posted_ts": 1796426991,
+     "time_utc": "2026-12-04 23:29",
+     "title": "Rider Broncs vs. Canisius Golden Griffins: O/U 140.5",
+     "token_id": "10634922769390331728560518777517009843981889943287488876853141053536555727548",
+     "trade_ts": 1796426991,
+     "trader": "VeryLucky888",
+     "trader_price": 0.5,
+     "tx": "0xc93cf7b39436bedf928897457f2056d6f2041d1d3b842b234050cc616cd6592a",
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:40259118064143261880452533812119729233290188837407479040247329099124285908632": {
+     "bid": 0.38,
+     "book": "millionaires_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0x942445917bf7a1090eed85db1a748cd1468b9f0cc4b28bb2af3779059423e16a",
+     "event_slug": "cfb-loutch-gas-2026-12-04",
+     "market_slug": "cfb-loutch-gas-2026-12-04",
+     "outcome": "Louisiana Tech",
+     "posted_ts": 1796426999,
+     "time_utc": "2026-12-04 23:29",
+     "title": "Louisiana Tech vs. Georgia Southern",
+     "token_id": "40259118064143261880452533812119729233290188837407479040247329099124285908632",
+     "trade_ts": 1796426998,
+     "trader": "VeryLucky888",
+     "trader_price": 0.38,
+     "tx": "0xd531a243ec502cabca61a9a713021b5b88ee679be11747815d78eb57ce9ba187",
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:44826049557980522585698421025560843390734772172976001386867831394587851551405": {
      "bid": 0.4700001536999554,
      "book": "millionaires_limit",
@@ -16859,8 +16929,8 @@
    "start_cash": 10000.0
   },
   "millionaires_usgate": {
-   "cash": 9837.348177771719,
-   "fees": 12.46185397651858,
+   "cash": 9827.348177771719,
+   "fees": 12.804170565038492,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:100689942680746154302475773008581824288966532002013033670318599134393340534137": {
@@ -16891,6 +16961,22 @@
      "shares": 5.609011093205281,
      "title": "Grambling State Tigers vs. Tennessee State Tigers: O/U 154.5",
      "token_id": "10333453254981881549037558020694411743420656878602152892514985595924612897244",
+     "trader": "VeryLucky888",
+     "trader_price": 0.5,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:10634922769390331728560518777517009843981889943287488876853141053536555727548": {
+     "category": "Sports",
+     "condition_id": "0x0b64defaace9c5dfdac4ba0dea4c31512d4cea64fc6e0f7a47e96a8fb65fb80f",
+     "cost": 9.65768341148009,
+     "event_slug": "cbb-rider-cans-2026-12-04",
+     "fee": 0.3423165885199118,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-04 23:29",
+     "outcome": "Under",
+     "shares": 19.709557982612427,
+     "title": "Rider Broncs vs. Canisius Golden Griffins: O/U 140.5",
+     "token_id": "10634922769390331728560518777517009843981889943287488876853141053536555727548",
      "trader": "VeryLucky888",
      "trader_price": 0.5,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -17204,8 +17290,8 @@
    "start_cash": 10000.0
   },
   "millionaires_usgate1c": {
-   "cash": 9397.31805424016,
-   "fees": 29.604004342457653,
+   "cash": 9387.31805424016,
+   "fees": 29.946320930977564,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:100432723473203752519429039306907420028374935529820787147896862991242717528029": {
@@ -17252,6 +17338,22 @@
      "shares": 5.609011093205281,
      "title": "Grambling State Tigers vs. Tennessee State Tigers: O/U 154.5",
      "token_id": "10333453254981881549037558020694411743420656878602152892514985595924612897244",
+     "trader": "VeryLucky888",
+     "trader_price": 0.5,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:10634922769390331728560518777517009843981889943287488876853141053536555727548": {
+     "category": "Sports",
+     "condition_id": "0x0b64defaace9c5dfdac4ba0dea4c31512d4cea64fc6e0f7a47e96a8fb65fb80f",
+     "cost": 9.65768341148009,
+     "event_slug": "cbb-rider-cans-2026-12-04",
+     "fee": 0.3423165885199118,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-04 23:29",
+     "outcome": "Under",
+     "shares": 19.709557982612427,
+     "title": "Rider Broncs vs. Canisius Golden Griffins: O/U 140.5",
+     "token_id": "10634922769390331728560518777517009843981889943287488876853141053536555727548",
      "trader": "VeryLucky888",
      "trader_price": 0.5,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -18221,8 +18323,8 @@
    "start_cash": 10000.0
   },
   "millionaires_usgate2c": {
-   "cash": 9260.758238436689,
-   "fees": 36.98487010026087,
+   "cash": 9250.758238436689,
+   "fees": 37.327186688780785,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:100432723473203752519429039306907420028374935529820787147896862991242717528029": {
@@ -18285,6 +18387,22 @@
      "shares": 5.609011093205281,
      "title": "Grambling State Tigers vs. Tennessee State Tigers: O/U 154.5",
      "token_id": "10333453254981881549037558020694411743420656878602152892514985595924612897244",
+     "trader": "VeryLucky888",
+     "trader_price": 0.5,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:10634922769390331728560518777517009843981889943287488876853141053536555727548": {
+     "category": "Sports",
+     "condition_id": "0x0b64defaace9c5dfdac4ba0dea4c31512d4cea64fc6e0f7a47e96a8fb65fb80f",
+     "cost": 9.65768341148009,
+     "event_slug": "cbb-rider-cans-2026-12-04",
+     "fee": 0.3423165885199118,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-04 23:29",
+     "outcome": "Under",
+     "shares": 19.709557982612427,
+     "title": "Rider Broncs vs. Canisius Golden Griffins: O/U 140.5",
+     "token_id": "10634922769390331728560518777517009843981889943287488876853141053536555727548",
      "trader": "VeryLucky888",
      "trader_price": 0.5,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -20757,15 +20875,15 @@
   "consistent_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796411582,
   "consistent_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796425309,
   "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796426982,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796426905,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796426905,
-  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796426905,
-  "hrh_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796426905,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796427001,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796427001,
+  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796427001,
+  "hrh_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796427001,
   "millionaires:0x44c1dfe43260c94ed4f1d00de2e1f80fb113ebc1": 1796151890,
   "millionaires:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796413711,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796426982,
+  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796427006,
   "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
@@ -20780,7 +20898,7 @@
   "millionaires:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_limit:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796413711,
   "millionaires_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796426982,
+  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796427006,
   "millionaires_limit:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_limit:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_limit:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -20790,20 +20908,20 @@
   "millionaires_limit:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796412877,
   "millionaires_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_usgate1c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796413711,
-  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796426982,
+  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796427006,
   "millionaires_usgate1c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796400251,
   "millionaires_usgate1c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate1c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796426907,
   "millionaires_usgate1c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796412877,
   "millionaires_usgate2c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796413711,
-  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796426982,
+  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796427006,
   "millionaires_usgate2c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796400251,
   "millionaires_usgate2c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate2c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796426907,
   "millionaires_usgate2c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796412877,
   "millionaires_usgate:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796413711,
   "millionaires_usgate:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796426982,
+  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796427006,
   "millionaires_usgate:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_usgate:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_usgate:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -20972,5 +21090,5 @@
   "tryout_usgate:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
   "tryout_usgate:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796288379
  },
- "last_run_utc": "2026-12-04 23:29"
+ "last_run_utc": "2026-12-04 23:30"
 }
