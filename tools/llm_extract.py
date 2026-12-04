@@ -16,7 +16,7 @@ picks: bets the hosts say they are making or recommending. Each: {"segment": one
 "line": number or null (spread from that team's side, e.g. -3.5 or 6.5); "who": "Chad" | "Simon" | "both" | null;
 "quote": short exact words}.
 trends: betting stats or trends cited (records against the spread, situational angles). Each: {"team": team or null,
-"trend": the stat in plain words, e.g. "Eagles 1-11 ATS in second halves of last 12 games", "quote": short exact words}.
+"trend": the stat in plain words, "quote": short exact words}. Only include stats actually spoken in this part.
 If nothing, return empty lists. Transcript part:
 """
 
@@ -33,10 +33,11 @@ def main():
     for i, part in chunks(body):
         text = "\n".join(re.sub(r"^\[\s*", "[", l) for l in part)
         t = time.time()
-        r = requests.post("http://localhost:11434/api/generate", timeout=1800, json={
+        req = {
             "model": MODEL, "prompt": PROMPT + text, "format": "json", "stream": False,
-            "options": {"temperature": 0, "num_ctx": 8192}})
+            "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 1200}}
         try:
+            r = requests.post("http://localhost:11434/api/generate", timeout=900, json=req)
             d = json.loads(r.json().get("response") or "{}")
         except Exception:
             d = {}
