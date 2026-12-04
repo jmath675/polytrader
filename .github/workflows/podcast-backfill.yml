@@ -15,7 +15,7 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install requests
       - id: l
-        run: echo "dates=$(python tools/podcast.py --list-since ${{ github.event.inputs.since }})" >> "$GITHUB_OUTPUT"
+        run: echo "dates=$(python tools/podcast.py --list-since ${{ github.event.inputs.since }} | tail -1)" >> "$GITHUB_OUTPUT"
   transcribe:
     needs: list
     runs-on: ubuntu-latest
