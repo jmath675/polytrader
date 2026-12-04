@@ -1,12 +1,12 @@
 {
- "updated_utc": "2026-12-03 21:29",
+ "updated_utc": "2026-12-04 01:52",
  "rule": "CLV > 2.0c on 10+ pre-game entries, positive real copy return",
  "lookback_days": 60,
  "pool": {
   "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": {
    "name": "betabot",
    "boards": [
-    "us_markets"
+    "week"
    ],
    "copies": 308,
    "fill": 0.69,
@@ -16,27 +16,9 @@
    "ret_per_30d": 3.3869,
    "exp_profit_per_day_at_10": 4.52,
    "flat_ret": 0.1069,
-   "clv_c": 8.92,
-   "clv_n": 449,
-   "admitted_by": "closing line",
-   "first_scouted": "2026-12-03"
-  },
-  "0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": {
-   "name": "JabJabich",
-   "boards": [
-    "month",
-    "week"
-   ],
-   "copies": 33,
-   "fill": 0.82,
-   "ret": 0.4797,
-   "t": 2.2,
-   "per_day": 0.55,
-   "ret_per_30d": 12.2987,
-   "exp_profit_per_day_at_10": 2.64,
-   "flat_ret": 0.3522,
-   "clv_c": 8.74,
-   "clv_n": 40,
+   "skip_slices": [],
+   "clv_c": 2.23,
+   "clv_n": 358,
    "admitted_by": "closing line",
    "first_scouted": "2026-12-03"
   },
@@ -53,6 +35,7 @@
    "ret_per_30d": 3.1518,
    "exp_profit_per_day_at_10": 1.37,
    "flat_ret": 0.1031,
+   "skip_slices": [],
    "clv_c": 2.58,
    "clv_n": 64,
    "admitted_by": "closing line",
@@ -71,6 +54,7 @@
    "ret_per_30d": 22.7083,
    "exp_profit_per_day_at_10": 0.82,
    "flat_ret": 0.2363,
+   "skip_slices": [],
    "clv_c": 2.09,
    "clv_n": 27,
    "admitted_by": "closing line",
@@ -90,11 +74,23 @@
    "ret_per_30d": 3.138,
    "exp_profit_per_day_at_10": 0.77,
    "flat_ret": 0.1002,
-   "clv_c": 10.04,
-   "clv_n": 26,
+   "skip_slices": [],
+   "clv_c": 4.59,
+   "clv_n": 23,
    "admitted_by": "closing line",
    "first_scouted": "2026-12-03"
   }
  },
- "live": {}
+ "live": {
+  "JabJabich": {
+   "cost": 9.78,
+   "pnl": 0.0,
+   "settled": 0
+  },
+  "SimpleTony": {
+   "cost": 0.0,
+   "pnl": 0.0,
+   "settled": 0
+  }
+ }
 }
