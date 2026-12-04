@@ -284,28 +284,24 @@
   "consistent_limit": {
    "cash": 9743.504963934654,
    "fees": 14.555651361250977,
-   "pending": {
+   "pending": {},
+   "positions": {
     "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:489284513457293368665264491590782623299006586292585804795625737049344049153": {
-     "bid": 0.4030279018,
-     "book": "consistent_limit",
-     "budget": 100.0,
      "category": "Sports",
      "condition_id": "0x0114ecdb447c1f33bfec13e88ec99e785d000000000000000000000000000000",
+     "cost": 100.0,
      "event_slug": "cs2-g2-lgc-2026-12-04",
-     "market_slug": "cs2-g2-lgc-2026-12-04-game2",
+     "fee": 0.0,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-04 05:11",
      "outcome": "Legacy",
-     "posted_ts": 1796361103,
-     "time_utc": "2026-12-04 05:11",
+     "shares": 248.12177904651466,
      "title": "Counter-Strike: G2 vs Legacy - Map 2 Winner",
      "token_id": "489284513457293368665264491590782623299006586292585804795625737049344049153",
-     "trade_ts": 1796361088,
      "trader": "fantasy7788",
      "trader_price": 0.4030279018,
-     "tx": "0xe4c84fb186e4b077f81f3b2fd9acea40b9044f336f66be10f7454a665af9b884",
      "wallet": "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e"
-    }
-   },
-   "positions": {
+    },
     "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:812730504302943769953408459695485259458019736288865921761607095678020878337": {
      "category": "Sports",
      "condition_id": "0x01cbfd39daa774f1ee3e426dffb57a91c0000000000000000000000000000000",
@@ -12212,7 +12208,7 @@
    "start_cash": 10000.0
   },
   "millionaires_limit": {
-   "cash": 9897.019999999999,
+   "cash": 9911.836999999998,
    "fees": 0.0,
    "pending": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:43050908536899202779278588663617946022394738595758452804214069211053536633526": {
@@ -12232,44 +12228,6 @@
      "trader": "VeryLucky888",
      "trader_price": 0.65,
      "tx": "0x7deef37b66432a4ab41106007df3802e32e6b5a80b766293696fa0063370f9b3",
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:50514095924159794241857677416980342738121273066626698526200082212098918141414": {
-     "bid": 0.71,
-     "book": "millionaires_limit",
-     "budget": 10.0,
-     "category": "Sports",
-     "condition_id": "0x9af6f5fe109b62382866f6c9d8b05e24d7da6d3a189e1eef79218fe0f0793e0b",
-     "event_slug": "nfl-sf-nyg-2026-12-06",
-     "market_slug": "nfl-sf-nyg-2026-12-06",
-     "outcome": "49ers",
-     "posted_ts": 1796359774,
-     "time_utc": "2026-12-04 04:49",
-     "title": "49ers vs. Giants",
-     "token_id": "50514095924159794241857677416980342738121273066626698526200082212098918141414",
-     "trade_ts": 1796359773,
-     "trader": "VeryLucky888",
-     "trader_price": 0.71,
-     "tx": "0x9c73c7b3f570dd9f539b1cd9b350fbd9f10444467cbfa53d5dc9bc3bdb6713a8",
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:64806316000966191789363939753956155277530269344376555155614646944642407599150": {
-     "bid": 0.490000022439999,
-     "book": "millionaires_limit",
-     "budget": 10.0,
-     "category": "Sports",
-     "condition_id": "0x141a670526f3f5af69bdb5cb290bcb02dbc1d82cba19ed2ac4ae591ca2cc77aa",
-     "event_slug": "lal-ala-esp-2026-12-04",
-     "market_slug": "lal-ala-esp-2026-12-04-ala",
-     "outcome": "No",
-     "posted_ts": 1796359634,
-     "time_utc": "2026-12-04 04:47",
-     "title": "Will Deportivo Alav\u00e9s win on 2026-12-04?",
-     "token_id": "64806316000966191789363939753956155277530269344376555155614646944642407599150",
-     "trade_ts": 1796359633,
-     "trader": "VeryLucky888",
-     "trader_price": 0.490000022439999,
-     "tx": "0xdcc46f99fe656f27ffcf9764545ca850424c1f0d8371172fd3202eeaa0df4148",
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:67251793795312092351803149648532355531565121952531964386298128025109655806605": {
@@ -12364,6 +12322,22 @@
      "token_id": "46656579852530474239444030320000154213458398622282572753471609871549223578073",
      "trader": "VeryLucky888",
      "trader_price": 0.54,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:50514095924159794241857677416980342738121273066626698526200082212098918141414": {
+     "category": "Sports",
+     "condition_id": "0x9af6f5fe109b62382866f6c9d8b05e24d7da6d3a189e1eef79218fe0f0793e0b",
+     "cost": 5.183,
+     "event_slug": "nfl-sf-nyg-2026-12-06",
+     "fee": 0.0,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-04 05:14",
+     "outcome": "49ers",
+     "shares": 7.3,
+     "title": "49ers vs. Giants",
+     "token_id": "50514095924159794241857677416980342738121273066626698526200082212098918141414",
+     "trader": "VeryLucky888",
+     "trader_price": 0.71,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:63998817269740519990429004661335646884203940659228172630273093732664319348431": {
@@ -14069,7 +14043,7 @@
   "monthly_picks:0x76eca4109d0dfe8649d5e3861dfccac67ae7d630": 1796348442,
   "monthly_picks:0xd24b95551eb288ff82bb625dcd7f32f62abdef76": 1796155720,
   "monthly_picks:0xe234959595e01dacd391a9502a6ad0edf4e3304a": 1796340184,
-  "monthly_picks:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1796361373,
+  "monthly_picks:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1796361403,
   "monthly_picks:0xeecca68c6ba447d104fe8945aa143344dd858392": 1796351902,
   "nonsports_limit:0x000d257d2dc7616feaef4ae0f14600fdf50a758e": 1796333301,
   "nonsports_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
@@ -14079,7 +14053,7 @@
   "nonsports_limit:0x0b0e1eb890038cc0f98d26d34842bbe4d1434826": 1796325422,
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796099016,
   "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796241925,
-  "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796361303,
+  "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796361426,
   "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796361034,
   "nonsports_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "nonsports_limit:0x2a97e8680fbed0ffcb4661cac73b066dd3e12ffb": 1796317337,
@@ -14150,7 +14124,7 @@
   "tryout:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796361270,
   "tryout:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796338702,
   "tryout:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1796360968,
-  "tryout:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1796361373,
+  "tryout:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1796361403,
   "tryout:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1796330545,
   "tryout:0xf1f9a438f2697381b4ac8eb283d6f4dd772d1245": 1796256102,
   "tryout:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
@@ -14184,7 +14158,7 @@
   "tryout_limit:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796361270,
   "tryout_limit:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796338702,
   "tryout_limit:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1796360968,
-  "tryout_limit:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1796361373,
+  "tryout_limit:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1796361403,
   "tryout_limit:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1796330545,
   "tryout_limit:0xf1f9a438f2697381b4ac8eb283d6f4dd772d1245": 1796288379,
   "tryout_limit:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
@@ -14218,11 +14192,11 @@
   "tryout_usgate:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796361270,
   "tryout_usgate:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796338702,
   "tryout_usgate:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1796360968,
-  "tryout_usgate:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1796361373,
+  "tryout_usgate:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1796361403,
   "tryout_usgate:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1796330545,
   "tryout_usgate:0xf1f9a438f2697381b4ac8eb283d6f4dd772d1245": 1796288379,
   "tryout_usgate:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
   "tryout_usgate:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796288379
  },
- "last_run_utc": "2026-12-04 05:16"
+ "last_run_utc": "2026-12-04 05:17"
 }
