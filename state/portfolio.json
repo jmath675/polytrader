@@ -1,8 +1,8 @@
 {
  "books": {
   "clv_tryout": {
-   "cash": 9930.0,
-   "fees": 2.763331923784981,
+   "cash": 9920.0,
+   "fees": 3.1056485123048927,
    "pending": {},
    "positions": {
     "0x52b7fc8a97df5f18974c06a83909f60c81010aa1:452473853771222634539045862306601572018834719889543901429975160573749362689": {
@@ -52,15 +52,51 @@
      "trader": "betabot",
      "trader_price": 0.5254309372,
      "wallet": "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f"
+    },
+    "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f:90838943376815667380621336717692599363679827439027284592546855257245573199869": {
+     "category": "Sports",
+     "condition_id": "0x5d5e333d0ecd9ece236a17bb6d82a08bbbcec84035fd85b0c9e86d2c11ba590d",
+     "cost": 9.65768341148009,
+     "event_slug": "nhl-fla-mon-2026-12-05",
+     "fee": 0.34231658851991176,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-05 17:47",
+     "outcome": "Under",
+     "shares": 19.709557982612427,
+     "title": "Panthers vs. Canadiens: O/U 5.5",
+     "token_id": "90838943376815667380621336717692599363679827439027284592546855257245573199869",
+     "trader": "betabot",
+     "trader_price": 0.47,
+     "wallet": "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f"
     }
    },
    "realized_pnl": -40.0,
    "start_cash": 10000.0
   },
   "clv_tryout_limit": {
-   "cash": 9966.07999934671,
+   "cash": 9956.07999934671,
    "fees": 0.0,
-   "pending": {},
+   "pending": {
+    "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f:90838943376815667380621336717692599363679827439027284592546855257245573199869": {
+     "bid": 0.47,
+     "book": "clv_tryout_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0x5d5e333d0ecd9ece236a17bb6d82a08bbbcec84035fd85b0c9e86d2c11ba590d",
+     "event_slug": "nhl-fla-mon-2026-12-05",
+     "market_slug": "nhl-fla-mon-2026-12-05-total-5pt5",
+     "outcome": "Under",
+     "posted_ts": 1796492855,
+     "time_utc": "2026-12-05 17:47",
+     "title": "Panthers vs. Canadiens: O/U 5.5",
+     "token_id": "90838943376815667380621336717692599363679827439027284592546855257245573199869",
+     "trade_ts": 1796492828,
+     "trader": "betabot",
+     "trader_price": 0.47,
+     "tx": "0x30a7ceec1d9f22cc2054a3689e7f5e4018a0386ba2b860234ed75141dc5021fe",
+     "wallet": "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f"
+    }
+   },
    "positions": {
     "0x52b7fc8a97df5f18974c06a83909f60c81010aa1:452473853771222634539045862306601572018834719889543901429975160573749362689": {
      "category": "Sports",
@@ -99,8 +135,8 @@
    "start_cash": 10000.0
   },
   "clv_usgate": {
-   "cash": 9990.0,
-   "fees": 0.4322242686631425,
+   "cash": 9980.0,
+   "fees": 0.7874881245322056,
    "pending": {},
    "positions": {
     "0x52b7fc8a97df5f18974c06a83909f60c81010aa1:781226355263522039476698646430772983043779681790289481218054532766925586433": {
@@ -118,14 +154,30 @@
      "trader": "SimpleTony",
      "trader_price": 0.35,
      "wallet": "0x52b7fc8a97df5f18974c06a83909f60c81010aa1"
+    },
+    "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f:90838943376815667380621336717692599363679827439027284592546855257245573199869": {
+     "category": "Sports",
+     "condition_id": "0x5d5e333d0ecd9ece236a17bb6d82a08bbbcec84035fd85b0c9e86d2c11ba590d",
+     "cost": 9.644736144130936,
+     "event_slug": "nhl-fla-mon-2026-12-05",
+     "fee": 0.3552638558690631,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-05 17:47",
+     "outcome": "Under",
+     "shares": 20.52071520027859,
+     "title": "Panthers vs. Canadiens: O/U 5.5",
+     "token_id": "90838943376815667380621336717692599363679827439027284592546855257245573199869",
+     "trader": "betabot",
+     "trader_price": 0.47,
+     "wallet": "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f"
     }
    },
    "realized_pnl": 0.0,
    "start_cash": 10000.0
   },
   "clv_usgate2c": {
-   "cash": 9940.0,
-   "fees": 2.5262009302593578,
+   "cash": 9930.0,
+   "fees": 2.881464786128421,
    "pending": {},
    "positions": {
     "0x52b7fc8a97df5f18974c06a83909f60c81010aa1:452473853771222634539045862306601572018834719889543901429975160573749362689": {
@@ -174,6 +226,22 @@
      "token_id": "8971767092178263212091282907090030036368286649932550426547780300562042240706",
      "trader": "betabot",
      "trader_price": 0.5254309372,
+     "wallet": "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f"
+    },
+    "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f:90838943376815667380621336717692599363679827439027284592546855257245573199869": {
+     "category": "Sports",
+     "condition_id": "0x5d5e333d0ecd9ece236a17bb6d82a08bbbcec84035fd85b0c9e86d2c11ba590d",
+     "cost": 9.644736144130936,
+     "event_slug": "nhl-fla-mon-2026-12-05",
+     "fee": 0.3552638558690631,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-05 17:47",
+     "outcome": "Under",
+     "shares": 20.52071520027859,
+     "title": "Panthers vs. Canadiens: O/U 5.5",
+     "token_id": "90838943376815667380621336717692599363679827439027284592546855257245573199869",
+     "trader": "betabot",
+     "trader_price": 0.47,
      "wallet": "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f"
     }
    },
@@ -24503,8 +24571,8 @@
    "start_cash": 10000.0
   },
   "millionaires": {
-   "cash": 6749.19465422296,
-   "fees": 297.0388324069295,
+   "cash": 6758.290881435722,
+   "fees": 298.070349368488,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:11675313163332615865032285999788562637848575344311065933757602191521825976494": {
@@ -25305,6 +25373,22 @@
      "token_id": "113526476148142695428912000191985936737965617070002501772049010471473418242294",
      "trader": "VeryLucky888",
      "trader_price": 0.48,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:115178213781262434558022320422299370408414693687135154814921372570378652985113": {
+     "category": "Sports",
+     "condition_id": "0x28473a6f761848875000ab505fa9286b660ae1f5348ee487eed194882faa1eb9",
+     "cost": 9.60610179586073,
+     "event_slug": "nhl-fla-mon-2026-12-05",
+     "fee": 0.3938982041392693,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-05 17:47",
+     "outcome": "Over",
+     "shares": 23.429516575270075,
+     "title": "Panthers vs. Canadiens: O/U 6.5",
+     "token_id": "115178213781262434558022320422299370408414693687135154814921372570378652985113",
+     "trader": "VeryLucky888",
+     "trader_price": 0.4,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:115486251582615437373766120925428016626336970000595939508562293786507029792003": {
@@ -27291,22 +27375,6 @@
      "trader_price": 0.5,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:78750337189400326534463567850120233377149225465174069149496609594888321684577": {
-     "category": "Sports",
-     "condition_id": "0x28473a6f761848875000ab505fa9286b660ae1f5348ee487eed194882faa1eb9",
-     "cost": 9.71637889991158,
-     "event_slug": "nhl-fla-mon-2026-12-05",
-     "fee": 0.28362110008841906,
-     "fee_rate": 0.0695,
-     "opened_utc": "2026-12-05 17:39",
-     "outcome": "Under",
-     "shares": 16.75237741364066,
-     "title": "Panthers vs. Canadiens: O/U 6.5",
-     "token_id": "78750337189400326534463567850120233377149225465174069149496609594888321684577",
-     "trader": "VeryLucky888",
-     "trader_price": 0.57,
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:8028137287889798474457727708898933645367703671321454825266990929151602472788": {
      "category": "Sports",
      "condition_id": "0xba538635f23b467e8471b2b77e501dbed3da9389caff206c877a65cf04df114f",
@@ -27689,22 +27757,6 @@
      "token_id": "90834291885766620505894529678908892658899089877627606750244887276208508475294",
      "trader": "VeryLucky888",
      "trader_price": 0.53,
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:90838943376815667380621336717692599363679827439027284592546855257245573199869": {
-     "category": "Sports",
-     "condition_id": "0x5d5e333d0ecd9ece236a17bb6d82a08bbbcec84035fd85b0c9e86d2c11ba590d",
-     "cost": 9.644736144130936,
-     "event_slug": "nhl-fla-mon-2026-12-05",
-     "fee": 0.3552638558690631,
-     "fee_rate": 0.0695,
-     "opened_utc": "2026-12-05 17:40",
-     "outcome": "Under",
-     "shares": 20.52071520027859,
-     "title": "Panthers vs. Canadiens: O/U 5.5",
-     "token_id": "90838943376815667380621336717692599363679827439027284592546855257245573199869",
-     "trader": "VeryLucky888",
-     "trader_price": 0.46,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:90991873046912064502321229692221799074456600129736523949893280535661667581444": {
@@ -29004,11 +29056,11 @@
      "wallet": "0xf705fa045201391d9632b7f3cde06a5e24453ca7"
     }
    },
-   "realized_pnl": -675.9899360350815,
+   "realized_pnl": -676.8937088223191,
    "start_cash": 10000.0
   },
   "millionaires_limit": {
-   "cash": 9486.187191677576,
+   "cash": 9496.187191677576,
    "fees": 5.091876561508158,
    "pending": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1002783170544826471978520290579835181082033333953535711718574330572410192385": {
@@ -29047,6 +29099,25 @@
      "trader": "VeryLucky888",
      "trader_price": 0.5800000199,
      "tx": "0x3df82175f55205f345723238c01ae5462bd74b21cf5c5d82feab2a95119f2820",
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:115178213781262434558022320422299370408414693687135154814921372570378652985113": {
+     "bid": 0.4,
+     "book": "millionaires_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0x28473a6f761848875000ab505fa9286b660ae1f5348ee487eed194882faa1eb9",
+     "event_slug": "nhl-fla-mon-2026-12-05",
+     "market_slug": "nhl-fla-mon-2026-12-05-total-6pt5",
+     "outcome": "Over",
+     "posted_ts": 1796492855,
+     "time_utc": "2026-12-05 17:47",
+     "title": "Panthers vs. Canadiens: O/U 6.5",
+     "token_id": "115178213781262434558022320422299370408414693687135154814921372570378652985113",
+     "trade_ts": 1796492837,
+     "trader": "VeryLucky888",
+     "trader_price": 0.4,
+     "tx": "0xcd5c74115889f88d8d638084f584571dc1f5abe570c9c363e1d1091cfccef65b",
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:13079287559162804729909110508416703867040527356757528090990730970350297595421": {
@@ -29277,25 +29348,6 @@
      "tx": "0x5f5ff3130933070572573b6404598c34ba7eae78b92bf01876f813e1dc5129f2",
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:78750337189400326534463567850120233377149225465174069149496609594888321684577": {
-     "bid": 0.57,
-     "book": "millionaires_limit",
-     "budget": 10.0,
-     "category": "Sports",
-     "condition_id": "0x28473a6f761848875000ab505fa9286b660ae1f5348ee487eed194882faa1eb9",
-     "event_slug": "nhl-fla-mon-2026-12-05",
-     "market_slug": "nhl-fla-mon-2026-12-05-total-6pt5",
-     "outcome": "Under",
-     "posted_ts": 1796492389,
-     "time_utc": "2026-12-05 17:39",
-     "title": "Panthers vs. Canadiens: O/U 6.5",
-     "token_id": "78750337189400326534463567850120233377149225465174069149496609594888321684577",
-     "trade_ts": 1796492365,
-     "trader": "VeryLucky888",
-     "trader_price": 0.57,
-     "tx": "0x78c1bbe7c2b5bb6cf8fdc1d4fd567ff8ec10e7a80731a646aa6119d3f5f809b9",
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:90814731653708450803349053560735041891846222936673473894147094004904478875432": {
      "bid": 0.26,
      "book": "millionaires_limit",
@@ -29313,25 +29365,6 @@
      "trader": "VeryLucky888",
      "trader_price": 0.26,
      "tx": "0x67474ce4d0bc9c93b6142e6efff0dd7ccba1eb845ce46cacbf94a75d51ccfa88",
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:90838943376815667380621336717692599363679827439027284592546855257245573199869": {
-     "bid": 0.46,
-     "book": "millionaires_limit",
-     "budget": 10.0,
-     "category": "Sports",
-     "condition_id": "0x5d5e333d0ecd9ece236a17bb6d82a08bbbcec84035fd85b0c9e86d2c11ba590d",
-     "event_slug": "nhl-fla-mon-2026-12-05",
-     "market_slug": "nhl-fla-mon-2026-12-05-total-5pt5",
-     "outcome": "Under",
-     "posted_ts": 1796492480,
-     "time_utc": "2026-12-05 17:40",
-     "title": "Panthers vs. Canadiens: O/U 5.5",
-     "token_id": "90838943376815667380621336717692599363679827439027284592546855257245573199869",
-     "trade_ts": 1796492443,
-     "trader": "VeryLucky888",
-     "trader_price": 0.46,
-     "tx": "0xfd031031684bc6fb47f8c3c79c93357de67463f4e4a02fcc65f0ad5c25dcdc3b",
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     }
    },
@@ -30221,8 +30254,8 @@
    "start_cash": 10000.0
   },
   "millionaires_usgate": {
-   "cash": 9704.504811041486,
-   "fees": 31.815868099570086,
+   "cash": 9714.198670077098,
+   "fees": 32.17934004108335,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1002783170544826471978520290579835181082033333953535711718574330572410192385": {
@@ -30737,22 +30770,6 @@
      "trader_price": 0.26,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:90838943376815667380621336717692599363679827439027284592546855257245573199869": {
-     "category": "Sports",
-     "condition_id": "0x5d5e333d0ecd9ece236a17bb6d82a08bbbcec84035fd85b0c9e86d2c11ba590d",
-     "cost": 9.638275519744008,
-     "event_slug": "nhl-fla-mon-2026-12-05",
-     "fee": 0.36172448025599263,
-     "fee_rate": 0.0695,
-     "opened_utc": "2026-12-05 17:40",
-     "outcome": "Under",
-     "shares": 20.95277286900871,
-     "title": "Panthers vs. Canadiens: O/U 5.5",
-     "token_id": "90838943376815667380621336717692599363679827439027284592546855257245573199869",
-     "trader": "VeryLucky888",
-     "trader_price": 0.46,
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:95879578277954132836964838443834543027573319844520391008008656779559777754322": {
      "category": "Sports",
      "condition_id": "0xcf2bcfa078e8716f1aeae9c7df29c7f8948bac5b2958992552ff86e3a65b574e",
@@ -30850,12 +30867,12 @@
      "wallet": "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029"
     }
    },
-   "realized_pnl": 55.73832373748023,
+   "realized_pnl": 55.43218277309114,
    "start_cash": 10000.0
   },
   "millionaires_usgate1c": {
-   "cash": 9119.068978777945,
-   "fees": 68.06532484935214,
+   "cash": 9138.365098680906,
+   "fees": 68.7104385975624,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1002783170544826471978520290579835181082033333953535711718574330572410192385": {
@@ -31706,22 +31723,6 @@
      "trader_price": 0.5,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:78750337189400326534463567850120233377149225465174069149496609594888321684577": {
-     "category": "Sports",
-     "condition_id": "0x28473a6f761848875000ab505fa9286b660ae1f5348ee487eed194882faa1eb9",
-     "cost": 9.71637889991158,
-     "event_slug": "nhl-fla-mon-2026-12-05",
-     "fee": 0.28362110008841906,
-     "fee_rate": 0.0695,
-     "opened_utc": "2026-12-05 17:39",
-     "outcome": "Under",
-     "shares": 16.75237741364066,
-     "title": "Panthers vs. Canadiens: O/U 6.5",
-     "token_id": "78750337189400326534463567850120233377149225465174069149496609594888321684577",
-     "trader": "VeryLucky888",
-     "trader_price": 0.57,
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:8028137287889798474457727708898933645367703671321454825266990929151602472788": {
      "category": "Sports",
      "condition_id": "0xba538635f23b467e8471b2b77e501dbed3da9389caff206c877a65cf04df114f",
@@ -31960,22 +31961,6 @@
      "token_id": "90814731653708450803349053560735041891846222936673473894147094004904478875432",
      "trader": "VeryLucky888",
      "trader_price": 0.3000000056,
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:90838943376815667380621336717692599363679827439027284592546855257245573199869": {
-     "category": "Sports",
-     "condition_id": "0x5d5e333d0ecd9ece236a17bb6d82a08bbbcec84035fd85b0c9e86d2c11ba590d",
-     "cost": 9.638275519744008,
-     "event_slug": "nhl-fla-mon-2026-12-05",
-     "fee": 0.36172448025599263,
-     "fee_rate": 0.0695,
-     "opened_utc": "2026-12-05 17:40",
-     "outcome": "Under",
-     "shares": 20.95277286900871,
-     "title": "Panthers vs. Canadiens: O/U 5.5",
-     "token_id": "90838943376815667380621336717692599363679827439027284592546855257245573199869",
-     "trader": "VeryLucky888",
-     "trader_price": 0.46,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:92285713293389842521596513624110925491998772259436499269067698966890029524145": {
@@ -32235,12 +32220,12 @@
      "wallet": "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029"
     }
    },
-   "realized_pnl": -87.27139410824192,
+   "realized_pnl": -87.97527420528002,
    "start_cash": 10000.0
   },
   "millionaires_usgate2c": {
-   "cash": 8876.565619260748,
-   "fees": 86.19298930505397,
+   "cash": 8885.861739163709,
+   "fees": 87.22558370806905,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1002783170544826471978520290579835181082033333953535711718574330572410192385": {
@@ -32481,6 +32466,22 @@
      "token_id": "113526476148142695428912000191985936737965617070002501772049010471473418242294",
      "trader": "VeryLucky888",
      "trader_price": 0.48,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:115178213781262434558022320422299370408414693687135154814921372570378652985113": {
+     "category": "Sports",
+     "condition_id": "0x28473a6f761848875000ab505fa9286b660ae1f5348ee487eed194882faa1eb9",
+     "cost": 9.612519345195182,
+     "event_slug": "nhl-fla-mon-2026-12-05",
+     "fee": 0.38748065480481786,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-05 17:47",
+     "outcome": "Over",
+     "shares": 22.88695082189329,
+     "title": "Panthers vs. Canadiens: O/U 6.5",
+     "token_id": "115178213781262434558022320422299370408414693687135154814921372570378652985113",
+     "trader": "VeryLucky888",
+     "trader_price": 0.4,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:115486251582615437373766120925428016626336970000595939508562293786507029792003": {
@@ -33427,22 +33428,6 @@
      "trader_price": 0.5,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:78750337189400326534463567850120233377149225465174069149496609594888321684577": {
-     "category": "Sports",
-     "condition_id": "0x28473a6f761848875000ab505fa9286b660ae1f5348ee487eed194882faa1eb9",
-     "cost": 9.71637889991158,
-     "event_slug": "nhl-fla-mon-2026-12-05",
-     "fee": 0.28362110008841906,
-     "fee_rate": 0.0695,
-     "opened_utc": "2026-12-05 17:39",
-     "outcome": "Under",
-     "shares": 16.75237741364066,
-     "title": "Panthers vs. Canadiens: O/U 6.5",
-     "token_id": "78750337189400326534463567850120233377149225465174069149496609594888321684577",
-     "trader": "VeryLucky888",
-     "trader_price": 0.57,
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:8028137287889798474457727708898933645367703671321454825266990929151602472788": {
      "category": "Sports",
      "condition_id": "0xba538635f23b467e8471b2b77e501dbed3da9389caff206c877a65cf04df114f",
@@ -33697,22 +33682,6 @@
      "token_id": "90814731653708450803349053560735041891846222936673473894147094004904478875432",
      "trader": "VeryLucky888",
      "trader_price": 0.3000000056,
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:90838943376815667380621336717692599363679827439027284592546855257245573199869": {
-     "category": "Sports",
-     "condition_id": "0x5d5e333d0ecd9ece236a17bb6d82a08bbbcec84035fd85b0c9e86d2c11ba590d",
-     "cost": 9.638275519744008,
-     "event_slug": "nhl-fla-mon-2026-12-05",
-     "fee": 0.36172448025599263,
-     "fee_rate": 0.0695,
-     "opened_utc": "2026-12-05 17:40",
-     "outcome": "Under",
-     "shares": 20.95277286900871,
-     "title": "Panthers vs. Canadiens: O/U 5.5",
-     "token_id": "90838943376815667380621336717692599363679827439027284592546855257245573199869",
-     "trader": "VeryLucky888",
-     "trader_price": 0.46,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:90991873046912064502321229692221799074456600129736523949893280535661667581444": {
@@ -34020,7 +33989,7 @@
      "wallet": "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029"
     }
    },
-   "realized_pnl": -103.85173896969671,
+   "realized_pnl": -104.5556190667348,
    "start_cash": 10000.0
   },
   "monthly_picks": {
@@ -34890,8 +34859,8 @@
    "start_cash": 10000.0
   },
   "tryout": {
-   "cash": 9798.348468953036,
-   "fees": 19.278299395153702,
+   "cash": 9788.348468953036,
+   "fees": 19.620615983673613,
    "pending": {},
    "positions": {
     "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f:8971767092178263212091282907090030036368286649932550426547780300562042240706": {
@@ -34908,6 +34877,22 @@
      "token_id": "8971767092178263212091282907090030036368286649932550426547780300562042240706",
      "trader": "betabot",
      "trader_price": 0.5254309372,
+     "wallet": "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f"
+    },
+    "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f:90838943376815667380621336717692599363679827439027284592546855257245573199869": {
+     "category": "Sports",
+     "condition_id": "0x5d5e333d0ecd9ece236a17bb6d82a08bbbcec84035fd85b0c9e86d2c11ba590d",
+     "cost": 9.65768341148009,
+     "event_slug": "nhl-fla-mon-2026-12-05",
+     "fee": 0.34231658851991176,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-05 17:47",
+     "outcome": "Under",
+     "shares": 19.709557982612427,
+     "title": "Panthers vs. Canadiens: O/U 5.5",
+     "token_id": "90838943376815667380621336717692599363679827439027284592546855257245573199869",
+     "trader": "betabot",
+     "trader_price": 0.47,
      "wallet": "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f"
     },
     "0x9ba7ae7ae11df2477c567d6a5aeb5b3bc9cf00ef:54533569528927082430133047556849600511985191158927477533124630301934489498530": {
@@ -35011,9 +34996,29 @@
    "start_cash": 10000.0
   },
   "tryout_limit": {
-   "cash": 9985.584812590778,
+   "cash": 9975.584812590778,
    "fees": 0.006669810712351036,
-   "pending": {},
+   "pending": {
+    "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f:90838943376815667380621336717692599363679827439027284592546855257245573199869": {
+     "bid": 0.47,
+     "book": "tryout_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0x5d5e333d0ecd9ece236a17bb6d82a08bbbcec84035fd85b0c9e86d2c11ba590d",
+     "event_slug": "nhl-fla-mon-2026-12-05",
+     "market_slug": "nhl-fla-mon-2026-12-05-total-5pt5",
+     "outcome": "Under",
+     "posted_ts": 1796492855,
+     "time_utc": "2026-12-05 17:47",
+     "title": "Panthers vs. Canadiens: O/U 5.5",
+     "token_id": "90838943376815667380621336717692599363679827439027284592546855257245573199869",
+     "trade_ts": 1796492828,
+     "trader": "betabot",
+     "trader_price": 0.47,
+     "tx": "0x30a7ceec1d9f22cc2054a3689e7f5e4018a0386ba2b860234ed75141dc5021fe",
+     "wallet": "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f"
+    }
+   },
    "positions": {
     "0xa974826f82380f9bb3d5b9c722c50f82fb1aef79:8203525040113848950384854551879466379090029643299379715389696898900303651641": {
      "category": "Sports",
@@ -35036,10 +35041,27 @@
    "start_cash": 10000.0
   },
   "tryout_usgate": {
-   "cash": 9961.923332503544,
-   "fees": 3.387589611567059,
+   "cash": 9951.923332503544,
+   "fees": 3.742853467436122,
    "pending": {},
-   "positions": {},
+   "positions": {
+    "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f:90838943376815667380621336717692599363679827439027284592546855257245573199869": {
+     "category": "Sports",
+     "condition_id": "0x5d5e333d0ecd9ece236a17bb6d82a08bbbcec84035fd85b0c9e86d2c11ba590d",
+     "cost": 9.644736144130936,
+     "event_slug": "nhl-fla-mon-2026-12-05",
+     "fee": 0.3552638558690631,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-05 17:47",
+     "outcome": "Under",
+     "shares": 20.52071520027859,
+     "title": "Panthers vs. Canadiens: O/U 5.5",
+     "token_id": "90838943376815667380621336717692599363679827439027284592546855257245573199869",
+     "trader": "betabot",
+     "trader_price": 0.47,
+     "wallet": "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f"
+    }
+   },
    "realized_pnl": -38.07666749645645,
    "start_cash": 10000.0
   }
@@ -35048,22 +35070,22 @@
  "cursor": {
   "clv_tryout:0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": 1796455420,
   "clv_tryout:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796492725,
-  "clv_tryout:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1796490688,
+  "clv_tryout:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1796492828,
   "clv_tryout:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "clv_tryout:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796492702,
   "clv_tryout_limit:0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": 1796455420,
   "clv_tryout_limit:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796492725,
-  "clv_tryout_limit:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1796490688,
+  "clv_tryout_limit:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1796492828,
   "clv_tryout_limit:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "clv_tryout_limit:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796492702,
   "clv_usgate2c:0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": 1796455420,
   "clv_usgate2c:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796492725,
-  "clv_usgate2c:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1796490688,
+  "clv_usgate2c:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1796492828,
   "clv_usgate2c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "clv_usgate2c:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796492702,
   "clv_usgate:0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": 1796455420,
   "clv_usgate:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796492725,
-  "clv_usgate:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1796490688,
+  "clv_usgate:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1796492828,
   "clv_usgate:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "clv_usgate:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796492702,
   "consistent:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
@@ -35106,15 +35128,15 @@
   "consistent_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796490104,
   "consistent_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796482006,
   "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796492711,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796492803,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796492803,
-  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796492803,
-  "hrh_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796492803,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796492839,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796492839,
+  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796492839,
+  "hrh_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796492839,
   "millionaires:0x44c1dfe43260c94ed4f1d00de2e1f80fb113ebc1": 1796151890,
   "millionaires:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796492647,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796492815,
+  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796492837,
   "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
@@ -35129,7 +35151,7 @@
   "millionaires:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_limit:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796492647,
   "millionaires_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796492815,
+  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796492837,
   "millionaires_limit:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_limit:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_limit:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -35139,20 +35161,20 @@
   "millionaires_limit:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796490256,
   "millionaires_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_usgate1c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796492647,
-  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796492815,
+  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796492837,
   "millionaires_usgate1c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate1c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate1c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796490420,
   "millionaires_usgate1c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796490256,
   "millionaires_usgate2c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796492647,
-  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796492815,
+  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796492837,
   "millionaires_usgate2c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate2c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate2c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796490420,
   "millionaires_usgate2c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796490256,
   "millionaires_usgate:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796492647,
   "millionaires_usgate:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796492815,
+  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796492837,
   "millionaires_usgate:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_usgate:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_usgate:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -35210,7 +35232,7 @@
   "nonsports_limit:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796492702,
   "nonsports_limit:0xd1049158a102840ce595efc6ab683a0cb6fbacef": 1796492767,
   "nonsports_limit:0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2": 1796491685,
-  "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796492764,
+  "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796492833,
   "nonsports_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796490104,
   "nonsports_limit:0xe5b70fd855af9258d9463992e4f1ed7987905ee3": 1796492359,
   "nonsports_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796482006,
@@ -35232,7 +35254,7 @@
   "tryout:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796278895,
   "tryout:0x6bab41a0dc40d6dd4c1a915b8c01969479fd1292": 1796256102,
   "tryout:0x73e35ce0b7e36ef3ce29ebd12b30b28007383239": 1796256102,
-  "tryout:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1796490688,
+  "tryout:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1796492828,
   "tryout:0x744c072005bde6ddab8764a7477f61d3d22ae37f": 1796288462,
   "tryout:0x7c37b52eb226bcb9411375ec48b0169663fb6aeb": 1796256102,
   "tryout:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796256102,
@@ -35266,7 +35288,7 @@
   "tryout_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796288379,
   "tryout_limit:0x6bab41a0dc40d6dd4c1a915b8c01969479fd1292": 1796288379,
   "tryout_limit:0x73e35ce0b7e36ef3ce29ebd12b30b28007383239": 1796288379,
-  "tryout_limit:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1796490688,
+  "tryout_limit:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1796492828,
   "tryout_limit:0x744c072005bde6ddab8764a7477f61d3d22ae37f": 1796288462,
   "tryout_limit:0x7c37b52eb226bcb9411375ec48b0169663fb6aeb": 1796288379,
   "tryout_limit:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796288379,
@@ -35300,7 +35322,7 @@
   "tryout_usgate:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796288379,
   "tryout_usgate:0x6bab41a0dc40d6dd4c1a915b8c01969479fd1292": 1796288379,
   "tryout_usgate:0x73e35ce0b7e36ef3ce29ebd12b30b28007383239": 1796288379,
-  "tryout_usgate:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1796490688,
+  "tryout_usgate:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1796492828,
   "tryout_usgate:0x744c072005bde6ddab8764a7477f61d3d22ae37f": 1796288462,
   "tryout_usgate:0x7c37b52eb226bcb9411375ec48b0169663fb6aeb": 1796288379,
   "tryout_usgate:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796288379,
