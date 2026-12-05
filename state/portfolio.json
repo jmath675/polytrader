@@ -12312,8 +12312,8 @@
    "start_cash": 10000.0
   },
   "millionaires": {
-   "cash": 7638.739311004296,
-   "fees": 234.74502067804923,
+   "cash": 7618.739311004296,
+   "fees": 235.1932106346224,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:11675313163332615865032285999788562637848575344311065933757602191521825976494": {
@@ -13002,6 +13002,38 @@
      "token_id": "1200055110480187902290430703455302248073099863902109681460381540819270075307",
      "trader": "VeryLucky888",
      "trader_price": 0.5400002023999109,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1222046122429048712304173204220630717938219639463243985241024352458834444289": {
+     "category": "Sports",
+     "condition_id": "0x02b3a751eff7d5bca7990434b655f0acd6000300000000000000000000000000",
+     "cost": 9.74269541411327,
+     "event_slug": "mls-ner-clb-2026-12-05",
+     "fee": 0.25730458588673144,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-05 11:43",
+     "outcome": "No",
+     "shares": 15.714024861473014,
+     "title": "Will New England Revolution win on 2026-12-05?",
+     "token_id": "1222046122429048712304173204220630717938219639463243985241024352458834444289",
+     "trader": "VeryLucky888",
+     "trader_price": 0.62,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1222046122429048712304173204220630717938219639463243985241024352458834444545": {
+     "category": "Sports",
+     "condition_id": "0x02b3a751eff7d5bca7990434b655f0acd6000300000000000000000000000100",
+     "cost": 9.809114629313559,
+     "event_slug": "mls-ner-clb-2026-12-05",
+     "fee": 0.19088537068644187,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-05 11:43",
+     "outcome": "No",
+     "shares": 13.623770318491054,
+     "title": "Will New England Revolution vs. Columbus Crew end in a draw?",
+     "token_id": "1222046122429048712304173204220630717938219639463243985241024352458834444545",
+     "trader": "VeryLucky888",
+     "trader_price": 0.71,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:15540350761229366622964164707826691393628278065234983934041301306215179511372": {
@@ -15377,9 +15409,47 @@
    "start_cash": 10000.0
   },
   "millionaires_limit": {
-   "cash": 9714.11064389273,
+   "cash": 9694.11064389273,
    "fees": 1.8048148578108465,
    "pending": {
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1222046122429048712304173204220630717938219639463243985241024352458834444289": {
+     "bid": 0.62,
+     "book": "millionaires_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0x02b3a751eff7d5bca7990434b655f0acd6000300000000000000000000000000",
+     "event_slug": "mls-ner-clb-2026-12-05",
+     "market_slug": "mls-ner-clb-2026-12-05-ner",
+     "outcome": "No",
+     "posted_ts": 1796471003,
+     "time_utc": "2026-12-05 11:43",
+     "title": "Will New England Revolution win on 2026-12-05?",
+     "token_id": "1222046122429048712304173204220630717938219639463243985241024352458834444289",
+     "trade_ts": 1796470981,
+     "trader": "VeryLucky888",
+     "trader_price": 0.62,
+     "tx": "0x883c22c9c1dd020b5d5a157fef119b50a3c6af75bd06a98a7e8db96f9b18ab4d",
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1222046122429048712304173204220630717938219639463243985241024352458834444545": {
+     "bid": 0.71,
+     "book": "millionaires_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0x02b3a751eff7d5bca7990434b655f0acd6000300000000000000000000000100",
+     "event_slug": "mls-ner-clb-2026-12-05",
+     "market_slug": "mls-ner-clb-2026-12-05-draw",
+     "outcome": "No",
+     "posted_ts": 1796471003,
+     "time_utc": "2026-12-05 11:43",
+     "title": "Will New England Revolution vs. Columbus Crew end in a draw?",
+     "token_id": "1222046122429048712304173204220630717938219639463243985241024352458834444545",
+     "trade_ts": 1796470996,
+     "trader": "VeryLucky888",
+     "trader_price": 0.71,
+     "tx": "0xacd6227358b21e3e5f3ab7d9151be30fd9133f266060f08368131022fdf18e1a",
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:27318197187969934744248963734080708242206216938026881627465305352997942964544": {
      "bid": 0.52,
      "book": "millionaires_limit",
@@ -17170,8 +17240,8 @@
    "start_cash": 10000.0
   },
   "millionaires_usgate2c": {
-   "cash": 9252.880223682592,
-   "fees": 59.20835276810611,
+   "cash": 9232.880223682592,
+   "fees": 59.63663917326071,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:100652734721213249135102112717547009416369842784451613625719514440520900865623": {
@@ -17396,6 +17466,38 @@
      "token_id": "113526476148142695428912000191985936737965617070002501772049010471473418242294",
      "trader": "VeryLucky888",
      "trader_price": 0.48,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1222046122429048712304173204220630717938219639463243985241024352458834444289": {
+     "category": "Sports",
+     "condition_id": "0x02b3a751eff7d5bca7990434b655f0acd6000300000000000000000000000000",
+     "cost": 9.755907201810695,
+     "event_slug": "mls-ner-clb-2026-12-05",
+     "fee": 0.2440927981893036,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-05 11:43",
+     "outcome": "No",
+     "shares": 15.243605002829211,
+     "title": "Will New England Revolution win on 2026-12-05?",
+     "token_id": "1222046122429048712304173204220630717938219639463243985241024352458834444289",
+     "trader": "VeryLucky888",
+     "trader_price": 0.62,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1222046122429048712304173204220630717938219639463243985241024352458834444545": {
+     "category": "Sports",
+     "condition_id": "0x02b3a751eff7d5bca7990434b655f0acd6000300000000000000000000000100",
+     "cost": 9.815806393034704,
+     "event_slug": "mls-ner-clb-2026-12-05",
+     "fee": 0.18419360696529624,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-05 11:43",
+     "outcome": "No",
+     "shares": 13.4463101274448,
+     "title": "Will New England Revolution vs. Columbus Crew end in a draw?",
+     "token_id": "1222046122429048712304173204220630717938219639463243985241024352458834444545",
+     "trader": "VeryLucky888",
+     "trader_price": 0.71,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:15540350761229366622964164707826691393628278065234983934041301306215179511372": {
@@ -19494,7 +19596,7 @@
   "millionaires:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796470882,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796470970,
+  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796470996,
   "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
@@ -19509,7 +19611,7 @@
   "millionaires:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_limit:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796470882,
   "millionaires_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796470970,
+  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796470996,
   "millionaires_limit:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_limit:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_limit:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -19519,20 +19621,20 @@
   "millionaires_limit:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796469329,
   "millionaires_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_usgate1c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796470882,
-  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796470970,
+  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796470996,
   "millionaires_usgate1c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate1c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate1c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796470486,
   "millionaires_usgate1c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796469329,
   "millionaires_usgate2c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796470882,
-  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796470970,
+  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796470996,
   "millionaires_usgate2c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate2c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate2c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796470486,
   "millionaires_usgate2c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796469329,
   "millionaires_usgate:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796470882,
   "millionaires_usgate:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796470970,
+  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796470996,
   "millionaires_usgate:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_usgate:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_usgate:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -19576,7 +19678,7 @@
   "nonsports_limit:0x906fd5683ec51f215164f55b06bbee2b0f1288b4": 1796234792,
   "nonsports_limit:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "nonsports_limit:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796465613,
-  "nonsports_limit:0x94e4c271a84d72f9efc8326606cee80b6e7c87e0": 1796470769,
+  "nonsports_limit:0x94e4c271a84d72f9efc8326606cee80b6e7c87e0": 1796470996,
   "nonsports_limit:0x99aa00fde98f1ee632a3a60c7d13cf0d14716c5a": 1796407853,
   "nonsports_limit:0xa080dadd87036ad01dbf5e9c254b0c3dbdba234f": 1796470123,
   "nonsports_limit:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796468596,
@@ -19590,7 +19692,7 @@
   "nonsports_limit:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796459710,
   "nonsports_limit:0xd1049158a102840ce595efc6ab683a0cb6fbacef": 1796468413,
   "nonsports_limit:0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2": 1796468290,
-  "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796470933,
+  "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796470978,
   "nonsports_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796469367,
   "nonsports_limit:0xe5b70fd855af9258d9463992e4f1ed7987905ee3": 1796437471,
   "nonsports_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796470799,
@@ -19701,5 +19803,5 @@
   "tryout_usgate:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
   "tryout_usgate:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796288379
  },
- "last_run_utc": "2026-12-05 11:42"
+ "last_run_utc": "2026-12-05 11:43"
 }
