@@ -1,8 +1,8 @@
 {
  "books": {
   "clv_tryout": {
-   "cash": 9950.0,
-   "fees": 2.0211565914329275,
+   "cash": 9940.0,
+   "fees": 2.4470144345701823,
    "pending": {},
    "positions": {
     "0x52b7fc8a97df5f18974c06a83909f60c81010aa1:452473853771222634539045862306601572018834719889543901429975160573749362689": {
@@ -20,30 +20,83 @@
      "trader": "SimpleTony",
      "trader_price": 0.3,
      "wallet": "0x52b7fc8a97df5f18974c06a83909f60c81010aa1"
+    },
+    "0x52b7fc8a97df5f18974c06a83909f60c81010aa1:781226355263522039476698646430772983043779681790289481218054532766925586433": {
+     "category": "Sports",
+     "condition_id": "0x01ba2890052d835c68b563b75687ae6d2a000000000000000000000000000000",
+     "cost": 9.574142156862745,
+     "event_slug": "dota2-pari-1win-2026-12-05",
+     "fee": 0.425857843137255,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-05 12:01",
+     "outcome": "1win",
+     "shares": 26.59483932461874,
+     "title": "Dota 2: PARIVISION vs 1win (BO3) - DreamLeague Group Stage",
+     "token_id": "781226355263522039476698646430772983043779681790289481218054532766925586433",
+     "trader": "SimpleTony",
+     "trader_price": 0.35,
+     "wallet": "0x52b7fc8a97df5f18974c06a83909f60c81010aa1"
     }
    },
    "realized_pnl": -40.0,
    "start_cash": 10000.0
   },
   "clv_tryout_limit": {
-   "cash": 9970.0,
+   "cash": 9960.0,
    "fees": 0.0,
-   "pending": {},
+   "pending": {
+    "0x52b7fc8a97df5f18974c06a83909f60c81010aa1:781226355263522039476698646430772983043779681790289481218054532766925586433": {
+     "bid": 0.35,
+     "book": "clv_tryout_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0x01ba2890052d835c68b563b75687ae6d2a000000000000000000000000000000",
+     "event_slug": "dota2-pari-1win-2026-12-05",
+     "market_slug": "dota2-pari-1win-2026-12-05",
+     "outcome": "1win",
+     "posted_ts": 1796472137,
+     "time_utc": "2026-12-05 12:01",
+     "title": "Dota 2: PARIVISION vs 1win (BO3) - DreamLeague Group Stage",
+     "token_id": "781226355263522039476698646430772983043779681790289481218054532766925586433",
+     "trade_ts": 1796472115,
+     "trader": "SimpleTony",
+     "trader_price": 0.35,
+     "tx": "0x8dd8f5a4a44d3a4ae78ab99d70eee2adc7256d52fbe1b000ef680aa6b7dc5d3c",
+     "wallet": "0x52b7fc8a97df5f18974c06a83909f60c81010aa1"
+    }
+   },
    "positions": {},
    "realized_pnl": -30.0,
    "start_cash": 10000.0
   },
   "clv_usgate": {
-   "cash": 10000.0,
-   "fees": 0.0,
+   "cash": 9990.0,
+   "fees": 0.4322242686631425,
    "pending": {},
-   "positions": {},
+   "positions": {
+    "0x52b7fc8a97df5f18974c06a83909f60c81010aa1:781226355263522039476698646430772983043779681790289481218054532766925586433": {
+     "category": "Sports",
+     "condition_id": "0x01ba2890052d835c68b563b75687ae6d2a000000000000000000000000000000",
+     "cost": 9.567775731336857,
+     "event_slug": "dota2-pari-1win-2026-12-05",
+     "fee": 0.4322242686631425,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-05 12:01",
+     "outcome": "1win",
+     "shares": 27.33650208953388,
+     "title": "Dota 2: PARIVISION vs 1win (BO3) - DreamLeague Group Stage",
+     "token_id": "781226355263522039476698646430772983043779681790289481218054532766925586433",
+     "trader": "SimpleTony",
+     "trader_price": 0.35,
+     "wallet": "0x52b7fc8a97df5f18974c06a83909f60c81010aa1"
+    }
+   },
    "realized_pnl": 0.0,
    "start_cash": 10000.0
   },
   "clv_usgate2c": {
-   "cash": 9960.0,
-   "fees": 1.7776591723814166,
+   "cash": 9950.0,
+   "fees": 2.209883441044559,
    "pending": {},
    "positions": {
     "0x52b7fc8a97df5f18974c06a83909f60c81010aa1:452473853771222634539045862306601572018834719889543901429975160573749362689": {
@@ -60,6 +113,22 @@
      "token_id": "452473853771222634539045862306601572018834719889543901429975160573749362689",
      "trader": "SimpleTony",
      "trader_price": 0.3,
+     "wallet": "0x52b7fc8a97df5f18974c06a83909f60c81010aa1"
+    },
+    "0x52b7fc8a97df5f18974c06a83909f60c81010aa1:781226355263522039476698646430772983043779681790289481218054532766925586433": {
+     "category": "Sports",
+     "condition_id": "0x01ba2890052d835c68b563b75687ae6d2a000000000000000000000000000000",
+     "cost": 9.567775731336857,
+     "event_slug": "dota2-pari-1win-2026-12-05",
+     "fee": 0.4322242686631425,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-05 12:01",
+     "outcome": "1win",
+     "shares": 27.33650208953388,
+     "title": "Dota 2: PARIVISION vs 1win (BO3) - DreamLeague Group Stage",
+     "token_id": "781226355263522039476698646430772983043779681790289481218054532766925586433",
+     "trader": "SimpleTony",
+     "trader_price": 0.35,
      "wallet": "0x52b7fc8a97df5f18974c06a83909f60c81010aa1"
     }
    },
@@ -19514,22 +19583,22 @@
  "created_utc": "2026-11-30 22:24",
  "cursor": {
   "clv_tryout:0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": 1796455420,
-  "clv_tryout:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796472065,
+  "clv_tryout:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796472115,
   "clv_tryout:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1796469829,
   "clv_tryout:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "clv_tryout:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796471387,
   "clv_tryout_limit:0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": 1796455420,
-  "clv_tryout_limit:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796472065,
+  "clv_tryout_limit:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796472115,
   "clv_tryout_limit:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1796469829,
   "clv_tryout_limit:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "clv_tryout_limit:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796471387,
   "clv_usgate2c:0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": 1796455420,
-  "clv_usgate2c:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796472065,
+  "clv_usgate2c:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796472115,
   "clv_usgate2c:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1796469829,
   "clv_usgate2c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "clv_usgate2c:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796471387,
   "clv_usgate:0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": 1796455420,
-  "clv_usgate:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796472065,
+  "clv_usgate:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796472115,
   "clv_usgate:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1796469829,
   "clv_usgate:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "clv_usgate:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796471387,
@@ -19581,7 +19650,7 @@
   "millionaires:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796472094,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796472100,
+  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796472127,
   "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
@@ -19596,7 +19665,7 @@
   "millionaires:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_limit:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796472094,
   "millionaires_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796472100,
+  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796472127,
   "millionaires_limit:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_limit:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_limit:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -19606,20 +19675,20 @@
   "millionaires_limit:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796471943,
   "millionaires_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_usgate1c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796472094,
-  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796472100,
+  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796472127,
   "millionaires_usgate1c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate1c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate1c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796471319,
   "millionaires_usgate1c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796471943,
   "millionaires_usgate2c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796472094,
-  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796472100,
+  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796472127,
   "millionaires_usgate2c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate2c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate2c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796471319,
   "millionaires_usgate2c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796471943,
   "millionaires_usgate:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796472094,
   "millionaires_usgate:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796472100,
+  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796472127,
   "millionaires_usgate:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_usgate:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_usgate:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -19677,7 +19746,7 @@
   "nonsports_limit:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796471387,
   "nonsports_limit:0xd1049158a102840ce595efc6ab683a0cb6fbacef": 1796471452,
   "nonsports_limit:0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2": 1796468290,
-  "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796472020,
+  "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796472124,
   "nonsports_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796469367,
   "nonsports_limit:0xe5b70fd855af9258d9463992e4f1ed7987905ee3": 1796437471,
   "nonsports_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796470799,
@@ -19788,5 +19857,5 @@
   "tryout_usgate:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
   "tryout_usgate:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796288379
  },
- "last_run_utc": "2026-12-05 12:01"
+ "last_run_utc": "2026-12-05 12:02"
 }
