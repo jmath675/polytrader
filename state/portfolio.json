@@ -469,9 +469,29 @@
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 9958.221613644699,
+   "cash": 9858.221613644699,
    "fees": 15.043620759585096,
-   "pending": {},
+   "pending": {
+    "0x620f9b1d13960f1380fc7abd7d556dedfe52512b:88001460414477848876475616928481484999323851659188729898418139040728171716803": {
+     "bid": 0.49,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0xb56f87870d55f5fe7c025c3b1953361bb91f69d79ab22dff3e19556c0b1b7bf3",
+     "event_slug": "nfl-det-atl-2026-12-06",
+     "market_slug": "nfl-det-atl-2026-12-06-spread-away-6pt5",
+     "outcome": "Falcons",
+     "posted_ts": 1796491828,
+     "time_utc": "2026-12-05 17:30",
+     "title": "Spread: Lions (-6.5)",
+     "token_id": "88001460414477848876475616928481484999323851659188729898418139040728171716803",
+     "trade_ts": 1796491810,
+     "trader": "Zoltun2",
+     "trader_price": 0.49,
+     "tx": "0xbbcc5228ce21c929581430ffe1a069b1c26102370374e906e96f5d366f982275",
+     "wallet": "0x620f9b1d13960f1380fc7abd7d556dedfe52512b"
+    }
+   },
    "positions": {
     "0x2b344112f63e69a2e411b0cb7f200cbc0051176e:20313484095282531524927248196624806400442484533755849718184647688318995789151": {
      "category": "Sports",
@@ -23610,8 +23630,8 @@
    "start_cash": 10000.0
   },
   "millionaires": {
-   "cash": 6807.91147930188,
-   "fees": 292.32142629623866,
+   "cash": 6808.7930907528325,
+   "fees": 292.35382332686834,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:11675313163332615865032285999788562637848575344311065933757602191521825976494": {
@@ -25889,13 +25909,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:60393955719559731103335238366633321821974887175015913554058680596237645278004": {
      "category": "Sports",
      "condition_id": "0xca8c58c5b2bca46cf8865c1b68e156d57d78343b348290848ddbee26a4b2fc54",
-     "cost": 6.446590794879404,
+     "cost": 5.5325823132967535,
      "event_slug": "cfb-ntx-utsa-2026-12-05",
-     "fee": 0.22849941072450047,
+     "fee": 0.19610238009480344,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-05 16:50",
      "outcome": "UTSA",
-     "shares": 13.156307744651844,
+     "shares": 11.290984312850515,
      "title": "Spread: UTSA (-4.5)",
      "token_id": "60393955719559731103335238366633321821974887175015913554058680596237645278004",
      "trader": "VeryLucky888",
@@ -27999,12 +28019,12 @@
      "wallet": "0xf705fa045201391d9632b7f3cde06a5e24453ca7"
     }
    },
-   "realized_pnl": -671.948295725508,
+   "realized_pnl": -672.0130897867674,
    "start_cash": 10000.0
   },
   "millionaires_limit": {
-   "cash": 9455.036489266766,
-   "fees": 4.606222668870808,
+   "cash": 9455.931092232222,
+   "fees": 4.639097105383567,
    "pending": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1002783170544826471978520290579835181082033333953535711718574330572410192385": {
      "bid": 0.84,
@@ -28868,13 +28888,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:60393955719559731103335238366633321821974887175015913554058680596237645278004": {
      "category": "Sports",
      "condition_id": "0xca8c58c5b2bca46cf8865c1b68e156d57d78343b348290848ddbee26a4b2fc54",
-     "cost": 6.675090205603902,
+     "cost": 5.728684693391554,
      "event_slug": "cfb-ntx-utsa-2026-12-05",
      "fee": 0.0,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-05 16:53",
      "outcome": "UTSA",
-     "shares": 13.350180411207807,
+     "shares": 11.457369386783112,
      "title": "Spread: UTSA (-4.5)",
      "token_id": "60393955719559731103335238366633321821974887175015913554058680596237645278004",
      "trader": "VeryLucky888",
@@ -29234,7 +29254,7 @@
      "wallet": "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029"
     }
    },
-   "realized_pnl": -1.0391046147822922,
+   "realized_pnl": -1.0909071615392985,
    "start_cash": 10000.0
   },
   "millionaires_usgate": {
@@ -34019,7 +34039,7 @@
   "consistent:0x2b3d1e9bdf941d435dc91a8b974b86f7064c8db7": 1796460259,
   "consistent:0x40c5a949d84bbe1eecef2fb74a6d53c9a05f1c18": 1796077486,
   "consistent:0x44b637282c62c62eb96f79ab8952b9bb0c63672a": 1796431094,
-  "consistent:0x620f9b1d13960f1380fc7abd7d556dedfe52512b": 1796489300,
+  "consistent:0x620f9b1d13960f1380fc7abd7d556dedfe52512b": 1796491810,
   "consistent:0x853c37a959a5791b849e3f3225c7f5963746bd03": 1796381159,
   "consistent:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "consistent:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796478044,
@@ -34039,7 +34059,7 @@
   "consistent_limit:0x2b3d1e9bdf941d435dc91a8b974b86f7064c8db7": 1796460259,
   "consistent_limit:0x40c5a949d84bbe1eecef2fb74a6d53c9a05f1c18": 1796077486,
   "consistent_limit:0x44b637282c62c62eb96f79ab8952b9bb0c63672a": 1796431094,
-  "consistent_limit:0x620f9b1d13960f1380fc7abd7d556dedfe52512b": 1796489300,
+  "consistent_limit:0x620f9b1d13960f1380fc7abd7d556dedfe52512b": 1796491810,
   "consistent_limit:0x853c37a959a5791b849e3f3225c7f5963746bd03": 1796381159,
   "consistent_limit:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "consistent_limit:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796478044,
@@ -34058,7 +34078,7 @@
   "millionaires:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796484484,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796491798,
+  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796491814,
   "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
@@ -34073,7 +34093,7 @@
   "millionaires:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_limit:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796484484,
   "millionaires_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796491798,
+  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796491814,
   "millionaires_limit:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_limit:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_limit:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -34083,20 +34103,20 @@
   "millionaires_limit:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796490256,
   "millionaires_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_usgate1c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796484484,
-  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796491798,
+  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796491814,
   "millionaires_usgate1c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate1c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate1c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796490420,
   "millionaires_usgate1c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796490256,
   "millionaires_usgate2c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796484484,
-  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796491798,
+  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796491814,
   "millionaires_usgate2c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate2c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate2c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796490420,
   "millionaires_usgate2c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796490256,
   "millionaires_usgate:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796484484,
   "millionaires_usgate:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796491798,
+  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796491814,
   "millionaires_usgate:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_usgate:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_usgate:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -34129,7 +34149,7 @@
   "nonsports_limit:0x3e03eaee9fa9d188e2a15e8bfd9c34b95e44b571": 1796422517,
   "nonsports_limit:0x40c5a949d84bbe1eecef2fb74a6d53c9a05f1c18": 1796077486,
   "nonsports_limit:0x44b637282c62c62eb96f79ab8952b9bb0c63672a": 1796431094,
-  "nonsports_limit:0x620f9b1d13960f1380fc7abd7d556dedfe52512b": 1796489300,
+  "nonsports_limit:0x620f9b1d13960f1380fc7abd7d556dedfe52512b": 1796491810,
   "nonsports_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796459968,
   "nonsports_limit:0x686beac4a954696574277b0fdd353f1d9708a463": 1796479666,
   "nonsports_limit:0x6acc53b652be5105fe12e90abe825b24bcfe6a11": 1796414345,
