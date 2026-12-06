@@ -880,27 +880,7 @@
   "consistent_limit": {
    "cash": 9567.458363022284,
    "fees": 20.965660650163436,
-   "pending": {
-    "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:66350152693416051968037368376775949071924436515275927666818817484628368495352": {
-     "bid": 0.52,
-     "book": "consistent_limit",
-     "budget": 100.0,
-     "category": "Sports",
-     "condition_id": "0x71abad91a5129c062c3fa7341b7fbc3a4222a672238ae9e9387a75276abb1a90",
-     "event_slug": "nba-lac-min-2026-12-06",
-     "market_slug": "nba-lac-min-2026-12-06-spread-home-6pt5",
-     "outcome": "Clippers",
-     "posted_ts": 1796599888,
-     "time_utc": "2026-12-06 23:31",
-     "title": "Spread: Timberwolves (-6.5)",
-     "token_id": "66350152693416051968037368376775949071924436515275927666818817484628368495352",
-     "trade_ts": 1796599879,
-     "trader": "hewhodoesit",
-     "trader_price": 0.52,
-     "tx": "0xe004a12817c77a2c5c62bcff8efe11c59ac17099e77fedb67521ff6a8f341a64",
-     "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
-    }
-   },
+   "pending": {},
    "positions": {
     "0x2b344112f63e69a2e411b0cb7f200cbc0051176e:114870835004179658564347623517973668148639988592183340414456338639666334177492": {
      "category": "Sports",
@@ -1156,6 +1136,22 @@
      "token_id": "65731603112410404200067182090355984434065482511410095664913434866178043260015",
      "trader": "hewhodoesit",
      "trader_price": 0.79,
+     "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
+    },
+    "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:66350152693416051968037368376775949071924436515275927666818817484628368495352": {
+     "category": "Sports",
+     "condition_id": "0x71abad91a5129c062c3fa7341b7fbc3a4222a672238ae9e9387a75276abb1a90",
+     "cost": 100.0,
+     "event_slug": "nba-lac-min-2026-12-06",
+     "fee": 0.0,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-06 23:32",
+     "outcome": "Clippers",
+     "shares": 192.3076923076923,
+     "title": "Spread: Timberwolves (-6.5)",
+     "token_id": "66350152693416051968037368376775949071924436515275927666818817484628368495352",
+     "trader": "hewhodoesit",
+     "trader_price": 0.52,
      "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
     },
     "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:68899790108393249094032564882346261049560908526831110365818538198135962345597": {
@@ -12480,7 +12476,7 @@
    "start_cash": 10000.0
   },
   "millionaires_limit": {
-   "cash": 9645.492761899966,
+   "cash": 9655.492761899966,
    "fees": 11.08704368855241,
    "pending": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:107080259784890553170924724480795814052001844318266148773514502739803936455349": {
@@ -12519,25 +12515,6 @@
      "trader": "VeryLucky888",
      "trader_price": 0.3800000058,
      "tx": "0xde39ac40bb1977a7c25c2b56bfe4dc77f49d62260a11b72c6ecd43803f87d4d2",
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1283841054499464517589035832742555117800886026871448616058709777854826021377": {
-     "bid": 0.71,
-     "book": "millionaires_limit",
-     "budget": 10.0,
-     "category": "Sports",
-     "condition_id": "0x02d6a0d75bc990a2c80b4b14a9d3a8afad000300000000000000000000000200",
-     "event_slug": "acle-est-nef-2026-12-07",
-     "market_slug": "acle-est-nef-2026-12-07-nef",
-     "outcome": "No",
-     "posted_ts": 1796598322,
-     "time_utc": "2026-12-06 23:05",
-     "title": "Will FK Neftchi Fargona win on 2026-12-07?",
-     "token_id": "1283841054499464517589035832742555117800886026871448616058709777854826021377",
-     "trade_ts": 1796598313,
-     "trader": "VeryLucky888",
-     "trader_price": 0.71,
-     "tx": "0x6bd8191131178b3afcd712bab2cda8d3aca6b7a502f8f90fb9355dd74a194088",
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:14060222457370646773237903158672998883845933060681880214532601108760228384842": {
@@ -17734,7 +17711,7 @@
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796427817,
   "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796483447,
   "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796571817,
-  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796599930,
+  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796600131,
   "nonsports_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "nonsports_limit:0x2a97e8680fbed0ffcb4661cac73b066dd3e12ffb": 1796585837,
   "nonsports_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796597033,
