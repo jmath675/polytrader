@@ -329,8 +329,8 @@
    "start_cash": 10000.0
   },
   "consistent": {
-   "cash": 5623.948149939205,
-   "fees": 819.6693629491369,
+   "cash": 5523.948149939205,
+   "fees": 822.9627080806822,
    "pending": {},
    "positions": {
     "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:577483990606764566983831728634390147655103014799971765233678642229565980673": {
@@ -637,6 +637,22 @@
      "trader_price": 0.49,
      "wallet": "0x620f9b1d13960f1380fc7abd7d556dedfe52512b"
     },
+    "0x620f9b1d13960f1380fc7abd7d556dedfe52512b:89949820213125180101669568638495116948678730681439686172541365094879994873466": {
+     "category": "Sports",
+     "condition_id": "0x416f8f17e0d4daddc0b1c36419c4bf8ebb43b04196575149ad70a534f797d637",
+     "cost": 96.70665486845478,
+     "event_slug": "nfl-buf-ne-2026-12-06",
+     "fee": 3.293345131545227,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-06 19:59",
+     "outcome": "Patriots",
+     "shares": 189.62089189893092,
+     "title": "Spread: Bills (-8.5)",
+     "token_id": "89949820213125180101669568638495116948678730681439686172541365094879994873466",
+     "trader": "Zoltun2",
+     "trader_price": 0.5,
+     "wallet": "0x620f9b1d13960f1380fc7abd7d556dedfe52512b"
+    },
     "0x620f9b1d13960f1380fc7abd7d556dedfe52512b:9495689729961537642406946766599671594491048170293149108649566770644055908881": {
      "category": "Sports",
      "condition_id": "0xa58e82d8d2924111630c5df34ab8a7040c7aa0f71df6466158d1d0d8f110a9e4",
@@ -930,9 +946,29 @@
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 9148.53477780958,
+   "cash": 9048.53477780958,
    "fees": 20.965660650163436,
-   "pending": {},
+   "pending": {
+    "0x620f9b1d13960f1380fc7abd7d556dedfe52512b:89949820213125180101669568638495116948678730681439686172541365094879994873466": {
+     "bid": 0.5,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0x416f8f17e0d4daddc0b1c36419c4bf8ebb43b04196575149ad70a534f797d637",
+     "event_slug": "nfl-buf-ne-2026-12-06",
+     "market_slug": "nfl-buf-ne-2026-12-06-spread-away-8pt5",
+     "outcome": "Patriots",
+     "posted_ts": 1796587150,
+     "time_utc": "2026-12-06 19:59",
+     "title": "Spread: Bills (-8.5)",
+     "token_id": "89949820213125180101669568638495116948678730681439686172541365094879994873466",
+     "trade_ts": 1796587149,
+     "trader": "Zoltun2",
+     "trader_price": 0.5,
+     "tx": "0xfb181f4c4a04da52e19e0561a6920d5562e0d478cff66be24b510a95ae798dd3",
+     "wallet": "0x620f9b1d13960f1380fc7abd7d556dedfe52512b"
+    }
+   },
    "positions": {
     "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:577483990606764566983831728634390147655103014799971765233678642229565980673": {
      "category": "Sports",
@@ -19984,7 +20020,7 @@
    "start_cash": 10000.0
   },
   "millionaires_limit": {
-   "cash": 9426.23612630872,
+   "cash": 9446.23612630872,
    "fees": 8.658613800993606,
    "pending": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:100160450578681749041538774422853724394747542129208878773562160257114717644129": {
@@ -20042,44 +20078,6 @@
      "trader": "VeryLucky888",
      "trader_price": 0.4700001537,
      "tx": "0x54a25bd621804ca73c48b035117d3920aa64c262d68664efcf4f8e498c6f80b5",
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:16413853248331249676103935724970178143072093228030330233905921634959464084432": {
-     "bid": 0.46,
-     "book": "millionaires_limit",
-     "budget": 10.0,
-     "category": "Sports",
-     "condition_id": "0x0650c1a51f6a7a02ab710891b0a225753e568b57d0e10c2f712ced1d4968bf13",
-     "event_slug": "cbb-ndkst-washst-2026-12-06",
-     "market_slug": "cbb-ndkst-washst-2026-12-06-spread-home-9pt5",
-     "outcome": "North Dakota State Bison",
-     "posted_ts": 1796585341,
-     "time_utc": "2026-12-06 19:28",
-     "title": "Spread: Washington State Cougars (-9.5)",
-     "token_id": "16413853248331249676103935724970178143072093228030330233905921634959464084432",
-     "trade_ts": 1796585320,
-     "trader": "VeryLucky888",
-     "trader_price": 0.46,
-     "tx": "0x4f78834e103638b303c2e1991a205068056cf3d7f94cfa55c4630a6bf95ee241",
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:77130846467951201190899442906638133846661230139811641028271126723012848362780": {
-     "bid": 0.5600000198,
-     "book": "millionaires_limit",
-     "budget": 10.0,
-     "category": "Sports",
-     "condition_id": "0xe17e2c6c4d26339e623412ffe630b7e21f5098a746470d5442d0eae582da5f7c",
-     "event_slug": "sea-fio-cag-2026-12-07",
-     "market_slug": "sea-fio-cag-2026-12-07-fio",
-     "outcome": "Yes",
-     "posted_ts": 1796585341,
-     "time_utc": "2026-12-06 19:28",
-     "title": "Will ACF Fiorentina win on 2026-12-07?",
-     "token_id": "77130846467951201190899442906638133846661230139811641028271126723012848362780",
-     "trade_ts": 1796585297,
-     "trader": "VeryLucky888",
-     "trader_price": 0.5600000198,
-     "tx": "0xbd4d2a392c2a1d5d3f8a4d31f18bb40d2ddbe28b60c60ce6aec225ba9d8050a9",
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     }
    },
@@ -26452,7 +26450,7 @@
   "consistent:0x2b3d1e9bdf941d435dc91a8b974b86f7064c8db7": 1796577469,
   "consistent:0x40c5a949d84bbe1eecef2fb74a6d53c9a05f1c18": 1796077486,
   "consistent:0x44b637282c62c62eb96f79ab8952b9bb0c63672a": 1796524696,
-  "consistent:0x620f9b1d13960f1380fc7abd7d556dedfe52512b": 1796579972,
+  "consistent:0x620f9b1d13960f1380fc7abd7d556dedfe52512b": 1796587149,
   "consistent:0x853c37a959a5791b849e3f3225c7f5963746bd03": 1796585666,
   "consistent:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "consistent:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796573879,
@@ -26472,7 +26470,7 @@
   "consistent_limit:0x2b3d1e9bdf941d435dc91a8b974b86f7064c8db7": 1796577469,
   "consistent_limit:0x40c5a949d84bbe1eecef2fb74a6d53c9a05f1c18": 1796077486,
   "consistent_limit:0x44b637282c62c62eb96f79ab8952b9bb0c63672a": 1796524696,
-  "consistent_limit:0x620f9b1d13960f1380fc7abd7d556dedfe52512b": 1796579972,
+  "consistent_limit:0x620f9b1d13960f1380fc7abd7d556dedfe52512b": 1796587149,
   "consistent_limit:0x853c37a959a5791b849e3f3225c7f5963746bd03": 1796585666,
   "consistent_limit:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "consistent_limit:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796573879,
@@ -26562,7 +26560,7 @@
   "nonsports_limit:0x3e03eaee9fa9d188e2a15e8bfd9c34b95e44b571": 1796422517,
   "nonsports_limit:0x40c5a949d84bbe1eecef2fb74a6d53c9a05f1c18": 1796077486,
   "nonsports_limit:0x44b637282c62c62eb96f79ab8952b9bb0c63672a": 1796524696,
-  "nonsports_limit:0x620f9b1d13960f1380fc7abd7d556dedfe52512b": 1796579972,
+  "nonsports_limit:0x620f9b1d13960f1380fc7abd7d556dedfe52512b": 1796587149,
   "nonsports_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796459968,
   "nonsports_limit:0x686beac4a954696574277b0fdd353f1d9708a463": 1796563214,
   "nonsports_limit:0x6acc53b652be5105fe12e90abe825b24bcfe6a11": 1796525755,
@@ -26698,5 +26696,5 @@
   "tryout_usgate:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
   "tryout_usgate:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796288379
  },
- "last_run_utc": "2026-12-06 19:58"
+ "last_run_utc": "2026-12-06 19:59"
 }
