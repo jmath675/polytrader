@@ -300,9 +300,29 @@
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 10191.094644412033,
+   "cash": 10091.094644412033,
    "fees": 15.315296182425607,
-   "pending": {},
+   "pending": {
+    "0x620f9b1d13960f1380fc7abd7d556dedfe52512b:41142380383682213536212815865880778956415735519856870357134009349208679339994": {
+     "bid": 0.49,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0x68b55e5dd797b2429162c85e88e4079d54c4fc5622b3b9555aae8d17bbf034c5",
+     "event_slug": "nfl-was-ten-2026-12-06",
+     "market_slug": "nfl-was-ten-2026-12-06-spread-away-3pt5",
+     "outcome": "Titans",
+     "posted_ts": 1796547356,
+     "time_utc": "2026-12-06 08:55",
+     "title": "Spread: Commanders (-3.5)",
+     "token_id": "41142380383682213536212815865880778956415735519856870357134009349208679339994",
+     "trade_ts": 1796547349,
+     "trader": "Zoltun2",
+     "trader_price": 0.49,
+     "tx": "0xd670255ca0d944c7fcb210d12b3496d92df467739e71fb4a658ecd686f96d9e9",
+     "wallet": "0x620f9b1d13960f1380fc7abd7d556dedfe52512b"
+    }
+   },
    "positions": {
     "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:453091665369894392651837557587069251425798305515496650778584922993756995584": {
      "category": "Sports",
@@ -7057,8 +7077,8 @@
    "start_cash": 10000.0
   },
   "millionaires": {
-   "cash": 7502.500714588709,
-   "fees": 374.5269403014075,
+   "cash": 7504.484923514774,
+   "fees": 374.5939431334873,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:15813411345215451246191073888553989389017826384935007640313942762378818539219": {
@@ -8488,13 +8508,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:90880660769470784114616772003114771650060159266750470272378663857096849561916": {
      "category": "Sports",
      "condition_id": "0x883f62fe7361a14fd618db2a69e92cabbd52a478a9f8d67975fc68486821ac1e",
-     "cost": 8.834212699001526,
+     "cost": 6.74429883221259,
      "event_slug": "nba-orl-cle-2026-12-06",
-     "fee": 0.2824297799870787,
+     "fee": 0.21561523366583643,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-06 03:35",
      "outcome": "Cavaliers",
-     "shares": 16.359653146299117,
+     "shares": 12.489442281875164,
      "title": "Magic vs. Cavaliers",
      "token_id": "90880660769470784114616772003114771650060159266750470272378663857096849561916",
      "trader": "VeryLucky888",
@@ -9558,11 +9578,11 @@
      "wallet": "0xf705fa045201391d9632b7f3cde06a5e24453ca7"
     }
    },
-   "realized_pnl": -1016.1405596826274,
+   "realized_pnl": -1016.3130791696727,
    "start_cash": 10000.0
   },
   "millionaires_limit": {
-   "cash": 9770.199358688646,
+   "cash": 9780.199358688646,
    "fees": 6.783494291697252,
    "pending": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:101170337826454332454079001841306704860671833042241901105924717144139116866942": {
@@ -9677,25 +9697,6 @@
      "trader": "VeryLucky888",
      "trader_price": 0.49,
      "tx": "0xb6fdef1b5574e11eb0aedf4c19ce34539afd6d4967fed92bf827b95d0eb58b4c",
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:90880660769470784114616772003114771650060159266750470272378663857096849561916": {
-     "bid": 0.53,
-     "book": "millionaires_limit",
-     "budget": 10.0,
-     "category": "Sports",
-     "condition_id": "0x883f62fe7361a14fd618db2a69e92cabbd52a478a9f8d67975fc68486821ac1e",
-     "event_slug": "nba-orl-cle-2026-12-06",
-     "market_slug": "nba-orl-cle-2026-12-06",
-     "outcome": "Cavaliers",
-     "posted_ts": 1796547012,
-     "time_utc": "2026-12-06 08:50",
-     "title": "Magic vs. Cavaliers",
-     "token_id": "90880660769470784114616772003114771650060159266750470272378663857096849561916",
-     "trade_ts": 1796547011,
-     "trader": "VeryLucky888",
-     "trader_price": 0.53,
-     "tx": "0xed21e8345cd42eff347bd18e33cbea0b044e2eec9cdde006ffacb5d241c08cea",
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:98957919370039349300586092209118708254875947591680428840228373915594580245000": {
@@ -10360,8 +10361,8 @@
    "start_cash": 10000.0
   },
   "millionaires_usgate1c": {
-   "cash": 9243.978090386003,
-   "fees": 103.74287902582954,
+   "cash": 9245.962299312068,
+   "fees": 103.80988185790933,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1002783170544826471978520290579835181082033333953535711718574330572410192385": {
@@ -11007,13 +11008,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:90880660769470784114616772003114771650060159266750470272378663857096849561916": {
      "category": "Sports",
      "condition_id": "0x883f62fe7361a14fd618db2a69e92cabbd52a478a9f8d67975fc68486821ac1e",
-     "cost": 8.834212699001526,
+     "cost": 6.74429883221259,
      "event_slug": "nba-orl-cle-2026-12-06",
-     "fee": 0.2824297799870787,
+     "fee": 0.21561523366583643,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-06 03:35",
      "outcome": "Cavaliers",
-     "shares": 16.359653146299117,
+     "shares": 12.489442281875164,
      "title": "Magic vs. Cavaliers",
      "token_id": "90880660769470784114616772003114771650060159266750470272378663857096849561916",
      "trader": "VeryLucky888",
@@ -11277,12 +11278,12 @@
      "wallet": "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029"
     }
    },
-   "realized_pnl": -228.5507686387439,
+   "realized_pnl": -228.7232881257892,
    "start_cash": 10000.0
   },
   "millionaires_usgate2c": {
-   "cash": 9070.190480692772,
-   "fees": 133.047801361424,
+   "cash": 9072.174689618838,
+   "fees": 133.1148041935038,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1002783170544826471978520290579835181082033333953535711718574330572410192385": {
@@ -12088,13 +12089,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:90880660769470784114616772003114771650060159266750470272378663857096849561916": {
      "category": "Sports",
      "condition_id": "0x883f62fe7361a14fd618db2a69e92cabbd52a478a9f8d67975fc68486821ac1e",
-     "cost": 8.834212699001526,
+     "cost": 6.74429883221259,
      "event_slug": "nba-orl-cle-2026-12-06",
-     "fee": 0.2824297799870787,
+     "fee": 0.21561523366583643,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-06 03:35",
      "outcome": "Cavaliers",
-     "shares": 16.359653146299117,
+     "shares": 12.489442281875164,
      "title": "Magic vs. Cavaliers",
      "token_id": "90880660769470784114616772003114771650060159266750470272378663857096849561916",
      "trader": "VeryLucky888",
@@ -12422,7 +12423,7 @@
      "wallet": "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029"
     }
    },
-   "realized_pnl": -276.4624995974583,
+   "realized_pnl": -276.6350190845036,
    "start_cash": 10000.0
   },
   "monthly_picks": {
@@ -13380,7 +13381,7 @@
   "consistent:0x2b3d1e9bdf941d435dc91a8b974b86f7064c8db7": 1796546962,
   "consistent:0x40c5a949d84bbe1eecef2fb74a6d53c9a05f1c18": 1796077486,
   "consistent:0x44b637282c62c62eb96f79ab8952b9bb0c63672a": 1796524696,
-  "consistent:0x620f9b1d13960f1380fc7abd7d556dedfe52512b": 1796545141,
+  "consistent:0x620f9b1d13960f1380fc7abd7d556dedfe52512b": 1796547349,
   "consistent:0x853c37a959a5791b849e3f3225c7f5963746bd03": 1796381159,
   "consistent:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "consistent:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796544925,
@@ -13400,7 +13401,7 @@
   "consistent_limit:0x2b3d1e9bdf941d435dc91a8b974b86f7064c8db7": 1796546962,
   "consistent_limit:0x40c5a949d84bbe1eecef2fb74a6d53c9a05f1c18": 1796077486,
   "consistent_limit:0x44b637282c62c62eb96f79ab8952b9bb0c63672a": 1796524696,
-  "consistent_limit:0x620f9b1d13960f1380fc7abd7d556dedfe52512b": 1796545141,
+  "consistent_limit:0x620f9b1d13960f1380fc7abd7d556dedfe52512b": 1796547349,
   "consistent_limit:0x853c37a959a5791b849e3f3225c7f5963746bd03": 1796381159,
   "consistent_limit:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "consistent_limit:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796544925,
@@ -13419,7 +13420,7 @@
   "millionaires:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796547292,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796547322,
+  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796547353,
   "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
@@ -13434,7 +13435,7 @@
   "millionaires:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_limit:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796547292,
   "millionaires_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796547322,
+  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796547353,
   "millionaires_limit:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_limit:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_limit:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -13444,20 +13445,20 @@
   "millionaires_limit:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796503179,
   "millionaires_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_usgate1c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796547292,
-  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796547322,
+  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796547353,
   "millionaires_usgate1c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate1c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate1c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796529450,
   "millionaires_usgate1c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796503179,
   "millionaires_usgate2c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796547292,
-  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796547322,
+  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796547353,
   "millionaires_usgate2c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate2c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate2c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796529450,
   "millionaires_usgate2c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796503179,
   "millionaires_usgate:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796547292,
   "millionaires_usgate:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796547322,
+  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796547353,
   "millionaires_usgate:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_usgate:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_usgate:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -13490,7 +13491,7 @@
   "nonsports_limit:0x3e03eaee9fa9d188e2a15e8bfd9c34b95e44b571": 1796422517,
   "nonsports_limit:0x40c5a949d84bbe1eecef2fb74a6d53c9a05f1c18": 1796077486,
   "nonsports_limit:0x44b637282c62c62eb96f79ab8952b9bb0c63672a": 1796524696,
-  "nonsports_limit:0x620f9b1d13960f1380fc7abd7d556dedfe52512b": 1796545141,
+  "nonsports_limit:0x620f9b1d13960f1380fc7abd7d556dedfe52512b": 1796547349,
   "nonsports_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796459968,
   "nonsports_limit:0x686beac4a954696574277b0fdd353f1d9708a463": 1796492164,
   "nonsports_limit:0x6acc53b652be5105fe12e90abe825b24bcfe6a11": 1796525755,
@@ -13626,5 +13627,5 @@
   "tryout_usgate:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
   "tryout_usgate:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796288379
  },
- "last_run_utc": "2026-12-06 08:55"
+ "last_run_utc": "2026-12-06 08:56"
 }
