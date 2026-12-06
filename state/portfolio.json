@@ -497,25 +497,6 @@
      "tx": "0x7ca224772a77a407d82513c0bc7ea4c11e80a291514f9c1fbdb35ac0327a0cfd",
      "wallet": "0x44b637282c62c62eb96f79ab8952b9bb0c63672a"
     },
-    "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:112326031973156456720994564321026988274139731127119335320535590130955357346840": {
-     "bid": 0.49,
-     "book": "consistent_limit",
-     "budget": 100.0,
-     "category": "Sports",
-     "condition_id": "0x91fd7541a7219b8219a8ba1a9ded94e9185244f8c16fea768c61947952b85382",
-     "event_slug": "nba-mem-por-2026-12-05",
-     "market_slug": "nba-mem-por-2026-12-05-spread-home-3pt5",
-     "outcome": "Grizzlies",
-     "posted_ts": 1796525506,
-     "time_utc": "2026-12-06 02:51",
-     "title": "Spread: Trail Blazers (-3.5)",
-     "token_id": "112326031973156456720994564321026988274139731127119335320535590130955357346840",
-     "trade_ts": 1796525479,
-     "trader": "hewhodoesit",
-     "trader_price": 0.49,
-     "tx": "0xc96b00bd96200f5d06b52b87c70dc70e0157bf0766d36f842c32aab387fd2eef",
-     "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
-    },
     "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:38757023707896282118643736166366291040473266711214254552946466917537351055782": {
      "bid": 0.21,
      "book": "consistent_limit",
@@ -725,6 +706,22 @@
      "shares": 163.0,
      "title": "Spread: Celtics (-5.5)",
      "token_id": "103212238684492936828441317645950738119300756823216197601493491970041145200967",
+     "trader": "hewhodoesit",
+     "trader_price": 0.49,
+     "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
+    },
+    "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1:112326031973156456720994564321026988274139731127119335320535590130955357346840": {
+     "category": "Sports",
+     "condition_id": "0x91fd7541a7219b8219a8ba1a9ded94e9185244f8c16fea768c61947952b85382",
+     "cost": 100.0,
+     "event_slug": "nba-mem-por-2026-12-05",
+     "fee": 0.0,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-06 02:53",
+     "outcome": "Grizzlies",
+     "shares": 204.08163265306123,
+     "title": "Spread: Trail Blazers (-3.5)",
+     "token_id": "112326031973156456720994564321026988274139731127119335320535590130955357346840",
      "trader": "hewhodoesit",
      "trader_price": 0.49,
      "wallet": "0xf4f381476cda20730dbfb9204d7dbdd1203da1a1"
@@ -16218,8 +16215,8 @@
    "start_cash": 10000.0
   },
   "millionaires": {
-   "cash": 7081.594938951492,
-   "fees": 363.318355298488,
+   "cash": 7071.594938951492,
+   "fees": 363.69297509597,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:15813411345215451246191073888553989389017826384935007640313942762378818539219": {
@@ -18414,6 +18411,22 @@
      "trader_price": 0.49,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:77518456300242887685994235659138619089376289251965420563751163123357503860514": {
+     "category": "Sports",
+     "condition_id": "0x9244b7fa98d750a6f5251c38ebb259d73c13793df5a5afe851b770ac3f29f631",
+     "cost": 9.625380202517999,
+     "event_slug": "nba-mem-por-2026-12-05",
+     "fee": 0.37461979748200064,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-06 02:55",
+     "outcome": "Over",
+     "shares": 21.875864096631815,
+     "title": "Grizzlies vs. Trail Blazers: O/U 224.5",
+     "token_id": "77518456300242887685994235659138619089376289251965420563751163123357503860514",
+     "trader": "VeryLucky888",
+     "trader_price": 0.43,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:77753898775807135922911337345963029229067000881128647490560154779363624798736": {
      "category": "Sports",
      "condition_id": "0x6ac665cb42fa3bdb968a01cde1cd433534bcde6b4f4bd8e27d84e8343da6695c",
@@ -19923,7 +19936,7 @@
    "start_cash": 10000.0
   },
   "millionaires_limit": {
-   "cash": 9634.264441619884,
+   "cash": 9624.264441619884,
    "fees": 6.6105764660914375,
    "pending": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:101985719588665476363406112528187508131071505790133809092289921665363931959566": {
@@ -20019,6 +20032,25 @@
      "trader": "VeryLucky888",
      "trader_price": 0.5100000176,
      "tx": "0xb7e31e047c897c236f349ad9fdb0e239e242a007f83452c4fb682469b5c20ee2",
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:77518456300242887685994235659138619089376289251965420563751163123357503860514": {
+     "bid": 0.43,
+     "book": "millionaires_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0x9244b7fa98d750a6f5251c38ebb259d73c13793df5a5afe851b770ac3f29f631",
+     "event_slug": "nba-mem-por-2026-12-05",
+     "market_slug": "nba-mem-por-2026-12-05-total-224pt5",
+     "outcome": "Over",
+     "posted_ts": 1796525741,
+     "time_utc": "2026-12-06 02:55",
+     "title": "Grizzlies vs. Trail Blazers: O/U 224.5",
+     "token_id": "77518456300242887685994235659138619089376289251965420563751163123357503860514",
+     "trade_ts": 1796525731,
+     "trader": "VeryLucky888",
+     "trader_price": 0.43,
+     "tx": "0x1e6b08374c021a4563ca64883799bd42c68738daba3f981193d3323f73fbb68e",
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:786609508289691610546768761738857505634692072065974918825156147014013026304": {
@@ -22471,8 +22503,8 @@
    "start_cash": 10000.0
   },
   "millionaires_usgate2c": {
-   "cash": 8803.411273551252,
-   "fees": 125.10376602412023,
+   "cash": 8793.411273551252,
+   "fees": 125.47194247912758,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1002783170544826471978520290579835181082033333953535711718574330572410192385": {
@@ -23577,6 +23609,22 @@
      "token_id": "77206467101691159066953219470962052033026974531125978012477282119684673279334",
      "trader": "VeryLucky888",
      "trader_price": 0.49,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:77518456300242887685994235659138619089376289251965420563751163123357503860514": {
+     "category": "Sports",
+     "condition_id": "0x9244b7fa98d750a6f5251c38ebb259d73c13793df5a5afe851b770ac3f29f631",
+     "cost": 9.631823544992654,
+     "event_slug": "nba-mem-por-2026-12-05",
+     "fee": 0.3681764550073443,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-06 02:55",
+     "outcome": "Over",
+     "shares": 21.4040523222059,
+     "title": "Grizzlies vs. Trail Blazers: O/U 224.5",
+     "token_id": "77518456300242887685994235659138619089376289251965420563751163123357503860514",
+     "trader": "VeryLucky888",
+     "trader_price": 0.43,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:77753898775807135922911337345963029229067000881128647490560154779363624798736": {
@@ -25399,7 +25447,7 @@
   "millionaires:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796503960,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796525694,
+  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796525731,
   "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
@@ -25414,7 +25462,7 @@
   "millionaires:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_limit:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796503960,
   "millionaires_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796525694,
+  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796525731,
   "millionaires_limit:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_limit:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_limit:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -25424,20 +25472,20 @@
   "millionaires_limit:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796503179,
   "millionaires_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_usgate1c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796503960,
-  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796525694,
+  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796525731,
   "millionaires_usgate1c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate1c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate1c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796512900,
   "millionaires_usgate1c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796503179,
   "millionaires_usgate2c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796503960,
-  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796525694,
+  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796525731,
   "millionaires_usgate2c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate2c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate2c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796512900,
   "millionaires_usgate2c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796503179,
   "millionaires_usgate:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796503960,
   "millionaires_usgate:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796525694,
+  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796525731,
   "millionaires_usgate:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_usgate:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_usgate:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
