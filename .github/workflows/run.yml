@@ -91,3 +91,18 @@ jobs:
               "https://api.github.com/repos/${{ github.repository }}/actions/workflows/scout-clv.yml/dispatches" \
               -d '{"ref":"main"}' && echo "closing-line scout requested"
           fi
+          # podcast picks: GitHub's cron for podcast.yml is unreliable (missed Dec 6), so poll from here.
+          # Sundays 16:30-17:45 UTC (FINAL episode ~8:40 AM PT) and Thursdays 17:00-23:59 UTC (SHARP episode).
+          dow=$(date -u +%u); hm=$(date -u +%H%M); today=$(date -u +%Y-%m-%d)
+          if { [ "$dow" = 7 ] && [ "$hm" -ge 1630 ] && [ "$hm" -le 1745 ]; } || { [ "$dow" = 4 ] && [ "$hm" -ge 1700 ]; }; then
+            if [ ! -f "state/podcasts/$today.txt" ]; then
+              busy=0
+              for st in in_progress queued; do
+                n=$(curl -sf -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/${{ github.repository }}/actions/workflows/podcast.yml/runs?status=$st" | python -c "import json,sys;print(json.load(sys.stdin)['total_count'])" 2>/dev/null || echo 0)
+                busy=$((busy + n))
+              done
+              [ "$busy" -eq 0 ] && curl -sf -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+                "https://api.github.com/repos/${{ github.repository }}/actions/workflows/podcast.yml/dispatches" \
+                -d '{"ref":"main"}' && echo "podcast check requested"
+            fi
+          fi
