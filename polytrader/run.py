@@ -345,6 +345,8 @@ def handle(bk, bname, cfg, wallet, trader, tr):
             return  # we only copy the first entry; adds are ignored
         if not (C.MIN_ENTRY_PRICE <= tr["price"] <= C.MAX_ENTRY_PRICE):
             return
+        if not (cfg.get("min_price", 0) <= tr["price"] < cfg.get("max_price", 1)):
+            return  # per-book price band (Dec 6: 50-65c entries were the only band near breakeven across traders)
         mi = market_info(cond, tr.get("event_slug"))
         if mi["category"] in cfg.get("exclude_categories", []):
             return

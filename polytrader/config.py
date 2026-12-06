@@ -118,6 +118,14 @@ BOOKS = {
                       "wallets": {"0x5268527977f700f9bf9b6d5cd843859e4e70135d": "HomeRunHazard"}},
     # Dec 4 (user): follow proven election bettors on election bets only, judged on 2 years of US election
     # bets (python -m polytrader.scout --elections -> state/scout_elections.json).
+    # Dec 6 (user asked for HRH-style indicators): across all copied traders since Nov 30, entries priced
+    # 50-65c were about breakeven (-0.5% on 1,762 bets; positive in 3 of 4 time slices) while under-50c lost
+    # -8% and 65c+ lost -12%. Same pools, only 50-65c entries.
+    "millionaires_mid": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "skip_in_game": True,
+                         "skip_if_other_side": True, "include_promoted": True, "wallets_from": "millionaires",
+                         "min_price": 0.50, "max_price": 0.65},
+    "clv_mid": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "source": "scout_clv",
+                "skip_in_game": True, "skip_if_other_side": True, "min_price": 0.50, "max_price": 0.65},
     "elections": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "source": "scout_elections",
                   "only_elections": True, "skip_if_other_side": True},
 }
