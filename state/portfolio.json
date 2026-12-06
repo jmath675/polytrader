@@ -329,8 +329,8 @@
    "start_cash": 10000.0
   },
   "consistent": {
-   "cash": 5123.948149939205,
-   "fees": 837.3089318804045,
+   "cash": 4823.948149939205,
+   "fees": 847.2530491169518,
    "pending": {},
    "positions": {
     "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:577483990606764566983831728634390147655103014799971765233678642229565980673": {
@@ -493,6 +493,38 @@
      "trader_price": 0.52,
      "wallet": "0x2b344112f63e69a2e411b0cb7f200cbc0051176e"
     },
+    "0x44b637282c62c62eb96f79ab8952b9bb0c63672a:35361181844433217906252175387552741000789102492513352591087957944928964544936": {
+     "category": "Sports",
+     "condition_id": "0x7b25894a12dc5e078b06a864fdbad2b32b230936086fefb77c78d352fae5d7d1",
+     "cost": 96.44736144130937,
+     "event_slug": "cbb-longwd-jmad-2026-12-06",
+     "fee": 3.5526385586906315,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-06 20:50",
+     "outcome": "Under",
+     "shares": 205.2071520027859,
+     "title": "Longwood Lancers vs. James Madison Dukes: O/U 157.5",
+     "token_id": "35361181844433217906252175387552741000789102492513352591087957944928964544936",
+     "trader": "tigerz",
+     "trader_price": 0.4561804697156984,
+     "wallet": "0x44b637282c62c62eb96f79ab8952b9bb0c63672a"
+    },
+    "0x44b637282c62c62eb96f79ab8952b9bb0c63672a:38090131543184825715144228180741897537608080787503556534692251529965817071024": {
+     "category": "Sports",
+     "condition_id": "0x22cac53b85c7db300f08ead378f2421973827e494246b9b238ad47cbadc57df9",
+     "cost": 96.77169621429124,
+     "event_slug": "cbb-longwd-jmad-2026-12-06",
+     "fee": 3.2283037857087558,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-06 20:50",
+     "outcome": "Under",
+     "shares": 186.0994157967139,
+     "title": "Longwood Lancers vs. James Madison Dukes: O/U 159.5",
+     "token_id": "38090131543184825715144228180741897537608080787503556534692251529965817071024",
+     "trader": "tigerz",
+     "trader_price": 0.51,
+     "wallet": "0x44b637282c62c62eb96f79ab8952b9bb0c63672a"
+    },
     "0x620f9b1d13960f1380fc7abd7d556dedfe52512b:100577980124557792930796906410889328586236215909728452604823296676290137879049": {
      "category": "Sports",
      "condition_id": "0xdd57502be3f7add799f83f9804b27110cf185f5d0c151df4cc3c422bf87cfca7",
@@ -507,6 +539,22 @@
      "token_id": "100577980124557792930796906410889328586236215909728452604823296676290137879049",
      "trader": "Zoltun2",
      "trader_price": 0.48,
+     "wallet": "0x620f9b1d13960f1380fc7abd7d556dedfe52512b"
+    },
+    "0x620f9b1d13960f1380fc7abd7d556dedfe52512b:115223140740435165349064387780044951609477026716050208620938315117521155291904": {
+     "category": "Sports",
+     "condition_id": "0x5e95f2a491ee2d9601609edca4ad394add254cd293b471153662435805d0a0a9",
+     "cost": 96.83682510785201,
+     "event_slug": "nfl-buf-ne-2026-12-06",
+     "fee": 3.1631748921479863,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-06 20:50",
+     "outcome": "Patriots",
+     "shares": 182.7109907695321,
+     "title": "Spread: Bills (-9.5)",
+     "token_id": "115223140740435165349064387780044951609477026716050208620938315117521155291904",
+     "trader": "Zoltun2",
+     "trader_price": 0.53,
      "wallet": "0x620f9b1d13960f1380fc7abd7d556dedfe52512b"
     },
     "0x620f9b1d13960f1380fc7abd7d556dedfe52512b:39643198125085516331809914946615958320294575867376711796992224818418108008434": {
@@ -1010,9 +1058,66 @@
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 8814.85727780958,
+   "cash": 8514.85727780958,
    "fees": 20.965660650163436,
    "pending": {
+    "0x44b637282c62c62eb96f79ab8952b9bb0c63672a:35361181844433217906252175387552741000789102492513352591087957944928964544936": {
+     "bid": 0.4561804697156984,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0x7b25894a12dc5e078b06a864fdbad2b32b230936086fefb77c78d352fae5d7d1",
+     "event_slug": "cbb-longwd-jmad-2026-12-06",
+     "market_slug": "cbb-longwd-jmad-2026-12-06-total-157pt5",
+     "outcome": "Under",
+     "posted_ts": 1796590245,
+     "time_utc": "2026-12-06 20:50",
+     "title": "Longwood Lancers vs. James Madison Dukes: O/U 157.5",
+     "token_id": "35361181844433217906252175387552741000789102492513352591087957944928964544936",
+     "trade_ts": 1796590230,
+     "trader": "tigerz",
+     "trader_price": 0.4561804697156984,
+     "tx": "0x6daf3f90a96f0f7d2a64f874bd29b4bed29806f68f5a4bd066f1cac0b4764750",
+     "wallet": "0x44b637282c62c62eb96f79ab8952b9bb0c63672a"
+    },
+    "0x44b637282c62c62eb96f79ab8952b9bb0c63672a:38090131543184825715144228180741897537608080787503556534692251529965817071024": {
+     "bid": 0.51,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0x22cac53b85c7db300f08ead378f2421973827e494246b9b238ad47cbadc57df9",
+     "event_slug": "cbb-longwd-jmad-2026-12-06",
+     "market_slug": "cbb-longwd-jmad-2026-12-06-total-159pt5",
+     "outcome": "Under",
+     "posted_ts": 1796590246,
+     "time_utc": "2026-12-06 20:50",
+     "title": "Longwood Lancers vs. James Madison Dukes: O/U 159.5",
+     "token_id": "38090131543184825715144228180741897537608080787503556534692251529965817071024",
+     "trade_ts": 1796590240,
+     "trader": "tigerz",
+     "trader_price": 0.51,
+     "tx": "0xa804b90c043bd709b3030fefbba6bf683427186bc95e1ab7eeebf91f80f7cd9c",
+     "wallet": "0x44b637282c62c62eb96f79ab8952b9bb0c63672a"
+    },
+    "0x620f9b1d13960f1380fc7abd7d556dedfe52512b:115223140740435165349064387780044951609477026716050208620938315117521155291904": {
+     "bid": 0.53,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0x5e95f2a491ee2d9601609edca4ad394add254cd293b471153662435805d0a0a9",
+     "event_slug": "nfl-buf-ne-2026-12-06",
+     "market_slug": "nfl-buf-ne-2026-12-06-spread-away-9pt5",
+     "outcome": "Patriots",
+     "posted_ts": 1796590244,
+     "time_utc": "2026-12-06 20:50",
+     "title": "Spread: Bills (-9.5)",
+     "token_id": "115223140740435165349064387780044951609477026716050208620938315117521155291904",
+     "trade_ts": 1796590230,
+     "trader": "Zoltun2",
+     "trader_price": 0.53,
+     "tx": "0xce9a79db43b05a5d1eb29ece237db0aef2f5c6675f4e14875f175c38670eddd2",
+     "wallet": "0x620f9b1d13960f1380fc7abd7d556dedfe52512b"
+    },
     "0x620f9b1d13960f1380fc7abd7d556dedfe52512b:89949820213125180101669568638495116948678730681439686172541365094879994873466": {
      "bid": 0.5,
      "book": "consistent_limit",
@@ -1533,7 +1638,7 @@
    "start_cash": 10000.0
   },
   "homerunhazard": {
-   "cash": 4703.451240337427,
+   "cash": 4708.451240337427,
    "fees": 903.9328411278584,
    "pending": {},
    "positions": {
@@ -3601,22 +3706,6 @@
      "trader_price": 0.3300000089333332,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
-    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:28579995123643386676798359786124408346767954810684972916671056164911295508956": {
-     "category": "Sports",
-     "condition_id": "0x5a7ab2ecef235c6ef25907e759958ccc28773cec6c3e9e285cae22ebad694042",
-     "cost": 9.69673462461516,
-     "event_slug": "nfl-gb-no-2026-12-06",
-     "fee": 0.3032653753848391,
-     "fee_rate": 0.0695,
-     "opened_utc": "2026-12-06 17:02",
-     "outcome": "Under",
-     "shares": 17.63042659020938,
-     "title": "Packers vs. Saints: O/U 46.5",
-     "token_id": "28579995123643386676798359786124408346767954810684972916671056164911295508956",
-     "trader": "HomeRunHazard",
-     "trader_price": 0.54,
-     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:28724675397864583975296228165490144614743556018695298559088590526590356963572": {
      "category": "Sports",
      "condition_id": "0x26b8a43c07f7fb00e73791b5297e63bc42c1523ad7cf21d4240ca955559ec29f",
@@ -3823,22 +3912,6 @@
      "token_id": "31579386816014217133851801747866350641594177452218492421655852202360850303107",
      "trader": "HomeRunHazard",
      "trader_price": 0.5,
-     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-    },
-    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:315990649734771641565339929155631384821727204532777684704607449895945843395": {
-     "category": "Sports",
-     "condition_id": "0x5f623ac37fc97503496023da5fe5524c3a7620586ce4d131e04dc901b7da6ed4",
-     "cost": 2.2,
-     "event_slug": "cbb-verm-fl-2026-12-06",
-     "fee": 0.08562400000000002,
-     "fee_rate": 0.0695,
-     "opened_utc": "2026-12-06 14:58",
-     "outcome": "Florida Gators",
-     "shares": 5.0,
-     "title": "Spread: Florida Gators (-32.5)",
-     "token_id": "315990649734771641565339929155631384821727204532777684704607449895945843395",
-     "trader": "HomeRunHazard",
-     "trader_price": 0.4300000026888242,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:31607440134015022708512768736656529237148772838373161025152504757305842054910": {
@@ -5439,22 +5512,6 @@
      "token_id": "56646203617332356287986904581808355347686738753165453041136459944700005838898",
      "trader": "HomeRunHazard",
      "trader_price": 0.41,
-     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-    },
-    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:56653103865485316814994585273860514410856123751716601927120381159012492673560": {
-     "category": "Sports",
-     "condition_id": "0x5f623ac37fc97503496023da5fe5524c3a7620586ce4d131e04dc901b7da6ed4",
-     "cost": 9.690204172601916,
-     "event_slug": "cbb-verm-fl-2026-12-06",
-     "fee": 0.30979582739808326,
-     "fee_rate": 0.0695,
-     "opened_utc": "2026-12-06 14:34",
-     "outcome": "Vermont Catamounts",
-     "shares": 17.944822541855398,
-     "title": "Spread: Florida Gators (-32.5)",
-     "token_id": "56653103865485316814994585273860514410856123751716601927120381159012492673560",
-     "trader": "HomeRunHazard",
-     "trader_price": 0.53,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:56691050624417568054287008292541403935458086132735485204229427175345398654163": {
@@ -8146,7 +8203,7 @@
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     }
    },
-   "realized_pnl": -1261.9814186035994,
+   "realized_pnl": -1279.2670426035995,
    "start_cash": 10000.0
   },
   "hrh_filtered": {
@@ -9338,22 +9395,6 @@
      "trader_price": 0.3300000089333332,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
-    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:28579995123643386676798359786124408346767954810684972916671056164911295508956": {
-     "category": "Sports",
-     "condition_id": "0x5a7ab2ecef235c6ef25907e759958ccc28773cec6c3e9e285cae22ebad694042",
-     "cost": 9.69673462461516,
-     "event_slug": "nfl-gb-no-2026-12-06",
-     "fee": 0.3032653753848391,
-     "fee_rate": 0.0695,
-     "opened_utc": "2026-12-06 17:02",
-     "outcome": "Under",
-     "shares": 17.63042659020938,
-     "title": "Packers vs. Saints: O/U 46.5",
-     "token_id": "28579995123643386676798359786124408346767954810684972916671056164911295508956",
-     "trader": "HomeRunHazard",
-     "trader_price": 0.54,
-     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:28724675397864583975296228165490144614743556018695298559088590526590356963572": {
      "category": "Sports",
      "condition_id": "0x26b8a43c07f7fb00e73791b5297e63bc42c1523ad7cf21d4240ca955559ec29f",
@@ -10488,22 +10529,6 @@
      "token_id": "56646203617332356287986904581808355347686738753165453041136459944700005838898",
      "trader": "HomeRunHazard",
      "trader_price": 0.41,
-     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-    },
-    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:56653103865485316814994585273860514410856123751716601927120381159012492673560": {
-     "category": "Sports",
-     "condition_id": "0x5f623ac37fc97503496023da5fe5524c3a7620586ce4d131e04dc901b7da6ed4",
-     "cost": 9.690204172601916,
-     "event_slug": "cbb-verm-fl-2026-12-06",
-     "fee": 0.30979582739808326,
-     "fee_rate": 0.0695,
-     "opened_utc": "2026-12-06 14:34",
-     "outcome": "Vermont Catamounts",
-     "shares": 17.944822541855398,
-     "title": "Spread: Florida Gators (-32.5)",
-     "token_id": "56653103865485316814994585273860514410856123751716601927120381159012492673560",
-     "trader": "HomeRunHazard",
-     "trader_price": 0.53,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:56701456681685834238012924415652961795656957219670654309799116665554906831756": {
@@ -12267,7 +12292,7 @@
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     }
    },
-   "realized_pnl": -833.3119904440273,
+   "realized_pnl": -853.3119904440273,
    "start_cash": 10000.0
   },
   "hrh_filtered_scaled": {
@@ -13459,22 +13484,6 @@
      "trader_price": 0.3300000089333332,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
-    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:28579995123643386676798359786124408346767954810684972916671056164911295508956": {
-     "category": "Sports",
-     "condition_id": "0x5a7ab2ecef235c6ef25907e759958ccc28773cec6c3e9e285cae22ebad694042",
-     "cost": 14.545101936922741,
-     "event_slug": "nfl-gb-no-2026-12-06",
-     "fee": 0.4548980630772587,
-     "fee_rate": 0.0695,
-     "opened_utc": "2026-12-06 17:02",
-     "outcome": "Under",
-     "shares": 26.445639885314073,
-     "title": "Packers vs. Saints: O/U 46.5",
-     "token_id": "28579995123643386676798359786124408346767954810684972916671056164911295508956",
-     "trader": "HomeRunHazard",
-     "trader_price": 0.54,
-     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:28724675397864583975296228165490144614743556018695298559088590526590356963572": {
      "category": "Sports",
      "condition_id": "0x26b8a43c07f7fb00e73791b5297e63bc42c1523ad7cf21d4240ca955559ec29f",
@@ -14593,22 +14602,6 @@
      "token_id": "56646203617332356287986904581808355347686738753165453041136459944700005838898",
      "trader": "HomeRunHazard",
      "trader_price": 0.41,
-     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-    },
-    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:56653103865485316814994585273860514410856123751716601927120381159012492673560": {
-     "category": "Sports",
-     "condition_id": "0x5f623ac37fc97503496023da5fe5524c3a7620586ce4d131e04dc901b7da6ed4",
-     "cost": 14.535306258902875,
-     "event_slug": "cbb-verm-fl-2026-12-06",
-     "fee": 0.46469374109712486,
-     "fee_rate": 0.0695,
-     "opened_utc": "2026-12-06 14:34",
-     "outcome": "Vermont Catamounts",
-     "shares": 26.9172338127831,
-     "title": "Spread: Florida Gators (-32.5)",
-     "token_id": "56653103865485316814994585273860514410856123751716601927120381159012492673560",
-     "trader": "HomeRunHazard",
-     "trader_price": 0.53,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:56701456681685834238012924415652961795656957219670654309799116665554906831756": {
@@ -16372,7 +16365,7 @@
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     }
    },
-   "realized_pnl": -1270.5261095072674,
+   "realized_pnl": -1300.5261095072674,
    "start_cash": 10000.0
   },
   "hrh_usgate": {
@@ -16721,8 +16714,8 @@
    "start_cash": 10000.0
   },
   "millionaires": {
-   "cash": 6595.245310479548,
-   "fees": 443.942000618509,
+   "cash": 6595.569176016047,
+   "fees": 443.9500750584356,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:15813411345215451246191073888553989389017826384935007640313942762378818539219": {
@@ -18133,22 +18126,6 @@
      "trader_price": 0.4500000868420916,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:28579995123643386676798359786124408346767954810684972916671056164911295508956": {
-     "category": "Sports",
-     "condition_id": "0x5a7ab2ecef235c6ef25907e759958ccc28773cec6c3e9e285cae22ebad694042",
-     "cost": 9.69673462461516,
-     "event_slug": "nfl-gb-no-2026-12-06",
-     "fee": 0.3032653753848391,
-     "fee_rate": 0.0695,
-     "opened_utc": "2026-12-06 17:02",
-     "outcome": "Under",
-     "shares": 17.63042659020938,
-     "title": "Packers vs. Saints: O/U 46.5",
-     "token_id": "28579995123643386676798359786124408346767954810684972916671056164911295508956",
-     "trader": "VeryLucky888",
-     "trader_price": 0.54,
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:29978919814164511343744394354021030635685538900845320002795206856196480439216": {
      "category": "Sports",
      "condition_id": "0x8bb8b3fd94f5a97c749d1baa76d38ced2fdae026d303c7159ced9d3e3184f743",
@@ -18661,22 +18638,6 @@
      "trader_price": 0.5,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:56653103865485316814994585273860514410856123751716601927120381159012492673560": {
-     "category": "Sports",
-     "condition_id": "0x5f623ac37fc97503496023da5fe5524c3a7620586ce4d131e04dc901b7da6ed4",
-     "cost": 9.69673462461516,
-     "event_slug": "cbb-verm-fl-2026-12-06",
-     "fee": 0.3032653753848391,
-     "fee_rate": 0.0695,
-     "opened_utc": "2026-12-06 16:11",
-     "outcome": "Vermont Catamounts",
-     "shares": 17.63042659020938,
-     "title": "Spread: Florida Gators (-32.5)",
-     "token_id": "56653103865485316814994585273860514410856123751716601927120381159012492673560",
-     "trader": "VeryLucky888",
-     "trader_price": 0.5500000017550702,
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:56949521073913479899666203500697958469357762525584130942739310336576688435980": {
      "category": "Sports",
      "condition_id": "0xa0e3f62e0c1d851ca965623f827418ea7a17a3d4038afae64e449bf1f8eac114",
@@ -18712,13 +18673,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:59082643901645254377844363767619788423973646236785548988730570997366093539094": {
      "category": "Sports",
      "condition_id": "0x6add09720e46f7439a377243a4678e2300ce50c16f0bd5e62ada7d61c26695a2",
-     "cost": 8.792857897398806,
+     "cost": 8.45581115210446,
      "event_slug": "nfl-phi-ari-2026-12-06",
-     "fee": 0.20777523211553375,
+     "fee": 0.19981081752422836,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-04 21:30",
      "outcome": "Eagles",
-     "shares": 13.322511965755767,
+     "shares": 12.811835078946151,
      "title": "Eagles vs. Cardinals",
      "token_id": "59082643901645254377844363767619788423973646236785548988730570997366093539094",
      "trader": "VeryLucky888",
@@ -20662,13 +20623,32 @@
      "wallet": "0xf705fa045201391d9632b7f3cde06a5e24453ca7"
     }
    },
-   "realized_pnl": -1130.1761027937328,
+   "realized_pnl": -1150.1972484171188,
    "start_cash": 10000.0
   },
   "millionaires_limit": {
    "cash": 9306.744326028076,
    "fees": 8.658613800993606,
    "pending": {
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:100160450578681749041538774422853724394747542129208878773562160257114717644129": {
+     "bid": 0.5100001616999466,
+     "book": "millionaires_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0x20e339079c8bf8d7df526a74d72309e50cc400389457cf881ad112d26095d205",
+     "event_slug": "nba-lal-okc-2026-12-06",
+     "market_slug": "nba-lal-okc-2026-12-06",
+     "outcome": "Thunder",
+     "posted_ts": 1796590245,
+     "time_utc": "2026-12-06 20:50",
+     "title": "Lakers vs. Thunder",
+     "token_id": "100160450578681749041538774422853724394747542129208878773562160257114717644129",
+     "trade_ts": 1796590232,
+     "trader": "VeryLucky888",
+     "trader_price": 0.5100001616999466,
+     "tx": "0x5ae9d2d1394c8f71a4d1df0426934433ae82e83e7258db27bd6ff58c932c6c83",
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:105093666570951757102811066835849742475923954031078074987208053198880196072209": {
      "bid": 0.57,
      "book": "millionaires_limit",
@@ -20896,25 +20876,6 @@
      "trader_price": 0.4100001534001135,
      "tx": "0xedbf4b27df5af694093569ec0a4958018d4f8d2f1b1294d222a0c33191969074",
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
-    "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029:50259390270632782081355945460291038814006148593505485811494760742230182163685": {
-     "bid": 0.5,
-     "book": "millionaires_limit",
-     "budget": 10.0,
-     "category": "Sports",
-     "condition_id": "0x5429b72431961206e7773ab98be3bd81d6c4ac78662b2e0c4398392482bbacab",
-     "event_slug": "nfl-car-min-2026-12-06",
-     "market_slug": "nfl-car-min-2026-12-06-total-44pt5",
-     "outcome": "Over",
-     "posted_ts": 1796588453,
-     "time_utc": "2026-12-06 20:20",
-     "title": "Panthers vs. Vikings: O/U 44.5",
-     "token_id": "50259390270632782081355945460291038814006148593505485811494760742230182163685",
-     "trade_ts": 1796588432,
-     "trader": "primm",
-     "trader_price": 0.5,
-     "tx": "0xfe1c6f3505cb652cb8cf808b42df16e46c25b48840458f577e7951573d65c61b",
-     "wallet": "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029"
     }
    },
    "positions": {
@@ -21190,22 +21151,6 @@
      "trader_price": 0.51,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:28579995123643386676798359786124408346767954810684972916671056164911295508956": {
-     "category": "Sports",
-     "condition_id": "0x5a7ab2ecef235c6ef25907e759958ccc28773cec6c3e9e285cae22ebad694042",
-     "cost": 4.0662,
-     "event_slug": "nfl-gb-no-2026-12-06",
-     "fee": 0.0,
-     "fee_rate": 0.0695,
-     "opened_utc": "2026-12-06 17:12",
-     "outcome": "Under",
-     "shares": 7.53,
-     "title": "Packers vs. Saints: O/U 46.5",
-     "token_id": "28579995123643386676798359786124408346767954810684972916671056164911295508956",
-     "trader": "VeryLucky888",
-     "trader_price": 0.54,
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:31262208166757289721171539409754948253151377577222931357649000258963807250941": {
      "category": "Sports",
      "condition_id": "0x0f3c776820718fd457e800aa2041ce75b5af2ded6d6116d2d38035d901da8d39",
@@ -21476,22 +21421,6 @@
      "token_id": "55372139836838813227712915978896044533994756112357112908387923941480304628331",
      "trader": "VeryLucky888",
      "trader_price": 0.72,
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:56653103865485316814994585273860514410856123751716601927120381159012492673560": {
-     "category": "Sports",
-     "condition_id": "0x5f623ac37fc97503496023da5fe5524c3a7620586ce4d131e04dc901b7da6ed4",
-     "cost": 10.0,
-     "event_slug": "cbb-verm-fl-2026-12-06",
-     "fee": 0.0,
-     "fee_rate": 0.0695,
-     "opened_utc": "2026-12-06 16:11",
-     "outcome": "Vermont Catamounts",
-     "shares": 18.18181812379933,
-     "title": "Spread: Florida Gators (-32.5)",
-     "token_id": "56653103865485316814994585273860514410856123751716601927120381159012492673560",
-     "trader": "VeryLucky888",
-     "trader_price": 0.5500000017550702,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:61005712656818415455965508210818043885442643444198473064961500735231231905809": {
@@ -22103,7 +22032,7 @@
      "wallet": "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029"
     }
    },
-   "realized_pnl": -6.888250079631113,
+   "realized_pnl": -20.954450079631112,
    "start_cash": 10000.0
   },
   "millionaires_usgate": {
@@ -22628,8 +22557,8 @@
    "start_cash": 10000.0
   },
   "millionaires_usgate1c": {
-   "cash": 8896.497895887993,
-   "fees": 137.15860486434613,
+   "cash": 8896.818285633848,
+   "fees": 137.16659264774526,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:100003243327080006580010127124907745258788871366438696787596125708561173848676": {
@@ -23144,22 +23073,6 @@
      "trader_price": 0.47,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:28579995123643386676798359786124408346767954810684972916671056164911295508956": {
-     "category": "Sports",
-     "condition_id": "0x5a7ab2ecef235c6ef25907e759958ccc28773cec6c3e9e285cae22ebad694042",
-     "cost": 9.69673462461516,
-     "event_slug": "nfl-gb-no-2026-12-06",
-     "fee": 0.30326537538483916,
-     "fee_rate": 0.0695,
-     "opened_utc": "2026-12-06 17:02",
-     "outcome": "Under",
-     "shares": 17.63042659020938,
-     "title": "Packers vs. Saints: O/U 46.5",
-     "token_id": "28579995123643386676798359786124408346767954810684972916671056164911295508956",
-     "trader": "VeryLucky888",
-     "trader_price": 0.54,
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:29978919814164511343744394354021030635685538900845320002795206856196480439216": {
      "category": "Sports",
      "condition_id": "0x8bb8b3fd94f5a97c749d1baa76d38ced2fdae026d303c7159ced9d3e3184f743",
@@ -23339,13 +23252,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:59082643901645254377844363767619788423973646236785548988730570997366093539094": {
      "category": "Sports",
      "condition_id": "0x6add09720e46f7439a377243a4678e2300ce50c16f0bd5e62ada7d61c26695a2",
-     "cost": 8.797337653024998,
+     "cost": 8.460119190290072,
      "event_slug": "nfl-phi-ari-2026-12-06",
-     "fee": 0.20329547648934146,
+     "fee": 0.19550277933861573,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-04 21:30",
      "outcome": "Eagles",
-     "shares": 13.179532064456925,
+     "shares": 12.674335865603103,
      "title": "Eagles vs. Cardinals",
      "token_id": "59082643901645254377844363767619788423973646236785548988730570997366093539094",
      "trader": "VeryLucky888",
@@ -24073,12 +23986,12 @@
      "wallet": "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029"
     }
    },
-   "realized_pnl": -287.6259815808261,
+   "realized_pnl": -297.6506029948559,
    "start_cash": 10000.0
   },
   "millionaires_usgate2c": {
-   "cash": 8616.94328301385,
-   "fees": 175.45555253942752,
+   "cash": 8617.263672759706,
+   "fees": 175.46354032282665,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:100003243327080006580010127124907745258788871366438696787596125708561173848676": {
@@ -24721,22 +24634,6 @@
      "trader_price": 0.47,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:28579995123643386676798359786124408346767954810684972916671056164911295508956": {
-     "category": "Sports",
-     "condition_id": "0x5a7ab2ecef235c6ef25907e759958ccc28773cec6c3e9e285cae22ebad694042",
-     "cost": 9.69673462461516,
-     "event_slug": "nfl-gb-no-2026-12-06",
-     "fee": 0.30326537538483916,
-     "fee_rate": 0.0695,
-     "opened_utc": "2026-12-06 17:02",
-     "outcome": "Under",
-     "shares": 17.63042659020938,
-     "title": "Packers vs. Saints: O/U 46.5",
-     "token_id": "28579995123643386676798359786124408346767954810684972916671056164911295508956",
-     "trader": "VeryLucky888",
-     "trader_price": 0.54,
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:29978919814164511343744394354021030635685538900845320002795206856196480439216": {
      "category": "Sports",
      "condition_id": "0x8bb8b3fd94f5a97c749d1baa76d38ced2fdae026d303c7159ced9d3e3184f743",
@@ -25044,13 +24941,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:59082643901645254377844363767619788423973646236785548988730570997366093539094": {
      "category": "Sports",
      "condition_id": "0x6add09720e46f7439a377243a4678e2300ce50c16f0bd5e62ada7d61c26695a2",
-     "cost": 8.797337653024998,
+     "cost": 8.460119190290072,
      "event_slug": "nfl-phi-ari-2026-12-06",
-     "fee": 0.20329547648934146,
+     "fee": 0.19550277933861573,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-04 21:30",
      "outcome": "Eagles",
-     "shares": 13.179532064456925,
+     "shares": 12.674335865603103,
      "title": "Eagles vs. Cardinals",
      "token_id": "59082643901645254377844363767619788423973646236785548988730570997366093539094",
      "trader": "VeryLucky888",
@@ -25922,7 +25819,7 @@
      "wallet": "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029"
     }
    },
-   "realized_pnl": -338.3719601530277,
+   "realized_pnl": -348.3965815670575,
    "start_cash": 10000.0
   },
   "monthly_picks": {
@@ -27317,8 +27214,8 @@
   "consistent:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796584589,
   "consistent:0x2b3d1e9bdf941d435dc91a8b974b86f7064c8db7": 1796577469,
   "consistent:0x40c5a949d84bbe1eecef2fb74a6d53c9a05f1c18": 1796077486,
-  "consistent:0x44b637282c62c62eb96f79ab8952b9bb0c63672a": 1796524696,
-  "consistent:0x620f9b1d13960f1380fc7abd7d556dedfe52512b": 1796590069,
+  "consistent:0x44b637282c62c62eb96f79ab8952b9bb0c63672a": 1796590240,
+  "consistent:0x620f9b1d13960f1380fc7abd7d556dedfe52512b": 1796590230,
   "consistent:0x853c37a959a5791b849e3f3225c7f5963746bd03": 1796585666,
   "consistent:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "consistent:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796589751,
@@ -27337,8 +27234,8 @@
   "consistent_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796584589,
   "consistent_limit:0x2b3d1e9bdf941d435dc91a8b974b86f7064c8db7": 1796577469,
   "consistent_limit:0x40c5a949d84bbe1eecef2fb74a6d53c9a05f1c18": 1796077486,
-  "consistent_limit:0x44b637282c62c62eb96f79ab8952b9bb0c63672a": 1796524696,
-  "consistent_limit:0x620f9b1d13960f1380fc7abd7d556dedfe52512b": 1796590069,
+  "consistent_limit:0x44b637282c62c62eb96f79ab8952b9bb0c63672a": 1796590240,
+  "consistent_limit:0x620f9b1d13960f1380fc7abd7d556dedfe52512b": 1796590230,
   "consistent_limit:0x853c37a959a5791b849e3f3225c7f5963746bd03": 1796585666,
   "consistent_limit:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "consistent_limit:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796589751,
@@ -27357,7 +27254,7 @@
   "millionaires:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796590227,
+  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796590240,
   "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
@@ -27366,49 +27263,49 @@
   "millionaires:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796345545,
   "millionaires:0xcc500cbcc8b7cf5bd21975ebbea34f21b5644c82": 1796152525,
-  "millionaires:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796590132,
+  "millionaires:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796590259,
   "millionaires:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796578945,
   "millionaires:0xf0318c32136c2db7fec88b84869aee6a1106c80c": 1796151890,
   "millionaires:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_limit:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796590227,
+  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796590240,
   "millionaires_limit:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_limit:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_limit:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
   "millionaires_limit:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_limit:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796345545,
-  "millionaires_limit:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796590132,
+  "millionaires_limit:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796590259,
   "millionaires_limit:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796578945,
   "millionaires_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_usgate1c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
-  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796590227,
+  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796590240,
   "millionaires_usgate1c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate1c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
-  "millionaires_usgate1c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796590132,
+  "millionaires_usgate1c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796590259,
   "millionaires_usgate1c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796578945,
   "millionaires_usgate2c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
-  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796590227,
+  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796590240,
   "millionaires_usgate2c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate2c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
-  "millionaires_usgate2c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796590132,
+  "millionaires_usgate2c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796590259,
   "millionaires_usgate2c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796578945,
   "millionaires_usgate:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires_usgate:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796590227,
+  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796590240,
   "millionaires_usgate:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_usgate:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_usgate:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
   "millionaires_usgate:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796345545,
-  "millionaires_usgate:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796590132,
+  "millionaires_usgate:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796590259,
   "millionaires_usgate:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796578945,
   "millionaires_usgate:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "monthly_picks:0x23d81ba9371e576015c1e562db09c689f56b0288": 1796491592,
   "monthly_picks:0x6139c42e48cf190e67a0a85d492413b499336b7a": 1796548413,
   "monthly_picks:0x76eca4109d0dfe8649d5e3861dfccac67ae7d630": 1796509320,
   "monthly_picks:0xd24b95551eb288ff82bb625dcd7f32f62abdef76": 1796584546,
-  "monthly_picks:0xe234959595e01dacd391a9502a6ad0edf4e3304a": 1796588828,
+  "monthly_picks:0xe234959595e01dacd391a9502a6ad0edf4e3304a": 1796590257,
   "monthly_picks:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1796584703,
   "monthly_picks:0xeecca68c6ba447d104fe8945aa143344dd858392": 1796589593,
   "nonsports_limit:0x000d257d2dc7616feaef4ae0f14600fdf50a758e": 1796333301,
@@ -27427,8 +27324,8 @@
   "nonsports_limit:0x2b3d1e9bdf941d435dc91a8b974b86f7064c8db7": 1796577469,
   "nonsports_limit:0x3e03eaee9fa9d188e2a15e8bfd9c34b95e44b571": 1796422517,
   "nonsports_limit:0x40c5a949d84bbe1eecef2fb74a6d53c9a05f1c18": 1796077486,
-  "nonsports_limit:0x44b637282c62c62eb96f79ab8952b9bb0c63672a": 1796524696,
-  "nonsports_limit:0x620f9b1d13960f1380fc7abd7d556dedfe52512b": 1796590069,
+  "nonsports_limit:0x44b637282c62c62eb96f79ab8952b9bb0c63672a": 1796590240,
+  "nonsports_limit:0x620f9b1d13960f1380fc7abd7d556dedfe52512b": 1796590230,
   "nonsports_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796459968,
   "nonsports_limit:0x686beac4a954696574277b0fdd353f1d9708a463": 1796563214,
   "nonsports_limit:0x6acc53b652be5105fe12e90abe825b24bcfe6a11": 1796525755,
@@ -27564,5 +27461,5 @@
   "tryout_usgate:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
   "tryout_usgate:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796288379
  },
- "last_run_utc": "2026-12-06 20:50"
+ "last_run_utc": "2026-12-06 20:51"
 }
