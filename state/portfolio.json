@@ -11616,8 +11616,8 @@
    "start_cash": 10000.0
   },
   "millionaires": {
-   "cash": 7001.612862191035,
-   "fees": 403.5691675529197,
+   "cash": 6991.612862191035,
+   "fees": 403.70626194092637,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:15813411345215451246191073888553989389017826384935007640313942762378818539219": {
@@ -12114,6 +12114,22 @@
      "token_id": "104220648616929534314040227191239292954574224720344941937920587905954925019862",
      "trader": "VeryLucky888",
      "trader_price": 0.6100000054599999,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:107080259784890553170924724480795814052001844318266148773514502739803936455349": {
+     "category": "Sports",
+     "condition_id": "0xe512ad9b4b093e3bec2cc06d34fb5112309a70689c1a8a87fd71d415eb488ec3",
+     "cost": 9.862905611993293,
+     "event_slug": "cbb-vand-cah-2026-12-06",
+     "fee": 0.13709438800670676,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-06 15:36",
+     "outcome": "Vanderbilt Commodores",
+     "shares": 12.328632014991616,
+     "title": "Vanderbilt Commodores vs. California Golden Bears",
+     "token_id": "107080259784890553170924724480795814052001844318266148773514502739803936455349",
+     "trader": "VeryLucky888",
+     "trader_price": 0.79,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:107265406261984604814518822530978955082990427918025685735120161665133168305586": {
@@ -14985,9 +15001,28 @@
    "start_cash": 10000.0
   },
   "millionaires_limit": {
-   "cash": 9548.680519373336,
+   "cash": 9528.680519373336,
    "fees": 7.5303029069286636,
    "pending": {
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:107080259784890553170924724480795814052001844318266148773514502739803936455349": {
+     "bid": 0.79,
+     "book": "millionaires_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0xe512ad9b4b093e3bec2cc06d34fb5112309a70689c1a8a87fd71d415eb488ec3",
+     "event_slug": "cbb-vand-cah-2026-12-06",
+     "market_slug": "cbb-vand-cah-2026-12-06",
+     "outcome": "Vanderbilt Commodores",
+     "posted_ts": 1796571425,
+     "time_utc": "2026-12-06 15:36",
+     "title": "Vanderbilt Commodores vs. California Golden Bears",
+     "token_id": "107080259784890553170924724480795814052001844318266148773514502739803936455349",
+     "trade_ts": 1796571396,
+     "trader": "VeryLucky888",
+     "trader_price": 0.79,
+     "tx": "0x5f589178b69dfb70b460e98a54dd9339de1051024260f9ad3222888d59dce7f3",
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:107670241574122519910671266084310439903039384615233656627720421113334187793405": {
      "bid": 0.68,
      "book": "millionaires_limit",
@@ -15100,6 +15135,25 @@
      "trader": "VeryLucky888",
      "trader_price": 0.4400000113239975,
      "tx": "0x9f6a28e84c9007930d1d34dcbc0fdbdb6654d4925b1b711f3917aa3a8d25acb0",
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:49027848116523798836830245092304216224812623864565304969007729147459382344136": {
+     "bid": 0.2800001035,
+     "book": "millionaires_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0x7991085910358cd6d8bae786158661e6962a4beb07da0d377936ae34cd91ac18",
+     "event_slug": "nfl-lac-tb-2026-12-06",
+     "market_slug": "nfl-lac-tb-2026-12-06",
+     "outcome": "Chargers",
+     "posted_ts": 1796571425,
+     "time_utc": "2026-12-06 15:36",
+     "title": "Chargers vs. Buccaneers",
+     "token_id": "49027848116523798836830245092304216224812623864565304969007729147459382344136",
+     "trade_ts": 1796571390,
+     "trader": "VeryLucky888",
+     "trader_price": 0.2800001035,
+     "tx": "0x12e360127a6354a19b5a573067ca56e491102f3365c668e2494da5cc9de7242d",
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:50005345995962121024410688717578335240251404096467573994327096737108060823874": {
@@ -20473,7 +20527,7 @@
   "millionaires:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796571373,
+  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796571400,
   "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
@@ -20488,7 +20542,7 @@
   "millionaires:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_limit:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796571373,
+  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796571400,
   "millionaires_limit:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_limit:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_limit:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -20498,20 +20552,20 @@
   "millionaires_limit:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796568237,
   "millionaires_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_usgate1c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
-  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796571373,
+  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796571400,
   "millionaires_usgate1c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate1c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate1c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796571163,
   "millionaires_usgate1c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796568237,
   "millionaires_usgate2c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
-  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796571373,
+  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796571400,
   "millionaires_usgate2c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate2c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate2c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796571163,
   "millionaires_usgate2c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796568237,
   "millionaires_usgate:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires_usgate:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796571373,
+  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796571400,
   "millionaires_usgate:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_usgate:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_usgate:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -20680,5 +20734,5 @@
   "tryout_usgate:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
   "tryout_usgate:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796288379
  },
- "last_run_utc": "2026-12-06 15:36"
+ "last_run_utc": "2026-12-06 15:37"
 }
