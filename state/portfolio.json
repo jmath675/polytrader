@@ -71,28 +71,26 @@
      "trader_price": 0.3,
      "tx": "0x3b79a6dd8f167cef761a14f0cf6af9b8dfa4da82a41549a04296cc17841dde95",
      "wallet": "0x52b7fc8a97df5f18974c06a83909f60c81010aa1"
-    },
+    }
+   },
+   "positions": {
     "0x52b7fc8a97df5f18974c06a83909f60c81010aa1:901168238670471354464783757849215213494702165278512450317414944191566315521": {
-     "bid": 0.2900000185,
-     "book": "clv_tryout_limit",
-     "budget": 10.0,
      "category": "Sports",
      "condition_id": "0x01fe0b0bbc9f5be5748f004104f3c5be9e000000000000000000000000000000",
+     "cost": 10.0,
      "event_slug": "cs2-rstr-kzg-2026-12-07",
-     "market_slug": "cs2-rstr-kzg-2026-12-07",
+     "fee": 0.0,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-07 08:55",
      "outcome": "KZG",
-     "posted_ts": 1796632289,
-     "time_utc": "2026-12-07 08:30",
+     "shares": 34.48275642092761,
      "title": "Counter-Strike: Rooster vs KZG (BO3) - ESL Challenger League Oceania Cup #4 Playoffs",
      "token_id": "901168238670471354464783757849215213494702165278512450317414944191566315521",
-     "trade_ts": 1796632253,
      "trader": "SimpleTony",
      "trader_price": 0.2900000185,
-     "tx": "0xa76e7f34006ed00862ca2c6f62553246665fee2d3921c856c12ce42aa820ee1f",
      "wallet": "0x52b7fc8a97df5f18974c06a83909f60c81010aa1"
     }
    },
-   "positions": {},
    "realized_pnl": -72.28875362714764,
    "start_cash": 10000.0
   },
@@ -6558,10 +6556,10 @@
   "consistent_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796573253,
   "consistent_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796633542,
   "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796616295,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796633605,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796633605,
-  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796633605,
-  "hrh_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796633605,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796633945,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796633945,
+  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796633945,
+  "hrh_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796633945,
   "millionaires:0x44c1dfe43260c94ed4f1d00de2e1f80fb113ebc1": 1796151890,
   "millionaires:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
@@ -6635,7 +6633,7 @@
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796427817,
   "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796483447,
   "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796633776,
-  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796633789,
+  "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796633944,
   "nonsports_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "nonsports_limit:0x2a97e8680fbed0ffcb4661cac73b066dd3e12ffb": 1796585837,
   "nonsports_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796597033,
@@ -6779,5 +6777,5 @@
   "tryout_usgate:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
   "tryout_usgate:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796288379
  },
- "last_run_utc": "2026-12-07 08:58"
+ "last_run_utc": "2026-12-07 08:59"
 }
