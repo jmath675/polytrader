@@ -1,0 +1,365 @@
+{
+ "learned_utc": "2026-12-07",
+ "rule": "skip timing/sport with 20+ bets and ROI < -5% over 120 days; stake x clamp(ROI/5%, 0.5, 2)",
+ "test": {
+  "baseline": [
+   28530,
+   0.0515340764295506
+  ],
+  "timing": [
+   27203,
+   0.04647060595303121
+  ],
+  "sport": [
+   27872,
+   0.047733090682448104
+  ],
+  "both": [
+   26931,
+   0.047052465429304566
+  ],
+  "sized": [
+   26931,
+   0.06799413349208779
+  ]
+ },
+ "traders": {
+  "0x48185887c8dc95de60ee89722f1d0ee7894cbf0b": {
+   "skip_timing": [
+    "in-game"
+   ],
+   "skip_sports": [
+    "tennis",
+    "btc",
+    "anthropic"
+   ],
+   "stake_mult": 2.0,
+   "name": "Liquidifier"
+  },
+  "0xda3a9b7afff7b44ad4fd75308723194e0a11381f": {
+   "skip_timing": [
+    "in-game"
+   ],
+   "skip_sports": [],
+   "stake_mult": 1.14,
+   "name": "Gooooooollllllllll"
+  },
+  "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": {
+   "skip_timing": [],
+   "skip_sports": [
+    "cfb",
+    "es2",
+    "itf",
+    "ukr1",
+    "fif",
+    "lal",
+    "ucl",
+    "ere",
+    "ufc",
+    "tur",
+    "euroleague",
+    "col",
+    "elc",
+    "uwcl",
+    "bknbb",
+    "spl"
+   ],
+   "stake_mult": 0.84,
+   "name": "VeryLucky888"
+  },
+  "0xe234959595e01dacd391a9502a6ad0edf4e3304a": {
+   "skip_timing": [
+    "in-game"
+   ],
+   "skip_sports": [
+    "israel",
+    "which",
+    "esports"
+   ],
+   "stake_mult": 0.5,
+   "name": "0xa7517ed7"
+  },
+  "0x1a5c09d9a082aaf2a543b1fc7bce36c41dd8a375": {
+   "skip_timing": [],
+   "skip_sports": [
+    "esports"
+   ],
+   "stake_mult": 0.5,
+   "name": "0x1a5c09d9a082aAF2A543b1Fc7bCE36c41dD8a375-1774116788380"
+  },
+  "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": {
+   "skip_timing": [
+    "early"
+   ],
+   "skip_sports": [
+    "nfl",
+    "wnba"
+   ],
+   "stake_mult": 0.82,
+   "name": "betabot"
+  },
+  "0xf64745161e46cbd2143f021edd92cf6bed850ccb": {
+   "skip_timing": [],
+   "skip_sports": [
+    "nba",
+    "clf"
+   ],
+   "stake_mult": 2.0,
+   "name": "qZ83rxV0x7Kqj9T"
+  },
+  "0x4f0eaecdea458c5ec4a248ce6a8443975bae0200": {
+   "skip_timing": [
+    "same day",
+    "no start"
+   ],
+   "skip_sports": [
+    "btc"
+   ],
+   "stake_mult": 0.5,
+   "name": "suleng66"
+  },
+  "0xa6d188fb70c2e2e9ad411c42c02379ed3020286a": {
+   "skip_timing": [],
+   "skip_sports": [
+    "uel",
+    "fl1",
+    "lal"
+   ],
+   "stake_mult": 0.54,
+   "name": "zhuz632"
+  },
+  "0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": {
+   "skip_timing": [],
+   "skip_sports": [
+    "wnba"
+   ],
+   "stake_mult": 0.5,
+   "name": "0x4278F7E5CB5f2d68d204d7403270c79CB07e0E92-1762724768941"
+  },
+  "0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": {
+   "skip_timing": [],
+   "skip_sports": [
+    "how",
+    "will",
+    "solana",
+    "ned2"
+   ],
+   "stake_mult": 2.0,
+   "name": "BetaShrimp"
+  },
+  "0xd24b95551eb288ff82bb625dcd7f32f62abdef76": {
+   "skip_timing": [],
+   "skip_sports": [
+    "israel",
+    "mecklenburg",
+    "spain"
+   ],
+   "stake_mult": 2.0,
+   "name": "FakePolls"
+  },
+  "0x3f2c106ce6f2b22c5db52feba19be7dabc45db9d": {
+   "skip_timing": [],
+   "skip_sports": [
+    "uel"
+   ],
+   "stake_mult": 1.55,
+   "name": "syh3186"
+  },
+  "0xa974826f82380f9bb3d5b9c722c50f82fb1aef79": {
+   "skip_timing": [
+    "in-game"
+   ],
+   "skip_sports": [],
+   "stake_mult": 0.5,
+   "name": "tmoneeey"
+  },
+  "0xe47c09fc713a466b73f8776c26008c4fe38ce31a": {
+   "skip_timing": [
+    "same day",
+    "in-game"
+   ],
+   "skip_sports": [
+    "esports"
+   ],
+   "stake_mult": 0.5,
+   "name": "bigbigrocket1"
+  },
+  "0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": {
+   "skip_timing": [],
+   "skip_sports": [
+    "cfb"
+   ],
+   "stake_mult": 0.64,
+   "name": "Elaran1993"
+  },
+  "0x6139c42e48cf190e67a0a85d492413b499336b7a": {
+   "skip_timing": [],
+   "skip_sports": [
+    "us"
+   ],
+   "stake_mult": 2.0,
+   "name": "RememberAmalek"
+  },
+  "0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": {
+   "skip_timing": [
+    "no start"
+   ],
+   "skip_sports": [],
+   "stake_mult": 0.96,
+   "name": "JabJabich"
+  },
+  "0xeecca68c6ba447d104fe8945aa143344dd858392": {
+   "skip_timing": [],
+   "skip_sports": [
+    "nba"
+   ],
+   "stake_mult": 2.0,
+   "name": "lightotunnel35"
+  },
+  "0xc4a68d127318fd917a188c35e839a0707e374e4e": {
+   "skip_timing": [
+    "same day"
+   ],
+   "skip_sports": [],
+   "stake_mult": 0.5,
+   "name": "Raisuu"
+  },
+  "0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": {
+   "skip_timing": [],
+   "skip_sports": [
+    "bra",
+    "conl"
+   ],
+   "stake_mult": 2.0,
+   "name": "lukibazdonauki754"
+  },
+  "0x970998da056e60c707d9b1fc55cfdf3d68c252ab": {
+   "skip_timing": [],
+   "skip_sports": [
+    "euroleague"
+   ],
+   "stake_mult": 2.0,
+   "name": "Cypya"
+  },
+  "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": {
+   "skip_timing": [],
+   "skip_sports": [],
+   "stake_mult": 0.5,
+   "name": "primm"
+  },
+  "0x4ebc2722adc772bde8680792d0a6fdf15499a33d": {
+   "skip_timing": [],
+   "skip_sports": [],
+   "stake_mult": 0.52,
+   "name": "aaaa298"
+  },
+  "0xecc1a819084d80c7e53191eb2a59c1f6c2589717": {
+   "skip_timing": [],
+   "skip_sports": [],
+   "stake_mult": 2.0,
+   "name": "cukkerman"
+  },
+  "0x0f4020972342a4f1b1d546491d59c6c39cd3567c": {
+   "skip_timing": [],
+   "skip_sports": [],
+   "stake_mult": 0.9,
+   "name": "AltMind"
+  },
+  "0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": {
+   "skip_timing": [],
+   "skip_sports": [],
+   "stake_mult": 2.0,
+   "name": "BigRabbit"
+  },
+  "0x52b7fc8a97df5f18974c06a83909f60c81010aa1": {
+   "skip_timing": [],
+   "skip_sports": [],
+   "stake_mult": 0.75,
+   "name": "SimpleTony"
+  },
+  "0xbe5334f738b8df35ae2885fbbd552fe2bafbc1db": {
+   "skip_timing": [],
+   "skip_sports": [],
+   "stake_mult": 0.5,
+   "name": "goofyseal8299"
+  },
+  "0x82aad706e75a6cd9dac807109649a6ded01d2777": {
+   "skip_timing": [],
+   "skip_sports": [],
+   "stake_mult": 1.38,
+   "name": "0x82aad706e75a6cd9dac807109649a6ded01d2777-1794136139118"
+  },
+  "0xde6ac29d109206b9cec30e930115e912028b80dc": {
+   "skip_timing": [],
+   "skip_sports": [],
+   "stake_mult": 1.68,
+   "name": "sange772"
+  },
+  "0x018d6c652ca2f1d428a1186faafcf03b537eac8a": {
+   "skip_timing": [],
+   "skip_sports": [],
+   "stake_mult": 2.0,
+   "name": "GetsOnBase"
+  },
+  "0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": {
+   "skip_timing": [],
+   "skip_sports": [],
+   "stake_mult": 0.5,
+   "name": "jup11"
+  },
+  "0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": {
+   "skip_timing": [],
+   "skip_sports": [],
+   "stake_mult": 2.0,
+   "name": "superior30"
+  },
+  "0xabb20e32dc571cfccd5aa8c419ecabb8d252bf29": {
+   "skip_timing": [],
+   "skip_sports": [],
+   "stake_mult": 0.5,
+   "name": "GainMuscles"
+  },
+  "0xe73ee729fc8ac69c3ee6ca70dedb3875070574fe": {
+   "skip_timing": [],
+   "skip_sports": [],
+   "stake_mult": 2.0,
+   "name": "crossfire154"
+  },
+  "0xa18d2ec785c1fa0b0d12aca986eed3e9cd8d9b51": {
+   "skip_timing": [],
+   "skip_sports": [],
+   "stake_mult": 0.5,
+   "name": "bijiben3"
+  },
+  "0xa3fec54e1310fb6a05191420c9d44df4087caac5": {
+   "skip_timing": [],
+   "skip_sports": [],
+   "stake_mult": 0.95,
+   "name": "tian888"
+  },
+  "0xe16d3f2a5807999b358affd9445c3a09e45e5e30": {
+   "skip_timing": [],
+   "skip_sports": [],
+   "stake_mult": 1.42,
+   "name": "0xE16D3F2A5807999b358aFfD9445C3a09E45E5e30-1776429210592"
+  },
+  "0x5268527977f700f9bf9b6d5cd843859e4e70135d": {
+   "skip_timing": [],
+   "skip_sports": [],
+   "stake_mult": 0.5,
+   "name": "HomeRunHazard"
+  },
+  "0x23d81ba9371e576015c1e562db09c689f56b0288": {
+   "skip_timing": [],
+   "skip_sports": [],
+   "stake_mult": 2.0,
+   "name": "flawfence"
+  },
+  "0x76eca4109d0dfe8649d5e3861dfccac67ae7d630": {
+   "skip_timing": [],
+   "skip_sports": [],
+   "stake_mult": 2.0,
+   "name": "hqb.prediction"
+  }
+ }
+}

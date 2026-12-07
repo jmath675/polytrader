@@ -161,7 +161,23 @@ def us_match(event_slug, market_slug, outcome):
 
 
 # ---- main cycle ----------------------------------------------------------------
+_RULES = None
+
+
+def trader_rule(wallet):
+    """Per-trader rules learned from 120 days of history (state/trader_rules.json, Dec 7)."""
+    global _RULES
+    if _RULES is None:
+        _RULES = {w.lower(): r for w, r in load(os.path.join(C.STATE, "trader_rules.json"), {}).get("traders", {}).items()}
+    return _RULES.get(wallet.lower(), {})
+
+
 def book_wallets(name, cfg):
+    if cfg.get("wallets_from_books"):  # union of other books' traders
+        out = {}
+        for b in cfg["wallets_from_books"]:
+            out.update(book_wallets(b, C.BOOKS[b]))
+        return {w: n for w, n in out.items() if w.lower() not in C.DROPPED_WALLETS}
     if cfg.get("wallets_from"):
         base = C.BOOKS[cfg["wallets_from"]]
         cfg = {**base, "include_promoted": cfg.get("include_promoted"), "wallets_from": None}
@@ -383,6 +399,20 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                 return
             if cfg.get("min_hours_before") and (start is None or start - tr["timestamp"] < 3600 * cfg["min_hours_before"]):
                 return  # early-bet book: only bets placed well before the game
+        if wallet.lower() in C.DROPPED_WALLETS:
+            return
+        if cfg.get("trader_rules"):  # skip this trader's losing timing window / sport (Dec 7)
+            rule = trader_rule(wallet)
+            gs = (mi.get("game_start") or "").replace(" ", "T").replace("Z", "+00:00")
+            if re.search(r"[+-]\d\d$", gs): gs += ":00"
+            try: hrs = (dt.datetime.fromisoformat(gs).timestamp() - tr["timestamp"]) / 3600
+            except ValueError: hrs = None
+            timing = "no start" if hrs is None else "in-game" if hrs <= 0 else "same day" if hrs < 12 else "early"
+            pre = (tr.get("event_slug") or "?").split("-")[0]
+            sport = {"cs2": "esports", "lol": "esports", "val": "esports", "dota2": "esports", "atp": "tennis", "wta": "tennis"}.get(pre, pre)
+            if timing in rule.get("skip_timing", []) or sport in rule.get("skip_sports", []):
+                log_fill({**base, "action": "SKIP", "category": mi["category"], "note": f"trader rule: skip {timing if timing in rule.get('skip_timing', []) else sport}"})
+                return
         if cfg.get("skip_if_other_side") and api.holds_other_side(wallet, cond, token):
             return
         if cfg.get("hot_7d_pnl") and trailing_pnl(wallet) > cfg["hot_7d_pnl"]:
@@ -401,6 +431,8 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                 log_fill({**base, "action": "SKIP", "category": mi["category"], "note": "not on Polymarket US"})
                 return
         stake = cfg["stake"]
+        if cfg.get("edge_sized"):
+            stake *= trader_rule(wallet).get("stake_mult", 0.5)
         if cfg.get("losing_week_mult") and trailing_pnl(wallet) < 0:
             stake *= cfg["losing_week_mult"]
         stake = min(stake, bk["cash"])

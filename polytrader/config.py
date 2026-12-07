@@ -134,7 +134,21 @@ BOOKS = {
                                 "0xf64745161e46cbd2143f021edd92cf6bed850ccb": "qZ83rxV0x7Kqj9T",
                                 "0xeecca68c6ba447d104fe8945aa143344dd858392": "lightotunnel35",
                                 "0x3f2c106ce6f2b22c5db52feba19be7dabc45db9d": "syh3186",
-                                "0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": "Elaran1993"}},
+                                "0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": "Elaran1993",
+                                "0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": "lukibazdonauki754",
+                                "0xecc1a819084d80c7e53191eb2a59c1f6c2589717": "cukkerman"}},
+    # Dec 7 (user approved): per-trader rules from state/trader_rules.json (skip a trader's timing window or sport
+    # with 20+ bets at ROI < -5% over 120 days; stake x clamp(ROI/5%, 0.5, 2)). Walk-forward test (learn on
+    # days 120-60, test on last 60, 28.5k bets): baseline +5.2%, skip rules +4.7%, skip rules + sizing +6.8%.
+    "millionaires_rules": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "skip_in_game": False,
+                           "skip_if_other_side": True, "include_promoted": True, "wallets_from": "millionaires", "trader_rules": True},
+    "tryout_rules": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "source": "scout",
+                     "skip_if_other_side": True, "trader_rules": True},
+    "clv_rules": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "source": "scout_clv",
+                  "skip_if_other_side": True, "trader_rules": True},
+    "edge_sized_usgate": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "us_price_gate": True,
+                          "skip_if_other_side": True, "trader_rules": True, "edge_sized": True, "sports_only": True,
+                          "wallets_from_books": ["millionaires", "tryout", "clv_tryout", "homerunhazard", "early_birds"]},
     "elections": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "source": "scout_elections",
                   "only_elections": True, "skip_if_other_side": True},
 }
@@ -144,6 +158,9 @@ BOOKS = {
 for _b in BOOKS.values():
     if _b.get("source") in ("scout", "scout_clv", "scout_millionaires") or _b.get("wallets_from"):
         _b["sports_only"] = True
+
+# Dec 7 (user): dropped from every book (catalogue: -34% over 95 bets, losing in every timing window).
+DROPPED_WALLETS = {"0xe47c09fc713a466b73f8776c26008c4fe38ce31a"}  # bigbigrocket1
 
 # --- Digest email (GitHub secrets) ---
 SMTP_HOST = os.environ.get("SMTP_HOST", "smtp.gmail.com")
