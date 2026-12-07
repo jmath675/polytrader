@@ -50,9 +50,29 @@
    "start_cash": 10000.0
   },
   "clv_tryout_limit": {
-   "cash": 9917.711246372854,
+   "cash": 9907.711246372854,
    "fees": 0.0,
-   "pending": {},
+   "pending": {
+    "0x52b7fc8a97df5f18974c06a83909f60c81010aa1:564318088104210554814947756055510458484156289941940594164723888305068834817": {
+     "bid": 0.300000007,
+     "book": "clv_tryout_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0x013f64893bc04d3590c158d21ccba46968000000000000000000000000000000",
+     "event_slug": "dota2-ty-1win-2026-12-07",
+     "market_slug": "dota2-ty-1win-2026-12-07",
+     "outcome": "1win",
+     "posted_ts": 1796635333,
+     "time_utc": "2026-12-07 09:22",
+     "title": "Dota 2: Team Yandex vs 1win (BO3) - DreamLeague Group Stage",
+     "token_id": "564318088104210554814947756055510458484156289941940594164723888305068834817",
+     "trade_ts": 1796635322,
+     "trader": "SimpleTony",
+     "trader_price": 0.300000007,
+     "tx": "0xe6ba3fb20e37c2d53572a3422cca36e91cde2126ef8eb1fa869eae3774bd64da",
+     "wallet": "0x52b7fc8a97df5f18974c06a83909f60c81010aa1"
+    }
+   },
    "positions": {
     "0x52b7fc8a97df5f18974c06a83909f60c81010aa1:901168238670471354464783757849215213494702165278512450317414944191566315521": {
      "category": "Sports",
@@ -6539,27 +6559,27 @@
  "created_utc": "2026-11-30 22:24",
  "cursor": {
   "clv_mid:0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": 1796601189,
-  "clv_mid:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796635190,
+  "clv_mid:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796635322,
   "clv_mid:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1796632212,
   "clv_mid:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796601189,
   "clv_mid:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796624870,
   "clv_tryout:0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": 1796455420,
-  "clv_tryout:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796635190,
+  "clv_tryout:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796635322,
   "clv_tryout:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1796632212,
   "clv_tryout:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "clv_tryout:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796624870,
   "clv_tryout_limit:0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": 1796455420,
-  "clv_tryout_limit:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796635190,
+  "clv_tryout_limit:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796635322,
   "clv_tryout_limit:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1796632212,
   "clv_tryout_limit:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "clv_tryout_limit:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796624870,
   "clv_usgate2c:0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": 1796455420,
-  "clv_usgate2c:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796635190,
+  "clv_usgate2c:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796635322,
   "clv_usgate2c:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1796632212,
   "clv_usgate2c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "clv_usgate2c:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796624870,
   "clv_usgate:0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": 1796455420,
-  "clv_usgate:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796635190,
+  "clv_usgate:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796635322,
   "clv_usgate:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1796632212,
   "clv_usgate:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "clv_usgate:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796624870,
@@ -6824,5 +6844,5 @@
   "tryout_usgate:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
   "tryout_usgate:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796288379
  },
- "last_run_utc": "2026-12-07 09:21"
+ "last_run_utc": "2026-12-07 09:22"
 }
