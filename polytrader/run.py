@@ -381,6 +381,8 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                 return  # can't tell pre-game from in-game
             if start is not None and tr["timestamp"] >= start:
                 return
+            if cfg.get("min_hours_before") and (start is None or start - tr["timestamp"] < 3600 * cfg["min_hours_before"]):
+                return  # early-bet book: only bets placed well before the game
         if cfg.get("skip_if_other_side") and api.holds_other_side(wallet, cond, token):
             return
         if cfg.get("hot_7d_pnl") and trailing_pnl(wallet) > cfg["hot_7d_pnl"]:

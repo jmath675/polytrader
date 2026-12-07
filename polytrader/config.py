@@ -126,6 +126,15 @@ BOOKS = {
                          "min_price": 0.50, "max_price": 0.65},
     "clv_mid": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "source": "scout_clv",
                 "skip_in_game": True, "skip_if_other_side": True, "min_price": 0.50, "max_price": 0.65},
+    # Dec 7 (user): bets placed 12h+ before the game (traders reading line movement). From the 752k-bet US
+    # catalogue (polymarket/catalogue): these traders' early bets returned +20% to +65% on 59-293 bets each.
+    "early_birds": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "pregame_only": True, "min_hours_before": 12,
+                    "skip_if_other_side": True, "us_price_gate": True, "us_price_tolerance": 0.02,
+                    "wallets": {"0x970998da056e60c707d9b1fc55cfdf3d68c252ab": "Cypya",
+                                "0xf64745161e46cbd2143f021edd92cf6bed850ccb": "qZ83rxV0x7Kqj9T",
+                                "0xeecca68c6ba447d104fe8945aa143344dd858392": "lightotunnel35",
+                                "0x3f2c106ce6f2b22c5db52feba19be7dabc45db9d": "syh3186",
+                                "0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": "Elaran1993"}},
     "elections": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "source": "scout_elections",
                   "only_elections": True, "skip_if_other_side": True},
 }
