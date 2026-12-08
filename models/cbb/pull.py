@@ -1,30 +1,69 @@
-"""Raw pull of free CBB data into models/cbb/out/ (uploaded as a workflow artifact).
-Torvik season files (ratings, schedule with predictions, game stats) for 2015-2026,
-and CBBD games + betting lines when CBBD_API_KEY is set."""
-import os, time, requests
+"""Raw pull of free CBB data into data/cbb/ (committed back to the research branch by the workflow).
+- Torvik season files: team ratings (end of season) and super_sked (every game with Torvik's pre-game line and result), 2015-2027
+- ESPN scoreboard: every D1 game per day with the listed spread/total/moneyline, 2019-2027 seasons -> espn_games_<season>.csv
+- CBBD games + betting lines when CBBD_API_KEY is set
+Torvik 'year' = the season's end year (2027 = the 2026-27 season)."""
+import csv, datetime as dt, gzip, os, sys, time, requests
+from concurrent.futures import ThreadPoolExecutor
 H = {"User-Agent": "Mozilla/5.0 (research script)"}
-OUT = "models/cbb/out"; os.makedirs(OUT, exist_ok=True)
-def get(url, path, headers=None, params=None):
-    for i in range(3):
+OUT = "data/cbb"; os.makedirs(OUT, exist_ok=True)
+S = requests.Session(); S.headers.update(H)
+def get(url, headers=None, params=None):
+    for i in range(4):
         try:
-            r = requests.get(url, headers={**H, **(headers or {})}, params=params, timeout=60)
-            print(r.status_code, len(r.content), url, params or "")
-            if r.ok and len(r.content) > 100:
-                open(os.path.join(OUT, path), "wb").write(r.content); return True
-            if r.status_code in (401, 403, 404): return False
+            r = S.get(url, headers=headers, params=params, timeout=60)
+            if r.ok: return r
+            if r.status_code in (401, 403, 404, 405): print(r.status_code, url); return None
         except Exception as e:
             print("ERR", url, e)
         time.sleep(2 * (i + 1))
-    return False
-for y in range(2015, 2027):
-    get(f"https://barttorvik.com/{y}_team_results.csv", f"torvik_team_results_{y}.csv")
-    get(f"https://barttorvik.com/{y}_super_sked.csv", f"torvik_super_sked_{y}.csv")
-    get(f"https://barttorvik.com/getgamestats.php?year={y}&csv=1", f"torvik_gamestats_{y}.csv")
-key = os.environ.get("CBBD_API_KEY")
-if key:
+    return None
+def save(path, content):
+    with gzip.open(os.path.join(OUT, path + ".gz"), "wb") as f: f.write(content)
+def torvik():
+    for y in range(2015, 2028):
+        for name in ("team_results", "super_sked"):
+            r = get(f"https://barttorvik.com/{y}_{name}.csv")
+            if r is not None and len(r.content) > 100:
+                save(f"torvik_{name}_{y}.csv", r.content); print("torvik", name, y, len(r.content))
+def espn_day(d):
+    r = get("https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard",
+            params={"dates": d.strftime("%Y%m%d"), "groups": 50, "limit": 500})
+    rows = []
+    if r is None: return rows
+    for ev in r.json().get("events", []):
+        c = ev["competitions"][0]; t = {x["homeAway"]: x for x in c["competitors"]}
+        if "home" not in t or "away" not in t: continue
+        o = (c.get("odds") or [{}])[0]
+        rows.append({
+            "date": ev["date"], "event_id": ev["id"], "neutral": c.get("neutralSite"),
+            "status": c["status"]["type"]["name"],
+            "home": t["home"]["team"].get("location"), "home_abbr": t["home"]["team"].get("abbreviation"), "home_id": t["home"]["team"]["id"],
+            "away": t["away"]["team"].get("location"), "away_abbr": t["away"]["team"].get("abbreviation"), "away_id": t["away"]["team"]["id"],
+            "home_score": t["home"].get("score"), "away_score": t["away"].get("score"),
+            "provider": (o.get("provider") or {}).get("name"), "details": o.get("details"), "spread": o.get("spread"),
+            "over_under": o.get("overUnder"),
+            "home_ml": (o.get("homeTeamOdds") or {}).get("moneyLine"), "away_ml": (o.get("awayTeamOdds") or {}).get("moneyLine"),
+            "home_fav": (o.get("homeTeamOdds") or {}).get("favorite"),
+        })
+    return rows
+def espn():
+    for season in range(2019, 2028):
+        start, end = dt.date(season - 1, 11, 1), min(dt.date(season, 4, 10), dt.date.today())
+        days = [start + dt.timedelta(n) for n in range((end - start).days + 1)]
+        with ThreadPoolExecutor(6) as ex: rows = [r for day in ex.map(espn_day, days) for r in day]
+        if not rows: continue
+        p = os.path.join(OUT, f"espn_games_{season}.csv.gz")
+        with gzip.open(p, "wt", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+        print("espn", season, len(rows), "games,", sum(1 for r in rows if r["spread"] is not None), "with a spread")
+def cbbd():
+    key = os.environ.get("CBBD_API_KEY")
+    if not key: print("CBBD_API_KEY not set: skipping CBBD"); return
     A = {"Authorization": f"Bearer {key}", "Accept": "application/json"}
-    for y in range(2015, 2027):
-        get("https://api.collegebasketballdata.com/lines", f"cbbd_lines_{y}.json", A, {"season": y})
-        get("https://api.collegebasketballdata.com/games", f"cbbd_games_{y}.json", A, {"season": y})
-else:
-    print("CBBD_API_KEY not set: skipping closing lines")
+    for y in range(2015, 2028):
+        for ep in ("lines", "games"):
+            r = get(f"https://api.collegebasketballdata.com/{ep}", A, {"season": y})
+            if r is not None: save(f"cbbd_{ep}_{y}.json", r.content); print("cbbd", ep, y, len(r.content))
+for step in sys.argv[1:] or ["torvik", "espn", "cbbd"]:
+    globals()[step]()
