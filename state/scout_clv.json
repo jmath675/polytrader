@@ -1,26 +1,45 @@
 {
- "updated_utc": "2026-12-04 01:52",
+ "updated_utc": "2026-12-08 03:58",
  "rule": "CLV > 2.0c on 10+ pre-game entries, positive real copy return",
  "lookback_days": 60,
  "pool": {
   "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": {
    "name": "betabot",
    "boards": [
-    "week"
+    "us_markets"
    ],
-   "copies": 308,
+   "copies": 309,
    "fill": 0.69,
-   "ret": 0.0881,
-   "t": 1.62,
-   "per_day": 5.13,
-   "ret_per_30d": 3.3869,
-   "exp_profit_per_day_at_10": 4.52,
-   "flat_ret": 0.1069,
+   "ret": 0.0708,
+   "t": 1.31,
+   "per_day": 5.15,
+   "ret_per_30d": 2.7745,
+   "exp_profit_per_day_at_10": 3.64,
+   "flat_ret": 0.0972,
    "skip_slices": [],
-   "clv_c": 2.23,
-   "clv_n": 358,
+   "clv_c": 2.28,
+   "clv_n": 359,
    "admitted_by": "closing line",
    "first_scouted": "2026-12-03"
+  },
+  "0xddc38b82423310f5bbf2e2dc58745661a624029c": {
+   "name": "JohnLKellyJr",
+   "boards": [
+    "us_markets"
+   ],
+   "copies": 45,
+   "fill": 0.71,
+   "ret": 0.1951,
+   "t": 1.53,
+   "per_day": 0.75,
+   "ret_per_30d": 20.9866,
+   "exp_profit_per_day_at_10": 1.46,
+   "flat_ret": 0.1202,
+   "skip_slices": [],
+   "clv_c": 3.18,
+   "clv_n": 61,
+   "admitted_by": "closing line",
+   "first_scouted": "2026-12-08"
   },
   "0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": {
    "name": "0x4278F7E5CB5f2d68d204d7403270c79CB07e0E92-1762724768941",
@@ -41,25 +60,6 @@
    "admitted_by": "closing line",
    "first_scouted": "2026-12-03"
   },
-  "0x52b7fc8a97df5f18974c06a83909f60c81010aa1": {
-   "name": "SimpleTony",
-   "boards": [
-    "us_markets"
-   ],
-   "copies": 22,
-   "fill": 0.81,
-   "ret": 0.2236,
-   "t": 0.66,
-   "per_day": 0.37,
-   "ret_per_30d": 22.7083,
-   "exp_profit_per_day_at_10": 0.82,
-   "flat_ret": 0.2363,
-   "skip_slices": [],
-   "clv_c": 2.09,
-   "clv_n": 27,
-   "admitted_by": "closing line",
-   "first_scouted": "2026-12-03"
-  },
   "0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": {
    "name": "lukibazdonauki754",
    "boards": [
@@ -77,8 +77,11 @@
    "skip_slices": [],
    "clv_c": 4.59,
    "clv_n": 23,
-   "admitted_by": "closing line",
-   "first_scouted": "2026-12-03"
+   "admitted_by": "kept (120-day record holds)",
+   "first_scouted": "2026-12-03",
+   "long_copies": 55,
+   "long_ret": 0.3913,
+   "long_clv_c": 12.14
   },
   "0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": {
    "name": "JabJabich",
@@ -98,18 +101,28 @@
    "clv_n": 40,
    "admitted_by": "kept (120-day record holds)",
    "first_scouted": "2026-12-03",
-   "long_copies": 33,
-   "long_ret": 0.4797,
-   "long_clv_c": -0.4
+   "long_copies": 36,
+   "long_ret": 0.4248,
+   "long_clv_c": 0.46
   }
  },
  "live": {
   "JabJabich": {
    "cost": 9.78,
-   "pnl": 0.0,
-   "settled": 0
+   "pnl": -10.0,
+   "settled": 1
   },
   "SimpleTony": {
+   "cost": 143.27,
+   "pnl": 5.23,
+   "settled": 15
+  },
+  "betabot": {
+   "cost": 103.00999999999998,
+   "pnl": -21.25,
+   "settled": 9
+  },
+  "lukibazdonauki754": {
    "cost": 0.0,
    "pnl": 0.0,
    "settled": 0
