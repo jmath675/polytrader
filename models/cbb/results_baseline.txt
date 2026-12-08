@@ -1,0 +1,27 @@
+games 13175
+margin MAE  model 9.07  close 8.70  open 8.79
+total  MAE  model 13.25  close 12.89  open 13.08
+blend w=0.1: margin MAE 8.706
+blend w=0.2: margin MAE 8.721
+blend w=0.3: margin MAE 8.743
+blend w=0.5: margin MAE 8.805
+corr(model edge vs open, line move open->close) = 0.165  (n=13175)
+
+ATS at close, bet the side the model likes when |model - close| >= t (push excluded):
+  t=0: bets 13156  win 0.494
+  t=2: bets  5890  win 0.488
+  t=4: bets  2069  win 0.499
+  t=6: bets   714  win 0.501
+  t=8: bets   265  win 0.521
+
+ATS vs OPEN line:
+  t=0: bets 13165  win 0.495  avg CLV +0.17 pts
+  t=2: bets  5432  win 0.493  avg CLV +0.28 pts
+  t=4: bets  1762  win 0.510  avg CLV +0.45 pts
+  t=6: bets   561  win 0.526  avg CLV +1.03 pts
+
+Totals at close:
+  t=0: bets 13167  win 0.499
+  t=3: bets  5084  win 0.506
+  t=6: bets  1234  win 0.532
+  t=9: bets   258  win 0.446
