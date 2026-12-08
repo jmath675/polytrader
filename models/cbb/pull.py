@@ -77,6 +77,24 @@ def torvik_probe():
         try:
             r = requests.get(u, headers=H, timeout=60); print("torvik probe", u, r.status_code, len(r.content), r.content[:200])
         except Exception as e: print("ERR", e)
+def _strip(x):
+    if isinstance(x, dict): return {k: _strip(v) for k, v in x.items() if k not in ("$ref", "links", "team")}
+    if isinstance(x, list): return [_strip(v) for v in x]
+    return x
+def _odds(eid):
+    r = get(CORE.format(eid))
+    return {"event_id": eid, "items": _strip(r.json().get("items", [])) if r is not None else None}
+def espn_odds():
+    """Open/close spread, total and moneyline per game from ESPN's core API (one request per game)."""
+    import json
+    seasons = [int(x) for x in os.environ.get("ODDS_SEASONS", "2027 2026 2025 2024 2023 2022").split()]
+    for season in seasons:
+        with gzip.open(os.path.join(OUT, f"espn_games_{season}.csv.gz"), "rt") as f:
+            ids = [r["event_id"] for r in csv.DictReader(f) if r["status"] == "STATUS_FINAL"]
+        with ThreadPoolExecutor(8) as ex: res = list(ex.map(_odds, ids))
+        with gzip.open(os.path.join(OUT, f"espn_odds_{season}.jsonl.gz"), "wt") as f:
+            for r in res: f.write(json.dumps(r) + "\n")
+        print("espn_odds", season, len(ids), "games,", sum(1 for r in res if r["items"]), "with odds", flush=True)
 steps = sys.argv[1:] or open("models/cbb/steps.txt").read().split()
 for step in steps:
     globals()[step]()
