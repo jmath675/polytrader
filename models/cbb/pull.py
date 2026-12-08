@@ -65,5 +65,18 @@ def cbbd():
         for ep in ("lines", "games"):
             r = get(f"https://api.collegebasketballdata.com/{ep}", A, {"season": y})
             if r is not None: save(f"cbbd_{ep}_{y}.json", r.content); print("cbbd", ep, y, len(r.content))
-for step in sys.argv[1:] or ["torvik", "espn", "cbbd"]:
+CORE = "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/events/{0}/competitions/{0}/odds"
+def espn_odds_probe():
+    import json
+    for eid in ("401706962", "401720000", "401575000", "401480000", "401380000", "401820000"):
+        r = get(CORE.format(eid))
+        print("core odds", eid, None if r is None else r.status_code)
+        if r is not None: print(json.dumps(r.json())[:2500])
+def torvik_probe():
+    for u in ("https://barttorvik.com/2026_team_results.csv", "https://barttorvik.com/trank.php?year=2026&csv=1"):
+        try:
+            r = requests.get(u, headers=H, timeout=60); print("torvik probe", u, r.status_code, len(r.content), r.content[:200])
+        except Exception as e: print("ERR", e)
+steps = sys.argv[1:] or open("models/cbb/steps.txt").read().split()
+for step in steps:
     globals()[step]()
