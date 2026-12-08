@@ -231,8 +231,8 @@
    "start_cash": 10000.0
   },
   "consistent": {
-   "cash": 8515.583106361466,
-   "fees": 978.2935147890826,
+   "cash": 8504.358071321965,
+   "fees": 978.7212498285826,
    "pending": {},
    "positions": {
     "0x853c37a959a5791b849e3f3225c7f5963746bd03:1507744758511144558263623459899956467548763419522526462308518027912401299177": {
@@ -314,15 +314,51 @@
      "trader": "zhuz632",
      "trader_price": 0.52,
      "wallet": "0xa6d188fb70c2e2e9ad411c42c02379ed3020286a"
+    },
+    "0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5:643214544658251699657125065970016916198979904492072935723259777467621048320": {
+     "category": "Sports",
+     "condition_id": "0x016c0be973dc47cb5181a970d78057f25a000000000000000000000000000000",
+     "cost": 10.7973,
+     "event_slug": "cs2-shin-pain-2026-12-08",
+     "fee": 0.4277350395000001,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-08 22:05",
+     "outcome": "ShindeN",
+     "shares": 25.11,
+     "title": "Counter-Strike: ShindeN vs paiN - Map 2 Winner",
+     "token_id": "643214544658251699657125065970016916198979904492072935723259777467621048320",
+     "trader": "jup11",
+     "trader_price": 0.4100000078,
+     "wallet": "0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5"
     }
    },
    "realized_pnl": -1070.175095484858,
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 11237.238342368279,
+   "cash": 11137.238342368279,
    "fees": 22.63011627422749,
-   "pending": {},
+   "pending": {
+    "0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5:643214544658251699657125065970016916198979904492072935723259777467621048320": {
+     "bid": 0.4100000078,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0x016c0be973dc47cb5181a970d78057f25a000000000000000000000000000000",
+     "event_slug": "cs2-shin-pain-2026-12-08",
+     "market_slug": "cs2-shin-pain-2026-12-08-game2",
+     "outcome": "ShindeN",
+     "posted_ts": 1796767540,
+     "time_utc": "2026-12-08 22:05",
+     "title": "Counter-Strike: ShindeN vs paiN - Map 2 Winner",
+     "token_id": "643214544658251699657125065970016916198979904492072935723259777467621048320",
+     "trade_ts": 1796767514,
+     "trader": "jup11",
+     "trader_price": 0.4100000078,
+     "tx": "0xdb9e65db33c765443fd7aee0d1d3c6d2014eaea5b7f6f9f2320bf9f50b478cd5",
+     "wallet": "0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5"
+    }
+   },
    "positions": {
     "0x853c37a959a5791b849e3f3225c7f5963746bd03:17377394398286783352157217659069452282171305619336271941385666855592154815107": {
      "category": "Politics",
@@ -12358,8 +12394,8 @@
    "start_cash": 10000.0
   },
   "millionaires": {
-   "cash": 7258.108039407312,
-   "fees": 578.3282169738364,
+   "cash": 7266.755555937634,
+   "fees": 579.342196033033,
    "pending": {},
    "positions": {
     "0x629bc4a1e53e1d475beb7ea3d388791e96dd995a:55764212211467781322980371912612507865974994976253196346176314491480419639168": {
@@ -13256,22 +13292,6 @@
      "token_id": "26097920960652022082606281533132819353791748979406971067388416476500869977936",
      "trader": "VeryLucky888",
      "trader_price": 0.4800004457139037,
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:27350360281539777178965794923065021176688492406083853131381231700259228996933": {
-     "category": "Sports",
-     "condition_id": "0x081ca0ba31b443b531c7d35f1e0eff8e1fad8c21690c7362b1d184ea40545b7a",
-     "cost": 9.65768341148009,
-     "event_slug": "cbb-hofst-colmb-2026-12-08",
-     "fee": 0.34231658851991176,
-     "fee_rate": 0.0695,
-     "opened_utc": "2026-12-08 15:31",
-     "outcome": "Columbia Lions",
-     "shares": 19.709557982612427,
-     "title": "Spread: Columbia Lions (-4.5)",
-     "token_id": "27350360281539777178965794923065021176688492406083853131381231700259228996933",
-     "trader": "VeryLucky888",
-     "trader_price": 0.49,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:30033167172184131614499755162874217943187925414847191956849715106115114770799": {
@@ -14891,12 +14911,12 @@
      "wallet": "0xf705fa045201391d9632b7f3cde06a5e24453ca7"
     }
    },
-   "realized_pnl": -1357.8461665548461,
+   "realized_pnl": -1359.1986500245243,
    "start_cash": 10000.0
   },
   "millionaires_limit": {
-   "cash": 9852.33651801442,
-   "fees": 19.059232103434603,
+   "cash": 9852.186007810338,
+   "fees": 19.413823940169298,
    "pending": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1308061237887089408336568630487550859902029591309881411151236366709024620544": {
      "bid": 0.25,
@@ -14972,6 +14992,25 @@
      "trader": "VeryLucky888",
      "trader_price": 0.51,
      "tx": "0x4f58ba81fa80d06aa07ac0bb56f9c5a8636582b9de920b5e258adad8a355c260",
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:93071908986233591143656864196101013264402333197151193744141263895999181245686": {
+     "bid": 0.5,
+     "book": "millionaires_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0x8c282279bd8b23b290d978af795760d18eb597fa1ebb6f3c6ca760da8ccbffd5",
+     "event_slug": "nhl-col-stl-2026-12-08",
+     "market_slug": "nhl-col-stl-2026-12-08",
+     "outcome": "Avalanche",
+     "posted_ts": 1796767522,
+     "time_utc": "2026-12-08 22:05",
+     "title": "Avalanche vs. Blues",
+     "token_id": "93071908986233591143656864196101013264402333197151193744141263895999181245686",
+     "trade_ts": 1796767517,
+     "trader": "VeryLucky888",
+     "trader_price": 0.5,
+     "tx": "0x93bc27b4fbe3061558f308af75d7ffa44445340dbc3a19ac5410ffd0b6c9c7c9",
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     }
    },
@@ -15086,22 +15125,6 @@
      "token_id": "21199537151558591661215791753673569468241597559505089605994729613756881514284",
      "trader": "VeryLucky888",
      "trader_price": 0.47,
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:27350360281539777178965794923065021176688492406083853131381231700259228996933": {
-     "category": "Sports",
-     "condition_id": "0x081ca0ba31b443b531c7d35f1e0eff8e1fad8c21690c7362b1d184ea40545b7a",
-     "cost": 10.0,
-     "event_slug": "cbb-hofst-colmb-2026-12-08",
-     "fee": 0.0,
-     "fee_rate": 0.0695,
-     "opened_utc": "2026-12-08 15:33",
-     "outcome": "Columbia Lions",
-     "shares": 20.408163265306122,
-     "title": "Spread: Columbia Lions (-4.5)",
-     "token_id": "27350360281539777178965794923065021176688492406083853131381231700259228996933",
-     "trader": "VeryLucky888",
-     "trader_price": 0.49,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:30475685546147834790080281565269840842760080389397167635421257355933596514494": {
@@ -15409,7 +15432,7 @@
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     }
    },
-   "realized_pnl": 65.29040320663374,
+   "realized_pnl": 65.13989300255211,
    "start_cash": 10000.0
   },
   "millionaires_mid": {
@@ -16158,8 +16181,8 @@
    "start_cash": 10000.0
   },
   "millionaires_rules": {
-   "cash": 8933.077767736035,
-   "fees": 73.15319713130364,
+   "cash": 8941.725284266357,
+   "fees": 74.16717619050014,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:100458776332816956629714786913376360320432826460574484948332056016791055331823": {
@@ -16624,22 +16647,6 @@
      "token_id": "26097920960652022082606281533132819353791748979406971067388416476500869977936",
      "trader": "VeryLucky888",
      "trader_price": 0.4800004457139037,
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:27350360281539777178965794923065021176688492406083853131381231700259228996933": {
-     "category": "Sports",
-     "condition_id": "0x081ca0ba31b443b531c7d35f1e0eff8e1fad8c21690c7362b1d184ea40545b7a",
-     "cost": 9.65768341148009,
-     "event_slug": "cbb-hofst-colmb-2026-12-08",
-     "fee": 0.34231658851991176,
-     "fee_rate": 0.0695,
-     "opened_utc": "2026-12-08 15:31",
-     "outcome": "Columbia Lions",
-     "shares": 19.709557982612427,
-     "title": "Spread: Columbia Lions (-4.5)",
-     "token_id": "27350360281539777178965794923065021176688492406083853131381231700259228996933",
-     "trader": "VeryLucky888",
-     "trader_price": 0.49,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:30033167172184131614499755162874217943187925414847191956849715106115114770799": {
@@ -17827,7 +17834,7 @@
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     }
    },
-   "realized_pnl": -109.50876364912033,
+   "realized_pnl": -110.86124711879847,
    "start_cash": 10000.0
   },
   "millionaires_usgate": {
@@ -22232,7 +22239,7 @@
   "consistent:0xe47c09fc713a466b73f8776c26008c4fe38ce31a": 1796758598,
   "consistent:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796639599,
   "consistent:0xe73ee729fc8ac69c3ee6ca70dedb3875070574fe": 1796645278,
-  "consistent:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796735701,
+  "consistent:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796767514,
   "consistent:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796616295,
   "consistent_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "consistent_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796755028,
@@ -22269,7 +22276,7 @@
   "consistent_limit:0xe47c09fc713a466b73f8776c26008c4fe38ce31a": 1796758598,
   "consistent_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796639599,
   "consistent_limit:0xe73ee729fc8ac69c3ee6ca70dedb3875070574fe": 1796645278,
-  "consistent_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796735701,
+  "consistent_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796767514,
   "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796616295,
   "early_birds:0x3f2c106ce6f2b22c5db52feba19be7dabc45db9d": 1796674432,
   "early_birds:0x970998da056e60c707d9b1fc55cfdf3d68c252ab": 1796748290,
@@ -22282,10 +22289,10 @@
   "edge_sized_usgate:0x3f2c106ce6f2b22c5db52feba19be7dabc45db9d": 1796678228,
   "edge_sized_usgate:0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": 1796708462,
   "edge_sized_usgate:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796678228,
-  "edge_sized_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796767479,
+  "edge_sized_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796767515,
   "edge_sized_usgate:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796700494,
   "edge_sized_usgate:0x56280cd4cf8f902b3971338ddb04038e9dbfabbc": 1796699224,
-  "edge_sized_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796767498,
+  "edge_sized_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796767534,
   "edge_sized_usgate:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1796762405,
   "edge_sized_usgate:0x970998da056e60c707d9b1fc55cfdf3d68c252ab": 1796748290,
   "edge_sized_usgate:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796678228,
@@ -22301,15 +22308,15 @@
   "edge_sized_usgate:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1796678228,
   "edge_sized_usgate:0xeecca68c6ba447d104fe8945aa143344dd858392": 1796765008,
   "edge_sized_usgate:0xf64745161e46cbd2143f021edd92cf6bed850ccb": 1796717448,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796767479,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796767479,
-  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796767479,
-  "hrh_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796767479,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796767515,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796767515,
+  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796767515,
+  "hrh_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796767515,
   "millionaires:0x44c1dfe43260c94ed4f1d00de2e1f80fb113ebc1": 1796151890,
   "millionaires:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796767498,
+  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796767534,
   "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
@@ -22325,7 +22332,7 @@
   "millionaires:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_limit:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796767498,
+  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796767534,
   "millionaires_limit:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_limit:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_limit:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -22336,28 +22343,28 @@
   "millionaires_limit:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1796698682,
   "millionaires_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_mid:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796601189,
-  "millionaires_mid:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796767498,
+  "millionaires_mid:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796767534,
   "millionaires_mid:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796601189,
   "millionaires_mid:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796601189,
   "millionaires_mid:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796700830,
   "millionaires_mid:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796668559,
   "millionaires_mid:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1796698682,
   "millionaires_rules:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796678228,
-  "millionaires_rules:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796767498,
+  "millionaires_rules:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796767534,
   "millionaires_rules:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796678228,
   "millionaires_rules:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796678228,
   "millionaires_rules:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796700830,
   "millionaires_rules:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796678228,
   "millionaires_rules:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1796698682,
   "millionaires_usgate1c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
-  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796767498,
+  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796767534,
   "millionaires_usgate1c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate1c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate1c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796700830,
   "millionaires_usgate1c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1796668559,
   "millionaires_usgate1c:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1796698682,
   "millionaires_usgate2c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
-  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796767498,
+  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796767534,
   "millionaires_usgate2c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate2c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate2c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1796700830,
@@ -22365,7 +22372,7 @@
   "millionaires_usgate2c:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1796698682,
   "millionaires_usgate:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires_usgate:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796767498,
+  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796767534,
   "millionaires_usgate:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_usgate:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_usgate:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -22388,7 +22395,7 @@
   "nonsports_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796755028,
   "nonsports_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796616614,
   "nonsports_limit:0x027e587a1086809d1a00f22216bef6a808f1c97f": 1796766683,
-  "nonsports_limit:0x033eeb3efed4a42059faace467c5c3f6eb2e1bb9": 1796767498,
+  "nonsports_limit:0x033eeb3efed4a42059faace467c5c3f6eb2e1bb9": 1796767516,
   "nonsports_limit:0x052f4191cd324a348835a846d34df5b0061e53fb": 1796630955,
   "nonsports_limit:0x0b0e1eb890038cc0f98d26d34842bbe4d1434826": 1796564683,
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796427817,
@@ -22466,7 +22473,7 @@
   "nonsports_limit:0xe73ee729fc8ac69c3ee6ca70dedb3875070574fe": 1796645278,
   "nonsports_limit:0xe899b5ea69afb161da7a35597b6fe70398860899": 1796394333,
   "nonsports_limit:0xec1fe51724fefc0b238514e88837dbcaa07bd325": 1796766310,
-  "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796735701,
+  "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1796767514,
   "nonsports_limit:0xf3ce7f04dde4f8c5aed19a20e5ecd8520e5ca57a": 1796754464,
   "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796766884,
   "nonsports_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796763976,
