@@ -1,0 +1,22 @@
+name: cbb-data
+# Research: pulls college basketball data for the line model (models/cbb). Runs on pushes to the research branch only.
+on:
+  push:
+    branches: [claude/project-thread-0zso6o]
+    paths: ["models/cbb/**", ".github/workflows/cbb-data.yml"]
+  workflow_dispatch:
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests pandas
+      - run: python models/cbb/probe.py
+      - run: python models/cbb/pull.py
+        env: {CBBD_API_KEY: "${{ secrets.CBBD_API_KEY }}"}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: cbb-data, path: models/cbb/out/, if-no-files-found: ignore}
