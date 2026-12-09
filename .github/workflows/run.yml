@@ -27,6 +27,7 @@ jobs:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           DIGEST_TO: ${{ secrets.DIGEST_TO }}
+          DASHBOARD_PIN: ${{ secrets.DASHBOARD_PIN }}
         run: |
           mkdir -p reports
           git config user.name "polytrader-bot"
@@ -51,9 +52,10 @@ jobs:
               git pull --rebase -q && git push -q || echo "push failed, will retry next cycle"
             fi
             # metrics dashboard (polytrader/dashboard.py): rebuild every ~30 min and publish it as a one-commit
-            # gh-pages branch, so GitHub Pages serves it without a Pages build on every cycle commit to main
+            # gh-pages branch, so GitHub Pages serves it without a Pages build on every cycle commit to main.
+            # The page is encrypted with the DASHBOARD_PIN secret (locked placeholder if the secret is missing).
             if [ -z "$(find /tmp/dash_built -mmin -30 2>/dev/null)" ]; then
-              if python -m polytrader.dashboard /tmp/dash/index.html; then
+              if python -m polytrader.dashboard /tmp/dash/index.html --encrypt; then
                 blob=$(git hash-object -w /tmp/dash/index.html); empty=$(git hash-object -w --stdin </dev/null)
                 tree=$(printf "100644 blob %s\tindex.html\n100644 blob %s\t.nojekyll\n" "$blob" "$empty" | git mktree)
                 git push -f -q origin "$(git commit-tree "$tree" -m "dashboard $(date -u +%Y-%m-%dT%H:%MZ)")":refs/heads/gh-pages \
