@@ -1,0 +1,158 @@
+"""Metrics dashboard: one self-contained HTML page built from state/fills.csv, state/portfolio.json
+and state/clv_signals.csv. Aggregates by Pacific-time day; the page rolls days up to weeks and months.
+
+    python -m polytrader.dashboard [out.html]      (default: dashboard/index.html)
+
+run.yml rebuilds it about every 30 minutes and publishes it to the gh-pages branch (GitHub Pages).
+"""
+import csv
+import datetime as dt
+import json
+import os
+import re
+import sys
+from collections import defaultdict
+from zoneinfo import ZoneInfo
+
+from . import config as C
+
+TZ = ZoneInfo("America/Los_Angeles")
+HERE = os.path.dirname(os.path.abspath(__file__))
+_day_cache = {}
+
+
+def pt_day(ts):
+    """'YYYY-MM-DD HH:MM' UTC -> Pacific date string. Cached per hour (the date only changes on the hour)."""
+    key = ts[:13]
+    d = _day_cache.get(key)
+    if d is None:
+        t = dt.datetime.strptime(key, "%Y-%m-%d %H").replace(tzinfo=dt.timezone.utc)
+        d = _day_cache[key] = t.astimezone(TZ).strftime("%Y-%m-%d")
+    return d
+
+
+def num(x):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def skip_reason(note):
+    """Collapse per-price skip notes ('US price 0.54 above trader's 0.53') into one bucket."""
+    n = (note or "").strip()
+    n = re.sub(r"\d+\.\d+", "x", n)
+    n = re.sub(r"\d+%", "x%", n)
+    return n[:60] or "(no reason)"
+
+
+def book_notes():
+    """The comment block right above each book in config.py, as a short description."""
+    src = open(os.path.join(HERE, "config.py")).read().splitlines()
+    notes, block = {}, []
+    for line in src:
+        s = line.strip()
+        if s.startswith("#"):
+            block.append(s.lstrip("# ").strip())
+            continue
+        m = re.match(r'"([a-z0-9_]+)":\s*\{', s)
+        if m and m.group(1) in C.BOOKS:
+            notes[m.group(1)] = " ".join(block)[:400]
+        if s:
+            block = []
+    return notes
+
+
+def build():
+    pf = json.load(open(os.path.join(C.STATE, "portfolio.json")))
+    # per (book, day): buys, buy_usd, closes, basis, pnl, wins, fees, skips, lim_fill, lim_res
+    daily = defaultdict(lambda: [0, 0.0, 0, 0.0, 0.0, 0, 0.0, 0, 0, 0])
+    # per (book, trader, day): buys, buy_usd, closes, basis, pnl, wins
+    tdaily = defaultdict(lambda: [0, 0.0, 0, 0.0, 0.0, 0])
+    skips = defaultdict(lambda: defaultdict(int))   # (book) -> reason -> n
+    first = last = None
+    with open(os.path.join(C.STATE, "fills.csv"), newline="") as fh:
+        for f in csv.DictReader(fh):
+            ts = f["time_utc"]
+            if not ts:
+                continue
+            first = ts if first is None or ts < first else first
+            last = ts if last is None or ts > last else last
+            day, book, act = pt_day(ts), f["book"], f["action"]
+            d = daily[(book, day)]
+            note = f.get("note") or ""
+            if "limit" in note:
+                d[9] += 1
+                if act == "BUY":
+                    d[8] += 1
+            if act == "SKIP":
+                d[7] += 1
+                skips[book][skip_reason(note)] += 1
+                continue
+            t = tdaily[(book, f["trader"], day)]
+            fee = num(f["fee"])
+            d[6] += fee
+            if act == "BUY":
+                usd = num(f["usdc"])
+                d[0] += 1; d[1] += usd
+                t[0] += 1; t[1] += usd
+            elif act in ("SELL", "SETTLE"):
+                pnl = num(f["pnl"])
+                basis = num(f["usdc"]) - fee - pnl   # cost (incl. buy fee) of the shares closed
+                win = 1 if pnl > 0 else 0
+                d[2] += 1; d[3] += basis; d[4] += pnl; d[5] += win
+                t[2] += 1; t[3] += basis; t[4] += pnl; t[5] += win
+
+    clv = defaultdict(lambda: [0, 0.0, 0])  # (trader, day) -> n, sum clv cents, n beat close
+    p = os.path.join(C.STATE, "clv_signals.csv")
+    if os.path.exists(p):
+        with open(p, newline="") as fh:
+            for r in csv.DictReader(fh):
+                if r.get("clv_c") in (None, "") or not r.get("time_utc"):
+                    continue
+                if not 0.01 < num(r.get("close")) < 0.99:   # settled before the listed start: no usable close
+                    continue
+                c = num(r["clv_c"])
+                x = clv[(r["trader"], pt_day(r["time_utc"]))]
+                x[0] += 1; x[1] += c; x[2] += c > 0
+
+    notes = book_notes()
+    books = []
+    for name, bk in pf["books"].items():
+        cfg = C.BOOKS.get(name, {})
+        pos = bk.get("positions", {})
+        books.append({
+            "name": name, "active": name in C.BOOKS, "mode": cfg.get("mode", "?"), "stake": cfg.get("stake"),
+            "source": cfg.get("source") or ("fixed wallets" if cfg.get("wallets") else "?"),
+            "note": notes.get(name, ""), "start_cash": bk["start_cash"], "cash": round(bk["cash"], 2),
+            "realized": round(bk["realized_pnl"], 2), "fees": round(bk["fees"], 2),
+            "open_n": len(pos), "open_cost": round(sum(x["cost"] + x["fee"] for x in pos.values()), 2),
+            "pending": len(bk.get("pending") or {}),
+            "skips": sorted(skips[name].items(), key=lambda kv: -kv[1])[:6],
+        })
+    r2 = lambda v: round(v, 4)
+    return {
+        "generated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"),
+        "last_cycle_utc": pf.get("last_run_utc"), "created_utc": pf.get("created_utc"),
+        "first_fill_utc": first, "last_fill_utc": last, "tz": "Pacific",
+        "books": books,
+        "daily": [[b, d] + [r2(v) for v in vals] for (b, d), vals in sorted(daily.items())],
+        "traders": [[b, t, d] + [r2(v) for v in vals] for (b, t, d), vals in sorted(tdaily.items()) if vals[0] or vals[2]],
+        "clv": [[t, d, n, r2(s), w] for (t, d), (n, s, w) in sorted(clv.items())],
+    }
+
+
+def main():
+    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(C.ROOT, "dashboard", "index.html")
+    data = build()
+    tpl = open(os.path.join(HERE, "dashboard_template.html")).read()
+    html = tpl.replace("/*__DATA__*/null", json.dumps(data, separators=(",", ":")).replace("</", "<\\/"))
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    with open(out, "w") as fh:
+        fh.write(html)
+    print(f"dashboard: {out} ({len(html) / 1e3:.0f} KB, {len(data['daily'])} book-days, "
+          f"{len(data['traders'])} trader-days, {len(data['clv'])} clv-days)")
+
+
+if __name__ == "__main__":
+    main()

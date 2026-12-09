@@ -10,6 +10,7 @@ traders. It uses public data only and never places a real order.
 | `weekly-trader-pick` | Mondays 12:00 UTC | Scores the top 300 traders on the weekly and monthly leaderboards over the last 45 days and writes `state/watchlist.json` |
 | `sandbox-cycle` | starts hourly, then cycles back to back (~30-40s apart) | Reads new trades from watched wallets and paper-copies them (see below). Commits `state/` |
 | `daily-digest` | 16:00 UTC (8am PT) | Writes `reports/YYYY-MM-DD.md` and emails it |
+| metrics dashboard | every ~30 min, inside `sandbox-cycle` | `polytrader/dashboard.py` builds one HTML page (daily/weekly/monthly P&L, ROI, win rate, fill rate, CLV, per-book and per-trader tables) and force-pushes it to the `gh-pages` branch. Turn on GitHub Pages for that branch to view it at https://jmath675.github.io/polytrader/ |
 
 **Trader rule** (it held up in a walk-forward backtest; see the research log): over 45 days a trader needs
 ≥20 settled bets, ≤30 bets/day, ≥70% profitable weeks, >3% return on cost, and no single bet
