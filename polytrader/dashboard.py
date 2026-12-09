@@ -67,8 +67,8 @@ def build():
     pf = json.load(open(os.path.join(C.STATE, "portfolio.json")))
     # per (book, day): buys, buy_usd, closes, basis, pnl, wins, fees, skips, lim_fill, lim_res
     daily = defaultdict(lambda: [0, 0.0, 0, 0.0, 0.0, 0, 0.0, 0, 0, 0])
-    # per (book, trader, day): buys, buy_usd, closes, basis, pnl, wins
-    tdaily = defaultdict(lambda: [0, 0.0, 0, 0.0, 0.0, 0])
+    # per (book, trader, day): same fields as daily
+    tdaily = defaultdict(lambda: [0, 0.0, 0, 0.0, 0.0, 0, 0.0, 0, 0, 0])
     skips = defaultdict(lambda: defaultdict(int))   # (book) -> reason -> n
     first = last = None
     with open(os.path.join(C.STATE, "fills.csv"), newline="") as fh:
@@ -79,29 +79,25 @@ def build():
             first = ts if first is None or ts < first else first
             last = ts if last is None or ts > last else last
             day, book, act = pt_day(ts), f["book"], f["action"]
-            d = daily[(book, day)]
-            note = f.get("note") or ""
-            if "limit" in note:
-                d[9] += 1
+            for d in (daily[(book, day)], tdaily[(book, f["trader"], day)]):
+                note = f.get("note") or ""
+                if "limit" in note:
+                    d[9] += 1
+                    if act == "BUY":
+                        d[8] += 1
+                if act == "SKIP":
+                    d[7] += 1
+                    continue
+                fee = num(f["fee"])
+                d[6] += fee
                 if act == "BUY":
-                    d[8] += 1
+                    d[0] += 1; d[1] += num(f["usdc"])
+                elif act in ("SELL", "SETTLE"):
+                    pnl = num(f["pnl"])
+                    d[2] += 1; d[3] += num(f["usdc"]) - fee - pnl   # cost (incl. buy fee) of the shares closed
+                    d[4] += pnl; d[5] += 1 if pnl > 0 else 0
             if act == "SKIP":
-                d[7] += 1
-                skips[book][skip_reason(note)] += 1
-                continue
-            t = tdaily[(book, f["trader"], day)]
-            fee = num(f["fee"])
-            d[6] += fee
-            if act == "BUY":
-                usd = num(f["usdc"])
-                d[0] += 1; d[1] += usd
-                t[0] += 1; t[1] += usd
-            elif act in ("SELL", "SETTLE"):
-                pnl = num(f["pnl"])
-                basis = num(f["usdc"]) - fee - pnl   # cost (incl. buy fee) of the shares closed
-                win = 1 if pnl > 0 else 0
-                d[2] += 1; d[3] += basis; d[4] += pnl; d[5] += win
-                t[2] += 1; t[3] += basis; t[4] += pnl; t[5] += win
+                skips[book][skip_reason(f.get("note"))] += 1
 
     clv = defaultdict(lambda: [0, 0.0, 0])  # (trader, day) -> n, sum clv cents, n beat close
     p = os.path.join(C.STATE, "clv_signals.csv")
@@ -122,7 +118,8 @@ def build():
         cfg = C.BOOKS.get(name, {})
         pos = bk.get("positions", {})
         books.append({
-            "name": name, "active": name in C.BOOKS, "mode": cfg.get("mode", "?"), "stake": cfg.get("stake"),
+            "name": name, "active": name in C.BOOKS, "live": name in getattr(C, "LIVE_BOOKS", {}),
+            "why": getattr(C, "LIVE_BOOKS", {}).get(name) or getattr(C, "OUT_REASONS", {}).get(name, "Not reviewed."), "mode": cfg.get("mode", "?"), "stake": cfg.get("stake"),
             "source": cfg.get("source") or ("fixed wallets" if cfg.get("wallets") else "?"),
             "note": notes.get(name, ""), "start_cash": bk["start_cash"], "cash": round(bk["cash"], 2),
             "realized": round(bk["realized_pnl"], 2), "fees": round(bk["fees"], 2),
@@ -135,9 +132,9 @@ def build():
         "generated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"),
         "last_cycle_utc": pf.get("last_run_utc"), "created_utc": pf.get("created_utc"),
         "first_fill_utc": first, "last_fill_utc": last, "tz": "Pacific",
-        "books": books,
+        "books": books, "live_traders": sorted(getattr(C, "LIVE_TRADERS", ())),
         "daily": [[b, d] + [r2(v) for v in vals] for (b, d), vals in sorted(daily.items())],
-        "traders": [[b, t, d] + [r2(v) for v in vals] for (b, t, d), vals in sorted(tdaily.items()) if vals[0] or vals[2]],
+        "traders": [[b, t, d] + [r2(v) for v in vals] for (b, t, d), vals in sorted(tdaily.items())],
         "clv": [[t, d, n, r2(s), w] for (t, d), (n, s, w) in sorted(clv.items())],
     }
 

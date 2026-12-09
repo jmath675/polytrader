@@ -159,6 +159,31 @@ for _b in BOOKS.values():
     if _b.get("source") in ("scout", "scout_clv", "scout_millionaires") or _b.get("wallets_from"):
         _b["sports_only"] = True
 
+# Dec 9 keep list (user review "what would you keep if we went live today?"). Only these would run with real
+# money; every other book keeps running as research and shows as "out of consideration" on the dashboard.
+# Evidence is live paper results since Nov 30 (US-only since Dec 3) plus the walk-forward studies.
+LIVE_BOOKS = {
+    "millionaires_usgate": "+5.8% on 871 closed bets; matches the +5% out-of-sample study. Mostly VeryLucky888.",
+    "clv_usgate": "Small live sample, but the CLV > 2c pick rule has the best walk-forward result (+9% on 551 bets).",
+    "hrh_usgate": "+6.8% on 143 bets. Borderline: every ungated HomeRunHazard book loses.",
+}
+LIVE_TRADERS = {"VeryLucky888", "primm", "SimpleTony", "lukibazdonauki754", "HomeRunHazard"}
+_PAYS_UP = "Pays above the trader's price; every such book loses."
+_LIMIT = "Limit fills are judged on the international tape, not Polymarket US: unconfirmed."
+OUT_REASONS = {
+    "millionaires": _PAYS_UP, "millionaires_usgate1c": _PAYS_UP, "millionaires_usgate2c": _PAYS_UP,
+    "clv_usgate2c": _PAYS_UP, "millionaires_mid": _PAYS_UP, "clv_mid": _PAYS_UP + " Too few bets.",
+    "consistent": _PAYS_UP + " Watchlist rule lost in the walk-forward.", "clv_tryout": _PAYS_UP,
+    "consistent_limit": _LIMIT + " Profit is mostly from before the US-only switch.", "millionaires_limit": _LIMIT,
+    "tryout_limit": _LIMIT, "clv_tryout_limit": _LIMIT, "nonsports_limit": _LIMIT + " Negative.",
+    "millionaires_rules": "Per-trader rules failed live (-15%).", "tryout_rules": "Too few bets; >30% return scout failed.",
+    "clv_rules": "Too few bets to judge.", "edge_sized_usgate": "Edge sizing did not help live (-1%).",
+    "tryout": "The >30% past-return scout fails live and in the walk-forward.", "tryout_usgate": "The >30% past-return scout fails live.",
+    "homerunhazard": "Negative at market prices.", "hrh_filtered": "Negative at market prices.",
+    "hrh_filtered_scaled": "Negative at market prices.", "monthly_picks": "Negative live.",
+    "early_birds": "Too new: no settled bets yet.", "elections": "Too new: no settled bets yet.",
+}
+
 # Dec 7 (user): dropped from every book (catalogue: -34% over 95 bets, losing in every timing window).
 DROPPED_WALLETS = {"0xe47c09fc713a466b73f8776c26008c4fe38ce31a"}  # bigbigrocket1
 
