@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polytrader metrics</title>
+<meta name="claude:search" content="A metrics dashboard for paper copy-trading books on prediction markets. Switch between daily, weekly and monthly views, pick a book, and click a bar to filter the tables to one period. Shows realized profit and loss, ROI, win rate, fees, limit-order fill rate and closing line value in bar and line charts with sortable tables, in light or dark.">
+<style>
+.viz-root {
+  color-scheme: light;
+  --page: #f6f6f4; --surface-1: #ffffff; --border: #e4e4e0; --grid: #ececea;
+  --text-primary: #191919; --text-secondary: #666666; --text-muted: #8a8a8a;
+  --pos: #257de0; --neg: #ec4647; --line: #257de0; --accent-bg: #eaf2fc; --zero: #b8b8b4;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --page: #111111; --surface-1: #191919; --border: #2e2e2e; --grid: #262626;
+    --text-primary: #efefef; --text-secondary: #9c9c9c; --text-muted: #7a7a7a;
+    --pos: #338ced; --neg: #eb6263; --line: #338ced; --accent-bg: #1a2a3e; --zero: #4a4a4a;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --page: #111111; --surface-1: #191919; --border: #2e2e2e; --grid: #262626;
+  --text-primary: #efefef; --text-secondary: #9c9c9c; --text-muted: #7a7a7a;
+  --pos: #338ced; --neg: #eb6263; --line: #338ced; --accent-bg: #1a2a3e; --zero: #4a4a4a;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body.viz-root { background: var(--page); color: var(--text-primary);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 1180px; margin: 0 auto; padding: 24px 20px 60px; }
+header h1 { font-size: 22px; margin: 0 0 4px; font-weight: 650; }
+header p { margin: 0; color: var(--text-secondary); font-size: 13px; }
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 20px 0 16px; }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface-1); }
+.seg button { border: 0; background: none; padding: 7px 14px; font: inherit; color: var(--text-secondary); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent-bg); color: var(--text-primary); font-weight: 600; }
+select { font: inherit; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); max-width: 100%; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: var(--accent-bg); font-size: 13px; }
+.chip button { border: 0; background: none; color: var(--text-secondary); cursor: pointer; font-size: 15px; padding: 0 2px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.tile .k { font-size: 12px; color: var(--text-secondary); }
+.tile .v { font-size: 22px; font-weight: 650; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.tile .s { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 820px) { .grid2 { grid-template-columns: 1fr; } }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; min-width: 0; }
+.card h2 { font-size: 15px; margin: 0 0 2px; font-weight: 620; }
+.card .sub { font-size: 12px; color: var(--text-secondary); margin: 0 0 8px; }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; overflow: visible; }
+.chart text { fill: var(--text-secondary); font-size: 11px; font-variant-numeric: tabular-nums; }
+.gridline { stroke: var(--grid); stroke-width: 1; }
+.zeroline { stroke: var(--zero); stroke-width: 1; }
+.tip { position: absolute; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.12); white-space: nowrap; z-index: 5; display: none; }
+.tip b { font-weight: 620; }
+.tip .row { display: flex; justify-content: space-between; gap: 14px; }
+.tip .row span:first-child { color: var(--text-secondary); }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 8px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { font-weight: 600; color: var(--text-secondary); font-size: 12px; cursor: pointer; user-select: none; position: sticky; top: 0; background: var(--surface-1); }
+th[aria-sort] { color: var(--text-primary); }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--accent-bg); }
+tbody tr.sel { background: var(--accent-bg); font-weight: 600; }
+tr.inactive td:first-child::after { content: " (retired)"; color: var(--text-muted); font-weight: 400; font-size: 11px; }
+.muted { color: var(--text-muted); }
+.note { font-size: 13px; color: var(--text-secondary); margin: 4px 0 0; }
+.kv { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; margin-top: 8px; }
+.kv span b { font-weight: 600; }
+footer { margin-top: 24px; font-size: 12px; color: var(--text-muted); }
+.theme { margin-left: auto; }
+</style>
+</head>
+<body class="viz-root">
+<main>
+  <header>
+    <h1>Polytrader paper books</h1>
+    <p id="meta"></p>
+  </header>
+
+  <div class="controls" role="group" aria-label="Filters">
+    <div class="seg" id="gran" role="group" aria-label="Period">
+      <button data-g="day" aria-pressed="true">Daily</button>
+      <button data-g="week" aria-pressed="false">Weekly</button>
+      <button data-g="month" aria-pressed="false">Monthly</button>
+    </div>
+    <select id="book" aria-label="Book"></select>
+    <span id="periodChip"></span>
+    <div class="seg theme" role="group" aria-label="Theme">
+      <button data-t="light" aria-pressed="false">Light</button>
+      <button data-t="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+
+  <section class="tiles" id="tiles" aria-label="Headline numbers"></section>
+
+  <div class="grid2">
+    <div class="card">
+      <h2 id="pnlTitle">Realized P&amp;L</h2>
+      <p class="sub">Settled and sold positions, net of fees. Click a bar to filter the tables to that period.</p>
+      <div class="legend"><span><i style="background:var(--pos)"></i>Gain</span><span><i style="background:var(--neg)"></i>Loss</span></div>
+      <div class="chart" id="pnlChart"></div>
+    </div>
+    <div class="card">
+      <h2>Cumulative realized P&amp;L</h2>
+      <p class="sub">Running total since the sandbox started (Nov 30).</p>
+      <div class="chart" id="cumChart"></div>
+    </div>
+    <div class="card">
+      <h2 id="roiTitle">ROI on closed bets</h2>
+      <p class="sub">P&amp;L divided by the cost (incl. fees) of positions closed in the period. Comparable across $10 and $100 books.</p>
+      <div class="legend"><span><i style="background:var(--pos)"></i>Positive</span><span><i style="background:var(--neg)"></i>Negative</span></div>
+      <div class="chart" id="roiChart"></div>
+    </div>
+    <div class="card">
+      <h2 id="clvTitle">Closing line value (CLV)</h2>
+      <p class="sub" id="clvSub">Average cents the game's closing price moved in the trader's favor after their pre-game entry. Above 0 means they beat the close.</p>
+      <div class="legend"><span><i style="background:var(--pos)"></i>Beat the close</span><span><i style="background:var(--neg)"></i>Lost to the close</span></div>
+      <div class="chart" id="clvChart"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 id="booksTitle">Books</h2>
+    <p class="sub">Click a column to sort, a row to focus that book. Bets close when the market settles or the trader sells.</p>
+    <div class="tablewrap"><table id="booksTable"></table></div>
+  </div>
+
+  <div class="card" id="bookInfo"></div>
+
+  <div class="card">
+    <h2 id="tradersTitle">Traders</h2>
+    <p class="sub">Copies we made per trader. CLV comes from all their logged pre-game signals in the period, copied or not.</p>
+    <div class="tablewrap"><table id="tradersTable"></table></div>
+  </div>
+
+  <footer id="foot"></footer>
+</main>
+<div class="tip" id="tip"></div>
+
+<script>const D=/*__DATA__*/null;</script>
+<script>
+(function () {
+"use strict";
+// ---------- state ----------
+const S = { gran: "day", book: "__all", period: null, bookSort: ["roi", -1], trSort: ["pnl", -1] };
+const BOOKS = Object.fromEntries(D.books.map(b => [b.name, b]));
+
+// ---------- helpers ----------
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const money = (v, d = 0) => (v < 0 ? "−$" : "$") + Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+const smoney = (v, d = 0) => (v > 0 ? "+" : "") + money(v, d);
+const pct = (v, d = 1) => v == null || !isFinite(v) ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v * 100).toFixed(d) + "%";
+const upct = (v, d = 0) => v == null || !isFinite(v) ? "–" : (v * 100).toFixed(d) + "%";
+const cents = v => v == null || !isFinite(v) ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + "¢";
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function parseDay(s) { const [y, m, d] = s.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)); }
+function fmtDay(dt) { return dt.toISOString().slice(0, 10); }
+function bucket(day, g) {
+  if (g === "day") return day;
+  if (g === "month") return day.slice(0, 7);
+  const dt = parseDay(day); const dow = (dt.getUTCDay() + 6) % 7; dt.setUTCDate(dt.getUTCDate() - dow); return fmtDay(dt);
+}
+function label(key, g, long) {
+  if (g === "month") { const [y, m] = key.split("-"); return MON[+m - 1] + (long ? " " + y : ""); }
+  const dt = parseDay(key); const s = MON[dt.getUTCMonth()] + " " + dt.getUTCDate();
+  if (g === "week") return long ? "Week of " + s : "Wk " + s;
+  return long ? ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][dt.getUTCDay()] + " " + s : s;
+}
+function allBuckets(g) {
+  const days = D.daily.map(r => r[1]).sort();
+  if (!days.length) return [];
+  const out = []; const end = parseDay(days[days.length - 1]);
+  for (let dt = parseDay(days[0]); dt <= end; dt.setUTCDate(dt.getUTCDate() + 1)) {
+    const k = bucket(fmtDay(dt), g); if (out[out.length - 1] !== k) out.push(k);
+  }
+  return out;
+}
+function utcToPacific(s) {
+  if (!s) return "?";
+  const dt = new Date(s.replace(" ", "T") + ":00Z");
+  return dt.toLocaleString("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " PT";
+}
+
+// ---------- aggregation ----------
+// daily row: book, day, buys, buy_usd, closes, basis, pnl, wins, fees, skips, lim_fill, lim_res
+function blank() { return { buys: 0, buyUsd: 0, closes: 0, basis: 0, pnl: 0, wins: 0, fees: 0, skips: 0, limF: 0, limR: 0 }; }
+function addDaily(a, r) { a.buys += r[2]; a.buyUsd += r[3]; a.closes += r[4]; a.basis += r[5]; a.pnl += r[6]; a.wins += r[7]; a.fees += r[8]; a.skips += r[9]; a.limF += r[10]; a.limR += r[11]; }
+function inBook(b) { return S.book === "__all" || b === S.book; }
+function inPeriod(day) { return !S.period || bucket(day, S.gran) === S.period; }
+function series() {
+  const keys = allBuckets(S.gran); const m = Object.fromEntries(keys.map(k => [k, blank()]));
+  for (const r of D.daily) if (inBook(r[0])) addDaily(m[bucket(r[1], S.gran)], r);
+  return keys.map(k => ({ key: k, ...m[k] }));
+}
+function clvSeries(traderSet) {
+  const keys = allBuckets(S.gran); const m = Object.fromEntries(keys.map(k => [k, { n: 0, sum: 0, beat: 0 }]));
+  for (const [t, d, n, sum, w] of D.clv) {
+    if (traderSet && !traderSet.has(t)) continue;
+    const k = bucket(d, S.gran); if (!m[k]) continue; m[k].n += n; m[k].sum += sum; m[k].beat += w;
+  }
+  return keys.map(k => ({ key: k, ...m[k], avg: m[k].n ? m[k].sum / m[k].n : null }));
+}
+function bookTraders(book) {
+  const s = new Set(); for (const r of D.traders) if (book === "__all" || r[0] === book) s.add(r[1]); return s;
+}
+
+// ---------- tooltip ----------
+const tip = $("tip");
+function showTip(html, ev, host) {
+  tip.innerHTML = html; tip.style.display = "block";
+  const r = host.getBoundingClientRect(); const tw = tip.offsetWidth, th = tip.offsetHeight;
+  let x = ev.clientX + 14, y = ev.clientY - th - 10;
+  if (x + tw > window.innerWidth - 8) x = ev.clientX - tw - 14;
+  if (y < 8) y = ev.clientY + 16;
+  tip.style.left = (x + window.scrollX) + "px"; tip.style.top = (y + window.scrollY) + "px";
+}
+function hideTip() { tip.style.display = "none"; }
+const trow = (k, v) => `<div class="row"><span>${k}</span><span>${v}</span></div>`;
+
+// ---------- charts ----------
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function niceTicks(lo, hi, n = 4) {
+  if (lo === hi) { hi = lo + 1; }
+  const span = hi - lo, step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const step = [1, 2, 2.5, 5, 10].map(f => f * mag).find(s => s >= step0);
+  const out = []; for (let v = Math.floor(lo / step) * step; v <= hi + step * 1e-9; v += step) out.push(+v.toFixed(10));
+  if (out[out.length - 1] < hi) out.push(out[out.length - 1] + step);
+  return out;
+}
+function frame(host, H) {
+  host.innerHTML = ""; const W = Math.max(280, host.clientWidth);
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img" }, host); return { svg, W, H };
+}
+function labelEvery(n, W) { return Math.max(1, Math.ceil(n / Math.max(2, Math.floor(W / 64)))); }
+
+// signed bar chart: items [{key, value, tip}], value may be null (no data)
+function barChart(host, items, { fmt, aria, selected, onPick }) {
+  const H = 220, M = { t: 10, r: 8, b: 26, l: 56 };
+  const { svg, W } = frame(host, H); svg.setAttribute("aria-label", aria);
+  const vals = items.map(d => d.value).filter(v => v != null);
+  const ticks = niceTicks(Math.min(0, ...vals), Math.max(0, ...vals));
+  const y0 = ticks[0], y1 = ticks[ticks.length - 1];
+  const iw = W - M.l - M.r, ih = H - M.t - M.b;
+  const y = v => M.t + ih - (v - y0) / (y1 - y0) * ih;
+  for (const t of ticks) {
+    el("line", { x1: M.l, x2: W - M.r, y1: y(t), y2: y(t), class: t === 0 ? "zeroline" : "gridline" }, svg);
+    el("text", { x: M.l - 6, y: y(t) + 4, "text-anchor": "end" }, svg).textContent = fmt(t, true);
+  }
+  const n = items.length, band = iw / Math.max(n, 1), bw = Math.max(3, Math.min(48, band * 0.72));
+  const every = labelEvery(n, iw);
+  items.forEach((d, i) => {
+    const cx = M.l + band * i + band / 2;
+    if (i % every === 0) el("text", { x: cx, y: H - 8, "text-anchor": "middle" }, svg).textContent = label(d.key, S.gran);
+    const dim = selected && selected !== d.key;
+    if (d.value != null && d.value !== 0) {
+      const top = y(Math.max(0, d.value)), bot = y(Math.min(0, d.value)), h = Math.max(1, bot - top), r = Math.min(4, bw / 2, h);
+      const x = cx - bw / 2;
+      // rounded on the data end only, anchored square on the baseline
+      const p = d.value > 0
+        ? `M${x},${bot} V${top + r} Q${x},${top} ${x + r},${top} H${x + bw - r} Q${x + bw},${top} ${x + bw},${top + r} V${bot} Z`
+        : `M${x},${top} V${bot - r} Q${x},${bot} ${x + r},${bot} H${x + bw - r} Q${x + bw},${bot} ${x + bw},${bot - r} V${top} Z`;
+      el("path", { d: p, fill: d.value > 0 ? "var(--pos)" : "var(--neg)", opacity: dim ? 0.3 : 1 }, svg);
+    }
+    const hit = el("rect", { x: M.l + band * i, y: M.t, width: band, height: ih, fill: "transparent", style: "cursor:pointer" }, svg);
+    hit.addEventListener("mousemove", ev => showTip(d.tip, ev, host));
+    hit.addEventListener("mouseleave", hideTip);
+    hit.addEventListener("click", () => { hideTip(); onPick && onPick(d.key); });
+  });
+}
+
+function lineChart(host, items, { fmt, aria }) {
+  const H = 220, M = { t: 10, r: 12, b: 26, l: 56 };
+  const { svg, W } = frame(host, H); svg.setAttribute("aria-label", aria);
+  const vals = items.map(d => d.value);
+  const ticks = niceTicks(Math.min(0, ...vals), Math.max(0, ...vals));
+  const y0 = ticks[0], y1 = ticks[ticks.length - 1], iw = W - M.l - M.r, ih = H - M.t - M.b;
+  const x = i => M.l + (items.length > 1 ? i / (items.length - 1) * iw : iw / 2);
+  const y = v => M.t + ih - (v - y0) / (y1 - y0) * ih;
+  for (const t of ticks) {
+    el("line", { x1: M.l, x2: W - M.r, y1: y(t), y2: y(t), class: t === 0 ? "zeroline" : "gridline" }, svg);
+    el("text", { x: M.l - 6, y: y(t) + 4, "text-anchor": "end" }, svg).textContent = fmt(t, true);
+  }
+  const every = labelEvery(items.length, iw);
+  items.forEach((d, i) => { if (i % every === 0) el("text", { x: x(i), y: H - 8, "text-anchor": "middle" }, svg).textContent = label(d.key, S.gran); });
+  if (!items.length) return;
+  el("path", { d: items.map((d, i) => (i ? "L" : "M") + x(i) + "," + y(d.value)).join(""), fill: "none", stroke: "var(--line)", "stroke-width": 2, "stroke-linejoin": "round" }, svg);
+  const last = items[items.length - 1];
+  el("circle", { cx: x(items.length - 1), cy: y(last.value), r: 4, fill: "var(--line)", stroke: "var(--surface-1)", "stroke-width": 2 }, svg);
+  const cross = el("line", { y1: M.t, y2: M.t + ih, stroke: "var(--zero)", "stroke-width": 1, visibility: "hidden" }, svg);
+  const dot = el("circle", { r: 4.5, fill: "var(--line)", stroke: "var(--surface-1)", "stroke-width": 2, visibility: "hidden" }, svg);
+  const hit = el("rect", { x: M.l, y: M.t, width: iw, height: ih, fill: "transparent" }, svg);
+  hit.addEventListener("mousemove", ev => {
+    const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * (W / r.width);
+    const i = Math.max(0, Math.min(items.length - 1, Math.round((px - M.l) / (iw / Math.max(1, items.length - 1)))));
+    const d = items[i];
+    cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
+    dot.setAttribute("cx", x(i)); dot.setAttribute("cy", y(d.value)); dot.setAttribute("visibility", "visible");
+    showTip(d.tip, ev, host);
+  });
+  hit.addEventListener("mouseleave", () => { cross.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); hideTip(); });
+}
+
+// ---------- tables ----------
+function table(tbl, cols, rows, sortState, onSort, rowAttrs) {
+  const [sk, sd] = sortState;
+  const col = cols.find(c => c.k === sk) || cols[0];
+  rows.sort((a, b) => {
+    const va = col.sort ? col.sort(a) : a[sk], vb = col.sort ? col.sort(b) : b[sk];
+    if (va == null && vb == null) return 0; if (va == null) return 1; if (vb == null) return -1;
+    return (typeof va === "string" ? va.localeCompare(vb) : va - vb) * sd;
+  });
+  tbl.innerHTML = "<thead><tr>" + cols.map(c => `<th data-k="${c.k}"${c.k === sk ? ` aria-sort="${sd > 0 ? "ascending" : "descending"}"` : ""}>${c.t}${c.k === sk ? (sd > 0 ? " ▲" : " ▼") : ""}</th>`).join("") + "</tr></thead>"
+    + "<tbody>" + (rows.length ? rows.map(r => { const a = rowAttrs ? rowAttrs(r) : {}; return `<tr data-id="${esc(a.id || "")}" class="${a.cls || ""}">` + cols.map(c => `<td>${c.f(r)}</td>`).join("") + "</tr>"; }).join("")
+      : `<tr><td colspan="${cols.length}" class="muted">Nothing in this period.</td></tr>`) + "</tbody>";
+  tbl.querySelectorAll("th").forEach(th => th.addEventListener("click", () => {
+    const k = th.dataset.k; onSort(k === sk ? [k, -sd] : [k, (cols.find(c => c.k === k).asc ? 1 : -1)]);
+  }));
+}
+
+// ---------- render ----------
+const GW = { day: "day", week: "week", month: "month" };
+function render() {
+  document.querySelectorAll("#gran button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.g === S.gran)));
+  const bk = S.book === "__all" ? null : BOOKS[S.book];
+  const bookName = bk ? bk.name : "All books";
+  const pl = S.period ? label(S.period, S.gran, true) : null;
+  $("periodChip").innerHTML = S.period ? `<span class="chip">${esc(pl)}<button aria-label="Clear period" id="clearP">×</button></span>` : "";
+  if (S.period) $("clearP").onclick = () => { S.period = null; render(); };
+
+  // tiles (selected book, selected period or all time)
+  const ser = series();
+  const tot = blank(); for (const s of ser) if (!S.period || s.key === S.period) for (const k in tot) tot[k] += s[k];
+  const scope = (S.period ? pl : "All time") + " · " + bookName;
+  const openN = bk ? bk.open_n : D.books.reduce((a, b) => a + b.open_n, 0);
+  const openC = bk ? bk.open_cost : D.books.reduce((a, b) => a + b.open_cost, 0);
+  const tiles = [
+    ["Realized P&L", smoney(tot.pnl), scope],
+    ["ROI on closed bets", pct(tot.basis ? tot.pnl / tot.basis : null), `on ${money(tot.basis)} closed`],
+    ["Win rate", upct(tot.closes ? tot.wins / tot.closes : null), `${tot.wins.toLocaleString()} of ${tot.closes.toLocaleString()} closes in profit`],
+    ["Copies", tot.buys.toLocaleString(), `${money(tot.buyUsd)} staked · ${tot.skips.toLocaleString()} skipped`],
+    ["Fees paid", money(tot.fees, 2), tot.basis ? `${pct(tot.fees / tot.basis)} of closed cost`.replace("+", "") : "–"],
+    ["Open now", openN.toLocaleString(), `${money(openC)} tied up`],
+  ];
+  if (tot.limR) tiles.splice(5, 0, ["Limit fill rate", upct(tot.limF / tot.limR), `${tot.limF} of ${tot.limR} limit orders`]);
+  $("tiles").innerHTML = tiles.map(([k, v, s]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${esc(s)}</div></div>`).join("");
+
+  const unit = { day: "day", week: "week", month: "month" }[S.gran];
+  $("pnlTitle").textContent = `Realized P&L by ${unit} · ${bookName}`;
+  $("roiTitle").textContent = `ROI on closed bets by ${unit} · ${bookName}`;
+  const pick = k => { S.period = S.period === k ? null : k; render(); };
+  const baseTip = s => `<b>${esc(label(s.key, S.gran, true))}</b>` + trow("Realized P&L", smoney(s.pnl, 2)) + trow("ROI", pct(s.basis ? s.pnl / s.basis : null))
+    + trow("Closed", s.closes + (s.closes ? ` (${upct(s.wins / s.closes)} won)` : "")) + trow("Copies", s.buys) + trow("Fees", money(s.fees, 2));
+  barChart($("pnlChart"), ser.map(s => ({ key: s.key, value: s.closes ? s.pnl : null, tip: baseTip(s) })),
+    { fmt: v => smoney(v), aria: "Realized P&L per period", selected: S.period, onPick: pick });
+  barChart($("roiChart"), ser.map(s => ({ key: s.key, value: s.basis ? s.pnl / s.basis : null, tip: baseTip(s) })),
+    { fmt: (v, axis) => axis ? (v * 100).toFixed(0) + "%" : pct(v), aria: "ROI per period", selected: S.period, onPick: pick });
+  let run = 0;
+  lineChart($("cumChart"), ser.map(s => { run += s.pnl; return { key: s.key, value: run, tip: `<b>${esc(label(s.key, S.gran, true))}</b>` + trow("Cumulative", smoney(run, 2)) + trow("This " + unit, smoney(s.pnl, 2)) }; }),
+    { fmt: v => smoney(v), aria: "Cumulative realized P&L" });
+
+  const tset = bk ? bookTraders(bk.name) : null;
+  const cs = clvSeries(tset);
+  $("clvTitle").textContent = `Closing line value by ${unit} · ${bk ? "traders in " + bk.name : "all logged traders"}`;
+  barChart($("clvChart"), cs.map(s => ({ key: s.key, value: s.avg, tip: `<b>${esc(label(s.key, S.gran, true))}</b>` + trow("Avg CLV", cents(s.avg)) + trow("Signals", s.n) + trow("Beat the close", s.n ? upct(s.beat / s.n) : "–") })),
+    { fmt: (v, axis) => axis ? v.toFixed(1) + "¢" : cents(v), aria: "Average closing line value per period", selected: S.period, onPick: pick });
+
+  // books table
+  const per = {}; for (const b of D.books) per[b.name] = blank();
+  for (const r of D.daily) if (per[r[0]] && inPeriod(r[1])) addDaily(per[r[0]], r);
+  const brows = D.books.map(b => { const a = per[b.name]; return { name: b.name, active: b.active, mode: b.mode, stake: b.stake, ...a,
+    roi: a.basis ? a.pnl / a.basis : null, win: a.closes ? a.wins / a.closes : null, fill: a.limR ? a.limF / a.limR : null, open: b.open_n }; })
+    .filter(r => r.buys || r.closes || r.skips || r.open);
+  $("booksTitle").textContent = "Books · " + (S.period ? pl : "all time");
+  table($("booksTable"), [
+    { k: "name", t: "Book", f: r => esc(r.name), asc: true },
+    { k: "mode", t: "Mode", f: r => esc(r.mode) + (r.stake ? ` · $${r.stake}` : ""), asc: true },
+    { k: "buys", t: "Copies", f: r => r.buys.toLocaleString() },
+    { k: "closes", t: "Closed", f: r => r.closes.toLocaleString() },
+    { k: "pnl", t: "P&L", f: r => smoney(r.pnl) },
+    { k: "roi", t: "ROI", f: r => pct(r.roi) },
+    { k: "win", t: "Win rate", f: r => upct(r.win) },
+    { k: "fees", t: "Fees", f: r => money(r.fees) },
+    { k: "fill", t: "Limit fill", f: r => upct(r.fill) },
+    { k: "skips", t: "Skipped", f: r => r.skips.toLocaleString() },
+    { k: "open", t: "Open now", f: r => r.open.toLocaleString() },
+  ], brows, S.bookSort, s => { S.bookSort = s; render(); }, r => ({ id: r.name, cls: (r.name === S.book ? "sel " : "") + (r.active ? "" : "inactive") }));
+  $("booksTable").querySelectorAll("tbody tr[data-id]").forEach(tr => tr.addEventListener("click", () => {
+    if (!tr.dataset.id) return; S.book = S.book === tr.dataset.id ? "__all" : tr.dataset.id; $("book").value = S.book; render();
+  }));
+
+  // book info
+  if (bk) {
+    const eq = bk.cash + bk.open_cost;
+    $("bookInfo").style.display = "";
+    $("bookInfo").innerHTML = `<h2>${esc(bk.name)}${bk.active ? "" : " <span class='muted'>(retired)</span>"}</h2>`
+      + `<p class="note">${esc(bk.note || "No description in config.py.")}</p>`
+      + `<div class="kv"><span>Mode <b>${esc(bk.mode)}</b></span><span>Stake <b>${bk.stake ? "$" + bk.stake : "–"}</b></span><span>Trader source <b>${esc(bk.source)}</b></span>`
+      + `<span>Cash <b>${money(bk.cash, 2)}</b></span><span>Equity at cost <b>${money(eq, 2)}</b> (${pct(eq / bk.start_cash - 1, 2)})</span>`
+      + `<span>Realized all time <b>${smoney(bk.realized, 2)}</b></span><span>Resting limits <b>${bk.pending}</b></span></div>`
+      + (bk.skips.length ? `<p class="note" style="margin-top:10px">Top skip reasons (all time): ${bk.skips.map(([k, n]) => `${n.toLocaleString()}× ${esc(k)}`).join(" · ")}</p>` : "");
+  } else $("bookInfo").style.display = "none";
+
+  // traders table
+  const tm = {};
+  for (const r of D.traders) {
+    if (!inBook(r[0]) || !inPeriod(r[2])) continue;
+    const t = tm[r[1]] || (tm[r[1]] = { name: r[1], books: new Set(), buys: 0, buyUsd: 0, closes: 0, basis: 0, pnl: 0, wins: 0 });
+    t.books.add(r[0]); t.buys += r[3]; t.buyUsd += r[4]; t.closes += r[5]; t.basis += r[6]; t.pnl += r[7]; t.wins += r[8];
+  }
+  const cm = {}; for (const [t, d, n, sum, w] of D.clv) if (tm[t] && inPeriod(d)) { const c = cm[t] || (cm[t] = { n: 0, sum: 0 }); c.n += n; c.sum += sum; }
+  const trows = Object.values(tm).map(t => ({ ...t, nb: t.books.size, roi: t.basis ? t.pnl / t.basis : null, win: t.closes ? t.wins / t.closes : null,
+    clv: cm[t.name] ? cm[t.name].sum / cm[t.name].n : null, clvN: cm[t.name] ? cm[t.name].n : 0 }));
+  $("tradersTitle").textContent = `Traders · ${bookName} · ${S.period ? pl : "all time"}`;
+  table($("tradersTable"), [
+    { k: "name", t: "Trader", f: r => esc(r.name.length > 24 ? r.name.slice(0, 10) + "…" : r.name), asc: true },
+    ...(bk ? [] : [{ k: "nb", t: "Books", f: r => r.nb }]),
+    { k: "buys", t: "Copies", f: r => r.buys.toLocaleString() },
+    { k: "closes", t: "Closed", f: r => r.closes.toLocaleString() },
+    { k: "pnl", t: "P&L", f: r => smoney(r.pnl) },
+    { k: "roi", t: "ROI", f: r => pct(r.roi) },
+    { k: "win", t: "Win rate", f: r => upct(r.win) },
+    { k: "clv", t: "Avg CLV", f: r => r.clvN ? `${cents(r.clv)} <span class="muted">(${r.clvN})</span>` : "–" },
+  ], trows, S.trSort, s => { S.trSort = s; render(); });
+}
+
+// ---------- boot ----------
+$("meta").textContent = `Paper money. Sandbox started ${utcToPacific(D.created_utc)} · last cycle ${utcToPacific(D.last_cycle_utc)} · page built ${utcToPacific(D.generated_utc)}. Days, weeks (Mon–Sun) and months are Pacific time.`;
+const sel = $("book");
+sel.innerHTML = `<option value="__all">All books combined</option>` + [...D.books].sort((a, b) => (b.active - a.active) || a.name.localeCompare(b.name))
+  .map(b => `<option value="${esc(b.name)}">${esc(b.name)}${b.active ? "" : " (retired)"}</option>`).join("");
+sel.onchange = () => { S.book = sel.value; render(); };
+document.querySelectorAll("#gran button").forEach(b => b.onclick = () => { S.gran = b.dataset.g; S.period = null; render(); });
+document.querySelectorAll(".theme button").forEach(b => b.onclick = () => {
+  const cur = document.documentElement.getAttribute("data-theme");
+  const next = cur === b.dataset.t ? null : b.dataset.t;
+  if (next) document.documentElement.setAttribute("data-theme", next); else document.documentElement.removeAttribute("data-theme");
+  document.querySelectorAll(".theme button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.t === next)));
+});
+$("foot").textContent = "Built from state/fills.csv, state/portfolio.json and state/clv_signals.csv by polytrader/dashboard.py. "
+  + "P&L is realized only (open positions are not marked to market here; the daily digest does that). Combined view sums books that copy the same bets, so treat it as activity, not one bankroll.";
+let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(render, 120); });
+render();
+})();
+</script>
+</body>
+</html>

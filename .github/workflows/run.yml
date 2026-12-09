@@ -50,6 +50,18 @@ jobs:
               git commit -q -m "cycle $(date -u +%Y-%m-%dT%H:%MZ)"
               git pull --rebase -q && git push -q || echo "push failed, will retry next cycle"
             fi
+            # metrics dashboard (polytrader/dashboard.py): rebuild every ~30 min and publish it as a one-commit
+            # gh-pages branch, so GitHub Pages serves it without a Pages build on every cycle commit to main
+            if [ -z "$(find /tmp/dash_built -mmin -30 2>/dev/null)" ]; then
+              if python -m polytrader.dashboard /tmp/dash/index.html; then
+                blob=$(git hash-object -w /tmp/dash/index.html); empty=$(git hash-object -w --stdin </dev/null)
+                tree=$(printf "100644 blob %s\tindex.html\n100644 blob %s\t.nojekyll\n" "$blob" "$empty" | git mktree)
+                git push -f -q origin "$(git commit-tree "$tree" -m "dashboard $(date -u +%Y-%m-%dT%H:%MZ)")":refs/heads/gh-pages \
+                  && touch /tmp/dash_built || echo "dashboard push failed"
+              else
+                echo "dashboard build failed"; touch /tmp/dash_built
+              fi
+            fi
             # wait ~15s before the next full cycle, copying live-feed trades the moment they arrive
             t=$(( $(date +%s) + 15 ))
             while [ "$(date +%s)" -lt "$t" ]; do
