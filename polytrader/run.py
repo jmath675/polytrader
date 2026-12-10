@@ -196,7 +196,10 @@ def book_wallets(name, cfg):
         return {w: v["name"] for w, v in load(os.path.join(C.STATE, "scout_elections.json"), {}).get("pool", {}).items()}
     if cfg.get("source") == "scout_clv":
         clv = load(os.path.join(C.STATE, "scout_clv.json"), {})
-        return {w: v["name"] for w, v in clv.get("pool", {}).items()}
+        out = {w: v["name"] for w, v in clv.get("pool", {}).items()}
+        if cfg.get("strong_slices_only"):
+            out.update({w: n for w, (n, _) in C.CLV_PINNED.items() if w not in {k.lower() for k in out}})
+        return out
     wallets = dict(cfg.get("wallets", {}))
     if cfg.get("source") == "scout_millionaires":
         wallets.update({w: v["name"] for w, v in load(os.path.join(C.STATE, "scout_millionaires.json"), {}).get("pool", {}).items()})
@@ -225,7 +228,7 @@ def drain_queue():
 
 def strong_slices(wallet):
     """Markets (sport + bet type) where the scout found this trader beating the close by 2c+ on 20+ entries (Dec 10)."""
-    out = set()
+    out = set(C.CLV_PINNED.get(wallet.lower(), ("", []))[1])
     for f in ("scout_clv.json", "scout_millionaires.json", "scout.json"):
         out.update(load(os.path.join(C.STATE, f), {}).get("pool", {}).get(wallet, {}).get("strong_slices", []))
     return out
