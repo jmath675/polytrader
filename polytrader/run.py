@@ -17,6 +17,7 @@ import time
 
 from . import api
 from . import bench, conflict, config as C
+from . import pauses
 
 _PF = None  # the portfolio of the running cycle (the conflict rule looks across all live books)
 
@@ -506,6 +507,10 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                   "shares": round(shares, 2), "usdc": round(cost, 2), "fee": round(fee, 4),
                   "us_listed": us_listed, "us_market": us_market, "us_price": us_price,
                   **({"note": c_note} if c_action == "switch" else {})})
+        try:  # Dec 10: shadow log of pause rules for the live books (no bets are skipped by it)
+            pauses.record(bname, trader, base, _pnl_cache.get(wallet, (0, None))[1] if cfg.get("hot_7d_pnl") else None)
+        except Exception as e:
+            print(f"pause log error: {e}")
         for ob, opid, _ in c_close:  # switching sides: sell what we held from the other trader
             conflict.close(_PF, ob, opid, c_note, log_fill, iso, now_ts, fill_sell)
     elif tr["side"] == "SELL" and pid in bk["pending"]:
