@@ -20155,28 +20155,25 @@
   "tryout_limit": {
    "cash": 9981.05991860426,
    "fees": 0.05121596932909915,
-   "pending": {
+   "pending": {},
+   "positions": {
     "0xecc1a819084d80c7e53191eb2a59c1f6c2589717:768086612909855142805629612712012080729772738820688004337722881259157323776": {
-     "bid": 0.3418053721,
-     "book": "tryout_limit",
-     "budget": 10.0,
      "category": "Sports",
      "condition_id": "0x01b2b8bbe37f288a1a21516e90531c43e3000000000000000000000000000000",
+     "cost": 10.0,
      "event_slug": "dota2-navi-liquid-2026-12-10",
-     "market_slug": "dota2-navi-liquid-2026-12-10-game-handicap-home-1pt5",
+     "fee": 0.0,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-10 16:40",
      "outcome": "Team Liquid",
-     "posted_ts": 1796920802,
-     "time_utc": "2026-12-10 16:39",
+     "shares": 29.2564155401114,
      "title": "Game Handicap: Liquid (-1.5) vs Natus Vincere (+1.5)",
      "token_id": "768086612909855142805629612712012080729772738820688004337722881259157323776",
-     "trade_ts": 1796920767,
      "trader": "cukkerman",
      "trader_price": 0.3418053721,
-     "tx": "0xb72977c3e9133b7d3693300a79a2a7cb90d7426616d5a4c7c3c8042a99853109",
      "wallet": "0xecc1a819084d80c7e53191eb2a59c1f6c2589717"
     }
    },
-   "positions": {},
    "realized_pnl": -8.940081395738222,
    "start_cash": 10000.0
   },
@@ -20542,7 +20539,7 @@
   "nonsports_limit:0x6e1cff963c1947552e597a52beb572d543eb4707": 1796606296,
   "nonsports_limit:0x709e8dcb133555794decc598e07f2c923b8366f5": 1796846205,
   "nonsports_limit:0x76eca4109d0dfe8649d5e3861dfccac67ae7d630": 1796878825,
-  "nonsports_limit:0x79ae097215202b5d01f98e4479fb219102469a4a": 1796921084,
+  "nonsports_limit:0x79ae097215202b5d01f98e4479fb219102469a4a": 1796921094,
   "nonsports_limit:0x82aad706e75a6cd9dac807109649a6ded01d2777": 1796645278,
   "nonsports_limit:0x853c37a959a5791b849e3f3225c7f5963746bd03": 1796920245,
   "nonsports_limit:0x8a4c788f043023b8b28a762216d037e9f148532b": 1796920660,
@@ -20709,5 +20706,5 @@
   "tryout_usgate:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
   "tryout_usgate:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796288379
  },
- "last_run_utc": "2026-12-10 16:44"
+ "last_run_utc": "2026-12-10 16:45"
 }
