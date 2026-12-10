@@ -14735,28 +14735,24 @@
   "tryout_limit": {
    "cash": 9957.011862565487,
    "fees": 0.04884946496235104,
-   "pending": {
+   "pending": {},
+   "positions": {
     "0xecc1a819084d80c7e53191eb2a59c1f6c2589717:743063113818015907716611334823225839914017892582509632133969088361128787968": {
-     "bid": 0.5,
-     "book": "tryout_limit",
-     "budget": 10.0,
      "category": "Sports",
      "condition_id": "0x01a48f0eb8a25a8b01620a6ca7fcc8df98000000000000000000000000000000",
+     "cost": 10.0,
      "event_slug": "dota2-liquid-lgd-2026-12-10",
-     "market_slug": "dota2-liquid-lgd-2026-12-10-game-handicap-away-1pt5",
+     "fee": 0.0,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-10 11:07",
      "outcome": "Team Liquid",
-     "posted_ts": 1796900412,
-     "time_utc": "2026-12-10 10:53",
+     "shares": 20.0,
      "title": "Game Handicap: Liquid (-1.5) vs LGD Gaming (+1.5)",
      "token_id": "743063113818015907716611334823225839914017892582509632133969088361128787968",
-     "trade_ts": 1796900037,
      "trader": "cukkerman",
      "trader_price": 0.5,
-     "tx": "0x0768f6329682106077cfebaeba26110491c25472e247c95ff8c73c137438a230",
      "wallet": "0xecc1a819084d80c7e53191eb2a59c1f6c2589717"
-    }
-   },
-   "positions": {
+    },
     "0xecc1a819084d80c7e53191eb2a59c1f6c2589717:768811212150301893055775128551280691337602519106158277168798390727980613632": {
      "category": "Sports",
      "condition_id": "0x01b321b8c4ac4335c4dbc3f8154b64f7b5000000000000000000000000000000",
@@ -15141,7 +15137,7 @@
   "nonsports_limit:0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2": 1796900653,
   "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796644763,
   "nonsports_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1796844107,
-  "nonsports_limit:0xe015b5a2a299167be835a2fd1e86f09c49e06ffd": 1796901022,
+  "nonsports_limit:0xe015b5a2a299167be835a2fd1e86f09c49e06ffd": 1796901049,
   "nonsports_limit:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1796900865,
   "nonsports_limit:0xe188937db643232f8056e608ebbcb76c6c8ea504": 1796900337,
   "nonsports_limit:0xe47c09fc713a466b73f8776c26008c4fe38ce31a": 1796899906,
