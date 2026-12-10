@@ -33,6 +33,25 @@ MAKER_ORDER_TTL_MIN = 30            # resting limit order at the trader's price 
 US_MODE = True
 US_TAKER_FEE = 0.0695
 
+
+# Dec 10 (user): research only. Traders from the US discovery scan (not in our pools) who beat the close by 2c+
+# overall AND in these markets (20+ bets each). clv_strong copies them ONLY in these markets.
+CLV_PINNED = {
+    "0x04fbd55b0626add23661c448710a0194fcd25968": ("0x04fbd55b", ["cs2 moneyline"]),
+    "0x19af615ae0679927f75a22f70ec6ce0521fe489c": ("uerri6", ["lol moneyline"]),
+    "0x2c866881290c2197960f06448d3a236d9f20d939": ("ropetard", ["nba spread"]),
+    "0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": ("0x4278f7e5", ["nba total"]),
+    "0x52ed504e3c3c7cfceaa61dc4f23a6e29d79f8db7": ("Tys0n8686", ["nba moneyline", "unl moneyline"]),
+    "0x54ac698b73ded7cba348bec6a8a9af0299ee47e6": ("gonnachangelater", ["cs2 moneyline"]),
+    "0x54ce7dd357766fc3255645e55ef41edd51cc9f80": ("mde4life1986", ["cfb moneyline", "cfb spread", "cfb total"]),
+    "0x8314fd1f002a4e9bbf4b5abb939e24949a4e0f1e": ("DanielsDixon", ["nba total"]),
+    "0xa19df895ec6624b12d86ca3036648b85825f3909": ("7ViziCapitale", ["lol moneyline"]),
+    "0xa8b380701d5bbc4442d02c9e6b9f0d6a9113aeb0": ("naturalbornchiller", ["mlb total"]),
+    "0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": ("JabJabich", ["cs2 moneyline"]),
+    "0xe9f5c75ee1ae1aae57bf8582e359913c795a3e7a": ("ImFaster", ["cfb spread", "nfl spread"]),
+    "0xf163625aa894e79b73629926992e142b740eca34": ("newwman", ["lol moneyline"]),
+}
+
 BOOKS = {
     # Control: buy at market (taker fee, up to +2c) from the top-20 watchlist.
     "consistent": {"start_cash": 10_000.0, "stake": 100.0, "source": "watchlist", "mode": "taker"},
@@ -212,7 +231,7 @@ OUT_REASONS = {
     "homerunhazard": "Negative at market prices.", "hrh_filtered": "Negative at market prices.",
     "hrh_filtered_scaled": "Negative at market prices.", "monthly_picks": "Negative live.",
     "early_birds": "Too new: no settled bets yet.",
-    "clv_strong": "Research (Dec 10): CLV pool, only each trader's strong markets (CLV > 2c on 20+). Starts after the next CLV scout run.",
+    "clv_strong": "Research (Dec 10): CLV pool plus 13 pinned scan traders, only each trader's strong markets (CLV > 2c on 20+).",
     "takentrades": "Research (Dec 10): copies only trades the kept traders took themselves. Too new to judge.", "elections": "Too new: no settled bets yet.",
 }
 
