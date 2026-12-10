@@ -109,6 +109,11 @@ table.stack tr.more td::before { content: none; }
 .readout { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--text-secondary); margin-top: 6px; font-variant-numeric: tabular-nums; }
 .readout b { color: var(--text-primary); font-weight: 600; }
 .tiphint { margin-top: 6px; font-size: 11px; color: var(--text-muted); }
+.minis { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.mini { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px 8px; min-width: 0; }
+.mini h3 { font-size: 13px; font-weight: 600; margin: 0 0 2px; }
+.mini .readout { margin-top: 2px; }
+@media (max-width: 600px) { .minis { grid-template-columns: 1fr 1fr; gap: 8px; } .mini { padding: 8px; } .mini h3 { font-size: 12px; } }
 .summary { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; margin: 0 0 8px; }
 @media (max-width: 600px) {
   main { padding: 16px 12px 40px; }
@@ -167,6 +172,8 @@ footer { margin-top: 24px; font-size: 12px; color: var(--text-muted); }
   </div>
 
   <section class="tiles" id="tiles" aria-label="Headline numbers"></section>
+
+  <section class="minis" id="minis" aria-label="Each metric over time"></section>
 
   <div class="grid2">
     <div class="card">
@@ -357,11 +364,11 @@ function frame(host, H) {
 function labelEvery(n, W) { return Math.max(1, Math.ceil(n / Math.max(2, Math.floor(W / 64)))); }
 
 // signed bar chart: items [{key, value, tip}], value may be null (no data)
-function barChart(host, items, { fmt, aria, selected, onPick }) {
-  const H = 220, M = { t: 10, r: 8, b: 26, l: 56 };
+function barChart(host, items, { fmt, aria, selected, onPick, H = 220, mini = false }) {
+  const M = { t: 10, r: 8, b: 26, l: mini ? 44 : 56 };
   const { svg, W } = frame(host, H); svg.setAttribute("aria-label", aria);
   const vals = items.map(d => d.value).filter(v => v != null);
-  const ticks = niceTicks(Math.min(0, ...vals), Math.max(0, ...vals));
+  const ticks = niceTicks(Math.min(0, ...vals), Math.max(0, ...vals), mini ? 2 : 4);
   const y0 = ticks[0], y1 = ticks[ticks.length - 1];
   const iw = W - M.l - M.r, ih = H - M.t - M.b;
   const y = v => M.t + ih - (v - y0) / (y1 - y0) * ih;
@@ -382,7 +389,7 @@ function barChart(host, items, { fmt, aria, selected, onPick }) {
       const p = d.value > 0
         ? `M${x},${bot} V${top + r} Q${x},${top} ${x + r},${top} H${x + bw - r} Q${x + bw},${top} ${x + bw},${top + r} V${bot} Z`
         : `M${x},${top} V${bot - r} Q${x},${bot} ${x + r},${bot} H${x + bw - r} Q${x + bw},${bot} ${x + bw},${bot - r} V${top} Z`;
-      const fill = d.unc ? (d.value > 0 ? "var(--pos-bg)" : "var(--neg-bg)") : d.value > 0 ? "var(--pos)" : "var(--neg)";
+      const fill = d.flat ? (d.cost ? "var(--k2)" : "var(--k1)") : d.unc ? (d.value > 0 ? "var(--pos-bg)" : "var(--neg-bg)") : d.value > 0 ? "var(--pos)" : "var(--neg)";
       el("path", d.unc ? { d: p, fill, stroke: "var(--warn)", "stroke-width": 2, opacity: dim ? 0.3 : 1 } : { d: p, fill, opacity: dim ? 0.3 : 1 }, svg);
     }
     const hit = el("rect", { x: M.l + band * i, y: M.t, width: band, height: ih, fill: "transparent", style: "cursor:pointer" }, svg);
@@ -393,12 +400,13 @@ function barChart(host, items, { fmt, aria, selected, onPick }) {
       hideTip(); onPick && onPick(d.key);
     });
   });
-  readout(host, items, v => fmt(v, false));
+  if (mini) readout(host, items.slice(-1).concat([]), v => fmt(v, false), true); else readout(host, items, v => fmt(v, false));
 }
 
-function readout(host, items, fmt) {
+function readout(host, items, fmt, latestOnly) {
   const v = items.filter(d => d.value != null);
   if (!v.length) return;
+  if (latestOnly) { const d = v[v.length - 1]; host.insertAdjacentHTML("beforeend", `<div class="readout"><span>Latest <b>${esc(label(d.key, S.gran))}</b> ${fmt(d.value)}</span></div>`); return; }
   const last = v[v.length - 1], best = v.reduce((a, b) => b.value > a.value ? b : a), worst = v.reduce((a, b) => b.value < a.value ? b : a);
   const span = (k, d) => `<span>${k} <b>${esc(label(d.key, S.gran))}</b> ${fmt(d.value)}</span>`;
   host.insertAdjacentHTML("beforeend", `<div class="readout">${span("Latest", last)}${span("Best", best)}${span("Worst", worst)}</div>`);
@@ -622,6 +630,22 @@ function render() {
   $("tiles").innerHTML = tiles.map(([k, v, s, c]) => `<div class="tile ${c || ""}"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${esc(s)}</div></div>`).join("");
 
   const unit = { day: "day", week: "week", month: "month" }[S.gran];
+  // one small chart per headline metric, by period
+  const pick0 = k => { S.period = S.period === k ? null : k; render(); };
+  const csm = clvSeries(S.mode === "all" && S.book === "__all" ? null : bookTraders(S.book));
+  const MINI = [
+    ["Realized P&L", ser.map(s => ({ key: s.key, value: s.closes ? s.pnl : null })), (v, a) => smoney(v)],
+    ["ROI on closed bets", ser.map(s => ({ key: s.key, value: s.basis ? s.pnl / s.basis : null, unc: roiState(s) === "unsure" })), (v, a) => a ? (v * 100).toFixed(0) + "%" : pct(v)],
+    ["Win rate", ser.map(s => ({ key: s.key, value: s.closes ? s.wins / s.closes : null, flat: true })), (v, a) => upct(v)],
+    ["Copies", ser.map(s => ({ key: s.key, value: s.buys || null, flat: true })), (v, a) => Math.round(v).toLocaleString()],
+    ["Fees paid", ser.map(s => ({ key: s.key, value: s.fees || null, flat: true, cost: true })), (v, a) => money(v, a ? 0 : 2)],
+    ["Avg CLV", csm.map(s => ({ key: s.key, value: s.avg })), (v, a) => a ? v.toFixed(1) + "¢" : cents(v)],
+  ];
+  if (tot.limR) MINI.push(["Limit fill rate", ser.map(s => ({ key: s.key, value: s.limR ? s.limF / s.limR : null, flat: true })), (v, a) => upct(v)]);
+  $("minis").innerHTML = MINI.map((m, i) => `<div class="mini"><h3>${m[0]} by ${unit}</h3><div class="chart" id="mini${i}"></div></div>`).join("");
+  MINI.forEach(([name, items, fmt], i) => barChart($("mini" + i), items.map(d => ({ ...d,
+      tip: `<b>${esc(label(d.key, S.gran, true))}</b>` + trow(name, d.value == null ? "–" : fmt(d.value, false)) })),
+    { fmt, aria: name + " per period", selected: S.period, onPick: pick0, H: 120, mini: true }));
   $("cumTitle").textContent = `Cumulative realized P&L · ${bookName}`;
   $("pnlTitle").textContent = `Realized P&L by ${unit} · ${bookName}`;
   $("roiTitle").textContent = `ROI on closed bets by ${unit} · ${bookName}`;
