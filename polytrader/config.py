@@ -205,6 +205,14 @@ LIVE_BOOKS = {
 # their resting order (takentrades research; real-US-price rerun: all fills -2.5%, taken trades only +4.2%).
 for _b in LIVE_BOOKS:
     BOOKS[_b]["taker_only"] = True
+# What "the current strategy" means on the dashboard: the live books under today's rules, compared with the backtest
+# that justified them (RESEARCH_LOG Dec 10, takentrades on real US prices, conflict rule on).
+CURRENT_STRATEGY = {
+    "since_utc": "2026-12-10 07:09",   # taker-only went live (PR 6); conflict rule since 05:36
+    "rules": "Live books, live traders, trades they took themselves only, conflict rule",
+    "backtest": {"roi": 0.042, "lo": -0.004, "hi": 0.090, "ci": "90%", "bets": 1931, "pnl": 807,
+                 "span": "Sep 26 to Dec 9 (75 days)", "how": "real Polymarket US prices, $10 bets"},
+}
 LIVE_TRADERS = {"VeryLucky888", "primm", "SimpleTony", "lukibazdonauki754", "HomeRunHazard"}
 # Dec 10 (user chose "3-pt gap, 25% loss cap"): never hold both sides of a game across the live books.
 # On a conflict, follow the kept trader with the better copy ROI in that sport and market type (polytrader/conflict.py).
