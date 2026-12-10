@@ -55,6 +55,8 @@ def parse(path):
     else:
         kind, anchor, span = "sharp_vs_square", re.compile(r"sharp (versus|vs\.?|or) square\. we", re.I), 12
     hits = [i for i, l in enumerate(body) if anchor.search(l)]
+    if kind == "sharp_vs_square":  # Dec 10: picks are said as "I'm going with / taking / I'll go X", often without a line
+        return _svs(body)
     if not hits:
         return []
     if kind == "official_five":  # the recap is the last anchor that has picks right after it
@@ -76,6 +78,31 @@ def parse(path):
             break
         out = out or found
     return out
+
+
+_TEAMRX = "(" + "|".join(re.escape(n) for n, _ in _NAME) + ")"
+_CALL = re.compile(r"\b(?:i'?m (?:going|gonna go|gonna take|taking|on)|i'?ll (?:go|take|do)|give me|going with)"
+                   r"(?: (?:with|into|to|in on|on))?(?: the)?(?: new york| los angeles| las vegas)?(?: football)? " + _TEAMRX + r"\b"
+                   r"(?:[^.]{0,20}?\b(plus|minus)\s*" + _NUM + r"(\s+and\s+a\s+half)?)?", re.I)
+
+
+def _svs(body):
+    """Thursday Sharp vs Square: the last 'sharp versus square' segment; each host's call is the first team named
+    after 'I'm going with / I'm taking / I'll go / give me'. Line is None when not said (main line used)."""
+    idx = [i for i, l in enumerate(body) if re.search(r"sharp (versus|vs\.?|or) square", l, re.I) and i > len(body) * 0.5]
+    if not idx: return []
+    text = re.sub(r"[,!?]", " ", " ".join(body[idx[-1]:idx[-1] + 45]))
+    text = re.split(r"that'?s our show|that is our show|survivor", text, flags=re.I)[0]
+    out, seen = [], set()
+    for m in _CALL.finditer(text):
+        abbr = dict(_NAME)[m.group(1).lower()]
+        if abbr in seen: continue
+        seen.add(abbr)
+        line = None
+        if m.group(2):
+            line = (-1 if m.group(2).lower() == "minus" else 1) * _num(m.group(3), m.group(4))
+        out.append(("sharp_vs_square", abbr, line, m.group(0)))
+    return out[:2]
 
 
 @functools.lru_cache(maxsize=None)
@@ -104,6 +131,15 @@ def match(abbr, line, ep_ts):
         a, b = slug.split("-")[1:3]
         if abbr not in (a, b): continue
         ev = api.us_event(slug)
+        if line is None:  # no line said: take the main line (this team's spread priced closest to 50c)
+            best = None
+            for m in (ev or {}).get("markets") or []:
+                if m.get("sportsMarketType") != "football_team_full_game_spread": continue
+                lt = next(((x.get("team") or {}).get("abbreviation") for x in m.get("marketSides") or [] if x.get("long")), None)
+                side = "long" if lt == abbr else "short"
+                q = _quote(m, side)
+                if q and (best is None or abs(q - 0.5) < best[0]): best = (abs(q - 0.5), m, side)
+            return (ev, best[1], best[2]) if best else (ev, None, None)
         for m in (ev or {}).get("markets") or []:
             if m.get("sportsMarketType") != "football_team_full_game_spread": continue
             sides = m.get("marketSides") or []
@@ -138,6 +174,9 @@ def update(log=print):
         for kind, abbr, line, quote in parse(p):
             if (ep, abbr) in have: continue
             ev, m, side = match(abbr, line, ep_ts)
+            if line is None and m:  # main line taken because no line was said
+                line = float(m.get("line") or 0) * (1 if side == "long" else -1)
+            line = line if line is not None else 0.0
             gs = (m or {}).get("gameStartTime") or (ev or {}).get("startTime") or ""
             started = bool(gs) and dt.datetime.fromisoformat(gs.replace("Z", "+00:00")).timestamp() <= now
             px = _quote(m, side) if m and not started else None
