@@ -55,8 +55,6 @@ select { font: inherit; padding: 7px 10px; border-radius: 8px; border: 1px solid
 .verdict .big { font-size: 38px; font-weight: 700; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
 .verdict .big.good { color: var(--pos); } .verdict .big.bad { color: var(--neg); }
 .verdict .scope { color: var(--text-secondary); font-size: 14px; }
-.verdict .say { font-size: 15px; margin: 8px 0 4px; max-width: 760px; }
-.verdict .say b { font-weight: 650; }
 .verdict .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px 16px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--grid); }
 .verdict .facts .k { font-size: 12px; color: var(--text-secondary); }
 .verdict .facts .v { font-size: 18px; font-weight: 650; font-variant-numeric: tabular-nums; }
@@ -71,6 +69,7 @@ select { font: inherit; padding: 7px 10px; border-radius: 8px; border: 1px solid
 .track .zero { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--zero); }
 .track .rng { position: absolute; top: 9px; height: 4px; border-radius: 2px; opacity: .55; }
 .track .dot { position: absolute; top: 4px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; border: 2px solid var(--surface-1); }
+.track .few { background: var(--text-muted); } .val.few { color: var(--text-secondary); }
 .track .good, .val.good { background: var(--pos); } .track .bad { background: var(--neg); } .track .unsure { background: var(--warn); }
 .val.good { background: none; color: var(--pos); } .val.bad { color: var(--neg); } .val.unsure { color: var(--warn-text, var(--warn)); }
 .fsec { font-size: 12px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .4px; margin: 12px 0 2px; }
@@ -90,6 +89,22 @@ select { font: inherit; padding: 7px 10px; border-radius: 8px; border: 1px solid
 }
 header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .verdict .fr, .verdict .faxis { max-width: 720px; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin: 0 0 16px; position: sticky; top: 0; z-index: 4; background: var(--page, var(--bg, #f6f6f4)); }
+.tabs button { font: inherit; font-size: 14px; font-weight: 600; padding: 10px 14px; min-height: 44px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--text-secondary); cursor: pointer; }
+.tabs button[aria-selected="true"] { color: var(--text-primary); border-bottom-color: var(--k1); }
+.tabs .count { font-weight: 500; color: var(--text-muted); }
+.tab[hidden] { display: none; }
+.tops { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 28px; }
+@media (max-width: 820px) { .tops { grid-template-columns: 1fr; } }
+.tops .fsec { margin-top: 4px; }
+.bkblk { border: 1px solid var(--grid); border-radius: 10px; padding: 4px 12px 6px; margin-top: 10px; }
+.bkblk > .fr:first-child { border-bottom: 1px solid var(--border); }
+.bkblk > .fr:first-child .nm { font-size: 14px; cursor: pointer; }
+.bkblk .tr .nm { padding-left: 12px; font-weight: 500; }
+.bkblk .tr:last-child { border-bottom: 0; }
+.bkblk.out { opacity: .8; }
+.bkblk .note { font-size: 12px; color: var(--text-muted); padding: 6px 0 2px; }
+@media (max-width: 600px) { .tabs button { flex: 1; padding: 10px 6px; } .bkblk { padding: 2px 8px 4px; } .bkblk .tr .nm { padding-left: 8px; } }
 .cardhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .cardhead h2 { margin: 0; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -214,47 +229,60 @@ footer { margin-top: 24px; font-size: 12px; color: var(--text-muted); }
     <div class="pstep" id="pstep"></div>
   </div>
 
-  <section class="card verdict" id="verdict" aria-label="Is it working"></section>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" data-tab="summary">Summary</button>
+    <button role="tab" data-tab="books">Books</button>
+    <button role="tab" data-tab="open">Open bets <span class="count" id="openCount"></span></button>
+  </nav>
 
-  <div class="grid2">
+  <section class="tab" data-tab="summary">
+    <section class="card verdict" id="verdict" aria-label="Is it working"></section>
     <div class="card">
-      <h2 id="cumTitle">Running P&amp;L</h2>
-      <p class="sub">Total realized profit since the sandbox started, net of fees.</p>
-      <div class="chart" id="cumChart"></div>
+      <h2>Top performers</h2>
+      <p class="sub">Ranked by the low end of the ROI range, so a few lucky bets can't top the list. Needs 30+ closed bets.</p>
+      <div class="tops" id="tops"></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h2 id="cumTitle">Running P&amp;L</h2>
+        <p class="sub">Total realized profit since the sandbox started, net of fees.</p>
+        <div class="chart" id="cumChart"></div>
+      </div>
+      <div class="card">
+        <h2 id="periodTitle">By day</h2>
+        <p class="sub">Newest first. Tap a row to switch the whole page to that period.</p>
+        <div class="tablewrap"><table id="periodTable" class="stack"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tab" data-tab="books">
+    <div class="card">
+      <h2 id="bkTitle">Books and their traders</h2>
+      <p class="sub">Each book with the ROI of every trader it copies, with the 95% range against 0: right of 0 and clear of it is a real edge, a line crossing 0 needs more bets, grey means under 10 closed bets. Tap a book's name to focus the page on it.</p>
+      <div id="bookTree"></div>
+    </div>
+    <div class="card" id="bookInfo"></div>
+    <div class="card">
+      <h2 id="booksTitle">All books</h2>
+      <p class="sub">Tap a column to sort, a row to focus that book. ROI shows a 95% range: <span class="pill good">green</span> clearly positive, <span class="pill bad">red</span> clearly negative, <span class="pill unsure">yellow outline</span> too few bets to tell.</p>
+      <div class="tablewrap"><table id="booksTable" class="stack"></table></div>
     </div>
     <div class="card">
-      <h2 id="forestTitle">What's working</h2>
-      <p class="sub">ROI on closed bets with its 95% range. A line that stays right of 0 is a real edge, left of 0 a real loss; a line crossing 0 needs more bets. Tap a book to focus it.</p>
-      <div id="forest"></div>
+      <h2 id="tradersTitle">All traders</h2>
+      <p class="sub">Copies we made per trader. CLV comes from all their logged pre-game signals in the period, copied or not.</p>
+      <div class="tablewrap"><table id="tradersTable" class="stack"></table></div>
     </div>
-  </div>
+  </section>
 
-  <div class="card">
-    <h2 id="openTitle">Open bets</h2>
-    <p class="sub" id="openSub">What we hold right now, with the price we paid and the current midpoint on Polymarket. Sorted by game time.</p>
-    <div class="summary" id="openSummary"></div>
-    <div class="tablewrap"><table id="openTable" class="stack"></table></div>
-  </div>
-
-  <div class="card">
-    <h2 id="periodTitle">By day</h2>
-    <p class="sub">Newest first. Tap a row to switch the whole page to that period.</p>
-    <div class="tablewrap"><table id="periodTable" class="stack"></table></div>
-  </div>
-
-  <div class="card">
-    <h2 id="booksTitle">Books</h2>
-    <p class="sub">Click a column to sort, a row to focus that book. Bets close when the market settles or the trader sells. ROI shows a 95% range: <span class="pill good">green</span> clearly positive, <span class="pill bad">red</span> clearly negative, <span class="pill unsure">yellow outline</span> too few bets to tell.</p>
-    <div class="tablewrap"><table id="booksTable" class="stack"></table></div>
-  </div>
-
-  <div class="card" id="bookInfo"></div>
-
-  <div class="card">
-    <h2 id="tradersTitle">Traders</h2>
-    <p class="sub">Copies we made per trader. CLV comes from all their logged pre-game signals in the period, copied or not.</p>
-    <div class="tablewrap"><table id="tradersTable" class="stack"></table></div>
-  </div>
+  <section class="tab" data-tab="open">
+    <div class="card">
+      <h2 id="openTitle">Open bets</h2>
+      <p class="sub" id="openSub">What we hold right now, with the price we paid and the current midpoint on Polymarket. Sorted by game time.</p>
+      <div class="summary" id="openSummary"></div>
+      <div class="tablewrap"><table id="openTable" class="stack"></table></div>
+    </div>
+  </section>
 
   <footer id="foot"></footer>
 </main>
@@ -458,6 +486,7 @@ function renderOpen(bookName) {
   const cost = rows.reduce((a, r) => a + r.cost, 0), priced = rows.filter(r => r.unreal != null), unreal = priced.reduce((a, r) => a + r.unreal, 0);
   const inPlay = rows.filter(r => r.cls === "live").length;
   $("openTitle").textContent = `Open bets · ${bookName}`;
+  $("openCount").textContent = rows.length ? `(${rows.length})` : "";
   $("openSummary").innerHTML = `<span><b>${rows.length.toLocaleString()}</b> open</span><span><b>${money(cost)}</b> at cost</span>`
     + `<span>Unrealized <span class="pill ${unreal > 0 ? "good" : unreal < 0 ? "bad" : ""}">${smoney(unreal)}</span> at midpoint</span>`
     + (inPlay ? `<span><span class="when live">${inPlay} in play</span></span>` : "");
@@ -504,23 +533,9 @@ function table(tbl, cols, rows, sortState, onSort, rowAttrs, group) {
 // ---------- verdict: am I making money, and is the edge real yet ----------
 function renderVerdict(tot, scope, openN, openC, clv) {
   const R = tot.basis ? tot.pnl / tot.basis : null, h = roiHalf(tot), st = roiState(tot);
-  let say;
-  if (!tot.closes) say = "No closed bets yet in this view.";
-  else if (h == null) say = `ROI ${pct(R)} on ${tot.closes} closed bets. Too few to judge.`;
-  else if (st === "good") say = `<b>The edge looks real.</b> ROI is ${pct(R)}, and even the low end of the 95% range is ${pct(R - h)}.`;
-  else if (st === "bad") say = `<b>This is losing money for real.</b> ROI is ${pct(R)}, and even the high end of the 95% range is ${pct(R + h)}.`;
-  else if (R > 0) {
-    const more = Math.max(1, Math.round(tot.closes * ((h / R) ** 2 - 1)));
-    say = `<b>${R < 0.02 ? "About break-even." : "Promising, not proven."}</b> ROI is ${pct(R)}, but the 95% range runs from ${pct(R - h)} to ${pct(R + h)}.`
-      + (more <= Math.max(2000, tot.closes * 4) ? ` If it holds at this rate, about ${more.toLocaleString()} more closed bets would make it clear.` : " At this rate it would take far more bets to tell it apart from zero.");
-  } else say = `<b>No edge shown yet.</b> ROI is ${pct(R)}, with a 95% range from ${pct(R - h)} to ${pct(R + h)}.`;
   const cavg = clv.n ? clv.sum / clv.n : null;
-  if (cavg != null && clv.n >= 20) say += cavg > 0
-    ? ` These traders beat the closing price by ${cents(cavg)} on average (${upct(clv.beat / clv.n)} of ${clv.n.toLocaleString()} bets), which usually points to a real edge.`
-    : ` These traders lost to the closing price by ${cents(-cavg).replace("+", "")} on average, which is a warning sign.`;
   const fact = (k, v, s2) => `<div><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s2}</div></div>`;
   $("verdict").innerHTML = `<div class="vtop"><span class="big ${tot.closes ? (tot.pnl > 0 ? "good" : tot.pnl < 0 ? "bad" : "") : ""}">${smoney(tot.pnl)}</span><span class="scope">${esc(scope)}</span></div>`
-    + `<div class="say">${say}</div>`
     + (tot.basis ? forestRow({ name: "ROI", sub: money(tot.basis) + " closed", a: tot }, verdictScale(tot)) + axisRow(verdictScale(tot)) : "")
     + `<div class="facts">`
     + fact("Closed bets", tot.closes.toLocaleString(), `${money(tot.basis)} at cost`)
@@ -534,42 +549,80 @@ const verdictScale = a => { const R = a.pnl / a.basis, h = roiHalf(a) || 0; cons
 
 // ---------- forest plot: which books and traders are working ----------
 function forestRow(r, [lo, hi], extra = "") {
-  const a = r.a, R = a.pnl / a.basis, h = roiHalf(a), st = roiState(a) || "unsure";
+  const a = r.a, R = a.pnl / a.basis, few = a.closes < 10, h = few ? null : roiHalf(a), st = few ? "few" : roiState(a) || "unsure";
   const X = v => (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * 100;
   const rng = h == null ? "" : `<div class="rng ${st}" style="left:${X(R - h)}%;width:${Math.max(0.5, X(R + h) - X(R - h))}%"></div>`;
   return `<div class="fr ${extra}" ${r.id ? `data-id="${esc(r.id)}"` : ""}><div class="nm">${esc(r.name)}<small>${r.sub}</small></div>`
     + `<div class="track"><div class="zero" style="left:${X(0)}%"></div>${rng}<div class="dot ${st}" style="left:${X(R)}%"></div></div>`
-    + `<div class="val ${st}">${pct(R)}<small>${h == null ? "few bets" : "±" + (h * 100).toFixed(h < 0.1 ? 1 : 0) + " pts"}</small></div></div>`;
+    + `<div class="val ${st}">${pct(R)}<small>${few ? "too few to tell" : h == null ? "few bets" : "±" + (h * 100).toFixed(h < 0.1 ? 1 : 0) + " pts"}</small></div></div>`;
 }
 function axisRow([lo, hi]) {
   const X = v => (v - lo) / (hi - lo) * 100, f = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(Math.round(v * 100)) + "%";
   return `<div class="faxis"><span></span><div class="ax"><span style="left:${X(lo) + 4}%">${f(lo)}</span><span style="left:${X(0)}%">0</span><span style="left:${X(hi) - 4}%">${f(hi)}</span></div><span></span></div>`;
 }
-function renderForest() {
-  const bm = {}, tm = {};
+function rangeScale(list) {
+  const ext = Math.max(0.1, ...list.map(a => { const R = a.pnl / a.basis, h = roiHalf(a) || 0; return Math.max(Math.abs(R - h), Math.abs(R + h)); }));
+  const e = Math.min(0.6, ext * 1.05); return [-e, e];
+}
+const lowEnd = a => a.pnl / a.basis - (roiHalf(a) ?? 1);
+function aggByBookTrader() {
+  const bm = {}, tm = {}, bt = {};
   for (const r of D.traders) {
     if (!inScope(r[0], r[1]) || !inPeriod(r[2])) continue;
     addDaily(bm[r[0]] || (bm[r[0]] = blank()), r, 3);
     if (S.book === "__all" || r[0] === S.book) addDaily(tm[r[1]] || (tm[r[1]] = blank()), r, 3);
+    const k = r[0] + "\u0000" + r[1]; addDaily(bt[k] || (bt[k] = blank()), r, 3);
   }
-  const MIN = 10;
-  const rows = (m, isBook) => Object.entries(m).filter(([, a]) => a.closes >= MIN && a.basis)
-    .map(([n, a]) => ({ name: n, id: isBook ? n : null, a, sub: `${a.closes.toLocaleString()} closed · ${smoney(a.pnl)}` }))
-    .sort((x, y) => y.a.pnl / y.a.basis - x.a.pnl / x.a.basis);
-  const books = rows(bm, true), trs = rows(tm, false).slice(0, 12);
-  const all = books.concat(trs);
-  if (!all.length) { $("forest").innerHTML = `<p class="sub">No book or trader has ${MIN} closed bets in this view yet.</p>`; return; }
-  let ext = Math.max(0.1, ...all.map(r => { const R = r.a.pnl / r.a.basis, h = roiHalf(r.a) || 0; return Math.max(Math.abs(R - h), Math.abs(R + h)); }));
-  ext = Math.min(0.6, ext * 1.05); const sc = [-ext, ext];
-  const hidden = Object.keys(tm).length - trs.length;
-  $("forest").innerHTML = `<div class="fsec">Books</div>` + books.map(r => forestRow(r, sc, "click" + (r.id === S.book ? " sel" : ""))).join("")
-    + `<div class="fsec">Traders${S.book !== "__all" ? " in " + esc(S.book) : ""}</div>` + (trs.length ? trs.map(r => forestRow(r, sc)).join("") : `<p class="sub">None with ${MIN}+ closed bets.</p>`)
-    + axisRow(sc)
-    + (hidden > 0 ? `<p class="sub" style="margin-top:8px">${hidden} other trader${hidden > 1 ? "s" : ""} not shown (under ${MIN} closed bets or below the top 12). Ranges past ±${Math.round(ext * 100)}% are cut at the edge.</p>` : "");
-  $("forest").querySelectorAll(".fr[data-id]").forEach(e => e.onclick = () => {
-    S.book = S.book === e.dataset.id ? "__all" : e.dataset.id; if (S.mode === "live" && !BOOKS[S.book]?.live && S.book !== "__all") S.mode = "all";
-    buildSelect(); $("book").value = S.book; render();
-  });
+  return { bm, tm, bt };
+}
+// summary: the best 2 books and 2 traders
+function renderTops(agg) {
+  const MIN = 30;
+  const pickTop = (m, isBook) => Object.entries(m).filter(([n, a]) => a.closes >= MIN && a.basis && (!isBook || S.book === "__all" || n === S.book))
+    .sort((x, y) => lowEnd(y[1]) - lowEnd(x[1])).slice(0, 2)
+    .map(([n, a]) => ({ name: n, id: isBook ? n : null, a, sub: `${a.closes.toLocaleString()} closed · ${smoney(a.pnl)}` }));
+  const books = pickTop(agg.bm, true), trs = pickTop(agg.tm, false);
+  if (!books.length && !trs.length) { $("tops").innerHTML = `<p class="sub">Nothing has ${MIN} closed bets in this view yet.</p>`; return; }
+  const sc = rangeScale(books.concat(trs).map(r => r.a));
+  const col = (t, rows, isBook) => `<div><div class="fsec">${t}</div>${rows.length ? rows.map(r => forestRow(r, sc, isBook ? "click" : "")).join("") : `<p class="sub">None with ${MIN}+ closed bets.</p>`}${axisRow(sc)}</div>`;
+  $("tops").innerHTML = col("Top books", books, true) + col("Top traders", trs, false);
+  $("tops").querySelectorAll(".fr[data-id]").forEach(e => e.onclick = () => focusBook(e.dataset.id, "books"));
+}
+// books tab: each book with its traders' ROI
+function renderBookTree(agg) {
+  const MIN = 1;
+  const blocks = Object.entries(agg.bm).filter(([n, a]) => a.closes >= MIN && a.basis && (S.book === "__all" || n === S.book))
+    .sort((x, y) => (y[1].closes >= 10) - (x[1].closes >= 10) || lowEnd(y[1]) - lowEnd(x[1]))
+    .map(([n, a]) => {
+      const trs = Object.entries(agg.bt).filter(([k, t]) => k.startsWith(n + "\u0000") && t.closes >= MIN && t.basis)
+        .map(([k, t]) => ({ name: k.split("\u0000")[1], a: t, sub: `${t.closes.toLocaleString()} closed · ${smoney(t.pnl)}` }))
+        .sort((x, y) => (y.a.closes >= 10) - (x.a.closes >= 10) || lowEnd(y.a) - lowEnd(x.a));
+      return { n, a, trs };
+    });
+  if (!blocks.length) { $("bookTree").innerHTML = `<p class="sub">No closed bets in this view yet.</p>`; return; }
+  const sc = rangeScale(blocks.flatMap(b => [b.a, ...b.trs.map(t => t.a)]).filter(a => a.closes >= 10));
+  $("bkTitle").textContent = `Books and their traders · ${S.period ? label(S.period, S.gran, true) : "all time"}`;
+  $("bookTree").innerHTML = blocks.map(b => {
+    const bk = BOOKS[b.n], tag = S.mode === "all" ? (bk && bk.live ? "live · " : "testing · ") : "";
+    const head = forestRow({ name: b.n, id: b.n, a: b.a, sub: `${tag}${b.a.closes.toLocaleString()} closed · ${smoney(b.a.pnl)}` }, sc, b.n === S.book ? "sel" : "");
+    const rows = b.trs.length > 1 ? b.trs.map(t => forestRow(t, sc, "tr")).join("") : "";
+    return `<div class="bkblk ${bk && bk.live ? "" : "out"}">${head}${rows}${b.trs.length === 1 ? `<div class="note">Copies only ${esc(b.trs[0].name)}.</div>` : ""}</div>`;
+  }).join("") + axisRow(sc);
+  $("bookTree").querySelectorAll(".bkblk > .fr[data-id]").forEach(e => e.onclick = () => focusBook(e.dataset.id));
+}
+function focusBook(name, tab) {
+  S.book = S.book === name ? "__all" : name;
+  if (S.book !== "__all" && S.mode === "live" && !(BOOKS[S.book] && BOOKS[S.book].live)) S.mode = "all";
+  buildSelect(); $("book").value = S.book; if (tab) setTab(tab, true); render();
+}
+
+// ---------- tabs ----------
+function setTab(t, quiet) {
+  S.tab = ["summary", "books", "open"].includes(t) ? t : "summary";
+  document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === S.tab)));
+  document.querySelectorAll("section.tab").forEach(sec => sec.hidden = sec.dataset.tab !== S.tab);
+  if (location.hash !== "#" + S.tab) history.replaceState(null, "", "#" + S.tab);
+  if (!quiet) render();   // charts need a visible host to size themselves
 }
 
 // ---------- by-period table ----------
@@ -623,7 +676,7 @@ function renderAll() {
   let run = 0;
   lineChart($("cumChart"), ser.map(s2 => { run += s2.pnl; return { key: s2.key, value: run, tip: `<b>${esc(label(s2.key, S.gran, true))}</b>` + trow("Running total", smoney(run, 2)) + trow("This " + unit, smoney(s2.pnl, 2)) }; }),
     { fmt: v => smoney(v), aria: "Running realized P&L" });
-  renderForest();
+  const agg = aggByBookTrader(); renderTops(agg); renderBookTree(agg);
   renderPeriods(ser, tset, unit);
   renderOpen(bookName);
 
@@ -721,6 +774,9 @@ document.querySelectorAll(".theme button").forEach(b => b.onclick = () => {
 $("foot").textContent = "Built from state/fills.csv, state/portfolio.json and state/clv_signals.csv by polytrader/dashboard.py. "
   + "P&L is realized only (open positions are not marked to market here; the daily digest does that). Combined view sums books that copy the same bets, so treat it as activity, not one bankroll.";
 let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(render, 120); });
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { setTab(b.dataset.tab); window.scrollTo(0, 0); });
+window.addEventListener("hashchange", () => setTab(location.hash.slice(1)));
+setTab(location.hash.slice(1), true);
 render();
 })();
 </script>
