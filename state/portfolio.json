@@ -134,10 +134,26 @@
    "start_cash": 10000.0
   },
   "consistent": {
-   "cash": 7655.810413077802,
-   "fees": 1063.499839521855,
+   "cash": 7555.810413077802,
+   "fees": 1066.8581386279193,
    "pending": {},
    "positions": {
+    "0x1a5c09d9a082aaf2a543b1fc7bce36c41dd8a375:454884268256053128052632466890216745517636627006265983570981035296801423360": {
+     "category": "Sports",
+     "condition_id": "0x0101749341b4aa75385f330509af83dc42000000000000000000000000000000",
+     "cost": 96.64170089393573,
+     "event_slug": "cs2-fut-navi-2026-12-10",
+     "fee": 3.3582991060642673,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-10 11:57",
+     "outcome": "FUT Esports",
+     "shares": 193.28340178787147,
+     "title": "Counter-Strike: FUT Esports vs Natus Vincere (BO3) - PGL Major Singapore Playoffs",
+     "token_id": "454884268256053128052632466890216745517636627006265983570981035296801423360",
+     "trader": "0x1a5c09d9a082aAF2A543b1Fc7bCE36c41dD8a375-1774116788380",
+     "trader_price": 0.5,
+     "wallet": "0x1a5c09d9a082aaf2a543b1fc7bce36c41dd8a375"
+    },
     "0x1a5c09d9a082aaf2a543b1fc7bce36c41dd8a375:561443703663130858662687660303832889295616670452301764430954019529078865920": {
      "category": "Sports",
      "condition_id": "0x013dc410639044adaf33039a4c4ceed0bf000000000000000000000000000000",
@@ -335,9 +351,28 @@
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 10581.90713449118,
+   "cash": 10481.90713449118,
    "fees": 25.504733989899023,
    "pending": {
+    "0x1a5c09d9a082aaf2a543b1fc7bce36c41dd8a375:454884268256053128052632466890216745517636627006265983570981035296801423360": {
+     "bid": 0.5,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0x0101749341b4aa75385f330509af83dc42000000000000000000000000000000",
+     "event_slug": "cs2-fut-navi-2026-12-10",
+     "market_slug": "cs2-fut-navi-2026-12-10",
+     "outcome": "FUT Esports",
+     "posted_ts": 1796903857,
+     "time_utc": "2026-12-10 11:57",
+     "title": "Counter-Strike: FUT Esports vs Natus Vincere (BO3) - PGL Major Singapore Playoffs",
+     "token_id": "454884268256053128052632466890216745517636627006265983570981035296801423360",
+     "trade_ts": 1796903832,
+     "trader": "0x1a5c09d9a082aAF2A543b1Fc7bCE36c41dD8a375-1774116788380",
+     "trader_price": 0.5,
+     "tx": "0xeed22ad0de9207bfeec5769729890500ddbbcb2b92586730edecb1e07250b427",
+     "wallet": "0x1a5c09d9a082aaf2a543b1fc7bce36c41dd8a375"
+    },
     "0x1a5c09d9a082aaf2a543b1fc7bce36c41dd8a375:561443703663130858662687660303832889295616670452301764430954019529078865920": {
      "bid": 0.2672515211,
      "book": "consistent_limit",
@@ -8357,28 +8392,9 @@
    "start_cash": 10000.0
   },
   "millionaires_limit": {
-   "cash": 9954.651023772154,
+   "cash": 9964.651023772154,
    "fees": 23.830814915795163,
    "pending": {
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:5159615384860592230290835849961424918513816523309588052859660462561258506544": {
-     "bid": 0.74,
-     "book": "millionaires_limit",
-     "budget": 10.0,
-     "category": "Sports",
-     "condition_id": "0x422aea37a7efc981706dc8fa0393c84cb33840375db4cbede7d4d6051882e307",
-     "event_slug": "nba-chi-orl-2026-12-10",
-     "market_slug": "nba-chi-orl-2026-12-10",
-     "outcome": "Magic",
-     "posted_ts": 1796902048,
-     "time_utc": "2026-12-10 11:27",
-     "title": "Bulls vs. Magic",
-     "token_id": "5159615384860592230290835849961424918513816523309588052859660462561258506544",
-     "trade_ts": 1796902047,
-     "trader": "VeryLucky888",
-     "trader_price": 0.74,
-     "tx": "0xec254895c4d887310e3dc833fd4324bc050c1914f2c4818d283746dcbfef781e",
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:54526755073117707222837685563336614921350566361014054362491454113776831986394": {
      "bid": 0.21,
      "book": "millionaires_limit",
@@ -14925,7 +14941,7 @@
   "consistent:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796778205,
   "consistent:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796616614,
   "consistent:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796483447,
-  "consistent:0x1a5c09d9a082aaf2a543b1fc7bce36c41dd8a375": 1796903817,
+  "consistent:0x1a5c09d9a082aaf2a543b1fc7bce36c41dd8a375": 1796903832,
   "consistent:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "consistent:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796597033,
   "consistent:0x2b3d1e9bdf941d435dc91a8b974b86f7064c8db7": 1796641660,
@@ -14962,7 +14978,7 @@
   "consistent_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796778205,
   "consistent_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796616614,
   "consistent_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796483447,
-  "consistent_limit:0x1a5c09d9a082aaf2a543b1fc7bce36c41dd8a375": 1796903817,
+  "consistent_limit:0x1a5c09d9a082aaf2a543b1fc7bce36c41dd8a375": 1796903832,
   "consistent_limit:0x274af4ac4cf5e25e70e3bcdb45c8a77e092ebe70": 1796077486,
   "consistent_limit:0x2b344112f63e69a2e411b0cb7f200cbc0051176e": 1796597033,
   "consistent_limit:0x2b3d1e9bdf941d435dc91a8b974b86f7064c8db7": 1796641660,
@@ -15118,7 +15134,7 @@
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796427817,
   "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796483447,
   "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796643905,
-  "nonsports_limit:0x1a5c09d9a082aaf2a543b1fc7bce36c41dd8a375": 1796903817,
+  "nonsports_limit:0x1a5c09d9a082aaf2a543b1fc7bce36c41dd8a375": 1796903832,
   "nonsports_limit:0x1d1ade627d0bb0205758580b20d808573e720df6": 1796839035,
   "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796644768,
   "nonsports_limit:0x24468e5b455417a344d2f583810e759efbd9d0c4": 1796846353,
