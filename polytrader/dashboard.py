@@ -1,16 +1,10 @@
 """Metrics dashboard: one self-contained HTML page built from state/fills.csv, state/portfolio.json
 and state/clv_signals.csv. Aggregates by Pacific-time day; the page rolls days up to weeks and months.
 
-    python -m polytrader.dashboard [out.html] [--encrypt]      (default: dashboard/index.html)
+    python -m polytrader.dashboard [out.html]      (default: dashboard/index.html)
 
 run.yml rebuilds it about every 30 minutes and publishes it to the gh-pages branch (GitHub Pages).
-With --encrypt the page is AES-GCM encrypted with a key derived from the DASHBOARD_PIN environment
-variable (a GitHub Actions secret), so the published file is unreadable without the PIN. If the secret
-is missing, a locked placeholder is published instead of the open page.
 """
-import base64
-import hashlib
-import secrets
 import csv
 import datetime as dt
 import json
@@ -145,73 +139,11 @@ def build():
     }
 
 
-PBKDF2_ITERS = 600_000
-
-LOCK_PAGE = """<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Polytrader metrics</title><meta name="robots" content="noindex">
-<style>
-:root{color-scheme:light dark}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:light-dark(#f6f6f4,#111);color:light-dark(#191919,#efefef);
-font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-form{background:light-dark(#fff,#191919);border:1px solid light-dark(#e4e4e0,#2e2e2e);border-radius:12px;padding:28px;width:min(340px,90vw)}
-h1{font-size:20px;margin:0 0 4px}p{margin:0 0 16px;color:light-dark(#666,#9c9c9c);font-size:14px}
-input[type=password]{width:100%;box-sizing:border-box;font:inherit;font-size:18px;padding:10px 12px;border-radius:8px;
-border:1px solid light-dark(#ccc,#444);background:transparent;color:inherit;letter-spacing:.2em}
-label{display:flex;gap:8px;align-items:center;font-size:14px;margin:12px 0}
-button{width:100%;font:inherit;font-weight:600;padding:10px;border:0;border-radius:8px;background:#257de0;color:#fff;cursor:pointer;min-height:44px}
-#msg{min-height:1.4em;color:#dc3c3d;font-size:14px;margin:10px 0 0}
-</style></head><body>
-<form id="f" autocomplete="off"><h1>Polytrader metrics</h1><p>__SUB__</p>
-<input id="pin" type="password" inputmode="text" aria-label="PIN" placeholder="PIN" autofocus __DIS__>
-<label><input type="checkbox" id="rem"> Remember on this device</label>
-<button __DIS__>Unlock</button><div id="msg" role="status"></div></form>
-<script>
-const P=__PAYLOAD__;
-{
-const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-const f=document.getElementById("f"),msg=document.getElementById("msg"),pin=document.getElementById("pin");
-async function unlock(code,remember){
-  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(code),"PBKDF2",false,["deriveKey"]);
-  const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(P.salt),iterations:P.iter,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
-  const html=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(P.iv)},key,b64(P.ct)));
-  if(remember){try{localStorage.setItem("polytrader_pin",code)}catch(e){}}
-  document.open();document.write(html);document.close();
-}
-let saved=null;try{saved=localStorage.getItem("polytrader_pin")}catch(e){}
-if(P&&saved){msg.style.color="inherit";msg.textContent="Unlocking…";unlock(saved).catch(()=>{try{localStorage.removeItem("polytrader_pin")}catch(e){}msg.textContent=""})}
-f.addEventListener("submit",async e=>{e.preventDefault();if(!P)return;msg.style.color="inherit";msg.textContent="Unlocking…";
-  try{await unlock(pin.value.trim(),document.getElementById("rem").checked);}catch(err){msg.style.color="#dc3c3d";msg.textContent="Wrong PIN.";return}
-});
-}
-</script></body></html>"""
-
-
-def encrypt_page(html, pin):
-    """AES-256-GCM with a PBKDF2-SHA256 key from the PIN; the browser decrypts with Web Crypto."""
-    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-    salt, iv = secrets.token_bytes(16), secrets.token_bytes(12)
-    key = hashlib.pbkdf2_hmac("sha256", pin.encode(), salt, PBKDF2_ITERS, 32)
-    ct = AESGCM(key).encrypt(iv, html.encode(), None)
-    b = lambda x: base64.b64encode(x).decode()
-    payload = json.dumps({"salt": b(salt), "iv": b(iv), "ct": b(ct), "iter": PBKDF2_ITERS})
-    return LOCK_PAGE.replace("__SUB__", "Enter the PIN to view the dashboard.").replace("__DIS__", "").replace("__PAYLOAD__", payload)
-
-
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    out = args[0] if args else os.path.join(C.ROOT, "dashboard", "index.html")
+    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(C.ROOT, "dashboard", "index.html")
     data = build()
     tpl = open(os.path.join(HERE, "dashboard_template.html")).read()
     html = tpl.replace("/*__DATA__*/null", json.dumps(data, separators=(",", ":")).replace("</", "<\\/"))
-    if "--encrypt" in sys.argv:
-        pin = os.environ.get("DASHBOARD_PIN", "").strip()
-        if pin:
-            html = encrypt_page(html, pin)
-        else:
-            print("dashboard: DASHBOARD_PIN secret is not set; publishing a locked placeholder")
-            html = (LOCK_PAGE.replace("__SUB__", "Locked: the DASHBOARD_PIN secret is not set in the repo yet.")
-                    .replace("__DIS__", "disabled").replace("__PAYLOAD__", "null"))
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     with open(out, "w") as fh:
         fh.write(html)
