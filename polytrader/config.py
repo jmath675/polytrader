@@ -180,6 +180,10 @@ LIVE_BOOKS = {
     "clv_usgate": "Small live sample, but the CLV > 2c pick rule has the best walk-forward result (+9% on 551 bets).",
     "hrh_usgate": "+6.8% on 143 bets. Borderline: every ungated HomeRunHazard book loses.",
 }
+# Dec 10 (user approved): the live books copy only trades the trader took themselves, skipping fills where someone hit
+# their resting order (takentrades research; real-US-price rerun: all fills -2.5%, taken trades only +4.2%).
+for _b in LIVE_BOOKS:
+    BOOKS[_b]["taker_only"] = True
 LIVE_TRADERS = {"VeryLucky888", "primm", "SimpleTony", "lukibazdonauki754", "HomeRunHazard"}
 # Dec 10 (user chose "3-pt gap, 25% loss cap"): never hold both sides of a game across the live books.
 # On a conflict, follow the kept trader with the better copy ROI in that sport and market type (polytrader/conflict.py).
