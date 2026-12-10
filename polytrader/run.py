@@ -413,6 +413,15 @@ def handle(bk, bname, cfg, wallet, trader, tr):
             if timing in rule.get("skip_timing", []) or sport in rule.get("skip_sports", []):
                 log_fill({**base, "action": "SKIP", "category": mi["category"], "note": f"trader rule: skip {timing if timing in rule.get('skip_timing', []) else sport}"})
                 return
+        if cfg.get("taker_only"):  # Dec 10 takentrades: skip fills where someone hit the trader's resting order
+            tk = api.is_taker_fill(wallet, tr.get("transaction_hash", ""), tr["timestamp"])
+            if tk is None:
+                time.sleep(5)
+                tk = api.is_taker_fill(wallet, tr.get("transaction_hash", ""), tr["timestamp"])
+            if not tk:
+                log_fill({**base, "action": "SKIP", "category": mi["category"],
+                          "note": "resting-order fill (not a trade they took)" if tk is False else "can't tell taker/maker yet"})
+                return
         if cfg.get("skip_if_other_side") and api.holds_other_side(wallet, cond, token):
             return
         if cfg.get("hot_7d_pnl") and trailing_pnl(wallet) > cfg["hot_7d_pnl"]:
