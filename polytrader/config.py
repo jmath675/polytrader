@@ -168,6 +168,17 @@ LIVE_BOOKS = {
     "hrh_usgate": "+6.8% on 143 bets. Borderline: every ungated HomeRunHazard book loses.",
 }
 LIVE_TRADERS = {"VeryLucky888", "primm", "SimpleTony", "lukibazdonauki754", "HomeRunHazard"}
+# Dec 10 (user chose "3-pt gap, 25% loss cap"): never hold both sides of a game across the live books.
+# On a conflict, follow the kept trader with the better copy ROI in that sport and market type (polytrader/conflict.py).
+CONFLICT_RULE = {
+    "min_gap": 0.03,      # switch only if the newcomer's shrunk ROI is 3+ points higher
+    "max_loss": 0.25,     # ...and selling what we hold loses no more than 25% of its cost
+    "min_bets": 20,       # the newcomer needs 20+ settled copies in that sport and market type to win a switch
+    "prior_bets": 20,     # shrink each score toward 0 with 20 phantom $10 bets
+    # where each kept trader's every copy is recorded (taker, no extra filters), used for the scores
+    "score_books": {"HomeRunHazard": "homerunhazard", "VeryLucky888": "millionaires", "primm": "millionaires",
+                    "SimpleTony": "clv_tryout", "lukibazdonauki754": "clv_tryout"},
+}
 _PAYS_UP = "Pays above the trader's price; every such book loses."
 _LIMIT = "Limit fills are judged on the international tape, not Polymarket US: unconfirmed."
 OUT_REASONS = {
