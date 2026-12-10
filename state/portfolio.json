@@ -134,8 +134,8 @@
    "start_cash": 10000.0
   },
   "consistent": {
-   "cash": 7955.810413077802,
-   "fees": 1051.8898497360428,
+   "cash": 7855.810413077802,
+   "fees": 1055.2481488421072,
    "pending": {},
    "positions": {
     "0x4f0eaecdea458c5ec4a248ce6a8443975bae0200:485770114832363631800993131022814141242166738090690337552471538579579863041": {
@@ -218,6 +218,22 @@
      "trader_price": 0.52,
      "wallet": "0x853c37a959a5791b849e3f3225c7f5963746bd03"
     },
+    "0xa29a95714f8dd50a11ef1d80ce5b5485fa408264:454884268256053128052632466890216745517636627006265983570981035296801423360": {
+     "category": "Sports",
+     "condition_id": "0x0101749341b4aa75385f330509af83dc42000000000000000000000000000000",
+     "cost": 96.64170089393573,
+     "event_slug": "cs2-fut-navi-2026-12-10",
+     "fee": 3.3582991060642673,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-10 11:53",
+     "outcome": "FUT Esports",
+     "shares": 193.28340178787147,
+     "title": "Counter-Strike: FUT Esports vs Natus Vincere (BO3) - PGL Major Singapore Playoffs",
+     "token_id": "454884268256053128052632466890216745517636627006265983570981035296801423360",
+     "trader": "superior30",
+     "trader_price": 0.5,
+     "wallet": "0xa29a95714f8dd50a11ef1d80ce5b5485fa408264"
+    },
     "0xde6ac29d109206b9cec30e930115e912028b80dc:768811212150301893055775128551280691337602519106158277168798390727980613632": {
      "category": "Sports",
      "condition_id": "0x01b321b8c4ac4335c4dbc3f8154b64f7b5000000000000000000000000000000",
@@ -287,9 +303,29 @@
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 10881.90713449118,
+   "cash": 10781.90713449118,
    "fees": 25.504733989899023,
-   "pending": {},
+   "pending": {
+    "0xa29a95714f8dd50a11ef1d80ce5b5485fa408264:454884268256053128052632466890216745517636627006265983570981035296801423360": {
+     "bid": 0.5,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0x0101749341b4aa75385f330509af83dc42000000000000000000000000000000",
+     "event_slug": "cs2-fut-navi-2026-12-10",
+     "market_slug": "cs2-fut-navi-2026-12-10",
+     "outcome": "FUT Esports",
+     "posted_ts": 1796903632,
+     "time_utc": "2026-12-10 11:53",
+     "title": "Counter-Strike: FUT Esports vs Natus Vincere (BO3) - PGL Major Singapore Playoffs",
+     "token_id": "454884268256053128052632466890216745517636627006265983570981035296801423360",
+     "trade_ts": 1796903607,
+     "trader": "superior30",
+     "trader_price": 0.5,
+     "tx": "0x354b63879859df62011fe85166260f12c3d69d50bae098cc580ef29c0e6d501a",
+     "wallet": "0xa29a95714f8dd50a11ef1d80ce5b5485fa408264"
+    }
+   },
    "positions": {
     "0x4f0eaecdea458c5ec4a248ce6a8443975bae0200:485770114832363631800993131022814141242166738090690337552471538579579863041": {
      "category": "Sports",
@@ -14837,7 +14873,7 @@
   "consistent:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "consistent:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796589751,
   "consistent:0xa18d2ec785c1fa0b0d12aca986eed3e9cd8d9b51": 1796777806,
-  "consistent:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796900721,
+  "consistent:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796903607,
   "consistent:0xa3fec54e1310fb6a05191420c9d44df4087caac5": 1796845457,
   "consistent:0xa6d188fb70c2e2e9ad411c42c02379ed3020286a": 1796846380,
   "consistent:0xabb20e32dc571cfccd5aa8c419ecabb8d252bf29": 1796645278,
@@ -14874,7 +14910,7 @@
   "consistent_limit:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "consistent_limit:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796589751,
   "consistent_limit:0xa18d2ec785c1fa0b0d12aca986eed3e9cd8d9b51": 1796777806,
-  "consistent_limit:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796900721,
+  "consistent_limit:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796903607,
   "consistent_limit:0xa3fec54e1310fb6a05191420c9d44df4087caac5": 1796845457,
   "consistent_limit:0xa6d188fb70c2e2e9ad411c42c02379ed3020286a": 1796846380,
   "consistent_limit:0xabb20e32dc571cfccd5aa8c419ecabb8d252bf29": 1796645278,
@@ -15055,7 +15091,7 @@
   "nonsports_limit:0x9ba7ae7ae11df2477c567d6a5aeb5b3bc9cf00ef": 1796902393,
   "nonsports_limit:0xa080dadd87036ad01dbf5e9c254b0c3dbdba234f": 1796891445,
   "nonsports_limit:0xa18d2ec785c1fa0b0d12aca986eed3e9cd8d9b51": 1796777806,
-  "nonsports_limit:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796900721,
+  "nonsports_limit:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1796903607,
   "nonsports_limit:0xa30e451354cb41cfd46689a065defed989ea49d5": 1796157316,
   "nonsports_limit:0xa3fec54e1310fb6a05191420c9d44df4087caac5": 1796845457,
   "nonsports_limit:0xa6d188fb70c2e2e9ad411c42c02379ed3020286a": 1796846380,
