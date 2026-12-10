@@ -64,23 +64,25 @@ def activity_since(wallet, since_ts, max_rows=5000):
 _TAKER = {}  # wallet -> (fetched_ts, set of tx hashes)
 
 
+TAKER_LAG_S = 600  # Dec 10: a taken trade shows up in /v2/trades 1-5 min after /activity; wait up to 10 min
+
+
 def is_taker_fill(wallet, tx, trade_ts):
     """True if this fill was a trade the wallet took itself (it crossed the spread), False if someone hit the
     wallet's resting order. data-api /v2/trades defaults to takerOnly=true, so a taker fill's tx shows up there;
     /activity (what the books copy) has both. Dec 10: copies of resting-order fills lost money in every book.
-    Returns None when the trade is too new to judge."""
+    Returns None while the trade is too new to judge (the caller re-checks it next cycle)."""
     w = wallet.lower()
-    for attempt in range(2):
-        got, txs = _TAKER.get(w, (0, set()))
+    got, txs = _TAKER.get(w, (0, set()))
+    if tx in txs:
+        return True
+    if time.time() - got > 20:  # refetch at most every 20s per wallet
+        rows = get(f"{DATA}/trades", {"user": wallet, "limit": 500}).get("data", [])
+        got, txs = time.time(), {r.get("transaction_hash") for r in rows}
+        _TAKER[w] = (got, txs)
         if tx in txs:
             return True
-        if got >= trade_ts + 5:  # the taker list was fetched after this trade had time to be indexed
-            return False
-        if attempt:
-            return None
-        rows = get(f"{DATA}/trades", {"user": wallet, "limit": 500}).get("data", [])
-        _TAKER[w] = (time.time(), {r.get("transaction_hash") for r in rows})
-    return None
+    return False if got >= trade_ts + TAKER_LAG_S else None
 
 
 def market_trades_since(condition_id, since_ts, max_rows=5000):

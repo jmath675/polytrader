@@ -266,6 +266,15 @@ def main(fast=False):
             except Exception as e:
                 print(f"[{bname}] {trader}: live trade error on {tr.get('title')}: {e}")
         print(f"live: {tr.get('side')} {tr.get('title', '')[:40]} handled {now_ts() - tr['timestamp']:.1f}s after the trade")
+    # 0b: fills waiting for the taker check (taken trades reach /v2/trades a few minutes late)
+    waiting = pf.pop("taker_wait", {})
+    for k, v in waiting.items():
+        if v["book"] not in C.BOOKS: continue
+        try:
+            handle(pf["books"][v["book"]], v["book"], C.BOOKS[v["book"]], v["wallet"], v["trader"], v["tr"])
+        except Exception as e:
+            print(f"[{v['book']}] {v['trader']}: taker re-check error: {e}")
+            pf.setdefault("taker_wait", {})[k] = v
     if fast:
         save(PORTFOLIO, pf)
         if _cache is not None:
@@ -436,12 +445,12 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                 return
         if cfg.get("taker_only"):  # Dec 10 takentrades: skip fills where someone hit the trader's resting order
             tk = api.is_taker_fill(wallet, tr.get("transaction_hash", ""), tr["timestamp"])
-            if tk is None:
-                time.sleep(5)
-                tk = api.is_taker_fill(wallet, tr.get("transaction_hash", ""), tr["timestamp"])
+            if tk is None:  # not indexed yet: re-check next cycle (Dec 10 fix: deciding after 8s skipped real taker trades)
+                _PF.setdefault("taker_wait", {})[f"{bname}|{tr.get('transaction_hash', '')}|{token}"] = \
+                    {"book": bname, "wallet": wallet, "trader": trader, "tr": tr}
+                return
             if not tk:
-                log_fill({**base, "action": "SKIP", "category": mi["category"],
-                          "note": "resting-order fill (not a trade they took)" if tk is False else "can't tell taker/maker yet"})
+                log_fill({**base, "action": "SKIP", "category": mi["category"], "note": "resting-order fill (not a trade they took)"})
                 return
         if cfg.get("skip_if_other_side") and api.holds_other_side(wallet, cond, token):
             return
