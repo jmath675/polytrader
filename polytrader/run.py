@@ -554,6 +554,8 @@ def trailing_pnl(wallet, days=7):
         if (p.get("end_date") or "9999")[:10] < today and (p.get("current_value") or 0) < 0.01:
             pnl -= (p.get("total_size") or 0) * (p.get("avg_price") or 0)
     _pnl_cache[wallet] = (now_ts(), pnl)
+    tp = os.path.join(C.STATE, "trailing_pnl.json")   # for the dashboard's streak view
+    seen = load(tp, {}); seen[wallet.lower()] = {"pnl": round(pnl), "utc": iso(now_ts())}; save(tp, seen)
     print(f"trailing {days}d P&L for {wallet[:8]}: ${pnl:,.0f}")
     return pnl
 

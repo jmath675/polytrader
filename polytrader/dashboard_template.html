@@ -104,7 +104,29 @@ header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-conten
 .bkblk .tr:last-child { border-bottom: 0; }
 .bkblk.out { opacity: .8; }
 .bkblk .note { font-size: 12px; color: var(--text-muted); padding: 6px 0 2px; }
-@media (max-width: 600px) { .tabs button { flex: 1; padding: 10px 6px; } .bkblk { padding: 2px 8px 4px; } .bkblk .tr .nm { padding-left: 8px; } }
+@media (max-width: 600px) { .tabs button { flex: 1 1 auto; padding: 10px 4px; font-size: 13px; } .tabs .long { display: none; } .bkblk { padding: 2px 8px 4px; } .bkblk .tr .nm { padding-left: 8px; } }
+.fm { padding: 10px 0; border-bottom: 1px solid var(--grid); }
+.fm:last-child { border-bottom: 0; }
+.fm .top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.fm .nm { font-weight: 600; font-size: 14px; min-width: 0; overflow: hidden; text-overflow: ellipsis; } .fm .nm small { font-weight: 400; color: var(--text-muted); font-size: 12px; margin-left: 6px; }
+.fm .val { font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fm .val small { font-weight: 400; color: var(--text-muted); font-size: 12px; margin-left: 6px; }
+.fm .val.good { color: var(--pos); } .fm .val.bad { color: var(--neg); } .fm .val.unsure { color: var(--warn-text, var(--warn)); }
+.fm .track { margin: 6px 0 4px; }
+.fm .track .pline { position: absolute; top: -2px; bottom: -2px; width: 2px; margin-left: -1px; background: var(--text-secondary); }
+.fm .track .bub { position: absolute; top: 0; bottom: 0; background: var(--warn-bg); border-radius: 3px; }
+.fm .track .move { position: absolute; top: 9px; height: 4px; border-radius: 2px; background: var(--text-muted); opacity: .5; }
+.fm .track .ghost { position: absolute; top: 5px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; border: 2px solid var(--text-muted); background: var(--surface-1); }
+.fm .bot { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; color: var(--text-secondary); flex-wrap: wrap; }
+.sq { display: inline-flex; gap: 3px; vertical-align: middle; } .sq i { width: 11px; height: 11px; border-radius: 2px; background: var(--text-muted); opacity: .5; }
+.sq i.w { background: var(--pos); opacity: 1; } .sq i.l { background: var(--neg); opacity: 1; }
+.fgrp { font-size: 12px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: .4px; margin: 14px 0 0; }
+.gauge { position: relative; height: 34px; margin: 26px 0 22px; display: flex; }
+.gauge .z { height: 100%; } .gauge .z.cold { background: var(--k1); opacity: .18; border-radius: 6px 0 0 6px; } .gauge .z.ok { background: var(--grid); } .gauge .z.hot { background: var(--neg); opacity: .22; border-radius: 0 6px 6px 0; }
+.gauge .mk { position: absolute; top: -6px; bottom: -6px; width: 4px; margin-left: -2px; background: var(--text-primary); border-radius: 2px; }
+.gauge .mk span { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); white-space: nowrap; font-weight: 650; font-size: 13px; margin-bottom: 2px; }
+.gauge .tl { position: absolute; top: 100%; transform: translateX(-50%); font-size: 11px; color: var(--text-muted); margin-top: 4px; white-space: nowrap; }
+.hotrow .state { font-size: 14px; margin-top: 4px; }
 .cardhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .cardhead h2 { margin: 0; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -232,7 +254,8 @@ footer { margin-top: 24px; font-size: 12px; color: var(--text-muted); }
   <nav class="tabs" id="tabs" role="tablist" aria-label="Sections">
     <button role="tab" data-tab="summary">Summary</button>
     <button role="tab" data-tab="books">Books</button>
-    <button role="tab" data-tab="open">Open bets <span class="count" id="openCount"></span></button>
+    <button role="tab" data-tab="open">Open<span class="long"> bets</span> <span class="count" id="openCount"></span></button>
+    <button role="tab" data-tab="streaks">Streaks</button>
   </nav>
 
   <section class="tab" data-tab="summary">
@@ -272,6 +295,20 @@ footer { margin-top: 24px; font-size: 12px; color: var(--text-muted); }
       <h2 id="tradersTitle">All traders</h2>
       <p class="sub">Copies we made per trader. CLV comes from all their logged pre-game signals in the period, copied or not.</p>
       <div class="tablewrap"><table id="tradersTable" class="stack"></table></div>
+    </div>
+  </section>
+
+  <section class="tab" data-tab="streaks">
+    <div class="card" id="hotCard">
+      <h2>Hot-week pause</h2>
+      <p class="sub">Live rule: we stop copying HomeRunHazard while his own profit over the last 7 days is above $210k (his best 20% of weeks), because his bets after a hot week lose when copied (Nov 30 study). Below $0 is a down week.</p>
+      <div id="hot"></div>
+    </div>
+    <div class="card">
+      <h2 id="formTitle">Who's on the bubble</h2>
+      <p class="sub">Each trader's ROI over their last 50 copied bets. The Dec 4 backtest's best streak rule (not live yet) pauses a trader while this is below 0%. The hollow dot is the same number 25 bets earlier, so the grey bar shows which way they're heading. The squares are their last 12 results, newest on the right.</p>
+      <div class="legend"><span><i style="background:var(--pos)"></i>Clear of the line</span><span><i style="background:var(--warn)"></i>On the bubble (within 5 pts of 0)</span><span><i style="background:var(--neg)"></i>Would be paused</span></div>
+      <div id="form"></div>
     </div>
   </section>
 
@@ -616,9 +653,52 @@ function focusBook(name, tab) {
   buildSelect(); $("book").value = S.book; if (tab) setTab(tab, true); render();
 }
 
+// ---------- streaks tab: hot-week pause and who's near the last-50 pause line ----------
+function renderStreaks() {
+  const dollars = v => (v < 0 ? "−$" : "$") + Math.abs(Math.round(v)).toLocaleString();
+  const kd = v => (v < 0 ? "−$" : "$") + Math.round(Math.abs(v) / 1000) + "k";
+  // hot-week gauge
+  const hot = (D.hot || []).filter(h => S.mode === "all" || (S.mode === "live") === LIVE_T.has(h.trader));
+  $("hotCard").style.display = hot.length ? "" : "none";
+  $("hot").innerHTML = hot.map(h => {
+    if (h.pnl == null) return `<div class="hotrow"><b>${esc(h.trader)}</b><div class="state muted">Not measured yet. The bot records his 7-day profit the next time he places a bet we'd copy.</div></div>`;
+    const lo = Math.min(-150000, h.pnl * 1.15), hi = Math.max(h.threshold * 1.45, h.pnl * 1.15), X = v => (v - lo) / (hi - lo) * 100;
+    const st = h.pnl > h.threshold ? ["bad", "Paused: hot week"] : h.pnl < 0 ? ["", "Down week, copying"] : h.pnl > h.threshold * 0.8 ? ["unsure", "Close to the pause line"] : ["good", "Copying normally"];
+    const gap = h.threshold - h.pnl;
+    return `<div class="hotrow"><b>${esc(h.trader)}</b> <span class="pill ${st[0]}">${st[1]}</span>`
+      + `<div class="state">7-day profit <b>${dollars(h.pnl)}</b> · ${gap > 0 ? dollars(gap) + " below the pause line" : dollars(-gap) + " over the pause line"} <span class="muted">(as of ${utcToPacific(h.as_of)})</span></div>`
+      + `<div class="gauge"><div class="z cold" style="width:${X(0)}%"></div><div class="z ok" style="width:${X(h.threshold) - X(0)}%"></div><div class="z hot" style="width:${100 - X(h.threshold)}%"></div>`
+      + `<div class="mk" style="left:${X(h.pnl)}%"><span>${kd(h.pnl)}</span></div>`
+      + `<span class="tl" style="left:${X(0)}%">$0</span><span class="tl" style="left:${X(h.threshold)}%">pause ${kd(h.threshold)}</span></div>`
+      + `<div class="muted" style="font-size:12px">Applies in ${h.books.map(esc).join(", ")}.</div></div>`;
+  }).join("");
+
+  // last-50 form vs the pause line
+  const rows = (D.form || []).filter(f => (S.mode === "all" || (S.mode === "live") === LIVE_T.has(f.trader)) && f.roi != null);
+  $("formTitle").textContent = `Who's on the bubble · ${MODE_NAME[S.mode]}`;
+  if (!rows.length) { $("form").innerHTML = `<p class="sub">No trader has 20 closed copies in this view yet.</p>`; return; }
+  const BUB = 0.05;
+  const ext = Math.min(0.4, Math.max(0.15, ...rows.flatMap(f => [Math.abs(f.roi), Math.abs(f.roi_before ?? 0)])) * 1.1), lo = -ext, hi = ext;
+  const X = v => (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * 100;
+  const zone = f => f.roi < -BUB ? "bad" : f.roi <= BUB ? "unsure" : "good";
+  const runTxt = r => !r ? "" : Math.abs(r) === 1 ? `last bet ${r > 0 ? "won" : "lost"}` : `${Math.abs(r)} ${r > 0 ? "wins" : "losses"} in a row`;
+  const row = f => {
+    const z = zone(f), d = f.roi_before == null ? null : f.roi - f.roi_before;
+    const move = f.roi_before == null ? "" : `<div class="move" style="left:${Math.min(X(f.roi), X(f.roi_before))}%;width:${Math.abs(X(f.roi) - X(f.roi_before))}%"></div><div class="ghost" style="left:${X(f.roi_before)}%"></div>`;
+    return `<div class="fm"><div class="top"><span class="nm">${esc(/^0x[0-9a-f]{20,}/i.test(f.trader) ? f.trader.slice(0, 10) + "…" : f.trader)}<small>${esc(f.book)} · last ${f.win} of ${f.n.toLocaleString()}</small></span>`
+      + `<span class="val ${z}">${pct(f.roi)}${d == null ? "" : `<small>${d >= 0 ? "▲" : "▼"} ${Math.abs(d * 100).toFixed(0)} pts</small>`}</span></div>`
+      + `<div class="track"><div class="bub" style="left:${X(-BUB)}%;width:${X(BUB) - X(-BUB)}%"></div><div class="pline" style="left:${X(0)}%"></div>${move}<div class="dot ${z}" style="left:${X(f.roi)}%"></div></div>`
+      + `<div class="bot"><span class="sq">${f.last.map(r => `<i class="${r > 0 ? "w" : r < 0 ? "l" : ""}"></i>`).join("")}</span><span>${runTxt(f.run)}${f.run ? " · " : ""}all-time ${pct(f.roi_all)}</span></div></div>`;
+  };
+  const grp = (t, list) => list.length ? `<div class="fgrp">${t} (${list.length})</div>` + list.map(row).join("") : "";
+  const by = z => rows.filter(f => zone(f) === z).sort((a, b) => Math.abs(a.roi) - Math.abs(b.roi));
+  $("form").innerHTML = grp("On the bubble", by("unsure")) + grp("Would be paused", by("bad")) + grp("Clear of the line", by("good"))
+    + `<div class="faxis" style="grid-template-columns:1fr"><div class="ax"><span style="left:4%">${pct(lo, 0)}</span><span style="left:50%">0 = pause line</span><span style="left:96%">${pct(hi, 0)}</span></div></div>`;
+}
+
 // ---------- tabs ----------
 function setTab(t, quiet) {
-  S.tab = ["summary", "books", "open"].includes(t) ? t : "summary";
+  S.tab = ["summary", "books", "open", "streaks"].includes(t) ? t : "summary";
   document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === S.tab)));
   document.querySelectorAll("section.tab").forEach(sec => sec.hidden = sec.dataset.tab !== S.tab);
   if (location.hash !== "#" + S.tab) history.replaceState(null, "", "#" + S.tab);
@@ -676,7 +756,7 @@ function renderAll() {
   let run = 0;
   lineChart($("cumChart"), ser.map(s2 => { run += s2.pnl; return { key: s2.key, value: run, tip: `<b>${esc(label(s2.key, S.gran, true))}</b>` + trow("Running total", smoney(run, 2)) + trow("This " + unit, smoney(s2.pnl, 2)) }; }),
     { fmt: v => smoney(v), aria: "Running realized P&L" });
-  const agg = aggByBookTrader(); renderTops(agg); renderBookTree(agg);
+  const agg = aggByBookTrader(); renderTops(agg); renderBookTree(agg); renderStreaks();
   renderPeriods(ser, tset, unit);
   renderOpen(bookName);
 

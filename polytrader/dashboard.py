@@ -99,6 +99,58 @@ def open_bets(pf):
     return rows
 
 
+FORM_WIN = 50   # Dec 4 status_grid.py: best pause rule was "last 50 copy results below 0% ROI"
+
+
+def trader_form(seqs):
+    """Each trader's recent copy form: from their live book when they have 20+ closes there, else the book with the most."""
+    out = []
+    live = getattr(C, "LIVE_BOOKS", {})
+    roi = lambda s: (sum(x[1] for x in s) / b) if (b := sum(x[2] for x in s)) > 0 else None
+    for t, bks in seqs.items():
+        lv = [kv for kv in bks.items() if kv[0] in live and len(kv[1]) >= 20]
+        book, seq = max(lv or bks.items(), key=lambda kv: len(kv[1]))
+        if len(seq) < 20:
+            continue
+        seq.sort()
+        prev = seq[:-25][-FORM_WIN:]   # the same window 25 closed bets earlier, for the trend
+        res = [1 if x[1] > 0 else -1 if x[1] < 0 else 0 for x in seq]
+        run = 0
+        for r in reversed(res):
+            if r == 0 or (run and (r > 0) != (run > 0)):
+                break
+            run += r
+        spark = [roi(seq[max(0, i - FORM_WIN + 1):i + 1]) for i in range(max(19, len(seq) - 40), len(seq))]
+        out.append({"trader": t, "book": book, "n": len(seq), "win": min(FORM_WIN, len(seq)),
+                    "roi": roi(seq[-FORM_WIN:]), "roi_before": roi(prev) if len(prev) >= 20 else None,
+                    "roi_all": roi(seq), "last": res[-12:], "run": run,
+                    "spark": [None if v is None else round(v, 4) for v in spark], "last_close": seq[-1][0]})
+    return out
+
+
+def hot_weeks():
+    """Books that pause a trader after a hot week: threshold, and the trader's latest trailing 7-day P&L (from run.py)."""
+    seen = load_json(os.path.join(C.STATE, "trailing_pnl.json"), {})
+    out = {}
+    for name, cfg in C.BOOKS.items():
+        if not cfg.get("hot_7d_pnl"):
+            continue
+        for w, t in (cfg.get("wallets") or {}).items():
+            x = out.setdefault(t, {"trader": t, "threshold": cfg["hot_7d_pnl"], "books": [], "pnl": None, "as_of": None})
+            x["books"].append(name)
+            if seen.get(w.lower()):
+                x["pnl"], x["as_of"] = seen[w.lower()]["pnl"], seen[w.lower()]["utc"]
+    return list(out.values())
+
+
+def load_json(path, default):
+    try:
+        with open(path) as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return default
+
+
 def build():
     pf = json.load(open(os.path.join(C.STATE, "portfolio.json")))
     # per (book, day): buys, buy_usd, closes, basis, pnl, wins, fees, skips, lim_fill, lim_res
@@ -108,6 +160,7 @@ def build():
     tdaily = defaultdict(lambda: [0, 0.0, 0, 0.0, 0.0, 0, 0.0, 0, 0, 0, 0.0, 0.0, 0.0])
     skips = defaultdict(lambda: defaultdict(int))   # (book) -> reason -> n
     first = last = None
+    seqs = defaultdict(lambda: defaultdict(list))   # trader -> book -> [(time, pnl, basis)] for the streak view
     with open(os.path.join(C.STATE, "fills.csv"), newline="") as fh:
         for f in csv.DictReader(fh):
             ts = f["time_utc"]
@@ -136,6 +189,8 @@ def build():
                     d[10] += pnl * pnl; d[11] += basis * basis; d[12] += pnl * basis
             if act == "SKIP":
                 skips[book][skip_reason(f.get("note"))] += 1
+            elif act in ("SELL", "SETTLE"):
+                pnl = num(f["pnl"]); seqs[f["trader"]][book].append((ts, pnl, num(f["usdc"]) - num(f["fee"]) - pnl))
 
     clv = defaultdict(lambda: [0, 0.0, 0])  # (trader, day) -> n, sum clv cents, n beat close
     p = os.path.join(C.STATE, "clv_signals.csv")
@@ -167,6 +222,7 @@ def build():
         })
     r2 = lambda v: round(v, 4)
     return {
+        "form": trader_form(seqs), "hot": hot_weeks(),
         "generated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"),
         "last_cycle_utc": pf.get("last_run_utc"), "created_utc": pf.get("created_utc"),
         "first_fill_utc": first, "last_fill_utc": last, "tz": "Pacific",
