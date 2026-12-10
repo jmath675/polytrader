@@ -151,6 +151,19 @@ BOOKS = {
                           "wallets_from_books": ["millionaires", "tryout", "clv_tryout", "homerunhazard", "early_birds"]},
     "elections": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "source": "scout_elections",
                   "only_elections": True, "skip_if_other_side": True},
+    # Dec 10 (user: "put it in our research bucket under takentrades"): the live keep list's traders, but only fills
+    # where the trader took the price themselves. data-api /v2/trades is taker-only by default, so every study saw
+    # only those; the books copy /activity, which also has fills where someone hit the trader's resting order.
+    # Live Nov 30-Dec 9: resting-order copies lost in every book (VeryLucky888 -8% on 1,007; HomeRunHazard -6.2% on
+    # 2,879) while taken trades made money (HomeRunHazard +1.4% on 1,048; +19% on 68 in hrh_usgate).
+    # Same US price gate and filters as the live books. Research only.
+    "takentrades": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "us_price_gate": True, "taker_only": True, "sports_only": True,
+                    "skip_in_game": True, "skip_if_other_side": True,
+                    "wallets": {"0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": "VeryLucky888",
+                                "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": "primm",
+                                "0x52b7fc8a97df5f18974c06a83909f60c81010aa1": "SimpleTony",
+                                "0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": "lukibazdonauki754",
+                                "0x5268527977f700f9bf9b6d5cd843859e4e70135d": "HomeRunHazard"}},
 }
 
 # Dec 4 (user): sports pools are picked on sports bets only, so their books skip election bets
@@ -181,7 +194,8 @@ OUT_REASONS = {
     "tryout": "The >30% past-return scout fails live and in the walk-forward.", "tryout_usgate": "The >30% past-return scout fails live.",
     "homerunhazard": "Negative at market prices.", "hrh_filtered": "Negative at market prices.",
     "hrh_filtered_scaled": "Negative at market prices.", "monthly_picks": "Negative live.",
-    "early_birds": "Too new: no settled bets yet.", "elections": "Too new: no settled bets yet.",
+    "early_birds": "Too new: no settled bets yet.",
+    "takentrades": "Research (Dec 10): copies only trades the kept traders took themselves. Too new to judge.", "elections": "Too new: no settled bets yet.",
 }
 
 # Dec 7 (user): dropped from every book (catalogue: -34% over 95 bets, losing in every timing window).
