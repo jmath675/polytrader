@@ -70,11 +70,12 @@ def update_closes():
     for r in _load().values():
         if r["close"] != "" or float(r["game_start_ts"]) > now - 60: continue
         gs = int(float(r["game_start_ts"]))
-        d = api.get("https://clob.polymarket.com/prices-history",
-                    {"market": r["token_id"], "startTs": gs - 3 * 3600, "endTs": gs, "fidelity": 1}) or {}
-        h = d.get("history") or []
-        if h and 0.01 < float(h[-1]["p"]) < 0.99:
-            r["close"] = h[-1]["p"]; r["clv_c"] = round(100 * (float(h[-1]["p"]) - float(r["price"])), 2)
+        # Dec 10: CLOB /prices-history was retired (410); data-api v2 serves ~5-min price buckets
+        d = api.get("https://data-api.polymarket.com/v2/prices-history",
+                    {"token_id": r["token_id"], "start": gs - 3 * 3600, "end": gs}) or {}
+        h = [p for p in d.get("data") or [] if p.get("resolution_seconds", 1) and p["timestamp"] <= gs]
+        if h and 0.01 < float(h[-1]["price"]) < 0.99:
+            r["close"] = h[-1]["price"]; r["clv_c"] = round(100 * (float(h[-1]["price"]) - float(r["price"])), 2)
         elif h:  # already settled at the listed start time: the listed start is wrong, so no usable close
             r["close"] = "none"
         elif now - gs > 86400:
