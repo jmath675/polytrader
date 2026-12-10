@@ -164,6 +164,8 @@ BOOKS = {
                                 "0x52b7fc8a97df5f18974c06a83909f60c81010aa1": "SimpleTony",
                                 "0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": "lukibazdonauki754",
                                 "0x5268527977f700f9bf9b6d5cd843859e4e70135d": "HomeRunHazard"}},
+    "clv_strong": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "source": "scout_clv", "us_price_gate": True,
+                   "taker_only": True, "strong_slices_only": True, "skip_in_game": True, "skip_if_other_side": True},
 }
 
 # Dec 4 (user): sports pools are picked on sports bets only, so their books skip election bets
@@ -210,6 +212,7 @@ OUT_REASONS = {
     "homerunhazard": "Negative at market prices.", "hrh_filtered": "Negative at market prices.",
     "hrh_filtered_scaled": "Negative at market prices.", "monthly_picks": "Negative live.",
     "early_birds": "Too new: no settled bets yet.",
+    "clv_strong": "Research (Dec 10): CLV pool, only each trader's strong markets (CLV > 2c on 20+). Starts after the next CLV scout run.",
     "takentrades": "Research (Dec 10): copies only trades the kept traders took themselves. Too new to judge.", "elections": "Too new: no settled bets yet.",
 }
 

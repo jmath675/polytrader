@@ -86,7 +86,7 @@ def _final(url, params, data):
     """True if this response is settled history that will never change."""
     p = dict(params or {})
     if url.endswith("/prices-history"):
-        return float(p.get("endTs", 9e12)) < time.time() - 3600
+        return float(p.get("end", p.get("endTs", 9e12))) < time.time() - 3600
     if url == "https://gateway.polymarket.us/v1/events" and "slug" in p:
         evs = (data or {}).get("events") or []
         return bool(evs) and all(e.get("closed") for e in evs)
@@ -282,13 +282,19 @@ def us_listed(event_slug):
     return US_CACHE[event_slug]
 
 
+def history(token, start, end):
+    """[(ts, price)] from data-api v2 prices-history (Dec 10: the CLOB /prices-history endpoint was retired, HTTP 410).
+    Points are ~5-minute buckets; the final settlement point (resolution 0) is dropped."""
+    d = get(f"{DATA}/prices-history", {"token_id": token, "start": int(start), "end": int(end)})
+    return [(p["timestamp"], float(p["price"])) for p in (d or {}).get("data") or [] if p.get("resolution_seconds", 1)]
+
+
 def price_after(token, ts, delay=None):
     delay = delay or COPY_DELAY_S
-    d = get(f"{CLOB}/prices-history", {"market": token, "startTs": int(ts) - 60, "endTs": int(ts) + delay + 300, "fidelity": 1})
-    h = (d or {}).get("history") or []
+    h = history(token, int(ts) - 600, int(ts) + delay + 300)
     if not h: return None
-    before = [p for p in h if p["t"] <= ts + delay]
-    return (before[-1] if before else h[0])["p"]
+    before = [p for t, p in h if t <= ts + delay]
+    return before[-1] if before else h[0][1]
 
 
 PRICE_CACHE = {}
@@ -316,9 +322,8 @@ def closing_value(e, m):
     if gs is None or e["timestamp"] >= gs: return None
     k = (e["token_id"], int(gs))
     if k not in CLOSE_CACHE:
-        d = get(f"{CLOB}/prices-history", {"market": e["token_id"], "startTs": int(gs) - 3 * 3600, "endTs": int(gs), "fidelity": 1})
-        h = (d or {}).get("history") or []
-        CLOSE_CACHE[k] = h[-1]["p"] if h else None
+        h = [p for t, p in history(e["token_id"], int(gs) - 3 * 3600, int(gs)) if t <= gs]
+        CLOSE_CACHE[k] = h[-1] if h else None
     c = CLOSE_CACHE[k]
     # a price near 0 or 1 "before" the listed start means the listed start is wrong (game already decided)
     return None if c is None or not 0.01 < c < 0.99 else 100 * (c - e["price"])
@@ -332,6 +337,7 @@ def slice_of(e):
 
 
 SLICE_MIN_N = 10
+STRONG_MIN_N, STRONG_MIN_C = 20, 2.0  # a trader's "strong market": 20+ entries there with average CLV above 2c
 
 
 def hold_days(e, m):
@@ -400,6 +406,9 @@ def score(entries, mk, as_of, lookback=LOOKBACK_DAYS, replay=True, log=print, re
         # Dec 4 backtest (slice_backtest.py): in the CLV>2c pool, skipping slices with 10+ past entries and
         # average CLV <= 0 moved next-week ROI from +9.0% to +9.9% and dropped ~7% of bets
         st["skip_slices"] = sorted(k for k, cs in by_slice.items() if len(cs) >= SLICE_MIN_N and sum(cs) / len(cs) <= 0)
+        # Dec 10 market-specialist test (usdisc/market_clv.py): traders with CLV > 2c overall AND > 2c in that market
+        # (20+ bets) returned +7.7% later vs +3.2% for CLV > 2c overall. Used by books with "strong_slices_only".
+        st["strong_slices"] = sorted(k for k, cs in by_slice.items() if len(cs) >= STRONG_MIN_N and sum(cs) / len(cs) > STRONG_MIN_C)
         st["clv_c"] = round(sum(clv) / len(clv), 2) if len(clv) >= CLV_MIN_N else None
         st["clv_n"] = len(clv)
         by_ret = RULE == "return" and n >= S2_MIN_COPIES and fill >= MIN_FILL and mean > S2_MIN_RET and t >= MIN_T

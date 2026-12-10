@@ -223,6 +223,14 @@ def drain_queue():
     return out
 
 
+def strong_slices(wallet):
+    """Markets (sport + bet type) where the scout found this trader beating the close by 2c+ on 20+ entries (Dec 10)."""
+    out = set()
+    for f in ("scout_clv.json", "scout_millionaires.json", "scout.json"):
+        out.update(load(os.path.join(C.STATE, f), {}).get("pool", {}).get(wallet, {}).get("strong_slices", []))
+    return out
+
+
 def skip_slices(wallet):
     """Sport/bet-type slices where the scout found this trader losing to the closing line (idea 2)."""
     out = set()
@@ -381,6 +389,12 @@ def handle(bk, bname, cfg, wallet, trader, tr):
             if sl in skip_slices(wallet):
                 log_fill({**base, "action": "SKIP", "category": mi["category"],
                           "note": f"skipped: trader loses to the closing line in {sl}"})
+                return
+        if cfg.get("strong_slices_only"):
+            from .scout import slice_of
+            sl = slice_of(tr)
+            if sl not in strong_slices(wallet):
+                log_fill({**base, "action": "SKIP", "category": mi["category"], "note": f"not a strong market for this trader: {sl}"})
                 return
         if cfg.get("bench"):
             benched, avg, n = bench.is_benched(wallet)
