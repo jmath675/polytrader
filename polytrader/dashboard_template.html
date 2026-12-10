@@ -10,21 +10,27 @@
   color-scheme: light;
   --page: #f6f6f4; --surface-1: #ffffff; --border: #e4e4e0; --grid: #ececea;
   --text-primary: #191919; --text-secondary: #666666; --text-muted: #8a8a8a;
-  --pos: #257de0; --neg: #ec4647; --line: #257de0; --accent-bg: #eaf2fc; --zero: #b8b8b4;
+  --pos: #12a150; --neg: #e5484d; --warn: #f2a600; --line: #257de0; --accent-bg: #eaf2fc; --zero: #b8b8b4;
+  --pos-bg: #e6f6ec; --neg-bg: #fdeceb; --warn-bg: #fff6dc; --pos-ink: #0b6b34; --neg-ink: #b42328; --warn-ink: #8a5a00;
+  --k1: #257de0; --k2: #f47230; --k3: #6a4ce2; --faint: #c9c9c4; --live: #12a150;
 }
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme="light"])) .viz-root {
     color-scheme: dark;
     --page: #111111; --surface-1: #191919; --border: #2e2e2e; --grid: #262626;
     --text-primary: #efefef; --text-secondary: #9c9c9c; --text-muted: #7a7a7a;
-    --pos: #338ced; --neg: #eb6263; --line: #338ced; --accent-bg: #1a2a3e; --zero: #4a4a4a;
+    --pos: #2fbf6b; --neg: #eb6263; --warn: #fbb315; --line: #338ced; --accent-bg: #1a2a3e; --zero: #4a4a4a;
+    --pos-bg: #12301f; --neg-bg: #3a1c1d; --warn-bg: #3a2e0c; --pos-ink: #6fe09d; --neg-ink: #ff9a9a; --warn-ink: #ffd166;
+    --k1: #338ced; --k2: #e76624; --k3: #9887ef; --faint: #3c3c3c; --live: #2fbf6b;
   }
 }
 :root[data-theme="dark"] .viz-root {
   color-scheme: dark;
   --page: #111111; --surface-1: #191919; --border: #2e2e2e; --grid: #262626;
   --text-primary: #efefef; --text-secondary: #9c9c9c; --text-muted: #7a7a7a;
-  --pos: #338ced; --neg: #eb6263; --line: #338ced; --accent-bg: #1a2a3e; --zero: #4a4a4a;
+  --pos: #2fbf6b; --neg: #eb6263; --warn: #fbb315; --line: #338ced; --accent-bg: #1a2a3e; --zero: #4a4a4a;
+    --pos-bg: #12301f; --neg-bg: #3a1c1d; --warn-bg: #3a2e0c; --pos-ink: #6fe09d; --neg-ink: #ff9a9a; --warn-ink: #ffd166;
+    --k1: #338ced; --k2: #e76624; --k3: #9887ef; --faint: #3c3c3c; --live: #2fbf6b;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
@@ -72,6 +78,49 @@ tbody tr { cursor: pointer; }
 tbody tr:hover { background: var(--accent-bg); }
 tbody tr.sel { background: var(--accent-bg); font-weight: 600; }
 tbody tr.out td { color: var(--text-muted); }
+.pill { display: inline-flex; align-items: baseline; gap: 4px; padding: 1px 7px; border-radius: 999px; border: 1.5px solid transparent; font-weight: 600; white-space: nowrap; }
+.pill small { font-weight: 400; opacity: .8; font-size: 11px; }
+.pill.good { background: var(--pos-bg); color: var(--pos-ink); }
+.pill.bad { background: var(--neg-bg); color: var(--neg-ink); }
+.pill.unsure { background: var(--warn-bg); color: var(--text-primary); border-color: var(--warn); }
+tr.out .pill { opacity: .7; }
+.tile { border-top: 4px solid var(--border); }
+.tile.good { border-top-color: var(--pos); background: linear-gradient(var(--pos-bg), var(--surface-1) 70%); }
+.tile.bad { border-top-color: var(--neg); background: linear-gradient(var(--neg-bg), var(--surface-1) 70%); }
+.tile.unsure { border: 1.5px solid var(--warn); border-top-width: 4px; background: linear-gradient(var(--warn-bg), var(--surface-1) 70%); }
+.tile .badge { font-size: 11px; font-weight: 600; margin-left: 6px; padding: 1px 6px; border-radius: 999px; vertical-align: 3px; }
+.tile.good .badge { background: var(--pos); color: #fff; } .tile.bad .badge { background: var(--neg); color: #fff; } .tile.unsure .badge { background: var(--warn); color: #191919; }
+#mode button[data-m="live"][aria-pressed="true"] { background: var(--pos-bg); color: var(--pos-ink); }
+#mode button[data-m="testing"][aria-pressed="true"] { background: var(--warn-bg); color: var(--warn-ink); }
+.keylegend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 12px; color: var(--text-secondary); margin: 2px 0 8px; }
+.keylegend span { display: inline-flex; align-items: center; gap: 6px; }
+.keylegend .sw { width: 22px; height: 12px; border-radius: 4px; }
+.price.up { color: var(--pos-ink); font-weight: 600; } .price.down { color: var(--neg-ink); font-weight: 600; }
+.when { font-size: 12px; padding: 1px 7px; border-radius: 999px; background: var(--accent-bg); white-space: nowrap; }
+.when.live { background: var(--warn-bg); color: var(--warn-ink); font-weight: 600; }
+.bettitle { max-width: 320px; overflow: hidden; text-overflow: ellipsis; display: inline-block; vertical-align: bottom; }
+#openTable td:nth-child(2), #openTable th:nth-child(2) { text-align: left; }
+tr.more td { text-align: center !important; } tr.more:hover { background: none; }
+.morebtn { font: inherit; font-size: 13px; padding: 8px 16px; min-height: 40px; border-radius: 8px; border: 1px solid var(--border); background: var(--accent-bg); color: var(--text-primary); cursor: pointer; }
+table.stack tr.more { display: block; } table.stack tr.more td { display: block; }
+table.stack tr.more td::before { content: none; }
+.summary { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; margin: 0 0 8px; }
+@media (max-width: 600px) {
+  main { padding: 16px 12px 40px; }
+  header h1 { font-size: 20px; }
+  .controls { gap: 8px; } .controls select { flex: 1 1 100%; } .theme { margin-left: 0; }
+  .tiles { grid-template-columns: 1fr 1fr; gap: 8px; } .tile .v { font-size: 19px; }
+  .card { padding: 12px; }
+  .tablewrap { overflow: visible; }
+  table.stack thead { display: none; }
+  table.stack tr { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; padding: 10px 4px; border-bottom: 1px solid var(--border); }
+  table.stack td { border: 0; padding: 2px 0; text-align: left; white-space: normal; display: flex; justify-content: space-between; gap: 8px; }
+  table.stack td::before { content: attr(data-l); color: var(--text-muted); font-size: 11px; }
+  table.stack td:first-child { grid-column: 1 / -1; font-weight: 600; font-size: 14px; }
+  table.stack td:first-child::before { content: none; }
+  table.stack td.wide { grid-column: 1 / -1; }
+  .why, .bettitle { max-width: none; white-space: normal; }
+}
 #booksTable td:last-child, #booksTable th:last-child { text-align: left; }
 .why { display: inline-block; max-width: 280px; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; text-align: left; }
 .banner { background: var(--surface-1); border: 1px solid var(--border); border-left-width: 1px; border-radius: 10px; padding: 10px 14px; font-size: 13px; color: var(--text-secondary); margin-top: 14px; }
@@ -122,14 +171,14 @@ footer { margin-top: 24px; font-size: 12px; color: var(--text-muted); }
       <div class="chart" id="pnlChart"></div>
     </div>
     <div class="card">
-      <h2>Cumulative realized P&amp;L</h2>
+      <h2 id="cumTitle">Cumulative realized P&amp;L</h2>
       <p class="sub">Running total since the sandbox started (Nov 30).</p>
       <div class="chart" id="cumChart"></div>
     </div>
     <div class="card">
       <h2 id="roiTitle">ROI on closed bets</h2>
       <p class="sub">P&amp;L divided by the cost (incl. fees) of positions closed in the period. Comparable across $10 and $100 books.</p>
-      <div class="legend"><span><i style="background:var(--pos)"></i>Positive</span><span><i style="background:var(--neg)"></i>Negative</span></div>
+      <div class="legend"><span><i style="background:var(--pos)"></i>Positive</span><span><i style="background:var(--neg)"></i>Negative</span><span><i style="background:var(--warn-bg);outline:2px solid var(--warn);outline-offset:-2px"></i>Too few bets to tell (range crosses 0)</span></div>
       <div class="chart" id="roiChart"></div>
     </div>
     <div class="card">
@@ -141,9 +190,23 @@ footer { margin-top: 24px; font-size: 12px; color: var(--text-muted); }
   </div>
 
   <div class="card">
+    <h2>Cumulative ROI by book</h2>
+    <p class="sub">Running ROI on closed bets for each book, so $10 and $100 books compare fairly. Kept books are bold (counting only kept traders); testing books are the faint lines behind. Lines start once a book has 10 closed bets.</p>
+    <div class="keylegend" id="bookLinesKey"></div>
+    <div class="chart" id="bookLines"></div>
+  </div>
+
+  <div class="card">
+    <h2 id="openTitle">Open bets</h2>
+    <p class="sub" id="openSub">What we hold right now, with the price we paid and the current midpoint on Polymarket. Sorted by game time.</p>
+    <div class="summary" id="openSummary"></div>
+    <div class="tablewrap"><table id="openTable" class="stack"></table></div>
+  </div>
+
+  <div class="card">
     <h2 id="booksTitle">Books</h2>
-    <p class="sub">Click a column to sort, a row to focus that book. Bets close when the market settles or the trader sells.</p>
-    <div class="tablewrap"><table id="booksTable"></table></div>
+    <p class="sub">Click a column to sort, a row to focus that book. Bets close when the market settles or the trader sells. ROI shows a 95% range: <span class="pill good">green</span> clearly positive, <span class="pill bad">red</span> clearly negative, <span class="pill unsure">yellow outline</span> too few bets to tell.</p>
+    <div class="tablewrap"><table id="booksTable" class="stack"></table></div>
   </div>
 
   <div class="card" id="bookInfo"></div>
@@ -151,7 +214,7 @@ footer { margin-top: 24px; font-size: 12px; color: var(--text-muted); }
   <div class="card">
     <h2 id="tradersTitle">Traders</h2>
     <p class="sub">Copies we made per trader. CLV comes from all their logged pre-game signals in the period, copied or not.</p>
-    <div class="tablewrap"><table id="tradersTable"></table></div>
+    <div class="tablewrap"><table id="tradersTable" class="stack"></table></div>
   </div>
 
   <footer id="foot"></footer>
@@ -163,7 +226,7 @@ footer { margin-top: 24px; font-size: 12px; color: var(--text-muted); }
 (function () {
 "use strict";
 // ---------- state ----------
-const S = { mode: "live", gran: "day", book: "__all", period: null, bookSort: ["roi", -1], trSort: ["pnl", -1] };
+const S = { mode: "live", gran: "day", book: "__all", period: null, bookSort: ["roi", -1], trSort: ["pnl", -1], openSort: ["start", 1] };
 const BOOKS = Object.fromEntries(D.books.map(b => [b.name, b]));
 const LIVE_T = new Set(D.live_traders || []);
 const MODE_NAME = { live: "Live candidates", testing: "Testing", all: "All books" };
@@ -213,8 +276,25 @@ function utcToPacific(s) {
 
 // ---------- aggregation ----------
 // daily row: book, day, buys, buy_usd, closes, basis, pnl, wins, fees, skips, lim_fill, lim_res
-function blank() { return { buys: 0, buyUsd: 0, closes: 0, basis: 0, pnl: 0, wins: 0, fees: 0, skips: 0, limF: 0, limR: 0 }; }
-function addDaily(a, r, o = 2) { a.buys += r[o]; a.buyUsd += r[o + 1]; a.closes += r[o + 2]; a.basis += r[o + 3]; a.pnl += r[o + 4]; a.wins += r[o + 5]; a.fees += r[o + 6]; a.skips += r[o + 7]; a.limF += r[o + 8]; a.limR += r[o + 9]; }
+function blank() { return { buys: 0, buyUsd: 0, closes: 0, basis: 0, pnl: 0, wins: 0, fees: 0, skips: 0, limF: 0, limR: 0, pp: 0, bb: 0, pb: 0 }; }
+function addDaily(a, r, o = 2) { a.buys += r[o]; a.buyUsd += r[o + 1]; a.closes += r[o + 2]; a.basis += r[o + 3]; a.pnl += r[o + 4]; a.wins += r[o + 5]; a.fees += r[o + 6]; a.skips += r[o + 7]; a.limF += r[o + 8]; a.limR += r[o + 9]; a.pp += r[o + 10] || 0; a.bb += r[o + 11] || 0; a.pb += r[o + 12] || 0; }
+// 95% range half-width for ROI = sum(pnl)/sum(basis) (ratio estimator, per closed bet)
+function roiHalf(a) {
+  if (!a.basis || a.closes < 2) return null;
+  const R = a.pnl / a.basis, v = Math.max(0, a.pp - 2 * R * a.pb + R * R * a.bb) * a.closes / (a.closes - 1);
+  return 1.96 * Math.sqrt(v) / a.basis;
+}
+function roiState(a) {
+  if (!a.basis) return "";
+  const R = a.pnl / a.basis, h = roiHalf(a);
+  if (h == null || (R - h < 0 && R + h > 0)) return "unsure";
+  return R > 0 ? "good" : "bad";
+}
+function roiPill(a) {
+  if (!a.basis) return "–";
+  const R = a.pnl / a.basis, h = roiHalf(a), st = roiState(a), icon = st === "good" ? "▲" : st === "bad" ? "▼" : "?";
+  return `<span class="pill ${st}" title="95% range ${pct(h == null ? null : R - h)} to ${pct(h == null ? null : R + h)}">${icon} ${pct(R)}${h != null ? ` <small>±${(h * 100).toFixed(h < 0.1 ? 1 : 0)}</small>` : ""}</span>`;
+}
 function inScope(b, t) { return S.mode === "all" || (S.mode === "live") === !!isLiveRow(b, t); }
 function inBook(b, t) { return inScope(b, t) && (S.book === "__all" || b === S.book); }
 function inPeriod(day) { return !S.period || bucket(day, S.gran) === S.period; }
@@ -291,7 +371,8 @@ function barChart(host, items, { fmt, aria, selected, onPick }) {
       const p = d.value > 0
         ? `M${x},${bot} V${top + r} Q${x},${top} ${x + r},${top} H${x + bw - r} Q${x + bw},${top} ${x + bw},${top + r} V${bot} Z`
         : `M${x},${top} V${bot - r} Q${x},${bot} ${x + r},${bot} H${x + bw - r} Q${x + bw},${bot} ${x + bw},${bot - r} V${top} Z`;
-      el("path", { d: p, fill: d.value > 0 ? "var(--pos)" : "var(--neg)", opacity: dim ? 0.3 : 1 }, svg);
+      const fill = d.unc ? (d.value > 0 ? "var(--pos-bg)" : "var(--neg-bg)") : d.value > 0 ? "var(--pos)" : "var(--neg)";
+      el("path", d.unc ? { d: p, fill, stroke: "var(--warn)", "stroke-width": 2, opacity: dim ? 0.3 : 1 } : { d: p, fill, opacity: dim ? 0.3 : 1 }, svg);
     }
     const hit = el("rect", { x: M.l + band * i, y: M.t, width: band, height: ih, fill: "transparent", style: "cursor:pointer" }, svg);
     hit.addEventListener("mousemove", ev => showTip(d.tip, ev, host));
@@ -332,6 +413,128 @@ function lineChart(host, items, { fmt, aria }) {
   hit.addEventListener("mouseleave", () => { cross.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); hideTip(); });
 }
 
+// cumulative ROI per book: kept books bold (kept traders only), testing books faint
+const KCOL = ["var(--k1)", "var(--k2)", "var(--k3)"];
+function bookLines(host, keyHost) {
+  const keys = allBuckets(S.gran), idx = Object.fromEntries(keys.map((k, i) => [k, i]));
+  const live = D.books.filter(b => b.live).map(b => b.name).sort();
+  const acc = {};
+  for (const r of D.traders) {
+    const b = r[0], kept = isLiveRow(b, r[1]);
+    if (BOOKS[b] && BOOKS[b].live && !kept) continue;          // dropped traders inside kept books: not a line
+    const a = acc[b] || (acc[b] = keys.map(() => ({ pnl: 0, basis: 0, closes: 0 })));
+    const c = a[idx[bucket(r[2], S.gran)]]; c.pnl += r[7]; c.basis += r[6]; c.closes += r[5];
+  }
+  const lines = Object.entries(acc).map(([b, a]) => {
+    let p = 0, bs = 0, n = 0;
+    return { b, live: live.includes(b), vals: a.map(c => { p += c.pnl; bs += c.basis; n += c.closes; return n >= 10 && bs ? p / bs : null; }), n };
+  }).filter(l => l.vals.some(v => v != null));
+  const H = window.innerWidth < 600 ? 240 : 300, narrow = host.clientWidth < 560;
+  const M = { t: 12, r: narrow ? 12 : 150, b: 26, l: 48 };
+  const { svg, W } = frame(host, H); svg.setAttribute("aria-label", "Cumulative ROI by book");
+  const all = lines.flatMap(l => l.vals.filter(v => v != null));
+  const CAP = 0.6, lo = Math.max(-CAP, Math.min(0, ...all)), hi = Math.min(CAP, Math.max(0, ...all));
+  const ticks = niceTicks(lo, hi), y0 = ticks[0], y1 = ticks[ticks.length - 1], iw = W - M.l - M.r, ih = H - M.t - M.b;
+  const x = i => M.l + (keys.length > 1 ? i / (keys.length - 1) * iw : iw / 2);
+  const y = v => M.t + ih - (Math.max(y0, Math.min(y1, v)) - y0) / (y1 - y0) * ih;
+  for (const t of ticks) {
+    el("line", { x1: M.l, x2: M.l + iw, y1: y(t), y2: y(t), class: t === 0 ? "zeroline" : "gridline" }, svg);
+    el("text", { x: M.l - 6, y: y(t) + 4, "text-anchor": "end" }, svg).textContent = (t * 100).toFixed(0) + "%";
+  }
+  const every = labelEvery(keys.length, iw);
+  keys.forEach((k, i) => { if (i % every === 0) el("text", { x: x(i), y: H - 8, "text-anchor": "middle" }, svg).textContent = label(k, S.gran); });
+  const path = vals => { let d = "", pen = false; vals.forEach((v, i) => { if (v == null) { pen = false; return; } d += (pen ? "L" : "M") + x(i) + "," + y(v); pen = true; }); return d; };
+  const lastIdx = vals => { for (let i = vals.length - 1; i >= 0; i--) if (vals[i] != null) return i; return -1; };
+  const sel = S.book !== "__all" ? S.book : null;
+  // faint testing lines, each hoverable
+  for (const l of lines.filter(l => !l.live)) {
+    const isSel = l.b === sel;
+    const pth = el("path", { d: path(l.vals), fill: "none", stroke: isSel ? "var(--warn)" : "var(--faint)", "stroke-width": isSel ? 2.5 : 1.25, "stroke-linejoin": "round" }, svg);
+    const hit = el("path", { d: path(l.vals), fill: "none", stroke: "transparent", "stroke-width": 10, style: "cursor:pointer" }, svg);
+    const li = lastIdx(l.vals);
+    hit.addEventListener("mousemove", ev => { pth.setAttribute("stroke", "var(--text-secondary)"); pth.setAttribute("stroke-width", 2); showTip(`<b>${esc(l.b)}</b> <span class="muted">testing</span>` + trow("ROI to date", pct(l.vals[li])) + trow("Closed bets", l.n), ev, host); });
+    hit.addEventListener("mouseleave", () => { pth.setAttribute("stroke", isSel ? "var(--warn)" : "var(--faint)"); pth.setAttribute("stroke-width", isSel ? 2.5 : 1.25); hideTip(); });
+    hit.addEventListener("click", () => { S.book = l.b; if (S.mode === "live") S.mode = "all"; buildSelect(); render(); });
+  }
+  // bold kept lines with end labels
+  const kept = lines.filter(l => l.live);
+  const ends = [];
+  kept.forEach((l, k) => {
+    const col = KCOL[live.indexOf(l.b) % 3];
+    el("path", { d: path(l.vals), fill: "none", stroke: col, "stroke-width": l.b === sel ? 3.5 : 2.5, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+    const li = lastIdx(l.vals);
+    el("circle", { cx: x(li), cy: y(l.vals[li]), r: 4.5, fill: col, stroke: "var(--surface-1)", "stroke-width": 2 }, svg);
+    ends.push({ l, li, col, yy: y(l.vals[li]) });
+  });
+  if (!narrow) {
+    ends.sort((a, b) => a.yy - b.yy);
+    for (let i = 1; i < ends.length; i++) if (ends[i].yy - ends[i - 1].yy < 15) ends[i].yy = ends[i - 1].yy + 15;
+    for (const e of ends) {
+      const t = el("text", { x: M.l + iw + 10, y: e.yy + 4, style: "fill:var(--text-primary);font-weight:600" }, svg);
+      t.textContent = `${e.l.b} ${pct(e.l.vals[e.li])}`;
+    }
+  }
+  // crosshair over kept lines
+  const cross = el("line", { y1: M.t, y2: M.t + ih, stroke: "var(--zero)", visibility: "hidden" }, svg);
+  const hit = el("rect", { x: M.l, y: M.t, width: iw, height: ih, fill: "transparent", style: "pointer-events:none" }, svg);
+  svg.addEventListener("mousemove", ev => {
+    if (ev.target.tagName === "path" && ev.target.getAttribute("stroke") === "transparent") return;
+    const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * (W / r.width);
+    if (px < M.l || px > M.l + iw) { cross.setAttribute("visibility", "hidden"); hideTip(); return; }
+    const i = Math.max(0, Math.min(keys.length - 1, Math.round((px - M.l) / (iw / Math.max(1, keys.length - 1)))));
+    cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
+    showTip(`<b>${esc(label(keys[i], S.gran, true))}</b>` + kept.map(l => trow(`<i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${KCOL[live.indexOf(l.b) % 3]};margin-right:5px"></i>${esc(l.b)}`, pct(l.vals[i]))).join(""), ev, host);
+  });
+  svg.addEventListener("mouseleave", () => { cross.setAttribute("visibility", "hidden"); hideTip(); });
+  keyHost.innerHTML = live.map((b, i) => `<span><i class="sw" style="background:${KCOL[i % 3]}"></i>${esc(b)} (kept)</span>`).join("")
+    + `<span><i class="sw" style="background:var(--faint);height:3px"></i>testing books (hover for name, click to focus)</span>`;
+}
+
+// open bets
+function gameWhen(gs) {
+  if (!gs) return ["", "No game time", 9e15];
+  const t = Date.parse(gs.replace(" ", "T") + ":00Z"), now = Date.now(), h = (t - now) / 36e5;
+  const abs = new Date(t).toLocaleString("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  if (h < 0 && h > -4) return ["live", "In play", t];
+  if (h <= -4) return ["", "Started " + abs, t];
+  if (h < 24) return ["", "in " + (h < 1 ? Math.round(h * 60) + "m" : Math.round(h) + "h"), t];
+  return ["", abs, t];
+}
+function renderOpen(bookName) {
+  const rows = (D.open || []).filter(r => inBook(r[0], r[1])).map(r => {
+    const [cls, when, ts] = gameWhen(r[5]); const mid = r[9];
+    const value = mid == null ? null : r[8] * mid;
+    return { book: r[0], trader: r[1], title: r[2], outcome: r[3], opened: r[4], cls, when, start: ts, entry: r[6], cost: r[7], mid,
+      move: mid == null ? null : mid - r[6], unreal: value == null ? null : value - r[7] };
+  });
+  const cost = rows.reduce((a, r) => a + r.cost, 0), priced = rows.filter(r => r.unreal != null), unreal = priced.reduce((a, r) => a + r.unreal, 0);
+  const inPlay = rows.filter(r => r.cls === "live").length;
+  $("openTitle").textContent = `Open bets · ${bookName}`;
+  $("openSummary").innerHTML = `<span><b>${rows.length.toLocaleString()}</b> open</span><span><b>${money(cost)}</b> at cost</span>`
+    + `<span>Unrealized <span class="pill ${unreal > 0 ? "good" : unreal < 0 ? "bad" : ""}">${smoney(unreal)}</span> at midpoint</span>`
+    + (inPlay ? `<span><span class="when live">${inPlay} in play</span></span>` : "");
+  const cap = S.openAll ? 400 : window.innerWidth < 600 ? 8 : 25;
+  table($("openTable"), [
+    { k: "start", t: "Game", f: r => `<span class="when ${r.cls}">${esc(r.when)}</span>`, sort: r => r.start },
+    { k: "title", t: "Bet", f: r => `<span class="bettitle" title="${esc(r.title)}">${esc(r.title)}</span> · <b>${esc(r.outcome)}</b>`, asc: true, cls: "wide" },
+    { k: "book", t: "Book", f: r => esc(r.book), asc: true },
+    { k: "trader", t: "Trader", f: r => esc(r.trader.length > 20 ? r.trader.slice(0, 10) + "…" : r.trader), asc: true },
+    { k: "entry", t: "Paid", f: r => (r.entry * 100).toFixed(1) + "¢" },
+    { k: "mid", t: "Now", f: r => r.mid == null ? "–" : `<span class="price ${r.move > 0.004 ? "up" : r.move < -0.004 ? "down" : ""}">${(r.mid * 100).toFixed(1)}¢ ${r.move > 0.004 ? "▲" : r.move < -0.004 ? "▼" : ""}</span>` },
+    { k: "unreal", t: "Unrealized", f: r => r.unreal == null ? "–" : smoney(r.unreal, 2) },
+    { k: "cost", t: "Stake", f: r => money(r.cost, 2) },
+  ], rows, S.openSort, s => { S.openSort = s; render(); });
+  const tb = $("openTable").tBodies[0];
+  if (rows.length > cap) {
+    [...tb.rows].slice(cap).forEach(tr => tr.remove());
+    tb.insertAdjacentHTML("beforeend", `<tr class="more"><td colspan="8"><button class="morebtn" id="openMore">Show all ${rows.length.toLocaleString()} open bets</button></td></tr>`);
+    $("openMore").onclick = e => { e.stopPropagation(); S.openAll = true; render(); };
+  } else if (S.openAll && rows.length > (window.innerWidth < 600 ? 8 : 25)) {
+    tb.insertAdjacentHTML("beforeend", `<tr class="more"><td colspan="8"><button class="morebtn" id="openLess">Show fewer</button></td></tr>`);
+    $("openLess").onclick = e => { e.stopPropagation(); S.openAll = false; render(); };
+  }
+}
+
 // ---------- tables ----------
 function table(tbl, cols, rows, sortState, onSort, rowAttrs, group) {
   const [sk, sd] = sortState;
@@ -343,7 +546,7 @@ function table(tbl, cols, rows, sortState, onSort, rowAttrs, group) {
     return (typeof va === "string" ? va.localeCompare(vb) : va - vb) * sd;
   });
   tbl.innerHTML = "<thead><tr>" + cols.map(c => `<th data-k="${c.k}"${c.k === sk ? ` aria-sort="${sd > 0 ? "ascending" : "descending"}"` : ""}>${c.t}${c.k === sk ? (sd > 0 ? " ▲" : " ▼") : ""}</th>`).join("") + "</tr></thead>"
-    + "<tbody>" + (rows.length ? rows.map(r => { const a = rowAttrs ? rowAttrs(r) : {}; return `<tr data-id="${esc(a.id || "")}" class="${a.cls || ""}">` + cols.map(c => `<td>${c.f(r)}</td>`).join("") + "</tr>"; }).join("")
+    + "<tbody>" + (rows.length ? rows.map(r => { const a = rowAttrs ? rowAttrs(r) : {}; return `<tr data-id="${esc(a.id || "")}" class="${a.cls || ""}">` + cols.map(c => `<td data-l="${esc(c.t)}"${c.cls ? ` class="${c.cls}"` : ""}>${c.f(r)}</td>`).join("") + "</tr>"; }).join("")
       : `<tr><td colspan="${cols.length}" class="muted">Nothing in this period.</td></tr>`) + "</tbody>";
   tbl.querySelectorAll("th").forEach(th => th.addEventListener("click", () => {
     const k = th.dataset.k; onSort(k === sk ? [k, -sd] : [k, (cols.find(c => c.k === k).asc ? 1 : -1)]);
@@ -370,26 +573,29 @@ function render() {
   const scopeBooks = bk ? [bk] : D.books.filter(b => S.mode === "all" || (S.mode === "live") === !!b.live);
   const openN = scopeBooks.reduce((a, b) => a + b.open_n, 0);
   const openC = scopeBooks.reduce((a, b) => a + b.open_cost, 0);
+  const th = roiHalf(tot), tst = roiState(tot);
   const tiles = [
-    ["Realized P&L", smoney(tot.pnl), scope],
-    ["ROI on closed bets", pct(tot.basis ? tot.pnl / tot.basis : null), `on ${money(tot.basis)} closed`],
+    ["Realized P&L", smoney(tot.pnl), scope, tot.closes ? (tot.pnl > 0 ? "good" : tot.pnl < 0 ? "bad" : "") : ""],
+    ["ROI on closed bets", pct(tot.basis ? tot.pnl / tot.basis : null) + (tst ? `<span class="badge">${{ good: "▲ solid", bad: "▼ solid", unsure: "? uncertain" }[tst]}</span>` : ""),
+      th != null ? `95% range ${pct(tot.pnl / tot.basis - th)} to ${pct(tot.pnl / tot.basis + th)} · ${money(tot.basis)} closed` : `on ${money(tot.basis)} closed`, tst],
     ["Win rate", upct(tot.closes ? tot.wins / tot.closes : null), `${tot.wins.toLocaleString()} of ${tot.closes.toLocaleString()} closes in profit`],
     ["Copies", tot.buys.toLocaleString(), `${money(tot.buyUsd)} staked · ${tot.skips.toLocaleString()} skipped`],
     ["Fees paid", money(tot.fees, 2), tot.basis ? `${pct(tot.fees / tot.basis)} of closed cost`.replace("+", "") : "–"],
     ["Open now", openN.toLocaleString(), `${money(openC)} tied up`],
   ];
   if (tot.limR) tiles.splice(5, 0, ["Limit fill rate", upct(tot.limF / tot.limR), `${tot.limF} of ${tot.limR} limit orders`]);
-  $("tiles").innerHTML = tiles.map(([k, v, s]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${esc(s)}</div></div>`).join("");
+  $("tiles").innerHTML = tiles.map(([k, v, s, c]) => `<div class="tile ${c || ""}"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${esc(s)}</div></div>`).join("");
 
   const unit = { day: "day", week: "week", month: "month" }[S.gran];
+  $("cumTitle").textContent = `Cumulative realized P&L · ${bookName}`;
   $("pnlTitle").textContent = `Realized P&L by ${unit} · ${bookName}`;
   $("roiTitle").textContent = `ROI on closed bets by ${unit} · ${bookName}`;
   const pick = k => { S.period = S.period === k ? null : k; render(); };
-  const baseTip = s => `<b>${esc(label(s.key, S.gran, true))}</b>` + trow("Realized P&L", smoney(s.pnl, 2)) + trow("ROI", pct(s.basis ? s.pnl / s.basis : null))
+  const baseTip = s => `<b>${esc(label(s.key, S.gran, true))}</b>` + trow("Realized P&L", smoney(s.pnl, 2)) + trow("ROI", roiPill(s))
     + trow("Closed", s.closes + (s.closes ? ` (${upct(s.wins / s.closes)} won)` : "")) + trow("Copies", s.buys) + trow("Fees", money(s.fees, 2));
   barChart($("pnlChart"), ser.map(s => ({ key: s.key, value: s.closes ? s.pnl : null, tip: baseTip(s) })),
     { fmt: v => smoney(v), aria: "Realized P&L per period", selected: S.period, onPick: pick });
-  barChart($("roiChart"), ser.map(s => ({ key: s.key, value: s.basis ? s.pnl / s.basis : null, tip: baseTip(s) })),
+  barChart($("roiChart"), ser.map(s => ({ key: s.key, value: s.basis ? s.pnl / s.basis : null, unc: roiState(s) === "unsure", tip: baseTip(s) + (roiHalf(s) != null ? trow("95% range", "±" + (roiHalf(s) * 100).toFixed(1) + " pts") : "") })),
     { fmt: (v, axis) => axis ? (v * 100).toFixed(0) + "%" : pct(v), aria: "ROI per period", selected: S.period, onPick: pick });
   let run = 0;
   lineChart($("cumChart"), ser.map(s => { run += s.pnl; return { key: s.key, value: run, tip: `<b>${esc(label(s.key, S.gran, true))}</b>` + trow("Cumulative", smoney(run, 2)) + trow("This " + unit, smoney(s.pnl, 2)) }; }),
@@ -400,6 +606,9 @@ function render() {
   $("clvTitle").textContent = `Closing line value by ${unit} · ${bk ? "traders in " + bk.name : S.mode === "live" ? "kept traders" : S.mode === "testing" ? "testing traders" : "all logged traders"}`;
   barChart($("clvChart"), cs.map(s => ({ key: s.key, value: s.avg, tip: `<b>${esc(label(s.key, S.gran, true))}</b>` + trow("Avg CLV", cents(s.avg)) + trow("Signals", s.n) + trow("Beat the close", s.n ? upct(s.beat / s.n) : "–") })),
     { fmt: (v, axis) => axis ? v.toFixed(1) + "¢" : cents(v), aria: "Average closing line value per period", selected: S.period, onPick: pick });
+
+  bookLines($("bookLines"), $("bookLinesKey"));
+  renderOpen(bookName);
 
   // books table
   const per = {}; for (const b of D.books) per[b.name] = blank();
@@ -415,13 +624,13 @@ function render() {
     { k: "buys", t: "Copies", f: r => r.buys.toLocaleString() },
     { k: "closes", t: "Closed", f: r => r.closes.toLocaleString() },
     { k: "pnl", t: "P&L", f: r => smoney(r.pnl) },
-    { k: "roi", t: "ROI", f: r => pct(r.roi) },
+    { k: "roi", t: "ROI (95% range)", f: r => roiPill(r) },
     { k: "win", t: "Win rate", f: r => upct(r.win) },
     { k: "fees", t: "Fees", f: r => money(r.fees) },
     { k: "fill", t: "Limit fill", f: r => upct(r.fill) },
     { k: "skips", t: "Skipped", f: r => r.skips.toLocaleString() },
     { k: "open", t: "Open now", f: r => r.open.toLocaleString() },
-    { k: "why", t: "Why", f: r => `<span class="why" title="${esc(r.why)}">${esc(r.why)}</span>`, asc: true },
+    { k: "why", t: "Why", f: r => `<span class="why" title="${esc(r.why)}">${esc(r.why)}</span>`, asc: true, cls: "wide" },
   ], brows, S.bookSort, s => { S.bookSort = s; render(); }, r => ({ id: r.name, cls: (r.name === S.book ? "sel " : "") + (r.active ? "" : "inactive ") + (r.live ? "" : "out") }), r => r.live ? 0 : 1);
   $("booksTable").querySelectorAll("tbody tr[data-id]").forEach(tr => tr.addEventListener("click", () => {
     if (!tr.dataset.id) return; S.book = S.book === tr.dataset.id ? "__all" : tr.dataset.id; $("book").value = S.book; render();
@@ -444,8 +653,8 @@ function render() {
   const tm = {};
   for (const r of D.traders) {
     if (!inBook(r[0], r[1]) || !inPeriod(r[2]) || !(r[3] || r[5])) continue;
-    const t = tm[r[1]] || (tm[r[1]] = { name: r[1], books: new Set(), buys: 0, buyUsd: 0, closes: 0, basis: 0, pnl: 0, wins: 0 });
-    t.books.add(r[0]); t.buys += r[3]; t.buyUsd += r[4]; t.closes += r[5]; t.basis += r[6]; t.pnl += r[7]; t.wins += r[8];
+    const t = tm[r[1]] || (tm[r[1]] = { name: r[1], books: new Set(), ...blank() });
+    t.books.add(r[0]); addDaily(t, r, 3);
   }
   const cm = {}; for (const [t, d, n, sum, w] of D.clv) if (tm[t] && inPeriod(d)) { const c = cm[t] || (cm[t] = { n: 0, sum: 0 }); c.n += n; c.sum += sum; }
   const trows = Object.values(tm).map(t => ({ ...t, keep: LIVE_T.has(t.name), nb: t.books.size, roi: t.basis ? t.pnl / t.basis : null, win: t.closes ? t.wins / t.closes : null,
@@ -458,7 +667,7 @@ function render() {
     { k: "buys", t: "Copies", f: r => r.buys.toLocaleString() },
     { k: "closes", t: "Closed", f: r => r.closes.toLocaleString() },
     { k: "pnl", t: "P&L", f: r => smoney(r.pnl) },
-    { k: "roi", t: "ROI", f: r => pct(r.roi) },
+    { k: "roi", t: "ROI (95% range)", f: r => roiPill(r) },
     { k: "win", t: "Win rate", f: r => upct(r.win) },
     { k: "clv", t: "Avg CLV", f: r => r.clvN ? `${cents(r.clv)} <span class="muted">(${r.clvN})</span>` : "–" },
   ], trows, S.trSort, s => { S.trSort = s; render(); }, r => ({ cls: r.keep ? "" : "out" }), r => r.keep ? 0 : 1);

@@ -63,12 +63,49 @@ def book_notes():
     return notes
 
 
+def midpoints(tokens):
+    """Current midpoint per token from the public CLOB (batched). Missing on any error."""
+    out = {}
+    if os.environ.get("DASHBOARD_OFFLINE"):
+        return out
+    import requests
+    toks = sorted(set(tokens))
+    for i in range(0, len(toks), 200):
+        try:
+            r = requests.post("https://clob.polymarket.com/midpoints", timeout=30,
+                              json=[{"token_id": t} for t in toks[i:i + 200]])
+            r.raise_for_status()
+            out.update({k: float(v) for k, v in r.json().items()})
+        except Exception as e:
+            print("dashboard: midpoints failed:", e)
+    return out
+
+
+def open_bets(pf):
+    mc_path = os.path.join(C.STATE, "market_cache.json")
+    mc = json.load(open(mc_path)) if os.path.exists(mc_path) else {}
+    rows = []
+    for name, bk in pf["books"].items():
+        for p in bk.get("positions", {}).values():
+            if not p.get("shares"):
+                continue
+            gs = (mc.get(p.get("condition_id")) or {}).get("game_start") or ""
+            rows.append([name, p.get("trader", ""), p.get("title", ""), p.get("outcome", ""), p.get("opened_utc", ""),
+                         gs[:16], round(p["cost"] / p["shares"], 4), round(p["cost"] + p.get("fee", 0), 2),
+                         round(p["shares"], 2), str(p.get("token_id", ""))])
+    mids = midpoints(r[9] for r in rows)
+    for r in rows:
+        r[9] = mids.get(r[9])
+    return rows
+
+
 def build():
     pf = json.load(open(os.path.join(C.STATE, "portfolio.json")))
     # per (book, day): buys, buy_usd, closes, basis, pnl, wins, fees, skips, lim_fill, lim_res
-    daily = defaultdict(lambda: [0, 0.0, 0, 0.0, 0.0, 0, 0.0, 0, 0, 0])
+    # + sum pnl^2, basis^2, pnl*basis per close (for the ROI uncertainty range)
+    daily = defaultdict(lambda: [0, 0.0, 0, 0.0, 0.0, 0, 0.0, 0, 0, 0, 0.0, 0.0, 0.0])
     # per (book, trader, day): same fields as daily
-    tdaily = defaultdict(lambda: [0, 0.0, 0, 0.0, 0.0, 0, 0.0, 0, 0, 0])
+    tdaily = defaultdict(lambda: [0, 0.0, 0, 0.0, 0.0, 0, 0.0, 0, 0, 0, 0.0, 0.0, 0.0])
     skips = defaultdict(lambda: defaultdict(int))   # (book) -> reason -> n
     first = last = None
     with open(os.path.join(C.STATE, "fills.csv"), newline="") as fh:
@@ -94,8 +131,9 @@ def build():
                     d[0] += 1; d[1] += num(f["usdc"])
                 elif act in ("SELL", "SETTLE"):
                     pnl = num(f["pnl"])
-                    d[2] += 1; d[3] += num(f["usdc"]) - fee - pnl   # cost (incl. buy fee) of the shares closed
-                    d[4] += pnl; d[5] += 1 if pnl > 0 else 0
+                    basis = num(f["usdc"]) - fee - pnl   # cost (incl. buy fee) of the shares closed
+                    d[2] += 1; d[3] += basis; d[4] += pnl; d[5] += 1 if pnl > 0 else 0
+                    d[10] += pnl * pnl; d[11] += basis * basis; d[12] += pnl * basis
             if act == "SKIP":
                 skips[book][skip_reason(f.get("note"))] += 1
 
@@ -132,7 +170,7 @@ def build():
         "generated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"),
         "last_cycle_utc": pf.get("last_run_utc"), "created_utc": pf.get("created_utc"),
         "first_fill_utc": first, "last_fill_utc": last, "tz": "Pacific",
-        "books": books, "live_traders": sorted(getattr(C, "LIVE_TRADERS", ())),
+        "open": open_bets(pf), "books": books, "live_traders": sorted(getattr(C, "LIVE_TRADERS", ())),
         "daily": [[b, d] + [r2(v) for v in vals] for (b, d), vals in sorted(daily.items())],
         "traders": [[b, t, d] + [r2(v) for v in vals] for (b, t, d), vals in sorted(tdaily.items())],
         "clv": [[t, d, n, r2(s), w] for (t, d), (n, s, w) in sorted(clv.items())],
