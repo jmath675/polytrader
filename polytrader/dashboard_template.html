@@ -105,6 +105,7 @@ tr.more td { text-align: center !important; } tr.more:hover { background: none; 
 table.stack tr.more { display: block; } table.stack tr.more td { display: block; }
 table.stack tr.more td::before { content: none; }
 .chart, .chart * { -webkit-tap-highlight-color: transparent; }
+html { overflow-anchor: none; }
 .chart svg { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .readout { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--text-secondary); margin-top: 6px; font-variant-numeric: tabular-nums; }
 .readout b { color: var(--text-primary); font-weight: 600; }
@@ -118,7 +119,7 @@ table.stack tr.more td::before { content: none; }
 .minis { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 16px; }
 .mini { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px 8px; min-width: 0; }
 .mini h3 { font-size: 13px; font-weight: 600; margin: 0 0 2px; }
-.mini .readout { margin-top: 2px; }
+.mini .readout { margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
 @media (max-width: 600px) { .minis { grid-template-columns: 1fr 1fr; gap: 8px; } .mini { padding: 8px; } .mini h3 { font-size: 12px; } }
 .summary { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; margin: 0 0 8px; }
 @media (max-width: 600px) {
@@ -335,6 +336,9 @@ function panel(host, html) {
   if (!p) { p = document.createElement("div"); p.className = "tapdetail"; host.appendChild(p); }
   p.innerHTML = `<div class="tapbody">${html}</div>` + (host._nav ? `<div class="tapnav"><button data-d="-1" aria-label="Previous">‹</button><button data-d="1" aria-label="Next">›</button></div>` : "");
   p.querySelectorAll("button").forEach(b => b.onclick = e => { e.stopPropagation(); host._nav(+b.dataset.d); });
+  // the panel only ever grows to its tallest content, so tapping never pushes the page around; new content fades in
+  const h = p.offsetHeight; if (h > (p._mh || 0)) { p._mh = h; p.style.minHeight = h + "px"; }
+  const body = p.firstChild; if (body.animate) body.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 160, easing: "ease-out" });
 }
 function showTip(html, ev, host) {
   if (TOUCH_UI || (ev && isTouch(ev))) { tip.style.display = "none"; panel(host, html); return; }
@@ -366,7 +370,7 @@ function niceTicks(lo, hi, n = 4) {
   return out;
 }
 function frame(host, H) {
-  host.innerHTML = ""; host._nav = null; const W = Math.max(280, host.clientWidth);
+  host.innerHTML = ""; host._nav = null; const W = Math.max(120, host.clientWidth || 280);   // draw at the real width so small cards are not shrunk-to-fit
   const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img" }, host); return { svg, W, H };
 }
 function labelEvery(n, W) { return Math.max(1, Math.ceil(n / Math.max(2, Math.floor(W / 64)))); }
@@ -386,6 +390,10 @@ function barChart(host, items, { fmt, aria, selected, onPick, H = 220, mini = fa
   }
   const n = items.length, band = iw / Math.max(n, 1), bw = Math.max(3, Math.min(48, band * 0.72));
   const every = labelEvery(n, iw);
+  const hl = el("rect", { y: M.t, width: band, height: ih, rx: 4, fill: "var(--accent-bg)", visibility: "hidden" }, svg);
+  svg.insertBefore(hl, svg.firstChild);
+  const mark = i => { hl.setAttribute("x", M.l + band * i); hl.setAttribute("visibility", "visible"); };
+  const hint = `<div class="tiphint">Tap again to filter to this ${S.gran}</div>`;
   items.forEach((d, i) => {
     const cx = M.l + band * i + band / 2;
     if (i % every === 0) el("text", { x: cx, y: H - 8, "text-anchor": "middle" }, svg).textContent = label(d.key, S.gran);
@@ -404,11 +412,29 @@ function barChart(host, items, { fmt, aria, selected, onPick, H = 220, mini = fa
     hit.addEventListener("pointermove", ev => { if (!isTouch(ev)) showTip(d.tip, ev, host); });
     hit.addEventListener("pointerleave", ev => { if (!isTouch(ev)) hideTip(); });
     hit.addEventListener("pointerup", ev => {
-      if (isTouch(ev) && tipKey !== aria + d.key) { showTip(d.tip + `<div class="tiphint">Tap again to filter to this ${S.gran}</div>`, ev, host); tipKey = aria + d.key; return; }
+      if (isTouch(ev) && tipKey !== aria + d.key) {
+        mark(i); tipKey = aria + d.key;
+        if (mini) {   // small cards: swap the one-line readout in place instead of opening a panel
+          const ro = host.querySelector(".readout");
+          if (ro) { ro.innerHTML = `<span><b>${esc(label(d.key, S.gran))}</b> ${d.value == null ? "–" : fmt(d.value, false)}</span>`; if (ro.animate) ro.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 160 }); }
+        } else showTip(d.tip + hint, ev, host);
+        return;
+      }
       hideTip(); onPick && onPick(d.key);
     });
   });
-  if (mini) readout(host, items.slice(-1).concat([]), v => fmt(v, false), true); else readout(host, items, v => fmt(v, false));
+  if (mini) { readout(host, items.slice(-1).concat([]), v => fmt(v, false), true); return; }
+  readout(host, items, v => fmt(v, false));
+  if (TOUCH_UI) {   // reserve the panel up front at its tallest, showing the latest period, so a tap only changes the text
+    const withVal = items.map((d, i) => [d, i]).filter(([d]) => d.value != null);
+    if (withVal.length) {
+      const rows = t => (t.match(/class="row"/g) || []).length;
+      const tallest = withVal.reduce((a, b) => rows(b[0].tip) > rows(a[0].tip) ? b : a);
+      const sel = selected ? withVal.find(([d]) => d.key === selected) : null;
+      const [d, i] = sel || withVal[withVal.length - 1];
+      panel(host, tallest[0].tip + hint); panel(host, d.tip + hint); mark(i);
+    }
+  }
 }
 
 function readout(host, items, fmt, latestOnly) {
@@ -547,7 +573,11 @@ function bookLines(host, keyHost) {
     crossShow(Math.max(0, Math.min(keys.length - 1, Math.round((px - M.l) / (iw / Math.max(1, keys.length - 1))))), ev);
   };
   host._nav = dd => crossShow(Math.max(0, Math.min(keys.length - 1, cur + dd)));
-  if (TOUCH_UI) crossShow(cur);
+  if (TOUCH_UI) {   // reserve room for the taller testing-line note first, so tapping a line never pushes the page down
+    const t = lines.find(l => !l.live);
+    if (t) showTip(`<b>${esc(t.b)}</b> <span class="muted">testing</span>` + trow("ROI to date", "0%") + trow("Closed bets", 0) + `<div class="tiphint">Tap again to focus this book</div>`, null, host);
+    crossShow(cur);
+  }
   svg.addEventListener("pointermove", crossAt); svg.addEventListener("pointerdown", crossAt);
   svg.addEventListener("pointerleave", ev => { if (!isTouch(ev)) { cross.setAttribute("visibility", "hidden"); hideTip(); } });
   const endVal = b => { const l = kept.find(k => k.b === b); return l ? " " + pct(l.vals[lastIdx(l.vals)]) : " (under 10 bets)"; };
@@ -620,7 +650,14 @@ function table(tbl, cols, rows, sortState, onSort, rowAttrs, group) {
 
 // ---------- render ----------
 const GW = { day: "day", week: "week", month: "month" };
+// re-render without the page jumping: keep the first card on screen at the same spot (Safari has no native scroll anchoring)
 function render() {
+  const anchor = [...document.querySelectorAll(".card")].find(c => c.getBoundingClientRect().bottom > 0);
+  const before = anchor && window.scrollY > 0 ? anchor.getBoundingClientRect().top : null;
+  renderAll();
+  if (before != null) { const d = anchor.getBoundingClientRect().top - before; if (Math.abs(d) > 0.5) window.scrollBy(0, d); }
+}
+function renderAll() {
   document.querySelectorAll("#gran button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.g === S.gran)));
   document.querySelectorAll("#mode button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.m === S.mode)));
   const bk = S.book === "__all" ? null : BOOKS[S.book];
