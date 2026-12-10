@@ -161,6 +161,11 @@ def build():
     skips = defaultdict(lambda: defaultdict(int))   # (book) -> reason -> n
     first = last = None
     seqs = defaultdict(lambda: defaultdict(list))   # trader -> book -> [(time, pnl, basis)] for the streak view
+    cs = getattr(C, "CURRENT_STRATEGY", None) or {}
+    since = cs.get("since_utc") or "9999"
+    live_b, live_t = set(getattr(C, "LIVE_BOOKS", {})), set(getattr(C, "LIVE_TRADERS", ()))
+    cur_keys = set()
+    cur = {"buys": 0, "skips": 0, "closes": 0, "pnl": 0.0, "basis": 0.0, "wins": 0, "pp": 0.0, "bb": 0.0, "pb": 0.0}
     with open(os.path.join(C.STATE, "fills.csv"), newline="") as fh:
         for f in csv.DictReader(fh):
             ts = f["time_utc"]
@@ -187,6 +192,16 @@ def build():
                     basis = num(f["usdc"]) - fee - pnl   # cost (incl. buy fee) of the shares closed
                     d[2] += 1; d[3] += basis; d[4] += pnl; d[5] += 1 if pnl > 0 else 0
                     d[10] += pnl * pnl; d[11] += basis * basis; d[12] += pnl * basis
+            if book in live_b and f["trader"] in live_t and ts >= since:   # bets placed under the current rules
+                key = (book, f.get("token_id"))
+                if act == "BUY":
+                    cur_keys.add(key); cur["buys"] += 1
+                elif act == "SKIP":
+                    cur["skips"] += 1
+                elif act in ("SELL", "SETTLE") and key in cur_keys:
+                    p = num(f["pnl"]); b = num(f["usdc"]) - num(f["fee"]) - p
+                    cur["closes"] += 1; cur["pnl"] += p; cur["basis"] += b; cur["wins"] += p > 0
+                    cur["pp"] += p * p; cur["bb"] += b * b; cur["pb"] += p * b
             if act == "SKIP":
                 skips[book][skip_reason(f.get("note"))] += 1
             elif act in ("SELL", "SETTLE"):
@@ -223,6 +238,9 @@ def build():
     r2 = lambda v: round(v, 4)
     return {
         "form": trader_form(seqs), "hot": hot_weeks(),
+        "strategy": {**cs, "live": {k: round(v, 4) for k, v in cur.items()},
+                     "open_n": sum(1 for b in live_b for p in pf["books"].get(b, {}).get("positions", {}).values()
+                                   if (p.get("opened_utc") or p.get("time_utc") or "") >= since and p.get("trader") in live_t)} if cs else None,
         "generated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"),
         "last_cycle_utc": pf.get("last_run_utc"), "created_utc": pf.get("created_utc"),
         "first_fill_utc": first, "last_fill_utc": last, "tz": "Pacific",
