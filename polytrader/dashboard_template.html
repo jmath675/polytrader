@@ -55,8 +55,6 @@ select { font: inherit; padding: 7px 10px; border-radius: 8px; border: 1px solid
 .verdict .big { font-size: 38px; font-weight: 700; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
 .verdict .big.good { color: var(--pos); } .verdict .big.bad { color: var(--neg); }
 .verdict .scope { color: var(--text-secondary); font-size: 14px; }
-.verdict .say { font-size: 15px; margin: 8px 0 4px; max-width: 760px; }
-.verdict .say b { font-weight: 650; }
 .verdict .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px 16px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--grid); }
 .verdict .facts .k { font-size: 12px; color: var(--text-secondary); }
 .verdict .facts .v { font-size: 18px; font-weight: 650; font-variant-numeric: tabular-nums; }
@@ -535,23 +533,9 @@ function table(tbl, cols, rows, sortState, onSort, rowAttrs, group) {
 // ---------- verdict: am I making money, and is the edge real yet ----------
 function renderVerdict(tot, scope, openN, openC, clv) {
   const R = tot.basis ? tot.pnl / tot.basis : null, h = roiHalf(tot), st = roiState(tot);
-  let say;
-  if (!tot.closes) say = "No closed bets yet in this view.";
-  else if (h == null) say = `ROI ${pct(R)} on ${tot.closes} closed bets. Too few to judge.`;
-  else if (st === "good") say = `<b>The edge looks real.</b> ROI is ${pct(R)}, and even the low end of the 95% range is ${pct(R - h)}.`;
-  else if (st === "bad") say = `<b>This is losing money for real.</b> ROI is ${pct(R)}, and even the high end of the 95% range is ${pct(R + h)}.`;
-  else if (R > 0) {
-    const more = Math.max(1, Math.round(tot.closes * ((h / R) ** 2 - 1)));
-    say = `<b>${R < 0.02 ? "About break-even." : "Promising, not proven."}</b> ROI is ${pct(R)}, but the 95% range runs from ${pct(R - h)} to ${pct(R + h)}.`
-      + (more <= Math.max(2000, tot.closes * 4) ? ` If it holds at this rate, about ${more.toLocaleString()} more closed bets would make it clear.` : " At this rate it would take far more bets to tell it apart from zero.");
-  } else say = `<b>No edge shown yet.</b> ROI is ${pct(R)}, with a 95% range from ${pct(R - h)} to ${pct(R + h)}.`;
   const cavg = clv.n ? clv.sum / clv.n : null;
-  if (cavg != null && clv.n >= 20) say += cavg > 0
-    ? ` These traders beat the closing price by ${cents(cavg)} on average (${upct(clv.beat / clv.n)} of ${clv.n.toLocaleString()} bets), which usually points to a real edge.`
-    : ` These traders lost to the closing price by ${cents(-cavg).replace("+", "")} on average, which is a warning sign.`;
   const fact = (k, v, s2) => `<div><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s2}</div></div>`;
   $("verdict").innerHTML = `<div class="vtop"><span class="big ${tot.closes ? (tot.pnl > 0 ? "good" : tot.pnl < 0 ? "bad" : "") : ""}">${smoney(tot.pnl)}</span><span class="scope">${esc(scope)}</span></div>`
-    + `<div class="say">${say}</div>`
     + (tot.basis ? forestRow({ name: "ROI", sub: money(tot.basis) + " closed", a: tot }, verdictScale(tot)) + axisRow(verdictScale(tot)) : "")
     + `<div class="facts">`
     + fact("Closed bets", tot.closes.toLocaleString(), `${money(tot.basis)} at cost`)
