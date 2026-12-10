@@ -16,7 +16,9 @@ import re
 import time
 
 from . import api
-from . import bench, config as C
+from . import bench, conflict, config as C
+
+_PF = None  # the portfolio of the running cycle (the conflict rule looks across all live books)
 
 PORTFOLIO = os.path.join(C.STATE, "portfolio.json")
 FILLS = os.path.join(C.STATE, "fills.csv")
@@ -230,7 +232,8 @@ def skip_slices(wallet):
 
 def main(fast=False):
     os.makedirs(C.STATE, exist_ok=True)
-    pf = load(PORTFOLIO, {"books": {}, "cursor": {}, "created_utc": iso(now_ts())})
+    global _PF
+    pf = _PF = load(PORTFOLIO, {"books": {}, "cursor": {}, "created_utc": iso(now_ts())})
     for name, cfg in C.BOOKS.items():
         pf["books"].setdefault(name, {"cash": cfg["start_cash"], "start_cash": cfg["start_cash"],
                                       "realized_pnl": 0.0, "fees": 0.0, "positions": {}})
@@ -439,6 +442,12 @@ def handle(bk, bname, cfg, wallet, trader, tr):
             if not listed or us_mkt.startswith("(event listed"):
                 log_fill({**base, "action": "SKIP", "category": mi["category"], "note": "not on Polymarket US"})
                 return
+        c_action, c_note, c_close = conflict.decide(_PF, bname, trader, {**tr, "event_slug": base["event_slug"],
+                                                                          "title": base["title"], "outcome": base["outcome"]}) \
+            if _PF is not None else ("none", "", [])
+        if c_action == "skip":
+            log_fill({**base, "action": "SKIP", "category": mi["category"], "note": c_note})
+            return
         stake = cfg["stake"]
         if cfg.get("edge_sized"):
             stake *= trader_rule(wallet).get("stake_mult", 0.5)
@@ -495,7 +504,10 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                                 "trader_price": tr["price"], "event_slug": base["event_slug"]}
         log_fill({**base, "action": "BUY", "category": mi["category"], "our_price": round(cost / shares, 4),
                   "shares": round(shares, 2), "usdc": round(cost, 2), "fee": round(fee, 4),
-                  "us_listed": us_listed, "us_market": us_market, "us_price": us_price})
+                  "us_listed": us_listed, "us_market": us_market, "us_price": us_price,
+                  **({"note": c_note} if c_action == "switch" else {})})
+        for ob, opid, _ in c_close:  # switching sides: sell what we held from the other trader
+            conflict.close(_PF, ob, opid, c_note, log_fill, iso, now_ts, fill_sell)
     elif tr["side"] == "SELL" and pid in bk["pending"]:
         o = bk["pending"].pop(pid)
         bk["cash"] += o["budget"]

@@ -104,6 +104,16 @@ tr.more td { text-align: center !important; } tr.more:hover { background: none; 
 .morebtn { font: inherit; font-size: 13px; padding: 8px 16px; min-height: 40px; border-radius: 8px; border: 1px solid var(--border); background: var(--accent-bg); color: var(--text-primary); cursor: pointer; }
 table.stack tr.more { display: block; } table.stack tr.more td { display: block; }
 table.stack tr.more td::before { content: none; }
+.chart, .chart * { -webkit-tap-highlight-color: transparent; }
+.chart svg { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.readout { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--text-secondary); margin-top: 6px; font-variant-numeric: tabular-nums; }
+.readout b { color: var(--text-primary); font-weight: 600; }
+.tiphint { margin-top: 6px; font-size: 11px; color: var(--text-muted); }
+.minis { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.mini { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px 8px; min-width: 0; }
+.mini h3 { font-size: 13px; font-weight: 600; margin: 0 0 2px; }
+.mini .readout { margin-top: 2px; }
+@media (max-width: 600px) { .minis { grid-template-columns: 1fr 1fr; gap: 8px; } .mini { padding: 8px; } .mini h3 { font-size: 12px; } }
 .summary { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; margin: 0 0 8px; }
 @media (max-width: 600px) {
   main { padding: 16px 12px 40px; }
@@ -163,10 +173,12 @@ footer { margin-top: 24px; font-size: 12px; color: var(--text-muted); }
 
   <section class="tiles" id="tiles" aria-label="Headline numbers"></section>
 
+  <section class="minis" id="minis" aria-label="Each metric over time"></section>
+
   <div class="grid2">
     <div class="card">
       <h2 id="pnlTitle">Realized P&amp;L</h2>
-      <p class="sub">Settled and sold positions, net of fees. Click a bar to filter the tables to that period.</p>
+      <p class="sub">Settled and sold positions, net of fees. Click or tap a bar to see it, then again to filter the tables to that period.</p>
       <div class="legend"><span><i style="background:var(--pos)"></i>Gain</span><span><i style="background:var(--neg)"></i>Loss</span></div>
       <div class="chart" id="pnlChart"></div>
     </div>
@@ -322,10 +334,16 @@ function showTip(html, ev, host) {
   const r = host.getBoundingClientRect(); const tw = tip.offsetWidth, th = tip.offsetHeight;
   let x = ev.clientX + 14, y = ev.clientY - th - 10;
   if (x + tw > window.innerWidth - 8) x = ev.clientX - tw - 14;
+  if (x < 8) x = Math.max(8, (window.innerWidth - tw) / 2);
   if (y < 8) y = ev.clientY + 16;
   tip.style.left = (x + window.scrollX) + "px"; tip.style.top = (y + window.scrollY) + "px";
 }
-function hideTip() { tip.style.display = "none"; }
+function hideTip() { tip.style.display = "none"; tipKey = null; }
+// touch: a tap shows the value (pinned until you tap elsewhere); a second tap on the same bar picks it
+let tipKey = null;
+const isTouch = ev => ev.pointerType === "touch" || ev.pointerType === "pen";
+document.addEventListener("pointerdown", ev => { if (!ev.target.closest || !ev.target.closest(".chart")) hideTip(); });
+window.addEventListener("scroll", () => { if (tip.style.display === "block" && tipKey == null) hideTip(); }, { passive: true });
 const trow = (k, v) => `<div class="row"><span>${k}</span><span>${v}</span></div>`;
 
 // ---------- charts ----------
@@ -346,11 +364,11 @@ function frame(host, H) {
 function labelEvery(n, W) { return Math.max(1, Math.ceil(n / Math.max(2, Math.floor(W / 64)))); }
 
 // signed bar chart: items [{key, value, tip}], value may be null (no data)
-function barChart(host, items, { fmt, aria, selected, onPick }) {
-  const H = 220, M = { t: 10, r: 8, b: 26, l: 56 };
+function barChart(host, items, { fmt, aria, selected, onPick, H = 220, mini = false }) {
+  const M = { t: 10, r: 8, b: 26, l: mini ? 44 : 56 };
   const { svg, W } = frame(host, H); svg.setAttribute("aria-label", aria);
   const vals = items.map(d => d.value).filter(v => v != null);
-  const ticks = niceTicks(Math.min(0, ...vals), Math.max(0, ...vals));
+  const ticks = niceTicks(Math.min(0, ...vals), Math.max(0, ...vals), mini ? 2 : 4);
   const y0 = ticks[0], y1 = ticks[ticks.length - 1];
   const iw = W - M.l - M.r, ih = H - M.t - M.b;
   const y = v => M.t + ih - (v - y0) / (y1 - y0) * ih;
@@ -371,14 +389,27 @@ function barChart(host, items, { fmt, aria, selected, onPick }) {
       const p = d.value > 0
         ? `M${x},${bot} V${top + r} Q${x},${top} ${x + r},${top} H${x + bw - r} Q${x + bw},${top} ${x + bw},${top + r} V${bot} Z`
         : `M${x},${top} V${bot - r} Q${x},${bot} ${x + r},${bot} H${x + bw - r} Q${x + bw},${bot} ${x + bw},${bot - r} V${top} Z`;
-      const fill = d.unc ? (d.value > 0 ? "var(--pos-bg)" : "var(--neg-bg)") : d.value > 0 ? "var(--pos)" : "var(--neg)";
+      const fill = d.flat ? (d.cost ? "var(--k2)" : "var(--k1)") : d.unc ? (d.value > 0 ? "var(--pos-bg)" : "var(--neg-bg)") : d.value > 0 ? "var(--pos)" : "var(--neg)";
       el("path", d.unc ? { d: p, fill, stroke: "var(--warn)", "stroke-width": 2, opacity: dim ? 0.3 : 1 } : { d: p, fill, opacity: dim ? 0.3 : 1 }, svg);
     }
     const hit = el("rect", { x: M.l + band * i, y: M.t, width: band, height: ih, fill: "transparent", style: "cursor:pointer" }, svg);
-    hit.addEventListener("mousemove", ev => showTip(d.tip, ev, host));
-    hit.addEventListener("mouseleave", hideTip);
-    hit.addEventListener("click", () => { hideTip(); onPick && onPick(d.key); });
+    hit.addEventListener("pointermove", ev => { if (!isTouch(ev)) showTip(d.tip, ev, host); });
+    hit.addEventListener("pointerleave", ev => { if (!isTouch(ev)) hideTip(); });
+    hit.addEventListener("pointerup", ev => {
+      if (isTouch(ev) && tipKey !== aria + d.key) { showTip(d.tip + `<div class="tiphint">Tap again to filter to this ${S.gran}</div>`, ev, host); tipKey = aria + d.key; return; }
+      hideTip(); onPick && onPick(d.key);
+    });
   });
+  if (mini) readout(host, items.slice(-1).concat([]), v => fmt(v, false), true); else readout(host, items, v => fmt(v, false));
+}
+
+function readout(host, items, fmt, latestOnly) {
+  const v = items.filter(d => d.value != null);
+  if (!v.length) return;
+  if (latestOnly) { const d = v[v.length - 1]; host.insertAdjacentHTML("beforeend", `<div class="readout"><span>Latest <b>${esc(label(d.key, S.gran))}</b> ${fmt(d.value)}</span></div>`); return; }
+  const last = v[v.length - 1], best = v.reduce((a, b) => b.value > a.value ? b : a), worst = v.reduce((a, b) => b.value < a.value ? b : a);
+  const span = (k, d) => `<span>${k} <b>${esc(label(d.key, S.gran))}</b> ${fmt(d.value)}</span>`;
+  host.insertAdjacentHTML("beforeend", `<div class="readout">${span("Latest", last)}${span("Best", best)}${span("Worst", worst)}</div>`);
 }
 
 function lineChart(host, items, { fmt, aria }) {
@@ -402,15 +433,18 @@ function lineChart(host, items, { fmt, aria }) {
   const cross = el("line", { y1: M.t, y2: M.t + ih, stroke: "var(--zero)", "stroke-width": 1, visibility: "hidden" }, svg);
   const dot = el("circle", { r: 4.5, fill: "var(--line)", stroke: "var(--surface-1)", "stroke-width": 2, visibility: "hidden" }, svg);
   const hit = el("rect", { x: M.l, y: M.t, width: iw, height: ih, fill: "transparent" }, svg);
-  hit.addEventListener("mousemove", ev => {
+  const at = ev => {
     const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * (W / r.width);
     const i = Math.max(0, Math.min(items.length - 1, Math.round((px - M.l) / (iw / Math.max(1, items.length - 1)))));
     const d = items[i];
     cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
     dot.setAttribute("cx", x(i)); dot.setAttribute("cy", y(d.value)); dot.setAttribute("visibility", "visible");
-    showTip(d.tip, ev, host);
-  });
-  hit.addEventListener("mouseleave", () => { cross.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); hideTip(); });
+    showTip(d.tip, ev, host); if (isTouch(ev)) tipKey = aria;
+  };
+  hit.addEventListener("pointermove", at); hit.addEventListener("pointerdown", at);
+  hit.addEventListener("pointerleave", ev => { if (isTouch(ev)) return; cross.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); hideTip(); });
+  // always-visible end value
+  el("text", { x: x(items.length - 1) - 6, y: y(last.value) - 10, "text-anchor": "end", style: "fill:var(--text-primary);font-weight:600" }, svg).textContent = fmt(last.value);
 }
 
 // cumulative ROI per book: kept books bold (kept traders only), testing books faint
@@ -452,9 +486,15 @@ function bookLines(host, keyHost) {
     const pth = el("path", { d: path(l.vals), fill: "none", stroke: isSel ? "var(--warn)" : "var(--faint)", "stroke-width": isSel ? 2.5 : 1.25, "stroke-linejoin": "round" }, svg);
     const hit = el("path", { d: path(l.vals), fill: "none", stroke: "transparent", "stroke-width": 10, style: "cursor:pointer" }, svg);
     const li = lastIdx(l.vals);
-    hit.addEventListener("mousemove", ev => { pth.setAttribute("stroke", "var(--text-secondary)"); pth.setAttribute("stroke-width", 2); showTip(`<b>${esc(l.b)}</b> <span class="muted">testing</span>` + trow("ROI to date", pct(l.vals[li])) + trow("Closed bets", l.n), ev, host); });
-    hit.addEventListener("mouseleave", () => { pth.setAttribute("stroke", isSel ? "var(--warn)" : "var(--faint)"); pth.setAttribute("stroke-width", isSel ? 2.5 : 1.25); hideTip(); });
-    hit.addEventListener("click", () => { S.book = l.b; if (S.mode === "live") S.mode = "all"; buildSelect(); render(); });
+    const tipHtml = `<b>${esc(l.b)}</b> <span class="muted">testing</span>` + trow("ROI to date", pct(l.vals[li])) + trow("Closed bets", l.n);
+    const unhl = () => { pth.setAttribute("stroke", isSel ? "var(--warn)" : "var(--faint)"); pth.setAttribute("stroke-width", isSel ? 2.5 : 1.25); };
+    hit.addEventListener("pointermove", ev => { if (isTouch(ev)) return; ev.stopPropagation(); pth.setAttribute("stroke", "var(--text-secondary)"); pth.setAttribute("stroke-width", 2); showTip(tipHtml, ev, host); });
+    hit.addEventListener("pointerleave", ev => { if (!isTouch(ev)) { unhl(); hideTip(); } });
+    hit.addEventListener("pointerup", ev => {
+      ev.stopPropagation();
+      if (isTouch(ev) && tipKey !== "line" + l.b) { pth.setAttribute("stroke", "var(--text-secondary)"); pth.setAttribute("stroke-width", 2); showTip(tipHtml + `<div class="tiphint">Tap again to focus this book</div>`, ev, host); tipKey = "line" + l.b; return; }
+      S.book = l.b; if (S.mode === "live") S.mode = "all"; buildSelect(); render();
+    });
   }
   // bold kept lines with end labels
   const kept = lines.filter(l => l.live);
@@ -477,17 +517,20 @@ function bookLines(host, keyHost) {
   // crosshair over kept lines
   const cross = el("line", { y1: M.t, y2: M.t + ih, stroke: "var(--zero)", visibility: "hidden" }, svg);
   const hit = el("rect", { x: M.l, y: M.t, width: iw, height: ih, fill: "transparent", style: "pointer-events:none" }, svg);
-  svg.addEventListener("mousemove", ev => {
+  const crossAt = ev => {
     if (ev.target.tagName === "path" && ev.target.getAttribute("stroke") === "transparent") return;
     const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * (W / r.width);
     if (px < M.l || px > M.l + iw) { cross.setAttribute("visibility", "hidden"); hideTip(); return; }
     const i = Math.max(0, Math.min(keys.length - 1, Math.round((px - M.l) / (iw / Math.max(1, keys.length - 1)))));
     cross.setAttribute("x1", x(i)); cross.setAttribute("x2", x(i)); cross.setAttribute("visibility", "visible");
     showTip(`<b>${esc(label(keys[i], S.gran, true))}</b>` + kept.map(l => trow(`<i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${KCOL[live.indexOf(l.b) % 3]};margin-right:5px"></i>${esc(l.b)}`, pct(l.vals[i]))).join(""), ev, host);
-  });
-  svg.addEventListener("mouseleave", () => { cross.setAttribute("visibility", "hidden"); hideTip(); });
-  keyHost.innerHTML = live.map((b, i) => `<span><i class="sw" style="background:${KCOL[i % 3]}"></i>${esc(b)} (kept)</span>`).join("")
-    + `<span><i class="sw" style="background:var(--faint);height:3px"></i>testing books (hover for name, click to focus)</span>`;
+    if (isTouch(ev)) tipKey = "cross";
+  };
+  svg.addEventListener("pointermove", crossAt); svg.addEventListener("pointerdown", crossAt);
+  svg.addEventListener("pointerleave", ev => { if (!isTouch(ev)) { cross.setAttribute("visibility", "hidden"); hideTip(); } });
+  const endVal = b => { const l = kept.find(k => k.b === b); return l ? " " + pct(l.vals[lastIdx(l.vals)]) : " (under 10 bets)"; };
+  keyHost.innerHTML = live.map((b, i) => `<span><i class="sw" style="background:${KCOL[i % 3]}"></i>${esc(b)}<b>${endVal(b)}</b></span>`).join("")
+    + `<span><i class="sw" style="background:var(--faint);height:3px"></i>testing books (hover or tap for name; click or tap twice to focus)</span>`;
 }
 
 // open bets
@@ -587,6 +630,22 @@ function render() {
   $("tiles").innerHTML = tiles.map(([k, v, s, c]) => `<div class="tile ${c || ""}"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${esc(s)}</div></div>`).join("");
 
   const unit = { day: "day", week: "week", month: "month" }[S.gran];
+  // one small chart per headline metric, by period
+  const pick0 = k => { S.period = S.period === k ? null : k; render(); };
+  const csm = clvSeries(S.mode === "all" && S.book === "__all" ? null : bookTraders(S.book));
+  const MINI = [
+    ["Realized P&L", ser.map(s => ({ key: s.key, value: s.closes ? s.pnl : null })), (v, a) => smoney(v)],
+    ["ROI on closed bets", ser.map(s => ({ key: s.key, value: s.basis ? s.pnl / s.basis : null, unc: roiState(s) === "unsure" })), (v, a) => a ? (v * 100).toFixed(0) + "%" : pct(v)],
+    ["Win rate", ser.map(s => ({ key: s.key, value: s.closes ? s.wins / s.closes : null, flat: true })), (v, a) => upct(v)],
+    ["Copies", ser.map(s => ({ key: s.key, value: s.buys || null, flat: true })), (v, a) => Math.round(v).toLocaleString()],
+    ["Fees paid", ser.map(s => ({ key: s.key, value: s.fees || null, flat: true, cost: true })), (v, a) => money(v, a ? 0 : 2)],
+    ["Avg CLV", csm.map(s => ({ key: s.key, value: s.avg })), (v, a) => a ? v.toFixed(1) + "¢" : cents(v)],
+  ];
+  if (tot.limR) MINI.push(["Limit fill rate", ser.map(s => ({ key: s.key, value: s.limR ? s.limF / s.limR : null, flat: true })), (v, a) => upct(v)]);
+  $("minis").innerHTML = MINI.map((m, i) => `<div class="mini"><h3>${m[0]} by ${unit}</h3><div class="chart" id="mini${i}"></div></div>`).join("");
+  MINI.forEach(([name, items, fmt], i) => barChart($("mini" + i), items.map(d => ({ ...d,
+      tip: `<b>${esc(label(d.key, S.gran, true))}</b>` + trow(name, d.value == null ? "–" : fmt(d.value, false)) })),
+    { fmt, aria: name + " per period", selected: S.period, onPick: pick0, H: 120, mini: true }));
   $("cumTitle").textContent = `Cumulative realized P&L · ${bookName}`;
   $("pnlTitle").textContent = `Realized P&L by ${unit} · ${bookName}`;
   $("roiTitle").textContent = `ROI on closed bets by ${unit} · ${bookName}`;
