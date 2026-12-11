@@ -31,8 +31,8 @@ def main():
     now = dt.datetime.now(dt.timezone.utc)
     since = (now - dt.timedelta(days=1)).strftime("%Y-%m-%d %H:%M")
     pf = json.load(open(PORTFOLIO))
-    fills = list(csv.DictReader(open(FILLS))) if os.path.exists(FILLS) else []
-    recent = [f for f in fills if f["time_utc"] >= since]
+    from . import fills as F
+    recent = [f for f in F.rows(since_day=since[:10]) if f["time_utc"] >= since]
 
     L = [f"# Polytrader sandbox: {now.strftime('%a %b %d, %Y')}", "",
          f"Paper money only. Sandbox started {pf.get('created_utc', '?')} UTC; last cycle {pf.get('last_run_utc', '?')} UTC.", ""]

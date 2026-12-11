@@ -426,11 +426,10 @@ def score(entries, mk, as_of, lookback=LOOKBACK_DAYS, replay=True, log=print, re
 def live_results(book):
     """Per-trader settled ROI in a sandbox book, from state/fills.csv."""
     import csv
-    path = os.path.join(C.STATE, "fills.csv")
+    from . import fills as F
     res = {}
-    if not os.path.exists(path): return res
-    with open(path) as f:
-        for r in csv.DictReader(f):
+    if True:
+        for r in F.rows():
             if r["book"] != book: continue
             x = res.setdefault(r["trader"], {"cost": 0.0, "pnl": 0.0, "settled": 0})
             if r["action"] == "BUY": x["cost"] += float(r["usdc"] or 0)

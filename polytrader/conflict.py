@@ -38,11 +38,9 @@ def _load_scores():
         return _scores
     books = C.CONFLICT_RULE.get("score_books", {})
     _scores = defaultdict(lambda: [0.0, 0.0, 0])
-    path = os.path.join(C.STATE, "fills.csv")
-    if not os.path.exists(path):
-        return _scores
-    with open(path, newline="") as fh:
-        for f in csv.DictReader(fh):
+    from . import fills as F
+    if True:
+        for f in F.rows():
             if f["action"] not in ("SELL", "SETTLE") or books.get(f["trader"]) != f["book"]:
                 continue
             try:

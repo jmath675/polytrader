@@ -166,8 +166,9 @@ def build():
     live_b, live_t = set(getattr(C, "LIVE_BOOKS", {})), set(getattr(C, "LIVE_TRADERS", ()))
     cur_keys = set()
     cur = {"buys": 0, "skips": 0, "closes": 0, "pnl": 0.0, "basis": 0.0, "wins": 0, "pp": 0.0, "bb": 0.0, "pb": 0.0}
-    with open(os.path.join(C.STATE, "fills.csv"), newline="") as fh:
-        for f in csv.DictReader(fh):
+    from . import fills as F
+    if True:
+        for f in F.rows():
             ts = f["time_utc"]
             if not ts:
                 continue

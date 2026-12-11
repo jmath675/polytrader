@@ -164,7 +164,7 @@ def _save(rows):
 
 
 def _fill(r, action, pnl="", when=None):
-    """Mirror a pick into state/fills.csv as book "experts" so it shows with the trader books (Dec 11, user)."""
+    """Mirror a pick into the fills log (state/fills/) as book "experts" so it shows with the trader books (Dec 11, user)."""
     from .run import log_fill
     e = float(r["entry"] or 0)
     per = e + C.US_TAKER_FEE * e * (1 - e)

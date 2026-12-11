@@ -43,7 +43,7 @@ All books copy only bets whose market is also listed on Polymarket US and pay th
 
 ## Files
 - `state/portfolio.json`: cash, open positions and realized P&L per book.
-- `state/fills.csv`: every paper BUY / SELL / SETTLE / SKIP, with prices, fees and the US match.
+- `state/fills/YYYY-MM-DD.csv`: every paper BUY / SELL / SETTLE / SKIP, with prices, fees and the US match, one file per UTC day (older rows in `state/fills_archive/`). Read them all with `polytrader.fills.rows()`.
 - `state/watchlist.json`: the current traders and their stats.
 - `reports/`: the daily digests.
 

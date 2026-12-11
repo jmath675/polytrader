@@ -52,12 +52,8 @@ def save(path, obj):
 
 
 def log_fill(row):
-    new = not os.path.exists(FILLS)
-    with open(FILLS, "a", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=FILL_FIELDS, extrasaction="ignore")
-        if new:
-            w.writeheader()
-        w.writerow(row)
+    from . import fills
+    fills.write(row, FILL_FIELDS)
 
 
 # ---- market metadata cache ---------------------------------------------------

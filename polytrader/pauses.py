@@ -30,10 +30,10 @@ def _closes():
     if _seq is not None:
         return _seq
     _seq = defaultdict(list)
-    path = os.path.join(C.STATE, "fills.csv")
-    if os.path.exists(path):
-        with open(path, newline="") as fh:
-            for f in csv.DictReader(fh):
+    from . import fills as F
+    if True:
+        if True:
+            for f in F.rows():
                 if f["action"] not in ("SELL", "SETTLE") or f["book"] not in C.LIVE_BOOKS:
                     continue
                 try:
