@@ -200,25 +200,6 @@
    "cash": 10013.927808674947,
    "fees": 0.0,
    "pending": {
-    "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f:52143038636466783055318110358602662616754487221881020721165109124899322858037": {
-     "bid": 0.5268376543,
-     "book": "clv_tryout_limit",
-     "budget": 10.0,
-     "category": "Sports",
-     "condition_id": "0x322b5f26b3de59b0d5c00cb31cd78380dca46b1911d7ab7b32faed19cbf003ff",
-     "event_slug": "cbb-niowa-ucirv-2026-12-11",
-     "market_slug": "cbb-niowa-ucirv-2026-12-11-total-146pt5",
-     "outcome": "Over",
-     "posted_ts": 1797027477,
-     "time_utc": "2026-12-11 22:17",
-     "title": "Northern Iowa Panthers vs. UC Irvine Anteaters: O/U 146.5",
-     "token_id": "52143038636466783055318110358602662616754487221881020721165109124899322858037",
-     "trade_ts": 1797027433,
-     "trader": "betabot",
-     "trader_price": 0.5268376543,
-     "tx": "0x7582c2eefb9b939a1acd099b807135f45c50ddbb1f7d0f674b5ff06a126d00db",
-     "wallet": "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f"
-    },
     "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f:59446775796332652101681095865724005811227083802268229668922331360501010597643": {
      "bid": 0.5378381297,
      "book": "clv_tryout_limit",
@@ -239,7 +220,24 @@
      "wallet": "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f"
     }
    },
-   "positions": {},
+   "positions": {
+    "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f:52143038636466783055318110358602662616754487221881020721165109124899322858037": {
+     "category": "Sports",
+     "condition_id": "0x322b5f26b3de59b0d5c00cb31cd78380dca46b1911d7ab7b32faed19cbf003ff",
+     "cost": 10.0,
+     "event_slug": "cbb-niowa-ucirv-2026-12-11",
+     "fee": 0.0,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-11 22:21",
+     "outcome": "Over",
+     "shares": 18.981179341265623,
+     "title": "Northern Iowa Panthers vs. UC Irvine Anteaters: O/U 146.5",
+     "token_id": "52143038636466783055318110358602662616754487221881020721165109124899322858037",
+     "trader": "betabot",
+     "trader_price": 0.5268376543,
+     "wallet": "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f"
+    }
+   },
    "realized_pnl": 33.92780867494757,
    "start_cash": 10000.0
   },
@@ -10836,8 +10834,8 @@
    "start_cash": 10000.0
   },
   "millionaires_rules": {
-   "cash": 8345.633246964348,
-   "fees": 281.22369913868255,
+   "cash": 8347.668250010644,
+   "fees": 281.2986059185154,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1002783170544826471978520290579835181082033333953535711718574330572410191873": {
@@ -10923,13 +10921,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:103851823277388502711867980005858371699774450938636645996520882548740858255952": {
      "category": "Sports",
      "condition_id": "0xbab9d571b55436c0c72933c32678abe7514d75a2a1a6a49b1b56826ff78ac850",
-     "cost": 2.5478266599310326,
+     "cost": 0.4392804586087988,
      "event_slug": "nfl-nyg-sea-2026-12-13",
-     "fee": 0.08853697643260339,
+     "fee": 0.015264995936655758,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-11 18:07",
      "outcome": "Giants",
-     "shares": 5.095653319862066,
+     "shares": 0.8785609172175981,
      "title": "Spread: Seahawks (-9.5)",
      "token_id": "103851823277388502711867980005858371699774450938636645996520882548740858255952",
      "trader": "VeryLucky888",
@@ -11771,13 +11769,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:49573385548044212012381034278966857682434793916835019402235451178445773585617": {
      "category": "Sports",
      "condition_id": "0x7c9867567261ab48fd261d3536008328d88350945b920a614bc1d13eac3e8104",
-     "cost": 4.803346894199202,
+     "cost": 4.756910042110193,
      "event_slug": "nfl-lac-lv-2026-12-13",
-     "fee": 0.17359295675635922,
+     "fee": 0.17191472892186244,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-08 14:26",
      "outcome": "Raiders",
-     "shares": 10.006972696248335,
+     "shares": 9.910229254396233,
      "title": "Spread: Raiders (-3.5)",
      "token_id": "49573385548044212012381034278966857682434793916835019402235451178445773585617",
      "trader": "VeryLucky888",
@@ -12713,7 +12711,7 @@
      "wallet": "0xe16d3f2a5807999b358affd9445c3a09e45e5e30"
     }
    },
-   "realized_pnl": -631.5990687892732,
+   "realized_pnl": -631.7939990047186,
    "start_cash": 10000.0
   },
   "millionaires_usgate": {
@@ -16761,7 +16759,7 @@
   "edge_sized_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797027538,
   "edge_sized_usgate:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796700494,
   "edge_sized_usgate:0x56280cd4cf8f902b3971338ddb04038e9dbfabbc": 1796964181,
-  "edge_sized_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027565,
+  "edge_sized_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027657,
   "edge_sized_usgate:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797027433,
   "edge_sized_usgate:0x970998da056e60c707d9b1fc55cfdf3d68c252ab": 1797024718,
   "edge_sized_usgate:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796678228,
@@ -16772,7 +16770,7 @@
   "edge_sized_usgate:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797020046,
   "edge_sized_usgate:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796703125,
   "edge_sized_usgate:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797019909,
-  "edge_sized_usgate:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1797026566,
+  "edge_sized_usgate:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1797027655,
   "edge_sized_usgate:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1797027544,
   "edge_sized_usgate:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1797019911,
   "edge_sized_usgate:0xeecca68c6ba447d104fe8945aa143344dd858392": 1796951655,
@@ -16785,7 +16783,7 @@
   "millionaires:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027565,
+  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027657,
   "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
@@ -16801,7 +16799,7 @@
   "millionaires:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_limit:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027565,
+  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027657,
   "millionaires_limit:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_limit:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_limit:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -16812,28 +16810,28 @@
   "millionaires_limit:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797019909,
   "millionaires_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_mid:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796601189,
-  "millionaires_mid:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027565,
+  "millionaires_mid:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027657,
   "millionaires_mid:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796601189,
   "millionaires_mid:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796601189,
   "millionaires_mid:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797026382,
   "millionaires_mid:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797020046,
   "millionaires_mid:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797019909,
   "millionaires_rules:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796678228,
-  "millionaires_rules:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027565,
+  "millionaires_rules:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027657,
   "millionaires_rules:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796678228,
   "millionaires_rules:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796678228,
   "millionaires_rules:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797026382,
   "millionaires_rules:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797020046,
   "millionaires_rules:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797019909,
   "millionaires_usgate1c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
-  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027565,
+  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027657,
   "millionaires_usgate1c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate1c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate1c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797026382,
   "millionaires_usgate1c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797020046,
   "millionaires_usgate1c:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797019909,
   "millionaires_usgate2c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
-  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027565,
+  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027657,
   "millionaires_usgate2c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate2c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate2c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797026382,
@@ -16841,7 +16839,7 @@
   "millionaires_usgate2c:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797019909,
   "millionaires_usgate:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires_usgate:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027565,
+  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027657,
   "millionaires_usgate:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_usgate:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_usgate:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -16949,7 +16947,7 @@
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796638724,
   "takentrades:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797027538,
   "takentrades:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1797026284,
-  "takentrades:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027565,
+  "takentrades:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027657,
   "takentrades:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797022066,
   "takentrades:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797026382,
   "tryout:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
@@ -16980,7 +16978,7 @@
   "tryout:0xc8b9a30184244d427169cf62485dde6041b2b836": 1796283462,
   "tryout:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797020046,
   "tryout:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796338702,
-  "tryout:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1797026566,
+  "tryout:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1797027655,
   "tryout:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1797027544,
   "tryout:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1797019911,
   "tryout:0xf1f9a438f2697381b4ac8eb283d6f4dd772d1245": 1796256102,
@@ -17014,7 +17012,7 @@
   "tryout_limit:0xc8b9a30184244d427169cf62485dde6041b2b836": 1796288379,
   "tryout_limit:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797020046,
   "tryout_limit:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796338702,
-  "tryout_limit:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1797026566,
+  "tryout_limit:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1797027655,
   "tryout_limit:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1797027544,
   "tryout_limit:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1797019911,
   "tryout_limit:0xf1f9a438f2697381b4ac8eb283d6f4dd772d1245": 1796288379,
@@ -17027,7 +17025,7 @@
   "tryout_rules:0xa974826f82380f9bb3d5b9c722c50f82fb1aef79": 1797026358,
   "tryout_rules:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797022066,
   "tryout_rules:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797020046,
-  "tryout_rules:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1797026566,
+  "tryout_rules:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1797027655,
   "tryout_rules:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1797027544,
   "tryout_rules:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1797019911,
   "tryout_usgate:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796288379,
@@ -17058,14 +17056,14 @@
   "tryout_usgate:0xc8b9a30184244d427169cf62485dde6041b2b836": 1796288379,
   "tryout_usgate:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797020046,
   "tryout_usgate:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796338702,
-  "tryout_usgate:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1797026566,
+  "tryout_usgate:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1797027655,
   "tryout_usgate:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1797027544,
   "tryout_usgate:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1797019911,
   "tryout_usgate:0xf1f9a438f2697381b4ac8eb283d6f4dd772d1245": 1796288379,
   "tryout_usgate:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
   "tryout_usgate:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796288379
  },
- "last_run_utc": "2026-12-11 22:20",
+ "last_run_utc": "2026-12-11 22:21",
  "taker_wait": {
   "clv_strong|0xb2d77ab35d6d57a74a44484414af9cdab9f96188f2a1ed263de9e25880762fa8|16135388693478883148518942212649965375211261269724759605274443848689460705087": {
    "book": "clv_strong",
@@ -17289,34 +17287,6 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
-  "hrh_usgate|0x5de55fd08e9d8abf756e54e107ba21b91b96a583abc6dd59e03a1e66ea1a36a2|733478228137052511270505318942343975747056339627927487568882458966326509569": {
-   "book": "hrh_usgate",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x019f224b8d50b3c5a7cfc3408740f4024f000000000000000000000000000000",
-    "event_slug": "nba-sas-bos-2026-12-11",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Under",
-    "outcome_index": 1,
-    "price": 0.47,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 17.0,
-    "slug": "nba-sas-bos-2026-12-11-total-212pt5",
-    "timestamp": 1797027076,
-    "title": "Spurs vs. Celtics: O/U 212.5",
-    "token_id": "733478228137052511270505318942343975747056339627927487568882458966326509569",
-    "transaction_hash": "0x5de55fd08e9d8abf756e54e107ba21b91b96a583abc6dd59e03a1e66ea1a36a2",
-    "type": "TRADE",
-    "usdc_size": 7.99
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
   "hrh_usgate|0x7582c2eefb9b939a1acd099b807135f45c50ddbb1f7d0f674b5ff06a126d00db|38888866198354539258136368481053755928563251293167811327644422803749352013463": {
    "book": "hrh_usgate",
    "tr": {
@@ -17377,26 +17347,6 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
-  "hrh_usgate|0xa49df7567814825d12a06b6ad03dd6ff0e2ec991252775b015f943586aa22b21|97485010871207455718642154917388250992825415196715770870652227430576321034919": {
-   "book": "hrh_usgate",
-   "tr": {
-    "condition_id": "0xe13767d5b96b20605ae31cf23a5c243936bdb1a9e16c932e68fe71e1f8df4c81",
-    "event_slug": "cbb-niowa-ucirv-2026-12-11",
-    "outcome": "Over",
-    "price": 0.44,
-    "seen_ts": 1797027436.6176028,
-    "side": "BUY",
-    "size": 24.69,
-    "slug": "cbb-niowa-ucirv-2026-12-11-total-148pt5",
-    "timestamp": 1797027436,
-    "title": "Northern Iowa Panthers vs. UC Irvine Anteaters: O/U 148.5",
-    "token_id": "97485010871207455718642154917388250992825415196715770870652227430576321034919",
-    "transaction_hash": "0xa49df7567814825d12a06b6ad03dd6ff0e2ec991252775b015f943586aa22b21",
-    "type": "TRADE"
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
   "hrh_usgate|0xc7f8c45af969d42f108dba44b70dce50495416e2bfa33713f7f54b6743ab0c57|87452752022624641092290495458721421587822025805054684816093585897271892259688": {
    "book": "hrh_usgate",
    "tr": {
@@ -17412,26 +17362,6 @@
     "title": "Rams vs. 49ers: O/U 46.5",
     "token_id": "87452752022624641092290495458721421587822025805054684816093585897271892259688",
     "transaction_hash": "0xc7f8c45af969d42f108dba44b70dce50495416e2bfa33713f7f54b6743ab0c57",
-    "type": "TRADE"
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "hrh_usgate|0xea0f2a679581a284e8b2ba162033a677d9831a4c88a3c3f71013a1bddc844560|79943690120838289482571107451065362676965320037557125902854553459816342621379": {
-   "book": "hrh_usgate",
-   "tr": {
-    "condition_id": "0xd80a279d128b48aac4e13c3576760f72336a628482945b1d5d91346d7ac7b65f",
-    "event_slug": "cbb-army-colmb-2026-12-11",
-    "outcome": "Over",
-    "price": 0.51,
-    "seen_ts": 1797027358.0755937,
-    "side": "BUY",
-    "size": 14.9,
-    "slug": "cbb-army-colmb-2026-12-11-total-138pt5",
-    "timestamp": 1797027357,
-    "title": "Army Black Knights vs. Columbia Lions: O/U 138.5",
-    "token_id": "79943690120838289482571107451065362676965320037557125902854553459816342621379",
-    "transaction_hash": "0xea0f2a679581a284e8b2ba162033a677d9831a4c88a3c3f71013a1bddc844560",
     "type": "TRADE"
    },
    "trader": "HomeRunHazard",
@@ -17485,30 +17415,30 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "millionaires_usgate|0x13fb39777c9dd1013658bf4e68b9d94139dea526078d6cbec4b4a79b3e22e3bd|1146263377325902295871553109808101753010463746461561174278788672177894850817": {
+  "millionaires_usgate|0x1d87b18b8a22d4e1f3561922e90c7920287a58dd52ce215a6d6c14a738160a87|857265494811258847917259684244518814399541514733173272122207094961170546689": {
    "book": "millionaires_usgate",
    "tr": {
     "bio": "",
-    "condition_id": "0x0288c317b1e1ac0f45e96cf707b11e1bd1000300000000000000000000000100",
-    "event_slug": "epl-mac-che-2026-12-12",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/Repetitive-markets/premier+league.jpg",
+    "condition_id": "0x01e531f076152582ea3ecb67d2fb6c91d4000000000000000000000000000000",
+    "event_slug": "bknbb-sc-bau-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
     "name": "VeryLucky888",
-    "outcome": "No",
+    "outcome": "Bauru Basket SP",
     "outcome_index": 1,
-    "price": 0.7800000026,
+    "price": 0.440000023,
     "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
     "profile_image_optimized": "",
     "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
     "pseudonym": "Scornful-West",
     "side": "BUY",
-    "size": 22.727273,
-    "slug": "epl-mac-che-2026-12-12-draw",
-    "timestamp": 1797027012,
-    "title": "Will Manchester City FC vs. Chelsea FC end in a draw?",
-    "token_id": "1146263377325902295871553109808101753010463746461561174278788672177894850817",
-    "transaction_hash": "0x13fb39777c9dd1013658bf4e68b9d94139dea526078d6cbec4b4a79b3e22e3bd",
+    "size": 3.482143,
+    "slug": "bknbb-sc-bau-2026-12-11-spread-home-3pt5",
+    "timestamp": 1797027615,
+    "title": "Spread: SC Corinthians Paulista (-3.5)",
+    "token_id": "857265494811258847917259684244518814399541514733173272122207094961170546689",
+    "transaction_hash": "0x1d87b18b8a22d4e1f3561922e90c7920287a58dd52ce215a6d6c14a738160a87",
     "type": "TRADE",
-    "usdc_size": 17.727273
+    "usdc_size": 1.532143
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -17625,7 +17555,7 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "millionaires_usgate|0x24946af197642ba106c65203dbc7c06c53f577795043920013ad520c9e23ae58|857265494811258847917259684244518814399541514733173272122207094961170546689": {
+  "millionaires_usgate|0x228941f8fbd2dd232d1bd0ab3d607fa49584df784110fb002a2c65dd64e320db|857265494811258847917259684244518814399541514733173272122207094961170546689": {
    "book": "millionaires_usgate",
    "tr": {
     "bio": "",
@@ -17635,20 +17565,48 @@
     "name": "VeryLucky888",
     "outcome": "Bauru Basket SP",
     "outcome_index": 1,
-    "price": 0.44,
+    "price": 0.440000023,
     "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
     "profile_image_optimized": "",
     "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
     "pseudonym": "Scornful-West",
     "side": "BUY",
-    "size": 7.0,
+    "size": 3.482143,
     "slug": "bknbb-sc-bau-2026-12-11-spread-home-3pt5",
-    "timestamp": 1797027517,
+    "timestamp": 1797027615,
     "title": "Spread: SC Corinthians Paulista (-3.5)",
     "token_id": "857265494811258847917259684244518814399541514733173272122207094961170546689",
-    "transaction_hash": "0x24946af197642ba106c65203dbc7c06c53f577795043920013ad520c9e23ae58",
+    "transaction_hash": "0x228941f8fbd2dd232d1bd0ab3d607fa49584df784110fb002a2c65dd64e320db",
     "type": "TRADE",
-    "usdc_size": 3.16624
+    "usdc_size": 1.532143
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "millionaires_usgate|0x22c2f533e8669dd1d086fc4f85e69143d2257abf68ed8203ddead5cbcd5373e0|857265494811258847917259684244518814399541514733173272122207094961170546689": {
+   "book": "millionaires_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01e531f076152582ea3ecb67d2fb6c91d4000000000000000000000000000000",
+    "event_slug": "bknbb-sc-bau-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "Bauru Basket SP",
+    "outcome_index": 1,
+    "price": 0.440000023,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 3.482143,
+    "slug": "bknbb-sc-bau-2026-12-11-spread-home-3pt5",
+    "timestamp": 1797027615,
+    "title": "Spread: SC Corinthians Paulista (-3.5)",
+    "token_id": "857265494811258847917259684244518814399541514733173272122207094961170546689",
+    "transaction_hash": "0x22c2f533e8669dd1d086fc4f85e69143d2257abf68ed8203ddead5cbcd5373e0",
+    "type": "TRADE",
+    "usdc_size": 1.532143
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -17697,6 +17655,34 @@
     "transaction_hash": "0x25f1ea655d145dcfc926453524288da4ed4d65147a32931df2f59229cd998d60",
     "type": "TRADE",
     "usdc_size": 57.855556
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "millionaires_usgate|0x49f967d77e9cd1475bc90a515a1dd4bfe397986e3ed275f7bed20e8b361d660e|857265494811258847917259684244518814399541514733173272122207094961170546689": {
+   "book": "millionaires_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01e531f076152582ea3ecb67d2fb6c91d4000000000000000000000000000000",
+    "event_slug": "bknbb-sc-bau-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "Bauru Basket SP",
+    "outcome_index": 1,
+    "price": 0.440000023,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 3.482143,
+    "slug": "bknbb-sc-bau-2026-12-11-spread-home-3pt5",
+    "timestamp": 1797027615,
+    "title": "Spread: SC Corinthians Paulista (-3.5)",
+    "token_id": "857265494811258847917259684244518814399541514733173272122207094961170546689",
+    "transaction_hash": "0x49f967d77e9cd1475bc90a515a1dd4bfe397986e3ed275f7bed20e8b361d660e",
+    "type": "TRADE",
+    "usdc_size": 1.532143
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -17757,6 +17743,34 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "millionaires_usgate|0x78d4523ba47f1eb5121d2b68b3af837c6271878efbce05f79ce6aa3c1eaf1b12|857265494811258847917259684244518814399541514733173272122207094961170546689": {
+   "book": "millionaires_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01e531f076152582ea3ecb67d2fb6c91d4000000000000000000000000000000",
+    "event_slug": "bknbb-sc-bau-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "Bauru Basket SP",
+    "outcome_index": 1,
+    "price": 0.440000084,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 0.952143,
+    "slug": "bknbb-sc-bau-2026-12-11-spread-home-3pt5",
+    "timestamp": 1797027615,
+    "title": "Spread: SC Corinthians Paulista (-3.5)",
+    "token_id": "857265494811258847917259684244518814399541514733173272122207094961170546689",
+    "transaction_hash": "0x78d4523ba47f1eb5121d2b68b3af837c6271878efbce05f79ce6aa3c1eaf1b12",
+    "type": "TRADE",
+    "usdc_size": 0.418943
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "millionaires_usgate|0x7dd644bcaac49eab06d143da2209d722b9f29966ba2c7faf1d23d0a80bd070bd|673721386710265274543638013817713304812652758651352957077752481382278365185": {
    "book": "millionaires_usgate",
    "tr": {
@@ -17781,6 +17795,34 @@
     "transaction_hash": "0x7dd644bcaac49eab06d143da2209d722b9f29966ba2c7faf1d23d0a80bd070bd",
     "type": "TRADE",
     "usdc_size": 76.0
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "millionaires_usgate|0x80751e9a6e20bd6ceb7c1e2c58a03e5378c6864d47f9d93e5306b19469b394e2|857265494811258847917259684244518814399541514733173272122207094961170546689": {
+   "book": "millionaires_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01e531f076152582ea3ecb67d2fb6c91d4000000000000000000000000000000",
+    "event_slug": "bknbb-sc-bau-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "Bauru Basket SP",
+    "outcome_index": 1,
+    "price": 0.440000023,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 3.482143,
+    "slug": "bknbb-sc-bau-2026-12-11-spread-home-3pt5",
+    "timestamp": 1797027615,
+    "title": "Spread: SC Corinthians Paulista (-3.5)",
+    "token_id": "857265494811258847917259684244518814399541514733173272122207094961170546689",
+    "transaction_hash": "0x80751e9a6e20bd6ceb7c1e2c58a03e5378c6864d47f9d93e5306b19469b394e2",
+    "type": "TRADE",
+    "usdc_size": 1.532143
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -17897,6 +17939,34 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "millionaires_usgate|0x9fe7edd977a5e5851630ac070159d438db93fae8d435e2042ab5da927d06672d|857265494811258847917259684244518814399541514733173272122207094961170546689": {
+   "book": "millionaires_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01e531f076152582ea3ecb67d2fb6c91d4000000000000000000000000000000",
+    "event_slug": "bknbb-sc-bau-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "Bauru Basket SP",
+    "outcome_index": 1,
+    "price": 0.440000023,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 3.482143,
+    "slug": "bknbb-sc-bau-2026-12-11-spread-home-3pt5",
+    "timestamp": 1797027615,
+    "title": "Spread: SC Corinthians Paulista (-3.5)",
+    "token_id": "857265494811258847917259684244518814399541514733173272122207094961170546689",
+    "transaction_hash": "0x9fe7edd977a5e5851630ac070159d438db93fae8d435e2042ab5da927d06672d",
+    "type": "TRADE",
+    "usdc_size": 1.532143
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "millionaires_usgate|0xab7ebf6f4a3c91c62cd06433e8641c14db8cfe2549fa63e4b279e36d2f2e7ad0|673721386710265274543638013817713304812652758651352957077752481382278365185": {
    "book": "millionaires_usgate",
    "tr": {
@@ -17925,7 +17995,7 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "millionaires_usgate|0xe754758c2e6095b06c7056aaa048917a471142af449db5addb29fae104b5dc2f|857265494811258847917259684244518814399541514733173272122207094961170546689": {
+  "millionaires_usgate|0xaf471127a9172a0c976e72b1b11cce3afcf2bb96ac35ccfb6c1ca3d133bc4e49|857265494811258847917259684244518814399541514733173272122207094961170546689": {
    "book": "millionaires_usgate",
    "tr": {
     "bio": "",
@@ -17935,48 +18005,104 @@
     "name": "VeryLucky888",
     "outcome": "Bauru Basket SP",
     "outcome_index": 1,
-    "price": 0.43,
+    "price": 0.440000023,
     "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
     "profile_image_optimized": "",
     "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
     "pseudonym": "Scornful-West",
     "side": "BUY",
-    "size": 16.04,
+    "size": 3.482143,
     "slug": "bknbb-sc-bau-2026-12-11-spread-home-3pt5",
-    "timestamp": 1797027439,
+    "timestamp": 1797027615,
     "title": "Spread: SC Corinthians Paulista (-3.5)",
     "token_id": "857265494811258847917259684244518814399541514733173272122207094961170546689",
-    "transaction_hash": "0xe754758c2e6095b06c7056aaa048917a471142af449db5addb29fae104b5dc2f",
+    "transaction_hash": "0xaf471127a9172a0c976e72b1b11cce3afcf2bb96ac35ccfb6c1ca3d133bc4e49",
     "type": "TRADE",
-    "usdc_size": 7.09377
+    "usdc_size": 1.532143
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "millionaires_usgate|0xedeeef60825bb645ed2fd5d1e01e879a0f705e0fb86cef2c680718907b8ebefb|714791934508986857653022584369936222075467184024361749946110759412495810561": {
+  "millionaires_usgate|0xb8d0e0366b1e072b93246047780a0170a60266356b0b27e2f7035c04ab6c8b3e|857265494811258847917259684244518814399541514733173272122207094961170546689": {
    "book": "millionaires_usgate",
    "tr": {
     "bio": "",
-    "condition_id": "0x01948ed26640b695e7ef2c41f927c99bae000000000000000000000000000000",
+    "condition_id": "0x01e531f076152582ea3ecb67d2fb6c91d4000000000000000000000000000000",
     "event_slug": "bknbb-sc-bau-2026-12-11",
     "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
     "name": "VeryLucky888",
-    "outcome": "Under",
+    "outcome": "Bauru Basket SP",
     "outcome_index": 1,
-    "price": 0.5100000509,
+    "price": 0.440000023,
     "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
     "profile_image_optimized": "",
     "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
     "pseudonym": "Scornful-West",
     "side": "BUY",
-    "size": 5.306123,
-    "slug": "bknbb-sc-bau-2026-12-11-total-158pt5",
-    "timestamp": 1797027081,
-    "title": "SC Corinthians Paulista vs. Bauru Basket SP: O/U 158.5",
-    "token_id": "714791934508986857653022584369936222075467184024361749946110759412495810561",
-    "transaction_hash": "0xedeeef60825bb645ed2fd5d1e01e879a0f705e0fb86cef2c680718907b8ebefb",
+    "size": 3.482143,
+    "slug": "bknbb-sc-bau-2026-12-11-spread-home-3pt5",
+    "timestamp": 1797027615,
+    "title": "Spread: SC Corinthians Paulista (-3.5)",
+    "token_id": "857265494811258847917259684244518814399541514733173272122207094961170546689",
+    "transaction_hash": "0xb8d0e0366b1e072b93246047780a0170a60266356b0b27e2f7035c04ab6c8b3e",
     "type": "TRADE",
-    "usdc_size": 2.706123
+    "usdc_size": 1.532143
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "millionaires_usgate|0xc9fdecb94acccaf6cec00e0637e4e08485a401d5dbf8752024ad8bdeaf7e75d9|857265494811258847917259684244518814399541514733173272122207094961170546689": {
+   "book": "millionaires_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01e531f076152582ea3ecb67d2fb6c91d4000000000000000000000000000000",
+    "event_slug": "bknbb-sc-bau-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "Bauru Basket SP",
+    "outcome_index": 1,
+    "price": 0.440000023,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 3.482143,
+    "slug": "bknbb-sc-bau-2026-12-11-spread-home-3pt5",
+    "timestamp": 1797027615,
+    "title": "Spread: SC Corinthians Paulista (-3.5)",
+    "token_id": "857265494811258847917259684244518814399541514733173272122207094961170546689",
+    "transaction_hash": "0xc9fdecb94acccaf6cec00e0637e4e08485a401d5dbf8752024ad8bdeaf7e75d9",
+    "type": "TRADE",
+    "usdc_size": 1.532143
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "millionaires_usgate|0xdc1c9c8c7a28104b4aaf23a2f282211b4f67d28ce49d9aa0e0cfd802f349ba4a|606275841352950453976067998934977986191761435229066172376895015370440572929": {
+   "book": "millionaires_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x015723d4cc2f38d7fda41660ca5099c4af000000000000000000000000000000",
+    "event_slug": "bkarg-ins-arg-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "Argentino",
+    "outcome_index": 1,
+    "price": 0.25,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 100.0,
+    "slug": "bkarg-ins-arg-2026-12-11",
+    "timestamp": 1797027639,
+    "title": "Instituto Cordoba vs. Argentino",
+    "token_id": "606275841352950453976067998934977986191761435229066172376895015370440572929",
+    "transaction_hash": "0xdc1c9c8c7a28104b4aaf23a2f282211b4f67d28ce49d9aa0e0cfd802f349ba4a",
+    "type": "TRADE",
+    "usdc_size": 25.0
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -18029,30 +18155,30 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "takentrades|0x13fb39777c9dd1013658bf4e68b9d94139dea526078d6cbec4b4a79b3e22e3bd|1146263377325902295871553109808101753010463746461561174278788672177894850817": {
+  "takentrades|0x1d87b18b8a22d4e1f3561922e90c7920287a58dd52ce215a6d6c14a738160a87|857265494811258847917259684244518814399541514733173272122207094961170546689": {
    "book": "takentrades",
    "tr": {
     "bio": "",
-    "condition_id": "0x0288c317b1e1ac0f45e96cf707b11e1bd1000300000000000000000000000100",
-    "event_slug": "epl-mac-che-2026-12-12",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/Repetitive-markets/premier+league.jpg",
+    "condition_id": "0x01e531f076152582ea3ecb67d2fb6c91d4000000000000000000000000000000",
+    "event_slug": "bknbb-sc-bau-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
     "name": "VeryLucky888",
-    "outcome": "No",
+    "outcome": "Bauru Basket SP",
     "outcome_index": 1,
-    "price": 0.7800000026,
+    "price": 0.440000023,
     "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
     "profile_image_optimized": "",
     "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
     "pseudonym": "Scornful-West",
     "side": "BUY",
-    "size": 22.727273,
-    "slug": "epl-mac-che-2026-12-12-draw",
-    "timestamp": 1797027012,
-    "title": "Will Manchester City FC vs. Chelsea FC end in a draw?",
-    "token_id": "1146263377325902295871553109808101753010463746461561174278788672177894850817",
-    "transaction_hash": "0x13fb39777c9dd1013658bf4e68b9d94139dea526078d6cbec4b4a79b3e22e3bd",
+    "size": 3.482143,
+    "slug": "bknbb-sc-bau-2026-12-11-spread-home-3pt5",
+    "timestamp": 1797027615,
+    "title": "Spread: SC Corinthians Paulista (-3.5)",
+    "token_id": "857265494811258847917259684244518814399541514733173272122207094961170546689",
+    "transaction_hash": "0x1d87b18b8a22d4e1f3561922e90c7920287a58dd52ce215a6d6c14a738160a87",
     "type": "TRADE",
-    "usdc_size": 17.727273
+    "usdc_size": 1.532143
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -18169,7 +18295,7 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "takentrades|0x24946af197642ba106c65203dbc7c06c53f577795043920013ad520c9e23ae58|857265494811258847917259684244518814399541514733173272122207094961170546689": {
+  "takentrades|0x228941f8fbd2dd232d1bd0ab3d607fa49584df784110fb002a2c65dd64e320db|857265494811258847917259684244518814399541514733173272122207094961170546689": {
    "book": "takentrades",
    "tr": {
     "bio": "",
@@ -18179,20 +18305,48 @@
     "name": "VeryLucky888",
     "outcome": "Bauru Basket SP",
     "outcome_index": 1,
-    "price": 0.44,
+    "price": 0.440000023,
     "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
     "profile_image_optimized": "",
     "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
     "pseudonym": "Scornful-West",
     "side": "BUY",
-    "size": 7.0,
+    "size": 3.482143,
     "slug": "bknbb-sc-bau-2026-12-11-spread-home-3pt5",
-    "timestamp": 1797027517,
+    "timestamp": 1797027615,
     "title": "Spread: SC Corinthians Paulista (-3.5)",
     "token_id": "857265494811258847917259684244518814399541514733173272122207094961170546689",
-    "transaction_hash": "0x24946af197642ba106c65203dbc7c06c53f577795043920013ad520c9e23ae58",
+    "transaction_hash": "0x228941f8fbd2dd232d1bd0ab3d607fa49584df784110fb002a2c65dd64e320db",
     "type": "TRADE",
-    "usdc_size": 3.16624
+    "usdc_size": 1.532143
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "takentrades|0x22c2f533e8669dd1d086fc4f85e69143d2257abf68ed8203ddead5cbcd5373e0|857265494811258847917259684244518814399541514733173272122207094961170546689": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01e531f076152582ea3ecb67d2fb6c91d4000000000000000000000000000000",
+    "event_slug": "bknbb-sc-bau-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "Bauru Basket SP",
+    "outcome_index": 1,
+    "price": 0.440000023,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 3.482143,
+    "slug": "bknbb-sc-bau-2026-12-11-spread-home-3pt5",
+    "timestamp": 1797027615,
+    "title": "Spread: SC Corinthians Paulista (-3.5)",
+    "token_id": "857265494811258847917259684244518814399541514733173272122207094961170546689",
+    "transaction_hash": "0x22c2f533e8669dd1d086fc4f85e69143d2257abf68ed8203ddead5cbcd5373e0",
+    "type": "TRADE",
+    "usdc_size": 1.532143
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -18293,6 +18447,34 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
+  "takentrades|0x49f967d77e9cd1475bc90a515a1dd4bfe397986e3ed275f7bed20e8b361d660e|857265494811258847917259684244518814399541514733173272122207094961170546689": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01e531f076152582ea3ecb67d2fb6c91d4000000000000000000000000000000",
+    "event_slug": "bknbb-sc-bau-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "Bauru Basket SP",
+    "outcome_index": 1,
+    "price": 0.440000023,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 3.482143,
+    "slug": "bknbb-sc-bau-2026-12-11-spread-home-3pt5",
+    "timestamp": 1797027615,
+    "title": "Spread: SC Corinthians Paulista (-3.5)",
+    "token_id": "857265494811258847917259684244518814399541514733173272122207094961170546689",
+    "transaction_hash": "0x49f967d77e9cd1475bc90a515a1dd4bfe397986e3ed275f7bed20e8b361d660e",
+    "type": "TRADE",
+    "usdc_size": 1.532143
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "takentrades|0x4a4a17b26fcfb97dbba98d22675bfb2f9243fa652911cffa3f9c0c0db6895697|530737848862811509375336093955756204162390334879884443753489502011226324992": {
    "book": "takentrades",
    "tr": {
@@ -18377,34 +18559,6 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
-  "takentrades|0x5de55fd08e9d8abf756e54e107ba21b91b96a583abc6dd59e03a1e66ea1a36a2|733478228137052511270505318942343975747056339627927487568882458966326509569": {
-   "book": "takentrades",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x019f224b8d50b3c5a7cfc3408740f4024f000000000000000000000000000000",
-    "event_slug": "nba-sas-bos-2026-12-11",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Under",
-    "outcome_index": 1,
-    "price": 0.47,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 17.0,
-    "slug": "nba-sas-bos-2026-12-11-total-212pt5",
-    "timestamp": 1797027076,
-    "title": "Spurs vs. Celtics: O/U 212.5",
-    "token_id": "733478228137052511270505318942343975747056339627927487568882458966326509569",
-    "transaction_hash": "0x5de55fd08e9d8abf756e54e107ba21b91b96a583abc6dd59e03a1e66ea1a36a2",
-    "type": "TRADE",
-    "usdc_size": 7.99
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
   "takentrades|0x6df016746b19f64e07149d768b9338cac9f974ef5c89ef11d7ecbcf64bdcd04d|495997229641995172252796155761149308964669271211188506400381885811169165313": {
    "book": "takentrades",
    "tr": {
@@ -18453,6 +18607,34 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
+  "takentrades|0x78d4523ba47f1eb5121d2b68b3af837c6271878efbce05f79ce6aa3c1eaf1b12|857265494811258847917259684244518814399541514733173272122207094961170546689": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01e531f076152582ea3ecb67d2fb6c91d4000000000000000000000000000000",
+    "event_slug": "bknbb-sc-bau-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "Bauru Basket SP",
+    "outcome_index": 1,
+    "price": 0.440000084,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 0.952143,
+    "slug": "bknbb-sc-bau-2026-12-11-spread-home-3pt5",
+    "timestamp": 1797027615,
+    "title": "Spread: SC Corinthians Paulista (-3.5)",
+    "token_id": "857265494811258847917259684244518814399541514733173272122207094961170546689",
+    "transaction_hash": "0x78d4523ba47f1eb5121d2b68b3af837c6271878efbce05f79ce6aa3c1eaf1b12",
+    "type": "TRADE",
+    "usdc_size": 0.418943
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "takentrades|0x7dd644bcaac49eab06d143da2209d722b9f29966ba2c7faf1d23d0a80bd070bd|673721386710265274543638013817713304812652758651352957077752481382278365185": {
    "book": "takentrades",
    "tr": {
@@ -18477,6 +18659,34 @@
     "transaction_hash": "0x7dd644bcaac49eab06d143da2209d722b9f29966ba2c7faf1d23d0a80bd070bd",
     "type": "TRADE",
     "usdc_size": 76.0
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "takentrades|0x80751e9a6e20bd6ceb7c1e2c58a03e5378c6864d47f9d93e5306b19469b394e2|857265494811258847917259684244518814399541514733173272122207094961170546689": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01e531f076152582ea3ecb67d2fb6c91d4000000000000000000000000000000",
+    "event_slug": "bknbb-sc-bau-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "Bauru Basket SP",
+    "outcome_index": 1,
+    "price": 0.440000023,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 3.482143,
+    "slug": "bknbb-sc-bau-2026-12-11-spread-home-3pt5",
+    "timestamp": 1797027615,
+    "title": "Spread: SC Corinthians Paulista (-3.5)",
+    "token_id": "857265494811258847917259684244518814399541514733173272122207094961170546689",
+    "transaction_hash": "0x80751e9a6e20bd6ceb7c1e2c58a03e5378c6864d47f9d93e5306b19469b394e2",
+    "type": "TRADE",
+    "usdc_size": 1.532143
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -18633,25 +18843,33 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "takentrades|0xa49df7567814825d12a06b6ad03dd6ff0e2ec991252775b015f943586aa22b21|97485010871207455718642154917388250992825415196715770870652227430576321034919": {
+  "takentrades|0x9fe7edd977a5e5851630ac070159d438db93fae8d435e2042ab5da927d06672d|857265494811258847917259684244518814399541514733173272122207094961170546689": {
    "book": "takentrades",
    "tr": {
-    "condition_id": "0xe13767d5b96b20605ae31cf23a5c243936bdb1a9e16c932e68fe71e1f8df4c81",
-    "event_slug": "cbb-niowa-ucirv-2026-12-11",
-    "outcome": "Over",
-    "price": 0.44,
-    "seen_ts": 1797027436.6176028,
+    "bio": "",
+    "condition_id": "0x01e531f076152582ea3ecb67d2fb6c91d4000000000000000000000000000000",
+    "event_slug": "bknbb-sc-bau-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "Bauru Basket SP",
+    "outcome_index": 1,
+    "price": 0.440000023,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
     "side": "BUY",
-    "size": 24.69,
-    "slug": "cbb-niowa-ucirv-2026-12-11-total-148pt5",
-    "timestamp": 1797027436,
-    "title": "Northern Iowa Panthers vs. UC Irvine Anteaters: O/U 148.5",
-    "token_id": "97485010871207455718642154917388250992825415196715770870652227430576321034919",
-    "transaction_hash": "0xa49df7567814825d12a06b6ad03dd6ff0e2ec991252775b015f943586aa22b21",
-    "type": "TRADE"
+    "size": 3.482143,
+    "slug": "bknbb-sc-bau-2026-12-11-spread-home-3pt5",
+    "timestamp": 1797027615,
+    "title": "Spread: SC Corinthians Paulista (-3.5)",
+    "token_id": "857265494811258847917259684244518814399541514733173272122207094961170546689",
+    "transaction_hash": "0x9fe7edd977a5e5851630ac070159d438db93fae8d435e2042ab5da927d06672d",
+    "type": "TRADE",
+    "usdc_size": 1.532143
    },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
   "takentrades|0xab7ebf6f4a3c91c62cd06433e8641c14db8cfe2549fa63e4b279e36d2f2e7ad0|673721386710265274543638013817713304812652758651352957077752481382278365185": {
    "book": "takentrades",
@@ -18681,6 +18899,62 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "takentrades|0xaf471127a9172a0c976e72b1b11cce3afcf2bb96ac35ccfb6c1ca3d133bc4e49|857265494811258847917259684244518814399541514733173272122207094961170546689": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01e531f076152582ea3ecb67d2fb6c91d4000000000000000000000000000000",
+    "event_slug": "bknbb-sc-bau-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "Bauru Basket SP",
+    "outcome_index": 1,
+    "price": 0.440000023,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 3.482143,
+    "slug": "bknbb-sc-bau-2026-12-11-spread-home-3pt5",
+    "timestamp": 1797027615,
+    "title": "Spread: SC Corinthians Paulista (-3.5)",
+    "token_id": "857265494811258847917259684244518814399541514733173272122207094961170546689",
+    "transaction_hash": "0xaf471127a9172a0c976e72b1b11cce3afcf2bb96ac35ccfb6c1ca3d133bc4e49",
+    "type": "TRADE",
+    "usdc_size": 1.532143
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "takentrades|0xb8d0e0366b1e072b93246047780a0170a60266356b0b27e2f7035c04ab6c8b3e|857265494811258847917259684244518814399541514733173272122207094961170546689": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01e531f076152582ea3ecb67d2fb6c91d4000000000000000000000000000000",
+    "event_slug": "bknbb-sc-bau-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "Bauru Basket SP",
+    "outcome_index": 1,
+    "price": 0.440000023,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 3.482143,
+    "slug": "bknbb-sc-bau-2026-12-11-spread-home-3pt5",
+    "timestamp": 1797027615,
+    "title": "Spread: SC Corinthians Paulista (-3.5)",
+    "token_id": "857265494811258847917259684244518814399541514733173272122207094961170546689",
+    "transaction_hash": "0xb8d0e0366b1e072b93246047780a0170a60266356b0b27e2f7035c04ab6c8b3e",
+    "type": "TRADE",
+    "usdc_size": 1.532143
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "takentrades|0xc7f8c45af969d42f108dba44b70dce50495416e2bfa33713f7f54b6743ab0c57|87452752022624641092290495458721421587822025805054684816093585897271892259688": {
    "book": "takentrades",
    "tr": {
@@ -18701,7 +18975,7 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
-  "takentrades|0xe754758c2e6095b06c7056aaa048917a471142af449db5addb29fae104b5dc2f|857265494811258847917259684244518814399541514733173272122207094961170546689": {
+  "takentrades|0xc9fdecb94acccaf6cec00e0637e4e08485a401d5dbf8752024ad8bdeaf7e75d9|857265494811258847917259684244518814399541514733173272122207094961170546689": {
    "book": "takentrades",
    "tr": {
     "bio": "",
@@ -18711,43 +18985,51 @@
     "name": "VeryLucky888",
     "outcome": "Bauru Basket SP",
     "outcome_index": 1,
-    "price": 0.43,
+    "price": 0.440000023,
     "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
     "profile_image_optimized": "",
     "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
     "pseudonym": "Scornful-West",
     "side": "BUY",
-    "size": 16.04,
+    "size": 3.482143,
     "slug": "bknbb-sc-bau-2026-12-11-spread-home-3pt5",
-    "timestamp": 1797027439,
+    "timestamp": 1797027615,
     "title": "Spread: SC Corinthians Paulista (-3.5)",
     "token_id": "857265494811258847917259684244518814399541514733173272122207094961170546689",
-    "transaction_hash": "0xe754758c2e6095b06c7056aaa048917a471142af449db5addb29fae104b5dc2f",
+    "transaction_hash": "0xc9fdecb94acccaf6cec00e0637e4e08485a401d5dbf8752024ad8bdeaf7e75d9",
     "type": "TRADE",
-    "usdc_size": 7.09377
+    "usdc_size": 1.532143
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "takentrades|0xea0f2a679581a284e8b2ba162033a677d9831a4c88a3c3f71013a1bddc844560|79943690120838289482571107451065362676965320037557125902854553459816342621379": {
+  "takentrades|0xdc1c9c8c7a28104b4aaf23a2f282211b4f67d28ce49d9aa0e0cfd802f349ba4a|606275841352950453976067998934977986191761435229066172376895015370440572929": {
    "book": "takentrades",
    "tr": {
-    "condition_id": "0xd80a279d128b48aac4e13c3576760f72336a628482945b1d5d91346d7ac7b65f",
-    "event_slug": "cbb-army-colmb-2026-12-11",
-    "outcome": "Over",
-    "price": 0.51,
-    "seen_ts": 1797027358.0755937,
+    "bio": "",
+    "condition_id": "0x015723d4cc2f38d7fda41660ca5099c4af000000000000000000000000000000",
+    "event_slug": "bkarg-ins-arg-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "Argentino",
+    "outcome_index": 1,
+    "price": 0.25,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
     "side": "BUY",
-    "size": 14.9,
-    "slug": "cbb-army-colmb-2026-12-11-total-138pt5",
-    "timestamp": 1797027357,
-    "title": "Army Black Knights vs. Columbia Lions: O/U 138.5",
-    "token_id": "79943690120838289482571107451065362676965320037557125902854553459816342621379",
-    "transaction_hash": "0xea0f2a679581a284e8b2ba162033a677d9831a4c88a3c3f71013a1bddc844560",
-    "type": "TRADE"
+    "size": 100.0,
+    "slug": "bkarg-ins-arg-2026-12-11",
+    "timestamp": 1797027639,
+    "title": "Instituto Cordoba vs. Argentino",
+    "token_id": "606275841352950453976067998934977986191761435229066172376895015370440572929",
+    "transaction_hash": "0xdc1c9c8c7a28104b4aaf23a2f282211b4f67d28ce49d9aa0e0cfd802f349ba4a",
+    "type": "TRADE",
+    "usdc_size": 25.0
    },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
   "takentrades|0xeb17dbfa159f388e9e86fbb7a6b7748666beae7615ac450065a3feee92e00312|87452752022624641092290495458721421587822025805054684816093585897271892259688": {
    "book": "takentrades",
@@ -18768,34 +19050,6 @@
    },
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "takentrades|0xedeeef60825bb645ed2fd5d1e01e879a0f705e0fb86cef2c680718907b8ebefb|714791934508986857653022584369936222075467184024361749946110759412495810561": {
-   "book": "takentrades",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01948ed26640b695e7ef2c41f927c99bae000000000000000000000000000000",
-    "event_slug": "bknbb-sc-bau-2026-12-11",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "VeryLucky888",
-    "outcome": "Under",
-    "outcome_index": 1,
-    "price": 0.5100000509,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 5.306123,
-    "slug": "bknbb-sc-bau-2026-12-11-total-158pt5",
-    "timestamp": 1797027081,
-    "title": "SC Corinthians Paulista vs. Bauru Basket SP: O/U 158.5",
-    "token_id": "714791934508986857653022584369936222075467184024361749946110759412495810561",
-    "transaction_hash": "0xedeeef60825bb645ed2fd5d1e01e879a0f705e0fb86cef2c680718907b8ebefb",
-    "type": "TRADE",
-    "usdc_size": 2.706123
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   }
  }
 }
