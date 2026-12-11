@@ -1136,8 +1136,8 @@
    "start_cash": 10000.0
   },
   "homerunhazard": {
-   "cash": 6594.732624920082,
-   "fees": 1409.548332945285,
+   "cash": 6584.732624920082,
+   "fees": 1409.8450590606762,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:100573058146778720275519698942392876027317097107502041639460210604122569101110": {
@@ -1906,6 +1906,22 @@
      "token_id": "31874233656722437214098958939240507591155970456890599406591761280743518413547",
      "trader": "HomeRunHazard",
      "trader_price": 0.48,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:31949516310227278403887866669988526597729452234337767083728574651513237737500": {
+     "category": "Sports",
+     "condition_id": "0xc0f13a760286d44ff2ef0e4cba8154251bd38a86717f9bdba9d438e85af0d4c7",
+     "cost": 9.703273884608667,
+     "event_slug": "cbb-wichst-kanst-2026-12-11",
+     "fee": 0.29672611539133303,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-11 21:17",
+     "outcome": "Wichita State Shockers",
+     "shares": 17.327274793944046,
+     "title": "Spread: Wichita State Shockers (-5.5)",
+     "token_id": "31949516310227278403887866669988526597729452234337767083728574651513237737500",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.5400000331,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:31952456100984352748182567328769080772701831078894447643706644121345077384503": {
@@ -7220,8 +7236,8 @@
    "start_cash": 10000.0
   },
   "millionaires": {
-   "cash": 7081.915608869285,
-   "fees": 781.9612739737908,
+   "cash": 7071.915608869285,
+   "fees": 782.329450428798,
    "pending": {},
    "positions": {
     "0x629bc4a1e53e1d475beb7ea3d388791e96dd995a:55764212211467781322980371912612507865974994976253196346176314491480419639168": {
@@ -7414,6 +7430,22 @@
      "token_id": "105976134234509038656138949377417590927022281985887077618555087113380175700941",
      "trader": "VeryLucky888",
      "trader_price": 0.530000136893164,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:106449355779282025616112358155077313970901760509368021147158129357307624430968": {
+     "category": "Sports",
+     "condition_id": "0xc0f13a760286d44ff2ef0e4cba8154251bd38a86717f9bdba9d438e85af0d4c7",
+     "cost": 9.631823544992654,
+     "event_slug": "cbb-wichst-kanst-2026-12-11",
+     "fee": 0.3681764550073443,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-11 21:17",
+     "outcome": "Kansas State Wildcats",
+     "shares": 21.4040523222059,
+     "title": "Spread: Wichita State Shockers (-5.5)",
+     "token_id": "106449355779282025616112358155077313970901760509368021147158129357307624430968",
+     "trader": "VeryLucky888",
+     "trader_price": 0.43,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1077163082276241953391097421065318729160160420012554775403423062388581073153": {
@@ -9184,6 +9216,25 @@
    "cash": 9807.173567667298,
    "fees": 26.899425746985184,
    "pending": {
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:106449355779282025616112358155077313970901760509368021147158129357307624430968": {
+     "bid": 0.43,
+     "book": "millionaires_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0xc0f13a760286d44ff2ef0e4cba8154251bd38a86717f9bdba9d438e85af0d4c7",
+     "event_slug": "cbb-wichst-kanst-2026-12-11",
+     "market_slug": "cbb-wichst-kanst-2026-12-11-spread-away-5pt5",
+     "outcome": "Kansas State Wildcats",
+     "posted_ts": 1797023856,
+     "time_utc": "2026-12-11 21:17",
+     "title": "Spread: Wichita State Shockers (-5.5)",
+     "token_id": "106449355779282025616112358155077313970901760509368021147158129357307624430968",
+     "trade_ts": 1797023826,
+     "trader": "VeryLucky888",
+     "trader_price": 0.43,
+     "tx": "0x70920d7eacf36eae9a9a9be08c165840be12345e5a69344c7a2e5435e40e4279",
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1110944533158971809285698865160134049131827186629164398047187933279731843585": {
      "bid": 0.69,
      "book": "millionaires_limit",
@@ -9258,25 +9309,6 @@
      "trader": "VeryLucky888",
      "trader_price": 0.5300000034171877,
      "tx": "0x4e7855359070616fcab897731a70a52f57183f3aaa2098767abe30f556205948",
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:98755809386324807522220153025761772722602262376446842467772207743830668597290": {
-     "bid": 0.4600000066,
-     "book": "millionaires_limit",
-     "budget": 10.0,
-     "category": "Sports",
-     "condition_id": "0x6ac96b502b3e1be58751fc91555e53ee52e0dd344b1268396b1fb0fe6b58d80c",
-     "event_slug": "cbb-gcan-mphs-2026-12-11",
-     "market_slug": "cbb-gcan-mphs-2026-12-11-total-159pt5",
-     "outcome": "Under",
-     "posted_ts": 1797022056,
-     "time_utc": "2026-12-11 20:47",
-     "title": "Grand Canyon Antelopes vs. Memphis Tigers: O/U 159.5",
-     "token_id": "98755809386324807522220153025761772722602262376446842467772207743830668597290",
-     "trade_ts": 1797022030,
-     "trader": "VeryLucky888",
-     "trader_price": 0.4600000066,
-     "tx": "0x8c9f48007a226a049866dde531a019ba68955a61956602496058c38ac6834269",
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     }
    },
@@ -10287,8 +10319,8 @@
    "start_cash": 10000.0
   },
   "millionaires_rules": {
-   "cash": 8382.420394924127,
-   "fees": 278.0296450480876,
+   "cash": 8372.420394924127,
+   "fees": 278.397821503095,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1002783170544826471978520290579835181082033333953535711718574330572410191873": {
@@ -10449,6 +10481,22 @@
      "token_id": "105976134234509038656138949377417590927022281985887077618555087113380175700941",
      "trader": "VeryLucky888",
      "trader_price": 0.530000136893164,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:106449355779282025616112358155077313970901760509368021147158129357307624430968": {
+     "category": "Sports",
+     "condition_id": "0xc0f13a760286d44ff2ef0e4cba8154251bd38a86717f9bdba9d438e85af0d4c7",
+     "cost": 9.631823544992654,
+     "event_slug": "cbb-wichst-kanst-2026-12-11",
+     "fee": 0.3681764550073443,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-11 21:17",
+     "outcome": "Kansas State Wildcats",
+     "shares": 21.4040523222059,
+     "title": "Spread: Wichita State Shockers (-5.5)",
+     "token_id": "106449355779282025616112358155077313970901760509368021147158129357307624430968",
+     "trader": "VeryLucky888",
+     "trader_price": 0.43,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1083430346098712624722388107071449199887691840659077504707863997851054899200": {
@@ -16029,10 +16077,10 @@
   "edge_sized_usgate:0x3f2c106ce6f2b22c5db52feba19be7dabc45db9d": 1796678228,
   "edge_sized_usgate:0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": 1796973876,
   "edge_sized_usgate:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796678228,
-  "edge_sized_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797023707,
+  "edge_sized_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797023827,
   "edge_sized_usgate:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796700494,
   "edge_sized_usgate:0x56280cd4cf8f902b3971338ddb04038e9dbfabbc": 1796964181,
-  "edge_sized_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797023775,
+  "edge_sized_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797023847,
   "edge_sized_usgate:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797023154,
   "edge_sized_usgate:0x970998da056e60c707d9b1fc55cfdf3d68c252ab": 1797022449,
   "edge_sized_usgate:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796678228,
@@ -16048,15 +16096,15 @@
   "edge_sized_usgate:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1797019911,
   "edge_sized_usgate:0xeecca68c6ba447d104fe8945aa143344dd858392": 1796951655,
   "edge_sized_usgate:0xf64745161e46cbd2143f021edd92cf6bed850ccb": 1796956884,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797023707,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797023707,
-  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797023707,
-  "hrh_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797023707,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797023827,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797023827,
+  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797023827,
+  "hrh_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797023827,
   "millionaires:0x44c1dfe43260c94ed4f1d00de2e1f80fb113ebc1": 1796151890,
   "millionaires:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797023775,
+  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797023847,
   "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
@@ -16072,7 +16120,7 @@
   "millionaires:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_limit:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797023775,
+  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797023847,
   "millionaires_limit:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_limit:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_limit:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -16083,28 +16131,28 @@
   "millionaires_limit:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797019909,
   "millionaires_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_mid:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796601189,
-  "millionaires_mid:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797023775,
+  "millionaires_mid:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797023847,
   "millionaires_mid:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796601189,
   "millionaires_mid:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796601189,
   "millionaires_mid:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797018933,
   "millionaires_mid:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797020046,
   "millionaires_mid:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797019909,
   "millionaires_rules:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796678228,
-  "millionaires_rules:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797023775,
+  "millionaires_rules:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797023847,
   "millionaires_rules:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796678228,
   "millionaires_rules:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796678228,
   "millionaires_rules:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797018933,
   "millionaires_rules:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797020046,
   "millionaires_rules:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797019909,
   "millionaires_usgate1c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
-  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797023775,
+  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797023847,
   "millionaires_usgate1c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate1c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate1c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797018933,
   "millionaires_usgate1c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797020046,
   "millionaires_usgate1c:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797019909,
   "millionaires_usgate2c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
-  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797023775,
+  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797023847,
   "millionaires_usgate2c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate2c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate2c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797018933,
@@ -16112,7 +16160,7 @@
   "millionaires_usgate2c:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797019909,
   "millionaires_usgate:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires_usgate:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797023775,
+  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797023847,
   "millionaires_usgate:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_usgate:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_usgate:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -16126,7 +16174,7 @@
   "monthly_picks:0x6139c42e48cf190e67a0a85d492413b499336b7a": 1797006431,
   "monthly_picks:0x76eca4109d0dfe8649d5e3861dfccac67ae7d630": 1796878825,
   "monthly_picks:0xd24b95551eb288ff82bb625dcd7f32f62abdef76": 1796909112,
-  "monthly_picks:0xe234959595e01dacd391a9502a6ad0edf4e3304a": 1797023035,
+  "monthly_picks:0xe234959595e01dacd391a9502a6ad0edf4e3304a": 1797023802,
   "monthly_picks:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1797023694,
   "monthly_picks:0xeecca68c6ba447d104fe8945aa143344dd858392": 1796951655,
   "nonsports_limit:0x000d257d2dc7616feaef4ae0f14600fdf50a758e": 1796333301,
@@ -16215,12 +16263,12 @@
   "nonsports_limit:0xec1fe51724fefc0b238514e88837dbcaa07bd325": 1796940133,
   "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1797023052,
   "nonsports_limit:0xf3ce7f04dde4f8c5aed19a20e5ecd8520e5ca57a": 1797021748,
-  "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1797023721,
+  "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1797023809,
   "nonsports_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1797022863,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796638724,
-  "takentrades:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797023707,
+  "takentrades:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797023827,
   "takentrades:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1797023535,
-  "takentrades:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797023775,
+  "takentrades:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797023847,
   "takentrades:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797022066,
   "takentrades:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797018933,
   "tryout:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
@@ -16336,36 +16384,8 @@
   "tryout_usgate:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
   "tryout_usgate:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796288379
  },
- "last_run_utc": "2026-12-11 21:16",
+ "last_run_utc": "2026-12-11 21:17",
  "taker_wait": {
-  "clv_usgate|0x0a6df943bac64af3e82c3bfb3814a866bb6c0dbdd05f0f671ddd7fe0465390c5|560073833327459358262031061645743285966843739073499251931745406285514801153": {
-   "book": "clv_usgate",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x013cfd9512fcff6d3c56e3cc254c3e0db9000000000000000000000000000000",
-    "event_slug": "nba-sas-bos-2026-12-11",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "betabot",
-    "outcome": "No",
-    "outcome_index": 1,
-    "price": 0.39,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f",
-    "pseudonym": "Unruly-Hacksaw",
-    "side": "BUY",
-    "size": 181.0,
-    "slug": "nba-sas-bos-2026-12-11-rebounds-victor-wembanyama-9pt5",
-    "timestamp": 1797023154,
-    "title": "Victor Wembanyama: Rebounds O/U 9.5",
-    "token_id": "560073833327459358262031061645743285966843739073499251931745406285514801153",
-    "transaction_hash": "0x0a6df943bac64af3e82c3bfb3814a866bb6c0dbdd05f0f671ddd7fe0465390c5",
-    "type": "TRADE",
-    "usdc_size": 70.59
-   },
-   "trader": "betabot",
-   "wallet": "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f"
-  },
   "clv_usgate|0x6c6e7879e4ed78fa88225ba9d65e8da68d1ad651d19fb9923006572711b3af8d|1393973955914229270063977868808121908053827466714423740770108987030259105792": {
    "book": "clv_usgate",
    "tr": {
@@ -16452,6 +16472,34 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
+  "hrh_usgate|0x0da2c43b9a9065ea6222bc4ee0456f01b703805e1f736211d414da7eb9c55688|742295884323984166912499958365654638500956843613753142247716417729820884992": {
+   "book": "hrh_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01a41fe498ff4005f888062e6b25b79668000000000000000000000000000000",
+    "event_slug": "nba-sas-bos-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "HomeRunHazard",
+    "outcome": "Spurs",
+    "outcome_index": 0,
+    "price": 0.47,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+    "pseudonym": "Powerless-Savannah",
+    "side": "BUY",
+    "size": 98.0,
+    "slug": "nba-sas-bos-2026-12-11-spread-away-2pt5",
+    "timestamp": 1797023803,
+    "title": "Spread: Spurs (-2.5)",
+    "token_id": "742295884323984166912499958365654638500956843613753142247716417729820884992",
+    "transaction_hash": "0x0da2c43b9a9065ea6222bc4ee0456f01b703805e1f736211d414da7eb9c55688",
+    "type": "TRADE",
+    "usdc_size": 46.06
+   },
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
   "hrh_usgate|0x22037f3fec7c9da19af7fc1aaf01b13d1e954a75991f5f61df691aea452efdd3|62903657135262962141108699206346182001185325246793051258664402568052263156753": {
    "book": "hrh_usgate",
    "tr": {
@@ -16500,6 +16548,34 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
+  "hrh_usgate|0x351fc1c331c04657ed86b2e8652aa467f8bc2b21aaee58c8a77746d5e63c4d75|31949516310227278403887866669988526597729452234337767083728574651513237737500": {
+   "book": "hrh_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0xc0f13a760286d44ff2ef0e4cba8154251bd38a86717f9bdba9d438e85af0d4c7",
+    "event_slug": "cbb-wichst-kanst-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "HomeRunHazard",
+    "outcome": "Wichita State Shockers",
+    "outcome_index": 0,
+    "price": 0.5400000253,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+    "pseudonym": "Powerless-Savannah",
+    "side": "BUY",
+    "size": 11.065218,
+    "slug": "cbb-wichst-kanst-2026-12-11-spread-away-5pt5",
+    "timestamp": 1797023827,
+    "title": "Spread: Wichita State Shockers (-5.5)",
+    "token_id": "31949516310227278403887866669988526597729452234337767083728574651513237737500",
+    "transaction_hash": "0x351fc1c331c04657ed86b2e8652aa467f8bc2b21aaee58c8a77746d5e63c4d75",
+    "type": "TRADE",
+    "usdc_size": 5.975218
+   },
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
   "hrh_usgate|0x45e8d8491342d19302c3d2604e60bf310ce8ca46e2fdb1746ae75570d10d7641|863189359059225699102613194247968353596231452268021733862240063949346177024": {
    "book": "hrh_usgate",
    "tr": {
@@ -16524,6 +16600,62 @@
     "transaction_hash": "0x45e8d8491342d19302c3d2604e60bf310ce8ca46e2fdb1746ae75570d10d7641",
     "type": "TRADE",
     "usdc_size": 20.28
+   },
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
+  "hrh_usgate|0x4a2a192c144ce047cc109503b2a6f9ae5eb02dfbb8de6ec2cf409dab61a4586d|31949516310227278403887866669988526597729452234337767083728574651513237737500": {
+   "book": "hrh_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0xc0f13a760286d44ff2ef0e4cba8154251bd38a86717f9bdba9d438e85af0d4c7",
+    "event_slug": "cbb-wichst-kanst-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "HomeRunHazard",
+    "outcome": "Wichita State Shockers",
+    "outcome_index": 0,
+    "price": 0.5400000331,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+    "pseudonym": "Powerless-Savannah",
+    "side": "BUY",
+    "size": 10.869566,
+    "slug": "cbb-wichst-kanst-2026-12-11-spread-away-5pt5",
+    "timestamp": 1797023827,
+    "title": "Spread: Wichita State Shockers (-5.5)",
+    "token_id": "31949516310227278403887866669988526597729452234337767083728574651513237737500",
+    "transaction_hash": "0x4a2a192c144ce047cc109503b2a6f9ae5eb02dfbb8de6ec2cf409dab61a4586d",
+    "type": "TRADE",
+    "usdc_size": 5.869566
+   },
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
+  "hrh_usgate|0x70920d7eacf36eae9a9a9be08c165840be12345e5a69344c7a2e5435e40e4279|106449355779282025616112358155077313970901760509368021147158129357307624430968": {
+   "book": "hrh_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0xc0f13a760286d44ff2ef0e4cba8154251bd38a86717f9bdba9d438e85af0d4c7",
+    "event_slug": "cbb-wichst-kanst-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "HomeRunHazard",
+    "outcome": "Kansas State Wildcats",
+    "outcome_index": 1,
+    "price": 0.43,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+    "pseudonym": "Powerless-Savannah",
+    "side": "BUY",
+    "size": 1511.63,
+    "slug": "cbb-wichst-kanst-2026-12-11-spread-away-5pt5",
+    "timestamp": 1797023826,
+    "title": "Spread: Wichita State Shockers (-5.5)",
+    "token_id": "106449355779282025616112358155077313970901760509368021147158129357307624430968",
+    "transaction_hash": "0x70920d7eacf36eae9a9a9be08c165840be12345e5a69344c7a2e5435e40e4279",
+    "type": "TRADE",
+    "usdc_size": 650.0009
    },
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
@@ -16604,6 +16736,62 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
+  "hrh_usgate|0x9e9c683d29d91089d73a807eb0b5047589268c98b6d91ef91f85ef853f764fc8|742295884323984166912499958365654638500956843613753142247716417729820884993": {
+   "book": "hrh_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01a41fe498ff4005f888062e6b25b79668000000000000000000000000000000",
+    "event_slug": "nba-sas-bos-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "HomeRunHazard",
+    "outcome": "Celtics",
+    "outcome_index": 1,
+    "price": 0.52,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+    "pseudonym": "Powerless-Savannah",
+    "side": "BUY",
+    "size": 49.0,
+    "slug": "nba-sas-bos-2026-12-11-spread-away-2pt5",
+    "timestamp": 1797023821,
+    "title": "Spread: Spurs (-2.5)",
+    "token_id": "742295884323984166912499958365654638500956843613753142247716417729820884993",
+    "transaction_hash": "0x9e9c683d29d91089d73a807eb0b5047589268c98b6d91ef91f85ef853f764fc8",
+    "type": "TRADE",
+    "usdc_size": 25.48
+   },
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
+  "hrh_usgate|0xaab8d31ba455bea7bc29200c0ea1e37e6bd9c64bff7df6e1063efab5148a287c|31949516310227278403887866669988526597729452234337767083728574651513237737500": {
+   "book": "hrh_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0xc0f13a760286d44ff2ef0e4cba8154251bd38a86717f9bdba9d438e85af0d4c7",
+    "event_slug": "cbb-wichst-kanst-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "HomeRunHazard",
+    "outcome": "Wichita State Shockers",
+    "outcome_index": 0,
+    "price": 0.5400000319,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+    "pseudonym": "Powerless-Savannah",
+    "side": "BUY",
+    "size": 3.130435,
+    "slug": "cbb-wichst-kanst-2026-12-11-spread-away-5pt5",
+    "timestamp": 1797023827,
+    "title": "Spread: Wichita State Shockers (-5.5)",
+    "token_id": "31949516310227278403887866669988526597729452234337767083728574651513237737500",
+    "transaction_hash": "0xaab8d31ba455bea7bc29200c0ea1e37e6bd9c64bff7df6e1063efab5148a287c",
+    "type": "TRADE",
+    "usdc_size": 1.690435
+   },
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
   "hrh_usgate|0xb2ad044ff860e19a6b704f5860d2d6b69b241124439ad8295e6e0c2bf0f8c69d|742295884323984166912499958365654638500956843613753142247716417729820884993": {
    "book": "hrh_usgate",
    "tr": {
@@ -16628,6 +16816,34 @@
     "transaction_hash": "0xb2ad044ff860e19a6b704f5860d2d6b69b241124439ad8295e6e0c2bf0f8c69d",
     "type": "TRADE",
     "usdc_size": 31.3352
+   },
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
+  "hrh_usgate|0xbd4665ef2888490587c1a1791a786933217c2a223c1e60f4c214ed8d72af5c59|742295884323984166912499958365654638500956843613753142247716417729820884992": {
+   "book": "hrh_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01a41fe498ff4005f888062e6b25b79668000000000000000000000000000000",
+    "event_slug": "nba-sas-bos-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "HomeRunHazard",
+    "outcome": "Spurs",
+    "outcome_index": 0,
+    "price": 0.47,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+    "pseudonym": "Powerless-Savannah",
+    "side": "BUY",
+    "size": 17.0,
+    "slug": "nba-sas-bos-2026-12-11-spread-away-2pt5",
+    "timestamp": 1797023826,
+    "title": "Spread: Spurs (-2.5)",
+    "token_id": "742295884323984166912499958365654638500956843613753142247716417729820884992",
+    "transaction_hash": "0xbd4665ef2888490587c1a1791a786933217c2a223c1e60f4c214ed8d72af5c59",
+    "type": "TRADE",
+    "usdc_size": 7.99
    },
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
@@ -16708,6 +16924,34 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
+  "hrh_usgate|0xdd779013ee9a70ae944d8b6c3714345776c73042571db2167f7193e8e3eda34c|31949516310227278403887866669988526597729452234337767083728574651513237737500": {
+   "book": "hrh_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0xc0f13a760286d44ff2ef0e4cba8154251bd38a86717f9bdba9d438e85af0d4c7",
+    "event_slug": "cbb-wichst-kanst-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "HomeRunHazard",
+    "outcome": "Wichita State Shockers",
+    "outcome_index": 0,
+    "price": 0.54,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+    "pseudonym": "Powerless-Savannah",
+    "side": "BUY",
+    "size": 11.0,
+    "slug": "cbb-wichst-kanst-2026-12-11-spread-away-5pt5",
+    "timestamp": 1797023827,
+    "title": "Spread: Wichita State Shockers (-5.5)",
+    "token_id": "31949516310227278403887866669988526597729452234337767083728574651513237737500",
+    "transaction_hash": "0xdd779013ee9a70ae944d8b6c3714345776c73042571db2167f7193e8e3eda34c",
+    "type": "TRADE",
+    "usdc_size": 5.94
+   },
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
   "hrh_usgate|0xea59a6c639af2399c9a5a4ac963b7f77591081fa74b07b4b8e98fd8684394954|742295884323984166912499958365654638500956843613753142247716417729820884993": {
    "book": "hrh_usgate",
    "tr": {
@@ -16732,6 +16976,34 @@
     "transaction_hash": "0xea59a6c639af2399c9a5a4ac963b7f77591081fa74b07b4b8e98fd8684394954",
     "type": "TRADE",
     "usdc_size": 39.0
+   },
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
+  "hrh_usgate|0xefe493340b9b5311f582b4b290837bd99548a6c2e25e78135ed0a1a64679944e|31949516310227278403887866669988526597729452234337767083728574651513237737500": {
+   "book": "hrh_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0xc0f13a760286d44ff2ef0e4cba8154251bd38a86717f9bdba9d438e85af0d4c7",
+    "event_slug": "cbb-wichst-kanst-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "HomeRunHazard",
+    "outcome": "Wichita State Shockers",
+    "outcome_index": 0,
+    "price": 0.5400000127,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+    "pseudonym": "Powerless-Savannah",
+    "side": "BUY",
+    "size": 3.152174,
+    "slug": "cbb-wichst-kanst-2026-12-11-spread-away-5pt5",
+    "timestamp": 1797023827,
+    "title": "Spread: Wichita State Shockers (-5.5)",
+    "token_id": "31949516310227278403887866669988526597729452234337767083728574651513237737500",
+    "transaction_hash": "0xefe493340b9b5311f582b4b290837bd99548a6c2e25e78135ed0a1a64679944e",
+    "type": "TRADE",
+    "usdc_size": 1.702174
    },
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
@@ -16764,6 +17036,34 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
+  "millionaires_usgate|0x202d085ab7adfda81ac6327b3771aff79d00d6f16b3da23387ecfb92f314025c|97909620429639745623605473205848811839883712093441528733133614839119120459837": {
+   "book": "millionaires_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0xef4c7087032ab32e4c32308c2a37a8756b9cab807d433308b102706e576a9fb7",
+    "event_slug": "cbb-army-colmb-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "Army Black Knights",
+    "outcome_index": 1,
+    "price": 0.53,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 22.0,
+    "slug": "cbb-army-colmb-2026-12-11-spread-home-11pt5",
+    "timestamp": 1797023847,
+    "title": "Spread: Columbia Lions (-11.5)",
+    "token_id": "97909620429639745623605473205848811839883712093441528733133614839119120459837",
+    "transaction_hash": "0x202d085ab7adfda81ac6327b3771aff79d00d6f16b3da23387ecfb92f314025c",
+    "type": "TRADE",
+    "usdc_size": 11.66
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "millionaires_usgate|0x2804b76c67ce1fc2cd6b60384353adc2aa12d85d72801116c00cb338eff1a21d|602681793185825855327922997648619291240000155741317010568224082433662779392": {
    "book": "millionaires_usgate",
    "tr": {
@@ -16788,6 +17088,26 @@
     "transaction_hash": "0x2804b76c67ce1fc2cd6b60384353adc2aa12d85d72801116c00cb338eff1a21d",
     "type": "TRADE",
     "usdc_size": 0.20726
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "millionaires_usgate|0x2b81f3dab6552a63a9ea755b13a4518350447fa84d36ef1d3ae475a8bf528df9|97114781871752579460252953417217149117525408577142245159743648956195867507186": {
+   "book": "millionaires_usgate",
+   "tr": {
+    "condition_id": "0x1b708dd761061766d8173f4193a14dbdc51b5393ded00ac451349eccf2430170",
+    "event_slug": "cbb-tenn-pur-2026-12-11",
+    "outcome": "Under",
+    "price": 0.48,
+    "seen_ts": 1797023788.34672,
+    "side": "BUY",
+    "size": 41.0,
+    "slug": "cbb-tenn-pur-2026-12-11-total-136pt5",
+    "timestamp": 1797023788,
+    "title": "Tennessee Volunteers vs. Purdue Boilermakers: O/U 136.5",
+    "token_id": "97114781871752579460252953417217149117525408577142245159743648956195867507186",
+    "transaction_hash": "0x2b81f3dab6552a63a9ea755b13a4518350447fa84d36ef1d3ae475a8bf528df9",
+    "type": "TRADE"
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -16940,6 +17260,34 @@
     "transaction_hash": "0x6e4e7f6a2dcf01815aa97f6808fd0a563bdf9247ddb2061c68c21fd278a18c71",
     "type": "TRADE",
     "usdc_size": 21.15
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "millionaires_usgate|0x70920d7eacf36eae9a9a9be08c165840be12345e5a69344c7a2e5435e40e4279|106449355779282025616112358155077313970901760509368021147158129357307624430968": {
+   "book": "millionaires_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0xc0f13a760286d44ff2ef0e4cba8154251bd38a86717f9bdba9d438e85af0d4c7",
+    "event_slug": "cbb-wichst-kanst-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "Kansas State Wildcats",
+    "outcome_index": 1,
+    "price": 0.43,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 250.0,
+    "slug": "cbb-wichst-kanst-2026-12-11-spread-away-5pt5",
+    "timestamp": 1797023826,
+    "title": "Spread: Wichita State Shockers (-5.5)",
+    "token_id": "106449355779282025616112358155077313970901760509368021147158129357307624430968",
+    "transaction_hash": "0x70920d7eacf36eae9a9a9be08c165840be12345e5a69344c7a2e5435e40e4279",
+    "type": "TRADE",
+    "usdc_size": 107.5
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -17312,6 +17660,26 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "millionaires_usgate|0xf85b6ed56eafccc51092d592fae1f5819160523d50b488a9f97b5fad7b132ac0|97114781871752579460252953417217149117525408577142245159743648956195867507186": {
+   "book": "millionaires_usgate",
+   "tr": {
+    "condition_id": "0x1b708dd761061766d8173f4193a14dbdc51b5393ded00ac451349eccf2430170",
+    "event_slug": "cbb-tenn-pur-2026-12-11",
+    "outcome": "Under",
+    "price": 0.48,
+    "seen_ts": 1797023797.5254915,
+    "side": "BUY",
+    "size": 29.0,
+    "slug": "cbb-tenn-pur-2026-12-11-total-136pt5",
+    "timestamp": 1797023797,
+    "title": "Tennessee Volunteers vs. Purdue Boilermakers: O/U 136.5",
+    "token_id": "97114781871752579460252953417217149117525408577142245159743648956195867507186",
+    "transaction_hash": "0xf85b6ed56eafccc51092d592fae1f5819160523d50b488a9f97b5fad7b132ac0",
+    "type": "TRADE"
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "takentrades|0x078b3914a19273cce1336aaf33ff92cf0b18cb1d6389c1251b75d3fc0d2f854b|742295884323984166912499958365654638500956843613753142247716417729820884992": {
    "book": "takentrades",
    "tr": {
@@ -17339,6 +17707,62 @@
    },
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
+  "takentrades|0x0da2c43b9a9065ea6222bc4ee0456f01b703805e1f736211d414da7eb9c55688|742295884323984166912499958365654638500956843613753142247716417729820884992": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01a41fe498ff4005f888062e6b25b79668000000000000000000000000000000",
+    "event_slug": "nba-sas-bos-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "HomeRunHazard",
+    "outcome": "Spurs",
+    "outcome_index": 0,
+    "price": 0.47,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+    "pseudonym": "Powerless-Savannah",
+    "side": "BUY",
+    "size": 98.0,
+    "slug": "nba-sas-bos-2026-12-11-spread-away-2pt5",
+    "timestamp": 1797023803,
+    "title": "Spread: Spurs (-2.5)",
+    "token_id": "742295884323984166912499958365654638500956843613753142247716417729820884992",
+    "transaction_hash": "0x0da2c43b9a9065ea6222bc4ee0456f01b703805e1f736211d414da7eb9c55688",
+    "type": "TRADE",
+    "usdc_size": 46.06
+   },
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
+  "takentrades|0x202d085ab7adfda81ac6327b3771aff79d00d6f16b3da23387ecfb92f314025c|97909620429639745623605473205848811839883712093441528733133614839119120459837": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0xef4c7087032ab32e4c32308c2a37a8756b9cab807d433308b102706e576a9fb7",
+    "event_slug": "cbb-army-colmb-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "Army Black Knights",
+    "outcome_index": 1,
+    "price": 0.53,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 22.0,
+    "slug": "cbb-army-colmb-2026-12-11-spread-home-11pt5",
+    "timestamp": 1797023847,
+    "title": "Spread: Columbia Lions (-11.5)",
+    "token_id": "97909620429639745623605473205848811839883712093441528733133614839119120459837",
+    "transaction_hash": "0x202d085ab7adfda81ac6327b3771aff79d00d6f16b3da23387ecfb92f314025c",
+    "type": "TRADE",
+    "usdc_size": 11.66
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
   "takentrades|0x22037f3fec7c9da19af7fc1aaf01b13d1e954a75991f5f61df691aea452efdd3|62903657135262962141108699206346182001185325246793051258664402568052263156753": {
    "book": "takentrades",
@@ -17416,6 +17840,26 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "takentrades|0x2b81f3dab6552a63a9ea755b13a4518350447fa84d36ef1d3ae475a8bf528df9|97114781871752579460252953417217149117525408577142245159743648956195867507186": {
+   "book": "takentrades",
+   "tr": {
+    "condition_id": "0x1b708dd761061766d8173f4193a14dbdc51b5393ded00ac451349eccf2430170",
+    "event_slug": "cbb-tenn-pur-2026-12-11",
+    "outcome": "Under",
+    "price": 0.48,
+    "seen_ts": 1797023788.34672,
+    "side": "BUY",
+    "size": 41.0,
+    "slug": "cbb-tenn-pur-2026-12-11-total-136pt5",
+    "timestamp": 1797023788,
+    "title": "Tennessee Volunteers vs. Purdue Boilermakers: O/U 136.5",
+    "token_id": "97114781871752579460252953417217149117525408577142245159743648956195867507186",
+    "transaction_hash": "0x2b81f3dab6552a63a9ea755b13a4518350447fa84d36ef1d3ae475a8bf528df9",
+    "type": "TRADE"
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "takentrades|0x32917e9239bc08beb44c0b3a2eff4c450a87bca9e1032556e42e78a1dcf37d45|928489476397821009102834628220813502668263263564905729067947207935068733441": {
    "book": "takentrades",
    "tr": {
@@ -17472,6 +17916,34 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
+  "takentrades|0x351fc1c331c04657ed86b2e8652aa467f8bc2b21aaee58c8a77746d5e63c4d75|31949516310227278403887866669988526597729452234337767083728574651513237737500": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0xc0f13a760286d44ff2ef0e4cba8154251bd38a86717f9bdba9d438e85af0d4c7",
+    "event_slug": "cbb-wichst-kanst-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "HomeRunHazard",
+    "outcome": "Wichita State Shockers",
+    "outcome_index": 0,
+    "price": 0.5400000253,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+    "pseudonym": "Powerless-Savannah",
+    "side": "BUY",
+    "size": 11.065218,
+    "slug": "cbb-wichst-kanst-2026-12-11-spread-away-5pt5",
+    "timestamp": 1797023827,
+    "title": "Spread: Wichita State Shockers (-5.5)",
+    "token_id": "31949516310227278403887866669988526597729452234337767083728574651513237737500",
+    "transaction_hash": "0x351fc1c331c04657ed86b2e8652aa467f8bc2b21aaee58c8a77746d5e63c4d75",
+    "type": "TRADE",
+    "usdc_size": 5.975218
+   },
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
   "takentrades|0x45e8d8491342d19302c3d2604e60bf310ce8ca46e2fdb1746ae75570d10d7641|863189359059225699102613194247968353596231452268021733862240063949346177024": {
    "book": "takentrades",
    "tr": {
@@ -17496,6 +17968,34 @@
     "transaction_hash": "0x45e8d8491342d19302c3d2604e60bf310ce8ca46e2fdb1746ae75570d10d7641",
     "type": "TRADE",
     "usdc_size": 20.28
+   },
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
+  "takentrades|0x4a2a192c144ce047cc109503b2a6f9ae5eb02dfbb8de6ec2cf409dab61a4586d|31949516310227278403887866669988526597729452234337767083728574651513237737500": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0xc0f13a760286d44ff2ef0e4cba8154251bd38a86717f9bdba9d438e85af0d4c7",
+    "event_slug": "cbb-wichst-kanst-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "HomeRunHazard",
+    "outcome": "Wichita State Shockers",
+    "outcome_index": 0,
+    "price": 0.5400000331,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+    "pseudonym": "Powerless-Savannah",
+    "side": "BUY",
+    "size": 10.869566,
+    "slug": "cbb-wichst-kanst-2026-12-11-spread-away-5pt5",
+    "timestamp": 1797023827,
+    "title": "Spread: Wichita State Shockers (-5.5)",
+    "token_id": "31949516310227278403887866669988526597729452234337767083728574651513237737500",
+    "transaction_hash": "0x4a2a192c144ce047cc109503b2a6f9ae5eb02dfbb8de6ec2cf409dab61a4586d",
+    "type": "TRADE",
+    "usdc_size": 5.869566
    },
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
@@ -17651,6 +18151,34 @@
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "takentrades|0x70920d7eacf36eae9a9a9be08c165840be12345e5a69344c7a2e5435e40e4279|106449355779282025616112358155077313970901760509368021147158129357307624430968": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0xc0f13a760286d44ff2ef0e4cba8154251bd38a86717f9bdba9d438e85af0d4c7",
+    "event_slug": "cbb-wichst-kanst-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "HomeRunHazard",
+    "outcome": "Kansas State Wildcats",
+    "outcome_index": 1,
+    "price": 0.43,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+    "pseudonym": "Powerless-Savannah",
+    "side": "BUY",
+    "size": 1511.63,
+    "slug": "cbb-wichst-kanst-2026-12-11-spread-away-5pt5",
+    "timestamp": 1797023826,
+    "title": "Spread: Wichita State Shockers (-5.5)",
+    "token_id": "106449355779282025616112358155077313970901760509368021147158129357307624430968",
+    "transaction_hash": "0x70920d7eacf36eae9a9a9be08c165840be12345e5a69344c7a2e5435e40e4279",
+    "type": "TRADE",
+    "usdc_size": 650.0009
+   },
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
   "takentrades|0x7099244b3a0ca218d024caa7910f325519268f651cc5a8591bd71e88033e9270|762313055048805197931744315316371536520830118543648210323090423209430876160": {
    "book": "takentrades",
@@ -17944,6 +18472,34 @@
    "trader": "SimpleTony",
    "wallet": "0x52b7fc8a97df5f18974c06a83909f60c81010aa1"
   },
+  "takentrades|0x9e9c683d29d91089d73a807eb0b5047589268c98b6d91ef91f85ef853f764fc8|742295884323984166912499958365654638500956843613753142247716417729820884993": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01a41fe498ff4005f888062e6b25b79668000000000000000000000000000000",
+    "event_slug": "nba-sas-bos-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "HomeRunHazard",
+    "outcome": "Celtics",
+    "outcome_index": 1,
+    "price": 0.52,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+    "pseudonym": "Powerless-Savannah",
+    "side": "BUY",
+    "size": 49.0,
+    "slug": "nba-sas-bos-2026-12-11-spread-away-2pt5",
+    "timestamp": 1797023821,
+    "title": "Spread: Spurs (-2.5)",
+    "token_id": "742295884323984166912499958365654638500956843613753142247716417729820884993",
+    "transaction_hash": "0x9e9c683d29d91089d73a807eb0b5047589268c98b6d91ef91f85ef853f764fc8",
+    "type": "TRADE",
+    "usdc_size": 25.48
+   },
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
   "takentrades|0xa097ce7dac332c2fbcbfe1a9f3071ab9c376d57a0038a7038e5ec0104eca969f|8059367337729258597487113413522066649536852836196280361025494680825031853823": {
    "book": "takentrades",
    "tr": {
@@ -18076,6 +18632,34 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "takentrades|0xaab8d31ba455bea7bc29200c0ea1e37e6bd9c64bff7df6e1063efab5148a287c|31949516310227278403887866669988526597729452234337767083728574651513237737500": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0xc0f13a760286d44ff2ef0e4cba8154251bd38a86717f9bdba9d438e85af0d4c7",
+    "event_slug": "cbb-wichst-kanst-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "HomeRunHazard",
+    "outcome": "Wichita State Shockers",
+    "outcome_index": 0,
+    "price": 0.5400000319,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+    "pseudonym": "Powerless-Savannah",
+    "side": "BUY",
+    "size": 3.130435,
+    "slug": "cbb-wichst-kanst-2026-12-11-spread-away-5pt5",
+    "timestamp": 1797023827,
+    "title": "Spread: Wichita State Shockers (-5.5)",
+    "token_id": "31949516310227278403887866669988526597729452234337767083728574651513237737500",
+    "transaction_hash": "0xaab8d31ba455bea7bc29200c0ea1e37e6bd9c64bff7df6e1063efab5148a287c",
+    "type": "TRADE",
+    "usdc_size": 1.690435
+   },
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
   "takentrades|0xab74d70eedbd5f9ea448ae73c29a0acb1fbbb35db4260a6f1ff05cdf98635141|714791934508986857653022584369936222075467184024361749946110759412495810561": {
    "book": "takentrades",
    "tr": {
@@ -18159,6 +18743,34 @@
    },
    "trader": "SimpleTony",
    "wallet": "0x52b7fc8a97df5f18974c06a83909f60c81010aa1"
+  },
+  "takentrades|0xbd4665ef2888490587c1a1791a786933217c2a223c1e60f4c214ed8d72af5c59|742295884323984166912499958365654638500956843613753142247716417729820884992": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01a41fe498ff4005f888062e6b25b79668000000000000000000000000000000",
+    "event_slug": "nba-sas-bos-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "HomeRunHazard",
+    "outcome": "Spurs",
+    "outcome_index": 0,
+    "price": 0.47,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+    "pseudonym": "Powerless-Savannah",
+    "side": "BUY",
+    "size": 17.0,
+    "slug": "nba-sas-bos-2026-12-11-spread-away-2pt5",
+    "timestamp": 1797023826,
+    "title": "Spread: Spurs (-2.5)",
+    "token_id": "742295884323984166912499958365654638500956843613753142247716417729820884992",
+    "transaction_hash": "0xbd4665ef2888490587c1a1791a786933217c2a223c1e60f4c214ed8d72af5c59",
+    "type": "TRADE",
+    "usdc_size": 7.99
+   },
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
   "takentrades|0xc555336b7198038f906df6a94ebb631b8db1909ba053a98ddbde8b4869a64eb3|97909620429639745623605473205848811839883712093441528733133614839119120459837": {
    "book": "takentrades",
@@ -18312,6 +18924,34 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
+  "takentrades|0xdd779013ee9a70ae944d8b6c3714345776c73042571db2167f7193e8e3eda34c|31949516310227278403887866669988526597729452234337767083728574651513237737500": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0xc0f13a760286d44ff2ef0e4cba8154251bd38a86717f9bdba9d438e85af0d4c7",
+    "event_slug": "cbb-wichst-kanst-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "HomeRunHazard",
+    "outcome": "Wichita State Shockers",
+    "outcome_index": 0,
+    "price": 0.54,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+    "pseudonym": "Powerless-Savannah",
+    "side": "BUY",
+    "size": 11.0,
+    "slug": "cbb-wichst-kanst-2026-12-11-spread-away-5pt5",
+    "timestamp": 1797023827,
+    "title": "Spread: Wichita State Shockers (-5.5)",
+    "token_id": "31949516310227278403887866669988526597729452234337767083728574651513237737500",
+    "transaction_hash": "0xdd779013ee9a70ae944d8b6c3714345776c73042571db2167f7193e8e3eda34c",
+    "type": "TRADE",
+    "usdc_size": 5.94
+   },
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
   "takentrades|0xea59a6c639af2399c9a5a4ac963b7f77591081fa74b07b4b8e98fd8684394954|742295884323984166912499958365654638500956843613753142247716417729820884993": {
    "book": "takentrades",
    "tr": {
@@ -18396,6 +19036,34 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "takentrades|0xefe493340b9b5311f582b4b290837bd99548a6c2e25e78135ed0a1a64679944e|31949516310227278403887866669988526597729452234337767083728574651513237737500": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0xc0f13a760286d44ff2ef0e4cba8154251bd38a86717f9bdba9d438e85af0d4c7",
+    "event_slug": "cbb-wichst-kanst-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "HomeRunHazard",
+    "outcome": "Wichita State Shockers",
+    "outcome_index": 0,
+    "price": 0.5400000127,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+    "pseudonym": "Powerless-Savannah",
+    "side": "BUY",
+    "size": 3.152174,
+    "slug": "cbb-wichst-kanst-2026-12-11-spread-away-5pt5",
+    "timestamp": 1797023827,
+    "title": "Spread: Wichita State Shockers (-5.5)",
+    "token_id": "31949516310227278403887866669988526597729452234337767083728574651513237737500",
+    "transaction_hash": "0xefe493340b9b5311f582b4b290837bd99548a6c2e25e78135ed0a1a64679944e",
+    "type": "TRADE",
+    "usdc_size": 1.702174
+   },
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
   "takentrades|0xf4b03c8398e108748f16749649b4aa2bb92a0bab488b3dfb85134465f66c301c|863189359059225699102613194247968353596231452268021733862240063949346177024": {
    "book": "takentrades",
    "tr": {
@@ -18467,6 +19135,26 @@
     "title": "Spread: Columbia Lions (-11.5)",
     "token_id": "97909620429639745623605473205848811839883712093441528733133614839119120459837",
     "transaction_hash": "0xf5217bbbb99f741ea913c78c9ed0bd741f7290635fa9caed20bd959d04db1ed3",
+    "type": "TRADE"
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "takentrades|0xf85b6ed56eafccc51092d592fae1f5819160523d50b488a9f97b5fad7b132ac0|97114781871752579460252953417217149117525408577142245159743648956195867507186": {
+   "book": "takentrades",
+   "tr": {
+    "condition_id": "0x1b708dd761061766d8173f4193a14dbdc51b5393ded00ac451349eccf2430170",
+    "event_slug": "cbb-tenn-pur-2026-12-11",
+    "outcome": "Under",
+    "price": 0.48,
+    "seen_ts": 1797023797.5254915,
+    "side": "BUY",
+    "size": 29.0,
+    "slug": "cbb-tenn-pur-2026-12-11-total-136pt5",
+    "timestamp": 1797023797,
+    "title": "Tennessee Volunteers vs. Purdue Boilermakers: O/U 136.5",
+    "token_id": "97114781871752579460252953417217149117525408577142245159743648956195867507186",
+    "transaction_hash": "0xf85b6ed56eafccc51092d592fae1f5819160523d50b488a9f97b5fad7b132ac0",
     "type": "TRADE"
    },
    "trader": "VeryLucky888",
