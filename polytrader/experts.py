@@ -163,6 +163,40 @@ def _save(rows):
         w = csv.DictWriter(f, FIELDS); w.writeheader(); w.writerows(rows)
 
 
+def _fill(r, action, pnl="", when=None):
+    """Mirror a pick into state/fills.csv as book "experts" so it shows with the trader books (Dec 11, user)."""
+    from .run import log_fill
+    e = float(r["entry"] or 0)
+    per = e + C.US_TAKER_FEE * e * (1 - e)
+    shares = STAKE / per if per else 0
+    log_fill({"time_utc": when or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"), "book": "experts", "action": action,
+              "trader": f"Sharp or Square ({r['kind'].replace('_', ' ')})", "title": r["event_slug"],
+              "outcome": f"{r['team'].upper()} {float(r['line']):+g}", "category": "Sports", "trader_price": r["entry"],
+              "our_price": r["entry"], "shares": f"{shares:.4f}", "usdc": f"{shares * e:.4f}",
+              "fee": f"{shares * (per - e):.4f}", "pnl": pnl, "note": r["quote"][:80], "us_listed": "True",
+              "us_market": r["market_slug"], "us_price": r["entry"], "event_slug": r["event_slug"],
+              "market_slug": r["market_slug"], "condition_id": "", "token_id": r["market_slug"] + ":" + r["side"], "tx": ""})
+
+
+def sync_book(pf, rows=None):
+    """Rebuild the "experts" book in portfolio.json from experts.csv (paper, $10 per pick, $10k start)."""
+    rows = rows if rows is not None else _load()
+    bk = {"cash": 10_000.0, "start_cash": 10_000.0, "fees": 0.0, "realized_pnl": 0.0, "pending": {}, "positions": {}}
+    for r in rows:
+        if r["status"] not in ("open", "settled") or not r["entry"]: continue
+        e = float(r["entry"]); per = e + C.US_TAKER_FEE * e * (1 - e); sh = STAKE / per
+        bk["fees"] += sh * (per - e)
+        if r["status"] == "settled":
+            bk["realized_pnl"] += float(r["pnl"] or 0); bk["cash"] += float(r["pnl"] or 0)
+        else:
+            bk["cash"] -= STAKE
+            bk["positions"][f"{r['market_slug']}:{r['side']}"] = {
+                "category": "Sports", "condition_id": "", "cost": sh * e, "fee": sh * (per - e), "event_slug": r["event_slug"],
+                "opened_utc": r["seen_utc"], "outcome": f"{r['team'].upper()} {float(r['line']):+g}", "shares": sh,
+                "title": r["event_slug"], "token_id": "", "trader": "Sharp or Square", "trader_price": e, "wallet": ""}
+    pf["books"]["experts"] = bk
+
+
 def update(log=print):
     rows = _load()
     have = {(r["episode"], r["team"]) for r in rows}
@@ -186,6 +220,8 @@ def update(log=print):
                          "status": "no market" if not m else ("record only" if started or not px else "open"),
                          "entry": f"{px:.3f}" if px else "", "close": "", "clv_c": "", "result": "", "pnl": ""})
             have.add((ep, abbr))
+            if rows[-1]["status"] == "open":
+                _fill(rows[-1], "BUY")
             log(f"experts: {ep} {kind} {abbr} {line:+} -> {rows[-1]['market_slug'] or 'no US market'} {rows[-1]['status']} {rows[-1]['entry']}")
     for r in rows:  # closes and settlement
         if r["result"] or not r["market_slug"]: continue
@@ -207,6 +243,7 @@ def update(log=print):
                 cost = e + C.US_TAKER_FEE * e * (1 - e)
                 r["pnl"] = f"{STAKE * (pay / cost - 1):.2f}"
                 r["status"] = "settled"
+                _fill(r, "SETTLE", r["pnl"])
     _save(rows)
     return rows
 

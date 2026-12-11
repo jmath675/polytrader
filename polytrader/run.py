@@ -333,7 +333,7 @@ def main(fast=False):
         print(f"bench update error: {e}")
     try:  # Sharp or Square podcast picks (experts.py): place new picks, track closes, settle
         from . import experts
-        experts.update()
+        experts.sync_book(pf, experts.update())
     except Exception as e:
         print(f"experts update error: {e}")
 
@@ -346,7 +346,7 @@ def main(fast=False):
                 print(f"[{bname}] limit check error {o['title']}: {e}")
 
     # 4: settlement (one gamma call per 40 markets)
-    conds = sorted({p["condition_id"] for bk in pf["books"].values() for p in bk["positions"].values()})
+    conds = sorted({p["condition_id"] for bk in pf["books"].values() for p in bk["positions"].values() if p["condition_id"]})
     mk = {}
     for i in range(0, len(conds), 40):
         try:
@@ -355,6 +355,8 @@ def main(fast=False):
         except Exception as e:
             print(f"settlement lookup error: {e}")
     for bname, bk in pf["books"].items():
+        if bname == "experts":
+            continue  # podcast picks settle on the US site inside experts.update()
         for pid, p in list(bk["positions"].items()):
             try:
                 settle(bk, bname, pid, p, mk.get(p["condition_id"]))
