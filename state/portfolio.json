@@ -1,8 +1,8 @@
 {
  "books": {
   "clv_mid": {
-   "cash": 9972.56497805747,
-   "fees": 3.2304350146768637,
+   "cash": 9962.56497805747,
+   "fees": 3.540230842074947,
    "pending": {},
    "positions": {
     "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f:15656414539384903424813225069725735171047357657446061675878538175172267967894": {
@@ -20,14 +20,30 @@
      "trader": "betabot",
      "trader_price": 0.5,
      "wallet": "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f"
+    },
+    "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f:59446775796332652101681095865724005811227083802268229668922331360501010597643": {
+     "category": "Sports",
+     "condition_id": "0x1b708dd761061766d8173f4193a14dbdc51b5393ded00ac451349eccf2430170",
+     "cost": 9.690204172601916,
+     "event_slug": "cbb-tenn-pur-2026-12-11",
+     "fee": 0.30979582739808326,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-11 22:11",
+     "outcome": "Over",
+     "shares": 17.944822541855398,
+     "title": "Tennessee Volunteers vs. Purdue Boilermakers: O/U 136.5",
+     "token_id": "59446775796332652101681095865724005811227083802268229668922331360501010597643",
+     "trader": "betabot",
+     "trader_price": 0.5378381297,
+     "wallet": "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f"
     }
    },
    "realized_pnl": -17.435021942531364,
    "start_cash": 10000.0
   },
   "clv_rules": {
-   "cash": 9981.80760665238,
-   "fees": 2.8803634458085017,
+   "cash": 9971.80760665238,
+   "fees": 3.190159273206585,
    "pending": {},
    "positions": {
     "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f:15656414539384903424813225069725735171047357657446061675878538175172267967894": {
@@ -44,6 +60,22 @@
      "token_id": "15656414539384903424813225069725735171047357657446061675878538175172267967894",
      "trader": "betabot",
      "trader_price": 0.5,
+     "wallet": "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f"
+    },
+    "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f:59446775796332652101681095865724005811227083802268229668922331360501010597643": {
+     "category": "Sports",
+     "condition_id": "0x1b708dd761061766d8173f4193a14dbdc51b5393ded00ac451349eccf2430170",
+     "cost": 9.690204172601916,
+     "event_slug": "cbb-tenn-pur-2026-12-11",
+     "fee": 0.30979582739808326,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-11 22:11",
+     "outcome": "Over",
+     "shares": 17.944822541855398,
+     "title": "Tennessee Volunteers vs. Purdue Boilermakers: O/U 136.5",
+     "token_id": "59446775796332652101681095865724005811227083802268229668922331360501010597643",
+     "trader": "betabot",
+     "trader_price": 0.5378381297,
      "wallet": "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f"
     }
    },
@@ -76,8 +108,8 @@
    "start_cash": 10000.0
   },
   "clv_tryout": {
-   "cash": 9952.542181095318,
-   "fees": 13.186331340191368,
+   "cash": 9942.542181095318,
+   "fees": 13.496127167589451,
    "pending": {},
    "positions": {
     "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f:15656414539384903424813225069725735171047357657446061675878538175172267967894": {
@@ -95,15 +127,51 @@
      "trader": "betabot",
      "trader_price": 0.5,
      "wallet": "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f"
+    },
+    "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f:59446775796332652101681095865724005811227083802268229668922331360501010597643": {
+     "category": "Sports",
+     "condition_id": "0x1b708dd761061766d8173f4193a14dbdc51b5393ded00ac451349eccf2430170",
+     "cost": 9.690204172601916,
+     "event_slug": "cbb-tenn-pur-2026-12-11",
+     "fee": 0.30979582739808326,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-11 22:11",
+     "outcome": "Over",
+     "shares": 17.944822541855398,
+     "title": "Tennessee Volunteers vs. Purdue Boilermakers: O/U 136.5",
+     "token_id": "59446775796332652101681095865724005811227083802268229668922331360501010597643",
+     "trader": "betabot",
+     "trader_price": 0.5378381297,
+     "wallet": "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f"
     }
    },
    "realized_pnl": -37.45781890468271,
    "start_cash": 10000.0
   },
   "clv_tryout_limit": {
-   "cash": 10033.927808674947,
+   "cash": 10023.927808674947,
    "fees": 0.0,
-   "pending": {},
+   "pending": {
+    "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f:59446775796332652101681095865724005811227083802268229668922331360501010597643": {
+     "bid": 0.5378381297,
+     "book": "clv_tryout_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0x1b708dd761061766d8173f4193a14dbdc51b5393ded00ac451349eccf2430170",
+     "event_slug": "cbb-tenn-pur-2026-12-11",
+     "market_slug": "cbb-tenn-pur-2026-12-11-total-136pt5",
+     "outcome": "Over",
+     "posted_ts": 1797027114,
+     "time_utc": "2026-12-11 22:11",
+     "title": "Tennessee Volunteers vs. Purdue Boilermakers: O/U 136.5",
+     "token_id": "59446775796332652101681095865724005811227083802268229668922331360501010597643",
+     "trade_ts": 1797027105,
+     "trader": "betabot",
+     "trader_price": 0.5378381297,
+     "tx": "0x24cadcb94a68563d46794a7011a7addd49e7a72d0193d57db692ed1fcea97892",
+     "wallet": "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f"
+    }
+   },
    "positions": {},
    "realized_pnl": 33.92780867494757,
    "start_cash": 10000.0
@@ -117,8 +185,8 @@
    "start_cash": 10000.0
   },
   "clv_usgate2c": {
-   "cash": 9978.809880319284,
-   "fees": 12.000729925497337,
+   "cash": 9968.809880319284,
+   "fees": 12.317047414712135,
    "pending": {},
    "positions": {
     "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f:15656414539384903424813225069725735171047357657446061675878538175172267967894": {
@@ -135,6 +203,22 @@
      "token_id": "15656414539384903424813225069725735171047357657446061675878538175172267967894",
      "trader": "betabot",
      "trader_price": 0.5,
+     "wallet": "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f"
+    },
+    "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f:59446775796332652101681095865724005811227083802268229668922331360501010597643": {
+     "category": "Sports",
+     "condition_id": "0x1b708dd761061766d8173f4193a14dbdc51b5393ded00ac451349eccf2430170",
+     "cost": 9.683682510785202,
+     "event_slug": "cbb-tenn-pur-2026-12-11",
+     "fee": 0.31631748921479863,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-11 22:11",
+     "outcome": "Over",
+     "shares": 18.27109907695321,
+     "title": "Tennessee Volunteers vs. Purdue Boilermakers: O/U 136.5",
+     "token_id": "59446775796332652101681095865724005811227083802268229668922331360501010597643",
+     "trader": "betabot",
+     "trader_price": 0.5378381297,
      "wallet": "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f"
     }
    },
@@ -408,8 +492,8 @@
    "start_cash": 10000.0
   },
   "edge_sized_usgate": {
-   "cash": 9675.513563279528,
-   "fees": 75.04499086467219,
+   "cash": 9667.792138431243,
+   "fees": 75.31317820122666,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:101753798802000575380000835348550441045944842094504143766502853324935421880252": {
@@ -975,18 +1059,34 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:945389144793689118985455475203683307348099906160344425177123380343661920769": {
      "category": "Unknown",
      "condition_id": "0x021712404e7e90a46bcb9bc0c0c442d906000300000000000000000000000200",
-     "cost": 7.616287123982122,
+     "cost": 7.3067335981124995,
      "event_slug": "epl-liv-lee-2026-12-12",
-     "fee": 0.28054593621188145,
+     "fee": 0.2691435320864739,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-08 10:29",
      "outcome": "No",
-     "shares": 16.204866221238557,
+     "shares": 15.5462416981117,
      "title": "Will Leeds United FC win on 2026-12-12?",
      "token_id": "945389144793689118985455475203683307348099906160344425177123380343661920769",
      "trader": "VeryLucky888",
      "trader_price": 0.7700000218,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f:59446775796332652101681095865724005811227083802268229668922331360501010597643": {
+     "category": "Sports",
+     "condition_id": "0x1b708dd761061766d8173f4193a14dbdc51b5393ded00ac451349eccf2430170",
+     "cost": 7.940619658843864,
+     "event_slug": "cbb-tenn-pur-2026-12-11",
+     "fee": 0.25938034115613484,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-11 22:11",
+     "outcome": "Over",
+     "shares": 14.98230124310163,
+     "title": "Tennessee Volunteers vs. Purdue Boilermakers: O/U 136.5",
+     "token_id": "59446775796332652101681095865724005811227083802268229668922331360501010597643",
+     "trader": "betabot",
+     "trader_price": 0.5378381297,
+     "wallet": "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f"
     },
     "0xa974826f82380f9bb3d5b9c722c50f82fb1aef79:44387695561203530528206950180388011556836238347802640685873183577181944464969": {
      "category": "Sports",
@@ -1085,7 +1185,7 @@
      "wallet": "0xe16d3f2a5807999b358affd9445c3a09e45e5e30"
     }
    },
-   "realized_pnl": -56.41825008619767,
+   "realized_pnl": -56.26063086447718,
    "start_cash": 10000.0
   },
   "elections": {
@@ -1136,8 +1236,8 @@
    "start_cash": 10000.0
   },
   "homerunhazard": {
-   "cash": 6524.732624920082,
-   "fees": 1411.8205347457206,
+   "cash": 6514.732624920082,
+   "fees": 1412.1172608611118,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:100573058146778720275519698942392876027317097107502041639460210604122569101110": {
@@ -2804,6 +2904,22 @@
      "trader_price": 0.4700000121044043,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:60486778763166618056446423367271663782028953647652777218348755515003795934293": {
+     "category": "Sports",
+     "condition_id": "0x73bf3cd7826431accad707181ceb6b80d80f2bb57790c2de597a8fb54f1d2e4f",
+     "cost": 9.703273884608667,
+     "event_slug": "cbb-army-colmb-2026-12-11",
+     "fee": 0.29672611539133303,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-11 22:11",
+     "outcome": "Over",
+     "shares": 17.327274793944046,
+     "title": "Army Black Knights vs. Columbia Lions: O/U 137.5",
+     "token_id": "60486778763166618056446423367271663782028953647652777218348755515003795934293",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.54,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:607217091145175799857253502348048683824082634119601888120322144709183012864": {
      "category": "Sports",
      "condition_id": "0x0157ac35b15a2b09fad7f4b4beb0ebc1b8000000000000000000000000000000",
@@ -3849,8 +3965,8 @@
    "start_cash": 10000.0
   },
   "hrh_filtered": {
-   "cash": 7917.099654661468,
-   "fees": 809.1417160577514,
+   "cash": 7907.099654661468,
+   "fees": 809.4384421731428,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:101753798802000575380000835348550441045944842094504143766502853324935421880252": {
@@ -4893,6 +5009,22 @@
      "trader_price": 0.42,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:60486778763166618056446423367271663782028953647652777218348755515003795934293": {
+     "category": "Sports",
+     "condition_id": "0x73bf3cd7826431accad707181ceb6b80d80f2bb57790c2de597a8fb54f1d2e4f",
+     "cost": 9.703273884608667,
+     "event_slug": "cbb-army-colmb-2026-12-11",
+     "fee": 0.29672611539133303,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-11 22:11",
+     "outcome": "Over",
+     "shares": 17.327274793944046,
+     "title": "Army Black Knights vs. Columbia Lions: O/U 137.5",
+     "token_id": "60486778763166618056446423367271663782028953647652777218348755515003795934293",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.54,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:607217091145175799857253502348048683824082634119601888120322144709183012864": {
      "category": "Sports",
      "condition_id": "0x0157ac35b15a2b09fad7f4b4beb0ebc1b8000000000000000000000000000000",
@@ -5602,8 +5734,8 @@
    "start_cash": 10000.0
   },
   "hrh_filtered_scaled": {
-   "cash": 7359.892349553842,
-   "fees": 1121.8735273114225,
+   "cash": 7349.892349553842,
+   "fees": 1122.1702534268138,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:101753798802000575380000835348550441045944842094504143766502853324935421880252": {
@@ -6646,6 +6778,22 @@
      "trader_price": 0.42,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:60486778763166618056446423367271663782028953647652777218348755515003795934293": {
+     "category": "Sports",
+     "condition_id": "0x73bf3cd7826431accad707181ceb6b80d80f2bb57790c2de597a8fb54f1d2e4f",
+     "cost": 9.703273884608667,
+     "event_slug": "cbb-army-colmb-2026-12-11",
+     "fee": 0.29672611539133303,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-11 22:11",
+     "outcome": "Over",
+     "shares": 17.327274793944046,
+     "title": "Army Black Knights vs. Columbia Lions: O/U 137.5",
+     "token_id": "60486778763166618056446423367271663782028953647652777218348755515003795934293",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.54,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:607217091145175799857253502348048683824082634119601888120322144709183012864": {
      "category": "Sports",
      "condition_id": "0x0157ac35b15a2b09fad7f4b4beb0ebc1b8000000000000000000000000000000",
@@ -7428,8 +7576,8 @@
    "start_cash": 10000.0
   },
   "millionaires": {
-   "cash": 7050.01835095744,
-   "fees": 783.8002554308681,
+   "cash": 7050.350039216911,
+   "fees": 783.8063593352692,
    "pending": {},
    "positions": {
     "0x629bc4a1e53e1d475beb7ea3d388791e96dd995a:55764212211467781322980371912612507865974994976253196346176314491480419639168": {
@@ -8843,13 +8991,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:945389144793689118985455475203683307348099906160344425177123380343661920769": {
      "category": "Unknown",
      "condition_id": "0x021712404e7e90a46bcb9bc0c0c442d906000300000000000000000000000200",
-     "cost": 8.760320725043085,
+     "cost": 8.404269525286322,
      "event_slug": "epl-liv-lee-2026-12-12",
-     "fee": 0.13394530388590878,
+     "fee": 0.1285012810416279,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-05 20:41",
      "outcome": "No",
-     "shares": 11.231180416721905,
+     "shares": 10.77470451959785,
      "title": "Will Leeds United FC win on 2026-12-12?",
      "token_id": "945389144793689118985455475203683307348099906160344425177123380343661920769",
      "trader": "VeryLucky888",
@@ -9449,32 +9597,13 @@
      "wallet": "0xf705fa045201391d9632b7f3cde06a5e24453ca7"
     }
    },
-   "realized_pnl": -1818.5705129357323,
+   "realized_pnl": -1818.6003198988626,
    "start_cash": 10000.0
   },
   "millionaires_limit": {
-   "cash": 9817.173567667298,
+   "cash": 9827.173567667298,
    "fees": 26.899425746985184,
    "pending": {
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:48480340579710997210031097080173357818515005176278590693348238930078850401318": {
-     "bid": 0.44,
-     "book": "millionaires_limit",
-     "budget": 10.0,
-     "category": "Sports",
-     "condition_id": "0xbb012d4af80b3cb7ee13a3a3b1f0083c254a069803a0d1b246e75c8af907fa5d",
-     "event_slug": "nfl-atl-cle-2026-12-13",
-     "market_slug": "nfl-atl-cle-2026-12-13-total-34pt5",
-     "outcome": "Under",
-     "posted_ts": 1797025262,
-     "time_utc": "2026-12-11 21:40",
-     "title": "Falcons vs. Browns: O/U 34.5",
-     "token_id": "48480340579710997210031097080173357818515005176278590693348238930078850401318",
-     "trade_ts": 1797025229,
-     "trader": "VeryLucky888",
-     "trader_price": 0.44,
-     "tx": "0x23ae92771a597a90a21859455fec408241a6ba59ea85c12e9035768af7db757e",
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:808359414712058931523194337734384187973305845629049344812673403270065029121": {
      "bid": 0.6300000065,
      "book": "millionaires_limit",
@@ -10540,8 +10669,8 @@
    "start_cash": 10000.0
   },
   "millionaires_rules": {
-   "cash": 8356.435923423254,
-   "fees": 280.085590777826,
+   "cash": 8356.78650868536,
+   "fees": 280.09204243495657,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1002783170544826471978520290579835181082033333953535711718574330572410191873": {
@@ -12035,13 +12164,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:945389144793689118985455475203683307348099906160344425177123380343661920769": {
      "category": "Unknown",
      "condition_id": "0x021712404e7e90a46bcb9bc0c0c442d906000300000000000000000000000200",
-     "cost": 9.259415278714647,
+     "cost": 8.883079066547456,
      "event_slug": "epl-liv-lee-2026-12-12",
-     "fee": 0.14157645961154694,
+     "fee": 0.13582227892751061,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-08 10:29",
      "outcome": "No",
-     "shares": 11.871045229121343,
+     "shares": 11.388562905830074,
      "title": "Will Leeds United FC win on 2026-12-12?",
      "token_id": "945389144793689118985455475203683307348099906160344425177123380343661920769",
      "trader": "VeryLucky888",
@@ -12401,12 +12530,12 @@
      "wallet": "0xe16d3f2a5807999b358affd9445c3a09e45e5e30"
     }
    },
-   "realized_pnl": -630.1121962861647,
+   "realized_pnl": -630.143701416911,
    "start_cash": 10000.0
   },
   "millionaires_usgate": {
-   "cash": 9921.913048797403,
-   "fees": 109.95140271308227,
+   "cash": 9922.452071805963,
+   "fees": 109.96132210220844,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1002783170544826471978520290579835181082033333953535711718574330572410192385": {
@@ -12636,13 +12765,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:945389144793689118985455475203683307348099906160344425177123380343661920769": {
      "category": "Unknown",
      "condition_id": "0x021712404e7e90a46bcb9bc0c0c442d906000300000000000000000000000200",
-     "cost": 8.57828490447274,
+     "cost": 8.229632300537647,
      "event_slug": "epl-liv-lee-2026-12-12",
-     "fee": 0.3159811244562535,
+     "fee": 0.30313850579030427,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-05 20:41",
      "outcome": "No",
-     "shares": 18.251670009516474,
+     "shares": 17.50985595859074,
      "title": "Will Leeds United FC win on 2026-12-12?",
      "token_id": "945389144793689118985455475203683307348099906160344425177123380343661920769",
      "trader": "VeryLucky888",
@@ -12730,12 +12859,12 @@
      "wallet": "0xe16d3f2a5807999b358affd9445c3a09e45e5e30"
     }
    },
-   "realized_pnl": 88.28356354864755,
+   "realized_pnl": 88.46109133460538,
    "start_cash": 10000.0
   },
   "millionaires_usgate1c": {
-   "cash": 8790.745316141612,
-   "fees": 309.5163710099451,
+   "cash": 8791.284339150172,
+   "fees": 309.5262903990713,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1002783170544826471978520290579835181082033333953535711718574330572410191873": {
@@ -13733,13 +13862,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:945389144793689118985455475203683307348099906160344425177123380343661920769": {
      "category": "Unknown",
      "condition_id": "0x021712404e7e90a46bcb9bc0c0c442d906000300000000000000000000000200",
-     "cost": 8.57828490447274,
+     "cost": 8.229632300537647,
      "event_slug": "epl-liv-lee-2026-12-12",
-     "fee": 0.3159811244562535,
+     "fee": 0.30313850579030427,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-05 20:41",
      "outcome": "No",
-     "shares": 18.251670009516474,
+     "shares": 17.50985595859074,
      "title": "Will Leeds United FC win on 2026-12-12?",
      "token_id": "945389144793689118985455475203683307348099906160344425177123380343661920769",
      "trader": "VeryLucky888",
@@ -13907,12 +14036,12 @@
      "wallet": "0xe16d3f2a5807999b358affd9445c3a09e45e5e30"
     }
    },
-   "realized_pnl": -552.272281189272,
+   "realized_pnl": -552.0947534033141,
    "start_cash": 10000.0
   },
   "millionaires_usgate2c": {
-   "cash": 8552.429328612048,
-   "fees": 388.0906280555969,
+   "cash": 8552.968351620608,
+   "fees": 388.1005474447231,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1002783170544826471978520290579835181082033333953535711718574330572410191873": {
@@ -15086,13 +15215,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:945389144793689118985455475203683307348099906160344425177123380343661920769": {
      "category": "Unknown",
      "condition_id": "0x021712404e7e90a46bcb9bc0c0c442d906000300000000000000000000000200",
-     "cost": 8.57828490447274,
+     "cost": 8.229632300537647,
      "event_slug": "epl-liv-lee-2026-12-12",
-     "fee": 0.3159811244562535,
+     "fee": 0.30313850579030427,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-05 20:41",
      "outcome": "No",
-     "shares": 18.251670009516474,
+     "shares": 17.50985595859074,
      "title": "Will Leeds United FC win on 2026-12-12?",
      "token_id": "945389144793689118985455475203683307348099906160344425177123380343661920769",
      "trader": "VeryLucky888",
@@ -15292,7 +15421,7 @@
      "wallet": "0xe16d3f2a5807999b358affd9445c3a09e45e5e30"
     }
    },
-   "realized_pnl": -682.4059167393052,
+   "realized_pnl": -682.2283889533473,
    "start_cash": 10000.0
   },
   "monthly_picks": {
@@ -16279,13 +16408,13 @@
  "cursor": {
   "clv_mid:0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": 1796973876,
   "clv_mid:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796700494,
-  "clv_mid:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797023154,
+  "clv_mid:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797027105,
   "clv_mid:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796601189,
   "clv_mid:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797022066,
   "clv_mid:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796703125,
   "clv_rules:0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": 1796973876,
   "clv_rules:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796700494,
-  "clv_rules:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797023154,
+  "clv_rules:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797027105,
   "clv_rules:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796678228,
   "clv_rules:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797022066,
   "clv_rules:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796703125,
@@ -16296,7 +16425,7 @@
   "clv_strong:0x52ed504e3c3c7cfceaa61dc4f23a6e29d79f8db7": 1797025703,
   "clv_strong:0x54ac698b73ded7cba348bec6a8a9af0299ee47e6": 1796937517,
   "clv_strong:0x54ce7dd357766fc3255645e55ef41edd51cc9f80": 1797023133,
-  "clv_strong:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797023154,
+  "clv_strong:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797027105,
   "clv_strong:0x8314fd1f002a4e9bbf4b5abb939e24949a4e0f1e": 1797004576,
   "clv_strong:0xa19df895ec6624b12d86ca3036648b85825f3909": 1796937517,
   "clv_strong:0xa8b380701d5bbc4442d02c9e6b9f0d6a9113aeb0": 1796937517,
@@ -16307,25 +16436,25 @@
   "clv_strong:0xf163625aa894e79b73629926992e142b740eca34": 1796937517,
   "clv_tryout:0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": 1796973876,
   "clv_tryout:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796700494,
-  "clv_tryout:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797023154,
+  "clv_tryout:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797027105,
   "clv_tryout:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "clv_tryout:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797022066,
   "clv_tryout:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796703125,
   "clv_tryout_limit:0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": 1796973876,
   "clv_tryout_limit:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796700494,
-  "clv_tryout_limit:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797023154,
+  "clv_tryout_limit:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797027105,
   "clv_tryout_limit:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "clv_tryout_limit:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797022066,
   "clv_tryout_limit:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796703125,
   "clv_usgate2c:0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": 1796973876,
   "clv_usgate2c:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796700494,
-  "clv_usgate2c:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797023154,
+  "clv_usgate2c:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797027105,
   "clv_usgate2c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "clv_usgate2c:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797022066,
   "clv_usgate2c:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796703125,
   "clv_usgate:0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": 1796973876,
   "clv_usgate:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796700494,
-  "clv_usgate:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797023154,
+  "clv_usgate:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797027105,
   "clv_usgate:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "clv_usgate:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797022066,
   "clv_usgate:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796703125,
@@ -16414,11 +16543,11 @@
   "edge_sized_usgate:0x3f2c106ce6f2b22c5db52feba19be7dabc45db9d": 1796678228,
   "edge_sized_usgate:0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": 1796973876,
   "edge_sized_usgate:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796678228,
-  "edge_sized_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797026729,
+  "edge_sized_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797027087,
   "edge_sized_usgate:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796700494,
   "edge_sized_usgate:0x56280cd4cf8f902b3971338ddb04038e9dbfabbc": 1796964181,
-  "edge_sized_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027012,
-  "edge_sized_usgate:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797023154,
+  "edge_sized_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027081,
+  "edge_sized_usgate:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797027105,
   "edge_sized_usgate:0x970998da056e60c707d9b1fc55cfdf3d68c252ab": 1797024718,
   "edge_sized_usgate:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796678228,
   "edge_sized_usgate:0xa974826f82380f9bb3d5b9c722c50f82fb1aef79": 1797026358,
@@ -16429,19 +16558,19 @@
   "edge_sized_usgate:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796703125,
   "edge_sized_usgate:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797019909,
   "edge_sized_usgate:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1797026566,
-  "edge_sized_usgate:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1797026995,
+  "edge_sized_usgate:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1797027102,
   "edge_sized_usgate:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1797019911,
   "edge_sized_usgate:0xeecca68c6ba447d104fe8945aa143344dd858392": 1796951655,
   "edge_sized_usgate:0xf64745161e46cbd2143f021edd92cf6bed850ccb": 1797025393,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797026729,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797026729,
-  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797026729,
-  "hrh_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797026729,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797027087,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797027087,
+  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797027087,
+  "hrh_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797027087,
   "millionaires:0x44c1dfe43260c94ed4f1d00de2e1f80fb113ebc1": 1796151890,
   "millionaires:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027012,
+  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027081,
   "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
@@ -16457,7 +16586,7 @@
   "millionaires:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_limit:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027012,
+  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027081,
   "millionaires_limit:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_limit:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_limit:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -16468,28 +16597,28 @@
   "millionaires_limit:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797019909,
   "millionaires_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_mid:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796601189,
-  "millionaires_mid:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027012,
+  "millionaires_mid:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027081,
   "millionaires_mid:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796601189,
   "millionaires_mid:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796601189,
   "millionaires_mid:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797026382,
   "millionaires_mid:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797020046,
   "millionaires_mid:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797019909,
   "millionaires_rules:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796678228,
-  "millionaires_rules:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027012,
+  "millionaires_rules:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027081,
   "millionaires_rules:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796678228,
   "millionaires_rules:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796678228,
   "millionaires_rules:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797026382,
   "millionaires_rules:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797020046,
   "millionaires_rules:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797019909,
   "millionaires_usgate1c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
-  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027012,
+  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027081,
   "millionaires_usgate1c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate1c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate1c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797026382,
   "millionaires_usgate1c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797020046,
   "millionaires_usgate1c:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797019909,
   "millionaires_usgate2c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
-  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027012,
+  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027081,
   "millionaires_usgate2c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate2c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate2c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797026382,
@@ -16497,7 +16626,7 @@
   "millionaires_usgate2c:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797019909,
   "millionaires_usgate:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires_usgate:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027012,
+  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027081,
   "millionaires_usgate:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_usgate:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_usgate:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -16511,8 +16640,8 @@
   "monthly_picks:0x6139c42e48cf190e67a0a85d492413b499336b7a": 1797006431,
   "monthly_picks:0x76eca4109d0dfe8649d5e3861dfccac67ae7d630": 1796878825,
   "monthly_picks:0xd24b95551eb288ff82bb625dcd7f32f62abdef76": 1796909112,
-  "monthly_picks:0xe234959595e01dacd391a9502a6ad0edf4e3304a": 1797026452,
-  "monthly_picks:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1797026995,
+  "monthly_picks:0xe234959595e01dacd391a9502a6ad0edf4e3304a": 1797027071,
+  "monthly_picks:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1797027102,
   "monthly_picks:0xeecca68c6ba447d104fe8945aa143344dd858392": 1796951655,
   "nonsports_limit:0x000d257d2dc7616feaef4ae0f14600fdf50a758e": 1796333301,
   "nonsports_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
@@ -16585,7 +16714,7 @@
   "nonsports_limit:0xc4a68d127318fd917a188c35e839a0707e374e4e": 1796645278,
   "nonsports_limit:0xc9f4bec86118be62d973fd53004efca8fed8c1e4": 1797023568,
   "nonsports_limit:0xd1049158a102840ce595efc6ab683a0cb6fbacef": 1796635750,
-  "nonsports_limit:0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2": 1797026341,
+  "nonsports_limit:0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2": 1797027042,
   "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796644763,
   "nonsports_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1797020545,
   "nonsports_limit:0xe015b5a2a299167be835a2fd1e86f09c49e06ffd": 1796996701,
@@ -16600,12 +16729,12 @@
   "nonsports_limit:0xec1fe51724fefc0b238514e88837dbcaa07bd325": 1796940133,
   "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1797026046,
   "nonsports_limit:0xf3ce7f04dde4f8c5aed19a20e5ecd8520e5ca57a": 1797021748,
-  "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1797026976,
+  "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1797027033,
   "nonsports_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1797022863,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796638724,
-  "takentrades:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797026729,
+  "takentrades:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797027087,
   "takentrades:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1797026284,
-  "takentrades:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027012,
+  "takentrades:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797027081,
   "takentrades:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797022066,
   "takentrades:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797026382,
   "tryout:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
@@ -16637,7 +16766,7 @@
   "tryout:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797020046,
   "tryout:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796338702,
   "tryout:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1797026566,
-  "tryout:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1797026995,
+  "tryout:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1797027102,
   "tryout:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1797019911,
   "tryout:0xf1f9a438f2697381b4ac8eb283d6f4dd772d1245": 1796256102,
   "tryout:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
@@ -16671,7 +16800,7 @@
   "tryout_limit:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797020046,
   "tryout_limit:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796338702,
   "tryout_limit:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1797026566,
-  "tryout_limit:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1797026995,
+  "tryout_limit:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1797027102,
   "tryout_limit:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1797019911,
   "tryout_limit:0xf1f9a438f2697381b4ac8eb283d6f4dd772d1245": 1796288379,
   "tryout_limit:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
@@ -16684,7 +16813,7 @@
   "tryout_rules:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797022066,
   "tryout_rules:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797020046,
   "tryout_rules:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1797026566,
-  "tryout_rules:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1797026995,
+  "tryout_rules:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1797027102,
   "tryout_rules:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1797019911,
   "tryout_usgate:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796288379,
   "tryout_usgate:0x028602e5b0909dd7864f884f899ff287a72cf61d": 1796328285,
@@ -16715,14 +16844,42 @@
   "tryout_usgate:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797020046,
   "tryout_usgate:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796338702,
   "tryout_usgate:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1797026566,
-  "tryout_usgate:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1797026995,
+  "tryout_usgate:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1797027102,
   "tryout_usgate:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1797019911,
   "tryout_usgate:0xf1f9a438f2697381b4ac8eb283d6f4dd772d1245": 1796288379,
   "tryout_usgate:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
   "tryout_usgate:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796288379
  },
- "last_run_utc": "2026-12-11 22:10",
+ "last_run_utc": "2026-12-11 22:11",
  "taker_wait": {
+  "clv_usgate|0x24cadcb94a68563d46794a7011a7addd49e7a72d0193d57db692ed1fcea97892|59446775796332652101681095865724005811227083802268229668922331360501010597643": {
+   "book": "clv_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x1b708dd761061766d8173f4193a14dbdc51b5393ded00ac451349eccf2430170",
+    "event_slug": "cbb-tenn-pur-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "betabot",
+    "outcome": "Over",
+    "outcome_index": 0,
+    "price": 0.5378381297,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f",
+    "pseudonym": "Unruly-Hacksaw",
+    "side": "BUY",
+    "size": 6902.634445,
+    "slug": "cbb-tenn-pur-2026-12-11-total-136pt5",
+    "timestamp": 1797027105,
+    "title": "Tennessee Volunteers vs. Purdue Boilermakers: O/U 136.5",
+    "token_id": "59446775796332652101681095865724005811227083802268229668922331360501010597643",
+    "transaction_hash": "0x24cadcb94a68563d46794a7011a7addd49e7a72d0193d57db692ed1fcea97892",
+    "type": "TRADE",
+    "usdc_size": 3798.28879
+   },
+   "trader": "betabot",
+   "wallet": "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f"
+  },
   "clv_usgate|0x6c6e7879e4ed78fa88225ba9d65e8da68d1ad651d19fb9923006572711b3af8d|1393973955914229270063977868808121908053827466714423740770108987030259105792": {
    "book": "clv_usgate",
    "tr": {
@@ -16801,6 +16958,34 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
+  "hrh_usgate|0x261878b8434ea6adcadfc87927a949458634ed506f31d80a49477ad579877f9b|60486778763166618056446423367271663782028953647652777218348755515003795934293": {
+   "book": "hrh_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x73bf3cd7826431accad707181ceb6b80d80f2bb57790c2de597a8fb54f1d2e4f",
+    "event_slug": "cbb-army-colmb-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "HomeRunHazard",
+    "outcome": "Over",
+    "outcome_index": 0,
+    "price": 0.54,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+    "pseudonym": "Powerless-Savannah",
+    "side": "BUY",
+    "size": 16.3,
+    "slug": "cbb-army-colmb-2026-12-11-total-137pt5",
+    "timestamp": 1797027087,
+    "title": "Army Black Knights vs. Columbia Lions: O/U 137.5",
+    "token_id": "60486778763166618056446423367271663782028953647652777218348755515003795934293",
+    "transaction_hash": "0x261878b8434ea6adcadfc87927a949458634ed506f31d80a49477ad579877f9b",
+    "type": "TRADE",
+    "usdc_size": 8.802
+   },
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
   "hrh_usgate|0x4dd507507fdedc6d28f8a834a9cae4f47a2335dd0132a5e4f5b447bf92407584|34922783177958580205587009928983799935630271072227934700162721053204569360955": {
    "book": "hrh_usgate",
    "tr": {
@@ -16817,6 +17002,34 @@
     "token_id": "34922783177958580205587009928983799935630271072227934700162721053204569360955",
     "transaction_hash": "0x4dd507507fdedc6d28f8a834a9cae4f47a2335dd0132a5e4f5b447bf92407584",
     "type": "TRADE"
+   },
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
+  "hrh_usgate|0x5de55fd08e9d8abf756e54e107ba21b91b96a583abc6dd59e03a1e66ea1a36a2|733478228137052511270505318942343975747056339627927487568882458966326509569": {
+   "book": "hrh_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x019f224b8d50b3c5a7cfc3408740f4024f000000000000000000000000000000",
+    "event_slug": "nba-sas-bos-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "HomeRunHazard",
+    "outcome": "Under",
+    "outcome_index": 1,
+    "price": 0.47,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+    "pseudonym": "Powerless-Savannah",
+    "side": "BUY",
+    "size": 17.0,
+    "slug": "nba-sas-bos-2026-12-11-total-212pt5",
+    "timestamp": 1797027076,
+    "title": "Spurs vs. Celtics: O/U 212.5",
+    "token_id": "733478228137052511270505318942343975747056339627927487568882458966326509569",
+    "transaction_hash": "0x5de55fd08e9d8abf756e54e107ba21b91b96a583abc6dd59e03a1e66ea1a36a2",
+    "type": "TRADE",
+    "usdc_size": 7.99
    },
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
@@ -17001,6 +17214,34 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "millionaires_usgate|0xedeeef60825bb645ed2fd5d1e01e879a0f705e0fb86cef2c680718907b8ebefb|714791934508986857653022584369936222075467184024361749946110759412495810561": {
+   "book": "millionaires_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01948ed26640b695e7ef2c41f927c99bae000000000000000000000000000000",
+    "event_slug": "bknbb-sc-bau-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "Under",
+    "outcome_index": 1,
+    "price": 0.5100000509,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 5.306123,
+    "slug": "bknbb-sc-bau-2026-12-11-total-158pt5",
+    "timestamp": 1797027081,
+    "title": "SC Corinthians Paulista vs. Bauru Basket SP: O/U 158.5",
+    "token_id": "714791934508986857653022584369936222075467184024361749946110759412495810561",
+    "transaction_hash": "0xedeeef60825bb645ed2fd5d1e01e879a0f705e0fb86cef2c680718907b8ebefb",
+    "type": "TRADE",
+    "usdc_size": 2.706123
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "takentrades|0x123e2ae91b0e6553bd1dea4e44ec17fce42c4e19816ac2515ab3e9dd014fbd3a|31047493493703478724705460425564729143735170684501711286001935755240770624807": {
    "book": "takentrades",
    "tr": {
@@ -17097,6 +17338,34 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
+  "takentrades|0x261878b8434ea6adcadfc87927a949458634ed506f31d80a49477ad579877f9b|60486778763166618056446423367271663782028953647652777218348755515003795934293": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x73bf3cd7826431accad707181ceb6b80d80f2bb57790c2de597a8fb54f1d2e4f",
+    "event_slug": "cbb-army-colmb-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "HomeRunHazard",
+    "outcome": "Over",
+    "outcome_index": 0,
+    "price": 0.54,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+    "pseudonym": "Powerless-Savannah",
+    "side": "BUY",
+    "size": 16.3,
+    "slug": "cbb-army-colmb-2026-12-11-total-137pt5",
+    "timestamp": 1797027087,
+    "title": "Army Black Knights vs. Columbia Lions: O/U 137.5",
+    "token_id": "60486778763166618056446423367271663782028953647652777218348755515003795934293",
+    "transaction_hash": "0x261878b8434ea6adcadfc87927a949458634ed506f31d80a49477ad579877f9b",
+    "type": "TRADE",
+    "usdc_size": 8.802
+   },
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
   "takentrades|0x428e57f962cb373b368495e0eb439ea5556904419ad5fc32f1ab676ab3ae0dee|914349881460967353505000803339048122375238070238592378829346809206276096000": {
    "book": "takentrades",
    "tr": {
@@ -17141,6 +17410,34 @@
     "token_id": "34922783177958580205587009928983799935630271072227934700162721053204569360955",
     "transaction_hash": "0x4dd507507fdedc6d28f8a834a9cae4f47a2335dd0132a5e4f5b447bf92407584",
     "type": "TRADE"
+   },
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
+  "takentrades|0x5de55fd08e9d8abf756e54e107ba21b91b96a583abc6dd59e03a1e66ea1a36a2|733478228137052511270505318942343975747056339627927487568882458966326509569": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x019f224b8d50b3c5a7cfc3408740f4024f000000000000000000000000000000",
+    "event_slug": "nba-sas-bos-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "HomeRunHazard",
+    "outcome": "Under",
+    "outcome_index": 1,
+    "price": 0.47,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+    "pseudonym": "Powerless-Savannah",
+    "side": "BUY",
+    "size": 17.0,
+    "slug": "nba-sas-bos-2026-12-11-total-212pt5",
+    "timestamp": 1797027076,
+    "title": "Spurs vs. Celtics: O/U 212.5",
+    "token_id": "733478228137052511270505318942343975747056339627927487568882458966326509569",
+    "transaction_hash": "0x5de55fd08e9d8abf756e54e107ba21b91b96a583abc6dd59e03a1e66ea1a36a2",
+    "type": "TRADE",
+    "usdc_size": 7.99
    },
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
@@ -17217,6 +17514,34 @@
     "transaction_hash": "0xe19fb14c07c0e35609b7ea56b64451ebe37b210d18a9e28139d61ebc1a17b9d5",
     "type": "TRADE",
     "usdc_size": 93.0
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "takentrades|0xedeeef60825bb645ed2fd5d1e01e879a0f705e0fb86cef2c680718907b8ebefb|714791934508986857653022584369936222075467184024361749946110759412495810561": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01948ed26640b695e7ef2c41f927c99bae000000000000000000000000000000",
+    "event_slug": "bknbb-sc-bau-2026-12-11",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "Under",
+    "outcome_index": 1,
+    "price": 0.5100000509,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 5.306123,
+    "slug": "bknbb-sc-bau-2026-12-11-total-158pt5",
+    "timestamp": 1797027081,
+    "title": "SC Corinthians Paulista vs. Bauru Basket SP: O/U 158.5",
+    "token_id": "714791934508986857653022584369936222075467184024361749946110759412495810561",
+    "transaction_hash": "0xedeeef60825bb645ed2fd5d1e01e879a0f705e0fb86cef2c680718907b8ebefb",
+    "type": "TRADE",
+    "usdc_size": 2.706123
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
