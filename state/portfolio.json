@@ -10638,7 +10638,7 @@
   "clv_strong:0x19af615ae0679927f75a22f70ec6ce0521fe489c": 1796937517,
   "clv_strong:0x2c866881290c2197960f06448d3a236d9f20d939": 1796947584,
   "clv_strong:0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": 1796942469,
-  "clv_strong:0x52ed504e3c3c7cfceaa61dc4f23a6e29d79f8db7": 1796970642,
+  "clv_strong:0x52ed504e3c3c7cfceaa61dc4f23a6e29d79f8db7": 1796970696,
   "clv_strong:0x54ac698b73ded7cba348bec6a8a9af0299ee47e6": 1796937517,
   "clv_strong:0x54ce7dd357766fc3255645e55ef41edd51cc9f80": 1796944893,
   "clv_strong:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1796969710,
@@ -11066,7 +11066,7 @@
   "tryout_usgate:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
   "tryout_usgate:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796288379
  },
- "last_run_utc": "2026-12-11 06:31",
+ "last_run_utc": "2026-12-11 06:32",
  "taker_wait": {
   "clv_strong|0x14d530b6977ad8f8d6cd84e9bd921e308d77f83f893b41fefa7f9e9f13bdaddb|57922076693276395902524298352035207327177117198045472399344227141075305582667": {
    "book": "clv_strong",
@@ -11143,6 +11143,26 @@
     "title": "Nuggets vs. Jazz",
     "token_id": "33860324353308642581436881392459127708216528528688554729075373972017879317919",
     "transaction_hash": "0x5ca36c0d3fdc4fbe8f6ef0decc3d1905852a29c5b8c1ef2afbc57e6c3d8f588a",
+    "type": "TRADE"
+   },
+   "trader": "Tys0n8686",
+   "wallet": "0x52ed504e3c3c7cfceaa61dc4f23a6e29d79f8db7"
+  },
+  "clv_strong|0x62e4c129f71655f995005709fc9b9c85ea02b682f42675f5748e78e8f18ac2e5|57922076693276395902524298352035207327177117198045472399344227141075305582667": {
+   "book": "clv_strong",
+   "tr": {
+    "condition_id": "0xc8b07e4c101de4a6f7611a26ef94f0f37d1160b5faa46865d03b10187cb0f64c",
+    "event_slug": "nba-gsw-cle-2026-12-12",
+    "outcome": "Cavaliers",
+    "price": 0.52,
+    "seen_ts": 1796970697.068683,
+    "side": "BUY",
+    "size": 203.0,
+    "slug": "nba-gsw-cle-2026-12-12",
+    "timestamp": 1796970696,
+    "title": "Warriors vs. Cavaliers",
+    "token_id": "57922076693276395902524298352035207327177117198045472399344227141075305582667",
+    "transaction_hash": "0x62e4c129f71655f995005709fc9b9c85ea02b682f42675f5748e78e8f18ac2e5",
     "type": "TRADE"
    },
    "trader": "Tys0n8686",
@@ -11332,46 +11352,6 @@
     "transaction_hash": "0x48e80060d83a52536412fee663f93632918953e386bdeb86e2d11fb49cbec611",
     "type": "TRADE",
     "usdc_size": 839.0008
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "hrh_usgate|0x5a49dfad0661737601120d4fb9ebd9588b9fc136fb15da604bd648cca2afdd7d|115583794934350293643843957536137865604930386004364909243340088071431365096741": {
-   "book": "hrh_usgate",
-   "tr": {
-    "condition_id": "0x6f689f3e6f55a6aea9aaf97ac9ac4c3991391b2624928f469c1430d13b9bd460",
-    "event_slug": "cbb-tenn-pur-2026-12-11",
-    "outcome": "Tennessee Volunteers",
-    "price": 0.5,
-    "seen_ts": 1796970111.571452,
-    "side": "BUY",
-    "size": 30.0,
-    "slug": "cbb-tenn-pur-2026-12-11-spread-away-2pt5",
-    "timestamp": 1796970111,
-    "title": "Spread: Tennessee Volunteers (-2.5)",
-    "token_id": "115583794934350293643843957536137865604930386004364909243340088071431365096741",
-    "transaction_hash": "0x5a49dfad0661737601120d4fb9ebd9588b9fc136fb15da604bd648cca2afdd7d",
-    "type": "TRADE"
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "hrh_usgate|0xd34cfb3c8920bc39d356864aa49f995b5f107ff05dcd7e984b6baaf6f4f624a8|67530626334249612267591991714573837349038463402194368680504584896895883703304": {
-   "book": "hrh_usgate",
-   "tr": {
-    "condition_id": "0xa17b6c045be7ba26f66b29a2cf0c19d8e7d22d5116af4c0b0b04edd52015bc09",
-    "event_slug": "cbb-tenn-pur-2026-12-11",
-    "outcome": "Tennessee Volunteers",
-    "price": 0.55,
-    "seen_ts": 1796970665.6234734,
-    "side": "BUY",
-    "size": 100.0,
-    "slug": "cbb-tenn-pur-2026-12-11-spread-away-1pt5",
-    "timestamp": 1796970665,
-    "title": "Spread: Tennessee Volunteers (-1.5)",
-    "token_id": "67530626334249612267591991714573837349038463402194368680504584896895883703304",
-    "transaction_hash": "0xd34cfb3c8920bc39d356864aa49f995b5f107ff05dcd7e984b6baaf6f4f624a8",
-    "type": "TRADE"
    },
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
@@ -11628,34 +11608,6 @@
     "transaction_hash": "0x5fd50ef20fcc0ec184b2d9ec9e1116a20b09d65566c9d28c8d9b786b1deff92e",
     "type": "TRADE",
     "usdc_size": 0.25
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
-  "millionaires_usgate|0x72c342d9f9ffba22a8198932389676178f3dbc80cbdf0bd643296ba388cf4935|1158418474075765050605753241755924697882446345667086647980795411917636108545": {
-   "book": "millionaires_usgate",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x028fa4414a86afaeca3eaad6d2636fce50000300000000000000000000000100",
-    "event_slug": "ja2-oit-teg-2026-12-12",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/japan-j2-leauge-69530d7b40.png",
-    "name": "VeryLucky888",
-    "outcome": "No",
-    "outcome_index": 1,
-    "price": 0.7300000216,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 3.703704,
-    "slug": "ja2-oit-teg-2026-12-12-draw",
-    "timestamp": 1796970097,
-    "title": "Will \u014cita Trinita vs. Tegevajaro Miyazaki end in a draw?",
-    "token_id": "1158418474075765050605753241755924697882446345667086647980795411917636108545",
-    "transaction_hash": "0x72c342d9f9ffba22a8198932389676178f3dbc80cbdf0bd643296ba388cf4935",
-    "type": "TRADE",
-    "usdc_size": 2.703704
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -12124,26 +12076,6 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
-  "takentrades|0x5a49dfad0661737601120d4fb9ebd9588b9fc136fb15da604bd648cca2afdd7d|115583794934350293643843957536137865604930386004364909243340088071431365096741": {
-   "book": "takentrades",
-   "tr": {
-    "condition_id": "0x6f689f3e6f55a6aea9aaf97ac9ac4c3991391b2624928f469c1430d13b9bd460",
-    "event_slug": "cbb-tenn-pur-2026-12-11",
-    "outcome": "Tennessee Volunteers",
-    "price": 0.5,
-    "seen_ts": 1796970111.571452,
-    "side": "BUY",
-    "size": 30.0,
-    "slug": "cbb-tenn-pur-2026-12-11-spread-away-2pt5",
-    "timestamp": 1796970111,
-    "title": "Spread: Tennessee Volunteers (-2.5)",
-    "token_id": "115583794934350293643843957536137865604930386004364909243340088071431365096741",
-    "transaction_hash": "0x5a49dfad0661737601120d4fb9ebd9588b9fc136fb15da604bd648cca2afdd7d",
-    "type": "TRADE"
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
   "takentrades|0x5fd50ef20fcc0ec184b2d9ec9e1116a20b09d65566c9d28c8d9b786b1deff92e|922078253739167892305655541024302275063844650886845220589153348090821869569": {
    "book": "takentrades",
    "tr": {
@@ -12168,34 +12100,6 @@
     "transaction_hash": "0x5fd50ef20fcc0ec184b2d9ec9e1116a20b09d65566c9d28c8d9b786b1deff92e",
     "type": "TRADE",
     "usdc_size": 0.25
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
-  "takentrades|0x72c342d9f9ffba22a8198932389676178f3dbc80cbdf0bd643296ba388cf4935|1158418474075765050605753241755924697882446345667086647980795411917636108545": {
-   "book": "takentrades",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x028fa4414a86afaeca3eaad6d2636fce50000300000000000000000000000100",
-    "event_slug": "ja2-oit-teg-2026-12-12",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/japan-j2-leauge-69530d7b40.png",
-    "name": "VeryLucky888",
-    "outcome": "No",
-    "outcome_index": 1,
-    "price": 0.7300000216,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 3.703704,
-    "slug": "ja2-oit-teg-2026-12-12-draw",
-    "timestamp": 1796970097,
-    "title": "Will \u014cita Trinita vs. Tegevajaro Miyazaki end in a draw?",
-    "token_id": "1158418474075765050605753241755924697882446345667086647980795411917636108545",
-    "transaction_hash": "0x72c342d9f9ffba22a8198932389676178f3dbc80cbdf0bd643296ba388cf4935",
-    "type": "TRADE",
-    "usdc_size": 2.703704
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -12343,26 +12247,6 @@
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
-  "takentrades|0xd34cfb3c8920bc39d356864aa49f995b5f107ff05dcd7e984b6baaf6f4f624a8|67530626334249612267591991714573837349038463402194368680504584896895883703304": {
-   "book": "takentrades",
-   "tr": {
-    "condition_id": "0xa17b6c045be7ba26f66b29a2cf0c19d8e7d22d5116af4c0b0b04edd52015bc09",
-    "event_slug": "cbb-tenn-pur-2026-12-11",
-    "outcome": "Tennessee Volunteers",
-    "price": 0.55,
-    "seen_ts": 1796970665.6234734,
-    "side": "BUY",
-    "size": 100.0,
-    "slug": "cbb-tenn-pur-2026-12-11-spread-away-1pt5",
-    "timestamp": 1796970665,
-    "title": "Spread: Tennessee Volunteers (-1.5)",
-    "token_id": "67530626334249612267591991714573837349038463402194368680504584896895883703304",
-    "transaction_hash": "0xd34cfb3c8920bc39d356864aa49f995b5f107ff05dcd7e984b6baaf6f4f624a8",
-    "type": "TRADE"
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
   "takentrades|0xefac087071baf986c88234189c88e84e130eb22014403e8b10587770d648d003|98755809386324807522220153025761772722602262376446842467772207743830668597290": {
    "book": "takentrades",
