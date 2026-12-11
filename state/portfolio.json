@@ -23135,7 +23135,7 @@
   "edge_sized_usgate:0x3f2c106ce6f2b22c5db52feba19be7dabc45db9d": 1796678228,
   "edge_sized_usgate:0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": 1796942469,
   "edge_sized_usgate:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796678228,
-  "edge_sized_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796958177,
+  "edge_sized_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796958282,
   "edge_sized_usgate:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796700494,
   "edge_sized_usgate:0x56280cd4cf8f902b3971338ddb04038e9dbfabbc": 1796957925,
   "edge_sized_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796958249,
@@ -23154,10 +23154,10 @@
   "edge_sized_usgate:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1796920929,
   "edge_sized_usgate:0xeecca68c6ba447d104fe8945aa143344dd858392": 1796951655,
   "edge_sized_usgate:0xf64745161e46cbd2143f021edd92cf6bed850ccb": 1796956884,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796958177,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796958177,
-  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796958177,
-  "hrh_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796958177,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796958282,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796958282,
+  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796958282,
+  "hrh_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796958282,
   "millionaires:0x44c1dfe43260c94ed4f1d00de2e1f80fb113ebc1": 1796151890,
   "millionaires:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
@@ -23324,7 +23324,7 @@
   "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796958229,
   "nonsports_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796957778,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796638724,
-  "takentrades:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796958177,
+  "takentrades:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796958282,
   "takentrades:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796946819,
   "takentrades:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1796958249,
   "takentrades:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796871287,
@@ -23484,6 +23484,26 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
+  "hrh_usgate|0x1108eb9c0bbd5ab47a25b16830ff349021f5b1caf51e570f670727272c36b41f|88952498256552873502624358027717988808788734088990228106705961050402059787222": {
+   "book": "hrh_usgate",
+   "tr": {
+    "condition_id": "0x5fc1badbe646e5d521ec14af9b63f8f89d99b3039ddc616689749ddd3eee4f29",
+    "event_slug": "nba-hou-lac-2026-12-10",
+    "outcome": "Rockets",
+    "price": 0.4800000002496,
+    "seen_ts": 1796958283.1721516,
+    "side": "BUY",
+    "size": 480.769231,
+    "slug": "nba-hou-lac-2026-12-10-spread-away-9pt5",
+    "timestamp": 1796958282,
+    "title": "Spread: Rockets (-9.5)",
+    "token_id": "88952498256552873502624358027717988808788734088990228106705961050402059787222",
+    "transaction_hash": "0x1108eb9c0bbd5ab47a25b16830ff349021f5b1caf51e570f670727272c36b41f",
+    "type": "TRADE"
+   },
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
   "hrh_usgate|0x128ac57c4543548fca06db5443abf6ee22b328c45761517704a14eb209af8ff4|112007534860122240618205111485360194619365057028910898771645340664848358260870": {
    "book": "hrh_usgate",
    "tr": {
@@ -23519,46 +23539,6 @@
     "title": "Spread: Lakers (-6.5)",
     "token_id": "88371204503509064970427168990392765016698496041638926849795960871611866574509",
     "transaction_hash": "0x16c781dcfdeb953a9f79a829f0ede8dba8acf1591c165ec5baad7fcb04a8b798",
-    "type": "TRADE"
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "hrh_usgate|0x301a780fe9262162c29d4b16cc6452578ab3322c64fcb876ba9951ba55499c9e|102686154067709217865321616197479254538978614932044900863646272307550541942019": {
-   "book": "hrh_usgate",
-   "tr": {
-    "condition_id": "0x179acbe590bc7078c9a4f5fcb477d35361ce44fed522691d3edf5c1da665ee40",
-    "event_slug": "nba-uta-lal-2026-12-10",
-    "outcome": "Over",
-    "price": 0.5,
-    "seen_ts": 1796957668.9777536,
-    "side": "BUY",
-    "size": 9.52,
-    "slug": "nba-uta-lal-2026-12-10-total-224pt5",
-    "timestamp": 1796957668,
-    "title": "Jazz vs. Lakers: O/U 224.5",
-    "token_id": "102686154067709217865321616197479254538978614932044900863646272307550541942019",
-    "transaction_hash": "0x301a780fe9262162c29d4b16cc6452578ab3322c64fcb876ba9951ba55499c9e",
-    "type": "TRADE"
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "hrh_usgate|0x40ba9739f6c9037e3d65939ba1bf8674402696fd76e202eb5ea30a4c8b80e955|102686154067709217865321616197479254538978614932044900863646272307550541942019": {
-   "book": "hrh_usgate",
-   "tr": {
-    "condition_id": "0x179acbe590bc7078c9a4f5fcb477d35361ce44fed522691d3edf5c1da665ee40",
-    "event_slug": "nba-uta-lal-2026-12-10",
-    "outcome": "Over",
-    "price": 0.5,
-    "seen_ts": 1796957679.7815526,
-    "side": "BUY",
-    "size": 929.52,
-    "slug": "nba-uta-lal-2026-12-10-total-224pt5",
-    "timestamp": 1796957679,
-    "title": "Jazz vs. Lakers: O/U 224.5",
-    "token_id": "102686154067709217865321616197479254538978614932044900863646272307550541942019",
-    "transaction_hash": "0x40ba9739f6c9037e3d65939ba1bf8674402696fd76e202eb5ea30a4c8b80e955",
     "type": "TRADE"
    },
    "trader": "HomeRunHazard",
@@ -23919,26 +23899,6 @@
     "title": "Spread: Timberwolves (-10.5)",
     "token_id": "16795226112670405228384274803352624778447811087898384158796986807610748044309",
     "transaction_hash": "0xa017b466048d88d4ef3ab87c7f734d2b9afe84fc01e6b3fa3cb78b0ad2df0289",
-    "type": "TRADE"
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "hrh_usgate|0xa33740e606f0f64c98f967de18a37f732bbdb390b8834da669d8d93fe83c8800|88371204503509064970427168990392765016698496041638926849795960871611866574509": {
-   "book": "hrh_usgate",
-   "tr": {
-    "condition_id": "0x257fa3529a3b7fd80fd1c83a6c8c860844b15229b3cab930840d90ffecba0ab9",
-    "event_slug": "nba-uta-lal-2026-12-10",
-    "outcome": "Jazz",
-    "price": 0.5100000160655732,
-    "seen_ts": 1796957684.290311,
-    "side": "BUY",
-    "size": 19.918368,
-    "slug": "nba-uta-lal-2026-12-10-spread-home-6pt5",
-    "timestamp": 1796957684,
-    "title": "Spread: Lakers (-6.5)",
-    "token_id": "88371204503509064970427168990392765016698496041638926849795960871611866574509",
-    "transaction_hash": "0xa33740e606f0f64c98f967de18a37f732bbdb390b8834da669d8d93fe83c8800",
     "type": "TRADE"
    },
    "trader": "HomeRunHazard",
@@ -24372,6 +24332,26 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
+  "takentrades|0x1108eb9c0bbd5ab47a25b16830ff349021f5b1caf51e570f670727272c36b41f|88952498256552873502624358027717988808788734088990228106705961050402059787222": {
+   "book": "takentrades",
+   "tr": {
+    "condition_id": "0x5fc1badbe646e5d521ec14af9b63f8f89d99b3039ddc616689749ddd3eee4f29",
+    "event_slug": "nba-hou-lac-2026-12-10",
+    "outcome": "Rockets",
+    "price": 0.4800000002496,
+    "seen_ts": 1796958283.1721516,
+    "side": "BUY",
+    "size": 480.769231,
+    "slug": "nba-hou-lac-2026-12-10-spread-away-9pt5",
+    "timestamp": 1796958282,
+    "title": "Spread: Rockets (-9.5)",
+    "token_id": "88952498256552873502624358027717988808788734088990228106705961050402059787222",
+    "transaction_hash": "0x1108eb9c0bbd5ab47a25b16830ff349021f5b1caf51e570f670727272c36b41f",
+    "type": "TRADE"
+   },
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
   "takentrades|0x128ac57c4543548fca06db5443abf6ee22b328c45761517704a14eb209af8ff4|112007534860122240618205111485360194619365057028910898771645340664848358260870": {
    "book": "takentrades",
    "tr": {
@@ -24427,46 +24407,6 @@
     "title": "Spread: Lakers (-6.5)",
     "token_id": "88371204503509064970427168990392765016698496041638926849795960871611866574509",
     "transaction_hash": "0x16c781dcfdeb953a9f79a829f0ede8dba8acf1591c165ec5baad7fcb04a8b798",
-    "type": "TRADE"
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "takentrades|0x301a780fe9262162c29d4b16cc6452578ab3322c64fcb876ba9951ba55499c9e|102686154067709217865321616197479254538978614932044900863646272307550541942019": {
-   "book": "takentrades",
-   "tr": {
-    "condition_id": "0x179acbe590bc7078c9a4f5fcb477d35361ce44fed522691d3edf5c1da665ee40",
-    "event_slug": "nba-uta-lal-2026-12-10",
-    "outcome": "Over",
-    "price": 0.5,
-    "seen_ts": 1796957668.9777536,
-    "side": "BUY",
-    "size": 9.52,
-    "slug": "nba-uta-lal-2026-12-10-total-224pt5",
-    "timestamp": 1796957668,
-    "title": "Jazz vs. Lakers: O/U 224.5",
-    "token_id": "102686154067709217865321616197479254538978614932044900863646272307550541942019",
-    "transaction_hash": "0x301a780fe9262162c29d4b16cc6452578ab3322c64fcb876ba9951ba55499c9e",
-    "type": "TRADE"
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "takentrades|0x40ba9739f6c9037e3d65939ba1bf8674402696fd76e202eb5ea30a4c8b80e955|102686154067709217865321616197479254538978614932044900863646272307550541942019": {
-   "book": "takentrades",
-   "tr": {
-    "condition_id": "0x179acbe590bc7078c9a4f5fcb477d35361ce44fed522691d3edf5c1da665ee40",
-    "event_slug": "nba-uta-lal-2026-12-10",
-    "outcome": "Over",
-    "price": 0.5,
-    "seen_ts": 1796957679.7815526,
-    "side": "BUY",
-    "size": 929.52,
-    "slug": "nba-uta-lal-2026-12-10-total-224pt5",
-    "timestamp": 1796957679,
-    "title": "Jazz vs. Lakers: O/U 224.5",
-    "token_id": "102686154067709217865321616197479254538978614932044900863646272307550541942019",
-    "transaction_hash": "0x40ba9739f6c9037e3d65939ba1bf8674402696fd76e202eb5ea30a4c8b80e955",
     "type": "TRADE"
    },
    "trader": "HomeRunHazard",
@@ -24880,26 +24820,6 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
-  "takentrades|0x844e1784db3a7cb3aaf3799fc694b18b117e5b100b2f6f9da285af224ea3e01e|73899010857652808137913143545644801780417497407586070827331539509028769852799": {
-   "book": "takentrades",
-   "tr": {
-    "condition_id": "0x1475b3de8098cb5d7c2ba889465cde091e32bbbdafa80b75896ab9635a1ab235",
-    "event_slug": "nba-uta-lal-2026-12-10",
-    "outcome": "Lakers",
-    "price": 0.68,
-    "seen_ts": 1796957663.5551796,
-    "side": "BUY",
-    "size": 3.125,
-    "slug": "nba-uta-lal-2026-12-10",
-    "timestamp": 1796957663,
-    "title": "Jazz vs. Lakers",
-    "token_id": "73899010857652808137913143545644801780417497407586070827331539509028769852799",
-    "transaction_hash": "0x844e1784db3a7cb3aaf3799fc694b18b117e5b100b2f6f9da285af224ea3e01e",
-    "type": "TRADE"
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
   "takentrades|0x863f44572036014c0c4b4b0b9183578acb5219c96b7ed00e3a16339622386fc4|55553640006826519705954567711050704583060606441042658161860865678041271067962": {
    "book": "takentrades",
    "tr": {
@@ -24995,26 +24915,6 @@
     "title": "Spread: Timberwolves (-10.5)",
     "token_id": "16795226112670405228384274803352624778447811087898384158796986807610748044309",
     "transaction_hash": "0xa017b466048d88d4ef3ab87c7f734d2b9afe84fc01e6b3fa3cb78b0ad2df0289",
-    "type": "TRADE"
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "takentrades|0xa33740e606f0f64c98f967de18a37f732bbdb390b8834da669d8d93fe83c8800|88371204503509064970427168990392765016698496041638926849795960871611866574509": {
-   "book": "takentrades",
-   "tr": {
-    "condition_id": "0x257fa3529a3b7fd80fd1c83a6c8c860844b15229b3cab930840d90ffecba0ab9",
-    "event_slug": "nba-uta-lal-2026-12-10",
-    "outcome": "Jazz",
-    "price": 0.5100000160655732,
-    "seen_ts": 1796957684.290311,
-    "side": "BUY",
-    "size": 19.918368,
-    "slug": "nba-uta-lal-2026-12-10-spread-home-6pt5",
-    "timestamp": 1796957684,
-    "title": "Spread: Lakers (-6.5)",
-    "token_id": "88371204503509064970427168990392765016698496041638926849795960871611866574509",
-    "transaction_hash": "0xa33740e606f0f64c98f967de18a37f732bbdb390b8834da669d8d93fe83c8800",
     "type": "TRADE"
    },
    "trader": "HomeRunHazard",
