@@ -17,8 +17,8 @@
    "start_cash": 10000.0
   },
   "clv_strong": {
-   "cash": 9970.718581369709,
-   "fees": 0.8793795242142439,
+   "cash": 9970.721243149408,
+   "fees": 0.8794615220045356,
    "pending": {},
    "positions": {
     "0x52ed504e3c3c7cfceaa61dc4f23a6e29d79f8db7:16135388693478883148518942212649965375211261269724759605274443848689460705087": {
@@ -40,13 +40,13 @@
     "0x52ed504e3c3c7cfceaa61dc4f23a6e29d79f8db7:75314546590257390649505790481964622765960048300011126593166424943817907338979": {
      "category": "Sports",
      "condition_id": "0xa251be071de8f3b1c79fb5858a738fe58c5c5b7ceac28f313d78b938a5b61940",
-     "cost": 8.962666133482903,
+     "cost": 8.959874219545608,
      "event_slug": "nba-orl-phi-2026-12-12",
-     "fee": 0.261620224436366,
+     "fee": 0.2615387284685363,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-11 04:07",
      "outcome": "76ers",
-     "shares": 15.45287264393604,
+     "shares": 15.448058999216563,
      "title": "Magic vs. 76ers",
      "token_id": "75314546590257390649505790481964622765960048300011126593166424943817907338979",
      "trader": "Tys0n8686",
@@ -70,7 +70,7 @@
      "wallet": "0x8314fd1f002a4e9bbf4b5abb939e24949a4e0f1e"
     }
    },
-   "realized_pnl": -0.05713227237339413,
+   "realized_pnl": -0.0573439025787103,
    "start_cash": 10000.0
   },
   "clv_tryout": {
@@ -126,8 +126,8 @@
    "start_cash": 10000.0
   },
   "consistent": {
-   "cash": 7992.814855856506,
-   "fees": 1190.431417918571,
+   "cash": 7892.814855856506,
+   "fees": 1193.7247630501163,
    "pending": {},
    "positions": {
     "0xa3fec54e1310fb6a05191420c9d44df4087caac5:945389144793689118985455475203683307348099906160344425177123380343661920257": {
@@ -145,6 +145,22 @@
      "trader": "tian888",
      "trader_price": 0.51,
      "wallet": "0xa3fec54e1310fb6a05191420c9d44df4087caac5"
+    },
+    "0xa6d188fb70c2e2e9ad411c42c02379ed3020286a:945389144793689118985455475203683307348099906160344425177123380343661920257": {
+     "category": "Sports",
+     "condition_id": "0x021712404e7e90a46bcb9bc0c0c442d906000300000000000000000000000000",
+     "cost": 96.70665486845478,
+     "event_slug": "epl-liv-lee-2026-12-12",
+     "fee": 3.293345131545227,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-12 14:12",
+     "outcome": "No",
+     "shares": 189.62089189893092,
+     "title": "Will Liverpool FC win on 2026-12-12?",
+     "token_id": "945389144793689118985455475203683307348099906160344425177123380343661920257",
+     "trader": "zhuz632",
+     "trader_price": 0.51,
+     "wallet": "0xa6d188fb70c2e2e9ad411c42c02379ed3020286a"
     },
     "0xe16d3f2a5807999b358affd9445c3a09e45e5e30:502910939017412328222673756079801101645811856224425922094542415291524055041": {
      "category": "Sports",
@@ -167,9 +183,28 @@
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 11104.144773420727,
+   "cash": 11004.144773420727,
    "fees": 34.26725721711614,
    "pending": {
+    "0xa6d188fb70c2e2e9ad411c42c02379ed3020286a:945389144793689118985455475203683307348099906160344425177123380343661920257": {
+     "bid": 0.51,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0x021712404e7e90a46bcb9bc0c0c442d906000300000000000000000000000000",
+     "event_slug": "epl-liv-lee-2026-12-12",
+     "market_slug": "epl-liv-lee-2026-12-12-liv",
+     "outcome": "No",
+     "posted_ts": 1797084824,
+     "time_utc": "2026-12-12 14:12",
+     "title": "Will Liverpool FC win on 2026-12-12?",
+     "token_id": "945389144793689118985455475203683307348099906160344425177123380343661920257",
+     "trade_ts": 1797084776,
+     "trader": "zhuz632",
+     "trader_price": 0.51,
+     "tx": "0x19d531678ac570f495baa21ac383a96ff17a9c172ebe42e43f22e9dab19b0eac",
+     "wallet": "0xa6d188fb70c2e2e9ad411c42c02379ed3020286a"
+    },
     "0xe16d3f2a5807999b358affd9445c3a09e45e5e30:502910939017412328222673756079801101645811856224425922094542415291524055041": {
      "bid": 0.5926706393,
      "book": "consistent_limit",
@@ -27046,7 +27081,7 @@
   "clv_strong:0x19af615ae0679927f75a22f70ec6ce0521fe489c": 1796937517,
   "clv_strong:0x2c866881290c2197960f06448d3a236d9f20d939": 1796947584,
   "clv_strong:0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": 1796973876,
-  "clv_strong:0x52ed504e3c3c7cfceaa61dc4f23a6e29d79f8db7": 1797084679,
+  "clv_strong:0x52ed504e3c3c7cfceaa61dc4f23a6e29d79f8db7": 1797084787,
   "clv_strong:0x54ac698b73ded7cba348bec6a8a9af0299ee47e6": 1796937517,
   "clv_strong:0x54ce7dd357766fc3255645e55ef41edd51cc9f80": 1797083446,
   "clv_strong:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797083478,
@@ -27083,7 +27118,7 @@
   "clv_usgate:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797084023,
   "clv_usgate:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796703125,
   "consistent:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
-  "consistent:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1797084437,
+  "consistent:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1797084766,
   "consistent:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796616614,
   "consistent:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796483447,
   "consistent:0x1a5c09d9a082aaf2a543b1fc7bce36c41dd8a375": 1797075216,
@@ -27103,7 +27138,7 @@
   "consistent:0xa18d2ec785c1fa0b0d12aca986eed3e9cd8d9b51": 1796777806,
   "consistent:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1797076236,
   "consistent:0xa3fec54e1310fb6a05191420c9d44df4087caac5": 1797084326,
-  "consistent:0xa6d188fb70c2e2e9ad411c42c02379ed3020286a": 1797078680,
+  "consistent:0xa6d188fb70c2e2e9ad411c42c02379ed3020286a": 1797084776,
   "consistent:0xabb20e32dc571cfccd5aa8c419ecabb8d252bf29": 1796645278,
   "consistent:0xb320a88b354b77e5d6e26580b82105c976141acb": 1796264562,
   "consistent:0xb74e920c94f3d41843c5da4090b3d6155d5f62fd": 1796381382,
@@ -27120,7 +27155,7 @@
   "consistent:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1797036674,
   "consistent:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796616295,
   "consistent_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
-  "consistent_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1797084437,
+  "consistent_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1797084766,
   "consistent_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796616614,
   "consistent_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796483447,
   "consistent_limit:0x1a5c09d9a082aaf2a543b1fc7bce36c41dd8a375": 1797075216,
@@ -27140,7 +27175,7 @@
   "consistent_limit:0xa18d2ec785c1fa0b0d12aca986eed3e9cd8d9b51": 1796777806,
   "consistent_limit:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1797076236,
   "consistent_limit:0xa3fec54e1310fb6a05191420c9d44df4087caac5": 1797084326,
-  "consistent_limit:0xa6d188fb70c2e2e9ad411c42c02379ed3020286a": 1797078680,
+  "consistent_limit:0xa6d188fb70c2e2e9ad411c42c02379ed3020286a": 1797084776,
   "consistent_limit:0xabb20e32dc571cfccd5aa8c419ecabb8d252bf29": 1796645278,
   "consistent_limit:0xb320a88b354b77e5d6e26580b82105c976141acb": 1796264562,
   "consistent_limit:0xb74e920c94f3d41843c5da4090b3d6155d5f62fd": 1796381382,
@@ -27170,7 +27205,7 @@
   "edge_sized_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797084682,
   "edge_sized_usgate:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796700494,
   "edge_sized_usgate:0x56280cd4cf8f902b3971338ddb04038e9dbfabbc": 1797063650,
-  "edge_sized_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797084736,
+  "edge_sized_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797084806,
   "edge_sized_usgate:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797083478,
   "edge_sized_usgate:0x970998da056e60c707d9b1fc55cfdf3d68c252ab": 1797050089,
   "edge_sized_usgate:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796678228,
@@ -27194,7 +27229,7 @@
   "millionaires:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797084736,
+  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797084806,
   "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
@@ -27210,7 +27245,7 @@
   "millionaires:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_limit:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797084736,
+  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797084806,
   "millionaires_limit:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_limit:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_limit:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -27221,28 +27256,28 @@
   "millionaires_limit:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797084281,
   "millionaires_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_mid:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796601189,
-  "millionaires_mid:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797084736,
+  "millionaires_mid:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797084806,
   "millionaires_mid:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796601189,
   "millionaires_mid:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796601189,
   "millionaires_mid:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797080693,
   "millionaires_mid:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797083725,
   "millionaires_mid:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797084281,
   "millionaires_rules:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796678228,
-  "millionaires_rules:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797084736,
+  "millionaires_rules:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797084806,
   "millionaires_rules:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796678228,
   "millionaires_rules:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796678228,
   "millionaires_rules:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797080693,
   "millionaires_rules:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797083725,
   "millionaires_rules:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797084281,
   "millionaires_usgate1c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
-  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797084736,
+  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797084806,
   "millionaires_usgate1c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate1c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate1c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797080693,
   "millionaires_usgate1c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797083725,
   "millionaires_usgate1c:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797084281,
   "millionaires_usgate2c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
-  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797084736,
+  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797084806,
   "millionaires_usgate2c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate2c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate2c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797080693,
@@ -27250,7 +27285,7 @@
   "millionaires_usgate2c:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797084281,
   "millionaires_usgate:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires_usgate:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797084736,
+  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797084806,
   "millionaires_usgate:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_usgate:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_usgate:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -27270,7 +27305,7 @@
   "nonsports_limit:0x000d257d2dc7616feaef4ae0f14600fdf50a758e": 1796333301,
   "nonsports_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "nonsports_limit:0x0180046fa3137a7912d70995892b06687d29c6ee": 1797081943,
-  "nonsports_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1797084437,
+  "nonsports_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1797084766,
   "nonsports_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1797080324,
   "nonsports_limit:0x027e587a1086809d1a00f22216bef6a808f1c97f": 1797074490,
   "nonsports_limit:0x033eeb3efed4a42059faace467c5c3f6eb2e1bb9": 1797082043,
@@ -27322,7 +27357,7 @@
   "nonsports_limit:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1797076236,
   "nonsports_limit:0xa30e451354cb41cfd46689a065defed989ea49d5": 1796157316,
   "nonsports_limit:0xa3fec54e1310fb6a05191420c9d44df4087caac5": 1797084326,
-  "nonsports_limit:0xa6d188fb70c2e2e9ad411c42c02379ed3020286a": 1797078680,
+  "nonsports_limit:0xa6d188fb70c2e2e9ad411c42c02379ed3020286a": 1797084776,
   "nonsports_limit:0xabb20e32dc571cfccd5aa8c419ecabb8d252bf29": 1796645278,
   "nonsports_limit:0xb1ca909e848cc24ec4e220ce1c453bc290c51705": 1796533056,
   "nonsports_limit:0xb320a88b354b77e5d6e26580b82105c976141acb": 1796264562,
@@ -27336,12 +27371,12 @@
   "nonsports_limit:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796643964,
   "nonsports_limit:0xc289082ddba5a95e95efa216adbed7cc8ab4ab37": 1797083720,
   "nonsports_limit:0xc4a68d127318fd917a188c35e839a0707e374e4e": 1796645278,
-  "nonsports_limit:0xc9f4bec86118be62d973fd53004efca8fed8c1e4": 1797084733,
+  "nonsports_limit:0xc9f4bec86118be62d973fd53004efca8fed8c1e4": 1797084770,
   "nonsports_limit:0xd1049158a102840ce595efc6ab683a0cb6fbacef": 1796635750,
   "nonsports_limit:0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2": 1797080290,
   "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796644763,
   "nonsports_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1797084334,
-  "nonsports_limit:0xe015b5a2a299167be835a2fd1e86f09c49e06ffd": 1797084736,
+  "nonsports_limit:0xe015b5a2a299167be835a2fd1e86f09c49e06ffd": 1797084781,
   "nonsports_limit:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797084281,
   "nonsports_limit:0xe188937db643232f8056e608ebbcb76c6c8ea504": 1797038213,
   "nonsports_limit:0xe47c09fc713a466b73f8776c26008c4fe38ce31a": 1797069825,
@@ -27358,7 +27393,7 @@
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796638724,
   "takentrades:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797084682,
   "takentrades:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1797080015,
-  "takentrades:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797084736,
+  "takentrades:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797084806,
   "takentrades:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797084023,
   "takentrades:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797080693,
   "tryout:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
@@ -27474,7 +27509,7 @@
   "tryout_usgate:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
   "tryout_usgate:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796288379
  },
- "last_run_utc": "2026-12-12 14:12",
+ "last_run_utc": "2026-12-12 14:13",
  "taker_wait": {
   "clv_usgate|0x6c6e7879e4ed78fa88225ba9d65e8da68d1ad651d19fb9923006572711b3af8d|1393973955914229270063977868808121908053827466714423740770108987030259105792": {
    "book": "clv_usgate",
@@ -28014,6 +28049,34 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "millionaires_usgate|0x27f2bc14afa7cfdeef965a4aad92a124f18045d731cfd3d4d20b6ce873bc8669|748141783081607799587289170141622703825961570106251162416911528638850007040": {
+   "book": "millionaires_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01a76ee908af58281c5460f6a444245295000000000000000000000000000000",
+    "event_slug": "elc-wol-mil-2026-12-12-more-markets",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/efl-championship-icon-2026-d5493f69b0.png",
+    "name": "VeryLucky888",
+    "outcome": "Over",
+    "outcome_index": 0,
+    "price": 0.34,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 5.5,
+    "slug": "elc-wol-mil-2026-12-12-total-3pt5",
+    "timestamp": 1797084806,
+    "title": "Wolverhampton Wanderers FC vs. Millwall FC: O/U 3.5",
+    "token_id": "748141783081607799587289170141622703825961570106251162416911528638850007040",
+    "transaction_hash": "0x27f2bc14afa7cfdeef965a4aad92a124f18045d731cfd3d4d20b6ce873bc8669",
+    "type": "TRADE",
+    "usdc_size": 1.87
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "millionaires_usgate|0x288f53e91a84ea99255542f4f1198598d7f5909b507daa0745719990dfd3e5bd|704386309166092457202445195276458797371032638094350814264618753014787735553": {
    "book": "millionaires_usgate",
    "tr": {
@@ -28342,34 +28405,6 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "millionaires_usgate|0x420a63a2f9f1cd5b73b0106a513c77d2dbd8a273fa987214b3c8527ffba9ea3b|810797531852486327018476094616885112607804497747653017837416352613692080128": {
-   "book": "millionaires_usgate",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01cae527ebccd4cf36218a991664e307eb000000000000000000000000000000",
-    "event_slug": "el2-sal-col-2026-12-12-more-markets",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/soccer-leagues/el2.png",
-    "name": "VeryLucky888",
-    "outcome": "Yes",
-    "outcome_index": 0,
-    "price": 0.5700000122,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 29.604652,
-    "slug": "el2-sal-col-2026-12-12-btts",
-    "timestamp": 1797084193,
-    "title": "Salford City FC vs. Colchester United FC: Both Teams to Score",
-    "token_id": "810797531852486327018476094616885112607804497747653017837416352613692080128",
-    "transaction_hash": "0x420a63a2f9f1cd5b73b0106a513c77d2dbd8a273fa987214b3c8527ffba9ea3b",
-    "type": "TRADE",
-    "usdc_size": 16.874652
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
   "millionaires_usgate|0x42687878e1867e91608a0821b9a5080619ce7db465ac8e33ad3caa7207b60973|762835093751825227865769804278141726158200998469102428652234507657322430464": {
    "book": "millionaires_usgate",
    "tr": {
@@ -28482,26 +28517,6 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "millionaires_usgate|0x509f4b6f15b0994b5b766f256d84eb4321438bded95c333c28bf48be66a36118|45983461497451800333980134850072086302616553052874961490046333326994360328660": {
-   "book": "millionaires_usgate",
-   "tr": {
-    "condition_id": "0x4ff9718c3f19d52d70609502b585e54916f52dad78a6be8c1e3e265b09bba089",
-    "event_slug": "nba-orl-phi-2026-12-12",
-    "outcome": "Over",
-    "price": 0.48,
-    "seen_ts": 1797084179.9081922,
-    "side": "BUY",
-    "size": 250.0,
-    "slug": "nba-orl-phi-2026-12-12-total-215pt5",
-    "timestamp": 1797084179,
-    "title": "Magic vs. 76ers: O/U 215.5",
-    "token_id": "45983461497451800333980134850072086302616553052874961490046333326994360328660",
-    "transaction_hash": "0x509f4b6f15b0994b5b766f256d84eb4321438bded95c333c28bf48be66a36118",
-    "type": "TRADE"
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
   "millionaires_usgate|0x5476b1478f85d2d4402830ca11766070d4012619dd02c41eadfb358a5ab5ddd7|800173504770131220434239074229091967208316307220545580864489023605338800128": {
    "book": "millionaires_usgate",
    "tr": {
@@ -28586,6 +28601,34 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "millionaires_usgate|0x65569bc089612f02038a8e8fbffad5c1aeffa63e2b906855dbeaeb81cd71d4a2|504592338808966373299150830447903987724113878328829351978559777042734252033": {
+   "book": "millionaires_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x011d96d21126e452c83429c33aba385bb2000000000000000000000000000000",
+    "event_slug": "bkfr1-cho-bou-2026-12-12",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "Bourg-en-Bresse",
+    "outcome_index": 1,
+    "price": 0.55,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 100.0,
+    "slug": "bkfr1-cho-bou-2026-12-12",
+    "timestamp": 1797084790,
+    "title": "Cholet vs. Bourg-en-Bresse",
+    "token_id": "504592338808966373299150830447903987724113878328829351978559777042734252033",
+    "transaction_hash": "0x65569bc089612f02038a8e8fbffad5c1aeffa63e2b906855dbeaeb81cd71d4a2",
+    "type": "TRADE",
+    "usdc_size": 55.0
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "millionaires_usgate|0x65d789ceff404f65ded398ef4f83470311ee34a88041052c5095482cf57e7c31|837488300328198172599807079810748840361673245093871103582857740344799264769": {
    "book": "millionaires_usgate",
    "tr": {
@@ -28666,6 +28709,34 @@
     "transaction_hash": "0x69ecc2150895e5a1b0d32582c5204afc820d1fe9b1e138c9ee1a347c6a93cecd",
     "type": "TRADE",
     "usdc_size": 3.12
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "millionaires_usgate|0x6a7309d94c1b46a7ddc7a7d300218afed6971efa3c9d00887e2a78d719c736ad|748141783081607799587289170141622703825961570106251162416911528638850007040": {
+   "book": "millionaires_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01a76ee908af58281c5460f6a444245295000000000000000000000000000000",
+    "event_slug": "elc-wol-mil-2026-12-12-more-markets",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/efl-championship-icon-2026-d5493f69b0.png",
+    "name": "VeryLucky888",
+    "outcome": "Over",
+    "outcome_index": 0,
+    "price": 0.3400000025,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 48.333332,
+    "slug": "elc-wol-mil-2026-12-12-total-3pt5",
+    "timestamp": 1797084796,
+    "title": "Wolverhampton Wanderers FC vs. Millwall FC: O/U 3.5",
+    "token_id": "748141783081607799587289170141622703825961570106251162416911528638850007040",
+    "transaction_hash": "0x6a7309d94c1b46a7ddc7a7d300218afed6971efa3c9d00887e2a78d719c736ad",
+    "type": "TRADE",
+    "usdc_size": 16.433333
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -28806,6 +28877,62 @@
     "transaction_hash": "0x799566a4e13f3923a7c7fff2cf6d59c6f9138c731833913e12941b2de0ab38e2",
     "type": "TRADE",
     "usdc_size": 0.243722
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "millionaires_usgate|0x7d68fd67384a86af2cf8c562eb9f939df60fb0c93b09c24fdb317f1e26524576|748141783081607799587289170141622703825961570106251162416911528638850007040": {
+   "book": "millionaires_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01a76ee908af58281c5460f6a444245295000000000000000000000000000000",
+    "event_slug": "elc-wol-mil-2026-12-12-more-markets",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/efl-championship-icon-2026-d5493f69b0.png",
+    "name": "VeryLucky888",
+    "outcome": "Over",
+    "outcome_index": 0,
+    "price": 0.3400000065,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 15.348485,
+    "slug": "elc-wol-mil-2026-12-12-total-3pt5",
+    "timestamp": 1797084797,
+    "title": "Wolverhampton Wanderers FC vs. Millwall FC: O/U 3.5",
+    "token_id": "748141783081607799587289170141622703825961570106251162416911528638850007040",
+    "transaction_hash": "0x7d68fd67384a86af2cf8c562eb9f939df60fb0c93b09c24fdb317f1e26524576",
+    "type": "TRADE",
+    "usdc_size": 5.218485
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "millionaires_usgate|0x856a59d11cba3b336ec6fb1652a732eadca40af10945b3ede2cb6e942e8ac503|638780288334246980493396102703781705484124570359305967040173485141904064512": {
+   "book": "millionaires_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x0169896dbe88a86b42d90594a5ed400593000000000000000000000000000000",
+    "event_slug": "elc-whu-bri-2026-12-12-more-markets",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/efl-championship-icon-2026-d5493f69b0.png",
+    "name": "VeryLucky888",
+    "outcome": "Yes",
+    "outcome_index": 0,
+    "price": 0.5,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 200.0,
+    "slug": "elc-whu-bri-2026-12-12-btts",
+    "timestamp": 1797084763,
+    "title": "West Ham United FC vs. Bristol City FC: Both Teams to Score",
+    "token_id": "638780288334246980493396102703781705484124570359305967040173485141904064512",
+    "transaction_hash": "0x856a59d11cba3b336ec6fb1652a732eadca40af10945b3ede2cb6e942e8ac503",
+    "type": "TRADE",
+    "usdc_size": 100.0
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -29034,6 +29161,34 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "millionaires_usgate|0xa2ff21a900152e68b597b10f979b46c2ad3b8687636ef1a89812707f5d58cec1|621964585002740223506695846134596068263359454834335264578007825282173501440": {
+   "book": "millionaires_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x016004fca45b5db6d77ecb5bbffb185e43000000000000000000000000000000",
+    "event_slug": "elc-bbr-der-2026-12-12-more-markets",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/efl-championship-icon-2026-d5493f69b0.png",
+    "name": "VeryLucky888",
+    "outcome": "Over",
+    "outcome_index": 0,
+    "price": 0.52,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 600.0,
+    "slug": "elc-bbr-der-2026-12-12-total-2pt5",
+    "timestamp": 1797084761,
+    "title": "Blackburn Rovers FC vs. Derby County FC: O/U 2.5",
+    "token_id": "621964585002740223506695846134596068263359454834335264578007825282173501440",
+    "transaction_hash": "0xa2ff21a900152e68b597b10f979b46c2ad3b8687636ef1a89812707f5d58cec1",
+    "type": "TRADE",
+    "usdc_size": 312.0
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "millionaires_usgate|0xa41ce6af61a72b1d49428a9962c8f2663cb3311d8b0182668341c252f7f7ad70|46264354834314309877062449036258175214494610869268620921261669515505894868370": {
    "book": "millionaires_usgate",
    "tr": {
@@ -29134,6 +29289,34 @@
     "transaction_hash": "0xaa15fcece5872986c494d7ee3dbe3d1a3395de4bc1440ec829a6ee57177e5f8c",
     "type": "TRADE",
     "usdc_size": 9.0
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "millionaires_usgate|0xaa24506a1ccaa47587a8145cf7be10711bc4ed4767768b8e7f3973ae9d03885a|720102134335883132016676259161642303296963824657308586946026307322057326593": {
+   "book": "millionaires_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01979038a873ddb2344eaf92c19a3bbf46000000000000000000000000000000",
+    "event_slug": "bun-dor-aug-2026-12-12-more-markets",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-bun.jpg",
+    "name": "VeryLucky888",
+    "outcome": "Under",
+    "outcome_index": 1,
+    "price": 0.49,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 20.5,
+    "slug": "bun-dor-aug-2026-12-12-total-3pt5",
+    "timestamp": 1797084758,
+    "title": "BV Borussia 09 Dortmund vs. FC Augsburg: O/U 3.5",
+    "token_id": "720102134335883132016676259161642303296963824657308586946026307322057326593",
+    "transaction_hash": "0xaa24506a1ccaa47587a8145cf7be10711bc4ed4767768b8e7f3973ae9d03885a",
+    "type": "TRADE",
+    "usdc_size": 10.045
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -29378,6 +29561,34 @@
     "transaction_hash": "0xdb09ebe056424c24ef7a684b1803a166221bb50307612caff3b4e117e2ea6d61",
     "type": "TRADE",
     "usdc_size": 0.315789
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "millionaires_usgate|0xdf6d56e61be0afbf4fa139314021836e08b2edc9716b2914feea5df0d98d76dd|573405831828474052189490809374404453301389045249267905472465997764866605056": {
+   "book": "millionaires_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x0144894461f0e70e02a8333975938fe475000000000000000000000000000000",
+    "event_slug": "elc-whu-bri-2026-12-12-more-markets",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/efl-championship-icon-2026-d5493f69b0.png",
+    "name": "VeryLucky888",
+    "outcome": "Over",
+    "outcome_index": 0,
+    "price": 0.5500002911,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 1.202223,
+    "slug": "elc-whu-bri-2026-12-12-total-2pt5",
+    "timestamp": 1797084757,
+    "title": "West Ham United FC vs. Bristol City FC: O/U 2.5",
+    "token_id": "573405831828474052189490809374404453301389045249267905472465997764866605056",
+    "transaction_hash": "0xdf6d56e61be0afbf4fa139314021836e08b2edc9716b2914feea5df0d98d76dd",
+    "type": "TRADE",
+    "usdc_size": 0.661223
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -29750,6 +29961,34 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
+  "takentrades|0x27f2bc14afa7cfdeef965a4aad92a124f18045d731cfd3d4d20b6ce873bc8669|748141783081607799587289170141622703825961570106251162416911528638850007040": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01a76ee908af58281c5460f6a444245295000000000000000000000000000000",
+    "event_slug": "elc-wol-mil-2026-12-12-more-markets",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/efl-championship-icon-2026-d5493f69b0.png",
+    "name": "VeryLucky888",
+    "outcome": "Over",
+    "outcome_index": 0,
+    "price": 0.34,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 5.5,
+    "slug": "elc-wol-mil-2026-12-12-total-3pt5",
+    "timestamp": 1797084806,
+    "title": "Wolverhampton Wanderers FC vs. Millwall FC: O/U 3.5",
+    "token_id": "748141783081607799587289170141622703825961570106251162416911528638850007040",
+    "transaction_hash": "0x27f2bc14afa7cfdeef965a4aad92a124f18045d731cfd3d4d20b6ce873bc8669",
+    "type": "TRADE",
+    "usdc_size": 1.87
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "takentrades|0x288f53e91a84ea99255542f4f1198598d7f5909b507daa0745719990dfd3e5bd|704386309166092457202445195276458797371032638094350814264618753014787735553": {
    "book": "takentrades",
    "tr": {
@@ -30118,34 +30357,6 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "takentrades|0x420a63a2f9f1cd5b73b0106a513c77d2dbd8a273fa987214b3c8527ffba9ea3b|810797531852486327018476094616885112607804497747653017837416352613692080128": {
-   "book": "takentrades",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01cae527ebccd4cf36218a991664e307eb000000000000000000000000000000",
-    "event_slug": "el2-sal-col-2026-12-12-more-markets",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/soccer-leagues/el2.png",
-    "name": "VeryLucky888",
-    "outcome": "Yes",
-    "outcome_index": 0,
-    "price": 0.5700000122,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 29.604652,
-    "slug": "el2-sal-col-2026-12-12-btts",
-    "timestamp": 1797084193,
-    "title": "Salford City FC vs. Colchester United FC: Both Teams to Score",
-    "token_id": "810797531852486327018476094616885112607804497747653017837416352613692080128",
-    "transaction_hash": "0x420a63a2f9f1cd5b73b0106a513c77d2dbd8a273fa987214b3c8527ffba9ea3b",
-    "type": "TRADE",
-    "usdc_size": 16.874652
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
   "takentrades|0x42687878e1867e91608a0821b9a5080619ce7db465ac8e33ad3caa7207b60973|762835093751825227865769804278141726158200998469102428652234507657322430464": {
    "book": "takentrades",
    "tr": {
@@ -30258,26 +30469,6 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "takentrades|0x509f4b6f15b0994b5b766f256d84eb4321438bded95c333c28bf48be66a36118|45983461497451800333980134850072086302616553052874961490046333326994360328660": {
-   "book": "takentrades",
-   "tr": {
-    "condition_id": "0x4ff9718c3f19d52d70609502b585e54916f52dad78a6be8c1e3e265b09bba089",
-    "event_slug": "nba-orl-phi-2026-12-12",
-    "outcome": "Over",
-    "price": 0.48,
-    "seen_ts": 1797084179.9081922,
-    "side": "BUY",
-    "size": 250.0,
-    "slug": "nba-orl-phi-2026-12-12-total-215pt5",
-    "timestamp": 1797084179,
-    "title": "Magic vs. 76ers: O/U 215.5",
-    "token_id": "45983461497451800333980134850072086302616553052874961490046333326994360328660",
-    "transaction_hash": "0x509f4b6f15b0994b5b766f256d84eb4321438bded95c333c28bf48be66a36118",
-    "type": "TRADE"
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
   "takentrades|0x5476b1478f85d2d4402830ca11766070d4012619dd02c41eadfb358a5ab5ddd7|800173504770131220434239074229091967208316307220545580864489023605338800128": {
    "book": "takentrades",
    "tr": {
@@ -30362,6 +30553,34 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "takentrades|0x65569bc089612f02038a8e8fbffad5c1aeffa63e2b906855dbeaeb81cd71d4a2|504592338808966373299150830447903987724113878328829351978559777042734252033": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x011d96d21126e452c83429c33aba385bb2000000000000000000000000000000",
+    "event_slug": "bkfr1-cho-bou-2026-12-12",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "Bourg-en-Bresse",
+    "outcome_index": 1,
+    "price": 0.55,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 100.0,
+    "slug": "bkfr1-cho-bou-2026-12-12",
+    "timestamp": 1797084790,
+    "title": "Cholet vs. Bourg-en-Bresse",
+    "token_id": "504592338808966373299150830447903987724113878328829351978559777042734252033",
+    "transaction_hash": "0x65569bc089612f02038a8e8fbffad5c1aeffa63e2b906855dbeaeb81cd71d4a2",
+    "type": "TRADE",
+    "usdc_size": 55.0
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "takentrades|0x65d789ceff404f65ded398ef4f83470311ee34a88041052c5095482cf57e7c31|837488300328198172599807079810748840361673245093871103582857740344799264769": {
    "book": "takentrades",
    "tr": {
@@ -30442,6 +30661,34 @@
     "transaction_hash": "0x69ecc2150895e5a1b0d32582c5204afc820d1fe9b1e138c9ee1a347c6a93cecd",
     "type": "TRADE",
     "usdc_size": 3.12
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "takentrades|0x6a7309d94c1b46a7ddc7a7d300218afed6971efa3c9d00887e2a78d719c736ad|748141783081607799587289170141622703825961570106251162416911528638850007040": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01a76ee908af58281c5460f6a444245295000000000000000000000000000000",
+    "event_slug": "elc-wol-mil-2026-12-12-more-markets",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/efl-championship-icon-2026-d5493f69b0.png",
+    "name": "VeryLucky888",
+    "outcome": "Over",
+    "outcome_index": 0,
+    "price": 0.3400000025,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 48.333332,
+    "slug": "elc-wol-mil-2026-12-12-total-3pt5",
+    "timestamp": 1797084796,
+    "title": "Wolverhampton Wanderers FC vs. Millwall FC: O/U 3.5",
+    "token_id": "748141783081607799587289170141622703825961570106251162416911528638850007040",
+    "transaction_hash": "0x6a7309d94c1b46a7ddc7a7d300218afed6971efa3c9d00887e2a78d719c736ad",
+    "type": "TRADE",
+    "usdc_size": 16.433333
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -30602,6 +30849,62 @@
     "transaction_hash": "0x799566a4e13f3923a7c7fff2cf6d59c6f9138c731833913e12941b2de0ab38e2",
     "type": "TRADE",
     "usdc_size": 0.243722
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "takentrades|0x7d68fd67384a86af2cf8c562eb9f939df60fb0c93b09c24fdb317f1e26524576|748141783081607799587289170141622703825961570106251162416911528638850007040": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01a76ee908af58281c5460f6a444245295000000000000000000000000000000",
+    "event_slug": "elc-wol-mil-2026-12-12-more-markets",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/efl-championship-icon-2026-d5493f69b0.png",
+    "name": "VeryLucky888",
+    "outcome": "Over",
+    "outcome_index": 0,
+    "price": 0.3400000065,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 15.348485,
+    "slug": "elc-wol-mil-2026-12-12-total-3pt5",
+    "timestamp": 1797084797,
+    "title": "Wolverhampton Wanderers FC vs. Millwall FC: O/U 3.5",
+    "token_id": "748141783081607799587289170141622703825961570106251162416911528638850007040",
+    "transaction_hash": "0x7d68fd67384a86af2cf8c562eb9f939df60fb0c93b09c24fdb317f1e26524576",
+    "type": "TRADE",
+    "usdc_size": 5.218485
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "takentrades|0x856a59d11cba3b336ec6fb1652a732eadca40af10945b3ede2cb6e942e8ac503|638780288334246980493396102703781705484124570359305967040173485141904064512": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x0169896dbe88a86b42d90594a5ed400593000000000000000000000000000000",
+    "event_slug": "elc-whu-bri-2026-12-12-more-markets",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/efl-championship-icon-2026-d5493f69b0.png",
+    "name": "VeryLucky888",
+    "outcome": "Yes",
+    "outcome_index": 0,
+    "price": 0.5,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 200.0,
+    "slug": "elc-whu-bri-2026-12-12-btts",
+    "timestamp": 1797084763,
+    "title": "West Ham United FC vs. Bristol City FC: Both Teams to Score",
+    "token_id": "638780288334246980493396102703781705484124570359305967040173485141904064512",
+    "transaction_hash": "0x856a59d11cba3b336ec6fb1652a732eadca40af10945b3ede2cb6e942e8ac503",
+    "type": "TRADE",
+    "usdc_size": 100.0
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -30870,6 +31173,34 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "takentrades|0xa2ff21a900152e68b597b10f979b46c2ad3b8687636ef1a89812707f5d58cec1|621964585002740223506695846134596068263359454834335264578007825282173501440": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x016004fca45b5db6d77ecb5bbffb185e43000000000000000000000000000000",
+    "event_slug": "elc-bbr-der-2026-12-12-more-markets",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/efl-championship-icon-2026-d5493f69b0.png",
+    "name": "VeryLucky888",
+    "outcome": "Over",
+    "outcome_index": 0,
+    "price": 0.52,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 600.0,
+    "slug": "elc-bbr-der-2026-12-12-total-2pt5",
+    "timestamp": 1797084761,
+    "title": "Blackburn Rovers FC vs. Derby County FC: O/U 2.5",
+    "token_id": "621964585002740223506695846134596068263359454834335264578007825282173501440",
+    "transaction_hash": "0xa2ff21a900152e68b597b10f979b46c2ad3b8687636ef1a89812707f5d58cec1",
+    "type": "TRADE",
+    "usdc_size": 312.0
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "takentrades|0xa41ce6af61a72b1d49428a9962c8f2663cb3311d8b0182668341c252f7f7ad70|46264354834314309877062449036258175214494610869268620921261669515505894868370": {
    "book": "takentrades",
    "tr": {
@@ -30998,6 +31329,34 @@
     "transaction_hash": "0xaa15fcece5872986c494d7ee3dbe3d1a3395de4bc1440ec829a6ee57177e5f8c",
     "type": "TRADE",
     "usdc_size": 9.0
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "takentrades|0xaa24506a1ccaa47587a8145cf7be10711bc4ed4767768b8e7f3973ae9d03885a|720102134335883132016676259161642303296963824657308586946026307322057326593": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01979038a873ddb2344eaf92c19a3bbf46000000000000000000000000000000",
+    "event_slug": "bun-dor-aug-2026-12-12-more-markets",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-bun.jpg",
+    "name": "VeryLucky888",
+    "outcome": "Under",
+    "outcome_index": 1,
+    "price": 0.49,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 20.5,
+    "slug": "bun-dor-aug-2026-12-12-total-3pt5",
+    "timestamp": 1797084758,
+    "title": "BV Borussia 09 Dortmund vs. FC Augsburg: O/U 3.5",
+    "token_id": "720102134335883132016676259161642303296963824657308586946026307322057326593",
+    "transaction_hash": "0xaa24506a1ccaa47587a8145cf7be10711bc4ed4767768b8e7f3973ae9d03885a",
+    "type": "TRADE",
+    "usdc_size": 10.045
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -31338,6 +31697,34 @@
     "transaction_hash": "0xdb09ebe056424c24ef7a684b1803a166221bb50307612caff3b4e117e2ea6d61",
     "type": "TRADE",
     "usdc_size": 0.315789
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "takentrades|0xdf6d56e61be0afbf4fa139314021836e08b2edc9716b2914feea5df0d98d76dd|573405831828474052189490809374404453301389045249267905472465997764866605056": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x0144894461f0e70e02a8333975938fe475000000000000000000000000000000",
+    "event_slug": "elc-whu-bri-2026-12-12-more-markets",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/efl-championship-icon-2026-d5493f69b0.png",
+    "name": "VeryLucky888",
+    "outcome": "Over",
+    "outcome_index": 0,
+    "price": 0.5500002911,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 1.202223,
+    "slug": "elc-whu-bri-2026-12-12-total-2pt5",
+    "timestamp": 1797084757,
+    "title": "West Ham United FC vs. Bristol City FC: O/U 2.5",
+    "token_id": "573405831828474052189490809374404453301389045249267905472465997764866605056",
+    "transaction_hash": "0xdf6d56e61be0afbf4fa139314021836e08b2edc9716b2914feea5df0d98d76dd",
+    "type": "TRADE",
+    "usdc_size": 0.661223
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
