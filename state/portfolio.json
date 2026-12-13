@@ -147,29 +147,9 @@
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 10888.109703668433,
+   "cash": 10988.109703668433,
    "fees": 34.27223306915109,
-   "pending": {
-    "0x1a5c09d9a082aaf2a543b1fc7bce36c41dd8a375:721611785638081796425560530563525572719170606753948400440304914186647896065": {
-     "bid": 0.57,
-     "book": "consistent_limit",
-     "budget": 100.0,
-     "category": "Sports",
-     "condition_id": "0x01986af4bcaa4438c20fe3928eb137da73000000000000000000000000000000",
-     "event_slug": "cs2-navi-furia-2026-12-13",
-     "market_slug": "cs2-navi-furia-2026-12-13-game1",
-     "outcome": "FURIA",
-     "posted_ts": 1797156602,
-     "time_utc": "2026-12-13 10:08",
-     "title": "Counter-Strike: Natus Vincere vs FURIA - Map 1 Winner",
-     "token_id": "721611785638081796425560530563525572719170606753948400440304914186647896065",
-     "trade_ts": 1797156505,
-     "trader": "0x1a5c09d9a082aAF2A543b1Fc7bCE36c41dD8a375-1774116788380",
-     "trader_price": 0.57,
-     "tx": "0x543255c6a4a79ce625b6c8ce9f4cc2ff2db42d3f062cc9e07530b50d3f1fcc16",
-     "wallet": "0x1a5c09d9a082aaf2a543b1fc7bce36c41dd8a375"
-    }
-   },
+   "pending": {},
    "positions": {
     "0x4f0eaecdea458c5ec4a248ce6a8443975bae0200:1006036856270263704489359305417156955295120747968882070053448184616672297473": {
      "category": "Sports",
@@ -6933,8 +6913,8 @@
    "start_cash": 10000.0
   },
   "millionaires": {
-   "cash": 6610.486620018524,
-   "fees": 971.7661262628491,
+   "cash": 6600.486620018524,
+   "fees": 972.1792258036365,
    "pending": {},
    "positions": {
     "0x629bc4a1e53e1d475beb7ea3d388791e96dd995a:55764212211467781322980371912612507865974994976253196346176314491480419639168": {
@@ -9369,6 +9349,22 @@
      "trader_price": 0.390000140300108,
      "wallet": "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029"
     },
+    "0xda3a9b7afff7b44ad4fd75308723194e0a11381f:488092718125636780688129190267734127870793235582006449163993344593157423104": {
+     "category": "Sports",
+     "condition_id": "0x0114402d1f2c8cf2e5416d08b90412687d000000000000000000000000000000",
+     "cost": 9.586900459212533,
+     "event_slug": "cs2-navi-furia-2026-12-13",
+     "fee": 0.413099540787468,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-13 10:40",
+     "outcome": "Natus Vincere",
+     "shares": 25.228685418980348,
+     "title": "Counter-Strike: Natus Vincere vs FURIA (BO5) - PGL Major Singapore Playoffs",
+     "token_id": "488092718125636780688129190267734127870793235582006449163993344593157423104",
+     "trader": "Gooooooollllllllll",
+     "trader_price": 0.37,
+     "wallet": "0xda3a9b7afff7b44ad4fd75308723194e0a11381f"
+    },
     "0xf705fa045201391d9632b7f3cde06a5e24453ca7:464411065668251444937291276656986079784615762192709377521586784505446793216": {
      "category": "Crypto",
      "condition_id": "0x0106d8ebcfeef244f4f647d764194d8f4d000000000000000000000000000000",
@@ -9406,7 +9402,7 @@
    "start_cash": 10000.0
   },
   "millionaires_limit": {
-   "cash": 9879.824626465568,
+   "cash": 9869.824626465568,
    "fees": 34.50362236401184,
    "pending": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1110944533158971809285698865160134049131827186629164398047187933279731843073": {
@@ -9465,6 +9461,25 @@
      "trader_price": 0.2900000081650003,
      "tx": "0x4a0035fdaac4b865e23ba2d3b9ab7969f42a990a2588213b37359723231a40ba",
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0xda3a9b7afff7b44ad4fd75308723194e0a11381f:488092718125636780688129190267734127870793235582006449163993344593157423104": {
+     "bid": 0.37,
+     "book": "millionaires_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0x0114402d1f2c8cf2e5416d08b90412687d000000000000000000000000000000",
+     "event_slug": "cs2-navi-furia-2026-12-13",
+     "market_slug": "cs2-navi-furia-2026-12-13",
+     "outcome": "Natus Vincere",
+     "posted_ts": 1797158502,
+     "time_utc": "2026-12-13 10:40",
+     "title": "Counter-Strike: Natus Vincere vs FURIA (BO5) - PGL Major Singapore Playoffs",
+     "token_id": "488092718125636780688129190267734127870793235582006449163993344593157423104",
+     "trade_ts": 1797158428,
+     "trader": "Gooooooollllllllll",
+     "trader_price": 0.37,
+     "tx": "0xd09de8759d22447fefa9b87c94e1e7fa7f78b26b0b8f87178860467749d9bad8",
+     "wallet": "0xda3a9b7afff7b44ad4fd75308723194e0a11381f"
     }
    },
    "positions": {
@@ -10618,8 +10633,8 @@
    "start_cash": 10000.0
   },
   "millionaires_rules": {
-   "cash": 7980.889719451399,
-   "fees": 463.6988257170682,
+   "cash": 7970.889719451399,
+   "fees": 464.11192525785566,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1006036856270263704489359305417156955295120747968882070053448184616672296961": {
@@ -13005,6 +13020,22 @@
      "trader": "primm",
      "trader_price": 0.390000140300108,
      "wallet": "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029"
+    },
+    "0xda3a9b7afff7b44ad4fd75308723194e0a11381f:488092718125636780688129190267734127870793235582006449163993344593157423104": {
+     "category": "Sports",
+     "condition_id": "0x0114402d1f2c8cf2e5416d08b90412687d000000000000000000000000000000",
+     "cost": 9.586900459212533,
+     "event_slug": "cs2-navi-furia-2026-12-13",
+     "fee": 0.413099540787468,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-13 10:40",
+     "outcome": "Natus Vincere",
+     "shares": 25.228685418980348,
+     "title": "Counter-Strike: Natus Vincere vs FURIA (BO5) - PGL Major Singapore Playoffs",
+     "token_id": "488092718125636780688129190267734127870793235582006449163993344593157423104",
+     "trader": "Gooooooollllllllll",
+     "trader_price": 0.37,
+     "wallet": "0xda3a9b7afff7b44ad4fd75308723194e0a11381f"
     }
    },
    "realized_pnl": -703.5044273741241,
@@ -13244,8 +13275,8 @@
    "start_cash": 10000.0
   },
   "millionaires_usgate1c": {
-   "cash": 8606.518296172926,
-   "fees": 396.29100576863783,
+   "cash": 8596.518296172926,
+   "fees": 396.7041053094253,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1006036856270263704489359305417156955295120747968882070053448184616672296961": {
@@ -14463,14 +14494,30 @@
      "trader": "primm",
      "trader_price": 0.39,
      "wallet": "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029"
+    },
+    "0xda3a9b7afff7b44ad4fd75308723194e0a11381f:488092718125636780688129190267734127870793235582006449163993344593157423104": {
+     "category": "Sports",
+     "condition_id": "0x0114402d1f2c8cf2e5416d08b90412687d000000000000000000000000000000",
+     "cost": 9.586900459212533,
+     "event_slug": "cs2-navi-furia-2026-12-13",
+     "fee": 0.4130995407874681,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-13 10:40",
+     "outcome": "Natus Vincere",
+     "shares": 25.228685418980348,
+     "title": "Counter-Strike: Natus Vincere vs FURIA (BO5) - PGL Major Singapore Playoffs",
+     "token_id": "488092718125636780688129190267734127870793235582006449163993344593157423104",
+     "trader": "Gooooooollllllllll",
+     "trader_price": 0.37,
+     "wallet": "0xda3a9b7afff7b44ad4fd75308723194e0a11381f"
     }
    },
    "realized_pnl": -724.4555749723089,
    "start_cash": 10000.0
   },
   "millionaires_usgate2c": {
-   "cash": 8202.077899948352,
-   "fees": 497.48815179082203,
+   "cash": 8192.077899948352,
+   "fees": 497.9012513316095,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1006036856270263704489359305417156955295120747968882070053448184616672296961": {
@@ -16088,6 +16135,22 @@
      "trader": "primm",
      "trader_price": 0.39,
      "wallet": "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029"
+    },
+    "0xda3a9b7afff7b44ad4fd75308723194e0a11381f:488092718125636780688129190267734127870793235582006449163993344593157423104": {
+     "category": "Sports",
+     "condition_id": "0x0114402d1f2c8cf2e5416d08b90412687d000000000000000000000000000000",
+     "cost": 9.586900459212533,
+     "event_slug": "cs2-navi-furia-2026-12-13",
+     "fee": 0.4130995407874681,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-13 10:40",
+     "outcome": "Natus Vincere",
+     "shares": 25.228685418980348,
+     "title": "Counter-Strike: Natus Vincere vs FURIA (BO5) - PGL Major Singapore Playoffs",
+     "token_id": "488092718125636780688129190267734127870793235582006449163993344593157423104",
+     "trader": "Gooooooollllllllll",
+     "trader_price": 0.37,
+     "wallet": "0xda3a9b7afff7b44ad4fd75308723194e0a11381f"
     }
    },
    "realized_pnl": -901.9724990891734,
@@ -16905,8 +16968,8 @@
    "start_cash": 10000.0
   },
   "tryout": {
-   "cash": 9756.392339432836,
-   "fees": 37.75429662100708,
+   "cash": 9746.392339432836,
+   "fees": 38.16739616179455,
    "pending": {},
    "positions": {
     "0xa974826f82380f9bb3d5b9c722c50f82fb1aef79:12127975650736113116407758794754973741525044713193258995588171654429754588610": {
@@ -16956,22 +17019,58 @@
      "trader": "tmoneeey",
      "trader_price": 0.42,
      "wallet": "0xa974826f82380f9bb3d5b9c722c50f82fb1aef79"
+    },
+    "0xda3a9b7afff7b44ad4fd75308723194e0a11381f:488092718125636780688129190267734127870793235582006449163993344593157423104": {
+     "category": "Sports",
+     "condition_id": "0x0114402d1f2c8cf2e5416d08b90412687d000000000000000000000000000000",
+     "cost": 9.586900459212533,
+     "event_slug": "cs2-navi-furia-2026-12-13",
+     "fee": 0.413099540787468,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-13 10:40",
+     "outcome": "Natus Vincere",
+     "shares": 25.228685418980348,
+     "title": "Counter-Strike: Natus Vincere vs FURIA (BO5) - PGL Major Singapore Playoffs",
+     "token_id": "488092718125636780688129190267734127870793235582006449163993344593157423104",
+     "trader": "Gooooooollllllllll",
+     "trader_price": 0.37,
+     "wallet": "0xda3a9b7afff7b44ad4fd75308723194e0a11381f"
     }
    },
    "realized_pnl": -213.60766056716747,
    "start_cash": 10000.0
   },
   "tryout_limit": {
-   "cash": 9941.319187296078,
+   "cash": 9931.319187296078,
    "fees": 0.3625502285883585,
-   "pending": {},
+   "pending": {
+    "0xda3a9b7afff7b44ad4fd75308723194e0a11381f:488092718125636780688129190267734127870793235582006449163993344593157423104": {
+     "bid": 0.37,
+     "book": "tryout_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0x0114402d1f2c8cf2e5416d08b90412687d000000000000000000000000000000",
+     "event_slug": "cs2-navi-furia-2026-12-13",
+     "market_slug": "cs2-navi-furia-2026-12-13",
+     "outcome": "Natus Vincere",
+     "posted_ts": 1797158502,
+     "time_utc": "2026-12-13 10:40",
+     "title": "Counter-Strike: Natus Vincere vs FURIA (BO5) - PGL Major Singapore Playoffs",
+     "token_id": "488092718125636780688129190267734127870793235582006449163993344593157423104",
+     "trade_ts": 1797158428,
+     "trader": "Gooooooollllllllll",
+     "trader_price": 0.37,
+     "tx": "0xd09de8759d22447fefa9b87c94e1e7fa7f78b26b0b8f87178860467749d9bad8",
+     "wallet": "0xda3a9b7afff7b44ad4fd75308723194e0a11381f"
+    }
+   },
    "positions": {},
    "realized_pnl": -58.68081270392094,
    "start_cash": 10000.0
   },
   "tryout_rules": {
-   "cash": 10044.54269986403,
-   "fees": 25.549125911003152,
+   "cash": 10034.54269986403,
+   "fees": 25.96222545179062,
    "pending": {},
    "positions": {
     "0xa974826f82380f9bb3d5b9c722c50f82fb1aef79:44387695561203530528206950180388011556836238347802640685873183577181944464969": {
@@ -17005,6 +17104,22 @@
      "trader": "tmoneeey",
      "trader_price": 0.42,
      "wallet": "0xa974826f82380f9bb3d5b9c722c50f82fb1aef79"
+    },
+    "0xda3a9b7afff7b44ad4fd75308723194e0a11381f:488092718125636780688129190267734127870793235582006449163993344593157423104": {
+     "category": "Sports",
+     "condition_id": "0x0114402d1f2c8cf2e5416d08b90412687d000000000000000000000000000000",
+     "cost": 9.586900459212533,
+     "event_slug": "cs2-navi-furia-2026-12-13",
+     "fee": 0.413099540787468,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-13 10:40",
+     "outcome": "Natus Vincere",
+     "shares": 25.228685418980348,
+     "title": "Counter-Strike: Natus Vincere vs FURIA (BO5) - PGL Major Singapore Playoffs",
+     "token_id": "488092718125636780688129190267734127870793235582006449163993344593157423104",
+     "trader": "Gooooooollllllllll",
+     "trader_price": 0.37,
+     "wallet": "0xda3a9b7afff7b44ad4fd75308723194e0a11381f"
     }
    },
    "realized_pnl": 64.54269986402977,
@@ -17054,7 +17169,7 @@
   "clv_strong:0x19af615ae0679927f75a22f70ec6ce0521fe489c": 1796937517,
   "clv_strong:0x2c866881290c2197960f06448d3a236d9f20d939": 1796947584,
   "clv_strong:0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": 1797145897,
-  "clv_strong:0x52ed504e3c3c7cfceaa61dc4f23a6e29d79f8db7": 1797157910,
+  "clv_strong:0x52ed504e3c3c7cfceaa61dc4f23a6e29d79f8db7": 1797158450,
   "clv_strong:0x54ac698b73ded7cba348bec6a8a9af0299ee47e6": 1796937517,
   "clv_strong:0x54ce7dd357766fc3255645e55ef41edd51cc9f80": 1797112806,
   "clv_strong:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797119677,
@@ -17125,7 +17240,7 @@
   "consistent:0xe47c09fc713a466b73f8776c26008c4fe38ce31a": 1797153136,
   "consistent:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796639599,
   "consistent:0xe73ee729fc8ac69c3ee6ca70dedb3875070574fe": 1796645278,
-  "consistent:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1797158321,
+  "consistent:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1797158434,
   "consistent:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796616295,
   "consistent_limit:0x003b310258262931f1ee054b161307eb492dace5": 1796077486,
   "consistent_limit:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1797084766,
@@ -17162,7 +17277,7 @@
   "consistent_limit:0xe47c09fc713a466b73f8776c26008c4fe38ce31a": 1797153136,
   "consistent_limit:0xe613b515bd46b1585a8b137a4d291d9b80bd540e": 1796639599,
   "consistent_limit:0xe73ee729fc8ac69c3ee6ca70dedb3875070574fe": 1796645278,
-  "consistent_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1797158321,
+  "consistent_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1797158434,
   "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796616295,
   "early_birds:0x3f2c106ce6f2b22c5db52feba19be7dabc45db9d": 1796674432,
   "early_birds:0x970998da056e60c707d9b1fc55cfdf3d68c252ab": 1797148825,
@@ -17178,15 +17293,15 @@
   "edge_sized_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797158215,
   "edge_sized_usgate:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796700494,
   "edge_sized_usgate:0x56280cd4cf8f902b3971338ddb04038e9dbfabbc": 1797128160,
-  "edge_sized_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797158347,
+  "edge_sized_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797158483,
   "edge_sized_usgate:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797119677,
   "edge_sized_usgate:0x970998da056e60c707d9b1fc55cfdf3d68c252ab": 1797148825,
   "edge_sized_usgate:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796678228,
   "edge_sized_usgate:0xa974826f82380f9bb3d5b9c722c50f82fb1aef79": 1797154344,
   "edge_sized_usgate:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796678228,
   "edge_sized_usgate:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797156031,
-  "edge_sized_usgate:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797155717,
-  "edge_sized_usgate:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797120306,
+  "edge_sized_usgate:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797158408,
+  "edge_sized_usgate:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797158470,
   "edge_sized_usgate:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796703125,
   "edge_sized_usgate:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797106723,
   "edge_sized_usgate:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1797158348,
@@ -17202,7 +17317,7 @@
   "millionaires:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797158347,
+  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797158483,
   "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
@@ -17211,61 +17326,61 @@
   "millionaires:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796345545,
   "millionaires:0xcc500cbcc8b7cf5bd21975ebbea34f21b5644c82": 1796152525,
-  "millionaires:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797155717,
-  "millionaires:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797120306,
+  "millionaires:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797158408,
+  "millionaires:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797158470,
   "millionaires:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797106723,
   "millionaires:0xf0318c32136c2db7fec88b84869aee6a1106c80c": 1796151890,
   "millionaires:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_limit:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797158347,
+  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797158483,
   "millionaires_limit:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_limit:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_limit:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
   "millionaires_limit:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_limit:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796345545,
-  "millionaires_limit:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797155717,
-  "millionaires_limit:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797120306,
+  "millionaires_limit:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797158408,
+  "millionaires_limit:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797158470,
   "millionaires_limit:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797106723,
   "millionaires_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_mid:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796601189,
-  "millionaires_mid:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797158347,
+  "millionaires_mid:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797158483,
   "millionaires_mid:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796601189,
   "millionaires_mid:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796601189,
-  "millionaires_mid:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797155717,
-  "millionaires_mid:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797120306,
+  "millionaires_mid:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797158408,
+  "millionaires_mid:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797158470,
   "millionaires_mid:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797106723,
   "millionaires_rules:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796678228,
-  "millionaires_rules:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797158347,
+  "millionaires_rules:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797158483,
   "millionaires_rules:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796678228,
   "millionaires_rules:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796678228,
-  "millionaires_rules:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797155717,
-  "millionaires_rules:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797120306,
+  "millionaires_rules:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797158408,
+  "millionaires_rules:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797158470,
   "millionaires_rules:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797106723,
   "millionaires_usgate1c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
-  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797158347,
+  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797158483,
   "millionaires_usgate1c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate1c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
-  "millionaires_usgate1c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797155717,
-  "millionaires_usgate1c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797120306,
+  "millionaires_usgate1c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797158408,
+  "millionaires_usgate1c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797158470,
   "millionaires_usgate1c:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797106723,
   "millionaires_usgate2c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
-  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797158347,
+  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797158483,
   "millionaires_usgate2c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate2c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
-  "millionaires_usgate2c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797155717,
-  "millionaires_usgate2c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797120306,
+  "millionaires_usgate2c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797158408,
+  "millionaires_usgate2c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797158470,
   "millionaires_usgate2c:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797106723,
   "millionaires_usgate:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires_usgate:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797158347,
+  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797158483,
   "millionaires_usgate:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_usgate:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_usgate:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
   "millionaires_usgate:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796345545,
-  "millionaires_usgate:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797155717,
-  "millionaires_usgate:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797120306,
+  "millionaires_usgate:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797158408,
+  "millionaires_usgate:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797158470,
   "millionaires_usgate:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797106723,
   "millionaires_usgate:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "monthly_picks:0x23d81ba9371e576015c1e562db09c689f56b0288": 1796491592,
@@ -17315,7 +17430,7 @@
   "nonsports_limit:0x6e1cff963c1947552e597a52beb572d543eb4707": 1796606296,
   "nonsports_limit:0x709e8dcb133555794decc598e07f2c923b8366f5": 1796846205,
   "nonsports_limit:0x76eca4109d0dfe8649d5e3861dfccac67ae7d630": 1796878825,
-  "nonsports_limit:0x79ae097215202b5d01f98e4479fb219102469a4a": 1797158120,
+  "nonsports_limit:0x79ae097215202b5d01f98e4479fb219102469a4a": 1797158450,
   "nonsports_limit:0x82aad706e75a6cd9dac807109649a6ded01d2777": 1796645278,
   "nonsports_limit:0x853c37a959a5791b849e3f3225c7f5963746bd03": 1797151203,
   "nonsports_limit:0x8a4c788f043023b8b28a762216d037e9f148532b": 1797109676,
@@ -17325,7 +17440,7 @@
   "nonsports_limit:0x94e4c271a84d72f9efc8326606cee80b6e7c87e0": 1796644790,
   "nonsports_limit:0x99aa00fde98f1ee632a3a60c7d13cf0d14716c5a": 1796631436,
   "nonsports_limit:0x9ba7ae7ae11df2477c567d6a5aeb5b3bc9cf00ef": 1797112349,
-  "nonsports_limit:0xa080dadd87036ad01dbf5e9c254b0c3dbdba234f": 1797156765,
+  "nonsports_limit:0xa080dadd87036ad01dbf5e9c254b0c3dbdba234f": 1797158495,
   "nonsports_limit:0xa18d2ec785c1fa0b0d12aca986eed3e9cd8d9b51": 1797130215,
   "nonsports_limit:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1797155855,
   "nonsports_limit:0xa30e451354cb41cfd46689a065defed989ea49d5": 1796157316,
@@ -17359,16 +17474,16 @@
   "nonsports_limit:0xe73ee729fc8ac69c3ee6ca70dedb3875070574fe": 1796645278,
   "nonsports_limit:0xe899b5ea69afb161da7a35597b6fe70398860899": 1796394333,
   "nonsports_limit:0xec1fe51724fefc0b238514e88837dbcaa07bd325": 1797152900,
-  "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1797158321,
+  "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1797158434,
   "nonsports_limit:0xf3ce7f04dde4f8c5aed19a20e5ecd8520e5ca57a": 1797106291,
   "nonsports_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1797131094,
   "nonsports_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1797158182,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796638724,
   "takentrades:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797158215,
   "takentrades:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1797147188,
-  "takentrades:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797158347,
+  "takentrades:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797158483,
   "takentrades:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797156031,
-  "takentrades:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797155717,
+  "takentrades:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797158408,
   "tryout:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
   "tryout:0x028602e5b0909dd7864f884f899ff287a72cf61d": 1796328285,
   "tryout:0x04fbd55b0626add23661c448710a0194fcd25968": 1796256102,
@@ -17395,7 +17510,7 @@
   "tryout:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797156031,
   "tryout:0xc6fd646b15d976d7c3e9f410f3419f5c2452f43e": 1796276562,
   "tryout:0xc8b9a30184244d427169cf62485dde6041b2b836": 1796283462,
-  "tryout:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797120306,
+  "tryout:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797158470,
   "tryout:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796338702,
   "tryout:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1797158348,
   "tryout:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1797132492,
@@ -17429,7 +17544,7 @@
   "tryout_limit:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797156031,
   "tryout_limit:0xc6fd646b15d976d7c3e9f410f3419f5c2452f43e": 1796288379,
   "tryout_limit:0xc8b9a30184244d427169cf62485dde6041b2b836": 1796288379,
-  "tryout_limit:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797120306,
+  "tryout_limit:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797158470,
   "tryout_limit:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796338702,
   "tryout_limit:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1797158348,
   "tryout_limit:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1797132492,
@@ -17443,7 +17558,7 @@
   "tryout_rules:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796678228,
   "tryout_rules:0xa974826f82380f9bb3d5b9c722c50f82fb1aef79": 1797154344,
   "tryout_rules:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797156031,
-  "tryout_rules:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797120306,
+  "tryout_rules:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797158470,
   "tryout_rules:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1797158348,
   "tryout_rules:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1797132492,
   "tryout_rules:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1797108742,
@@ -17473,7 +17588,7 @@
   "tryout_usgate:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797156031,
   "tryout_usgate:0xc6fd646b15d976d7c3e9f410f3419f5c2452f43e": 1796288379,
   "tryout_usgate:0xc8b9a30184244d427169cf62485dde6041b2b836": 1796288379,
-  "tryout_usgate:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797120306,
+  "tryout_usgate:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797158470,
   "tryout_usgate:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796338702,
   "tryout_usgate:0xe5aaaf0ef2e615a30db8e8b49805df28cf4444db": 1797158348,
   "tryout_usgate:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1797132492,
@@ -17482,7 +17597,7 @@
   "tryout_usgate:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
   "tryout_usgate:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796288379
  },
- "last_run_utc": "2026-12-13 10:39",
+ "last_run_utc": "2026-12-13 10:41",
  "taker_wait": {
   "clv_usgate|0x3d63c19590696a17cb137fd184ec1a44b865919077d91101777700fd9554d561|1614966996620387701432394864791536852850385298297862546604616675898922369024": {
    "book": "clv_usgate",
@@ -17740,6 +17855,34 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
+  "millionaires_usgate|0x1b7260e0801b06c273a762dcbfead56c981fab3400dbe65497b8a9f94a724a8b|1140323692643399692289072797481044503697931944222761546557550629552794894337": {
+   "book": "millionaires_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x0285667c8b9722e8b255c1a31d76e0defe000300000000000000000000000000",
+    "event_slug": "serc-juv-fol-2026-12-13",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-icons/serc.png",
+    "name": "VeryLucky888",
+    "outcome": "No",
+    "outcome_index": 1,
+    "price": 0.450000055,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 3.636364,
+    "slug": "serc-juv-fol-2026-12-13-juv",
+    "timestamp": 1797158452,
+    "title": "Will Juventus Next Gen win on 2026-12-13?",
+    "token_id": "1140323692643399692289072797481044503697931944222761546557550629552794894337",
+    "transaction_hash": "0x1b7260e0801b06c273a762dcbfead56c981fab3400dbe65497b8a9f94a724a8b",
+    "type": "TRADE",
+    "usdc_size": 1.636364
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "millionaires_usgate|0x3508cfbf1512d7612c79a9acfa8ffc27a01c764e30445e87707e6e955719fbc0|501213307223932503442974342747781410215653364552063148124937878755635888129": {
    "book": "millionaires_usgate",
    "tr": {
@@ -17767,6 +17910,90 @@
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "millionaires_usgate|0x410ac483f8eea4fce45adb143ed640860a5133397a3aa362e1f82933a8ac6db5|488092718125636780688129190267734127870793235582006449163993344593157423104": {
+   "book": "millionaires_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x0114402d1f2c8cf2e5416d08b90412687d000000000000000000000000000000",
+    "event_slug": "cs2-navi-furia-2026-12-13",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/counter-strike-image-16c415c538.png",
+    "name": "Gooooooollllllllll",
+    "outcome": "Natus Vincere",
+    "outcome_index": 0,
+    "price": 0.3700000011,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0xda3a9b7afff7b44ad4fd75308723194e0a11381f",
+    "pseudonym": "Winding-Road",
+    "side": "BUY",
+    "size": 317.460318,
+    "slug": "cs2-navi-furia-2026-12-13",
+    "timestamp": 1797158456,
+    "title": "Counter-Strike: Natus Vincere vs FURIA (BO5) - PGL Major Singapore Playoffs",
+    "token_id": "488092718125636780688129190267734127870793235582006449163993344593157423104",
+    "transaction_hash": "0x410ac483f8eea4fce45adb143ed640860a5133397a3aa362e1f82933a8ac6db5",
+    "type": "TRADE",
+    "usdc_size": 117.460318
+   },
+   "trader": "Gooooooollllllllll",
+   "wallet": "0xda3a9b7afff7b44ad4fd75308723194e0a11381f"
+  },
+  "millionaires_usgate|0x4de883e67cf559646723c1008e567e636b48357e24deaeda9459896cb764acdd|1140323692643399692289072797481044503697931944222761546557550629552794894848": {
+   "book": "millionaires_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x0285667c8b9722e8b255c1a31d76e0defe000300000000000000000000000200",
+    "event_slug": "serc-juv-fol-2026-12-13",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-icons/serc.png",
+    "name": "VeryLucky888",
+    "outcome": "Yes",
+    "outcome_index": 0,
+    "price": 0.1900000037,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 8.098763,
+    "slug": "serc-juv-fol-2026-12-13-fol",
+    "timestamp": 1797158461,
+    "title": "Will US Folgore Caratese win on 2026-12-13?",
+    "token_id": "1140323692643399692289072797481044503697931944222761546557550629552794894848",
+    "transaction_hash": "0x4de883e67cf559646723c1008e567e636b48357e24deaeda9459896cb764acdd",
+    "type": "TRADE",
+    "usdc_size": 1.538765
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "millionaires_usgate|0x68b42602f30a26c138e66a9670d78918aede720196a64fbefa0db94e281e9b2f|488092718125636780688129190267734127870793235582006449163993344593157423104": {
+   "book": "millionaires_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x0114402d1f2c8cf2e5416d08b90412687d000000000000000000000000000000",
+    "event_slug": "cs2-navi-furia-2026-12-13",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/counter-strike-image-16c415c538.png",
+    "name": "Gooooooollllllllll",
+    "outcome": "Natus Vincere",
+    "outcome_index": 0,
+    "price": 0.37,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0xda3a9b7afff7b44ad4fd75308723194e0a11381f",
+    "pseudonym": "Winding-Road",
+    "side": "BUY",
+    "size": 101.88,
+    "slug": "cs2-navi-furia-2026-12-13",
+    "timestamp": 1797158470,
+    "title": "Counter-Strike: Natus Vincere vs FURIA (BO5) - PGL Major Singapore Playoffs",
+    "token_id": "488092718125636780688129190267734127870793235582006449163993344593157423104",
+    "transaction_hash": "0x68b42602f30a26c138e66a9670d78918aede720196a64fbefa0db94e281e9b2f",
+    "type": "TRADE",
+    "usdc_size": 37.6956
+   },
+   "trader": "Gooooooollllllllll",
+   "wallet": "0xda3a9b7afff7b44ad4fd75308723194e0a11381f"
   },
   "millionaires_usgate|0x68f1cade37a44a60bce783dbc344dba714b26697d657889e6ffb817de589dd77|874094248936589848780456557304665594000218660896268065373798667233469136897": {
    "book": "millionaires_usgate",
@@ -17852,6 +18079,34 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "millionaires_usgate|0x952803680a39f6f6b60d90708765e9fbff1dea42774d55d23997f9ca03b7fd84|71663564556185351499819159875578756939388419990681250952986218676780728749302": {
+   "book": "millionaires_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0xbb696a5f4f11d0de8834847bcbc923c8ce90ccff3029755a028e79f6ccc63bb9",
+    "event_slug": "isp-muc-ebe-2026-12-13",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/indian-super-league-726b3b2df4.png",
+    "name": "VeryLucky888",
+    "outcome": "Yes",
+    "outcome_index": 0,
+    "price": 0.2600000043,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 9.297296,
+    "slug": "isp-muc-ebe-2026-12-13-draw",
+    "timestamp": 1797158462,
+    "title": "Will Mumbai City FC vs. East Bengal FC end in a draw?",
+    "token_id": "71663564556185351499819159875578756939388419990681250952986218676780728749302",
+    "transaction_hash": "0x952803680a39f6f6b60d90708765e9fbff1dea42774d55d23997f9ca03b7fd84",
+    "type": "TRADE",
+    "usdc_size": 2.417297
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "millionaires_usgate|0xa8066860e179bd0405dc4637df0709fbe723a3be788387cc752b8f7dec9ccad3|799282667867519681850606463665105761716236743319534975638558442777217073153": {
    "book": "millionaires_usgate",
    "tr": {
@@ -17920,6 +18175,54 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "millionaires_usgate|0xc85afda76cc6276546ec438b44f2a9dafa53c6c069f4f48df7cca8e456a3e296|32007395599201498156243466220320252854679203709759017689137677853599120797241": {
+   "book": "millionaires_usgate",
+   "tr": {
+    "condition_id": "0xdf0ba5641b7cd00f4d11ae2e161b50b3405c78c8468bb8b8b8d2840b7e4bb6be",
+    "event_slug": "nfl-la-sf-2026-12-13",
+    "outcome": "Rams",
+    "price": 0.36,
+    "seen_ts": 1797158408.8059206,
+    "side": "BUY",
+    "size": 3.0,
+    "slug": "nfl-la-sf-2026-12-13-spread-home-2pt5",
+    "timestamp": 1797158408,
+    "title": "Spread: 49ers (-2.5)",
+    "token_id": "32007395599201498156243466220320252854679203709759017689137677853599120797241",
+    "transaction_hash": "0xc85afda76cc6276546ec438b44f2a9dafa53c6c069f4f48df7cca8e456a3e296",
+    "type": "TRADE"
+   },
+   "trader": "primm",
+   "wallet": "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029"
+  },
+  "millionaires_usgate|0xd09de8759d22447fefa9b87c94e1e7fa7f78b26b0b8f87178860467749d9bad8|488092718125636780688129190267734127870793235582006449163993344593157423104": {
+   "book": "millionaires_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x0114402d1f2c8cf2e5416d08b90412687d000000000000000000000000000000",
+    "event_slug": "cs2-navi-furia-2026-12-13",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/counter-strike-image-16c415c538.png",
+    "name": "Gooooooollllllllll",
+    "outcome": "Natus Vincere",
+    "outcome_index": 0,
+    "price": 0.37,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0xda3a9b7afff7b44ad4fd75308723194e0a11381f",
+    "pseudonym": "Winding-Road",
+    "side": "BUY",
+    "size": 8611.034127,
+    "slug": "cs2-navi-furia-2026-12-13",
+    "timestamp": 1797158428,
+    "title": "Counter-Strike: Natus Vincere vs FURIA (BO5) - PGL Major Singapore Playoffs",
+    "token_id": "488092718125636780688129190267734127870793235582006449163993344593157423104",
+    "transaction_hash": "0xd09de8759d22447fefa9b87c94e1e7fa7f78b26b0b8f87178860467749d9bad8",
+    "type": "TRADE",
+    "usdc_size": 3186.082627
+   },
+   "trader": "Gooooooollllllllll",
+   "wallet": "0xda3a9b7afff7b44ad4fd75308723194e0a11381f"
+  },
   "takentrades|0x11b412c59484e8157a6b6d2fc95b1fab8e9d89b63fa6111581744665d1eb12d2|68736975086650596252202189950368461980654432524972362404444750501439353570044": {
    "book": "takentrades",
    "tr": {
@@ -17939,6 +18242,34 @@
    },
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
+  "takentrades|0x1b7260e0801b06c273a762dcbfead56c981fab3400dbe65497b8a9f94a724a8b|1140323692643399692289072797481044503697931944222761546557550629552794894337": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x0285667c8b9722e8b255c1a31d76e0defe000300000000000000000000000000",
+    "event_slug": "serc-juv-fol-2026-12-13",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-icons/serc.png",
+    "name": "VeryLucky888",
+    "outcome": "No",
+    "outcome_index": 1,
+    "price": 0.450000055,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 3.636364,
+    "slug": "serc-juv-fol-2026-12-13-juv",
+    "timestamp": 1797158452,
+    "title": "Will Juventus Next Gen win on 2026-12-13?",
+    "token_id": "1140323692643399692289072797481044503697931944222761546557550629552794894337",
+    "transaction_hash": "0x1b7260e0801b06c273a762dcbfead56c981fab3400dbe65497b8a9f94a724a8b",
+    "type": "TRADE",
+    "usdc_size": 1.636364
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
   "takentrades|0x3508cfbf1512d7612c79a9acfa8ffc27a01c764e30445e87707e6e955719fbc0|501213307223932503442974342747781410215653364552063148124937878755635888129": {
    "book": "takentrades",
@@ -17984,6 +18315,34 @@
     "token_id": "52470682291703895546378724971801033228113541078047824311527682513050915410791",
     "transaction_hash": "0x4a0035fdaac4b865e23ba2d3b9ab7969f42a990a2588213b37359723231a40ba",
     "type": "TRADE"
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "takentrades|0x4de883e67cf559646723c1008e567e636b48357e24deaeda9459896cb764acdd|1140323692643399692289072797481044503697931944222761546557550629552794894848": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x0285667c8b9722e8b255c1a31d76e0defe000300000000000000000000000200",
+    "event_slug": "serc-juv-fol-2026-12-13",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/league-icons/serc.png",
+    "name": "VeryLucky888",
+    "outcome": "Yes",
+    "outcome_index": 0,
+    "price": 0.1900000037,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 8.098763,
+    "slug": "serc-juv-fol-2026-12-13-fol",
+    "timestamp": 1797158461,
+    "title": "Will US Folgore Caratese win on 2026-12-13?",
+    "token_id": "1140323692643399692289072797481044503697931944222761546557550629552794894848",
+    "transaction_hash": "0x4de883e67cf559646723c1008e567e636b48357e24deaeda9459896cb764acdd",
+    "type": "TRADE",
+    "usdc_size": 1.538765
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -18192,6 +18551,34 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
+  "takentrades|0x952803680a39f6f6b60d90708765e9fbff1dea42774d55d23997f9ca03b7fd84|71663564556185351499819159875578756939388419990681250952986218676780728749302": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0xbb696a5f4f11d0de8834847bcbc923c8ce90ccff3029755a028e79f6ccc63bb9",
+    "event_slug": "isp-muc-ebe-2026-12-13",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/indian-super-league-726b3b2df4.png",
+    "name": "VeryLucky888",
+    "outcome": "Yes",
+    "outcome_index": 0,
+    "price": 0.2600000043,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 9.297296,
+    "slug": "isp-muc-ebe-2026-12-13-draw",
+    "timestamp": 1797158462,
+    "title": "Will Mumbai City FC vs. East Bengal FC end in a draw?",
+    "token_id": "71663564556185351499819159875578756939388419990681250952986218676780728749302",
+    "transaction_hash": "0x952803680a39f6f6b60d90708765e9fbff1dea42774d55d23997f9ca03b7fd84",
+    "type": "TRADE",
+    "usdc_size": 2.417297
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "takentrades|0xa8066860e179bd0405dc4637df0709fbe723a3be788387cc752b8f7dec9ccad3|799282667867519681850606463665105761716236743319534975638558442777217073153": {
    "book": "takentrades",
    "tr": {
@@ -18259,6 +18646,26 @@
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "takentrades|0xc85afda76cc6276546ec438b44f2a9dafa53c6c069f4f48df7cca8e456a3e296|32007395599201498156243466220320252854679203709759017689137677853599120797241": {
+   "book": "takentrades",
+   "tr": {
+    "condition_id": "0xdf0ba5641b7cd00f4d11ae2e161b50b3405c78c8468bb8b8b8d2840b7e4bb6be",
+    "event_slug": "nfl-la-sf-2026-12-13",
+    "outcome": "Rams",
+    "price": 0.36,
+    "seen_ts": 1797158408.8059206,
+    "side": "BUY",
+    "size": 3.0,
+    "slug": "nfl-la-sf-2026-12-13-spread-home-2pt5",
+    "timestamp": 1797158408,
+    "title": "Spread: 49ers (-2.5)",
+    "token_id": "32007395599201498156243466220320252854679203709759017689137677853599120797241",
+    "transaction_hash": "0xc85afda76cc6276546ec438b44f2a9dafa53c6c069f4f48df7cca8e456a3e296",
+    "type": "TRADE"
+   },
+   "trader": "primm",
+   "wallet": "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029"
   },
   "takentrades|0xe362bb57deaa6629c5707c2c2d8c60c075ba2ddbb591b4a9e8fa42abf8a319b7|68736975086650596252202189950368461980654432524972362404444750501439353570044": {
    "book": "takentrades",
