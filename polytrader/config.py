@@ -205,12 +205,14 @@ for _b in BOOKS.values():
 LIVE_BOOKS = {
     "millionaires_usgate": "+5.8% on 871 closed bets; matches the +5% out-of-sample study. Mostly VeryLucky888.",
     "clv_usgate": "Small live sample, but the CLV > 2c pick rule has the best walk-forward result (+9% on 551 bets).",
-    "hrh_usgate": "+6.8% on 143 bets. Borderline: every ungated HomeRunHazard book loses.",
 }
 # Dec 10 (user approved): the live books copy only trades the trader took themselves, skipping fills where someone hit
 # their resting order (takentrades research; real-US-price rerun: all fills -2.5%, taken trades only +4.2%).
 for _b in LIVE_BOOKS:
     BOOKS[_b]["taker_only"] = True
+# Dec 14 (user): HomeRunHazard out of the live set (75-day real-US backtest -0.5% on 1,429 copies, live since Dec 10
+# -11.4% on 33). hrh_usgate keeps running as research under the same rules.
+BOOKS["hrh_usgate"]["taker_only"] = True
 # What "the current strategy" means on the dashboard: the live books under today's rules, compared with the backtest
 # that justified them (RESEARCH_LOG Dec 10, takentrades on real US prices, conflict rule on).
 CURRENT_STRATEGY = {
@@ -224,7 +226,7 @@ SPOTLIGHT = {"book": "conviction", "vs": "takentrades", "since_utc": "2026-12-14
              "title": "Conviction sizing", "rules": "Taken trades of the kept traders; stake $5-20 by the trader's bet size vs their usual",
              "backtest": {"roi": 0.069, "lo": 0.015, "hi": 0.127, "ci": "90%", "bets": 1949, "pnl": 1876, "flat_roi": 0.044, "flat_pnl": 861,
                           "span": "Sep 26 to Dec 9 (75 days)", "how": "real Polymarket US prices, $10 base stake"}}
-LIVE_TRADERS = {"VeryLucky888", "primm", "SimpleTony", "lukibazdonauki754", "HomeRunHazard"}
+LIVE_TRADERS = {"VeryLucky888", "primm", "SimpleTony", "lukibazdonauki754"}
 # Dec 10 (user chose "3-pt gap, 25% loss cap"): never hold both sides of a game across the live books.
 # On a conflict, follow the kept trader with the better copy ROI in that sport and market type (polytrader/conflict.py).
 CONFLICT_RULE = {
@@ -239,6 +241,7 @@ CONFLICT_RULE = {
 _PAYS_UP = "Pays above the trader's price; every such book loses."
 _LIMIT = "Limit fills are judged on the international tape, not Polymarket US: unconfirmed."
 OUT_REASONS = {
+    "hrh_usgate": "Removed from live Dec 14: HomeRunHazard copies -0.5% on 1,429 backtest bets after API fees. Kept running as research.",
     "millionaires": _PAYS_UP, "millionaires_usgate1c": _PAYS_UP, "millionaires_usgate2c": _PAYS_UP,
     "clv_usgate2c": _PAYS_UP, "millionaires_mid": _PAYS_UP, "clv_mid": _PAYS_UP + " Too few bets.",
     "consistent": _PAYS_UP + " Watchlist rule lost in the walk-forward.", "clv_tryout": _PAYS_UP,
