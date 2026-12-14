@@ -10869,7 +10869,7 @@
   "consistent_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1797250777,
   "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796616295,
   "conviction:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797236660,
-  "conviction:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1797254250,
+  "conviction:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1797254889,
   "conviction:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797252376,
   "conviction:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797253092,
   "conviction:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797236660,
@@ -11075,7 +11075,7 @@
   "nonsports_limit:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796643964,
   "nonsports_limit:0xc289082ddba5a95e95efa216adbed7cc8ab4ab37": 1797196933,
   "nonsports_limit:0xc4a68d127318fd917a188c35e839a0707e374e4e": 1796645278,
-  "nonsports_limit:0xc9f4bec86118be62d973fd53004efca8fed8c1e4": 1797254368,
+  "nonsports_limit:0xc9f4bec86118be62d973fd53004efca8fed8c1e4": 1797254911,
   "nonsports_limit:0xd1049158a102840ce595efc6ab683a0cb6fbacef": 1796635750,
   "nonsports_limit:0xd202bf6d89dc6bab1b9f00ead175f75466348973": 1797250428,
   "nonsports_limit:0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2": 1797249601,
@@ -11101,7 +11101,7 @@
   "nonsports_limit:0xf80f9b46df603ac061c7c52e9f98b2a703e15b8e": 1797250428,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796638724,
   "takentrades:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797236365,
-  "takentrades:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1797254250,
+  "takentrades:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1797254889,
   "takentrades:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797252376,
   "takentrades:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797253092,
   "takentrades:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797222558,
@@ -11218,7 +11218,7 @@
   "tryout_usgate:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
   "tryout_usgate:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796288379
  },
- "last_run_utc": "2026-12-14 13:26",
+ "last_run_utc": "2026-12-14 13:28",
  "taker_wait": {
   "clv_usgate|0x3d63c19590696a17cb137fd184ec1a44b865919077d91101777700fd9554d561|1614966996620387701432394864791536852850385298297862546604616675898922369024": {
    "book": "clv_usgate",
@@ -11336,7 +11336,35 @@
    "trader": "0x4278F7E5CB5f2d68d204d7403270c79CB07e0E92-1762724768941",
    "wallet": "0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92"
   },
-  "conviction|0x1fc5be0d5816203c3968fcb2aa69d4b4123dabf56c10621f1d7df28fdf179dda|616369455248313844340239948940088392059460489237120711700844984935821344768": {
+  "conviction|0x15a8fb9cb87b6f939c90ad348cc49c2d086518b94ee49154a50e1297b8364936|514822988367170613011372946294805696937443349628092950715422684074385342465": {
+   "book": "conviction",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01236125f31d6f27dcb5099f945ffcbcbe000000000000000000000000000000",
+    "event_slug": "cs2-wbta-spe1-2026-12-14",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/counter-strike-image-16c415c538.png",
+    "name": "SimpleTony",
+    "outcome": "Spectre Esports",
+    "outcome_index": 1,
+    "price": 0.2600000012,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x52b7fc8a97df5f18974c06a83909f60c81010aa1",
+    "pseudonym": "Unequaled-Freighter",
+    "side": "BUY",
+    "size": 138.486484,
+    "slug": "cs2-wbta-spe1-2026-12-14",
+    "timestamp": 1797254790,
+    "title": "Counter-Strike: WBT Academy vs Spectre Esports (BO3) - ESL Challenger League Europe Finals Playoffs",
+    "token_id": "514822988367170613011372946294805696937443349628092950715422684074385342465",
+    "transaction_hash": "0x15a8fb9cb87b6f939c90ad348cc49c2d086518b94ee49154a50e1297b8364936",
+    "type": "TRADE",
+    "usdc_size": 36.006486
+   },
+   "trader": "SimpleTony",
+   "wallet": "0x52b7fc8a97df5f18974c06a83909f60c81010aa1"
+  },
+  "conviction|0x1a26e901cc44cfc66eb7dae7c9a840f2defffd1e5b76a98e633d091412e7f745|616369455248313844340239948940088392059460489237120711700844984935821344768": {
    "book": "conviction",
    "tr": {
     "bio": "",
@@ -11346,25 +11374,53 @@
     "name": "SimpleTony",
     "outcome": "Spirit Academy",
     "outcome_index": 0,
-    "price": 0.440000001,
+    "price": 0.4400000092,
     "profile_image": "",
     "profile_image_optimized": "",
     "proxy_wallet": "0x52b7fc8a97df5f18974c06a83909f60c81010aa1",
     "pseudonym": "Unequaled-Freighter",
     "side": "BUY",
-    "size": 357.142856,
+    "size": 43.660715,
     "slug": "dota2-spirit1-modus-2026-12-14",
-    "timestamp": 1797254250,
+    "timestamp": 1797254889,
     "title": "Dota 2: Spirit Academy vs MODUS (BO3) - CIS Battle Group Stage",
     "token_id": "616369455248313844340239948940088392059460489237120711700844984935821344768",
-    "transaction_hash": "0x1fc5be0d5816203c3968fcb2aa69d4b4123dabf56c10621f1d7df28fdf179dda",
+    "transaction_hash": "0x1a26e901cc44cfc66eb7dae7c9a840f2defffd1e5b76a98e633d091412e7f745",
     "type": "TRADE",
-    "usdc_size": 157.142857
+    "usdc_size": 19.210715
    },
    "trader": "SimpleTony",
    "wallet": "0x52b7fc8a97df5f18974c06a83909f60c81010aa1"
   },
-  "takentrades|0x1fc5be0d5816203c3968fcb2aa69d4b4123dabf56c10621f1d7df28fdf179dda|616369455248313844340239948940088392059460489237120711700844984935821344768": {
+  "takentrades|0x15a8fb9cb87b6f939c90ad348cc49c2d086518b94ee49154a50e1297b8364936|514822988367170613011372946294805696937443349628092950715422684074385342465": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01236125f31d6f27dcb5099f945ffcbcbe000000000000000000000000000000",
+    "event_slug": "cs2-wbta-spe1-2026-12-14",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/counter-strike-image-16c415c538.png",
+    "name": "SimpleTony",
+    "outcome": "Spectre Esports",
+    "outcome_index": 1,
+    "price": 0.2600000012,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x52b7fc8a97df5f18974c06a83909f60c81010aa1",
+    "pseudonym": "Unequaled-Freighter",
+    "side": "BUY",
+    "size": 138.486484,
+    "slug": "cs2-wbta-spe1-2026-12-14",
+    "timestamp": 1797254790,
+    "title": "Counter-Strike: WBT Academy vs Spectre Esports (BO3) - ESL Challenger League Europe Finals Playoffs",
+    "token_id": "514822988367170613011372946294805696937443349628092950715422684074385342465",
+    "transaction_hash": "0x15a8fb9cb87b6f939c90ad348cc49c2d086518b94ee49154a50e1297b8364936",
+    "type": "TRADE",
+    "usdc_size": 36.006486
+   },
+   "trader": "SimpleTony",
+   "wallet": "0x52b7fc8a97df5f18974c06a83909f60c81010aa1"
+  },
+  "takentrades|0x1a26e901cc44cfc66eb7dae7c9a840f2defffd1e5b76a98e633d091412e7f745|616369455248313844340239948940088392059460489237120711700844984935821344768": {
    "book": "takentrades",
    "tr": {
     "bio": "",
@@ -11374,20 +11430,20 @@
     "name": "SimpleTony",
     "outcome": "Spirit Academy",
     "outcome_index": 0,
-    "price": 0.440000001,
+    "price": 0.4400000092,
     "profile_image": "",
     "profile_image_optimized": "",
     "proxy_wallet": "0x52b7fc8a97df5f18974c06a83909f60c81010aa1",
     "pseudonym": "Unequaled-Freighter",
     "side": "BUY",
-    "size": 357.142856,
+    "size": 43.660715,
     "slug": "dota2-spirit1-modus-2026-12-14",
-    "timestamp": 1797254250,
+    "timestamp": 1797254889,
     "title": "Dota 2: Spirit Academy vs MODUS (BO3) - CIS Battle Group Stage",
     "token_id": "616369455248313844340239948940088392059460489237120711700844984935821344768",
-    "transaction_hash": "0x1fc5be0d5816203c3968fcb2aa69d4b4123dabf56c10621f1d7df28fdf179dda",
+    "transaction_hash": "0x1a26e901cc44cfc66eb7dae7c9a840f2defffd1e5b76a98e633d091412e7f745",
     "type": "TRADE",
-    "usdc_size": 157.142857
+    "usdc_size": 19.210715
    },
    "trader": "SimpleTony",
    "wallet": "0x52b7fc8a97df5f18974c06a83909f60c81010aa1"
