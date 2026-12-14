@@ -54,6 +54,8 @@ CLV_MIN_C = 2.0
 M_MIN_COPIES, M_MIN_RET = 30, 0.03
 # Dec 14 (user): score copies on real Polymarket US asks (us_prices.py) instead of the international 30s price.
 US_REAL_PRICES = True
+if US_REAL_PRICES:  # stage 1's cheap proxy (trader price +1c) disagrees with the US gate: VeryLucky888 is +1.6% on it
+    S1_MIN_RET = 0.0  # but +26% on gated US copies, so stage 1 now only drops traders losing at their own price
 US_MIN_COPIES, US_MIN_RET = 50, 0.10  # --us scout: 50+ gated US copies in 60 days returning > 10% after the API fee (research/us_wf)
 M_MIN_PNL, M_BOARD_N = float(os.environ.get("M_MIN_PNL", 250_000)), 3000
 RULE = "return"  # "return": admit by return > 30% or CLV; "clv": admit by CLV only (python -m polytrader.scout --clv)
