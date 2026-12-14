@@ -17,8 +17,8 @@
    "start_cash": 10000.0
   },
   "clv_strong": {
-   "cash": 9969.247263882027,
-   "fees": 4.182177590381127,
+   "cash": 9959.247263882027,
+   "fees": 4.6144018590442695,
    "pending": {},
    "positions": {
     "0x52ed504e3c3c7cfceaa61dc4f23a6e29d79f8db7:14044745878580656817227033000635277681009749432339592976358230599531690739961": {
@@ -35,6 +35,22 @@
      "token_id": "14044745878580656817227033000635277681009749432339592976358230599531690739961",
      "trader": "Tys0n8686",
      "trader_price": 0.72,
+     "wallet": "0x52ed504e3c3c7cfceaa61dc4f23a6e29d79f8db7"
+    },
+    "0x52ed504e3c3c7cfceaa61dc4f23a6e29d79f8db7:40251181554589931174832160415932600087057850584069134012807518106202127645661": {
+     "category": "Sports",
+     "condition_id": "0x7fb9e8ec739ac0fdfabb812fc2cc6ae13d0f6ee8573144e77db2377f72fe3e81",
+     "cost": 9.567775731336857,
+     "event_slug": "nba-dal-bkn-2026-12-16",
+     "fee": 0.4322242686631425,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-14 13:24",
+     "outcome": "Nets",
+     "shares": 27.33650208953388,
+     "title": "Mavericks vs. Nets",
+     "token_id": "40251181554589931174832160415932600087057850584069134012807518106202127645661",
+     "trader": "Tys0n8686",
+     "trader_price": 0.37,
      "wallet": "0x52ed504e3c3c7cfceaa61dc4f23a6e29d79f8db7"
     },
     "0x52ed504e3c3c7cfceaa61dc4f23a6e29d79f8db7:86081852777967056086523235258103298016822322358657862694808838809772875668882": {
@@ -10714,7 +10730,7 @@
   "clv_strong:0x19af615ae0679927f75a22f70ec6ce0521fe489c": 1796937517,
   "clv_strong:0x2c866881290c2197960f06448d3a236d9f20d939": 1797203719,
   "clv_strong:0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": 1797205507,
-  "clv_strong:0x52ed504e3c3c7cfceaa61dc4f23a6e29d79f8db7": 1797253610,
+  "clv_strong:0x52ed504e3c3c7cfceaa61dc4f23a6e29d79f8db7": 1797254660,
   "clv_strong:0x54ac698b73ded7cba348bec6a8a9af0299ee47e6": 1796937517,
   "clv_strong:0x54ce7dd357766fc3255645e55ef41edd51cc9f80": 1797227535,
   "clv_strong:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797254067,
@@ -10979,7 +10995,7 @@
   "nonsports_limit:0x054964a95e2cb3fc2105a62a1edf3da44979c052": 1797250428,
   "nonsports_limit:0x08a0669cbac171dd04a05e8afcdc1af34a6ed057": 1797250428,
   "nonsports_limit:0x0b0e1eb890038cc0f98d26d34842bbe4d1434826": 1796564683,
-  "nonsports_limit:0x0b26ff26b13bb76eebfb26e7c3944312da726091": 1797254494,
+  "nonsports_limit:0x0b26ff26b13bb76eebfb26e7c3944312da726091": 1797254689,
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796427817,
   "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796483447,
   "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796643905,
@@ -11028,7 +11044,7 @@
   "nonsports_limit:0x82aad706e75a6cd9dac807109649a6ded01d2777": 1796645278,
   "nonsports_limit:0x853c37a959a5791b849e3f3225c7f5963746bd03": 1797248262,
   "nonsports_limit:0x8a260ebadf8ef07e693dd1b0be120b3330dd73c3": 1797250428,
-  "nonsports_limit:0x8a4c788f043023b8b28a762216d037e9f148532b": 1797251079,
+  "nonsports_limit:0x8a4c788f043023b8b28a762216d037e9f148532b": 1797254752,
   "nonsports_limit:0x906fd5683ec51f215164f55b06bbee2b0f1288b4": 1797203413,
   "nonsports_limit:0x92839e2d4f467ae41dc141913585afad1d474277": 1797250428,
   "nonsports_limit:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
@@ -11202,36 +11218,8 @@
   "tryout_usgate:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
   "tryout_usgate:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796288379
  },
- "last_run_utc": "2026-12-14 13:24",
+ "last_run_utc": "2026-12-14 13:26",
  "taker_wait": {
-  "clv_usgate|0x1ca6cfa5a2f69c0ff4dd490e9e09b0c8433a39e37117fb05516ab1153b34477e|29415666504888317970488980969065202547428927225045269985299386007249436251169": {
-   "book": "clv_usgate",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x237309f45aa0ffdbada17d17616a5782d1bdd53b28fcf8419e270c82d2253da7",
-    "event_slug": "nba-bkn-det-2026-12-14",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "betabot",
-    "outcome": "No",
-    "outcome_index": 1,
-    "price": 0.5100000056,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f",
-    "pseudonym": "Unruly-Hacksaw",
-    "side": "BUY",
-    "size": 81.632654,
-    "slug": "nba-bkn-det-2026-12-14-points-trey-murphy-iii-14pt5",
-    "timestamp": 1797254067,
-    "title": "Trey Murphy III: Points O/U 14.5",
-    "token_id": "29415666504888317970488980969065202547428927225045269985299386007249436251169",
-    "transaction_hash": "0x1ca6cfa5a2f69c0ff4dd490e9e09b0c8433a39e37117fb05516ab1153b34477e",
-    "type": "TRADE",
-    "usdc_size": 41.632654
-   },
-   "trader": "betabot",
-   "wallet": "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f"
-  },
   "clv_usgate|0x3d63c19590696a17cb137fd184ec1a44b865919077d91101777700fd9554d561|1614966996620387701432394864791536852850385298297862546604616675898922369024": {
    "book": "clv_usgate",
    "tr": {
