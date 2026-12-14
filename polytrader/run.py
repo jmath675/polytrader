@@ -320,6 +320,8 @@ def _book_wallets(name, cfg):
     scout = load(os.path.join(C.STATE, "scout.json"), {})
     if cfg.get("source") == "scout":
         return {w: v["name"] for w, v in scout.get("pool", {}).items()}
+    if cfg.get("source") == "scout_us":
+        return {w: v["name"] for w, v in load(os.path.join(C.STATE, "scout_us.json"), {}).get("pool", {}).items()}
     if cfg.get("source") == "scout_elections":
         return {w: v["name"] for w, v in load(os.path.join(C.STATE, "scout_elections.json"), {}).get("pool", {}).items()}
     if cfg.get("source") == "scout_clv":

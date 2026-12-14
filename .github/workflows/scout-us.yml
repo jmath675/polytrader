@@ -1,0 +1,33 @@
+name: weekly-scout-us
+# Wider US-market scout judged on real Polymarket US prices (polytrader/scout.py --us). Writes state/scout_us.json (us_usgate book).
+on:
+  schedule:
+    - cron: "0 16 * * 1"
+  workflow_dispatch:
+  push:  # TEMP (remove before merge): lets the first run start from the PR branch
+    branches: [claude/project-thread-3nrbz8]
+    paths: [.github/workflows/scout-us.yml]
+concurrency:
+  group: weekly-scout-us
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m polytrader.scout --us
+      - name: Commit scout results
+        run: |
+          git config user.name "polytrader-bot"
+          git config user.email "polytrader-bot@users.noreply.github.com"
+          git add state/scout_us.json
+          git diff --cached --quiet || git commit -m "weekly US scout $(date -u +%Y-%m-%d)"
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 10; done

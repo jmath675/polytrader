@@ -130,6 +130,9 @@ BOOKS = {
                    "skip_in_game": True, "skip_if_other_side": True},
     "clv_usgate2c": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "source": "scout_clv", "us_price_gate": True,
                      "us_price_tolerance": 0.02, "skip_in_game": True, "skip_if_other_side": True},
+    # Dec 14: traders found by the wider US-market scout (scout.py --us), judged on real US prices.
+    "us_usgate": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "source": "scout_us", "us_price_gate": True,
+                  "skip_in_game": True, "skip_if_other_side": True},
     "hrh_usgate": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "us_price_gate": True,
                    "wallets": {"0x5268527977f700f9bf9b6d5cd843859e4e70135d": "HomeRunHazard"},
                    "pregame_only": True, "skip_if_other_side": True, "hot_7d_pnl": 210_000},
@@ -204,6 +207,7 @@ for _b in BOOKS.values():
 # Evidence is live paper results since Nov 30 (US-only since Dec 3) plus the walk-forward studies.
 LIVE_BOOKS = {
     "millionaires_usgate": "+5.8% on 871 closed bets; matches the +5% out-of-sample study. Mostly VeryLucky888.",
+    "us_usgate": "New Dec 14: traders from the wider US-market scout, picked on real US copy return (30+ copies, > 4%).",
     "clv_usgate": "Small live sample, but the CLV > 2c pick rule has the best walk-forward result (+9% on 551 bets).",
 }
 # Dec 10 (user approved): the live books copy only trades the trader took themselves, skipping fills where someone hit
@@ -231,7 +235,7 @@ SPOTLIGHT = {"book": "conviction", "vs": "takentrades", "since_utc": "2026-12-14
 # A trader is live while their latest weekly scout score (last 60 days of taken trades, copied on real Polymarket US
 # asks with the live price gate, after the API fee) has AUTO_LIVE["min_copies"]+ copies and return above AUTO_LIVE["min_ret"].
 # The live books copy only these traders (live_only). Rule test: research/us_wf (RESEARCH_LOG Dec 14).
-AUTO_LIVE = {"min_copies": 30, "min_ret": 0.04, "sources": ("scout_millionaires.json", "scout_clv.json", "scout.json")}
+AUTO_LIVE = {"min_copies": 30, "min_ret": 0.04, "sources": ("scout_millionaires.json", "scout_clv.json", "scout.json", "scout_us.json")}
 
 
 def _auto_live():
