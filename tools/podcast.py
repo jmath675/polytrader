@@ -1,24 +1,31 @@
-"""Sharp or Square: transcribe the latest Thursday episode (the show's 5 named bets) with local Whisper.
-Writes state/podcasts/<YYYY-MM-DD>.txt (timestamped lines). Free, no API: feed + mp3 + faster-whisper."""
+"""Transcribe betting-podcast pick shows with local Whisper. Free, no API: feed + mp3 + faster-whisper.
+Shows (pick with --show NAME, default sharp):
+  sharp:     Sharp or Square, Thursday SHARP / Sunday FINAL bets -> state/podcasts/<YYYY-MM-DD>.txt
+  favorites: The Favorites, Thursday "NFL Week N Preview" (Dec 14, user: its top 5) -> state/podcasts/favorites/<date>.txt"""
 import datetime as dt, os, re, sys, xml.etree.ElementTree as ET
 import requests
 
-SHOW_ID = 1837415115  # Apple Podcasts id of "Sharp or Square"
-OUT = os.path.join(os.path.dirname(__file__), "..", "state", "podcasts")
+ROOT = os.path.join(os.path.dirname(__file__), "..", "state", "podcasts")
+SHOWS = {  # name: (Apple Podcasts id or RSS feed URL, pick-show title regex, output dir)
+    "sharp": (1837415115, r"^\s*(SHARP|FINAL) NFL", ROOT),
+    "favorites": ("https://omny.fm/shows/the-favorites-sports-betting-podcast/playlists/podcast.rss", r".*NFL Week \d+ Preview\s*$", os.path.join(ROOT, "favorites")),
+}
+SHOW = sys.argv.pop(sys.argv.index("--show") + 1) if "--show" in sys.argv else "sharp"
+sys.argv = [a for a in sys.argv if a != "--show"]
+SHOW_ID, _RX, OUT = SHOWS[SHOW]
+PICK_SHOWS = re.compile(_RX, re.I)
 UA = {"User-Agent": "polytrader-sandbox/0.1"}
 
 
 def episodes():
-    feed = requests.get("https://itunes.apple.com/lookup", params={"id": SHOW_ID}, headers=UA, timeout=30).json()["results"][0]["feedUrl"]
+    feed = SHOW_ID if isinstance(SHOW_ID, str) else \
+        requests.get("https://itunes.apple.com/lookup", params={"id": SHOW_ID}, headers=UA, timeout=30).json()["results"][0]["feedUrl"]
     print("feed", feed)
     root = ET.fromstring(requests.get(feed, headers=UA, timeout=60).content)
     for it in root.iter("item"):
         enc = it.find("enclosure")
         when = dt.datetime.strptime(it.findtext("pubDate").strip()[:25], "%a, %d %b %Y %H:%M:%S")
         yield {"title": it.findtext("title"), "date": when, "mp3": enc.get("url") if enc is not None else None}
-
-
-PICK_SHOWS = re.compile(r"^\s*(SHARP|FINAL) NFL", re.I)  # Thursday "SHARP ... Bets", Sunday "FINAL ... Bets" (official five)
 
 
 def main():
