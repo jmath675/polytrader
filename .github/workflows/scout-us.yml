@@ -4,9 +4,6 @@ on:
   schedule:
     - cron: "0 16 * * 1"
   workflow_dispatch:
-  push:  # TEMP (remove before merge): lets the first run start from the PR branch
-    branches: [claude/project-thread-3nrbz8]
-    paths: [.github/workflows/scout-us.yml]
 concurrency:
   group: weekly-scout-us
   cancel-in-progress: false
