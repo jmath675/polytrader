@@ -207,7 +207,7 @@ for _b in BOOKS.values():
 # Evidence is live paper results since Nov 30 (US-only since Dec 3) plus the walk-forward studies.
 LIVE_BOOKS = {
     "millionaires_usgate": "+5.8% on 871 closed bets; matches the +5% out-of-sample study. Mostly VeryLucky888.",
-    "us_usgate": "New Dec 14: traders from the wider US-market scout, picked on real US copy return (30+ copies, > 4%).",
+    "us_usgate": "New Dec 14: traders from the wider US-market scout, picked on real US copy return (50+ copies, > 10%).",
     "clv_usgate": "Small live sample, but the CLV > 2c pick rule has the best walk-forward result (+9% on 551 bets).",
 }
 # Dec 10 (user approved): the live books copy only trades the trader took themselves, skipping fills where someone hit
@@ -234,8 +234,10 @@ SPOTLIGHT = {"book": "conviction", "vs": "takentrades", "since_utc": "2026-12-14
 # Dec 14 (user: "automatically take trader performance into account"): the live set is no longer a fixed list.
 # A trader is live while their latest weekly scout score (last 60 days of taken trades, copied on real Polymarket US
 # asks with the live price gate, after the API fee) has AUTO_LIVE["min_copies"]+ copies and return above AUTO_LIVE["min_ret"].
-# The live books copy only these traders (live_only). Rule test: research/us_wf (RESEARCH_LOG Dec 14).
-AUTO_LIVE = {"min_copies": 30, "min_ret": 0.04, "sources": ("scout_millionaires.json", "scout_clv.json", "scout.json", "scout_us.json")}
+# The live books copy only these traders (live_only). Rule test (research/us_wf, 1,163-wallet US pool, real US asks,
+# weekly walk-forward Oct 5-Nov 30): everyone -1.0%; 30+/4% -1.9%; 50+/10% +1.5% [90%: -1.8, +4.7], 5/8 green weeks.
+# Past US copy return predicts only weakly, so the bar is set high.
+AUTO_LIVE = {"min_copies": 50, "min_ret": 0.10, "sources": ("scout_millionaires.json", "scout_clv.json", "scout.json", "scout_us.json")}
 
 
 def _auto_live():
