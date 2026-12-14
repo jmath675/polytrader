@@ -215,6 +215,7 @@ LIVE_BOOKS = {
 for _b in LIVE_BOOKS:
     BOOKS[_b]["taker_only"] = True
     BOOKS[_b]["live_only"] = True
+    BOOKS[_b]["min_minutes_before"] = 15  # Dec 14: skip bets placed in the last 15 min before the game
 # Dec 14 (user): HomeRunHazard out of the live set (75-day real-US backtest -0.5% on 1,429 copies, live since Dec 10
 # -11.4% on 33). hrh_usgate keeps running as research under the same rules.
 BOOKS["hrh_usgate"]["taker_only"] = True

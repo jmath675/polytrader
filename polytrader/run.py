@@ -559,6 +559,8 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                 return  # can't tell pre-game from in-game
             if start is not None and tr["timestamp"] >= start:
                 return
+            if cfg.get("min_minutes_before") and start is not None and start - tr["timestamp"] < 60 * cfg["min_minutes_before"]:
+                return  # Dec 14: last-minute bets lose on US prices (research/us_wf: -4.6% vs -1.1%; kept traders -5.9% vs +5.0%)
             if cfg.get("min_hours_before") and (start is None or start - tr["timestamp"] < 3600 * cfg["min_hours_before"]):
                 return  # early-bet book: only bets placed well before the game
         if wallet.lower() in C.DROPPED_WALLETS:
