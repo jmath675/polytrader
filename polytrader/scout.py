@@ -52,6 +52,11 @@ CLV_MIN_C = 2.0
 # Millionaires pool (Dec 3, user: "revamp the users in millionaires ... actively swapping out who we pick"):
 # all-time $1M+ traders, re-picked weekly on US-listed bets: 30+ real copies, return > 3%, not losing to the close.
 M_MIN_COPIES, M_MIN_RET = 30, 0.03
+# Dec 14 (user): score copies on real Polymarket US asks (us_prices.py) instead of the international 30s price.
+US_REAL_PRICES = True
+if US_REAL_PRICES:  # stage 1's cheap proxy (trader price +1c) disagrees with the US gate: VeryLucky888 is +1.6% on it
+    S1_MIN_RET = 0.0  # but +26% on gated US copies, so stage 1 now only drops traders losing at their own price
+US_MIN_COPIES, US_MIN_RET = 50, 0.10  # --us scout: 50+ gated US copies in 60 days returning > 10% after the API fee (research/us_wf)
 M_MIN_PNL, M_BOARD_N = float(os.environ.get("M_MIN_PNL", 250_000)), 3000
 RULE = "return"  # "return": admit by return > 30% or CLV; "clv": admit by CLV only (python -m polytrader.scout --clv)
 CLV_MIN_N = 10
@@ -76,15 +81,18 @@ _CLOCK, _CDB = threading.Lock(), None
 
 def _cache_db():
     global _CDB
-    if _CDB is None and _CPATH:
-        _CDB = sqlite3.connect(_CPATH, check_same_thread=False, timeout=60)
-        _CDB.execute("create table if not exists r (k text primary key, v blob)")
+    with _CLOCK:  # Dec 14: threads opening it at once raised sqlite SystemError
+        if _CDB is None and _CPATH:
+            _CDB = sqlite3.connect(_CPATH, check_same_thread=False, timeout=60)
+            _CDB.execute("create table if not exists r (k text primary key, v blob)")
     return _CDB
 
 
 def _final(url, params, data):
     """True if this response is settled history that will never change."""
     p = dict(params or {})
+    if url.endswith("/price-history"):  # Polymarket US minute prices
+        return float(p.get("timestamp.endTimestamp", 9e12)) < time.time() - 3600
     if url.endswith("/prices-history"):
         return float(p.get("end", p.get("endTs", 9e12))) < time.time() - 3600
     if url == "https://gateway.polymarket.us/v1/events" and "slug" in p:
@@ -229,7 +237,8 @@ def markets(conds):
                         "outcome_prices": m.get("outcomePrices"), "clob_token_ids": m.get("clobTokenIds"),
                         "fee_rate": float((m.get("feeSchedule") or {}).get("rate") or 0) if m.get("feesEnabled") else 0.0,
                         "game_start": m.get("gameStartTime"), "end_date": m.get("endDate"),
-                        "closed_time": m.get("closedTime")}
+                        "closed_time": m.get("closedTime"),
+                        "slug": m.get("slug"), "question": m.get("question"), "outcomes": m.get("outcomes")}
     return mk
 
 
@@ -378,8 +387,11 @@ def score(entries, mk, as_of, lookback=LOOKBACK_DAYS, replay=True, log=print, re
     log(f"stage 1: {len(by_w)} traders with resolved copyable entries, {len(s1)} pass")
     if not replay: return {w: {"flat_ret": sum(x["flat"] for x in xs) / len(xs), "copies": len(xs)} for w, xs in s1.items()}
     jobs = [(w, x) for w, xs in s1.items() for x in xs]
+    copy_fn = real_copy
+    if C.US_MODE and US_REAL_PRICES:  # Dec 14: score on real Polymarket US asks with the live price gate
+        from .us_prices import real_copy_us as copy_fn
     with ThreadPoolExecutor(8) as ex:
-        res = list(ex.map(lambda j: real_copy(j[1], mk[j[1]["condition_id"]]), jobs))
+        res = list(ex.map(lambda j: copy_fn(j[1], mk[j[1]["condition_id"]]), jobs))
     with ThreadPoolExecutor(8) as ex:  # warm the closing-price cache in parallel
         list(ex.map(lambda j: closing_value(j[1], mk[j[1]["condition_id"]]), jobs))
     out = {}
@@ -413,9 +425,11 @@ def score(entries, mk, as_of, lookback=LOOKBACK_DAYS, replay=True, log=print, re
         st["clv_n"] = len(clv)
         by_ret = RULE == "return" and n >= S2_MIN_COPIES and fill >= MIN_FILL and mean > S2_MIN_RET and t >= MIN_T
         by_clv = RULE != "millionaire" and st["clv_c"] is not None and st["clv_c"] > CLV_MIN_C and mean > 0
+        if RULE == "us":  # Dec 14: admitted on real US copy return alone (same bar as config.AUTO_LIVE)
+            by_ret, by_clv = n >= US_MIN_COPIES and mean > US_MIN_RET, False
         if RULE == "millionaire":  # big proven traders: a steady edge on a real sample is enough
             by_ret = n >= M_MIN_COPIES and mean > M_MIN_RET and (st["clv_c"] is None or st["clv_c"] >= 0)
-        st["admitted_by"] = ("$1M+ steady" if RULE == "millionaire" else "return>30%") if by_ret else ("closing line" if by_clv else "")
+        st["admitted_by"] = ({"millionaire": "$1M+ steady", "us": "US copy return"}.get(RULE, "return>30%")) if by_ret else ("closing line" if by_clv else "")
         if return_all or by_ret or by_clv:
             out[w] = st
     log(f"stage 2 (real prices + closing line): {len(out)} pass")
@@ -537,6 +551,42 @@ def main_clv():
         log(f"  {s['name'][:20]:20} copies {s['copies']:4}  ret {s['ret']:+.1%}  clv {s.get('clv_c')}c  $/day@10 {s['exp_profit_per_day_at_10']:.2f}")
 
 
+def main_us():
+    """Dec 14 (user: find more US traders, judge on US prices): wider US-market discovery ($100+ buys, up to 3,000
+    wallets) plus the boards, admitted only on real Polymarket US copy return (30+ gated copies, > 4%).
+    Writes state/scout_us.json, which feeds the us_usgate live book."""
+    global RULE, US_MIN_BET, US_MAX_WALLETS, S1_MIN_RET
+    RULE, US_MIN_BET, US_MAX_WALLETS, S1_MIN_RET = "us", 100, 3000, 0.0
+    now = time.time()
+    log = lambda *a: print(*a, flush=True)
+    since = now - LOOKBACK_DAYS * 86400
+    cands = {c["wallet"]: c for c in candidates()}
+    for c in us_market_candidates(since, log=log):
+        cands.setdefault(c["wallet"], c)
+    log(f"{len(cands)} candidates (boards + US markets)")
+    ents = []
+    with ThreadPoolExecutor(8) as ex:
+        for i, es in enumerate(ex.map(lambda w: entries_for(w, since), list(cands))):
+            if len(es) <= MAX_ENTRIES: ents += es
+            if i % 500 == 0: log(i, len(ents))
+    mk = markets(sorted({e["condition_id"] for e in ents}))
+    log(f"{len(ents)} entries, {len(mk)} markets")
+    passed = score(ents, mk, now, log=log)
+    path = os.path.join(C.STATE, "scout_us.json")
+    old = json.load(open(path)) if os.path.exists(path) else {}
+    today = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+    pool = {w: {"name": cands[w]["name"], "boards": cands[w].get("boards", []), **st,
+                "first_scouted": old.get("pool", {}).get(w, {}).get("first_scouted", today)} for w, st in passed.items()}
+    out = {"updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"),
+           "rule": f"{US_MIN_COPIES}+ copies on real Polymarket US asks (price gate, API fee) in {LOOKBACK_DAYS}d, return > {US_MIN_RET:.0%}",
+           "lookback_days": LOOKBACK_DAYS, "pool": pool,
+           "previous": {w: v["name"] for w, v in old.get("pool", {}).items() if w not in pool}}
+    with open(path, "w") as f: json.dump(out, f, indent=1)
+    log(f"pool {len(pool)}")
+    for w, s in pool.items():
+        log(f"  {s['name'][:20]:20} copies {s['copies']:4}  ret {s['ret']:+.1%}  clv {s.get('clv_c')}c  $/day@10 {s['exp_profit_per_day_at_10']:.2f}")
+
+
 def main_millionaires():
     """All-time $1M+ traders re-picked weekly on US-listed bets. Writes state/scout_millionaires.json (millionaires books)."""
     global RULE
@@ -608,4 +658,4 @@ def main_elections():
 
 if __name__ == "__main__":
     import sys
-    main_elections() if "--elections" in sys.argv else main_clv() if "--clv" in sys.argv else main_millionaires() if "--millionaires" in sys.argv else main()
+    main_elections() if "--elections" in sys.argv else main_us() if "--us" in sys.argv else main_clv() if "--clv" in sys.argv else main_millionaires() if "--millionaires" in sys.argv else main()

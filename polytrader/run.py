@@ -297,6 +297,13 @@ def trader_rule(wallet):
 
 
 def book_wallets(name, cfg):
+    out = _book_wallets(name, cfg)
+    if cfg.get("live_only"):  # Dec 14: live books copy only traders who pass the automatic keep rule (config.LIVE_TRADERS)
+        out = {w: n for w, n in out.items() if n in C.LIVE_TRADERS}
+    return out
+
+
+def _book_wallets(name, cfg):
     if cfg.get("wallets_from_books"):  # union of other books' traders
         out = {}
         for b in cfg["wallets_from_books"]:
@@ -313,6 +320,8 @@ def book_wallets(name, cfg):
     scout = load(os.path.join(C.STATE, "scout.json"), {})
     if cfg.get("source") == "scout":
         return {w: v["name"] for w, v in scout.get("pool", {}).items()}
+    if cfg.get("source") == "scout_us":
+        return {w: v["name"] for w, v in load(os.path.join(C.STATE, "scout_us.json"), {}).get("pool", {}).items()}
     if cfg.get("source") == "scout_elections":
         return {w: v["name"] for w, v in load(os.path.join(C.STATE, "scout_elections.json"), {}).get("pool", {}).items()}
     if cfg.get("source") == "scout_clv":
@@ -550,6 +559,8 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                 return  # can't tell pre-game from in-game
             if start is not None and tr["timestamp"] >= start:
                 return
+            if cfg.get("min_minutes_before") and start is not None and start - tr["timestamp"] < 60 * cfg["min_minutes_before"]:
+                return  # Dec 14: last-minute bets lose on US prices (research/us_wf: -4.6% vs -1.1%; kept traders -5.9% vs +5.0%)
             if cfg.get("min_hours_before") and (start is None or start - tr["timestamp"] < 3600 * cfg["min_hours_before"]):
                 return  # early-bet book: only bets placed well before the game
         if wallet.lower() in C.DROPPED_WALLETS:
