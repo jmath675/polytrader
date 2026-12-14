@@ -1,4 +1,5 @@
 """Expert picks book (Dec 4, user): Sharp or Square podcast picks, paper-bet on Polymarket US spreads.
+Dec 14 (user): also The Favorites podcast's five DraftKings-contest plays (parse_favorites, state/podcasts/favorites/).
 
 tools/podcast.py transcribes the Thursday "SHARP ... Bets" and Sunday "FINAL ... Bets" shows into
 state/podcasts/<date>.txt. This module pulls the picks out by keywords (no AI, no API cost):
@@ -21,7 +22,7 @@ FIELDS = ["episode", "show", "kind", "team", "line", "quote", "event_slug", "mar
 TEAMS = {
     "ari": ["cardinals", "arizona"], "atl": ["falcons", "atlanta"], "bal": ["ravens", "baltimore"],
     "buf": ["bills", "buffalo"], "car": ["panthers", "carolina"], "chi": ["bears", "chicago"],
-    "cin": ["bengals", "cincinnati"], "cle": ["browns", "cleveland"], "dal": ["cowboys", "dallas"],
+    "cin": ["bengals", "bangles", "cincinnati"], "cle": ["browns", "cleveland"], "dal": ["cowboys", "dallas"],
     "den": ["broncos", "denver"], "det": ["lions", "detroit"], "gb": ["packers", "green bay"],
     "hou": ["texans", "houston"], "ind": ["colts", "indianapolis", "indy", "indie"],
     "jax": ["jaguars", "jags", "jacksonville"], "kc": ["chiefs", "kansas city"],
@@ -105,6 +106,41 @@ def _svs(body):
     return out[:2]
 
 
+_FAV_END = re.compile(r"draft ?kings sports app|code favorites|favorites will return", re.I)
+_FAV_START = re.compile(r"finali[sz]e|final five|run through it|sounds like five", re.I)
+
+
+def parse_favorites(path):
+    """The Favorites (Dec 14, user): the closing recap of the five DraftKings-contest plays. Each team named there
+    takes the first "plus/minus N" before the next team; opponents ("against the Chiefs") are skipped; a team named
+    without a line takes the last line said for it in the ~60 lines before."""
+    body = [re.sub(r"^\[\s*\d+:\d\d\]\s*", "", l) for l in open(path).read().splitlines()[2:]]
+    end = next((i for i in range(len(body) - 1, -1, -1) if _FAV_END.search(body[i])), len(body))
+    start = next((i for i in range(end, max(-1, end - 15), -1) if _FAV_START.search(body[i])), max(0, end - 6))
+    clean = lambda t: re.sub(r"[.,!?]", " ", t)
+    text, before = clean(" ".join(body[start:end + 1])), clean(" ".join(body[max(0, start - 60):start]))
+    teams = list(re.finditer(r"\b" + _TEAMRX + r"\b", text, re.I))
+    out, seen, opp = [], set(), set()
+    for k, m in enumerate(teams):
+        abbr = dict(_NAME)[m.group(1).lower()]
+        if re.search(r"\b(against|versus|vs|rival|her|his)\s+(the\s+)?$", text[:m.start()], re.I):
+            opp.add(abbr)  # "against the Eagles", "rival Cincinnati Bengals": the opponent, not a pick
+        if abbr in seen or abbr in opp:
+            continue
+        seg = text[m.end():teams[k + 1].start() if k + 1 < len(teams) else len(text)]
+        n = re.search(r"\b(plus|minus)\s*" + _NUM + r"(\s+and\s+a\s+half)?", seg, re.I)
+        if n:
+            line, quote = (-1 if n.group(1).lower() == "minus" else 1) * _num(n.group(2), n.group(3)), m.group(0) + seg[:n.end()]
+        else:
+            prev = [x for x in _PICK.finditer(before) if dict(_NAME)[x.group(1).lower()] == abbr]
+            if not prev: continue
+            x = prev[-1]
+            line, quote = (-1 if x.group(2).lower() in ("minus", "-") else 1) * _num(x.group(3), x.group(4)), x.group(0)
+        seen.add(abbr)
+        out.append(("favorites_five", abbr, line, " ".join(quote.split())))
+    return out[:5]
+
+
 @functools.lru_cache(maxsize=None)
 def _events(since, until):
     a = dt.datetime.fromtimestamp(since, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -163,6 +199,10 @@ def _save(rows):
         w = csv.DictWriter(f, FIELDS); w.writeheader(); w.writerows(rows)
 
 
+def _who(kind):
+    return "The Favorites (top 5)" if kind == "favorites_five" else f"Sharp or Square ({kind.replace('_', ' ')})"
+
+
 def _fill(r, action, pnl="", when=None):
     """Mirror a pick into the fills log (state/fills/) as book "experts" so it shows with the trader books (Dec 11, user)."""
     from .run import log_fill
@@ -170,7 +210,7 @@ def _fill(r, action, pnl="", when=None):
     per = e + C.US_TAKER_FEE * e * (1 - e)
     shares = STAKE / per if per else 0
     log_fill({"time_utc": when or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"), "book": "experts", "action": action,
-              "trader": f"Sharp or Square ({r['kind'].replace('_', ' ')})", "title": r["event_slug"],
+              "trader": _who(r["kind"]), "title": r["event_slug"],
               "outcome": f"{r['team'].upper()} {float(r['line']):+g}", "category": "Sports", "trader_price": r["entry"],
               "our_price": r["entry"], "shares": f"{shares:.4f}", "usdc": f"{shares * e:.4f}",
               "fee": f"{shares * (per - e):.4f}", "pnl": pnl, "note": r["quote"][:80], "us_listed": "True",
@@ -193,20 +233,22 @@ def sync_book(pf, rows=None):
             bk["positions"][f"{r['market_slug']}:{r['side']}"] = {
                 "category": "Sports", "condition_id": "", "cost": sh * e, "fee": sh * (per - e), "event_slug": r["event_slug"],
                 "opened_utc": r["seen_utc"], "outcome": f"{r['team'].upper()} {float(r['line']):+g}", "shares": sh,
-                "title": r["event_slug"], "token_id": "", "trader": "Sharp or Square", "trader_price": e, "wallet": ""}
+                "title": r["event_slug"], "token_id": "", "trader": _who(r["kind"]).split(" (")[0], "trader_price": e, "wallet": ""}
     pf["books"]["experts"] = bk
 
 
 def update(log=print):
     rows = _load()
-    have = {(r["episode"], r["team"]) for r in rows}
+    have = {(r["episode"], r["kind"] == "favorites_five", r["team"]) for r in rows}
     now = time.time()
-    for p in sorted(glob.glob(os.path.join(C.STATE, "podcasts", "*.txt"))):
+    src = [(p, parse) for p in sorted(glob.glob(os.path.join(C.STATE, "podcasts", "*.txt")))] + \
+          [(p, parse_favorites) for p in sorted(glob.glob(os.path.join(C.STATE, "podcasts", "favorites", "*.txt")))]
+    for p, parser in src:
         ep = os.path.basename(p)[:-4]
         head = open(p).readline().strip("# \n")
         ep_ts = dt.datetime.strptime(ep, "%Y-%m-%d").replace(tzinfo=dt.timezone.utc).timestamp()
-        for kind, abbr, line, quote in parse(p):
-            if (ep, abbr) in have: continue
+        for kind, abbr, line, quote in parser(p):
+            if (ep, kind == "favorites_five", abbr) in have: continue
             ev, m, side = match(abbr, line, ep_ts)
             if line is None and m:  # main line taken because no line was said
                 line = float(m.get("line") or 0) * (1 if side == "long" else -1)
@@ -219,7 +261,7 @@ def update(log=print):
                          "side": side or "", "game_start": gs, "seen_utc": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M"),
                          "status": "no market" if not m else ("record only" if started or not px else "open"),
                          "entry": f"{px:.3f}" if px else "", "close": "", "clv_c": "", "result": "", "pnl": ""})
-            have.add((ep, abbr))
+            have.add((ep, kind == "favorites_five", abbr))
             if rows[-1]["status"] == "open":
                 _fill(rows[-1], "BUY")
             log(f"experts: {ep} {kind} {abbr} {line:+} -> {rows[-1]['market_slug'] or 'no US market'} {rows[-1]['status']} {rows[-1]['entry']}")
