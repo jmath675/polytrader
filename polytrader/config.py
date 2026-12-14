@@ -183,6 +183,12 @@ BOOKS = {
                                 "0x52b7fc8a97df5f18974c06a83909f60c81010aa1": "SimpleTony",
                                 "0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": "lukibazdonauki754",
                                 "0x5268527977f700f9bf9b6d5cd843859e4e70135d": "HomeRunHazard"}},
+    # Dec 14 (user: "keep it separate as a research book, but highlight it on the research page"): takentrades, but the
+    # stake scales with how much the trader put on this outcome vs their usual size (polytrader/conviction.py).
+    # Backtest, real US prices, Sep 26-Dec 9: flat +4.4% (1,949 bets, $861) vs sized 0.5-2x +6.9% (90% +1.5 to +12.7), $1,876.
+    "conviction": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "us_price_gate": True, "taker_only": True,
+                   "sports_only": True, "skip_in_game": True, "skip_if_other_side": True, "conviction_sized": True,
+                   "wallets_from_books": ["takentrades"]},
     "clv_strong": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "source": "scout_clv", "us_price_gate": True,
                    "taker_only": True, "strong_slices_only": True, "skip_in_game": True, "skip_if_other_side": True},
 }
@@ -213,6 +219,11 @@ CURRENT_STRATEGY = {
     "backtest": {"roi": 0.042, "lo": -0.004, "hi": 0.090, "ci": "90%", "bets": 1931, "pnl": 807,
                  "span": "Sep 26 to Dec 9 (75 days)", "how": "real Polymarket US prices, $10 bets"},
 }
+# Dec 14: the research page's spotlight card compares this book with its flat-stake twin.
+SPOTLIGHT = {"book": "conviction", "vs": "takentrades", "since_utc": "2026-12-14 09:00",
+             "title": "Conviction sizing", "rules": "Taken trades of the kept traders; stake $5-20 by the trader's bet size vs their usual",
+             "backtest": {"roi": 0.069, "lo": 0.015, "hi": 0.127, "ci": "90%", "bets": 1949, "pnl": 1876, "flat_roi": 0.044, "flat_pnl": 861,
+                          "span": "Sep 26 to Dec 9 (75 days)", "how": "real Polymarket US prices, $10 base stake"}}
 LIVE_TRADERS = {"VeryLucky888", "primm", "SimpleTony", "lukibazdonauki754", "HomeRunHazard"}
 # Dec 10 (user chose "3-pt gap, 25% loss cap"): never hold both sides of a game across the live books.
 # On a conflict, follow the kept trader with the better copy ROI in that sport and market type (polytrader/conflict.py).
@@ -240,6 +251,7 @@ OUT_REASONS = {
     "hrh_filtered_scaled": "Negative at market prices.", "monthly_picks": "Negative live.",
     "early_birds": "Too new: no settled bets yet.",
     "clv_strong": "Research (Dec 10): CLV pool plus 13 pinned scan traders, only each trader's strong markets (CLV > 2c on 20+).",
+    "conviction": "Research (Dec 14): takentrades with the stake scaled 0.5-2x by the trader's bet size vs their usual. Too new to judge.",
     "takentrades": "Research (Dec 10): copies only trades the kept traders took themselves. Too new to judge.", "elections": "Too new: no settled bets yet.",
 }
 

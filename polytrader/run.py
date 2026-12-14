@@ -603,6 +603,12 @@ def handle(bk, bname, cfg, wallet, trader, tr):
             stake *= trader_rule(wallet).get("stake_mult", 0.5)
         if cfg.get("losing_week_mult") and trailing_pnl(wallet) < 0:
             stake *= cfg["losing_week_mult"]
+        conv_note = ""
+        if cfg.get("conviction_sized"):  # Dec 14: bet more when the trader bets more than usual
+            from . import conviction
+            k, usd, med = conviction.size(wallet, token, tr["timestamp"])
+            stake *= k
+            conv_note = f"conviction {k:.2f}x (${usd:,.0f} vs usual ${med:,.0f})" if med else f"conviction {k:.2f}x (no usual size yet)"
         stake = min(stake, bk["cash"])
         if stake < 1:
             log_fill({**base, "action": "SKIP", "category": mi["category"], "note": "out of paper cash"})
@@ -655,7 +661,8 @@ def handle(bk, bname, cfg, wallet, trader, tr):
         log_fill({**base, "action": "BUY", "category": mi["category"], "our_price": round(cost / shares, 4),
                   "shares": round(shares, 2), "usdc": round(cost, 2), "fee": round(fee, 4),
                   "us_listed": us_listed, "us_market": us_market, "us_price": us_price,
-                  **({"note": c_note} if c_action == "switch" else {})})
+                  **({"note": "; ".join(x for x in (c_note if c_action == "switch" else "", conv_note) if x)}
+                     if (c_action == "switch" or conv_note) else {})})
         try:  # Dec 10: shadow log of pause rules for the live books (no bets are skipped by it)
             pauses.record(bname, trader, base, _pnl_cache.get(wallet, (0, None))[1] if cfg.get("hot_7d_pnl") else None)
         except Exception as e:

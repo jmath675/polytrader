@@ -143,6 +143,13 @@ def hot_weeks():
     return list(out.values())
 
 
+CONV_BUCKETS = ["Smaller than usual (0.5-0.8x)", "About usual (0.8-1.25x)", "Bigger (1.25-2x)", "Much bigger (2x, capped)"]
+
+
+def conv_bucket(k):
+    return CONV_BUCKETS[0 if k < 0.8 else 1 if k < 1.25 else 2 if k < 1.999 else 3]
+
+
 def load_json(path, default):
     try:
         with open(path) as fh:
@@ -166,6 +173,9 @@ def build():
     live_b, live_t = set(getattr(C, "LIVE_BOOKS", {})), set(getattr(C, "LIVE_TRADERS", ()))
     cur_keys = set()
     cur = {"buys": 0, "skips": 0, "closes": 0, "pnl": 0.0, "basis": 0.0, "wins": 0, "pp": 0.0, "bb": 0.0, "pb": 0.0}
+    sp = getattr(C, "SPOTLIGHT", None)
+    sp_acc = defaultdict(lambda: {"buys": 0, "buy_usd": 0.0, "closes": 0, "pnl": 0.0, "basis": 0.0, "wins": 0, "pp": 0.0, "bb": 0.0, "pb": 0.0})
+    sp_mult, sp_vsbuy = {}, {}   # token -> conviction multiplier of our buy; token -> flat twin's buy USDC
     from . import fills as F
     if True:
         for f in F.rows():
@@ -203,6 +213,26 @@ def build():
                     p = num(f["pnl"]); b = num(f["usdc"]) - num(f["fee"]) - p
                     cur["closes"] += 1; cur["pnl"] += p; cur["basis"] += b; cur["wins"] += p > 0
                     cur["pp"] += p * p; cur["bb"] += b * b; cur["pb"] += p * b
+            if sp and book in (sp["book"], sp["vs"]) and ts >= sp["since_utc"] and act != "SKIP":
+                tok = f.get("token_id")
+                if act == "BUY" and book == sp["vs"]:
+                    sp_vsbuy[tok] = num(f["usdc"]); keys = []   # counted at the end, only for bets both books made
+                elif act == "BUY":
+                    m = re.search(r"conviction ([\d.]+)x", f.get("note") or "")
+                    sp_mult[tok] = float(m.group(1)) if m else 1.0
+                    keys = [book]
+                elif book == sp["vs"]:
+                    keys = [book] if tok in sp_mult else []
+                else:
+                    keys = [book] + ([("bucket", conv_bucket(sp_mult[tok])), ("trader", f["trader"])] if book == sp["book"] and tok in sp_mult else [])
+                for k in keys:
+                    a = sp_acc[k]
+                    if act == "BUY":
+                        a["buys"] += 1; a["buy_usd"] += num(f["usdc"])
+                    elif act in ("SELL", "SETTLE"):
+                        p_ = num(f["pnl"]); b_ = num(f["usdc"]) - num(f["fee"]) - p_
+                        a["closes"] += 1; a["pnl"] += p_; a["basis"] += b_; a["wins"] += p_ > 0
+                        a["pp"] += p_ * p_; a["bb"] += b_ * b_; a["pb"] += p_ * b_
             if act == "SKIP":
                 skips[book][skip_reason(f.get("note"))] += 1
             elif act in ("SELL", "SETTLE"):
@@ -237,7 +267,18 @@ def build():
             "skips": sorted(skips[name].items(), key=lambda kv: -kv[1])[:6],
         })
     r2 = lambda v: round(v, 4)
+    rd = lambda a: {k: r2(v) for k, v in a.items()}
+    spot = None
+    if sp:
+        fl = sp_acc[sp["vs"]]
+        for tok, u in sp_vsbuy.items():
+            if tok in sp_mult: fl["buys"] += 1; fl["buy_usd"] += u
+        spot = {**sp, "main": rd(sp_acc[sp["book"]]), "flat": rd(sp_acc[sp["vs"]]),
+                "buckets": [{"name": n, **rd(sp_acc[("bucket", n)])} for n in CONV_BUCKETS],
+                "traders": sorted(({"name": k[1], **rd(v)} for k, v in sp_acc.items() if isinstance(k, tuple) and k[0] == "trader"),
+                                  key=lambda r: -r["basis"])}
     return {
+        "spotlight": spot,
         "form": trader_form(seqs), "hot": hot_weeks(),
         "strategy": {**cs, "live": {k: round(v, 4) for k, v in cur.items()},
                      "open_n": sum(1 for b in live_b for p in pf["books"].get(b, {}).get("positions", {}).values()

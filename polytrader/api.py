@@ -61,7 +61,7 @@ def activity_since(wallet, since_ts, max_rows=5000):
     return [r for r in reversed(rows) if r.get("type") == "TRADE"]
 
 
-_TAKER = {}  # wallet -> (fetched_ts, set of tx hashes)
+_TAKER = {}  # wallet -> (fetched_ts, set of tx hashes, rows)
 
 
 TAKER_LAG_S = 600  # Dec 10: a taken trade shows up in /v2/trades 1-5 min after /activity; wait up to 10 min
@@ -73,16 +73,21 @@ def is_taker_fill(wallet, tx, trade_ts):
     /activity (what the books copy) has both. Dec 10: copies of resting-order fills lost money in every book.
     Returns None while the trade is too new to judge (the caller re-checks it next cycle)."""
     w = wallet.lower()
-    got, txs = _TAKER.get(w, (0, set()))
+    got, txs, _ = _TAKER.get(w, (0, set(), []))
     if tx in txs:
         return True
     if time.time() - got > 20:  # refetch at most every 20s per wallet
         rows = get(f"{DATA}/trades", {"user": wallet, "limit": 500}).get("data", [])
         got, txs = time.time(), {r.get("transaction_hash") for r in rows}
-        _TAKER[w] = (got, txs)
+        _TAKER[w] = (got, txs, rows)
         if tx in txs:
             return True
     return False if got >= trade_ts + TAKER_LAG_S else None
+
+
+def taker_rows(wallet):
+    """The wallet's latest taker trades as last fetched by is_taker_fill (conviction sizing reads their sizes)."""
+    return _TAKER.get(wallet.lower(), (0, set(), []))[2]
 
 
 def market_trades_since(condition_id, since_ts, max_rows=5000):
