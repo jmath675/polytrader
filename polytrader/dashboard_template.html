@@ -135,6 +135,7 @@ header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-conten
 @media (max-width: 820px) { .grid2 { grid-template-columns: 1fr; } }
 .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px; padding: 20px 24px; margin-bottom: 16px; min-width: 0; }
 .card h2 { font-size: 15px; margin: 0 0 4px; font-weight: 600; }
+.card h3 { font-size: 13px; margin: 16px 0 6px; font-weight: 600; }
 .card .sub { font-size: 13px; color: var(--text-secondary); margin: 0 0 12px; max-width: 760px; }
 .chart { position: relative; }
 .chart svg { display: block; width: 100%; overflow: visible; }
@@ -265,6 +266,7 @@ footer { margin-top: 32px; font-size: 12px; color: var(--text-muted); max-width:
 
   <section class="tab" data-tab="summary">
     <section class="card verdict" id="verdict" aria-label="Is it working"></section>
+    <section class="card verdict" id="spotlight" aria-label="Research spotlight"></section>
     <div class="card">
       <h2 id="cumTitle">Running P&amp;L</h2>
       <p class="sub">Total realized profit since the sandbox started, net of fees.</p>
@@ -704,6 +706,39 @@ function renderStreaks() {
     + `<div class="faxis" style="grid-template-columns:1fr"><div class="ax"><span style="left:4%">${pct(lo, 0)}</span><span style="left:50%">0 = pause line</span><span style="left:96%">${pct(hi, 0)}</span></div></div>`;
 }
 
+// ---------- research spotlight: one research book vs its flat-stake twin, plus its own breakdown ----------
+function renderSpotlight() {
+  const box = $("spotlight"), SP = D.spotlight;
+  const show = SP && S.mode !== "live" && (S.book === "__all" || S.book === SP.book || S.book === SP.vs);
+  box.style.display = show ? "" : "none"; if (!show) return;
+  const bt = SP.backtest, M = SP.main, F = SP.flat;
+  const R = a => a.basis ? a.pnl / a.basis : null;
+  const ext = Math.min(0.6, Math.max(0.12, bt.hi, -bt.lo, ...[M, F].map(a => R(a) == null ? 0 : Math.abs(R(a)) + (roiHalf(a) || 0))) * 1.1);
+  const X = v => (Math.max(-ext, Math.min(ext, v)) + ext) / (2 * ext) * 100;
+  const bar = (r, lo, hi, cls) => `<div class="track"><div class="zero" style="left:${X(0)}%"></div>${lo == null ? "" : `<div class="rng ${cls}" style="left:${X(lo)}%;width:${X(hi) - X(lo)}%"></div>`}${r == null ? "" : `<div class="dot ${cls}" style="left:${X(r)}%"></div>`}</div>`;
+  const liveRow = (name, a) => { const r = R(a), h = a.closes >= 10 ? roiHalf(a) : null, st = a.closes < 10 ? "few" : roiState(a) || "unsure";
+    return `<div class="fr"><div class="nm">${name}<small>${a.closes.toLocaleString()} closed of ${a.buys.toLocaleString()} · ${smoney(a.pnl)}</small></div>${bar(r, h == null ? null : r - h, h == null ? null : r + h, st)}<div class="val ${st}">${r == null ? "–" : pct(r)}<small>${r == null ? "nothing closed yet" : h == null ? "too few to tell" : "95% ±" + (h * 100).toFixed(0) + " pts"}</small></div></div>`; };
+  const stB = bt.lo > 0 ? "good" : bt.hi < 0 ? "bad" : "unsure";
+  const fact = (k, v, s2) => `<div><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s2}</div></div>`;
+  const avg = a => a.buys ? a.buy_usd / a.buys : null;
+  const rows = (list, head) => `<div class="tablewrap"><table class="stack"><thead><tr><th>${head}</th><th>Closed</th><th>P&amp;L</th><th>ROI (95% range)</th><th>Won</th></tr></thead><tbody>`
+    + list.map(a => `<tr><td data-l="${head}"><b>${esc(a.name)}</b></td><td data-l="Closed">${a.closes.toLocaleString()}</td>`
+      + `<td data-l="P&amp;L" class="${a.pnl > 0 ? "posv" : a.pnl < 0 ? "negv" : ""}">${a.closes ? smoney(a.pnl) : "–"}</td><td data-l="ROI">${roiPill(a)}</td>`
+      + `<td data-l="Won">${upct(a.closes ? a.wins / a.closes : null)}</td></tr>`).join("") + "</tbody></table></div>";
+  box.innerHTML = `<h2>Spotlight: ${esc(SP.title)}</h2><p class="sub">${esc(SP.rules)}. Compared with <b>${esc(SP.vs)}</b>, the same bets at a flat $10. Started ${utcToPacific(SP.since_utc)}.</p>`
+    + `<div class="fr"><div class="nm">Backtest, sized<small>${bt.bets.toLocaleString()} bets · ${esc(bt.span)} · ${smoney(bt.pnl)}</small></div>${bar(bt.roi, bt.lo, bt.hi, stB)}<div class="val ${stB}">${pct(bt.roi)}<small>${bt.ci} ${pct(bt.lo)} to ${pct(bt.hi)}</small></div></div>`
+    + `<div class="fr"><div class="nm">Backtest, flat $10<small>same bets · ${smoney(bt.flat_pnl)}</small></div>${bar(bt.flat_roi, null, null, "unsure")}<div class="val">${pct(bt.flat_roi)}<small>&nbsp;</small></div></div>`
+    + liveRow("Live, sized (" + esc(SP.book) + ")", M) + liveRow("Live, flat (" + esc(SP.vs) + ")", F)
+    + axisRow([-ext, ext])
+    + `<div class="facts" style="margin-top:10px">`
+    + fact("Sized minus flat", M.closes || F.closes ? smoney(M.pnl - F.pnl) : "–", "live P&amp;L difference")
+    + fact("Average stake", avg(M) == null ? "–" : money(avg(M), 2), "flat book: " + (avg(F) == null ? "–" : money(avg(F), 2)))
+    + fact("Copies", M.buys.toLocaleString(), `flat book: ${F.buys.toLocaleString()}`)
+    + `</div>`
+    + `<h3>By the trader's bet size vs their usual</h3>` + rows(SP.buckets, "Trader's bet")
+    + (SP.traders.length ? `<h3>By trader</h3>` + rows(SP.traders, "Trader") : "");
+}
+
 // ---------- current strategy: backtest vs live since the rules took effect ----------
 function renderStrategy() {
   const box = $("strategy");
@@ -789,7 +824,7 @@ function renderAll() {
   let run = 0;
   lineChart($("cumChart"), ser.map(s2 => { run += s2.pnl; return { key: s2.key, value: run, tip: `<b>${esc(label(s2.key, S.gran, true))}</b>` + trow("Running total", smoney(run, 2)) + trow("This " + unit, smoney(s2.pnl, 2)) }; }),
     { fmt: v => smoney(v), aria: "Running realized P&L" });
-  renderStrategy();
+  renderStrategy(); renderSpotlight();
   const agg = aggByBookTrader(); renderTops(agg); renderBookTree(agg); renderStreaks();
   renderPeriods(ser, tset, unit);
   renderOpen(bookName);
