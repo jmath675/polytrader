@@ -175,7 +175,7 @@ def build():
     cur = {"buys": 0, "skips": 0, "closes": 0, "pnl": 0.0, "basis": 0.0, "wins": 0, "pp": 0.0, "bb": 0.0, "pb": 0.0}
     sp = getattr(C, "SPOTLIGHT", None)
     sp_acc = defaultdict(lambda: {"buys": 0, "buy_usd": 0.0, "closes": 0, "pnl": 0.0, "basis": 0.0, "wins": 0, "pp": 0.0, "bb": 0.0, "pb": 0.0})
-    sp_mult = {}   # token -> conviction multiplier of our buy
+    sp_mult, sp_vsbuy = {}, {}   # token -> conviction multiplier of our buy; token -> flat twin's buy USDC
     from . import fills as F
     if True:
         for f in F.rows():
@@ -215,10 +215,14 @@ def build():
                     cur["pp"] += p * p; cur["bb"] += b * b; cur["pb"] += p * b
             if sp and book in (sp["book"], sp["vs"]) and ts >= sp["since_utc"] and act != "SKIP":
                 tok = f.get("token_id")
-                if act == "BUY":
+                if act == "BUY" and book == sp["vs"]:
+                    sp_vsbuy[tok] = num(f["usdc"]); keys = []   # counted at the end, only for bets both books made
+                elif act == "BUY":
                     m = re.search(r"conviction ([\d.]+)x", f.get("note") or "")
-                    if book == sp["book"]: sp_mult[tok] = float(m.group(1)) if m else 1.0
+                    sp_mult[tok] = float(m.group(1)) if m else 1.0
                     keys = [book]
+                elif book == sp["vs"]:
+                    keys = [book] if tok in sp_mult else []
                 else:
                     keys = [book] + ([("bucket", conv_bucket(sp_mult[tok])), ("trader", f["trader"])] if book == sp["book"] and tok in sp_mult else [])
                 for k in keys:
@@ -266,6 +270,9 @@ def build():
     rd = lambda a: {k: r2(v) for k, v in a.items()}
     spot = None
     if sp:
+        fl = sp_acc[sp["vs"]]
+        for tok, u in sp_vsbuy.items():
+            if tok in sp_mult: fl["buys"] += 1; fl["buy_usd"] += u
         spot = {**sp, "main": rd(sp_acc[sp["book"]]), "flat": rd(sp_acc[sp["vs"]]),
                 "buckets": [{"name": n, **rd(sp_acc[("bucket", n)])} for n in CONV_BUCKETS],
                 "traders": sorted(({"name": k[1], **rd(v)} for k, v in sp_acc.items() if isinstance(k, tuple) and k[0] == "trader"),

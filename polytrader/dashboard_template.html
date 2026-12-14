@@ -725,7 +725,7 @@ function renderSpotlight() {
     + list.map(a => `<tr><td data-l="${head}"><b>${esc(a.name)}</b></td><td data-l="Closed">${a.closes.toLocaleString()}</td>`
       + `<td data-l="P&amp;L" class="${a.pnl > 0 ? "posv" : a.pnl < 0 ? "negv" : ""}">${a.closes ? smoney(a.pnl) : "–"}</td><td data-l="ROI">${roiPill(a)}</td>`
       + `<td data-l="Won">${upct(a.closes ? a.wins / a.closes : null)}</td></tr>`).join("") + "</tbody></table></div>";
-  box.innerHTML = `<h2>Spotlight: ${esc(SP.title)}</h2><p class="sub">${esc(SP.rules)}. Compared with <b>${esc(SP.vs)}</b>, the same bets at a flat $10. Started ${utcToPacific(SP.since_utc)}.</p>`
+  box.innerHTML = `<h2>Spotlight: ${esc(SP.title)}</h2><p class="sub">${esc(SP.rules)}. Compared with <b>${esc(SP.vs)}</b> on the same bets at a flat $10. Started ${utcToPacific(SP.since_utc)}.</p>`
     + `<div class="fr"><div class="nm">Backtest, sized<small>${bt.bets.toLocaleString()} bets · ${esc(bt.span)} · ${smoney(bt.pnl)}</small></div>${bar(bt.roi, bt.lo, bt.hi, stB)}<div class="val ${stB}">${pct(bt.roi)}<small>${bt.ci} ${pct(bt.lo)} to ${pct(bt.hi)}</small></div></div>`
     + `<div class="fr"><div class="nm">Backtest, flat $10<small>same bets · ${smoney(bt.flat_pnl)}</small></div>${bar(bt.flat_roi, null, null, "unsure")}<div class="val">${pct(bt.flat_roi)}<small>&nbsp;</small></div></div>`
     + liveRow("Live, sized (" + esc(SP.book) + ")", M) + liveRow("Live, flat (" + esc(SP.vs) + ")", F)
