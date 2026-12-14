@@ -2857,8 +2857,8 @@
    "start_cash": 10000.0
   },
   "millionaires": {
-   "cash": 6611.971597834985,
-   "fees": 1069.5108482908306,
+   "cash": 6602.92824184638,
+   "fees": 1069.6495793362108,
    "pending": {},
    "positions": {
     "0x629bc4a1e53e1d475beb7ea3d388791e96dd995a:55764212211467781322980371912612507865974994976253196346176314491480419639168": {
@@ -3056,13 +3056,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1104356480060852122590490978490344396094258352710446323107572796403098845185": {
      "category": "Sports",
      "condition_id": "0x02710b2a7be2fb9b785d64cecd342ae1dc000300000000000000000000000000",
-     "cost": 9.548727154670283,
+     "cost": 8.466964676228447,
      "event_slug": "sea-juv-mon-2026-12-14",
-     "fee": 0.45127284532971756,
+     "fee": 0.40014875059855637,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-09 08:01",
      "outcome": "No",
-     "shares": 29.839772358344632,
+     "shares": 26.459264613213897,
      "title": "Will Juventus FC win on 2026-12-14?",
      "token_id": "1104356480060852122590490978490344396094258352710446323107572796403098845185",
      "trader": "VeryLucky888",
@@ -3115,6 +3115,22 @@
      "token_id": "1121263181558097624063761351449533723963486717249731117348857420951714791937",
      "trader": "VeryLucky888",
      "trader_price": 0.76,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1137798459272718425101540249299740760413298990551763426748824389769886695425": {
+     "category": "Sports",
+     "condition_id": "0x0283f89a6f0b937a462872160dc983fb3f000300000000000000000000000000",
+     "cost": 9.91045900290872,
+     "event_slug": "cdr-car-sev-2026-12-15",
+     "fee": 0.0895409970912803,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-14 11:09",
+     "outcome": "No",
+     "shares": 11.391332187251402,
+     "title": "Will FC Cartagena win on 2026-12-15?",
+     "token_id": "1137798459272718425101540249299740760413298990551763426748824389769886695425",
+     "trader": "VeryLucky888",
+     "trader_price": 0.85,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1148208856228356204406060790834173500555521076901754757463482384489688072449": {
@@ -3760,13 +3776,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:51159510670666415794757052669121105858317885234713867016838797777279565751537": {
      "category": "Sports",
      "condition_id": "0x9f4b6dbb77e70634d5f16539c3616d642e665102823c4c3d9a5ac0c77b32f2e9",
-     "cost": 0.46976715202091773,
+     "cost": 0.4433363823662565,
      "event_slug": "nba-phi-orl-2026-12-14",
-     "fee": 0.014365479508799666,
+     "fee": 0.013557226572760124,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-14 06:01",
      "outcome": "76ers",
-     "shares": 0.8388699143230672,
+     "shares": 0.7916721113683151,
      "title": "76ers vs. Magic",
      "token_id": "51159510670666415794757052669121105858317885234713867016838797777279565751537",
      "trader": "VeryLucky888",
@@ -4750,13 +4766,32 @@
      "wallet": "0xf705fa045201391d9632b7f3cde06a5e24453ca7"
     }
    },
-   "realized_pnl": -2308.6444788620884,
+   "realized_pnl": -2308.8479604464574,
    "start_cash": 10000.0
   },
   "millionaires_limit": {
-   "cash": 9887.684112680123,
+   "cash": 9877.684112680123,
    "fees": 38.48117705806472,
    "pending": {
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1137798459272718425101540249299740760413298990551763426748824389769886695425": {
+     "bid": 0.85,
+     "book": "millionaires_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0x0283f89a6f0b937a462872160dc983fb3f000300000000000000000000000000",
+     "event_slug": "cdr-car-sev-2026-12-15",
+     "market_slug": "cdr-car-sev-2026-12-15-car",
+     "outcome": "No",
+     "posted_ts": 1797246612,
+     "time_utc": "2026-12-14 11:09",
+     "title": "Will FC Cartagena win on 2026-12-15?",
+     "token_id": "1137798459272718425101540249299740760413298990551763426748824389769886695425",
+     "trade_ts": 1797246592,
+     "trader": "VeryLucky888",
+     "trader_price": 0.85,
+     "tx": "0x81ce11543d2cc711d7e76871267fc28f33c118f45786c627f4f8eb11a5f058ca",
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1278685767996035909267155121657126208052433482612169254470823295784339898369": {
      "bid": 0.2700000584,
      "book": "millionaires_limit",
@@ -4930,8 +4965,8 @@
    "start_cash": 10000.0
   },
   "millionaires_mid": {
-   "cash": 9436.215825408886,
-   "fees": 220.40005654981928,
+   "cash": 9436.240497409051,
+   "fees": 220.40087136324993,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1035611234148738607904148271337742199048523186128035680120392447726133968897": {
@@ -5193,13 +5228,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:51159510670666415794757052669121105858317885234713867016838797777279565751537": {
      "category": "Sports",
      "condition_id": "0x9f4b6dbb77e70634d5f16539c3616d642e665102823c4c3d9a5ac0c77b32f2e9",
-     "cost": 0.46976715202091773,
+     "cost": 0.4433363823662565,
      "event_slug": "nba-phi-orl-2026-12-14",
-     "fee": 0.014365479508799666,
+     "fee": 0.013557226572760124,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-14 06:01",
      "outcome": "76ers",
-     "shares": 0.8388699143230672,
+     "shares": 0.7916721113683151,
      "title": "76ers vs. Magic",
      "token_id": "51159510670666415794757052669121105858317885234713867016838797777279565751537",
      "trader": "VeryLucky888",
@@ -5479,12 +5514,12 @@
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     }
    },
-   "realized_pnl": -272.7998814572687,
+   "realized_pnl": -272.80244847969453,
    "start_cash": 10000.0
   },
   "millionaires_rules": {
-   "cash": 8216.011741083488,
-   "fees": 581.8368035567136,
+   "cash": 8206.968385094882,
+   "fees": 581.9755346020937,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1035611234148738607904148271337742199048523186128035680120392447726133968897": {
@@ -5618,13 +5653,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1104356480060852122590490978490344396094258352710446323107572796403098845185": {
      "category": "Sports",
      "condition_id": "0x02710b2a7be2fb9b785d64cecd342ae1dc000300000000000000000000000000",
-     "cost": 9.548727154670283,
+     "cost": 8.466964676228447,
      "event_slug": "sea-juv-mon-2026-12-14",
-     "fee": 0.45127284532971756,
+     "fee": 0.40014875059855637,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-09 08:01",
      "outcome": "No",
-     "shares": 29.839772358344632,
+     "shares": 26.459264613213897,
      "title": "Will Juventus FC win on 2026-12-14?",
      "token_id": "1104356480060852122590490978490344396094258352710446323107572796403098845185",
      "trader": "VeryLucky888",
@@ -5645,6 +5680,22 @@
      "token_id": "1104356480060852122590490978490344396094258352710446323107572796403098845441",
      "trader": "VeryLucky888",
      "trader_price": 0.8,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1137798459272718425101540249299740760413298990551763426748824389769886695425": {
+     "category": "Sports",
+     "condition_id": "0x0283f89a6f0b937a462872160dc983fb3f000300000000000000000000000000",
+     "cost": 9.91045900290872,
+     "event_slug": "cdr-car-sev-2026-12-15",
+     "fee": 0.0895409970912803,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-14 11:09",
+     "outcome": "No",
+     "shares": 11.391332187251402,
+     "title": "Will FC Cartagena win on 2026-12-15?",
+     "token_id": "1137798459272718425101540249299740760413298990551763426748824389769886695425",
+     "trader": "VeryLucky888",
+     "trader_price": 0.85,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1148208856228356204406060790834173500555521076901754757463482384489688072449": {
@@ -6194,13 +6245,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:51159510670666415794757052669121105858317885234713867016838797777279565751537": {
      "category": "Sports",
      "condition_id": "0x9f4b6dbb77e70634d5f16539c3616d642e665102823c4c3d9a5ac0c77b32f2e9",
-     "cost": 0.46976715202091773,
+     "cost": 0.4433363823662565,
      "event_slug": "nba-phi-orl-2026-12-14",
-     "fee": 0.014365479508799666,
+     "fee": 0.013557226572760124,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-14 06:01",
      "outcome": "76ers",
-     "shares": 0.8388699143230672,
+     "shares": 0.7916721113683151,
      "title": "76ers vs. Magic",
      "token_id": "51159510670666415794757052669121105858317885234713867016838797777279565751537",
      "trader": "VeryLucky888",
@@ -6864,7 +6915,7 @@
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     }
    },
-   "realized_pnl": -1014.1387056794708,
+   "realized_pnl": -1014.3421872638398,
    "start_cash": 10000.0
   },
   "millionaires_usgate": {
@@ -6876,8 +6927,8 @@
    "start_cash": 10000.0
   },
   "millionaires_usgate1c": {
-   "cash": 8842.254521523417,
-   "fees": 458.51938451108657,
+   "cash": 8843.240591129499,
+   "fees": 458.5701019336277,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1035611234148738607904148271337742199048523186128035680120392447726133969153": {
@@ -7011,13 +7062,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1104356480060852122590490978490344396094258352710446323107572796403098845185": {
      "category": "Sports",
      "condition_id": "0x02710b2a7be2fb9b785d64cecd342ae1dc000300000000000000000000000000",
-     "cost": 9.54239447304512,
+     "cost": 8.461349415601816,
      "event_slug": "sea-juv-mon-2026-12-14",
-     "fee": 0.45760552695487877,
+     "fee": 0.40576401122518513,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-09 08:01",
      "outcome": "No",
-     "shares": 30.78191765498426,
+     "shares": 27.29467553419941,
      "title": "Will Juventus FC win on 2026-12-14?",
      "token_id": "1104356480060852122590490978490344396094258352710446323107572796403098845185",
      "trader": "VeryLucky888",
@@ -7523,13 +7574,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:51159510670666415794757052669121105858317885234713867016838797777279565751537": {
      "category": "Sports",
      "condition_id": "0x9f4b6dbb77e70634d5f16539c3616d642e665102823c4c3d9a5ac0c77b32f2e9",
-     "cost": 0.46976715202091773,
+     "cost": 0.4433363823662565,
      "event_slug": "nba-phi-orl-2026-12-14",
-     "fee": 0.014365479508799666,
+     "fee": 0.013557226572760124,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-14 06:01",
      "outcome": "76ers",
-     "shares": 0.8388699143230672,
+     "shares": 0.7916721113683151,
      "title": "76ers vs. Magic",
      "token_id": "51159510670666415794757052669121105858317885234713867016838797777279565751537",
      "trader": "VeryLucky888",
@@ -7921,12 +7972,12 @@
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     }
    },
-   "realized_pnl": -582.5123739642844,
+   "realized_pnl": -582.6864299539661,
    "start_cash": 10000.0
   },
   "millionaires_usgate2c": {
-   "cash": 8301.804393482056,
-   "fees": 573.9576162938948,
+   "cash": 8292.790463088138,
+   "fees": 574.0978747135273,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1035611234148738607904148271337742199048523186128035680120392447726133968897": {
@@ -8092,13 +8143,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1104356480060852122590490978490344396094258352710446323107572796403098845185": {
      "category": "Sports",
      "condition_id": "0x02710b2a7be2fb9b785d64cecd342ae1dc000300000000000000000000000000",
-     "cost": 9.54239447304512,
+     "cost": 8.461349415601816,
      "event_slug": "sea-juv-mon-2026-12-14",
-     "fee": 0.45760552695487877,
+     "fee": 0.40576401122518513,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-09 08:01",
      "outcome": "No",
-     "shares": 30.78191765498426,
+     "shares": 27.29467553419941,
      "title": "Will Juventus FC win on 2026-12-14?",
      "token_id": "1104356480060852122590490978490344396094258352710446323107572796403098845185",
      "trader": "VeryLucky888",
@@ -8151,6 +8202,22 @@
      "token_id": "1121263181558097624063761351449533723963486717249731117348857420951714791937",
      "trader": "VeryLucky888",
      "trader_price": 0.76,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1137798459272718425101540249299740760413298990551763426748824389769886695425": {
+     "category": "Sports",
+     "condition_id": "0x0283f89a6f0b937a462872160dc983fb3f000300000000000000000000000000",
+     "cost": 9.91045900290872,
+     "event_slug": "cdr-car-sev-2026-12-15",
+     "fee": 0.0895409970912803,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-14 11:09",
+     "outcome": "No",
+     "shares": 11.391332187251402,
+     "title": "Will FC Cartagena win on 2026-12-15?",
+     "token_id": "1137798459272718425101540249299740760413298990551763426748824389769886695425",
+     "trader": "VeryLucky888",
+     "trader_price": 0.85,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1148208856228356204406060790834173500555521076901754757463482384489688072449": {
@@ -8796,13 +8863,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:51159510670666415794757052669121105858317885234713867016838797777279565751537": {
      "category": "Sports",
      "condition_id": "0x9f4b6dbb77e70634d5f16539c3616d642e665102823c4c3d9a5ac0c77b32f2e9",
-     "cost": 0.46976715202091773,
+     "cost": 0.4433363823662565,
      "event_slug": "nba-phi-orl-2026-12-14",
-     "fee": 0.014365479508799666,
+     "fee": 0.013557226572760124,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-14 06:01",
      "outcome": "76ers",
-     "shares": 0.8388699143230672,
+     "shares": 0.7916721113683151,
      "title": "76ers vs. Magic",
      "token_id": "51159510670666415794757052669121105858317885234713867016838797777279565751537",
      "trader": "VeryLucky888",
@@ -9450,7 +9517,7 @@
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     }
    },
-   "realized_pnl": -829.9265844391421,
+   "realized_pnl": -830.1006404288238,
    "start_cash": 10000.0
   },
   "monthly_picks": {
@@ -10284,7 +10351,7 @@
   "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796616295,
   "conviction:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797236660,
   "conviction:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1797236660,
-  "conviction:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797246507,
+  "conviction:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797246603,
   "conviction:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797245368,
   "conviction:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797236660,
   "early_birds:0x3f2c106ce6f2b22c5db52feba19be7dabc45db9d": 1796674432,
@@ -10301,7 +10368,7 @@
   "edge_sized_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797236365,
   "edge_sized_usgate:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796700494,
   "edge_sized_usgate:0x56280cd4cf8f902b3971338ddb04038e9dbfabbc": 1797206661,
-  "edge_sized_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797246507,
+  "edge_sized_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797246603,
   "edge_sized_usgate:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797244265,
   "edge_sized_usgate:0x970998da056e60c707d9b1fc55cfdf3d68c252ab": 1797221372,
   "edge_sized_usgate:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796678228,
@@ -10325,7 +10392,7 @@
   "millionaires:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797246507,
+  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797246603,
   "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
@@ -10341,7 +10408,7 @@
   "millionaires:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_limit:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797246507,
+  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797246603,
   "millionaires_limit:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_limit:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_limit:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -10352,28 +10419,28 @@
   "millionaires_limit:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797197330,
   "millionaires_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_mid:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796601189,
-  "millionaires_mid:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797246507,
+  "millionaires_mid:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797246603,
   "millionaires_mid:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796601189,
   "millionaires_mid:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796601189,
   "millionaires_mid:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797222558,
   "millionaires_mid:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797197071,
   "millionaires_mid:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797197330,
   "millionaires_rules:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796678228,
-  "millionaires_rules:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797246507,
+  "millionaires_rules:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797246603,
   "millionaires_rules:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796678228,
   "millionaires_rules:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796678228,
   "millionaires_rules:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797222558,
   "millionaires_rules:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797197071,
   "millionaires_rules:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797197330,
   "millionaires_usgate1c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
-  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797246507,
+  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797246603,
   "millionaires_usgate1c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate1c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate1c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797222558,
   "millionaires_usgate1c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797197071,
   "millionaires_usgate1c:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797197330,
   "millionaires_usgate2c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
-  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797246507,
+  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797246603,
   "millionaires_usgate2c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate2c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate2c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797222558,
@@ -10381,7 +10448,7 @@
   "millionaires_usgate2c:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797197330,
   "millionaires_usgate:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires_usgate:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797246507,
+  "millionaires_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797246603,
   "millionaires_usgate:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_usgate:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_usgate:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -10472,7 +10539,7 @@
   "nonsports_limit:0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2": 1797246315,
   "nonsports_limit:0xd798b9f7a3b1ae2c92657e71ac5a00088d2259c6": 1796644763,
   "nonsports_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1797197243,
-  "nonsports_limit:0xe015b5a2a299167be835a2fd1e86f09c49e06ffd": 1797246144,
+  "nonsports_limit:0xe015b5a2a299167be835a2fd1e86f09c49e06ffd": 1797246538,
   "nonsports_limit:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797197330,
   "nonsports_limit:0xe188937db643232f8056e608ebbcb76c6c8ea504": 1797246477,
   "nonsports_limit:0xe47c09fc713a466b73f8776c26008c4fe38ce31a": 1797205101,
@@ -10489,7 +10556,7 @@
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796638724,
   "takentrades:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797236365,
   "takentrades:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1797201688,
-  "takentrades:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797246507,
+  "takentrades:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797246603,
   "takentrades:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797245368,
   "takentrades:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797222558,
   "tryout:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
@@ -10605,7 +10672,7 @@
   "tryout_usgate:0xfaedc7b625e52c728e83ebd5fc1c3cb18b510822": 1796288877,
   "tryout_usgate:0xfed13032babfdb49ad387b7136e6a6fbd746eedb": 1796288379
  },
- "last_run_utc": "2026-12-14 11:08",
+ "last_run_utc": "2026-12-14 11:10",
  "taker_wait": {
   "clv_usgate|0x3d63c19590696a17cb137fd184ec1a44b865919077d91101777700fd9554d561|1614966996620387701432394864791536852850385298297862546604616675898922369024": {
    "book": "clv_usgate",
@@ -10891,6 +10958,34 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "conviction|0x81ce11543d2cc711d7e76871267fc28f33c118f45786c627f4f8eb11a5f058ca|1137798459272718425101540249299740760413298990551763426748824389769886695425": {
+   "book": "conviction",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x0283f89a6f0b937a462872160dc983fb3f000300000000000000000000000000",
+    "event_slug": "cdr-car-sev-2026-12-15",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/copa-del-ray-c8d5e1b076.png",
+    "name": "VeryLucky888",
+    "outcome": "No",
+    "outcome_index": 1,
+    "price": 0.85,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 10.0,
+    "slug": "cdr-car-sev-2026-12-15-car",
+    "timestamp": 1797246592,
+    "title": "Will FC Cartagena win on 2026-12-15?",
+    "token_id": "1137798459272718425101540249299740760413298990551763426748824389769886695425",
+    "transaction_hash": "0x81ce11543d2cc711d7e76871267fc28f33c118f45786c627f4f8eb11a5f058ca",
+    "type": "TRADE",
+    "usdc_size": 8.5
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "conviction|0x880db2dd4346175723a7f22876e24715391ad3bb3de0ad75751166204811b28c|543450332611897041794697774477268800117883014699146415188571185142558621697": {
    "book": "conviction",
    "tr": {
@@ -10999,34 +11094,6 @@
     "transaction_hash": "0xe13259b207b4d8ba28b9175f1fcfb319206058eb9467aba8859f3ab935601b41",
     "type": "TRADE",
     "usdc_size": 6.37
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
-  "conviction|0xf0b37f6e0cfa859020d4db3f631c9e9976283c304172be01c24e2b2f04396c87|868560960818817797360941206700541063516628039425907892980827354810997014528": {
-   "book": "conviction",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01eb968c94c6fd90a7de8edfd72ee207a1000000000000000000000000000000",
-    "event_slug": "atp-osorio-arias-2026-12-14",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/atp-tour-b4390c4fb8.jpg",
-    "name": "VeryLucky888",
-    "outcome": "Juan Sebastian Osorio",
-    "outcome_index": 0,
-    "price": 0.8,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 5.0,
-    "slug": "atp-osorio-arias-2026-12-14",
-    "timestamp": 1797246493,
-    "title": "La Paz 2: Juan Sebastian Osorio vs Boris Arias",
-    "token_id": "868560960818817797360941206700541063516628039425907892980827354810997014528",
-    "transaction_hash": "0xf0b37f6e0cfa859020d4db3f631c9e9976283c304172be01c24e2b2f04396c87",
-    "type": "TRADE",
-    "usdc_size": 4.04
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -11199,6 +11266,34 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "millionaires_usgate|0x81ce11543d2cc711d7e76871267fc28f33c118f45786c627f4f8eb11a5f058ca|1137798459272718425101540249299740760413298990551763426748824389769886695425": {
+   "book": "millionaires_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x0283f89a6f0b937a462872160dc983fb3f000300000000000000000000000000",
+    "event_slug": "cdr-car-sev-2026-12-15",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/copa-del-ray-c8d5e1b076.png",
+    "name": "VeryLucky888",
+    "outcome": "No",
+    "outcome_index": 1,
+    "price": 0.85,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 10.0,
+    "slug": "cdr-car-sev-2026-12-15-car",
+    "timestamp": 1797246592,
+    "title": "Will FC Cartagena win on 2026-12-15?",
+    "token_id": "1137798459272718425101540249299740760413298990551763426748824389769886695425",
+    "transaction_hash": "0x81ce11543d2cc711d7e76871267fc28f33c118f45786c627f4f8eb11a5f058ca",
+    "type": "TRADE",
+    "usdc_size": 8.5
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "millionaires_usgate|0x880db2dd4346175723a7f22876e24715391ad3bb3de0ad75751166204811b28c|543450332611897041794697774477268800117883014699146415188571185142558621697": {
    "book": "millionaires_usgate",
    "tr": {
@@ -11307,34 +11402,6 @@
     "transaction_hash": "0xe13259b207b4d8ba28b9175f1fcfb319206058eb9467aba8859f3ab935601b41",
     "type": "TRADE",
     "usdc_size": 6.37
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
-  "millionaires_usgate|0xf0b37f6e0cfa859020d4db3f631c9e9976283c304172be01c24e2b2f04396c87|868560960818817797360941206700541063516628039425907892980827354810997014528": {
-   "book": "millionaires_usgate",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01eb968c94c6fd90a7de8edfd72ee207a1000000000000000000000000000000",
-    "event_slug": "atp-osorio-arias-2026-12-14",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/atp-tour-b4390c4fb8.jpg",
-    "name": "VeryLucky888",
-    "outcome": "Juan Sebastian Osorio",
-    "outcome_index": 0,
-    "price": 0.8,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 5.0,
-    "slug": "atp-osorio-arias-2026-12-14",
-    "timestamp": 1797246493,
-    "title": "La Paz 2: Juan Sebastian Osorio vs Boris Arias",
-    "token_id": "868560960818817797360941206700541063516628039425907892980827354810997014528",
-    "transaction_hash": "0xf0b37f6e0cfa859020d4db3f631c9e9976283c304172be01c24e2b2f04396c87",
-    "type": "TRADE",
-    "usdc_size": 4.04
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -11507,6 +11574,34 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "takentrades|0x81ce11543d2cc711d7e76871267fc28f33c118f45786c627f4f8eb11a5f058ca|1137798459272718425101540249299740760413298990551763426748824389769886695425": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x0283f89a6f0b937a462872160dc983fb3f000300000000000000000000000000",
+    "event_slug": "cdr-car-sev-2026-12-15",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/copa-del-ray-c8d5e1b076.png",
+    "name": "VeryLucky888",
+    "outcome": "No",
+    "outcome_index": 1,
+    "price": 0.85,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 10.0,
+    "slug": "cdr-car-sev-2026-12-15-car",
+    "timestamp": 1797246592,
+    "title": "Will FC Cartagena win on 2026-12-15?",
+    "token_id": "1137798459272718425101540249299740760413298990551763426748824389769886695425",
+    "transaction_hash": "0x81ce11543d2cc711d7e76871267fc28f33c118f45786c627f4f8eb11a5f058ca",
+    "type": "TRADE",
+    "usdc_size": 8.5
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "takentrades|0x880db2dd4346175723a7f22876e24715391ad3bb3de0ad75751166204811b28c|543450332611897041794697774477268800117883014699146415188571185142558621697": {
    "book": "takentrades",
    "tr": {
@@ -11615,34 +11710,6 @@
     "transaction_hash": "0xe13259b207b4d8ba28b9175f1fcfb319206058eb9467aba8859f3ab935601b41",
     "type": "TRADE",
     "usdc_size": 6.37
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
-  "takentrades|0xf0b37f6e0cfa859020d4db3f631c9e9976283c304172be01c24e2b2f04396c87|868560960818817797360941206700541063516628039425907892980827354810997014528": {
-   "book": "takentrades",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01eb968c94c6fd90a7de8edfd72ee207a1000000000000000000000000000000",
-    "event_slug": "atp-osorio-arias-2026-12-14",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/atp-tour-b4390c4fb8.jpg",
-    "name": "VeryLucky888",
-    "outcome": "Juan Sebastian Osorio",
-    "outcome_index": 0,
-    "price": 0.8,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 5.0,
-    "slug": "atp-osorio-arias-2026-12-14",
-    "timestamp": 1797246493,
-    "title": "La Paz 2: Juan Sebastian Osorio vs Boris Arias",
-    "token_id": "868560960818817797360941206700541063516628039425907892980827354810997014528",
-    "transaction_hash": "0xf0b37f6e0cfa859020d4db3f631c9e9976283c304172be01c24e2b2f04396c87",
-    "type": "TRADE",
-    "usdc_size": 4.04
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
