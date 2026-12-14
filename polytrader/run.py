@@ -297,6 +297,13 @@ def trader_rule(wallet):
 
 
 def book_wallets(name, cfg):
+    out = _book_wallets(name, cfg)
+    if cfg.get("live_only"):  # Dec 14: live books copy only traders who pass the automatic keep rule (config.LIVE_TRADERS)
+        out = {w: n for w, n in out.items() if n in C.LIVE_TRADERS}
+    return out
+
+
+def _book_wallets(name, cfg):
     if cfg.get("wallets_from_books"):  # union of other books' traders
         out = {}
         for b in cfg["wallets_from_books"]:

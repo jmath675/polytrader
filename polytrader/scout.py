@@ -52,6 +52,8 @@ CLV_MIN_C = 2.0
 # Millionaires pool (Dec 3, user: "revamp the users in millionaires ... actively swapping out who we pick"):
 # all-time $1M+ traders, re-picked weekly on US-listed bets: 30+ real copies, return > 3%, not losing to the close.
 M_MIN_COPIES, M_MIN_RET = 30, 0.03
+# Dec 14 (user): score copies on real Polymarket US asks (us_prices.py) instead of the international 30s price.
+US_REAL_PRICES = True
 M_MIN_PNL, M_BOARD_N = float(os.environ.get("M_MIN_PNL", 250_000)), 3000
 RULE = "return"  # "return": admit by return > 30% or CLV; "clv": admit by CLV only (python -m polytrader.scout --clv)
 CLV_MIN_N = 10
@@ -76,15 +78,18 @@ _CLOCK, _CDB = threading.Lock(), None
 
 def _cache_db():
     global _CDB
-    if _CDB is None and _CPATH:
-        _CDB = sqlite3.connect(_CPATH, check_same_thread=False, timeout=60)
-        _CDB.execute("create table if not exists r (k text primary key, v blob)")
+    with _CLOCK:  # Dec 14: threads opening it at once raised sqlite SystemError
+        if _CDB is None and _CPATH:
+            _CDB = sqlite3.connect(_CPATH, check_same_thread=False, timeout=60)
+            _CDB.execute("create table if not exists r (k text primary key, v blob)")
     return _CDB
 
 
 def _final(url, params, data):
     """True if this response is settled history that will never change."""
     p = dict(params or {})
+    if url.endswith("/price-history"):  # Polymarket US minute prices
+        return float(p.get("timestamp.endTimestamp", 9e12)) < time.time() - 3600
     if url.endswith("/prices-history"):
         return float(p.get("end", p.get("endTs", 9e12))) < time.time() - 3600
     if url == "https://gateway.polymarket.us/v1/events" and "slug" in p:
@@ -229,7 +234,8 @@ def markets(conds):
                         "outcome_prices": m.get("outcomePrices"), "clob_token_ids": m.get("clobTokenIds"),
                         "fee_rate": float((m.get("feeSchedule") or {}).get("rate") or 0) if m.get("feesEnabled") else 0.0,
                         "game_start": m.get("gameStartTime"), "end_date": m.get("endDate"),
-                        "closed_time": m.get("closedTime")}
+                        "closed_time": m.get("closedTime"),
+                        "slug": m.get("slug"), "question": m.get("question"), "outcomes": m.get("outcomes")}
     return mk
 
 
@@ -378,8 +384,11 @@ def score(entries, mk, as_of, lookback=LOOKBACK_DAYS, replay=True, log=print, re
     log(f"stage 1: {len(by_w)} traders with resolved copyable entries, {len(s1)} pass")
     if not replay: return {w: {"flat_ret": sum(x["flat"] for x in xs) / len(xs), "copies": len(xs)} for w, xs in s1.items()}
     jobs = [(w, x) for w, xs in s1.items() for x in xs]
+    copy_fn = real_copy
+    if C.US_MODE and US_REAL_PRICES:  # Dec 14: score on real Polymarket US asks with the live price gate
+        from .us_prices import real_copy_us as copy_fn
     with ThreadPoolExecutor(8) as ex:
-        res = list(ex.map(lambda j: real_copy(j[1], mk[j[1]["condition_id"]]), jobs))
+        res = list(ex.map(lambda j: copy_fn(j[1], mk[j[1]["condition_id"]]), jobs))
     with ThreadPoolExecutor(8) as ex:  # warm the closing-price cache in parallel
         list(ex.map(lambda j: closing_value(j[1], mk[j[1]["condition_id"]]), jobs))
     out = {}

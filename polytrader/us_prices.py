@@ -1,0 +1,121 @@
+"""Real Polymarket US prices for scoring copy trades (Dec 14, user: "use US prices").
+
+For an international entry we find the same bet on Polymarket US (same event slug; moneyline, spread or total at the
+same line), read the US ask 30s after the trader's fill from the public minute price history, and copy only when that
+ask is at or below the trader's price (the live US price gate). Return is after the US API taker fee, no rebate.
+Ported from losing_markets/us_real/match.py + us_px.py (Dec 10 backtest)."""
+import bisect, json, re, threading
+from . import config as C
+from . import scout as S
+
+US_PH = "https://gateway.polymarket.us/v1/price-history"
+_EV, _L = {}, threading.Lock()
+norm = lambda s: re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
+
+
+def us_event(slug):
+    """[{slug, sides:[{description, long, team:[names]}]}] for a US event, or None if not listed."""
+    with _L:
+        if slug in _EV: return _EV[slug]
+    d = S.get(S.US_GW, {"slug": slug})
+    x = (d or {}).get("events") or []
+    out = None
+    if x and x[0].get("slug") == slug:
+        def side(s):
+            t = s.get("team") or {}
+            return {"description": s.get("description"), "long": s.get("long"),
+                    "team": [t.get(k) for k in ("name", "alias", "safeName", "abbreviation", "displayAbbreviation") if t.get(k)]}
+        out = [{"slug": m.get("slug"), "sides": [side(s) for s in m.get("marketSides") or []]} for m in x[0].get("markets") or []]
+    with _L:
+        _EV[slug] = out
+    return out
+
+
+def _team_hit(o, side):
+    o = norm(o)
+    names = [norm(x) for x in side["team"] + [side["description"] or ""] if x]
+    return any(n and (n == o or (len(n) > 2 and (f" {n} " in f" {o} " or f" {o} " in f" {n} "))) for n in names)
+
+
+def _period(rest):
+    m = re.search(r"(?:^|-)(1h|2h|fh|sh|1q|2q|3q|4q|p1|p2|p3|f5)(?:-|$)", rest)
+    return {"fh": "1h", "sh": "2h"}.get(m.group(1), m.group(1)) if m else ""
+
+
+def match(e, m):
+    """(us_slug, 'long'|'short') for entry e (event_slug, token_id) in gamma market m (slug, question, outcomes,
+    clob_token_ids), or (None, reason)."""
+    ev = e.get("event_slug")
+    ms = us_event(ev) if ev else None
+    if not m or not ms: return None, "no_us_event"
+    try:
+        outs, toks = json.loads(m["outcomes"]), json.loads(m["clob_token_ids"])
+        o = outs[toks.index(e["token_id"])]
+    except Exception:
+        return None, "token"
+    slug = m.get("slug") or ""
+    rest = slug[len(ev):].lstrip("-") if slug.startswith(ev) else slug
+    bym = {x["slug"]: x for x in ms}
+
+    def side_of(x, want=None):
+        if o in ("Yes", "No"): return "long" if o == "Yes" else "short"
+        for s in x["sides"]:
+            if o in ("Over", "Under"):
+                if (s["description"] or "").lower() == o.lower(): return "long" if s["long"] else "short"
+            elif _team_hit(o, s) and (want is None or (s["description"] or "").replace("+", "") == want.replace("+", "")):
+                return "long" if s["long"] else "short"
+        return None
+    for cand in ("atc-" + slug, "aec-" + slug) + (("aec-" + ev,) if rest in ("", "moneyline") else ()):
+        if cand in bym:
+            sd = side_of(bym[cand])
+            if sd: return cand, sd
+    per = _period(rest)
+    tm = re.search(r"total-(\d+)pt(\d+)$", rest)
+    if tm and "games" not in rest and "round" not in rest and "kill" not in rest:
+        L = f"{tm.group(1)}pt{tm.group(2)}"
+        for x in ms:
+            if not (x["slug"] or "").startswith("tsc-" + ev): continue
+            xr = x["slug"][len("tsc-" + ev):].lstrip("-")
+            if _period(xr) == per and re.search(r"(?:^|-)" + L + "$", xr) and not re.search(r"team|(^|-)tt-|-(home|away)-", xr):
+                sd = side_of(x)
+                if sd: return x["slug"], sd
+        return None, "total_line_not_on_us"
+    sm = re.search(r"spread-(home|away)-(\d+)pt(\d+)$", rest)
+    if sm:
+        L = float(f"{sm.group(2)}.{sm.group(3)}")
+        fav = re.search(r"Spread:\s*(.*?)\s*\(-", m.get("question") or "")
+        if not fav: return None, "spread_parse"
+        fav = fav.group(1)
+        is_fav = norm(o) == norm(fav) or norm(fav) in norm(o) or norm(o) in norm(fav)
+        want = f"{'-' if is_fav else '+'}{L:.2f}"
+        for x in ms:
+            if not (x["slug"] or "").startswith("asc-"): continue
+            xr = x["slug"][len("asc-" + ev):].lstrip("-")
+            if _period(xr) != per: continue
+            sd = side_of(x, want)
+            if sd: return x["slug"], sd
+        return None, "spread_line_not_on_us"
+    return None, "other_type"
+
+
+def us_ask(us_slug, side, t):
+    """Best ask of our side on Polymarket US at time t (minute display prices), or None."""
+    a = int(t) // 600 * 600 - 600  # 20-minute windows on a 10-minute grid, so nearby entries share a cached request
+    d = S.get(US_PH, {"symbol": us_slug, "timestamp.startTimestamp": a, "timestamp.endTimestamp": a + 1800, "fidelity": 1})
+    h = (d or {}).get("history") or []
+    if not h: return None
+    ts = [p["timestamp"] for p in h]
+    p = h[max(bisect.bisect_right(ts, t) - 1, 0)]
+    v = p.get("longPrice" if side == "long" else "shortPrice")
+    return float(v) if v is not None and 0.01 < float(v) < 0.99 else None
+
+
+def real_copy_us(e, m, delay=None):
+    """(filled, return) on real US prices: None = no US market/price, False = gate skipped, True = copied.
+    Needs e['payout']."""
+    us_slug, side = match(e, m)
+    if not us_slug: return None, None
+    ask = us_ask(us_slug, side, int(e["timestamp"]) + (delay or S.COPY_DELAY_S))
+    if ask is None: return None, None
+    if ask > e["price"] + 1e-9: return False, None
+    return True, e["payout"] / (ask + C.US_TAKER_FEE * ask * (1 - ask)) - 1

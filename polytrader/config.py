@@ -210,6 +210,7 @@ LIVE_BOOKS = {
 # their resting order (takentrades research; real-US-price rerun: all fills -2.5%, taken trades only +4.2%).
 for _b in LIVE_BOOKS:
     BOOKS[_b]["taker_only"] = True
+    BOOKS[_b]["live_only"] = True
 # Dec 14 (user): HomeRunHazard out of the live set (75-day real-US backtest -0.5% on 1,429 copies, live since Dec 10
 # -11.4% on 33). hrh_usgate keeps running as research under the same rules.
 BOOKS["hrh_usgate"]["taker_only"] = True
@@ -226,7 +227,29 @@ SPOTLIGHT = {"book": "conviction", "vs": "takentrades", "since_utc": "2026-12-14
              "title": "Conviction sizing", "rules": "Taken trades of the kept traders; stake $5-20 by the trader's bet size vs their usual",
              "backtest": {"roi": 0.069, "lo": 0.015, "hi": 0.127, "ci": "90%", "bets": 1949, "pnl": 1876, "flat_roi": 0.044, "flat_pnl": 861,
                           "span": "Sep 26 to Dec 9 (75 days)", "how": "real Polymarket US prices, $10 base stake"}}
-LIVE_TRADERS = {"VeryLucky888", "primm", "SimpleTony", "lukibazdonauki754"}
+# Dec 14 (user: "automatically take trader performance into account"): the live set is no longer a fixed list.
+# A trader is live while their latest weekly scout score (last 60 days of taken trades, copied on real Polymarket US
+# asks with the live price gate, after the API fee) has AUTO_LIVE["min_copies"]+ copies and return above AUTO_LIVE["min_ret"].
+# The live books copy only these traders (live_only). Rule test: research/us_wf (RESEARCH_LOG Dec 14).
+AUTO_LIVE = {"min_copies": 30, "min_ret": 0.04, "sources": ("scout_millionaires.json", "scout_clv.json", "scout.json")}
+
+
+def _auto_live():
+    import json
+    out = {}
+    for f in AUTO_LIVE["sources"]:
+        try:
+            pool = json.load(open(os.path.join(STATE, f))).get("pool", {})
+        except (OSError, ValueError):
+            continue
+        for w, v in pool.items():
+            if v.get("copies", 0) >= AUTO_LIVE["min_copies"] and (v.get("ret") or 0) > AUTO_LIVE["min_ret"]:
+                out[v["name"]] = max(out.get(v["name"], 0), v["ret"])
+    return out
+
+
+LIVE_SCORES = _auto_live()
+LIVE_TRADERS = set(LIVE_SCORES)
 # Dec 10 (user chose "3-pt gap, 25% loss cap"): never hold both sides of a game across the live books.
 # On a conflict, follow the kept trader with the better copy ROI in that sport and market type (polytrader/conflict.py).
 CONFLICT_RULE = {
