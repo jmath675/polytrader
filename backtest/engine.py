@@ -1,0 +1,105 @@
+"""Shared backtest engine: weekly walk-forward of copy-trading ideas on real Polymarket US prices.
+
+Data (us_copies.csv.gz): taken, pre-game, one-sided, 15-85c entries of the 1,068-wallet US pool (Sep 1-Dec 4, 2026),
+each matched to its Polymarket US market with the US ask 30s and 60s after the trader's fill (research/us_wf).
+A copy happens only if the US ask is at or below the trader's price (live gate) and pays the US API taker fee.
+"""
+import os
+import numpy as np
+import pandas as pd
+
+FEE = 0.0695            # US API taker fee rate, no rebate (Dec 14 standard)
+DATA = os.path.join(os.path.dirname(__file__), "us_copies.csv.gz")
+WEEKS = pd.date_range("2026-10-05", "2026-11-23", freq="7D", tz="UTC")  # 8 weekly re-picks; data ends Dec 4
+DAY = 86400
+
+
+def copy_roi(ask, payout):
+    """Return per $ of a copy bought at the US ask plus the taker fee."""
+    return payout / (ask + FEE * ask * (1 - ask)) - 1
+
+
+def load(delay=30, path=DATA):
+    e = pd.read_csv(path)
+    e["ask"] = e[f"us_ask{delay}"]
+    e = e[e.ask.notna() & (e.ask <= e.price + 1e-9)].copy()        # live price gate
+    e["roi"] = copy_roi(e.ask, e.payout)
+    e["settled"] = e.ts + e.hours_before.clip(lower=0) * 3600 + 4 * 3600   # result known ~4h after kickoff
+    e["sport"], e["mt"] = e.title.str.split().str[0], e.title.str.split().str[1]
+    return e.reset_index(drop=True)
+
+
+def trailing_stats(p):
+    s = p.groupby("trader").agg(n=("roi", "size"), ret=("roi", "mean"), clv=("clv_c", "mean"),
+                                fee_c=("ask", lambda a: (FEE * a * (1 - a)).mean() * 100))
+    s["shrunk"] = s.ret * s.n / (s.n + 100)   # return shrunk toward 0 by 100 phantom breakeven bets
+    return s
+
+
+def walk_forward(e, select, bet=None, look=60, weeks=WEEKS):
+    """Each Monday t0: select(trailing stats of copies settled before t0 within `look` days) -> traders.
+    Copy their bets placed in [t0, t0+7d), keeping only rows where bet(rows, e) is True."""
+    parts = []
+    for w in weeks:
+        t0 = int(w.timestamp())
+        past = e[(e.settled < t0) & (e.ts >= t0 - look * DAY)]
+        picks = list(select(trailing_stats(past)))
+        b = e[(e.ts >= t0) & (e.ts < t0 + 7 * DAY) & e.trader.isin(picks)]
+        if bet is not None and len(b):
+            b = b[bet(b, e)]
+        parts.append(b.assign(week=w.date(), npick=len(picks)))
+    return parts
+
+
+def summarize(parts, seed=1):
+    b = pd.concat(parts)
+    wk = b.groupby("week").roi.agg(["sum", "size"]).reindex([p.week.iloc[0] for p in parts if len(p)])
+    out = dict(traders_wk=round(np.mean([p.npick.iloc[0] if len(p) else 0 for p in parts]), 1), bets=len(b),
+               roi=None, lo90=None, hi90=None, pnl10=round(b.roi.sum() * 10), green=f"{(wk['sum'] > 0).sum()}/{len(parts)}")
+    if len(b):
+        rng = np.random.default_rng(seed)
+        boot = [wk.iloc[i]["sum"].sum() / wk.iloc[i]["size"].sum() for i in rng.integers(0, len(wk), (1000, len(wk)))]
+        out.update(roi=round(b.roi.mean() * 100, 2), lo90=round(np.percentile(boot, 5) * 100, 1),
+                   hi90=round(np.percentile(boot, 95) * 100, 1))
+    return out
+
+
+# ---- reusable pieces for ideas -------------------------------------------------------------------------------
+def bar(n=0, ret=-9, clv=None, net_clv=None, top=None, rank="ret"):
+    """Selection: n+ trailing copies, return > ret, optional CLV / net-CLV floors, then the `top` best by `rank`."""
+    def sel(s):
+        k = s[(s.n >= n) & (s.ret > ret)]
+        if clv is not None:
+            k = k[k.clv > clv]
+        if net_clv is not None:   # CLV minus fee minus ~1.3c for the 30s delay (research/min_edge)
+            k = k[k.clv - k.fee_c - 1.3 > net_clv]
+        if top:
+            k = k.sort_values(rank, ascending=False).head(top)
+        return k.index
+    return sel
+
+
+def min_minutes_before(m):
+    return lambda b, e: b.hours_before >= m / 60
+
+
+def price_band(lo, hi):
+    return lambda b, e: b.price.between(lo, hi)
+
+
+def both(*fs):
+    return lambda b, e: np.logical_and.reduce([f(b, e) for f in fs])
+
+
+def last_k_pause(k=50, below=0.0):
+    """Skip a bet while the trader's last k copies settled before it average below `below` (live-pause candidate)."""
+    def f(b, e):
+        keep = np.ones(len(b), bool)
+        for t, g in b.groupby("trader"):
+            h = e[e.trader == t].sort_values("settled")
+            cs = np.concatenate([[0], h.roi.cumsum().values])
+            j = np.searchsorted(h.settled.values, g.ts.values, side="left")   # copies settled before the bet
+            last = np.where(j >= k, (cs[j] - cs[np.maximum(j - k, 0)]) / k, np.inf)
+            keep[b.index.get_indexer(g.index)] = last >= below
+        return keep
+    return f
