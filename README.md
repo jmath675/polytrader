@@ -41,6 +41,13 @@ Why the limit-order books: a rolling 16-week backtest found that picked traders 
 
 All books copy only bets whose market is also listed on Polymarket US and pay the US API taker fee (0.0695 × price × (1 − price), every market). See `US_MODE` in `polytrader/config.py`.
 
+## Backtest suite (`backtest/`)
+Every strategy idea we've tested is registered in `backtest/ideas.py` (id, date, status, source, first result).
+`python -m backtest` re-runs the replayable ones on the same data and costs and writes `backtest/RESULTS.md`
+(~30s): weekly walk-forward Oct 5-Nov 29, 1,068-wallet US pool (`backtest/us_copies.csv.gz`), real Polymarket US
+asks 30s after the trader with the live price gate, US API taker fee. To test a new idea, add one `idea(...)` line
+and re-run. `python3 tools/test_backtest.py` checks the engine (fee, gate, no look-ahead).
+
 ## Files
 - `state/portfolio.json`: cash, open positions and realized P&L per book.
 - `state/fills/YYYY-MM-DD.csv`: every paper BUY / SELL / SETTLE / SKIP, with prices, fees and the US match, one file per UTC day (older rows in `state/fills_archive/`). Read them all with `polytrader.fills.rows()`.

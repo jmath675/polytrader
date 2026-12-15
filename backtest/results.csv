@@ -1,0 +1,58 @@
+id,date,what,status,source,prior,traders_wk,bets,roi,lo90,hi90,pnl10,green
+live_50_10,2026-12-14,"LIVE: 50+ copies in 60d, return > 10%",live,"PR 18, research/us_wf","+1.5% [-1.8, +4.7], 5/8 green (no 15-min skip)",21.2,1806.0,1.72,-2.0,5.3,311.0,4/8
+everyone,2026-12-14,Copy every trader in the US pool,baseline,research/us_wf,-1.0%,900.2,22721.0,-0.9,-2.7,0.9,-2034.0,4/8
+bar_30_4,2026-12-14,"30+ copies, return > 4% (auto-keep card)",rejected,"research/auto_keep, us_wf",-1.9%,87.4,5301.0,-1.89,-4.0,0.4,-1002.0,2/8
+bar_50_4,2026-12-14,"50+ copies, return > 4%",rejected,research/us_wf,-0.6%,41.4,3514.0,-0.83,-3.6,2.0,-291.0,3/8
+bar_50_0,2026-12-14,"50+ copies, return > 0%",rejected,research/us_wf,-1.4%,58.9,5179.0,-1.98,-4.3,0.2,-1026.0,3/8
+bar_30_10,2026-12-14,"30+ copies, return > 10%",rejected,research/us_wf,0.0%,50.5,2896.0,0.08,-3.9,4.8,22.0,4/8
+bar_50_20,2026-12-15,"50+ copies, return > 20% (stricter live bar)",research,this suite,,8.0,641.0,0.36,-6.7,5.9,23.0,5/8
+ret_30,2026-12-02,Old scout: return > 30% (10+ copies),retired,RESEARCH_LOG item 13,+16.6% intl; -4.6% in wide US pool,36.9,1028.0,-0.72,-7.0,5.7,-74.0,4/8
+clv_2c,2026-12-03,CLV scout: avg CLV > 2c on 10+ copies,live (clv_usgate pool),RESEARCH_LOG item 16,+9.0% intl walk-forward; -2.3% on US prices,11.4,318.0,-4.16,-8.8,0.6,-132.0,2/8
+bar_30_4_clv0,2026-12-14,"30+ copies, > 4%, CLV >= 0",rejected,research/us_wf,+0.8%,29.1,2112.0,0.08,-4.3,4.5,17.0,4/8
+millionaires_like,2026-12-04,"Millionaires scout minus the $250k all-time filter: 30+, > 3%, CLV >= 0",live (millionaires_usgate pool),RESEARCH_LOG item 17,not walk-forward tested,31.1,2253.0,0.24,-4.2,4.8,55.0,5/8
+net_clv_1c,2026-12-14,Net CLV (CLV - fee - delay) > 1c and return > 0 (10+ copies),not built,research/min_edge,"+5.1% [-1.0, +11.9] intl",2.1,85.0,-0.46,-14.5,14.9,-4.0,4/8
+live_look30,2026-12-14,Live bar on a 30-day lookback,research,research/us_wf,30/4 on 30d: -0.3%,14.4,1746.0,1.32,-3.6,7.1,231.0,5/8
+live_look90,2026-12-14,Live bar on a 90-day lookback,research,research/us_wf,30/4 on 90d: -1.6%,24.5,1914.0,0.96,-5.1,6.1,184.0,4/8
+live_no_skip15,2026-12-14,"Live traders, without the 15-min pre-game skip",rejected,research/us_wf bet_filters,last 15 min -4.6% vs -1.1%,21.2,2046.0,1.47,-2.3,4.5,300.0,5/8
+live_skip60,2026-12-15,"Live traders, skip the last 60 min before the game",research,this suite,,21.2,1423.0,4.88,1.0,9.0,695.0,6/8
+live_50_65c,2026-12-08,"Live traders, only 50-65c entries",research book,config.py 50-65c books,"50-65c -0.5% vs <50c -8%, 65c+ -12% (intl)",21.2,1136.0,1.04,-3.5,4.9,118.0,5/8
+live_pause50_0,2026-12-04,Live + pause a trader while last 50 copies < 0%,shadow-logged,PAUSE_RULES.md,"+6.83% vs +4.95% never-pause (180d, look-ahead pool)",21.2,1454.0,3.25,-0.5,7.2,473.0,6/8
+live_pause50_m5,2026-12-04,Live + pause while last 50 copies < -5%,shadow-logged,PAUSE_RULES.md,+6.36%,21.2,1603.0,2.88,-1.1,6.8,462.0,5/8
+live_delay60,2026-12-14,"Live, copying 60s after the trader instead of 30s",check,research/us_wf delay.py,no difference at 1s vs 30-120s,21.5,1840.0,2.78,-0.5,6.0,511.0,5/8
+taker_only,2026-12-10,Copy only trades the trader took (not resting-order fills),live,RESEARCH_LOG Dec 10,"taken +4.2% vs all fills -2.5% (75d, real US prices); built into this dataset",,,,,,,
+conflict_rule,2026-12-10,Never hold both sides; follow the better trader in that sport/market,live,STRATEGY_SUMMARY 4,fired once live; no measurable effect yet,,,,,,,
+us_gate_tolerance,2026-12-04,Buy when US ask <= trader price + 1c/2c,rejected,audits/rule_audit,extra bets lost -12% to -15%,,,,,,,
+limit_orders,2026-12-03,"Limit order at the trader's price (maker, no fee)",research books,RESEARCH_LOG item 14,rarely fill (2 of 21 for HRH); fills judged on intl tape,,,,,,,
+conviction_sizing,2026-12-14,Stake 0.5-2x by trader's bet size vs usual,research book (PR 16),STRATEGY_SUMMARY 8,+6.9% vs flat +4.4%,,,,,,,
+kelly_sizing,2026-12-14,Kelly stake from trailing record,rejected,research/best_practices,"-1 to -2%, drawdown 60%+",,,,,,,
+drawdown_stop,2026-12-14,Stop after a drawdown,rejected,research/best_practices,costs profit,,,,,,,
+per_game_cap,2026-12-14,Cap bets per game,rejected,research/best_practices,later bets in a game are no worse,,,,,,,
+due_hot_hand,2026-12-04,Bet 1.5-2x after losing (or winning) weeks,rejected,PAUSE_RULES.md,no due or hot-hand effect,,,,,,,
+clv_bench,2026-12-04,Bench trader while last 15 CLV < 0,rejected,PAUSE_RULES.md,+3.54% vs +4.95%,,,,,,,
+losing_market_cut,2026-12-10,Cut trader x market after 50+ bets at < -10%,not built,RESEARCH_LOG Dec 10,+0.2 pts per bet,,,,,,,
+slice_filter,2026-12-04,Skip trader x sport slices with CLV <= 0,live (scout books),RESEARCH_LOG item 18,+2.2% vs -0.6% intl; on US prices no better than whole traders,,,,,,,
+consensus_sizing,2026-12-03,Size up when several traders agree,rejected,RESEARCH_LOG item 14,no gain,,,,,,,
+hrh_hot_week,2026-11-30,Pause HomeRunHazard after his best weeks,research (hrh_usgate),RESEARCH_LOG item 7,next fills -5.3% after top-20% weeks,,,,,,,
+fast_copy,2026-12-04,Websocket copy in ~1s instead of 30s,live,RESEARCH_LOG item 18,+0.5 to +1.2 pts intl; no difference on US prices,,,,,,,
+live_top_all,2026-12-15,"Live bar, follow everyone who passes",follow-count,this suite,,21.2,1806.0,1.72,-2.0,5.3,311.0,4/8
+live_top3_ret,2026-12-15,"Live bar, top 3 by 60d return",follow-count,this suite,,3.0,201.0,-11.99,-26.0,5.6,-241.0,3/8
+live_top5_ret,2026-12-15,"Live bar, top 5 by 60d return",follow-count,this suite,,5.0,427.0,0.54,-7.6,9.9,23.0,5/8
+live_top8_ret,2026-12-15,"Live bar, top 8 by 60d return",follow-count,this suite,,8.0,741.0,1.18,-4.0,5.9,88.0,5/8
+live_top10_ret,2026-12-15,"Live bar, top 10 by 60d return",follow-count,this suite,,9.9,940.0,4.66,-0.4,8.8,438.0,7/8
+live_top12_ret,2026-12-15,"Live bar, top 12 by 60d return",follow-count,this suite,,11.6,1022.0,4.21,-0.5,8.3,431.0,7/8
+live_top15_ret,2026-12-15,"Live bar, top 15 by 60d return",follow-count,this suite,,13.9,1207.0,3.33,-1.3,7.1,402.0,6/8
+live_top20_ret,2026-12-15,"Live bar, top 20 by 60d return",follow-count,this suite,,17.4,1566.0,2.45,-2.8,6.8,384.0,4/8
+live_top3_shrunk,2026-12-15,"Live bar, top 3 by shrunk 60d return",follow-count,this suite,,3.0,274.0,-2.76,-13.1,4.7,-76.0,3/8
+live_top5_shrunk,2026-12-15,"Live bar, top 5 by shrunk 60d return",follow-count,this suite,,5.0,466.0,-5.8,-12.5,1.8,-270.0,3/8
+live_top8_shrunk,2026-12-15,"Live bar, top 8 by shrunk 60d return",follow-count,this suite,,8.0,845.0,2.74,-2.5,7.1,232.0,6/8
+live_top10_shrunk,2026-12-15,"Live bar, top 10 by shrunk 60d return",follow-count,this suite,,9.9,1103.0,2.8,-2.3,6.8,309.0,6/8
+live_top12_shrunk,2026-12-15,"Live bar, top 12 by shrunk 60d return",follow-count,this suite,,11.6,1287.0,3.14,-1.4,6.6,404.0,6/8
+live_top15_shrunk,2026-12-15,"Live bar, top 15 by shrunk 60d return",follow-count,this suite,,13.9,1474.0,2.91,-0.9,6.1,429.0,6/8
+live_top20_shrunk,2026-12-15,"Live bar, top 20 by shrunk 60d return",follow-count,this suite,,17.4,1639.0,2.37,-1.3,5.7,389.0,5/8
+live_top3_n,2026-12-15,"Live bar, top 3 by most copies",follow-count,this suite,,3.0,566.0,5.68,0.8,10.8,322.0,5/8
+live_top5_n,2026-12-15,"Live bar, top 5 by most copies",follow-count,this suite,,5.0,843.0,4.8,-0.1,9.6,404.0,6/8
+live_top8_n,2026-12-15,"Live bar, top 8 by most copies",follow-count,this suite,,8.0,1034.0,0.09,-6.0,5.7,9.0,5/8
+live_top10_n,2026-12-15,"Live bar, top 10 by most copies",follow-count,this suite,,9.9,1215.0,0.69,-4.1,5.3,83.0,4/8
+live_top12_n,2026-12-15,"Live bar, top 12 by most copies",follow-count,this suite,,11.6,1308.0,1.46,-3.0,5.8,191.0,4/8
+live_top15_n,2026-12-15,"Live bar, top 15 by most copies",follow-count,this suite,,13.9,1471.0,1.99,-1.9,5.3,293.0,5/8
+live_top20_n,2026-12-15,"Live bar, top 20 by most copies",follow-count,this suite,,17.4,1681.0,0.71,-2.9,4.4,119.0,4/8

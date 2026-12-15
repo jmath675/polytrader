@@ -238,7 +238,9 @@ SPOTLIGHT = {"book": "conviction", "vs": "takentrades", "since_utc": "2026-12-14
 # The live books copy only these traders (live_only). Rule test (research/us_wf, 1,163-wallet US pool, real US asks,
 # weekly walk-forward Oct 5-Nov 30): everyone -1.0%; 30+/4% -1.9%; 50+/10% +1.5% [90%: -1.8, +4.7], 5/8 green weeks.
 # Past US copy return predicts only weakly, so the bar is set high.
-AUTO_LIVE = {"min_copies": 50, "min_ret": 0.10, "sources": ("scout_millionaires.json", "scout_clv.json", "scout.json", "scout_us.json")}
+# Dec 15 (user approved "set the cap at 12"): follow only the top 12 passing traders by that return. Backtest suite
+# (backtest/, PR 19): all who pass (~21/wk) +1.7% per bet, top 3 -12%, top 5 +0.5%, top 10-12 +4.2 to +4.7%, 7/8 green.
+AUTO_LIVE = {"min_copies": 50, "min_ret": 0.10, "top": 12, "sources": ("scout_millionaires.json", "scout_clv.json", "scout.json", "scout_us.json")}
 
 
 def _auto_live():
@@ -252,7 +254,7 @@ def _auto_live():
         for w, v in pool.items():
             if v.get("copies", 0) >= AUTO_LIVE["min_copies"] and (v.get("ret") or 0) > AUTO_LIVE["min_ret"]:
                 out[v["name"]] = max(out.get(v["name"], 0), v["ret"])
-    return out
+    return dict(sorted(out.items(), key=lambda kv: -kv[1])[:AUTO_LIVE["top"]])
 
 
 LIVE_SCORES = _auto_live()
