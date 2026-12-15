@@ -1,0 +1,15 @@
+rule,disc_n,disc_win,disc_ci,hold_n,hold_win,hold_ci,pm_T3d_n,pm_T3d_win,promising
+R1 top20/bottom20 prior3 ATS (min30) bet top vs bottom,62,0.5,0.124,32,0.531,0.173,11,,False
+R1 top20/bottom20 prior3 ATS (min30) bet top vs bottom [FADE],62,0.5,0.124,32,0.469,0.173,11,,False
+"R2 coach ATS in current role (dog/fav) prior3, bet higher",528,0.523,0.043,457,0.453,0.046,148,0.419,False
+"R2 coach ATS in current role (dog/fav) prior3, bet higher [FADE]",528,0.477,0.043,457,0.547,0.046,148,0.581,False
+R3 bye team post-bye ATS (>=.55 bet / <=.45 fade),25,0.44,0.195,62,0.613,0.121,27,,False
+R3 bye team post-bye ATS (>=.55 bet / <=.45 fade) [FADE],25,0.56,0.195,62,0.387,0.121,27,,False
+R4 first-year HC wk1-8 bet rookie side,31,0.548,0.175,26,0.577,0.19,9,,False
+R4 first-year HC wk1-8 bet rookie side [FADE],31,0.452,0.175,26,0.423,0.19,9,,False
+R5 H2H prior meetings (>=3) bet coach covering more,353,0.499,0.052,316,0.481,0.055,96,0.49,False
+R5 H2H prior meetings (>=3) bet coach covering more [FADE],353,0.501,0.052,316,0.519,0.055,96,0.51,False
+R6a bet coach off loss by 14+ (<=14d),498,0.514,0.044,413,0.499,0.048,128,0.547,False
+R6a bet coach off loss by 14+ (<=14d) [FADE],498,0.486,0.044,413,0.501,0.048,128,0.453,False
+R6b bet coach off win by 14+ (<=14d),507,0.495,0.044,422,0.474,0.048,120,0.5,False
+R6b bet coach off win by 14+ (<=14d) [FADE],507,0.505,0.044,422,0.526,0.048,120,0.5,False

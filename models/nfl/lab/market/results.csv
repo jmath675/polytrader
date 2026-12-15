@@ -1,0 +1,99 @@
+rule,disc_n,disc_win,disc_ci,hold_n,hold_win,hold_ci,pm_T3d_n,pm_T3d_win,promising,theory
+close=1: fav,148,0.486,0.081,75,0.453,0.113,0.0,,False,1key
+close=1: dog,148,0.514,0.081,75,0.547,0.113,0.0,,False,1key
+close=1.5: fav,43,0.465,0.149,88,0.534,0.104,49.0,0.449,False,1key
+close=1.5: dog,43,0.535,0.149,88,0.466,0.104,49.0,0.551,False,1key
+close=2.5: fav,161,0.466,0.077,191,0.487,0.071,56.0,0.554,False,1key
+close=2.5: dog,161,0.534,0.077,191,0.513,0.071,56.0,0.446,False,1key
+close=3: fav,247,0.47,0.062,215,0.502,0.067,65.0,0.538,False,1key
+close=3: dog,247,0.53,0.062,215,0.498,0.067,65.0,0.462,False,1key
+close=3.5: fav,183,0.486,0.072,174,0.534,0.074,58.0,0.448,False,1key
+close=3.5: dog,183,0.514,0.072,174,0.466,0.074,58.0,0.552,False,1key
+close=6: fav,90,0.411,0.102,69,0.551,0.117,18.0,,False,1key
+close=6: dog,90,0.589,0.102,69,0.449,0.117,18.0,,False,1key
+close=6.5: fav,79,0.519,0.11,87,0.54,0.105,26.0,,False,1key
+close=6.5: dog,79,0.481,0.11,87,0.46,0.105,26.0,,False,1key
+close=7: fav,118,0.517,0.09,75,0.427,0.112,27.0,,False,1key
+close=7: dog,118,0.483,0.09,75,0.573,0.112,27.0,,False,1key
+close=7.5: fav,103,0.524,0.096,80,0.388,0.107,21.0,,False,1key
+close=7.5: dog,103,0.476,0.096,80,0.613,0.107,21.0,,False,1key
+close=10: fav,50,0.3,0.127,35,0.486,0.166,9.0,,False,1key
+close=10: dog,50,0.7,0.127,35,0.514,0.166,9.0,,False,1key
+|close| 0-2.5: dog,403,0.524,0.049,386,0.505,0.05,105.0,0.495,False,1key
+|close| 3-3.5: dog,430,0.523,0.047,389,0.483,0.05,123.0,0.504,False,1key
+|close| 6-7.5: dog,390,0.505,0.05,311,0.524,0.056,92.0,0.424,False,1key
+|close| 9.5-10.5: dog,115,0.591,0.09,99,0.495,0.098,23.0,,False,1key
+move>=1 follow,456,0.491,,503,0.503,,,,False,2move
+move>=1 fade,456,0.509,,503,0.497,,,,False,2move
+move>=2 follow,249,0.494,,279,0.502,,,,False,2move
+move>=2 fade,249,0.506,,279,0.498,,,,False,2move
+move>=3 follow,116,0.466,,173,0.52,,,,False,2move
+move>=3 fade,116,0.534,,173,0.48,,,,False,2move
+move through 3 (to fav side) follow,77,0.364,,121,0.504,,,,False,2move
+move through 3 fade,77,0.636,,121,0.496,,,,False,2move
+move off 3 follow,47,0.489,,73,0.425,,,,False,2move
+move off 3 fade,47,0.511,,73,0.575,,,,False,2move
+move through 7 (to fav side) follow,67,0.522,,68,0.368,,,,False,2move
+move through 7 fade,67,0.478,,68,0.632,,,,False,2move
+move off 7 follow,17,0.765,,34,0.353,,,,False,2move
+move off 7 fade,17,0.235,,34,0.647,,,,False,2move
+PM T-7d->T-1d move>=0.5 with vs last,100,0.5,,153,0.51,,,,False,"3pm(disc=2025,hold=2026)"
+PM T-7d->T-1d move>=0.5 with vs close,121,0.471,,149,0.503,,,,False,"3pm(disc=2025,hold=2026)"
+PM T-7d->T-1d move>=0.5 against vs last,100,0.5,,153,0.49,,,,False,"3pm(disc=2025,hold=2026)"
+PM T-7d->T-1d move>=0.5 against vs close,121,0.529,,149,0.497,,,,False,"3pm(disc=2025,hold=2026)"
+PM T-7d->T-1d move>=1 with vs last,67,0.507,,117,0.479,,,,False,"3pm(disc=2025,hold=2026)"
+PM T-7d->T-1d move>=1 with vs close,81,0.494,,113,0.46,,,,False,"3pm(disc=2025,hold=2026)"
+PM T-7d->T-1d move>=1 against vs last,67,0.493,,117,0.521,,,,False,"3pm(disc=2025,hold=2026)"
+PM T-7d->T-1d move>=1 against vs close,81,0.506,,113,0.54,,,,False,"3pm(disc=2025,hold=2026)"
+PM T-7d->T-1d move>=1.5 with vs last,48,0.521,,88,0.5,,,,False,"3pm(disc=2025,hold=2026)"
+PM T-7d->T-1d move>=1.5 with vs close,62,0.5,,83,0.494,,,,False,"3pm(disc=2025,hold=2026)"
+PM T-7d->T-1d move>=1.5 against vs last,48,0.479,,88,0.5,,,,False,"3pm(disc=2025,hold=2026)"
+PM T-7d->T-1d move>=1.5 against vs close,62,0.5,,83,0.506,,,,False,"3pm(disc=2025,hold=2026)"
+wind>=15 under,153,0.523,0.079,93,0.613,0.099,,,False,4wx
+wind>=15 over,153,0.477,0.079,93,0.387,0.099,,,False,4wx
+wind>=20 under,32,0.531,0.173,21,0.524,0.214,,,False,4wx
+wind>=20 over,32,0.469,0.173,21,0.476,0.214,,,False,4wx
+temp<25 under,35,0.543,0.165,28,0.679,0.173,,,False,4wx
+temp<25 over,35,0.457,0.165,28,0.321,0.173,,,False,4wx
+temp<32 under,68,0.544,0.118,64,0.469,0.122,,,False,4wx
+temp<32 over,68,0.456,0.118,64,0.531,0.122,,,False,4wx
+wind>=15|temp<25 under,183,0.519,0.072,115,0.617,0.089,,,False,4wx
+wind>=15|temp<25 over,183,0.481,0.072,115,0.383,0.089,,,False,4wx
+rest diff>=3 home,193,0.466,0.07,178,0.5,0.073,56.0,0.518,False,5rest
+rest diff<=-3 away,222,0.523,0.066,174,0.54,0.074,59.0,0.525,False,5rest
+rest diff>=3 fade home,193,0.534,0.07,178,0.5,0.073,56.0,0.482,False,5rest
+rest diff<=-3 fade away,222,0.477,0.066,174,0.46,0.074,59.0,0.475,False,5rest
+Thu home,116,0.517,0.091,106,0.491,0.095,30.0,0.533,False,5rest
+Thu away,116,0.483,0.091,106,0.509,0.095,30.0,0.467,False,5rest
+Thu fav,116,0.552,0.091,106,0.462,0.095,30.0,0.433,False,5rest
+Thu dog,116,0.448,0.091,106,0.538,0.095,30.0,0.567,False,5rest
+Thu under,118,0.483,0.09,112,0.509,0.093,,,False,5rest
+Thu over,118,0.517,0.09,112,0.491,0.093,,,False,5rest
+home off MNF,126,0.484,0.087,108,0.546,0.094,34.0,0.5,False,5rest
+away off MNF,87,0.414,0.103,92,0.489,0.102,23.0,,False,5rest
+fade home off MNF,126,0.516,0.087,108,0.454,0.094,34.0,0.5,False,5rest
+fade away off MNF,87,0.586,0.103,92,0.511,0.102,23.0,,False,5rest
+ML-spread diff>0: side ML favors,1822,0.485,0.023,1591,0.502,0.025,456.0,0.515,False,6ml
+ML-spread diff>0: fade,1822,0.515,0.023,1591,0.498,0.025,456.0,0.485,False,6ml
+ML-spread diff>0.01: side ML favors,1481,0.476,0.025,1253,0.501,0.028,378.0,0.516,False,6ml
+ML-spread diff>0.01: fade,1481,0.524,0.025,1253,0.499,0.028,378.0,0.484,False,6ml
+ML-spread diff>0.02: side ML favors,1099,0.482,0.03,896,0.506,0.033,320.0,0.519,False,6ml
+ML-spread diff>0.02: fade,1099,0.518,0.03,896,0.494,0.033,320.0,0.481,False,6ml
+ML-spread diff>0.03: side ML favors,618,0.495,0.039,500,0.504,0.044,225.0,0.502,False,6ml
+ML-spread diff>0.03: fade,618,0.505,0.039,500,0.496,0.044,225.0,0.498,False,6ml
+model total |diff|>=1 follow,1341,0.48,0.027,1175,0.484,0.029,,,False,7mt
+model total |diff|>=1 fade,1341,0.52,0.027,1175,0.516,0.029,,,False,7mt
+model total under only diff<=-1,648,0.48,0.038,404,0.493,0.049,,,False,7mt
+model total over only diff>=1,693,0.481,0.037,771,0.48,0.035,,,False,7mt
+model total |diff|>=2 follow,875,0.488,0.033,788,0.496,0.035,,,False,7mt
+model total |diff|>=2 fade,875,0.512,0.033,788,0.504,0.035,,,False,7mt
+model total under only diff<=-2,411,0.482,0.048,238,0.529,0.063,,,False,7mt
+model total over only diff>=2,464,0.494,0.045,550,0.482,0.042,,,False,7mt
+model total |diff|>=3 follow,543,0.483,0.042,498,0.488,0.044,,,False,7mt
+model total |diff|>=3 fade,543,0.517,0.042,498,0.512,0.044,,,False,7mt
+model total under only diff<=-3,244,0.463,0.063,142,0.528,0.082,,,False,7mt
+model total over only diff>=3,299,0.498,0.057,356,0.472,0.052,,,False,7mt
+model total |diff|>=4 follow,325,0.48,0.054,308,0.471,0.056,,,False,7mt
+model total |diff|>=4 fade,325,0.52,0.054,308,0.529,0.056,,,False,7mt
+model total under only diff<=-4,157,0.452,0.078,76,0.539,0.112,,,False,7mt
+model total over only diff>=4,168,0.506,0.076,232,0.448,0.064,,,False,7mt
