@@ -2,6 +2,7 @@
 import argparse
 import os
 import pandas as pd
+from . import engine as E
 from .engine import load, walk_forward, summarize
 from .ideas import IDEAS, follow_count_ideas
 
@@ -38,8 +39,11 @@ def md(df, cols=("id", "what", "status", "traders_wk", "bets", "roi", "lo90", "h
 
 
 ran = res[res.bets.notna()] if "bets" in res else res.iloc[0:0]
+e30 = data.get(30) if data else load()
+wk = E.weeks_for(e30)
 out = ["# Backtest suite results", "",
-       "Weekly walk-forward Oct 5-Nov 29, 2026 (8 re-picks), 1,068-wallet US pool, taken pre-game trades, real Polymarket US",
+       f"Weekly walk-forward {wk[0]:%b %d, %Y}-{wk[-1] + pd.Timedelta(days=6):%b %d, %Y} ({len(wk)} re-picks), "
+       f"{e30.trader.nunique():,}-wallet US pool, taken pre-game trades, real Polymarket US",
        "asks 30s after the trader (gate: ask <= trader price), US API taker fee 0.0695·p·(1-p), $10 a bet.",
        "Every idea skips the last 15 min before the game unless it says otherwise. roi = % per bet; lo90/hi90 = 90% range",
        "(weeks resampled); pnl10 = profit at $10 a bet; prior = the result when the idea was first tested.", "",

@@ -17,10 +17,12 @@ def us_event(slug):
     """[{slug, sides:[{description, long, team:[names]}]}] for a US event, or None if not listed."""
     with _L:
         if slug in _EV: return _EV[slug]
-    d = S.get(S.US_GW, {"slug": slug})
-    x = (d or {}).get("events") or []
+    for us_slug in (slug, "aec-" + slug):  # Polymarket US events before ~spring 2026 carry an "aec-" prefix
+        d = S.get(S.US_GW, {"slug": us_slug})
+        x = (d or {}).get("events") or []
+        if x and x[0].get("slug") == us_slug: break
     out = None
-    if x and x[0].get("slug") == slug:
+    if x and x[0].get("slug") == us_slug:
         def side(s):
             t = s.get("team") or {}
             return {"description": s.get("description"), "long": s.get("long"),
