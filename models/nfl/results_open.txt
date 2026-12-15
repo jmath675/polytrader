@@ -1,0 +1,26 @@
+games with an opening line: 1785 (2014-2026)
+MAE: model 10.11  open 9.96  close 9.83
+
+team only: corr(model - open, open->close move) = 0.224
+  |model-open| >= 1: bets 1301  avg CLV +0.46 pts  ATS vs open 0.491
+  |model-open| >= 2: bets  854  avg CLV +0.58 pts  ATS vs open 0.493
+  |model-open| >= 3: bets  511  avg CLV +0.76 pts  ATS vs open 0.508
+  |model-open| >= 4: bets  301  avg CLV +0.98 pts  ATS vs open 0.510
+
+team + QB: corr(model - open, open->close move) = 0.457
+  |model-open| >= 1: bets 1309  avg CLV +0.83 pts  ATS vs open 0.523
+  |model-open| >= 2: bets  868  avg CLV +1.17 pts  ATS vs open 0.528
+  |model-open| >= 3: bets  548  avg CLV +1.53 pts  ATS vs open 0.535
+  |model-open| >= 4: bets  303  avg CLV +2.13 pts  ATS vs open 0.551
+
+Leakage check: the model uses the actual starter, which may not be known when the line opens.
+
+no QB change for either team: 1453 games
+  |model-open| >= 2: bets  684  avg CLV +1.00 pts  ATS vs open 0.528
+  |model-open| >= 3: bets  423  avg CLV +1.28 pts  ATS vs open 0.535
+  |model-open| >= 4: bets  221  avg CLV +1.83 pts  ATS vs open 0.541
+
+a QB changed: 332 games
+  |model-open| >= 2: bets  184  avg CLV +1.81 pts  ATS vs open 0.527
+  |model-open| >= 3: bets  125  avg CLV +2.38 pts  ATS vs open 0.537
+  |model-open| >= 4: bets   82  avg CLV +2.91 pts  ATS vs open 0.580
