@@ -2,6 +2,7 @@
 
 Data (us_copies.csv.gz): taken, pre-game, one-sided, 15-85c entries of the 1,068-wallet US pool (Sep 1-Dec 4, 2026),
 each matched to its Polymarket US market with the US ask 30s and 60s after the trader's fill (research/us_wf).
+python -m backtest.pull_history rebuilds it from Nov 2025 (first US events) in GitHub Actions.
 A copy happens only if the US ask is at or below the trader's price (live gate) and pays the US API taker fee.
 """
 import os
@@ -10,8 +11,15 @@ import pandas as pd
 
 FEE = 0.0695            # US API taker fee rate, no rebate (Dec 14 standard)
 DATA = os.path.join(os.path.dirname(__file__), "us_copies.csv.gz")
-WEEKS = pd.date_range("2026-10-05", "2026-11-23", freq="7D", tz="UTC")  # 8 weekly re-picks; data ends Dec 4
 DAY = 86400
+WEEKS = None   # set by load(): Mondays from 30 days after the data starts to the last full week
+
+
+def weeks_for(e, warmup_days=30):
+    a = pd.Timestamp(e.ts.min() + warmup_days * DAY, unit="s", tz="UTC").normalize()
+    a += pd.Timedelta(days=(7 - a.weekday()) % 7)
+    b = pd.Timestamp(e.ts.max() - 7 * DAY, unit="s", tz="UTC")
+    return pd.date_range(a, b, freq="7D")
 
 
 def copy_roi(ask, payout):
@@ -26,6 +34,8 @@ def load(delay=30, path=DATA):
     e["roi"] = copy_roi(e.ask, e.payout)
     e["settled"] = e.ts + e.hours_before.clip(lower=0) * 3600 + 4 * 3600   # result known ~4h after kickoff
     e["sport"], e["mt"] = e.title.str.split().str[0], e.title.str.split().str[1]
+    global WEEKS
+    WEEKS = weeks_for(e)
     return e.reset_index(drop=True)
 
 
@@ -36,11 +46,11 @@ def trailing_stats(p):
     return s
 
 
-def walk_forward(e, select, bet=None, look=60, weeks=WEEKS):
+def walk_forward(e, select, bet=None, look=60, weeks=None):
     """Each Monday t0: select(trailing stats of copies settled before t0 within `look` days) -> traders.
     Copy their bets placed in [t0, t0+7d), keeping only rows where bet(rows, e) is True."""
     parts = []
-    for w in weeks:
+    for w in (weeks if weeks is not None else weeks_for(e)):
         t0 = int(w.timestamp())
         past = e[(e.settled < t0) & (e.ts >= t0 - look * DAY)]
         picks = list(select(trailing_stats(past)))

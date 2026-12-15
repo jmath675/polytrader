@@ -1,0 +1,62 @@
+name: backtest-history
+# Rebuilds backtest/us_copies.csv.gz from Nov 2025 (first Polymarket US events) and re-runs the backtest suite.
+# Heavy (hours): each run stops cleanly before GitHub's 6h limit, saves its progress in the Actions cache and starts
+# the next run, until the data is complete. Then it commits the data and backtest/RESULTS.md.
+on:
+  workflow_dispatch:
+    inputs:
+      since:
+        description: "Start date (YYYY-MM-DD)"
+        default: "2025-11-01"
+concurrency:
+  group: backtest-history
+  cancel-in-progress: false
+permissions:
+  contents: write
+  actions: write
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      BT_WORK: bt_work
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/cache/restore@v4
+        with:
+          path: bt_work
+          key: bt-work-${{ inputs.since }}-${{ github.run_id }}
+          restore-keys: bt-work-${{ inputs.since }}-
+      - name: Pull history (resumes from the cache)
+        id: pull
+        run: |
+          set +e
+          python -m backtest.pull_history --since "${{ inputs.since }}" --hours 5.2
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          [ $code -eq 0 ] || [ $code -eq 3 ]
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: bt_work
+          key: bt-work-${{ inputs.since }}-${{ github.run_id }}
+      - name: Not finished, start the next run
+        if: steps.pull.outputs.code == '3'
+        run: |
+          curl -sf -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/backtest-history.yml/dispatches" \
+            -d '{"ref":"${{ github.ref_name }}","inputs":{"since":"${{ inputs.since }}"}}' && echo "next run requested"
+      - name: Re-run the suite and commit
+        if: steps.pull.outputs.code == '0'
+        run: |
+          python -m backtest
+          git config user.name "polytrader-bot"
+          git config user.email "polytrader-bot@users.noreply.github.com"
+          git add backtest/us_copies.csv.gz backtest/results.csv backtest/RESULTS.md
+          git diff --cached --quiet || git commit -m "backtest data since ${{ inputs.since }} $(date -u +%Y-%m-%d)"
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 10; done

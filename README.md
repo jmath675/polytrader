@@ -47,6 +47,8 @@ Every strategy idea we've tested is registered in `backtest/ideas.py` (id, date,
 (~30s): weekly walk-forward Oct 5-Nov 29, 1,068-wallet US pool (`backtest/us_copies.csv.gz`), real Polymarket US
 asks 30s after the trader with the live price gate, US API taker fee. To test a new idea, add one `idea(...)` line
 and re-run. `python3 tools/test_backtest.py` checks the engine (fee, gate, no look-ahead).
+To rebuild the data from Nov 2025 (first Polymarket US events), run the **backtest-history** workflow (Actions tab).
+It takes hours, resumes across runs by itself, and commits the new data and `RESULTS.md` when done.
 
 ## Files
 - `state/portfolio.json`: cash, open positions and realized P&L per book.
