@@ -27,8 +27,20 @@ def copy_roi(ask, payout):
     return payout / (ask + FEE * ask * (1 - ask)) - 1
 
 
+def drop_postponed(e, min_bets=5, gap_days=3):
+    """Drop bets on postponed games. Gamma moves game_start to the makeup date, so bets placed before the original date
+    look weeks early (Dec 15 check: 22 games, 571 rows, -34% as copies). Sign: within an event, a cluster of min_bets+
+    bets followed by a gap_days+ gap that ends gap_days+ before the listed start."""
+    e = e.sort_values(["event", "ts"])
+    cl = (e.groupby("event").ts.diff() > gap_days * DAY).groupby(e.event).cumsum()
+    g = e.groupby([e.event, cl])
+    gs = e.ts + e.hours_before * 3600
+    bad = (g.ts.transform("size") >= min_bets) & (gs - g.ts.transform("max") > gap_days * DAY)
+    return e[~bad].sort_index()
+
+
 def load(delay=30, path=DATA):
-    e = pd.read_csv(path)
+    e = drop_postponed(pd.read_csv(path))
     e["ask"] = e[f"us_ask{delay}"]
     e = e[e.ask.notna() & (e.ask <= e.price + 1e-9)].copy()        # live price gate
     e["roi"] = copy_roi(e.ask, e.payout)
