@@ -258,12 +258,14 @@ SPOTLIGHT = {"book": "conviction", "vs": "takentrades", "since_utc": "2026-12-14
 # Past US copy return predicts only weakly, so the bar is set high.
 # Dec 15 (user approved "set the cap at 12"): follow only the top 12 passing traders by that return. Backtest suite
 # (backtest/, PR 19): all who pass (~21/wk) +1.7% per bet, top 3 -12%, top 5 +0.5%, top 10-12 +4.2 to +4.7%, 7/8 green.
-AUTO_LIVE = {"min_copies": 50, "min_ret": 0.10, "top": 12, "sources": ("scout_millionaires.json", "scout_clv.json", "scout.json", "scout_us.json")}
+# Dec 15 (user chose "Switch to top 5 (shrunk)"): 13-month walk-forward (backtest/, 52 weekly re-picks, Dec 2025-Dec 2026):
+# top 12 by return +1.1%; top 5 by shrunk return (ret x copies / (copies + 100)) +5.2% [90%: +0.4, +9.9], 32/52 green weeks.
+AUTO_LIVE = {"min_copies": 50, "min_ret": 0.10, "top": 5, "shrink": 100, "sources": ("scout_millionaires.json", "scout_clv.json", "scout.json", "scout_us.json")}
 
 
 def _auto_live():
     import json
-    out = {}
+    out, shrunk = {}, {}
     for f in AUTO_LIVE["sources"]:
         try:
             pool = json.load(open(os.path.join(STATE, f))).get("pool", {})
@@ -272,7 +274,10 @@ def _auto_live():
         for w, v in pool.items():
             if v.get("copies", 0) >= AUTO_LIVE["min_copies"] and (v.get("ret") or 0) > AUTO_LIVE["min_ret"]:
                 out[v["name"]] = max(out.get(v["name"], 0), v["ret"])
-    return dict(sorted(out.items(), key=lambda kv: -kv[1])[:AUTO_LIVE["top"]])
+                sh = v["ret"] * v["copies"] / (v["copies"] + AUTO_LIVE["shrink"])  # few copies count for less
+                shrunk[v["name"]] = max(shrunk.get(v["name"], -9), sh)
+    top = sorted(out, key=lambda n: -shrunk[n])[:AUTO_LIVE["top"]]
+    return {n: out[n] for n in top}
 
 
 LIVE_SCORES = _auto_live()
