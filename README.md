@@ -1,7 +1,7 @@
 # polytrader
 
-A **paper-trading sandbox** that copies the trades of consistently profitable Polymarket
-traders. It uses public data only and never places a real order.
+A **paper-trading sandbox** (plus a dry-run-by-default real-money path, see [GO_LIVE.md](GO_LIVE.md)) that copies the trades of consistently profitable Polymarket
+traders. It uses public data only and places no real order unless you switch it on.
 
 ## How it works
 

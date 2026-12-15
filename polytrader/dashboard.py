@@ -158,6 +158,10 @@ def load_json(path, default):
         return default
 
 
+REAL_WHY = {"real": "Real-money orders on Polymarket US, copied from the live books.",
+            "real_dry": "Dry run of the real-money path: what we would have bought on the live US order book. No money."}
+
+
 def build():
     pf = json.load(open(os.path.join(C.STATE, "portfolio.json")))
     # per (book, day): buys, buy_usd, closes, basis, pnl, wins, fees, skips, lim_fill, lim_res
@@ -170,8 +174,9 @@ def build():
     seqs = defaultdict(lambda: defaultdict(list))   # trader -> book -> [(time, pnl, basis)] for the streak view
     cs = getattr(C, "CURRENT_STRATEGY", None) or {}
     since = cs.get("since_utc") or "9999"
+    # Dec 15 (user): the Live tab shows only real-money trades (book "real"); all paper books are Testing.
     live_b, live_t = set(getattr(C, "LIVE_BOOKS", {})), set(getattr(C, "LIVE_TRADERS", ()))
-    cur_keys = set()
+    cur_keys, real_t = set(), set()
     cur = {"buys": 0, "skips": 0, "closes": 0, "pnl": 0.0, "basis": 0.0, "wins": 0, "pp": 0.0, "bb": 0.0, "pb": 0.0}
     sp = getattr(C, "SPOTLIGHT", None)
     sp_acc = defaultdict(lambda: {"buys": 0, "buy_usd": 0.0, "closes": 0, "pnl": 0.0, "basis": 0.0, "wins": 0, "pp": 0.0, "bb": 0.0, "pb": 0.0})
@@ -185,6 +190,8 @@ def build():
             first = ts if first is None or ts < first else first
             last = ts if last is None or ts > last else last
             day, book, act = pt_day(ts), f["book"], f["action"]
+            if book == "real":
+                real_t.add(f["trader"])
             for d in (daily[(book, day)], tdaily[(book, f["trader"], day)]):
                 note = f.get("note") or ""
                 if "limit" in note:
@@ -257,8 +264,8 @@ def build():
         cfg = C.BOOKS.get(name, {})
         pos = bk.get("positions", {})
         books.append({
-            "name": name, "active": name in C.BOOKS, "live": name in getattr(C, "LIVE_BOOKS", {}),
-            "why": getattr(C, "LIVE_BOOKS", {}).get(name) or getattr(C, "OUT_REASONS", {}).get(name, "Not reviewed."), "mode": cfg.get("mode", "?"), "stake": cfg.get("stake"),
+            "name": name, "active": name in C.BOOKS, "live": name == "real",
+            "why": REAL_WHY.get(name) or getattr(C, "LIVE_BOOKS", {}).get(name) or getattr(C, "OUT_REASONS", {}).get(name, "Not reviewed."), "mode": cfg.get("mode", "?"), "stake": cfg.get("stake"),
             "source": cfg.get("source") or ("fixed wallets" if cfg.get("wallets") else "?"),
             "note": notes.get(name, ""), "start_cash": bk["start_cash"], "cash": round(bk["cash"], 2),
             "realized": round(bk["realized_pnl"], 2), "fees": round(bk["fees"], 2),
@@ -286,7 +293,7 @@ def build():
         "generated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"),
         "last_cycle_utc": pf.get("last_run_utc"), "created_utc": pf.get("created_utc"),
         "first_fill_utc": first, "last_fill_utc": last, "tz": "Pacific",
-        "open": open_bets(pf), "books": books, "live_traders": sorted(getattr(C, "LIVE_TRADERS", ())),
+        "open": open_bets(pf), "books": books, "live_traders": sorted(real_t),
         "daily": [[b, d] + [r2(v) for v in vals] for (b, d), vals in sorted(daily.items())],
         "traders": [[b, t, d] + [r2(v) for v in vals] for (b, t, d), vals in sorted(tdaily.items())],
         "clv": [[t, d, n, r2(s), w] for (t, d), (n, s, w) in sorted(clv.items())],
