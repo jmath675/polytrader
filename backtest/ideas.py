@@ -10,9 +10,9 @@ SKIP15 = min_minutes_before(15)
 LIVE = bar(50, 0.10)    # PR 18 (Dec 14): 50+ gated US copies in 60 days, > 10% return (Dec 15: live = top 5 by shrunk return)
 
 
-def idea(id, date, what, status, source, prior="", select=None, bet=SKIP15, delay=30, look=60):
+def idea(id, date, what, status, source, prior="", select=None, bet=SKIP15, delay=30, look=60, by="trader"):
     return dict(id=id, date=date, what=what, status=status, source=source, prior=prior,
-                select=select, bet=bet, delay=delay, look=look)
+                select=select, bet=bet, delay=delay, look=look, by=by)
 
 
 IDEAS = [
@@ -42,6 +42,10 @@ IDEAS = [
          "30/4 on 30d: -0.3%", LIVE, look=30),
     idea("live_look90", "2026-12-14", "Live bar on a 90-day lookback", "research", "research/us_wf",
          "30/4 on 90d: -1.6%", LIVE, look=90),
+    idea("slices_top10", "2026-12-15", "Trader x sport slices: 30+ copies in that sport, > 10%, top 10 by shrunk return",
+         "research", "this suite (hot-market test)", "", bar(30, 0.10, top=10, rank="shrunk"), by=["trader", "sport"]),
+    idea("slices_top5", "2026-12-15", "Trader x sport slices, top 5 by shrunk return", "research", "this suite", "",
+         bar(30, 0.10, top=5, rank="shrunk"), by=["trader", "sport"]),
     # --- which bets ---------------------------------------------------------------------------------------------
     idea("live_no_skip15", "2026-12-14", "Live traders, without the 15-min pre-game skip", "rejected", "research/us_wf bet_filters",
          "last 15 min -4.6% vs -1.1%", LIVE, bet=None),

@@ -23,6 +23,8 @@ Every idea skips the last 15 min before the game unless it says otherwise. roi =
 | net_clv_1c | Net CLV (CLV - fee - delay) > 1c and return > 0 (10+ copies) | not built | 0.0 | 0 |  |  |  | 0 | 0/52 | +5.1% [-1.0, +11.9] intl |
 | live_look30 | Live bar on a 30-day lookback | research | 5.3 | 4001 | 1.44 | -2.7 | 5.8 | 578 | 25/52 | 30/4 on 30d: -0.3% |
 | live_look90 | Live bar on a 90-day lookback | research | 21.4 | 6419 | -1.85 | -5.4 | 1.8 | -1186 | 24/52 | 30/4 on 90d: -1.6% |
+| slices_top10 | Trader x sport slices: 30+ copies in that sport, > 10%, top 10 by shrunk return | research | 9.3 | 2861 | 7.28 | 1.9 | 13.2 | 2084 | 35/52 |  |
+| slices_top5 | Trader x sport slices, top 5 by shrunk return | research | 4.9 | 1765 | 9.83 | 3.8 | 16.5 | 1734 | 33/52 |  |
 | live_no_skip15 | Live traders, without the 15-min pre-game skip | rejected | 13.2 | 5695 | -1.55 | -5.2 | 2.0 | -881 | 23/52 | last 15 min -4.6% vs -1.1% |
 | live_skip60 | Live traders, skip the last 60 min before the game | research | 13.2 | 4551 | -0.45 | -4.6 | 3.6 | -205 | 26/52 |  |
 | live_50_65c | Live traders, only 50-65c entries | research book | 13.2 | 1952 | -4.09 | -8.3 | -0.0 | -798 | 20/52 | 50-65c -0.5% vs <50c -8%, 65c+ -12% (intl) |

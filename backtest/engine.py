@@ -39,22 +39,24 @@ def load(delay=30, path=DATA):
     return e.reset_index(drop=True)
 
 
-def trailing_stats(p):
-    s = p.groupby("trader").agg(n=("roi", "size"), ret=("roi", "mean"), clv=("clv_c", "mean"),
+def trailing_stats(p, by="trader"):
+    s = p.groupby(by).agg(n=("roi", "size"), ret=("roi", "mean"), clv=("clv_c", "mean"),
                                 fee_c=("ask", lambda a: (FEE * a * (1 - a)).mean() * 100))
     s["shrunk"] = s.ret * s.n / (s.n + 100)   # return shrunk toward 0 by 100 phantom breakeven bets
     return s
 
 
-def walk_forward(e, select, bet=None, look=60, weeks=None):
+def walk_forward(e, select, bet=None, look=60, weeks=None, by="trader"):
     """Each Monday t0: select(trailing stats of copies settled before t0 within `look` days) -> traders.
-    Copy their bets placed in [t0, t0+7d), keeping only rows where bet(rows, e) is True."""
+    Copy their bets placed in [t0, t0+7d), keeping only rows where bet(rows, e) is True.
+    by=["trader", "sport"] picks trader x sport slices instead of whole traders."""
     parts = []
     for w in (weeks if weeks is not None else weeks_for(e)):
         t0 = int(w.timestamp())
         past = e[(e.settled < t0) & (e.ts >= t0 - look * DAY)]
-        picks = list(select(trailing_stats(past)))
-        b = e[(e.ts >= t0) & (e.ts < t0 + 7 * DAY) & e.trader.isin(picks)]
+        picks = list(select(trailing_stats(past, by)))
+        b = e[(e.ts >= t0) & (e.ts < t0 + 7 * DAY)]
+        b = b[b.trader.isin(picks)] if by == "trader" else b[b.set_index(by).index.isin(picks)]
         if bet is not None and len(b):
             b = b[bet(b, e)]
         parts.append(b.assign(week=w.date(), npick=len(picks)))
