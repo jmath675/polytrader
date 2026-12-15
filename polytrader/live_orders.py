@@ -221,8 +221,10 @@ def _book(pf):
                                                 "realized_pnl": 0.0, "fees": 0.0, "positions": {}, "pending": {}})
 
 
-def buy(pf, pid, base, us_slug, long, paper_px, log_fill):
-    """Copy one live-book BUY with real money (or a dry run). base = run.handle's fill row base."""
+def buy(pf, pid, base, us_slug, long, paper_px, log_fill, stake=None):
+    """Copy one live-book BUY with real money (or a dry run). base = run.handle's fill row base.
+    stake defaults to config.REAL["stake"]; run.handle passes the conviction-sized stake."""
+    stake = C.REAL["stake"] if stake is None else stake
     row = {"trader": base["trader"], "title": base["title"][:80], "us_slug": us_slug, "paper_px": paper_px,
            "trader_px": base["trader_price"]}
     if stopped():
@@ -238,7 +240,7 @@ def buy(pf, pid, base, us_slug, long, paper_px, log_fill):
     m, bbo = market(us_slug)
     if m.get("status") != "MARKET_STATUS_OPEN":
         return log_order({**row, "status": "SKIP", "note": f"market {m.get('status')}"})
-    b = build_buy(us_slug, long, base["trader_price"], float(m["orderPriceMinTickSize"]), float(m["minimumTradeQty"]), C.REAL["stake"])
+    b = build_buy(us_slug, long, base["trader_price"], float(m["orderPriceMinTickSize"]), float(m["minimumTradeQty"]), stake)
     if not b:
         return log_order({**row, "status": "SKIP", "note": "price out of range or zero size"})
     order, qty, pay, max_cost = b

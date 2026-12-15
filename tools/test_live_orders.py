@@ -56,9 +56,13 @@ os.environ.pop("POLYMARKET_LIVE_TRADING", None)                     # dry run: n
 pf = {"books": {}}
 L.buy(pf, "w:tok", base("g1"), "aec-g1", True, 0.55, fills.append)
 assert calls == [] and "w:tok" in pf["books"]["real_dry"]["positions"] and fills[-1]["book"] == "real_dry"
+assert pf["books"]["real_dry"]["positions"]["w:tok"]["shares"] == 17   # $10 at 0.55 + fee
 L.buy(pf, "w:tok2", base("g1"), "aec-g1", False, 0.45, fills.append)  # same game again: skipped
 assert len(pf["books"]["real_dry"]["positions"]) == 1
 assert os.path.exists(os.path.join(tmp, "ledger_dry.json")) and not os.path.exists(os.path.join(tmp, "ledger.json"))
+
+L.buy(pf, "w:tok3", base("g9"), "aec-g9", True, 0.55, fills.append, stake=20)   # conviction-sized stake
+assert pf["books"]["real_dry"]["positions"]["w:tok3"]["shares"] == 34
 
 os.environ["POLYMARKET_LIVE_TRADING"] = "1"                         # live, with the fake order endpoint
 L.buy(pf, "w:tok", base("g2"), "aec-g2", True, 0.55, fills.append)

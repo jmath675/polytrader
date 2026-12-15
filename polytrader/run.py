@@ -684,7 +684,14 @@ def handle(bk, bname, cfg, wallet, trader, tr):
             pick = _us_pick.get((tr.get("event_slug"), tr.get("slug"), tr.get("outcome")))
             if pick:
                 try:
-                    live_orders.buy(_PF, pid, {**base, "category": mi["category"]}, pick[0], pick[1], usp, log_fill)
+                    try:  # Dec 15 (user: conviction sizing for real money): $5-20 by the trader's bet vs their usual
+                        from . import conviction
+                        k = conviction.size(wallet, token, tr["timestamp"])[0]
+                    except Exception as e:
+                        k = 1.0
+                        print(f"conviction size error, flat stake: {e}")
+                    live_orders.buy(_PF, pid, {**base, "category": mi["category"]}, pick[0], pick[1], usp, log_fill,
+                                    stake=C.REAL["stake"] * k)
                 except Exception as e:
                     print(f"real order error on {base['title']}: {e}")
         for ob, opid, _ in c_close:  # switching sides: sell what we held from the other trader
