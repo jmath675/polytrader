@@ -3059,8 +3059,8 @@
    "start_cash": 10000.0
   },
   "millionaires": {
-   "cash": 6721.777272309891,
-   "fees": 1150.930161399388,
+   "cash": 6711.984615217286,
+   "fees": 1151.1654509699558,
    "pending": {},
    "positions": {
     "0x629bc4a1e53e1d475beb7ea3d388791e96dd995a:55764212211467781322980371912612507865974994976253196346176314491480419639168": {
@@ -3415,6 +3415,22 @@
      "trader_price": 0.8,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1207423856002832404968175813567463640403990508680862261425879692194080620545": {
+     "category": "Sports",
+     "condition_id": "0x02ab60afee857bb9a6a8382e9b94e9ddaf000300000000000000000000000000",
+     "cost": 9.775792205760874,
+     "event_slug": "cdr-gir-ala-2026-12-16",
+     "fee": 0.22420779423912565,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-15 06:27",
+     "outcome": "No",
+     "shares": 14.59073463546399,
+     "title": "Will Girona FC win on 2026-12-16?",
+     "token_id": "1207423856002832404968175813567463640403990508680862261425879692194080620545",
+     "trader": "VeryLucky888",
+     "trader_price": 0.6500000175,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1207514780940194608265080342658056552882127403116164829525995815736029741313": {
      "category": "Sports",
      "condition_id": "0x02ab6ddc866c8614bf58b2a7e202dfe7bd000300000000000000000000000100",
@@ -3626,13 +3642,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1278685767996035909267155121657126208052433482612169254470823295784339898369": {
      "category": "Sports",
      "condition_id": "0x02d3b5e3278b95e0de947ccecb1105402c000300000000000000000000000000",
-     "cost": 9.523446725839015,
+     "cost": 9.29693223901454,
      "event_slug": "epl-ars-mun-2026-12-20",
-     "fee": 0.4765532741609843,
+     "fee": 0.4652184892402876,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-14 09:49",
      "outcome": "No",
-     "shares": 34.01230973513934,
+     "shares": 33.20332942505193,
      "title": "Will Arsenal FC win on 2026-12-20?",
      "token_id": "1278685767996035909267155121657126208052433482612169254470823295784339898369",
      "trader": "VeryLucky888",
@@ -4648,13 +4664,51 @@
      "wallet": "0xf705fa045201391d9632b7f3cde06a5e24453ca7"
     }
    },
-   "realized_pnl": -2333.129371154506,
+   "realized_pnl": -2333.1598775188563,
    "start_cash": 10000.0
   },
   "millionaires_limit": {
-   "cash": 9909.215929817146,
+   "cash": 9889.215929817146,
    "fees": 42.86638095687413,
    "pending": {
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1207423856002832404968175813567463640403990508680862261425879692194080620545": {
+     "bid": 0.6500000175,
+     "book": "millionaires_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0x02ab60afee857bb9a6a8382e9b94e9ddaf000300000000000000000000000000",
+     "event_slug": "cdr-gir-ala-2026-12-16",
+     "market_slug": "cdr-gir-ala-2026-12-16-gir",
+     "outcome": "No",
+     "posted_ts": 1797316115,
+     "time_utc": "2026-12-15 06:27",
+     "title": "Will Girona FC win on 2026-12-16?",
+     "token_id": "1207423856002832404968175813567463640403990508680862261425879692194080620545",
+     "trade_ts": 1797316038,
+     "trader": "VeryLucky888",
+     "trader_price": 0.6500000175,
+     "tx": "0x08332b1ab14900ac8d201fe55cd3fbc7fe8409fa283ca4cc7a8ada0e610755d9",
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1348036406717076767191341220364773745760341152013393596764330352538636255745": {
+     "bid": 0.5200000384,
+     "book": "millionaires_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0x02faf6294fbb8c737f2196898eb372e4fe000300000000000000000000000200",
+     "event_slug": "cdr-mir-dep-2026-12-16",
+     "market_slug": "cdr-mir-dep-2026-12-16-dep",
+     "outcome": "No",
+     "posted_ts": 1797316115,
+     "time_utc": "2026-12-15 06:27",
+     "title": "Will RC Deportivo A Coru\u00f1a win on 2026-12-16?",
+     "token_id": "1348036406717076767191341220364773745760341152013393596764330352538636255745",
+     "trade_ts": 1797316065,
+     "trader": "VeryLucky888",
+     "trader_price": 0.5200000384,
+     "tx": "0x06437fbfec7159b848706c835db0117c49c620c5fe8f59a68223e9891ef21806",
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:17577591869547368391896610621568921850445705281657944094886770383352712588058": {
      "bid": 0.35,
      "book": "millionaires_limit",
@@ -5262,8 +5316,8 @@
    "start_cash": 10000.0
   },
   "millionaires_rules": {
-   "cash": 8368.269367517685,
-   "fees": 661.7587949981911,
+   "cash": 8358.47671042508,
+   "fees": 661.9940845687589,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1035611234148738607904148271337742199048523186128035680120392447726133968897": {
@@ -5490,6 +5544,22 @@
      "trader_price": 0.8,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1207423856002832404968175813567463640403990508680862261425879692194080620545": {
+     "category": "Sports",
+     "condition_id": "0x02ab60afee857bb9a6a8382e9b94e9ddaf000300000000000000000000000000",
+     "cost": 9.775792205760874,
+     "event_slug": "cdr-gir-ala-2026-12-16",
+     "fee": 0.22420779423912565,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-15 06:27",
+     "outcome": "No",
+     "shares": 14.59073463546399,
+     "title": "Will Girona FC win on 2026-12-16?",
+     "token_id": "1207423856002832404968175813567463640403990508680862261425879692194080620545",
+     "trader": "VeryLucky888",
+     "trader_price": 0.6500000175,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1207514780940194608265080342658056552882127403116164829525995815736029741313": {
      "category": "Sports",
      "condition_id": "0x02ab6ddc866c8614bf58b2a7e202dfe7bd000300000000000000000000000100",
@@ -5605,13 +5675,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1278685767996035909267155121657126208052433482612169254470823295784339898369": {
      "category": "Sports",
      "condition_id": "0x02d3b5e3278b95e0de947ccecb1105402c000300000000000000000000000000",
-     "cost": 9.523446725839015,
+     "cost": 9.29693223901454,
      "event_slug": "epl-ars-mun-2026-12-20",
-     "fee": 0.4765532741609843,
+     "fee": 0.4652184892402876,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-14 09:49",
      "outcome": "No",
-     "shares": 34.01230973513934,
+     "shares": 33.20332942505193,
      "title": "Will Arsenal FC win on 2026-12-20?",
      "token_id": "1278685767996035909267155121657126208052433482612169254470823295784339898369",
      "trader": "VeryLucky888",
@@ -6355,7 +6425,7 @@
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     }
    },
-   "realized_pnl": -988.335298365686,
+   "realized_pnl": -988.3658047300363,
    "start_cash": 10000.0
   },
   "millionaires_usgate": {
@@ -6367,8 +6437,8 @@
    "start_cash": 10000.0
   },
   "millionaires_usgate1c": {
-   "cash": 8833.486295972032,
-   "fees": 519.4919170644306,
+   "cash": 8833.693638879427,
+   "fees": 519.5029988407593,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1035611234148738607904148271337742199048523186128035680120392447726133968897": {
@@ -6694,13 +6764,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1278685767996035909267155121657126208052433482612169254470823295784339898369": {
      "category": "Sports",
      "condition_id": "0x02d3b5e3278b95e0de947ccecb1105402c000300000000000000000000000000",
-     "cost": 9.523446725839015,
+     "cost": 9.29693223901454,
      "event_slug": "epl-ars-mun-2026-12-20",
-     "fee": 0.4765532741609844,
+     "fee": 0.4652184892402877,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-14 17:49",
      "outcome": "No",
-     "shares": 34.01230973513934,
+     "shares": 33.20332942505193,
      "title": "Will Arsenal FC win on 2026-12-20?",
      "token_id": "1278685767996035909267155121657126208052433482612169254470823295784339898369",
      "trader": "VeryLucky888",
@@ -7268,12 +7338,12 @@
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     }
    },
-   "realized_pnl": -630.0491594519432,
+   "realized_pnl": -630.0796658162935,
    "start_cash": 10000.0
   },
   "millionaires_usgate2c": {
-   "cash": 8331.8918065574,
-   "fees": 656.294562990994,
+   "cash": 8322.09213230088,
+   "fees": 656.5294775179109,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1035611234148738607904148271337742199048523186128035680120392447726133968897": {
@@ -7628,6 +7698,22 @@
      "trader_price": 0.8,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1207423856002832404968175813567463640403990508680862261425879692194080620545": {
+     "category": "Sports",
+     "condition_id": "0x02ab60afee857bb9a6a8382e9b94e9ddaf000300000000000000000000000000",
+     "cost": 9.775792205760874,
+     "event_slug": "cdr-gir-ala-2026-12-16",
+     "fee": 0.22420779423912565,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-15 06:27",
+     "outcome": "No",
+     "shares": 14.59073463546399,
+     "title": "Will Girona FC win on 2026-12-16?",
+     "token_id": "1207423856002832404968175813567463640403990508680862261425879692194080620545",
+     "trader": "VeryLucky888",
+     "trader_price": 0.6500000175,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1207514780940194608265080342658056552882127403116164829525995815736029741313": {
      "category": "Sports",
      "condition_id": "0x02ab6ddc866c8614bf58b2a7e202dfe7bd000300000000000000000000000100",
@@ -7839,13 +7925,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1278685767996035909267155121657126208052433482612169254470823295784339898369": {
      "category": "Sports",
      "condition_id": "0x02d3b5e3278b95e0de947ccecb1105402c000300000000000000000000000000",
-     "cost": 9.52975427528601,
+     "cost": 9.303089763857288,
      "event_slug": "epl-ars-mun-2026-12-20",
-     "fee": 0.4702457247139882,
+     "fee": 0.4590609643975379,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-14 09:49",
      "outcome": "No",
-     "shares": 32.86122163891728,
+     "shares": 32.079619875369964,
      "title": "Will Arsenal FC win on 2026-12-20?",
      "token_id": "1278685767996035909267155121657126208052433482612169254470823295784339898369",
      "trader": "VeryLucky888",
@@ -8637,7 +8723,7 @@
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     }
    },
-   "realized_pnl": -857.2221790389011,
+   "realized_pnl": -857.2597025671664,
    "start_cash": 10000.0
   },
   "monthly_picks": {
@@ -9434,7 +9520,7 @@
   "clv_strong:0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": 1797205507,
   "clv_strong:0x52ed504e3c3c7cfceaa61dc4f23a6e29d79f8db7": 1797315649,
   "clv_strong:0x54ac698b73ded7cba348bec6a8a9af0299ee47e6": 1796937517,
-  "clv_strong:0x54ce7dd357766fc3255645e55ef41edd51cc9f80": 1797315921,
+  "clv_strong:0x54ce7dd357766fc3255645e55ef41edd51cc9f80": 1797315922,
   "clv_strong:0x5559149a3cad2939ddadbbb7b52a4a48b0cb7c30": 1797311431,
   "clv_strong:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797274820,
   "clv_strong:0x8314fd1f002a4e9bbf4b5abb939e24949a4e0f1e": 1797270469,
@@ -9580,7 +9666,7 @@
   "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796616295,
   "conviction:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797315800,
   "conviction:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1797315765,
-  "conviction:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797315971,
+  "conviction:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797316107,
   "conviction:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797298686,
   "conviction:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797306677,
   "conviction_live:0x1d3a805284bc8029cd6acd06d5a2b8b2b1807b63": 1797314310,
@@ -9611,7 +9697,7 @@
   "edge_sized_usgate:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796700494,
   "edge_sized_usgate:0x5559149a3cad2939ddadbbb7b52a4a48b0cb7c30": 1797311431,
   "edge_sized_usgate:0x56280cd4cf8f902b3971338ddb04038e9dbfabbc": 1797310200,
-  "edge_sized_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797315971,
+  "edge_sized_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797316107,
   "edge_sized_usgate:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797274820,
   "edge_sized_usgate:0x970998da056e60c707d9b1fc55cfdf3d68c252ab": 1797306228,
   "edge_sized_usgate:0x9f2fe025f84839ca81dd8e0338892605702d2ca8": 1797297370,
@@ -9638,7 +9724,7 @@
   "millionaires:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797315971,
+  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797316107,
   "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
@@ -9654,7 +9740,7 @@
   "millionaires:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_limit:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797315971,
+  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797316107,
   "millionaires_limit:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_limit:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_limit:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -9665,28 +9751,28 @@
   "millionaires_limit:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797197330,
   "millionaires_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_mid:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796601189,
-  "millionaires_mid:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797315971,
+  "millionaires_mid:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797316107,
   "millionaires_mid:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796601189,
   "millionaires_mid:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796601189,
   "millionaires_mid:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797306677,
   "millionaires_mid:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797197071,
   "millionaires_mid:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797197330,
   "millionaires_rules:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796678228,
-  "millionaires_rules:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797315971,
+  "millionaires_rules:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797316107,
   "millionaires_rules:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796678228,
   "millionaires_rules:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796678228,
   "millionaires_rules:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797306677,
   "millionaires_rules:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797197071,
   "millionaires_rules:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797197330,
   "millionaires_usgate1c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
-  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797315971,
+  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797316107,
   "millionaires_usgate1c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate1c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate1c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797306677,
   "millionaires_usgate1c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797197071,
   "millionaires_usgate1c:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797197330,
   "millionaires_usgate2c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
-  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797315971,
+  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797316107,
   "millionaires_usgate2c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate2c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate2c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797306677,
@@ -9829,7 +9915,7 @@
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796638724,
   "takentrades:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797315800,
   "takentrades:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1797315765,
-  "takentrades:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797315971,
+  "takentrades:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797316107,
   "takentrades:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797298686,
   "takentrades:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797306677,
   "tryout:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
@@ -9968,7 +10054,7 @@
   "us_usgate:0xedbb42bbfc9ad660396989a0aafebdb724f8c766": 1797280518,
   "us_usgate:0xfb88f6a86b877d2704328fc9f1ed63b41f8b0e4c": 1797307409
  },
- "last_run_utc": "2026-12-15 06:26",
+ "last_run_utc": "2026-12-15 06:28",
  "taker_wait": {
   "clv_strong|0x81da6e635feffa1db705b2e90ddddff2950154e46b921f990824523b42ca6fc4|24248569176028585747996205525654551301915151018517636813887822458823574669509": {
    "book": "clv_strong",
@@ -10106,42 +10192,58 @@
    "trader": "0x4278F7E5CB5f2d68d204d7403270c79CB07e0E92-1762724768941",
    "wallet": "0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92"
   },
-  "conviction_live|0xac739296565439508e8e4df1eaa628ca928aed448bc7a3a4b8b82bb80c65d227|89091960574363237161886984303820845915961437826129146147961589993706278272078": {
-   "book": "conviction_live",
-   "tr": {
-    "condition_id": "0x1951d258087bdaf00e0c25407ade527d5698d7aa2e890fb9623198367081ffa9",
-    "event_slug": "nba-gsw-ind-2026-12-16",
-    "outcome": "Pacers",
-    "price": 0.47,
-    "seen_ts": 1797315502.7704446,
-    "side": "BUY",
-    "size": 7.0,
-    "slug": "nba-gsw-ind-2026-12-16",
-    "timestamp": 1797315502,
-    "title": "Warriors vs. Pacers",
-    "token_id": "89091960574363237161886984303820845915961437826129146147961589993706278272078",
-    "transaction_hash": "0xac739296565439508e8e4df1eaa628ca928aed448bc7a3a4b8b82bb80c65d227",
-    "type": "TRADE"
-   },
-   "trader": "K00ldr4g0n",
-   "wallet": "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6"
-  },
-  "conviction|0x02e367ffc52f4065d83ddfd57a049f3044704f534280b3c8d5f7fd4c55c6fc9e|58299526092498485446639610847645346985855316758935476943403365907691268395708": {
+  "conviction|0x06437fbfec7159b848706c835db0117c49c620c5fe8f59a68223e9891ef21806|1348036406717076767191341220364773745760341152013393596764330352538636255745": {
    "book": "conviction",
    "tr": {
-    "condition_id": "0xf90edb17647bcda152785787334df0dbf40ac3577a586ccbb03b50d2565d9b65",
-    "event_slug": "cbb-yngst-miss-2026-12-15",
-    "outcome": "Over",
-    "price": 0.51,
-    "seen_ts": 1797315466.814804,
+    "bio": "",
+    "condition_id": "0x02faf6294fbb8c737f2196898eb372e4fe000300000000000000000000000200",
+    "event_slug": "cdr-mir-dep-2026-12-16",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/copa-del-ray-c8d5e1b076.png",
+    "name": "VeryLucky888",
+    "outcome": "No",
+    "outcome_index": 1,
+    "price": 0.5200000384,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
     "side": "BUY",
-    "size": 250.0,
-    "slug": "cbb-yngst-miss-2026-12-15-total-146pt5",
-    "timestamp": 1797315466,
-    "title": "Youngstown State Penguins vs. Ole Miss Rebels: O/U 146.5",
-    "token_id": "58299526092498485446639610847645346985855316758935476943403365907691268395708",
-    "transaction_hash": "0x02e367ffc52f4065d83ddfd57a049f3044704f534280b3c8d5f7fd4c55c6fc9e",
-    "type": "TRADE"
+    "size": 4.166667,
+    "slug": "cdr-mir-dep-2026-12-16-dep",
+    "timestamp": 1797316065,
+    "title": "Will RC Deportivo A Coru\u00f1a win on 2026-12-16?",
+    "token_id": "1348036406717076767191341220364773745760341152013393596764330352538636255745",
+    "transaction_hash": "0x06437fbfec7159b848706c835db0117c49c620c5fe8f59a68223e9891ef21806",
+    "type": "TRADE",
+    "usdc_size": 2.166667
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "conviction|0x08332b1ab14900ac8d201fe55cd3fbc7fe8409fa283ca4cc7a8ada0e610755d9|1207423856002832404968175813567463640403990508680862261425879692194080620545": {
+   "book": "conviction",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x02ab60afee857bb9a6a8382e9b94e9ddaf000300000000000000000000000000",
+    "event_slug": "cdr-gir-ala-2026-12-16",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/copa-del-ray-c8d5e1b076.png",
+    "name": "VeryLucky888",
+    "outcome": "No",
+    "outcome_index": 1,
+    "price": 0.6500000175,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 2.857143,
+    "slug": "cdr-gir-ala-2026-12-16-gir",
+    "timestamp": 1797316038,
+    "title": "Will Girona FC win on 2026-12-16?",
+    "token_id": "1207423856002832404968175813567463640403990508680862261425879692194080620545",
+    "transaction_hash": "0x08332b1ab14900ac8d201fe55cd3fbc7fe8409fa283ca4cc7a8ada0e610755d9",
+    "type": "TRADE",
+    "usdc_size": 1.857143
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -10346,6 +10448,34 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "conviction|0xb9abed1db01a991b0984f48631e82225de6c5d570ae099981dd64ff708a8f77a|900971421620803260368304939758180355393592485071834043189126460445502210049": {
+   "book": "conviction",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01fdee8762fe6d15f9849ab5b0fe0862b1000000000000000000000000000000",
+    "event_slug": "efl-cry-sun-2026-12-16-more-markets",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/carabao-cup-logo-3ea964b550.png",
+    "name": "VeryLucky888",
+    "outcome": "No",
+    "outcome_index": 1,
+    "price": 0.4800000308,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 5.192308,
+    "slug": "efl-cry-sun-2026-12-16-btts",
+    "timestamp": 1797316017,
+    "title": "Crystal Palace FC vs. Sunderland AFC: Both Teams to Score",
+    "token_id": "900971421620803260368304939758180355393592485071834043189126460445502210049",
+    "transaction_hash": "0xb9abed1db01a991b0984f48631e82225de6c5d570ae099981dd64ff708a8f77a",
+    "type": "TRADE",
+    "usdc_size": 2.492308
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "conviction|0xc269510155a7a02ba5f3efe77733ab4f775c1d12f599e162fd45ce8873ffca95|660120638297280592853863227659701273816216643191930272904768203870544330753": {
    "book": "conviction",
    "tr": {
@@ -10542,54 +10672,6 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "conviction|0xfa38287ef9973c2c650b978422a6a66d9535a1068ba376d1c0bb9bf4bdf18a2b|595175463931841289564802113708082845070849207434001649804408311898796195840": {
-   "book": "conviction",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x0150db7cea60fa1feac6fc0329562a9014000000000000000000000000000000",
-    "event_slug": "euroleague-aviv1-kaunas-2026-12-15",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/euroleague-basketball-8fab4f41ec.png",
-    "name": "VeryLucky888",
-    "outcome": "Maccabi Tel Aviv",
-    "outcome_index": 0,
-    "price": 0.4900001115,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 3.58824,
-    "slug": "euroleague-aviv1-kaunas-2026-12-15",
-    "timestamp": 1797315489,
-    "title": "Maccabi Tel Aviv vs. Zalgiris Kaunas",
-    "token_id": "595175463931841289564802113708082845070849207434001649804408311898796195840",
-    "transaction_hash": "0xfa38287ef9973c2c650b978422a6a66d9535a1068ba376d1c0bb9bf4bdf18a2b",
-    "type": "TRADE",
-    "usdc_size": 1.758238
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
-  "hrh_usgate|0x02e367ffc52f4065d83ddfd57a049f3044704f534280b3c8d5f7fd4c55c6fc9e|58299526092498485446639610847645346985855316758935476943403365907691268395708": {
-   "book": "hrh_usgate",
-   "tr": {
-    "condition_id": "0xf90edb17647bcda152785787334df0dbf40ac3577a586ccbb03b50d2565d9b65",
-    "event_slug": "cbb-yngst-miss-2026-12-15",
-    "outcome": "Over",
-    "price": 0.51,
-    "seen_ts": 1797315466.7907765,
-    "side": "BUY",
-    "size": 479.0,
-    "slug": "cbb-yngst-miss-2026-12-15-total-146pt5",
-    "timestamp": 1797315466,
-    "title": "Youngstown State Penguins vs. Ole Miss Rebels: O/U 146.5",
-    "token_id": "58299526092498485446639610847645346985855316758935476943403365907691268395708",
-    "transaction_hash": "0x02e367ffc52f4065d83ddfd57a049f3044704f534280b3c8d5f7fd4c55c6fc9e",
-    "type": "TRADE"
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
   "hrh_usgate|0x71d5432e9c4a3a21ec116db5ad7b37db7d7f955bacd8d7ce94897eeab2213287|80585155667691134159345757024893598807436298604257948689902824201635866734769": {
    "book": "hrh_usgate",
    "tr": {
@@ -10666,22 +10748,58 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
-  "takentrades|0x02e367ffc52f4065d83ddfd57a049f3044704f534280b3c8d5f7fd4c55c6fc9e|58299526092498485446639610847645346985855316758935476943403365907691268395708": {
+  "takentrades|0x06437fbfec7159b848706c835db0117c49c620c5fe8f59a68223e9891ef21806|1348036406717076767191341220364773745760341152013393596764330352538636255745": {
    "book": "takentrades",
    "tr": {
-    "condition_id": "0xf90edb17647bcda152785787334df0dbf40ac3577a586ccbb03b50d2565d9b65",
-    "event_slug": "cbb-yngst-miss-2026-12-15",
-    "outcome": "Over",
-    "price": 0.51,
-    "seen_ts": 1797315466.814804,
+    "bio": "",
+    "condition_id": "0x02faf6294fbb8c737f2196898eb372e4fe000300000000000000000000000200",
+    "event_slug": "cdr-mir-dep-2026-12-16",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/copa-del-ray-c8d5e1b076.png",
+    "name": "VeryLucky888",
+    "outcome": "No",
+    "outcome_index": 1,
+    "price": 0.5200000384,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
     "side": "BUY",
-    "size": 250.0,
-    "slug": "cbb-yngst-miss-2026-12-15-total-146pt5",
-    "timestamp": 1797315466,
-    "title": "Youngstown State Penguins vs. Ole Miss Rebels: O/U 146.5",
-    "token_id": "58299526092498485446639610847645346985855316758935476943403365907691268395708",
-    "transaction_hash": "0x02e367ffc52f4065d83ddfd57a049f3044704f534280b3c8d5f7fd4c55c6fc9e",
-    "type": "TRADE"
+    "size": 4.166667,
+    "slug": "cdr-mir-dep-2026-12-16-dep",
+    "timestamp": 1797316065,
+    "title": "Will RC Deportivo A Coru\u00f1a win on 2026-12-16?",
+    "token_id": "1348036406717076767191341220364773745760341152013393596764330352538636255745",
+    "transaction_hash": "0x06437fbfec7159b848706c835db0117c49c620c5fe8f59a68223e9891ef21806",
+    "type": "TRADE",
+    "usdc_size": 2.166667
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "takentrades|0x08332b1ab14900ac8d201fe55cd3fbc7fe8409fa283ca4cc7a8ada0e610755d9|1207423856002832404968175813567463640403990508680862261425879692194080620545": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x02ab60afee857bb9a6a8382e9b94e9ddaf000300000000000000000000000000",
+    "event_slug": "cdr-gir-ala-2026-12-16",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/copa-del-ray-c8d5e1b076.png",
+    "name": "VeryLucky888",
+    "outcome": "No",
+    "outcome_index": 1,
+    "price": 0.6500000175,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 2.857143,
+    "slug": "cdr-gir-ala-2026-12-16-gir",
+    "timestamp": 1797316038,
+    "title": "Will Girona FC win on 2026-12-16?",
+    "token_id": "1207423856002832404968175813567463640403990508680862261425879692194080620545",
+    "transaction_hash": "0x08332b1ab14900ac8d201fe55cd3fbc7fe8409fa283ca4cc7a8ada0e610755d9",
+    "type": "TRADE",
+    "usdc_size": 1.857143
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -10886,6 +11004,34 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "takentrades|0xb9abed1db01a991b0984f48631e82225de6c5d570ae099981dd64ff708a8f77a|900971421620803260368304939758180355393592485071834043189126460445502210049": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01fdee8762fe6d15f9849ab5b0fe0862b1000000000000000000000000000000",
+    "event_slug": "efl-cry-sun-2026-12-16-more-markets",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/carabao-cup-logo-3ea964b550.png",
+    "name": "VeryLucky888",
+    "outcome": "No",
+    "outcome_index": 1,
+    "price": 0.4800000308,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 5.192308,
+    "slug": "efl-cry-sun-2026-12-16-btts",
+    "timestamp": 1797316017,
+    "title": "Crystal Palace FC vs. Sunderland AFC: Both Teams to Score",
+    "token_id": "900971421620803260368304939758180355393592485071834043189126460445502210049",
+    "transaction_hash": "0xb9abed1db01a991b0984f48631e82225de6c5d570ae099981dd64ff708a8f77a",
+    "type": "TRADE",
+    "usdc_size": 2.492308
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "takentrades|0xc269510155a7a02ba5f3efe77733ab4f775c1d12f599e162fd45ce8873ffca95|660120638297280592853863227659701273816216643191930272904768203870544330753": {
    "book": "takentrades",
    "tr": {
@@ -11081,54 +11227,6 @@
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
-  "takentrades|0xfa38287ef9973c2c650b978422a6a66d9535a1068ba376d1c0bb9bf4bdf18a2b|595175463931841289564802113708082845070849207434001649804408311898796195840": {
-   "book": "takentrades",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x0150db7cea60fa1feac6fc0329562a9014000000000000000000000000000000",
-    "event_slug": "euroleague-aviv1-kaunas-2026-12-15",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/euroleague-basketball-8fab4f41ec.png",
-    "name": "VeryLucky888",
-    "outcome": "Maccabi Tel Aviv",
-    "outcome_index": 0,
-    "price": 0.4900001115,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 3.58824,
-    "slug": "euroleague-aviv1-kaunas-2026-12-15",
-    "timestamp": 1797315489,
-    "title": "Maccabi Tel Aviv vs. Zalgiris Kaunas",
-    "token_id": "595175463931841289564802113708082845070849207434001649804408311898796195840",
-    "transaction_hash": "0xfa38287ef9973c2c650b978422a6a66d9535a1068ba376d1c0bb9bf4bdf18a2b",
-    "type": "TRADE",
-    "usdc_size": 1.758238
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
-  "us_usgate|0xac739296565439508e8e4df1eaa628ca928aed448bc7a3a4b8b82bb80c65d227|89091960574363237161886984303820845915961437826129146147961589993706278272078": {
-   "book": "us_usgate",
-   "tr": {
-    "condition_id": "0x1951d258087bdaf00e0c25407ade527d5698d7aa2e890fb9623198367081ffa9",
-    "event_slug": "nba-gsw-ind-2026-12-16",
-    "outcome": "Pacers",
-    "price": 0.47,
-    "seen_ts": 1797315502.7704446,
-    "side": "BUY",
-    "size": 7.0,
-    "slug": "nba-gsw-ind-2026-12-16",
-    "timestamp": 1797315502,
-    "title": "Warriors vs. Pacers",
-    "token_id": "89091960574363237161886984303820845915961437826129146147961589993706278272078",
-    "transaction_hash": "0xac739296565439508e8e4df1eaa628ca928aed448bc7a3a4b8b82bb80c65d227",
-    "type": "TRADE"
-   },
-   "trader": "K00ldr4g0n",
-   "wallet": "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6"
   }
  }
 }
