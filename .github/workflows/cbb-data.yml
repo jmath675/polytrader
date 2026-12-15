@@ -3,7 +3,7 @@ name: cbb-data
 on:
   push:
     branches: [claude/project-thread-0zso6o]
-    paths: ["models/cbb/**", ".github/workflows/cbb-data.yml"]
+    paths: ["models/cbb/**", "models/nfl/pull_odds.py", ".github/workflows/cbb-data.yml"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -18,9 +18,10 @@ jobs:
       - run: pip install requests pandas
       - run: python models/cbb/pull.py
         env: {CBBD_API_KEY: "${{ secrets.CBBD_API_KEY }}"}
+      - run: if [ -f models/nfl/pull_odds.py ] && [ ! -f data/nfl/espn_odds.jsonl.gz ]; then python models/nfl/pull_odds.py; fi
       - name: Commit data back to the research branch
         run: |
           git config user.name "cbb-data bot"; git config user.email "actions@users.noreply.github.com"
-          git add data/cbb
+          git add data/cbb data/nfl
           git commit -m "cbb data pull $(date -u +%FT%H:%MZ) [skip ci]" || exit 0
           for i in 1 2 3; do git pull --rebase -q origin ${GITHUB_REF_NAME} && git push origin HEAD:${GITHUB_REF_NAME} && break; sleep 5; done

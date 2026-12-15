@@ -1,0 +1,11 @@
+   period     model  games  MAE_model  MAE_close  mean_abs_diff_vs_close  ATS_all  ATS_diff3+  n_diff3+  beta
+2014-2019 team only   1602      10.34      10.10                    2.53    0.506       0.537       521  0.00
+2020-2026 team only   1900      10.25       9.73                    2.76    0.480       0.500       700  0.00
+2014-2019 team + QB   1602      10.25      10.10                    2.21    0.508       0.553       427  0.64
+2020-2026 team + QB   1900      10.10       9.73                    2.31    0.489       0.469       550  0.74
+in-season QB-change games: 636 of 3502
+market adj vs model QB adj: slope 1.17, corr 0.69
+MAE on QB-change games: team-only 10.81, team+QB 10.51, close 10.10
+  ATS vs close, |model-close| >= 0: n 620, win 0.500
+  ATS vs close, |model-close| >= 1.5: n 388, win 0.500
+  ATS vs close, |model-close| >= 3: n 216, win 0.505
