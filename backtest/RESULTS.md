@@ -1,6 +1,6 @@
 # Backtest suite results
 
-Weekly walk-forward Oct 5-Nov 29, 2026 (8 re-picks), 1,068-wallet US pool, taken pre-game trades, real Polymarket US
+Weekly walk-forward Dec 08, 2025-Dec 06, 2026 (52 re-picks), 1,812-wallet US pool, taken pre-game trades, real Polymarket US
 asks 30s after the trader (gate: ask <= trader price), US API taker fee 0.0695·p·(1-p), $10 a bet.
 Every idea skips the last 15 min before the game unless it says otherwise. roi = % per bet; lo90/hi90 = 90% range
 (weeks resampled); pnl10 = profit at $10 a bet; prior = the result when the idea was first tested.
@@ -9,53 +9,53 @@ Every idea skips the last 15 min before the game unless it says otherwise. roi =
 
 | id | what | status | traders_wk | bets | roi | lo90 | hi90 | pnl10 | green | prior |
 |---|---|---|---|---|---|---|---|---|---|---|
-| live_50_10 | LIVE: 50+ copies in 60d, return > 10% | live | 21.2 | 1806 | 1.72 | -2.0 | 5.3 | 311 | 4/8 | +1.5% [-1.8, +4.7], 5/8 green (no 15-min skip) |
-| everyone | Copy every trader in the US pool | baseline | 900.2 | 22721 | -0.9 | -2.7 | 0.9 | -2034 | 4/8 | -1.0% |
-| bar_30_4 | 30+ copies, return > 4% (auto-keep card) | rejected | 87.4 | 5301 | -1.89 | -4.0 | 0.4 | -1002 | 2/8 | -1.9% |
-| bar_50_4 | 50+ copies, return > 4% | rejected | 41.4 | 3514 | -0.83 | -3.6 | 2.0 | -291 | 3/8 | -0.6% |
-| bar_50_0 | 50+ copies, return > 0% | rejected | 58.9 | 5179 | -1.98 | -4.3 | 0.2 | -1026 | 3/8 | -1.4% |
-| bar_30_10 | 30+ copies, return > 10% | rejected | 50.5 | 2896 | 0.08 | -3.9 | 4.8 | 22 | 4/8 | 0.0% |
-| bar_50_20 | 50+ copies, return > 20% (stricter live bar) | research | 8.0 | 641 | 0.36 | -6.7 | 5.9 | 23 | 5/8 |  |
-| ret_30 | Old scout: return > 30% (10+ copies) | retired | 36.9 | 1028 | -0.72 | -7.0 | 5.7 | -74 | 4/8 | +16.6% intl; -4.6% in wide US pool |
-| clv_2c | CLV scout: avg CLV > 2c on 10+ copies | live (clv_usgate pool) | 11.4 | 318 | -4.16 | -8.8 | 0.6 | -132 | 2/8 | +9.0% intl walk-forward; -2.3% on US prices |
-| bar_30_4_clv0 | 30+ copies, > 4%, CLV >= 0 | rejected | 29.1 | 2112 | 0.08 | -4.3 | 4.5 | 17 | 4/8 | +0.8% |
-| millionaires_like | Millionaires scout minus the $250k all-time filter: 30+, > 3%, CLV >= 0 | live (millionaires_usgate pool) | 31.1 | 2253 | 0.24 | -4.2 | 4.8 | 55 | 5/8 | not walk-forward tested |
-| net_clv_1c | Net CLV (CLV - fee - delay) > 1c and return > 0 (10+ copies) | not built | 2.1 | 85 | -0.46 | -14.5 | 14.9 | -4 | 4/8 | +5.1% [-1.0, +11.9] intl |
-| live_look30 | Live bar on a 30-day lookback | research | 14.4 | 1746 | 1.32 | -3.6 | 7.1 | 231 | 5/8 | 30/4 on 30d: -0.3% |
-| live_look90 | Live bar on a 90-day lookback | research | 24.5 | 1914 | 0.96 | -5.1 | 6.1 | 184 | 4/8 | 30/4 on 90d: -1.6% |
-| live_no_skip15 | Live traders, without the 15-min pre-game skip | rejected | 21.2 | 2046 | 1.47 | -2.3 | 4.5 | 300 | 5/8 | last 15 min -4.6% vs -1.1% |
-| live_skip60 | Live traders, skip the last 60 min before the game | research | 21.2 | 1423 | 4.88 | 1.0 | 9.0 | 695 | 6/8 |  |
-| live_50_65c | Live traders, only 50-65c entries | research book | 21.2 | 1136 | 1.04 | -3.5 | 4.9 | 118 | 5/8 | 50-65c -0.5% vs <50c -8%, 65c+ -12% (intl) |
-| live_pause50_0 | Live + pause a trader while last 50 copies < 0% | shadow-logged | 21.2 | 1454 | 3.25 | -0.5 | 7.2 | 473 | 6/8 | +6.83% vs +4.95% never-pause (180d, look-ahead pool) |
-| live_pause50_m5 | Live + pause while last 50 copies < -5% | shadow-logged | 21.2 | 1603 | 2.88 | -1.1 | 6.8 | 462 | 5/8 | +6.36% |
-| live_delay60 | Live, copying 60s after the trader instead of 30s | check | 21.5 | 1840 | 2.78 | -0.5 | 6.0 | 511 | 5/8 | no difference at 1s vs 30-120s |
+| live_50_10 | LIVE: 50+ copies in 60d, return > 10% | live | 13.2 | 5301 | -0.96 | -4.7 | 2.7 | -509 | 22/52 | +1.5% [-1.8, +4.7], 5/8 green (no 15-min skip) |
+| everyone | Copy every trader in the US pool | baseline | 852.3 | 77698 | -0.27 | -2.2 | 1.9 | -2068 | 18/52 | -1.0% |
+| bar_30_4 | 30+ copies, return > 4% (auto-keep card) | rejected | 50.5 | 15155 | -0.81 | -3.1 | 1.9 | -1233 | 23/52 | -1.9% |
+| bar_50_4 | 50+ copies, return > 4% | rejected | 24.2 | 10267 | -1.37 | -4.3 | 1.8 | -1410 | 25/52 | -0.6% |
+| bar_50_0 | 50+ copies, return > 0% | rejected | 32.9 | 14750 | -1.75 | -4.0 | 0.7 | -2585 | 22/52 | -1.4% |
+| bar_30_10 | 30+ copies, return > 10% | rejected | 32.1 | 8893 | 0.24 | -2.6 | 3.2 | 212 | 24/52 | 0.0% |
+| bar_50_20 | 50+ copies, return > 20% (stricter live bar) | research | 5.0 | 1919 | -1.23 | -8.6 | 6.3 | -237 | 21/52 |  |
+| ret_30 | Old scout: return > 30% (10+ copies) | retired | 38.0 | 5052 | 7.04 | -0.0 | 13.3 | 3556 | 27/52 | +16.6% intl; -4.6% in wide US pool |
+| clv_2c | CLV scout: avg CLV > 2c on 10+ copies | live (clv_usgate pool) | 0.0 | 0 |  |  |  | 0 | 0/52 | +9.0% intl walk-forward; -2.3% on US prices |
+| bar_30_4_clv0 | 30+ copies, > 4%, CLV >= 0 | rejected | 0.0 | 0 |  |  |  | 0 | 0/52 | +0.8% |
+| millionaires_like | Millionaires scout minus the $250k all-time filter: 30+, > 3%, CLV >= 0 | live (millionaires_usgate pool) | 0.0 | 0 |  |  |  | 0 | 0/52 | not walk-forward tested |
+| net_clv_1c | Net CLV (CLV - fee - delay) > 1c and return > 0 (10+ copies) | not built | 0.0 | 0 |  |  |  | 0 | 0/52 | +5.1% [-1.0, +11.9] intl |
+| live_look30 | Live bar on a 30-day lookback | research | 5.3 | 4001 | 1.44 | -2.7 | 5.8 | 578 | 25/52 | 30/4 on 30d: -0.3% |
+| live_look90 | Live bar on a 90-day lookback | research | 21.4 | 6419 | -1.85 | -5.4 | 1.8 | -1186 | 24/52 | 30/4 on 90d: -1.6% |
+| live_no_skip15 | Live traders, without the 15-min pre-game skip | rejected | 13.2 | 5695 | -1.55 | -5.2 | 2.0 | -881 | 23/52 | last 15 min -4.6% vs -1.1% |
+| live_skip60 | Live traders, skip the last 60 min before the game | research | 13.2 | 4551 | -0.45 | -4.6 | 3.6 | -205 | 26/52 |  |
+| live_50_65c | Live traders, only 50-65c entries | research book | 13.2 | 1952 | -4.09 | -8.3 | -0.0 | -798 | 20/52 | 50-65c -0.5% vs <50c -8%, 65c+ -12% (intl) |
+| live_pause50_0 | Live + pause a trader while last 50 copies < 0% | shadow-logged | 13.2 | 4402 | -1.07 | -5.0 | 3.0 | -471 | 24/52 | +6.83% vs +4.95% never-pause (180d, look-ahead pool) |
+| live_pause50_m5 | Live + pause while last 50 copies < -5% | shadow-logged | 13.2 | 4853 | -1.51 | -5.4 | 2.2 | -733 | 23/52 | +6.36% |
+| live_delay60 | Live, copying 60s after the trader instead of 30s | check | 13.9 | 5391 | -0.94 | -4.9 | 3.3 | -506 | 26/52 | no difference at 1s vs 30-120s |
 
 ## How many traders to follow
 
 | id | what | status | traders_wk | bets | roi | lo90 | hi90 | pnl10 | green | prior |
 |---|---|---|---|---|---|---|---|---|---|---|
-| live_top_all | Live bar, follow everyone who passes | follow-count | 21.2 | 1806 | 1.72 | -2.0 | 5.3 | 311 | 4/8 |  |
-| live_top3_ret | Live bar, top 3 by 60d return | follow-count | 3.0 | 201 | -11.99 | -26.0 | 5.6 | -241 | 3/8 |  |
-| live_top5_ret | Live bar, top 5 by 60d return | follow-count | 5.0 | 427 | 0.54 | -7.6 | 9.9 | 23 | 5/8 |  |
-| live_top8_ret | Live bar, top 8 by 60d return | follow-count | 8.0 | 741 | 1.18 | -4.0 | 5.9 | 88 | 5/8 |  |
-| live_top10_ret | Live bar, top 10 by 60d return | follow-count | 9.9 | 940 | 4.66 | -0.4 | 8.8 | 438 | 7/8 |  |
-| live_top12_ret | Live bar, top 12 by 60d return | follow-count | 11.6 | 1022 | 4.21 | -0.5 | 8.3 | 431 | 7/8 |  |
-| live_top15_ret | Live bar, top 15 by 60d return | follow-count | 13.9 | 1207 | 3.33 | -1.3 | 7.1 | 402 | 6/8 |  |
-| live_top20_ret | Live bar, top 20 by 60d return | follow-count | 17.4 | 1566 | 2.45 | -2.8 | 6.8 | 384 | 4/8 |  |
-| live_top3_shrunk | Live bar, top 3 by shrunk 60d return | follow-count | 3.0 | 274 | -2.76 | -13.1 | 4.7 | -76 | 3/8 |  |
-| live_top5_shrunk | Live bar, top 5 by shrunk 60d return | follow-count | 5.0 | 466 | -5.8 | -12.5 | 1.8 | -270 | 3/8 |  |
-| live_top8_shrunk | Live bar, top 8 by shrunk 60d return | follow-count | 8.0 | 845 | 2.74 | -2.5 | 7.1 | 232 | 6/8 |  |
-| live_top10_shrunk | Live bar, top 10 by shrunk 60d return | follow-count | 9.9 | 1103 | 2.8 | -2.3 | 6.8 | 309 | 6/8 |  |
-| live_top12_shrunk | Live bar, top 12 by shrunk 60d return | follow-count | 11.6 | 1287 | 3.14 | -1.4 | 6.6 | 404 | 6/8 |  |
-| live_top15_shrunk | Live bar, top 15 by shrunk 60d return | follow-count | 13.9 | 1474 | 2.91 | -0.9 | 6.1 | 429 | 6/8 |  |
-| live_top20_shrunk | Live bar, top 20 by shrunk 60d return | follow-count | 17.4 | 1639 | 2.37 | -1.3 | 5.7 | 389 | 5/8 |  |
-| live_top3_n | Live bar, top 3 by most copies | follow-count | 3.0 | 566 | 5.68 | 0.8 | 10.8 | 322 | 5/8 |  |
-| live_top5_n | Live bar, top 5 by most copies | follow-count | 5.0 | 843 | 4.8 | -0.1 | 9.6 | 404 | 6/8 |  |
-| live_top8_n | Live bar, top 8 by most copies | follow-count | 8.0 | 1034 | 0.09 | -6.0 | 5.7 | 9 | 5/8 |  |
-| live_top10_n | Live bar, top 10 by most copies | follow-count | 9.9 | 1215 | 0.69 | -4.1 | 5.3 | 83 | 4/8 |  |
-| live_top12_n | Live bar, top 12 by most copies | follow-count | 11.6 | 1308 | 1.46 | -3.0 | 5.8 | 191 | 4/8 |  |
-| live_top15_n | Live bar, top 15 by most copies | follow-count | 13.9 | 1471 | 1.99 | -1.9 | 5.3 | 293 | 5/8 |  |
-| live_top20_n | Live bar, top 20 by most copies | follow-count | 17.4 | 1681 | 0.71 | -2.9 | 4.4 | 119 | 4/8 |  |
+| live_top_all | Live bar, follow everyone who passes | follow-count | 13.2 | 5301 | -0.96 | -4.7 | 2.7 | -509 | 22/52 |  |
+| live_top3_ret | Live bar, top 3 by 60d return | follow-count | 2.8 | 1100 | 3.71 | -4.0 | 12.4 | 408 | 26/52 |  |
+| live_top5_ret | Live bar, top 5 by 60d return | follow-count | 4.6 | 1824 | 4.17 | -0.9 | 9.8 | 760 | 29/52 |  |
+| live_top8_ret | Live bar, top 8 by 60d return | follow-count | 6.8 | 2828 | 3.35 | -1.2 | 7.9 | 948 | 27/52 |  |
+| live_top10_ret | Live bar, top 10 by 60d return | follow-count | 7.8 | 3274 | 1.87 | -2.3 | 5.9 | 613 | 25/52 |  |
+| live_top12_ret | Live bar, top 12 by 60d return | follow-count | 8.8 | 3617 | 1.11 | -3.0 | 5.1 | 401 | 22/52 |  |
+| live_top15_ret | Live bar, top 15 by 60d return | follow-count | 9.8 | 4025 | 0.2 | -3.7 | 4.0 | 82 | 22/52 |  |
+| live_top20_ret | Live bar, top 20 by 60d return | follow-count | 11.0 | 4484 | -0.67 | -4.5 | 3.0 | -299 | 22/52 |  |
+| live_top3_shrunk | Live bar, top 3 by shrunk 60d return | follow-count | 2.8 | 1442 | 6.26 | 0.3 | 12.9 | 902 | 28/52 |  |
+| live_top5_shrunk | Live bar, top 5 by shrunk 60d return | follow-count | 4.6 | 2192 | 5.19 | 0.4 | 9.9 | 1139 | 32/52 |  |
+| live_top8_shrunk | Live bar, top 8 by shrunk 60d return | follow-count | 6.8 | 3016 | 3.13 | -1.3 | 7.3 | 945 | 24/52 |  |
+| live_top10_shrunk | Live bar, top 10 by shrunk 60d return | follow-count | 7.8 | 3396 | 0.85 | -3.4 | 5.1 | 288 | 23/52 |  |
+| live_top12_shrunk | Live bar, top 12 by shrunk 60d return | follow-count | 8.8 | 3748 | 0.76 | -3.4 | 4.7 | 284 | 21/52 |  |
+| live_top15_shrunk | Live bar, top 15 by shrunk 60d return | follow-count | 9.8 | 4109 | -0.64 | -4.6 | 3.2 | -262 | 21/52 |  |
+| live_top20_shrunk | Live bar, top 20 by shrunk 60d return | follow-count | 11.0 | 4548 | -1.04 | -4.7 | 2.6 | -472 | 21/52 |  |
+| live_top3_n | Live bar, top 3 by most copies | follow-count | 2.9 | 1904 | 1.38 | -2.6 | 5.5 | 263 | 23/52 |  |
+| live_top5_n | Live bar, top 5 by most copies | follow-count | 4.6 | 2690 | 0.58 | -3.4 | 4.5 | 155 | 23/52 |  |
+| live_top8_n | Live bar, top 8 by most copies | follow-count | 6.8 | 3426 | 1.23 | -2.7 | 5.3 | 422 | 21/52 |  |
+| live_top10_n | Live bar, top 10 by most copies | follow-count | 7.8 | 3738 | 0.4 | -3.5 | 4.1 | 148 | 22/52 |  |
+| live_top12_n | Live bar, top 12 by most copies | follow-count | 8.8 | 4002 | -0.45 | -4.4 | 3.3 | -182 | 23/52 |  |
+| live_top15_n | Live bar, top 15 by most copies | follow-count | 9.8 | 4338 | -0.42 | -4.1 | 3.2 | -183 | 24/52 |  |
+| live_top20_n | Live bar, top 20 by most copies | follow-count | 11.0 | 4637 | -0.83 | -4.7 | 3.1 | -384 | 22/52 |  |
 
 ## Record-only ideas (not replayable on this data)
 
