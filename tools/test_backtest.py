@@ -27,4 +27,9 @@ parts = E.walk_forward(e, E.bar(1, 0.0), E.min_minutes_before(15), weeks=WK)
 assert len(parts[0]) == 1                                               # the 6-min bet is skipped
 keep = E.last_k_pause(1, 0.0)(e[e.trader == "a"], e)
 assert list(keep) == [True, True, True, False]                          # after the settled loss, a is paused
+# postponed game: 5 bets a day before the original date, listed start moved 60 days later; plus a normal early bet
+D = 86400
+pp = pd.DataFrame({"event": [1] * 7 + [2], "ts": [W + i * H for i in range(5)] + [W + 60 * D - H, W + 60 * D - 2 * H, W],
+                   "hours_before": [(W + 61 * D - (W + i * H)) / H for i in range(5)] + [1, 2, 120]})
+assert sorted(E.drop_postponed(pp).ts) == sorted(pp.ts[5:])             # only the 5 postponed bets are dropped
 print("ok")
