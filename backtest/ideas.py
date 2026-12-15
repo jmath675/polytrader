@@ -7,7 +7,7 @@ compared on equal terms. Record-only ideas can't be replayed on this data; `prio
 from .engine import bar, min_minutes_before, price_band, last_k_pause, both
 
 SKIP15 = min_minutes_before(15)
-LIVE = bar(50, 0.10)    # PR 18 (Dec 14): 50+ gated US copies in 60 days, > 10% return
+LIVE = bar(50, 0.10)    # PR 18 (Dec 14): 50+ gated US copies in 60 days, > 10% return (Dec 15: live caps at top 12)
 
 
 def idea(id, date, what, status, source, prior="", select=None, bet=SKIP15, delay=30, look=60):
