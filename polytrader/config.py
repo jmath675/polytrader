@@ -216,12 +216,17 @@ for _b in LIVE_BOOKS:
     BOOKS[_b]["taker_only"] = True
     BOOKS[_b]["live_only"] = True
     BOOKS[_b]["min_minutes_before"] = 15  # Dec 14: skip bets placed in the last 15 min before the game
+# Dec 15 (user: "keep it flat and add conviction sizing to the test"): the live books' traders and rules, stake $5-20 by
+# the trader's bet vs their 30-day median. Backtest on the top 12: flat +4.2% vs conviction +2.7%. Research only.
+BOOKS["conviction_live"] = {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "us_price_gate": True, "taker_only": True,
+                            "sports_only": True, "skip_in_game": True, "min_minutes_before": 15, "conviction_sized": True,
+                            "wallets_from_books": list(LIVE_BOOKS)}
 # Dec 15: real-money copies of the live books on Polymarket US (polytrader/live_orders.py). Dry run unless the
 # workflow sets POLYMARKET_LIVE_TRADING=1. Bankroll is the user's Dec 4 plan; the caps are hard limits checked per order.
 REAL = {
     "bankroll": 2000,       # USD in the Polymarket US account
-    "stake": 10,            # base USD per copy, fee included; x0.5-2 conviction multiplier -> $5-20 (polytrader/conviction.py)
-    "max_order_usd": 20,    # no single order may cost more (price x qty + max fee)
+    "stake": 10,            # flat USD per copy, fee included (Dec 15 user: flat; conviction sizing stays research)
+    "max_order_usd": 12,    # no single order may cost more (price x qty + max fee)
     "max_day_usd": 300,     # total new buys per UTC day
     "max_orders_day": 40,
     "max_open_usd": 600,    # cost of all open real bets
@@ -286,6 +291,7 @@ CONFLICT_RULE = {
 _PAYS_UP = "Pays above the trader's price; every such book loses."
 _LIMIT = "Limit fills are judged on the international tape, not Polymarket US: unconfirmed."
 OUT_REASONS = {
+    "conviction_live": "Research (Dec 15): the live traders with conviction sizing ($5-20). Backtest on the top 12: +2.7% vs flat +4.2%.",
     "hrh_usgate": "Removed from live Dec 14: HomeRunHazard copies -0.5% on 1,429 backtest bets after API fees. Kept running as research.",
     "millionaires": _PAYS_UP, "millionaires_usgate1c": _PAYS_UP, "millionaires_usgate2c": _PAYS_UP,
     "clv_usgate2c": _PAYS_UP, "millionaires_mid": _PAYS_UP, "clv_mid": _PAYS_UP + " Too few bets.",

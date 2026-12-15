@@ -61,8 +61,8 @@ L.buy(pf, "w:tok2", base("g1"), "aec-g1", False, 0.45, fills.append)  # same gam
 assert len(pf["books"]["real_dry"]["positions"]) == 1
 assert os.path.exists(os.path.join(tmp, "ledger_dry.json")) and not os.path.exists(os.path.join(tmp, "ledger.json"))
 
-L.buy(pf, "w:tok3", base("g9"), "aec-g9", True, 0.55, fills.append, stake=20)   # conviction-sized stake
-assert pf["books"]["real_dry"]["positions"]["w:tok3"]["shares"] == 34
+L.buy(pf, "w:tok3", base("g9"), "aec-g9", True, 0.55, fills.append, stake=12)   # a stake other than the default
+assert pf["books"]["real_dry"]["positions"]["w:tok3"]["shares"] == 20
 
 os.environ["POLYMARKET_LIVE_TRADING"] = "1"                         # live, with the fake order endpoint
 L.buy(pf, "w:tok", base("g2"), "aec-g2", True, 0.55, fills.append)
