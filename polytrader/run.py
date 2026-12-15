@@ -17,7 +17,7 @@ import time
 
 from . import api
 from . import bench, conflict, config as C
-from . import pauses
+from . import pauses, live_orders
 
 _PF = None  # the portfolio of the running cycle (the conflict rule looks across all live books)
 
@@ -122,6 +122,7 @@ def fill_sell(token_id, shares, floor_px, rate):
 
 # ---- Polymarket US matching ----------------------------------------------------
 _us_cache = {}
+_us_pick = {}  # (event_slug, market_slug, outcome) -> (US market slug, our side is YES), for real orders
 
 
 def _tokens(s):
@@ -277,6 +278,7 @@ def us_match(event_slug, market_slug, outcome):
     if side is None:
         side = next((sd for sd in best.get("marketSides") or [] if _side_is(sd, outcome)), None)
     if side is not None:
+        _us_pick[(event_slug, market_slug, outcome)] = (best.get("slug"), side.get("long", True))
         if side.get("long", True) and ask:
             price = ask
         elif not side.get("long", True) and bid:
@@ -678,6 +680,13 @@ def handle(bk, bname, cfg, wallet, trader, tr):
             pauses.record(bname, trader, base, _pnl_cache.get(wallet, (0, None))[1] if cfg.get("hot_7d_pnl") else None)
         except Exception as e:
             print(f"pause log error: {e}")
+        if bname in C.LIVE_BOOKS and cfg.get("us_price_gate"):  # Dec 15: real-money copy (dry run unless enabled)
+            pick = _us_pick.get((tr.get("event_slug"), tr.get("slug"), tr.get("outcome")))
+            if pick:
+                try:
+                    live_orders.buy(_PF, pid, {**base, "category": mi["category"]}, pick[0], pick[1], usp, log_fill)
+                except Exception as e:
+                    print(f"real order error on {base['title']}: {e}")
         for ob, opid, _ in c_close:  # switching sides: sell what we held from the other trader
             conflict.close(_PF, ob, opid, c_note, log_fill, iso, now_ts, fill_sell)
     elif tr["side"] == "SELL" and pid in bk["pending"]:
@@ -705,6 +714,11 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                   "note": f"trader sold {frac:.0%} of position. {note}".strip()})
         if p["shares"] < 0.01:
             del bk["positions"][pid]
+        if bname in C.LIVE_BOOKS:
+            try:
+                live_orders.sell(_PF, pid, frac, tr["price"], tr.get("transaction_hash", ""), log_fill)
+            except Exception as e:
+                print(f"real sell error on {base['title']}: {e}")
 
 
 _pnl_cache = {}

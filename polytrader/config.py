@@ -216,6 +216,19 @@ for _b in LIVE_BOOKS:
     BOOKS[_b]["taker_only"] = True
     BOOKS[_b]["live_only"] = True
     BOOKS[_b]["min_minutes_before"] = 15  # Dec 14: skip bets placed in the last 15 min before the game
+# Dec 15: real-money copies of the live books on Polymarket US (polytrader/live_orders.py). Dry run unless the
+# workflow sets POLYMARKET_LIVE_TRADING=1. Bankroll is the user's Dec 4 plan; the caps are hard limits checked per order.
+REAL = {
+    "bankroll": 2000,       # USD in the Polymarket US account
+    "stake": 10,            # flat USD per copy, fee included
+    "max_order_usd": 12,    # no single order may cost more (price x qty + max fee)
+    "max_day_usd": 300,     # total new buys per UTC day
+    "max_orders_day": 40,
+    "max_open_usd": 600,    # cost of all open real bets
+    "day_loss_stop": 100,   # no new buys after the account is down this much since the day's first order
+    "floor": 1600,          # account value below this sets the STOP file (needs a human to restart)
+    "min_gap_s": 2,         # seconds between orders
+}
 # Dec 14 (user): HomeRunHazard out of the live set (75-day real-US backtest -0.5% on 1,429 copies, live since Dec 10
 # -11.4% on 33). hrh_usgate keeps running as research under the same rules.
 BOOKS["hrh_usgate"]["taker_only"] = True

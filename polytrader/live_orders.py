@@ -1,0 +1,356 @@
+"""Real-money copy orders on Polymarket US (Dec 15, user: "prepare to run this with real money").
+
+Dry run unless the environment has POLYMARKET_LIVE_TRADING=1 (only the user sets it). Every BUY a live book makes
+becomes one limit IMMEDIATE_OR_CANCEL order at the trader's price or better; trader sells are mirrored the same way.
+Dry runs price the order on the public US order book and record it in the `real_dry` book; live orders go to `real`.
+
+Safety (Polymarket US bot checklist, docs.polymarket.us/.well-known/agent-skills/polymarket-us/skill.md):
+- caps in config.REAL are checked before every order; spend is added to state/live/ledger.json before sending;
+- state/live/STOP halts every order (the user can add it from the GitHub web UI; the code adds it on an ambiguous
+  result, a 401/403, or when the account drops below the floor). Orders are IOC, so nothing rests to cancel;
+- every live create is previewed first, carries an Idempotency-Key and is never retried;
+- keys are read from POLYMARKET_KEY_ID / POLYMARKET_SECRET_KEY only and never logged."""
+import base64, csv, datetime as dt, json, math, os, time, uuid
+import requests
+from . import config as C
+
+API, GW = "https://api.polymarket.us", "https://gateway.polymarket.us"
+DIR = os.path.join(C.STATE, "live")
+STOP, ORDERS = os.path.join(DIR, "STOP"), os.path.join(DIR, "orders.csv")
+ORDER_FIELDS = ["time_utc", "mode", "book", "trader", "title", "us_slug", "intent", "price_value", "qty", "max_cost",
+                "status", "order_id", "filled_qty", "fill_px", "fee", "paper_px", "trader_px", "slip_c", "note"]
+
+
+def live():
+    return os.environ.get("POLYMARKET_LIVE_TRADING") == "1"
+
+
+def book_name():
+    return "real" if live() else "real_dry"
+
+
+def stopped():
+    return os.path.exists(STOP)
+
+
+def halt(reason):
+    os.makedirs(DIR, exist_ok=True)
+    with open(STOP, "a") as f:
+        f.write(f"{dt.datetime.now(dt.timezone.utc):%Y-%m-%d %H:%M} UTC {reason}\n")
+    print(f"LIVE ORDERS STOPPED: {reason}")
+
+
+# ---- pure order math (tested in tools/test_live_orders.py) ----------------------------------------------------------
+def _fee(px):
+    return C.US_TAKER_FEE * px * (1 - px)
+
+
+def build_buy(us_slug, long, max_px, tick, min_qty, stake):
+    """Limit IOC buy of our side paying at most max_px per contract. price.value is always the YES price.
+    Returns (order, qty, pay_px, max_cost) or None when the price is off the 0.01-0.99 range or qty is 0."""
+    if long:
+        yes = math.floor(max_px / tick + 1e-9) * tick
+        pay = yes
+    else:  # buying NO at q = selling YES at 1-q; round the YES price up so we pay no more than q
+        yes = math.ceil((1 - max_px) / tick - 1e-9) * tick
+        pay = 1 - yes
+    yes = round(yes, 6)
+    if not 0.01 <= yes <= 0.99:
+        return None
+    qty = math.floor(stake / (pay + _fee(pay)) / min_qty + 1e-9) * min_qty
+    if qty <= 0:
+        return None
+    order = {"marketSlug": us_slug, "intent": "ORDER_INTENT_BUY_LONG" if long else "ORDER_INTENT_BUY_SHORT",
+             "type": "ORDER_TYPE_LIMIT", "price": {"value": f"{yes:.4f}", "currency": "USD"}, "quantity": qty,
+             "tif": "TIME_IN_FORCE_IMMEDIATE_OR_CANCEL", "manualOrderIndicator": "MANUAL_ORDER_INDICATOR_AUTOMATIC"}
+    return order, qty, round(pay, 6), round(qty * (pay + _fee(pay)), 4)
+
+
+def build_sell(us_slug, long, min_px, tick, qty):
+    """Limit IOC sell of qty of our side, getting at least min_px per contract."""
+    if long:
+        yes = math.ceil(min_px / tick - 1e-9) * tick
+    else:  # selling NO at >= q = buying YES back at <= 1-q
+        yes = math.floor((1 - min_px) / tick + 1e-9) * tick
+    yes = round(min(max(yes, 0.01), 0.99), 6)
+    return {"marketSlug": us_slug, "intent": "ORDER_INTENT_SELL_LONG" if long else "ORDER_INTENT_SELL_SHORT",
+            "type": "ORDER_TYPE_LIMIT", "price": {"value": f"{yes:.4f}", "currency": "USD"}, "quantity": qty,
+            "tif": "TIME_IN_FORCE_IMMEDIATE_OR_CANCEL", "manualOrderIndicator": "MANUAL_ORDER_INDICATOR_AUTOMATIC"}
+
+
+def fills_at(order, bbo):
+    """Our side's expected fill price if the IOC order would cross the current best quote, else None."""
+    yes, it = float(order["price"]["value"]), order["intent"]
+    ask, bid = ((bbo.get(k) or {}).get("value") for k in ("bestAsk", "bestBid"))
+    ask, bid = (float(ask) if ask else None), (float(bid) if bid else None)
+    if it == "ORDER_INTENT_BUY_LONG":
+        return ask if ask is not None and ask <= yes + 1e-9 else None
+    if it == "ORDER_INTENT_BUY_SHORT":
+        return 1 - bid if bid is not None and bid >= yes - 1e-9 else None
+    if it == "ORDER_INTENT_SELL_LONG":
+        return bid if bid is not None and bid >= yes - 1e-9 else None
+    return 1 - ask if ask is not None and ask <= yes + 1e-9 else None  # SELL_SHORT
+
+
+def risk_block(ledger, open_usd, max_cost, equity, now=None):
+    """Reason the next buy must not go out, or None. ledger = the persisted day totals."""
+    R, day = C.REAL, _day(now)
+    d = ledger.get("days", {}).get(day, {})
+    if max_cost > R["max_order_usd"]:
+        return f"order ${max_cost:.2f} above the ${R['max_order_usd']} per-bet cap"
+    if d.get("spent", 0) + max_cost > R["max_day_usd"]:
+        return f"daily spend cap ${R['max_day_usd']} reached"
+    if d.get("orders", 0) >= R["max_orders_day"]:
+        return f"{R['max_orders_day']} orders today"
+    if open_usd + max_cost > R["max_open_usd"]:
+        return f"open bets ${open_usd:.0f} would pass the ${R['max_open_usd']} cap"
+    if equity is not None and d.get("start_equity") is not None and d["start_equity"] - equity >= R["day_loss_stop"]:
+        return f"down ${d['start_equity'] - equity:.0f} today (stop at ${R['day_loss_stop']})"
+    return None
+
+
+# ---- state ------------------------------------------------------------------------------------------------------------
+def _day(now=None):
+    return dt.datetime.fromtimestamp(now or time.time(), dt.timezone.utc).strftime("%Y-%m-%d")
+
+
+def ledger_path():
+    return os.path.join(DIR, "ledger.json" if live() else "ledger_dry.json")  # dry runs never use up live caps
+
+
+def load_ledger():
+    if not os.path.exists(ledger_path()):
+        return {"days": {}, "last_order_ts": 0}
+    with open(ledger_path()) as f:
+        return json.load(f)  # unreadable ledger raises: the caller stops rather than trade without caps
+
+
+def save_ledger(lg):
+    os.makedirs(DIR, exist_ok=True)
+    tmp = ledger_path() + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(lg, f, indent=1)
+    os.replace(tmp, ledger_path())
+
+
+def log_order(row):
+    os.makedirs(DIR, exist_ok=True)
+    new = not os.path.exists(ORDERS)
+    with open(ORDERS, "a", newline="") as f:
+        w = csv.DictWriter(f, ORDER_FIELDS, extrasaction="ignore")
+        if new:
+            w.writeheader()
+        w.writerow({"time_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S"), "mode": "live" if live() else "dry",
+                    "book": book_name(), **row})
+
+
+# ---- HTTP -------------------------------------------------------------------------------------------------------------
+_key = None
+
+
+def _headers(method, path):
+    global _key
+    if _key is None:
+        from cryptography.hazmat.primitives.asymmetric import ed25519
+        _key = ed25519.Ed25519PrivateKey.from_private_bytes(base64.b64decode(os.environ["POLYMARKET_SECRET_KEY"])[:32])
+    ts = str(int(time.time() * 1000))
+    sig = base64.b64encode(_key.sign(f"{ts}{method}{path}".encode())).decode()
+    return {"X-PM-Access-Key": os.environ["POLYMARKET_KEY_ID"], "X-PM-Timestamp": ts, "X-PM-Signature": sig,
+            "Content-Type": "application/json"}
+
+
+def _api(method, path, body=None, extra=None, timeout=15):
+    return requests.request(method, API + path, json=body, headers={**_headers(method, path), **(extra or {})}, timeout=timeout)
+
+
+def market(slug):
+    m = requests.get(f"{GW}/v1/market/slug/{slug}", timeout=10).json()["market"]
+    bbo = requests.get(f"{GW}/v1/markets/{slug}/bbo", timeout=10).json()["marketData"]
+    return m, bbo
+
+
+def equity():
+    """(account value, buying power) now in live mode; None in a dry run (no keys)."""
+    if not live():
+        return None
+    b = _api("GET", "/v1/account/balances").json()["balances"][0]
+    return float(b["currentBalance"]) + float(b.get("assetNotional") or 0), float(b["buyingPower"])
+
+
+def held(slug):
+    """Signed contracts held in slug (NO is negative), from the account."""
+    p = _api("GET", "/v1/portfolio/positions").json().get("positions", {}).get(slug)
+    return float(p["netPositionDecimal"]) if p else 0.0
+
+
+def send(order):
+    """Preview, then create once. Returns (status, order_id, filled_qty, avg_yes_px, fee, note). Never retries."""
+    if not live():
+        return "DRY", "", 0, None, 0, "dry run: not sent"
+    try:
+        pv = _api("POST", "/v1/order/preview", {"request": order})
+    except requests.RequestException as e:
+        return "SKIP", "", 0, None, 0, f"preview failed: {type(e).__name__}"
+    if pv.status_code in (401, 403):
+        halt(f"preview {pv.status_code}: check API keys")
+        return "SKIP", "", 0, None, 0, f"preview {pv.status_code}"
+    if pv.status_code != 200:
+        return "SKIP", "", 0, None, 0, f"preview {pv.status_code}: {pv.text[:120]}"
+    try:
+        r = _api("POST", "/v1/orders", {**order, "synchronousExecution": True, "maxBlockTime": "5"},
+                 {"Idempotency-Key": str(uuid.uuid4())})
+    except requests.RequestException as e:
+        halt(f"order outcome unknown ({type(e).__name__}) on {order['marketSlug']}: check the account before removing STOP")
+        return "UNKNOWN", "", 0, None, 0, "timeout/connection error: STOP set"
+    if r.status_code in (401, 403) or r.status_code >= 500:
+        halt(f"create {r.status_code} on {order['marketSlug']}: check the account before removing STOP")
+        return "UNKNOWN", "", 0, None, 0, f"create {r.status_code}: STOP set"
+    if r.status_code != 200:
+        return "REJECTED", "", 0, None, 0, f"create {r.status_code}: {r.text[:120]}"
+    d = r.json()
+    oid, ex = d.get("id", ""), [e for e in d.get("executions") or [] if float(e.get("lastShares") or 0) > 0]
+    qty = sum(float(e["lastShares"]) for e in ex)
+    px = sum(float(e["lastShares"]) * float(e["lastPx"]["value"]) for e in ex) / qty if qty else None
+    fee = sum(float((e.get("commissionNotionalCollected") or {}).get("value") or 0) for e in ex)
+    return ("FILLED" if qty else "NO_FILL"), oid, qty, px, fee, ""
+
+
+# ---- hooks called from run.handle --------------------------------------------------------------------------------------
+def _book(pf):
+    return pf["books"].setdefault(book_name(), {"cash": C.REAL["bankroll"], "start_cash": C.REAL["bankroll"],
+                                                "realized_pnl": 0.0, "fees": 0.0, "positions": {}, "pending": {}})
+
+
+def buy(pf, pid, base, us_slug, long, paper_px, log_fill):
+    """Copy one live-book BUY with real money (or a dry run). base = run.handle's fill row base."""
+    row = {"trader": base["trader"], "title": base["title"][:80], "us_slug": us_slug, "paper_px": paper_px,
+           "trader_px": base["trader_price"]}
+    if stopped():
+        return log_order({**row, "status": "SKIP", "note": "STOP file present"})
+    bk = _book(pf)
+    if any(p.get("event_slug") == base["event_slug"] for p in bk["positions"].values()):
+        return  # one real position per game: never both sides, never the same bet twice
+    try:
+        lg = load_ledger()
+    except (OSError, ValueError) as e:
+        halt(f"ledger unreadable: {e}")
+        return
+    m, bbo = market(us_slug)
+    if m.get("status") != "MARKET_STATUS_OPEN":
+        return log_order({**row, "status": "SKIP", "note": f"market {m.get('status')}"})
+    b = build_buy(us_slug, long, base["trader_price"], float(m["orderPriceMinTickSize"]), float(m["minimumTradeQty"]), C.REAL["stake"])
+    if not b:
+        return log_order({**row, "status": "SKIP", "note": "price out of range or zero size"})
+    order, qty, pay, max_cost = b
+    row.update(intent=order["intent"], price_value=order["price"]["value"], qty=qty, max_cost=max_cost)
+    est = fills_at(order, bbo)
+    if est is None:
+        return log_order({**row, "status": "SKIP", "note": "US book no longer at or below the trader's price"})
+    eq = equity()
+    if eq is not None:
+        if eq[0] < C.REAL["floor"]:
+            halt(f"account ${eq[0]:.0f} below the ${C.REAL['floor']} floor")
+            return log_order({**row, "status": "SKIP", "note": "below floor: STOP set"})
+        if eq[1] < max_cost:
+            return log_order({**row, "status": "SKIP", "note": f"buying power ${eq[1]:.2f}"})
+    day = lg.setdefault("days", {}).setdefault(_day(), {"spent": 0.0, "orders": 0})
+    day.setdefault("start_equity", eq[0] if eq else None)
+    open_usd = sum(p["cost"] + p["fee"] for p in bk["positions"].values())
+    why = risk_block(lg, open_usd, max_cost, eq[0] if eq else None)
+    if why:
+        save_ledger(lg)
+        return log_order({**row, "status": "SKIP", "note": why})
+    wait = lg.get("last_order_ts", 0) + C.REAL["min_gap_s"] - time.time()
+    if wait > 0:
+        time.sleep(wait)
+    day["spent"] += max_cost  # counted before sending and never lowered
+    day["orders"] += 1
+    lg["last_order_ts"] = time.time()
+    save_ledger(lg)
+    status, oid, fq, fpx, fee, note = send(order)
+    if status == "DRY":  # dry run: assume the whole order fills at the current best quote
+        fq, fee = qty, qty * _fee(est)
+        fpx = est if long else 1 - est
+    our_px = (fpx if long else 1 - fpx) if fpx is not None else None
+    log_order({**row, "status": status, "order_id": oid, "filled_qty": fq, "fill_px": our_px, "fee": round(fee, 4),
+               "slip_c": round((our_px - paper_px) * 100, 2) if our_px is not None else "", "note": note})
+    if fq:
+        cost = fq * our_px
+        bk["cash"] -= cost + fee
+        bk["fees"] += fee
+        bk["positions"][pid] = {"wallet": pid.split(":")[0], "trader": base["trader"], "title": base["title"],
+                                "outcome": base["outcome"], "category": base.get("category", "sports"),
+                                "condition_id": base["condition_id"], "token_id": base["token_id"], "shares": fq,
+                                "cost": cost, "fee": fee, "fee_rate": C.US_TAKER_FEE, "opened_utc": base["time_utc"],
+                                "trader_price": base["trader_price"], "event_slug": base["event_slug"],
+                                "us_slug": us_slug, "long": long, "order_id": oid}
+        log_fill({**base, "book": book_name(), "action": "BUY", "our_price": round(our_px, 4), "shares": round(fq, 2),
+                  "usdc": round(cost, 2), "fee": round(fee, 4), "us_listed": True, "us_market": us_slug,
+                  "us_price": paper_px, "note": f"{status} {oid}".strip()})
+
+
+def sell(pf, pid, frac, trader_px, tx, log_fill):
+    """Mirror a trader's sell of frac of their position, if we hold a real copy. Once per trader sell (tx)."""
+    bk = pf["books"].get(book_name()) or {}
+    p = (bk.get("positions") or {}).get(pid)
+    if not p or p.get("last_sell_tx") == tx:
+        return
+    p["last_sell_tx"] = tx
+    row = {"trader": p["trader"], "title": p["title"][:80], "us_slug": p["us_slug"], "trader_px": trader_px}
+    if stopped():
+        return log_order({**row, "status": "SKIP", "note": "sell: STOP file present"})
+    m, bbo = market(p["us_slug"])
+    mq = float(m["minimumTradeQty"])
+    qty = p["shares"] if frac >= 0.999 else math.floor(p["shares"] * frac / mq + 1e-9) * mq
+    if live():
+        try:
+            h = held(p["us_slug"])
+        except (requests.RequestException, ValueError, KeyError) as e:
+            return log_order({**row, "status": "SKIP", "note": f"sell: position read failed ({type(e).__name__})"})
+        qty = min(qty, h if p["long"] else -h)  # never sell more than we hold, never open the other side
+    if qty <= 0:
+        return log_order({**row, "status": "SKIP", "note": "sell: nothing held"})
+    order = build_sell(p["us_slug"], p["long"], trader_px - C.FALLBACK_EXIT_SLIPPAGE, float(m["orderPriceMinTickSize"]), qty)
+    row.update(intent=order["intent"], price_value=order["price"]["value"], qty=qty)
+    est = fills_at(order, bbo)
+    if est is None:
+        return log_order({**row, "status": "SKIP", "note": "sell: no bid near the trader's price; holding to settlement"})
+    status, oid, fq, fpx, fee, note = send(order)
+    if status == "DRY":
+        fq, fee, fpx = qty, qty * _fee(est), (est if p["long"] else 1 - est)
+    our_px = (fpx if p["long"] else 1 - fpx) if fpx is not None else None
+    log_order({**row, "status": status, "order_id": oid, "filled_qty": fq, "fill_px": our_px, "fee": round(fee, 4), "note": note})
+    if fq:
+        k = fq / p["shares"]
+        basis = (p["cost"] + p["fee"]) * k
+        pnl = fq * our_px - fee - basis
+        bk["cash"] += fq * our_px - fee
+        bk["fees"] += fee
+        bk["realized_pnl"] += pnl
+        p["shares"] -= fq; p["cost"] *= 1 - k; p["fee"] *= 1 - k
+        log_fill({"time_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S"), "book": book_name(),
+                  "action": "SELL", "trader": p["trader"], "title": p["title"], "outcome": p["outcome"],
+                  "category": p["category"], "our_price": round(our_px, 4), "shares": round(fq, 2),
+                  "usdc": round(fq * our_px, 2), "fee": round(fee, 4), "pnl": round(pnl, 2),
+                  "condition_id": p["condition_id"], "token_id": p["token_id"], "event_slug": p["event_slug"],
+                  "note": f"{status} {oid}: trader sold {frac:.0%}".strip()})
+        if p["shares"] < 0.01:
+            del bk["positions"][pid]
+
+
+def report():
+    """Real (or dry) fills vs the paper US price: count, fill rate and average slippage in cents."""
+    if not os.path.exists(ORDERS):
+        return print("no orders yet")
+    rows = [r for r in csv.DictReader(open(ORDERS)) if r["intent"].startswith("ORDER_INTENT_BUY")]
+    for mode in ("dry", "live"):
+        rs = [r for r in rows if r["mode"] == mode]
+        sent = [r for r in rs if r["status"] in ("DRY", "FILLED", "NO_FILL", "UNKNOWN", "REJECTED")]
+        filled = [r for r in sent if float(r["filled_qty"] or 0) > 0]
+        slip = [float(r["slip_c"]) for r in filled if r["slip_c"]]
+        print(f"{mode}: {len(rs)} buy signals, {len(sent)} sent, {len(filled)} filled"
+              + (f", slippage vs paper {sum(slip) / len(slip):+.2f}c" if slip else ""))
+
+
+if __name__ == "__main__":
+    report()

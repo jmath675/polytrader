@@ -340,8 +340,8 @@ const CS = D.strategy || null, CUR_DAY = CS ? utcDay(CS.since_utc) : null;
 const S = { mode: "live", gran: "day", book: "__all", period: null, cur: !!CS, bookSort: ["roi", -1], trSort: ["pnl", -1], openSort: ["start", 1] };
 const BOOKS = Object.fromEntries(D.books.map(b => [b.name, b]));
 const LIVE_T = new Set(D.live_traders || []);
-const MODE_NAME = { live: "Live candidates", testing: "Testing", all: "All books" };
-const isLiveRow = (b, t) => BOOKS[b] && BOOKS[b].live && LIVE_T.has(t);
+const MODE_NAME = { live: "Live (real money)", testing: "Testing", all: "All books" };
+const isLiveRow = (b, t) => BOOKS[b] && BOOKS[b].live;  // Dec 15: live = real-money trades only
 
 // ---------- helpers ----------
 const $ = id => document.getElementById(id);
@@ -742,7 +742,8 @@ function renderSpotlight() {
 // ---------- current strategy: backtest vs live since the rules took effect ----------
 function renderStrategy() {
   const box = $("strategy");
-  if (!CS) { box.style.display = "none"; return; }
+  if (!CS || S.mode === "live") { box.style.display = "none"; return; }  // paper vs backtest: a Testing view
+  box.style.display = "";
   const bt = CS.backtest, L = CS.live;
   const liveA = { pnl: L.pnl, basis: L.basis, closes: L.closes, pp: L.pp, bb: L.bb, pb: L.pb };
   const R = L.basis ? L.pnl / L.basis : null, h = L.closes >= 10 ? roiHalf(liveA) : null;
@@ -755,7 +756,7 @@ function renderStrategy() {
   const pace = L.buys / days, btPace = bt.bets / 75;
   box.innerHTML = `<h2>Current strategy</h2><p class="sub">${esc(CS.rules)}. Started ${started}.</p>`
     + `<div class="fr"><div class="nm">Backtest<small>${bt.bets.toLocaleString()} bets · ${esc(bt.span)} · ${smoney(bt.pnl)}</small></div>${bar(bt.roi, bt.lo, bt.hi, stB)}<div class="val ${stB}">${pct(bt.roi)}<small>${bt.ci} ${pct(bt.lo)} to ${pct(bt.hi)}</small></div></div>`
-    + `<div class="fr"><div class="nm">Live so far<small>${L.closes.toLocaleString()} closed of ${L.buys.toLocaleString()} copied · ${smoney(L.pnl)}</small></div>${R == null ? `<div class="track"><div class="zero" style="left:${X(0)}%"></div></div>` : bar(R, h == null ? null : R - h, h == null ? null : R + h, stL)}<div class="val ${stL}">${R == null ? "–" : pct(R)}<small>${R == null ? "nothing closed yet" : h == null ? "too few to tell" : "95% ±" + (h * 100).toFixed(0) + " pts"}</small></div></div>`
+    + `<div class="fr"><div class="nm">Paper, live books<small>${L.closes.toLocaleString()} closed of ${L.buys.toLocaleString()} copied · ${smoney(L.pnl)}</small></div>${R == null ? `<div class="track"><div class="zero" style="left:${X(0)}%"></div></div>` : bar(R, h == null ? null : R - h, h == null ? null : R + h, stL)}<div class="val ${stL}">${R == null ? "–" : pct(R)}<small>${R == null ? "nothing closed yet" : h == null ? "too few to tell" : "95% ±" + (h * 100).toFixed(0) + " pts"}</small></div></div>`
     + axisRow(sc)
     + `<div class="facts" style="margin-top:10px">`
     + `<div><div class="k">Copies per day</div><div class="v">${pace < 10 ? pace.toFixed(1) : Math.round(pace)}</div><div class="s">backtest ${Math.round(btPace)}/day</div></div>`
@@ -838,7 +839,7 @@ function renderAll() {
   $("booksTitle").textContent = `Books · ${modeName} · ${periodName().toLowerCase()}`;
   table($("booksTable"), [
     { k: "name", t: "Book", f: r => esc(r.name), asc: true },
-    { k: "live", t: "Status", f: r => r.live ? (S.mode === "testing" ? "Kept book, other traders" : "✓ Live candidate") : "Out (testing)", sort: r => r.live ? 1 : 0 },
+    { k: "live", t: "Status", f: r => r.live ? (S.mode === "testing" ? "Kept book, other traders" : "✓ Real money") : "Testing", sort: r => r.live ? 1 : 0 },
     { k: "mode", t: "Mode", f: r => esc(r.mode) + (r.stake ? ` · $${r.stake}` : ""), asc: true },
     { k: "buys", t: "Copies", f: r => r.buys.toLocaleString() },
     { k: "closes", t: "Closed", f: r => r.closes.toLocaleString() },
@@ -860,7 +861,7 @@ function renderAll() {
     const eq = bk.cash + bk.open_cost;
     $("bookInfo").style.display = "";
     $("bookInfo").innerHTML = `<h2>${esc(bk.name)}${bk.active ? "" : " <span class='muted'>(retired)</span>"}</h2>`
-      + `<p class="note"><b>${bk.live ? "✓ Live candidate" : "Out of consideration (testing)"}:</b> ${esc(bk.why)}</p>`
+      + `<p class="note"><b>${bk.live ? "✓ Real money" : "Testing"}:</b> ${esc(bk.why)}</p>`
       + `<p class="note">${esc(bk.note || "No description in config.py.")}</p>`
       + `<div class="kv"><span>Mode <b>${esc(bk.mode)}</b></span><span>Stake <b>${bk.stake ? "$" + bk.stake : "–"}</b></span><span>Trader source <b>${esc(bk.source)}</b></span>`
       + `<span>Cash <b>${money(bk.cash, 2)}</b></span><span>Equity at cost <b>${money(eq, 2)}</b> (${pct(eq / bk.start_cash - 1, 2)})</span>`
@@ -899,7 +900,7 @@ const opt = b => `<option value="${esc(b.name)}">${esc(b.name)}${b.active ? "" :
 const byName = (a, b) => (b.active - a.active) || a.name.localeCompare(b.name);
 function buildSelect() {
   const live = D.books.filter(b => b.live).sort(byName), rest = D.books.filter(b => !b.live).sort(byName);
-  const all = `<option value="__all">${{ live: "All live candidates combined", testing: "All testing combined", all: "All books combined" }[S.mode]}</option>`;
+  const all = `<option value="__all">${{ live: "All real-money trades", testing: "All testing combined", all: "All books combined" }[S.mode]}</option>`;
   sel.innerHTML = all + (S.mode === "live" ? live.map(opt).join("")
     : S.mode === "testing" ? `<optgroup label="Out of consideration">${rest.map(opt).join("")}</optgroup><optgroup label="Kept books, other traders">${live.map(opt).join("")}</optgroup>`
     : `<optgroup label="Live candidates">${live.map(opt).join("")}</optgroup><optgroup label="Out of consideration (testing)">${rest.map(opt).join("")}</optgroup>`);
