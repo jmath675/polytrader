@@ -4363,8 +4363,8 @@
    "start_cash": 10000.0
   },
   "millionaires": {
-   "cash": 6702.9028525709455,
-   "fees": 1158.3046783653838,
+   "cash": 6702.257315391192,
+   "fees": 1158.9673414603371,
    "pending": {},
    "positions": {
     "0x629bc4a1e53e1d475beb7ea3d388791e96dd995a:55764212211467781322980371912612507865974994976253196346176314491480419639168": {
@@ -4415,20 +4415,20 @@
      "trader_price": 0.5500000562,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1035611234148738607904148271337742199048523186128035680120392447726133969153": {
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1035611234148738607904148271337742199048523186128035680120392447726133969152": {
      "category": "Sports",
      "condition_id": "0x024a229b9821173f518a73ec26f6a5b4e9000300000000000000000000000100",
-     "cost": 9.815806393034704,
+     "cost": 9.529754275286011,
      "event_slug": "epl-sun-cry-2026-12-20",
-     "fee": 0.18419360696529624,
+     "fee": 0.4702457247139883,
      "fee_rate": 0.0695,
-     "opened_utc": "2026-12-12 19:46",
-     "outcome": "No",
-     "shares": 13.4463101274448,
+     "opened_utc": "2026-12-15 11:11",
+     "outcome": "Yes",
+     "shares": 32.861221638917286,
      "title": "Will Sunderland AFC vs. Crystal Palace FC end in a draw?",
-     "token_id": "1035611234148738607904148271337742199048523186128035680120392447726133969153",
+     "token_id": "1035611234148738607904148271337742199048523186128035680120392447726133969152",
      "trader": "VeryLucky888",
-     "trader_price": 0.7100000116,
+     "trader_price": 0.28,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1037902987061406346153375477000418200878765346653046892804589909872744595457": {
@@ -6016,11 +6016,11 @@
      "wallet": "0xf705fa045201391d9632b7f3cde06a5e24453ca7"
     }
    },
-   "realized_pnl": -2340.9746301071496,
+   "realized_pnl": -2341.620167286903,
    "start_cash": 10000.0
   },
   "millionaires_limit": {
-   "cash": 9913.97523708265,
+   "cash": 9911.30523684265,
    "fees": 42.93905150430067,
    "pending": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1028840642594233431770472922820744650644185132764884721947022241524455833857": {
@@ -6040,6 +6040,25 @@
      "trader": "VeryLucky888",
      "trader_price": 0.8300000017,
      "tx": "0x6bddff4319e2a88199e0327b044dc1ba41a3cf13b604fe74b1c6466424641ba5",
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1035611234148738607904148271337742199048523186128035680120392447726133969152": {
+     "bid": 0.28,
+     "book": "millionaires_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0x024a229b9821173f518a73ec26f6a5b4e9000300000000000000000000000100",
+     "event_slug": "epl-sun-cry-2026-12-20",
+     "market_slug": "epl-sun-cry-2026-12-20-draw",
+     "outcome": "Yes",
+     "posted_ts": 1797333150,
+     "time_utc": "2026-12-15 11:11",
+     "title": "Will Sunderland AFC vs. Crystal Palace FC end in a draw?",
+     "token_id": "1035611234148738607904148271337742199048523186128035680120392447726133969152",
+     "trade_ts": 1797333089,
+     "trader": "VeryLucky888",
+     "trader_price": 0.28,
+     "tx": "0xf6ee0a0c18f239619589f2909741a96227682b65948a091fa4791ff2aabd77aa",
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1179815272607754407911047783797361960739121729221262406218018766958738014465": {
@@ -6098,25 +6117,6 @@
      "trader_price": 0.48,
      "tx": "0xae28b88f5a9379f1b031e269c507977bf32dc412026556b2415cf786d0681286",
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:534986152140632938778868370492827983672140967007936867657496693931153293312": {
-     "bid": 0.62,
-     "book": "millionaires_limit",
-     "budget": 10.0,
-     "category": "Sports",
-     "condition_id": "0x012eca9b42b1da64526632dff48555bcb9000000000000000000000000000000",
-     "event_slug": "cs2-lg6-mnte-2026-12-15",
-     "market_slug": "cs2-lg6-mnte-2026-12-15",
-     "outcome": "Luminosity",
-     "posted_ts": 1797332814,
-     "time_utc": "2026-12-15 11:06",
-     "title": "Counter-Strike: Luminosity vs Monte (BO1) - DraculaN Group H",
-     "token_id": "534986152140632938778868370492827983672140967007936867657496693931153293312",
-     "trade_ts": 1797332796,
-     "trader": "VeryLucky888",
-     "trader_price": 0.62,
-     "tx": "0x610f317e620217bd47cbc655c47286f777978afd09a364d6567c135819519837",
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     }
    },
    "positions": {
@@ -6150,6 +6150,22 @@
      "token_id": "455345653323433621612345399064554205485622830909911163940773862523294187520",
      "trader": "VeryLucky888",
      "trader_price": 0.48,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:534986152140632938778868370492827983672140967007936867657496693931153293312": {
+     "category": "Sports",
+     "condition_id": "0x012eca9b42b1da64526632dff48555bcb9000000000000000000000000000000",
+     "cost": 2.6700002400000002,
+     "event_slug": "cs2-lg6-mnte-2026-12-15",
+     "fee": 0.0,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-15 11:11",
+     "outcome": "Luminosity",
+     "shares": 4.306452,
+     "title": "Counter-Strike: Luminosity vs Monte (BO1) - DraculaN Group H",
+     "token_id": "534986152140632938778868370492827983672140967007936867657496693931153293312",
+     "trader": "VeryLucky888",
+     "trader_price": 0.62,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:677985499975972063840512293673434884708660475453922566201905914216957607936": {
@@ -6646,8 +6662,8 @@
    "start_cash": 10000.0
   },
   "millionaires_rules": {
-   "cash": 8369.253052737895,
-   "fees": 668.7733322074099,
+   "cash": 8368.607515558142,
+   "fees": 669.4359953023632,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1035611234148738607904148271337742199048523186128035680120392447726133968897": {
@@ -6666,20 +6682,20 @@
      "trader_price": 0.5500000562,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1035611234148738607904148271337742199048523186128035680120392447726133969153": {
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1035611234148738607904148271337742199048523186128035680120392447726133969152": {
      "category": "Sports",
      "condition_id": "0x024a229b9821173f518a73ec26f6a5b4e9000300000000000000000000000100",
-     "cost": 9.815806393034704,
+     "cost": 9.529754275286011,
      "event_slug": "epl-sun-cry-2026-12-20",
-     "fee": 0.18419360696529624,
+     "fee": 0.4702457247139883,
      "fee_rate": 0.0695,
-     "opened_utc": "2026-12-12 19:46",
-     "outcome": "No",
-     "shares": 13.4463101274448,
+     "opened_utc": "2026-12-15 11:11",
+     "outcome": "Yes",
+     "shares": 32.861221638917286,
      "title": "Will Sunderland AFC vs. Crystal Palace FC end in a draw?",
-     "token_id": "1035611234148738607904148271337742199048523186128035680120392447726133969153",
+     "token_id": "1035611234148738607904148271337742199048523186128035680120392447726133969152",
      "trader": "VeryLucky888",
-     "trader_price": 0.7100000116,
+     "trader_price": 0.28,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1037902987061406346153375477000418200878765346653046892804589909872744595457": {
@@ -7755,7 +7771,7 @@
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     }
    },
-   "realized_pnl": -996.1422858519608,
+   "realized_pnl": -996.7878230317142,
    "start_cash": 10000.0
   },
   "millionaires_usgate": {
@@ -7767,8 +7783,8 @@
    "start_cash": 10000.0
   },
   "millionaires_usgate1c": {
-   "cash": 8771.724665488997,
-   "fees": 525.5895291057278,
+   "cash": 8771.202585580679,
+   "fees": 526.2547316648879,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1028840642594233431770472922820744650644185132764884721947022241524455833857": {
@@ -7803,20 +7819,20 @@
      "trader_price": 0.5800001092,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1035611234148738607904148271337742199048523186128035680120392447726133969153": {
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1035611234148738607904148271337742199048523186128035680120392447726133969152": {
      "category": "Sports",
      "condition_id": "0x024a229b9821173f518a73ec26f6a5b4e9000300000000000000000000000100",
-     "cost": 9.809114629313557,
+     "cost": 9.52975427528601,
      "event_slug": "epl-sun-cry-2026-12-20",
-     "fee": 0.19088537068644185,
+     "fee": 0.4702457247139882,
      "fee_rate": 0.0695,
-     "opened_utc": "2026-12-13 07:47",
-     "outcome": "No",
-     "shares": 13.623770318491053,
+     "opened_utc": "2026-12-15 11:11",
+     "outcome": "Yes",
+     "shares": 32.86122163891728,
      "title": "Will Sunderland AFC vs. Crystal Palace FC end in a draw?",
-     "token_id": "1035611234148738607904148271337742199048523186128035680120392447726133969153",
+     "token_id": "1035611234148738607904148271337742199048523186128035680120392447726133969152",
      "trader": "VeryLucky888",
-     "trader_price": 0.7100000116,
+     "trader_price": 0.28,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1037902987061406346153375477000418200878765346653046892804589909872744595713": {
@@ -8732,12 +8748,12 @@
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     }
    },
-   "realized_pnl": -672.9201640639145,
+   "realized_pnl": -673.442243972232,
    "start_cash": 10000.0
   },
   "millionaires_usgate2c": {
-   "cash": 8309.810795607002,
-   "fees": 664.2485252663934,
+   "cash": 8309.165258427249,
+   "fees": 664.9111883613466,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1028840642594233431770472922820744650644185132764884721947022241524455833857": {
@@ -8772,20 +8788,20 @@
      "trader_price": 0.5500000562,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1035611234148738607904148271337742199048523186128035680120392447726133969153": {
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1035611234148738607904148271337742199048523186128035680120392447726133969152": {
      "category": "Sports",
      "condition_id": "0x024a229b9821173f518a73ec26f6a5b4e9000300000000000000000000000100",
-     "cost": 9.815806393034704,
+     "cost": 9.52975427528601,
      "event_slug": "epl-sun-cry-2026-12-20",
-     "fee": 0.18419360696529624,
+     "fee": 0.4702457247139882,
      "fee_rate": 0.0695,
-     "opened_utc": "2026-12-12 19:46",
-     "outcome": "No",
-     "shares": 13.4463101274448,
+     "opened_utc": "2026-12-15 11:11",
+     "outcome": "Yes",
+     "shares": 32.86122163891728,
      "title": "Will Sunderland AFC vs. Crystal Palace FC end in a draw?",
-     "token_id": "1035611234148738607904148271337742199048523186128035680120392447726133969153",
+     "token_id": "1035611234148738607904148271337742199048523186128035680120392447726133969152",
      "trader": "VeryLucky888",
-     "trader_price": 0.7100000116,
+     "trader_price": 0.28,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1037902987061406346153375477000418200878765346653046892804589909872744595457": {
@@ -10133,7 +10149,7 @@
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     }
    },
-   "realized_pnl": -885.8608494514632,
+   "realized_pnl": -886.5063866312166,
    "start_cash": 10000.0
   },
   "monthly_picks": {
@@ -10928,7 +10944,7 @@
   "clv_strong:0x19af615ae0679927f75a22f70ec6ce0521fe489c": 1796937517,
   "clv_strong:0x2c866881290c2197960f06448d3a236d9f20d939": 1797295007,
   "clv_strong:0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": 1797320336,
-  "clv_strong:0x52ed504e3c3c7cfceaa61dc4f23a6e29d79f8db7": 1797329464,
+  "clv_strong:0x52ed504e3c3c7cfceaa61dc4f23a6e29d79f8db7": 1797333056,
   "clv_strong:0x54ac698b73ded7cba348bec6a8a9af0299ee47e6": 1796937517,
   "clv_strong:0x54ce7dd357766fc3255645e55ef41edd51cc9f80": 1797322532,
   "clv_strong:0x5559149a3cad2939ddadbbb7b52a4a48b0cb7c30": 1797311431,
@@ -11074,9 +11090,9 @@
   "consistent_limit:0xeda67a7fbbc9153b1163cce738eea503ec9c84c5": 1797264496,
   "consistent_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1797331974,
   "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796616295,
-  "conviction:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797332128,
+  "conviction:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797332998,
   "conviction:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1797326561,
-  "conviction:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797332984,
+  "conviction:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797333089,
   "conviction:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797324845,
   "conviction:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797306677,
   "conviction_live:0x1d3a805284bc8029cd6acd06d5a2b8b2b1807b63": 1797314310,
@@ -11103,11 +11119,11 @@
   "edge_sized_usgate:0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": 1797320336,
   "edge_sized_usgate:0x44d96b8f1d8a5ed20f902b9f1f01efeeb0341bc7": 1797280518,
   "edge_sized_usgate:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796678228,
-  "edge_sized_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797332128,
+  "edge_sized_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797332998,
   "edge_sized_usgate:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796700494,
   "edge_sized_usgate:0x5559149a3cad2939ddadbbb7b52a4a48b0cb7c30": 1797311431,
   "edge_sized_usgate:0x56280cd4cf8f902b3971338ddb04038e9dbfabbc": 1797310200,
-  "edge_sized_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797332984,
+  "edge_sized_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797333089,
   "edge_sized_usgate:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797274820,
   "edge_sized_usgate:0x96020c20842a5175e3e0aeef7843d1dbb7bc4d02": 1797332922,
   "edge_sized_usgate:0x970998da056e60c707d9b1fc55cfdf3d68c252ab": 1797306228,
@@ -11127,15 +11143,15 @@
   "edge_sized_usgate:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1797293303,
   "edge_sized_usgate:0xeecca68c6ba447d104fe8945aa143344dd858392": 1797210997,
   "edge_sized_usgate:0xf64745161e46cbd2143f021edd92cf6bed850ccb": 1797307313,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797332128,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797332128,
-  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797332128,
-  "hrh_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797332128,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797332998,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797332998,
+  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797332998,
+  "hrh_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797332998,
   "millionaires:0x44c1dfe43260c94ed4f1d00de2e1f80fb113ebc1": 1796151890,
   "millionaires:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797332984,
+  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797333089,
   "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
@@ -11151,7 +11167,7 @@
   "millionaires:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_limit:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797332984,
+  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797333089,
   "millionaires_limit:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_limit:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_limit:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -11162,28 +11178,28 @@
   "millionaires_limit:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797197330,
   "millionaires_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_mid:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796601189,
-  "millionaires_mid:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797332984,
+  "millionaires_mid:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797333089,
   "millionaires_mid:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796601189,
   "millionaires_mid:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796601189,
   "millionaires_mid:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797306677,
   "millionaires_mid:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797197071,
   "millionaires_mid:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797197330,
   "millionaires_rules:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796678228,
-  "millionaires_rules:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797332984,
+  "millionaires_rules:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797333089,
   "millionaires_rules:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796678228,
   "millionaires_rules:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796678228,
   "millionaires_rules:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797306677,
   "millionaires_rules:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797197071,
   "millionaires_rules:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797197330,
   "millionaires_usgate1c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
-  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797332984,
+  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797333089,
   "millionaires_usgate1c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate1c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate1c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797306677,
   "millionaires_usgate1c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797197071,
   "millionaires_usgate1c:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797197330,
   "millionaires_usgate2c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
-  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797332984,
+  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797333089,
   "millionaires_usgate2c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate2c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate2c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797306677,
@@ -11217,7 +11233,7 @@
   "nonsports_limit:0x033eeb3efed4a42059faace467c5c3f6eb2e1bb9": 1797303984,
   "nonsports_limit:0x052f4191cd324a348835a846d34df5b0061e53fb": 1796630955,
   "nonsports_limit:0x054964a95e2cb3fc2105a62a1edf3da44979c052": 1797250428,
-  "nonsports_limit:0x08a0669cbac171dd04a05e8afcdc1af34a6ed057": 1797332976,
+  "nonsports_limit:0x08a0669cbac171dd04a05e8afcdc1af34a6ed057": 1797333081,
   "nonsports_limit:0x0b0e1eb890038cc0f98d26d34842bbe4d1434826": 1796564683,
   "nonsports_limit:0x0b26ff26b13bb76eebfb26e7c3944312da726091": 1797276933,
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796427817,
@@ -11299,7 +11315,7 @@
   "nonsports_limit:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796643964,
   "nonsports_limit:0xc289082ddba5a95e95efa216adbed7cc8ab4ab37": 1797196933,
   "nonsports_limit:0xc4a68d127318fd917a188c35e839a0707e374e4e": 1796645278,
-  "nonsports_limit:0xc9f4bec86118be62d973fd53004efca8fed8c1e4": 1797332819,
+  "nonsports_limit:0xc9f4bec86118be62d973fd53004efca8fed8c1e4": 1797333033,
   "nonsports_limit:0xd1049158a102840ce595efc6ab683a0cb6fbacef": 1796635750,
   "nonsports_limit:0xd202bf6d89dc6bab1b9f00ead175f75466348973": 1797255796,
   "nonsports_limit:0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2": 1797249601,
@@ -11324,9 +11340,9 @@
   "nonsports_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1797228058,
   "nonsports_limit:0xf80f9b46df603ac061c7c52e9f98b2a703e15b8e": 1797250428,
   "nonsports_limit:0xfbe66593e49c4e7a7180a2582f041158bfb800f8": 1796638724,
-  "takentrades:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797332128,
+  "takentrades:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797332998,
   "takentrades:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1797326561,
-  "takentrades:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797332984,
+  "takentrades:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797333089,
   "takentrades:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797324845,
   "takentrades:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797306677,
   "tryout:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
@@ -11469,8 +11485,28 @@
   "us_usgate:0xedbb42bbfc9ad660396989a0aafebdb724f8c766": 1797280518,
   "us_usgate:0xfb88f6a86b877d2704328fc9f1ed63b41f8b0e4c": 1797307409
  },
- "last_run_utc": "2026-12-15 11:10",
+ "last_run_utc": "2026-12-15 11:12",
  "taker_wait": {
+  "clv_strong|0xd41f9bf4e8ad20e0f2e907c8c9e555538d8810a2ad977402d17246610c2d5407|44185899925397390810452286189313428292938877853445167729654555665914890514917": {
+   "book": "clv_strong",
+   "tr": {
+    "condition_id": "0xf74fbfa2220eb377e6c001015f5ef249941bc3ab4254757fbfdcec06ffecb779",
+    "event_slug": "nba-lal-min-2026-12-16",
+    "outcome": "Timberwolves",
+    "price": 0.57000000039775,
+    "seen_ts": 1797333056.772332,
+    "side": "BUY",
+    "size": 930.232559,
+    "slug": "nba-lal-min-2026-12-16",
+    "timestamp": 1797333056,
+    "title": "Lakers vs. Timberwolves",
+    "token_id": "44185899925397390810452286189313428292938877853445167729654555665914890514917",
+    "transaction_hash": "0xd41f9bf4e8ad20e0f2e907c8c9e555538d8810a2ad977402d17246610c2d5407",
+    "type": "TRADE"
+   },
+   "trader": "Tys0n8686",
+   "wallet": "0x52ed504e3c3c7cfceaa61dc4f23a6e29d79f8db7"
+  },
   "clv_usgate|0x3d63c19590696a17cb137fd184ec1a44b865919077d91101777700fd9554d561|1614966996620387701432394864791536852850385298297862546604616675898922369024": {
    "book": "clv_usgate",
    "tr": {
@@ -11587,62 +11623,6 @@
    "trader": "0x4278F7E5CB5f2d68d204d7403270c79CB07e0E92-1762724768941",
    "wallet": "0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92"
   },
-  "conviction_live|0x6ae5bdab8aacb215e3438691c0fc9c43dd1088ae6f9d38695afba3b9c78a5a5f|768537958583566621586586458450045401071777240828481196292514099986434097153": {
-   "book": "conviction_live",
-   "tr": {
-    "bio": "JAM",
-    "condition_id": "0x01b2fa213aeb0ed87f675d465575db5481000000000000000000000000000000",
-    "event_slug": "cs2-spe1-ytigeres-2026-12-15",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/counter-strike-image-16c415c538.png",
-    "name": "JAMJAMJAM4",
-    "outcome": "Young TigeRES",
-    "outcome_index": 1,
-    "price": 0.3400000046,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0xe8c4d68aff65b38cac46987b9b65e01eb47d395d",
-    "pseudonym": "Obvious-Geyser-Cutlet",
-    "side": "BUY",
-    "size": 30.303029,
-    "slug": "cs2-spe1-ytigeres-2026-12-15",
-    "timestamp": 1797332429,
-    "title": "Counter-Strike: Spectre Esports vs Young TigeRES (BO3) - ESL Challenger League Europe Finals Playoffs",
-    "token_id": "768537958583566621586586458450045401071777240828481196292514099986434097153",
-    "transaction_hash": "0x6ae5bdab8aacb215e3438691c0fc9c43dd1088ae6f9d38695afba3b9c78a5a5f",
-    "type": "TRADE",
-    "usdc_size": 10.30303
-   },
-   "trader": "JAMJAMJAM4",
-   "wallet": "0xe8c4d68aff65b38cac46987b9b65e01eb47d395d"
-  },
-  "conviction_live|0xdff87fbee6a5d46e17d28fb73da39d414c4f036f231c5f37eb9e571f0c50244b|768537958583566621586586458450045401071777240828481196292514099986434097153": {
-   "book": "conviction_live",
-   "tr": {
-    "bio": "JAM",
-    "condition_id": "0x01b2fa213aeb0ed87f675d465575db5481000000000000000000000000000000",
-    "event_slug": "cs2-spe1-ytigeres-2026-12-15",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/counter-strike-image-16c415c538.png",
-    "name": "JAMJAMJAM4",
-    "outcome": "Young TigeRES",
-    "outcome_index": 1,
-    "price": 0.3400000021,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0xe8c4d68aff65b38cac46987b9b65e01eb47d395d",
-    "pseudonym": "Obvious-Geyser-Cutlet",
-    "side": "BUY",
-    "size": 75.757576,
-    "slug": "cs2-spe1-ytigeres-2026-12-15",
-    "timestamp": 1797332429,
-    "title": "Counter-Strike: Spectre Esports vs Young TigeRES (BO3) - ESL Challenger League Europe Finals Playoffs",
-    "token_id": "768537958583566621586586458450045401071777240828481196292514099986434097153",
-    "transaction_hash": "0xdff87fbee6a5d46e17d28fb73da39d414c4f036f231c5f37eb9e571f0c50244b",
-    "type": "TRADE",
-    "usdc_size": 25.757576
-   },
-   "trader": "JAMJAMJAM4",
-   "wallet": "0xe8c4d68aff65b38cac46987b9b65e01eb47d395d"
-  },
   "conviction|0x178f264fc7c5b3995d61366cf52627c8c40dced2346676512cc5305ac5f4a487|555847394115489423226255967614116627488372315356620189501824536254085070848": {
    "book": "conviction",
    "tr": {
@@ -11671,34 +11651,6 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "conviction|0x351cd6e6498c9a4672e56baf5e5502baa7c427576c481586ec6d93ecec4e4623|1344480654940928993959052397597032349672211991021213327252265724636357984769": {
-   "book": "conviction",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x02f8f2f725dae780ba1af90901401e28e1000300000000000000000000000200",
-    "event_slug": "",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/soccer-leagues/egy1.png",
-    "name": "VeryLucky888",
-    "outcome": "No",
-    "outcome_index": 999,
-    "price": 0.68,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 9.375,
-    "slug": "egy1-egs-aqs-2026-12-15-aqs",
-    "timestamp": 1797332538,
-    "title": "Will Abo Qir Semad SC win on 2026-12-15?",
-    "token_id": "1344480654940928993959052397597032349672211991021213327252265724636357984769",
-    "transaction_hash": "0x351cd6e6498c9a4672e56baf5e5502baa7c427576c481586ec6d93ecec4e4623",
-    "type": "TRADE",
-    "usdc_size": 6.375
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
   "conviction|0x42c2f5e1962ad34fc74a5e8867488be382b3c77b95d5afe16e1ff6fd8f09af74|1179815272607754407911047783797361960739121729221262406218018766958738014465": {
    "book": "conviction",
    "tr": {
@@ -11723,6 +11675,34 @@
     "transaction_hash": "0x42c2f5e1962ad34fc74a5e8867488be382b3c77b95d5afe16e1ff6fd8f09af74",
     "type": "TRADE",
     "usdc_size": 3.836838
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "conviction|0x480e45844e5688d656354641b94ca5baf2a35ace9dd943e9967091391391eef6|975062861222988570279826661523576544208825477794765967274872379557927714816": {
+   "book": "conviction",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x0227ddb39f1e059b7a33c932678015a4b2000300000000000000000000000000",
+    "event_slug": "egy1-wds-ccc-2026-12-15",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/soccer-leagues/egy1.png",
+    "name": "VeryLucky888",
+    "outcome": "Yes",
+    "outcome_index": 0,
+    "price": 0.31,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 10.0,
+    "slug": "egy1-wds-ccc-2026-12-15-wds",
+    "timestamp": 1797333042,
+    "title": "Will Wadi Degla SC win on 2026-12-15?",
+    "token_id": "975062861222988570279826661523576544208825477794765967274872379557927714816",
+    "transaction_hash": "0x480e45844e5688d656354641b94ca5baf2a35ace9dd943e9967091391391eef6",
+    "type": "TRADE",
+    "usdc_size": 3.1
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -11867,6 +11847,26 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "conviction|0x90ab69d7718513c9d1380ed5daba9ada54106f16c3ebe9e80d9cbf476359595b|65316616503596195439121092893919840845112746590108753379774126614740216167758": {
+   "book": "conviction",
+   "tr": {
+    "condition_id": "0xf4f56fe6082caa757f36a1fe3cc477fa744e34ef242ba8264cc247dded629737",
+    "event_slug": "nba-sas-cle-2026-12-15",
+    "outcome": "Under",
+    "price": 0.5400000002576039,
+    "seen_ts": 1797332998.3465245,
+    "side": "BUY",
+    "size": 621.108696,
+    "slug": "nba-sas-cle-2026-12-15-total-227pt5",
+    "timestamp": 1797332998,
+    "title": "Spurs vs. Cavaliers: O/U 227.5",
+    "token_id": "65316616503596195439121092893919840845112746590108753379774126614740216167758",
+    "transaction_hash": "0x90ab69d7718513c9d1380ed5daba9ada54106f16c3ebe9e80d9cbf476359595b",
+    "type": "TRADE"
+   },
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
   "conviction|0xa6939f3149ce2eabb2f41daa8d125f75d75d409b130e3f2ed245e8ca41b9cabd|534986152140632938778868370492827983672140967007936867657496693931153293313": {
    "book": "conviction",
    "tr": {
@@ -11895,6 +11895,34 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "conviction|0xab10e39c20ad26db7705d28f153cdca61f70dafe2ff3eddab1013bfb8ab74f23|832954719304617034443128344911648929111288173724194597688681228184131207169": {
+   "book": "conviction",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01d76f87ae4ead112d01424b4a42b70a09000000000000000000000000000000",
+    "event_slug": "spl-haz-qad-2026-12-15-more-markets",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/saudi-league-0eb74ab5b8.png",
+    "name": "VeryLucky888",
+    "outcome": "No",
+    "outcome_index": 1,
+    "price": 0.3800000738,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 4.064515,
+    "slug": "spl-haz-qad-2026-12-15-btts",
+    "timestamp": 1797333044,
+    "title": "Al Hazem SC vs. Al Qadisiyah Saudi Club: Both Teams to Score",
+    "token_id": "832954719304617034443128344911648929111288173724194597688681228184131207169",
+    "transaction_hash": "0xab10e39c20ad26db7705d28f153cdca61f70dafe2ff3eddab1013bfb8ab74f23",
+    "type": "TRADE",
+    "usdc_size": 1.544516
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "conviction|0xac796d303d5f3d0d7dad172ffe5b5f3b0c209e53c094de71c62a03fc7ae95b7b|455345653323433621612345399064554205485622830909911163940773862523294187520": {
    "book": "conviction",
    "tr": {
@@ -11919,62 +11947,6 @@
     "transaction_hash": "0xac796d303d5f3d0d7dad172ffe5b5f3b0c209e53c094de71c62a03fc7ae95b7b",
     "type": "TRADE",
     "usdc_size": 121.5
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
-  "conviction|0xc819642e40a56f11e7e9013882e3c690a9a008d893db1c8c4e3952f804498ed1|534986152140632938778868370492827983672140967007936867657496693931153293313": {
-   "book": "conviction",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x012eca9b42b1da64526632dff48555bcb9000000000000000000000000000000",
-    "event_slug": "cs2-lg6-mnte-2026-12-15",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/counter-strike-image-16c415c538.png",
-    "name": "VeryLucky888",
-    "outcome": "Monte",
-    "outcome_index": 1,
-    "price": 0.3400000037,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 65.151514,
-    "slug": "cs2-lg6-mnte-2026-12-15",
-    "timestamp": 1797332453,
-    "title": "Counter-Strike: Luminosity vs Monte (BO1) - DraculaN Group H",
-    "token_id": "534986152140632938778868370492827983672140967007936867657496693931153293313",
-    "transaction_hash": "0xc819642e40a56f11e7e9013882e3c690a9a008d893db1c8c4e3952f804498ed1",
-    "type": "TRADE",
-    "usdc_size": 22.151515
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
-  "conviction|0xcd937d1175d97a3483571b7b1f3349c90ae36b096f36a25077c81539d800ec23|738746485641570890074228557254540452149024210011079377972324809068297322497": {
-   "book": "conviction",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01a21d9e1559fc3872b4468acc7028026c000000000000000000000000000000",
-    "event_slug": "wta-tubello-teichma-2026-12-14",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/wta-logo-41f331bdf1.png",
-    "name": "VeryLucky888",
-    "outcome": "Jil Teichmann",
-    "outcome_index": 1,
-    "price": 0.64,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 50.0,
-    "slug": "wta-tubello-teichma-2026-12-14",
-    "timestamp": 1797332504,
-    "title": "Limoges: Alice Tubello vs Jil Teichmann",
-    "token_id": "738746485641570890074228557254540452149024210011079377972324809068297322497",
-    "transaction_hash": "0xcd937d1175d97a3483571b7b1f3349c90ae36b096f36a25077c81539d800ec23",
-    "type": "TRADE",
-    "usdc_size": 32.0
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -12035,6 +12007,54 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "conviction|0xf6ee0a0c18f239619589f2909741a96227682b65948a091fa4791ff2aabd77aa|1035611234148738607904148271337742199048523186128035680120392447726133969152": {
+   "book": "conviction",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x024a229b9821173f518a73ec26f6a5b4e9000300000000000000000000000100",
+    "event_slug": "epl-sun-cry-2026-12-20",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/Repetitive-markets/premier+league.jpg",
+    "name": "VeryLucky888",
+    "outcome": "Yes",
+    "outcome_index": 0,
+    "price": 0.28,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 117.38,
+    "slug": "epl-sun-cry-2026-12-20-draw",
+    "timestamp": 1797333089,
+    "title": "Will Sunderland AFC vs. Crystal Palace FC end in a draw?",
+    "token_id": "1035611234148738607904148271337742199048523186128035680120392447726133969152",
+    "transaction_hash": "0xf6ee0a0c18f239619589f2909741a96227682b65948a091fa4791ff2aabd77aa",
+    "type": "TRADE",
+    "usdc_size": 32.8664
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "hrh_usgate|0x90ab69d7718513c9d1380ed5daba9ada54106f16c3ebe9e80d9cbf476359595b|65316616503596195439121092893919840845112746590108753379774126614740216167758": {
+   "book": "hrh_usgate",
+   "tr": {
+    "condition_id": "0xf4f56fe6082caa757f36a1fe3cc477fa744e34ef242ba8264cc247dded629737",
+    "event_slug": "nba-sas-cle-2026-12-15",
+    "outcome": "Under",
+    "price": 0.5400000002576039,
+    "seen_ts": 1797332998.3465245,
+    "side": "BUY",
+    "size": 621.108696,
+    "slug": "nba-sas-cle-2026-12-15-total-227pt5",
+    "timestamp": 1797332998,
+    "title": "Spurs vs. Cavaliers: O/U 227.5",
+    "token_id": "65316616503596195439121092893919840845112746590108753379774126614740216167758",
+    "transaction_hash": "0x90ab69d7718513c9d1380ed5daba9ada54106f16c3ebe9e80d9cbf476359595b",
+    "type": "TRADE"
+   },
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
   "takentrades|0x178f264fc7c5b3995d61366cf52627c8c40dced2346676512cc5305ac5f4a487|555847394115489423226255967614116627488372315356620189501824536254085070848": {
    "book": "takentrades",
    "tr": {
@@ -12063,34 +12083,6 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "takentrades|0x351cd6e6498c9a4672e56baf5e5502baa7c427576c481586ec6d93ecec4e4623|1344480654940928993959052397597032349672211991021213327252265724636357984769": {
-   "book": "takentrades",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x02f8f2f725dae780ba1af90901401e28e1000300000000000000000000000200",
-    "event_slug": "",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/soccer-leagues/egy1.png",
-    "name": "VeryLucky888",
-    "outcome": "No",
-    "outcome_index": 999,
-    "price": 0.68,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 9.375,
-    "slug": "egy1-egs-aqs-2026-12-15-aqs",
-    "timestamp": 1797332538,
-    "title": "Will Abo Qir Semad SC win on 2026-12-15?",
-    "token_id": "1344480654940928993959052397597032349672211991021213327252265724636357984769",
-    "transaction_hash": "0x351cd6e6498c9a4672e56baf5e5502baa7c427576c481586ec6d93ecec4e4623",
-    "type": "TRADE",
-    "usdc_size": 6.375
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
   "takentrades|0x42c2f5e1962ad34fc74a5e8867488be382b3c77b95d5afe16e1ff6fd8f09af74|1179815272607754407911047783797361960739121729221262406218018766958738014465": {
    "book": "takentrades",
    "tr": {
@@ -12115,6 +12107,34 @@
     "transaction_hash": "0x42c2f5e1962ad34fc74a5e8867488be382b3c77b95d5afe16e1ff6fd8f09af74",
     "type": "TRADE",
     "usdc_size": 3.836838
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "takentrades|0x480e45844e5688d656354641b94ca5baf2a35ace9dd943e9967091391391eef6|975062861222988570279826661523576544208825477794765967274872379557927714816": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x0227ddb39f1e059b7a33c932678015a4b2000300000000000000000000000000",
+    "event_slug": "egy1-wds-ccc-2026-12-15",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/soccer-leagues/egy1.png",
+    "name": "VeryLucky888",
+    "outcome": "Yes",
+    "outcome_index": 0,
+    "price": 0.31,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 10.0,
+    "slug": "egy1-wds-ccc-2026-12-15-wds",
+    "timestamp": 1797333042,
+    "title": "Will Wadi Degla SC win on 2026-12-15?",
+    "token_id": "975062861222988570279826661523576544208825477794765967274872379557927714816",
+    "transaction_hash": "0x480e45844e5688d656354641b94ca5baf2a35ace9dd943e9967091391391eef6",
+    "type": "TRADE",
+    "usdc_size": 3.1
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -12259,6 +12279,26 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "takentrades|0x90ab69d7718513c9d1380ed5daba9ada54106f16c3ebe9e80d9cbf476359595b|65316616503596195439121092893919840845112746590108753379774126614740216167758": {
+   "book": "takentrades",
+   "tr": {
+    "condition_id": "0xf4f56fe6082caa757f36a1fe3cc477fa744e34ef242ba8264cc247dded629737",
+    "event_slug": "nba-sas-cle-2026-12-15",
+    "outcome": "Under",
+    "price": 0.5400000002576039,
+    "seen_ts": 1797332998.3465245,
+    "side": "BUY",
+    "size": 621.108696,
+    "slug": "nba-sas-cle-2026-12-15-total-227pt5",
+    "timestamp": 1797332998,
+    "title": "Spurs vs. Cavaliers: O/U 227.5",
+    "token_id": "65316616503596195439121092893919840845112746590108753379774126614740216167758",
+    "transaction_hash": "0x90ab69d7718513c9d1380ed5daba9ada54106f16c3ebe9e80d9cbf476359595b",
+    "type": "TRADE"
+   },
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
   "takentrades|0xa6939f3149ce2eabb2f41daa8d125f75d75d409b130e3f2ed245e8ca41b9cabd|534986152140632938778868370492827983672140967007936867657496693931153293313": {
    "book": "takentrades",
    "tr": {
@@ -12287,6 +12327,34 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "takentrades|0xab10e39c20ad26db7705d28f153cdca61f70dafe2ff3eddab1013bfb8ab74f23|832954719304617034443128344911648929111288173724194597688681228184131207169": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01d76f87ae4ead112d01424b4a42b70a09000000000000000000000000000000",
+    "event_slug": "spl-haz-qad-2026-12-15-more-markets",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/saudi-league-0eb74ab5b8.png",
+    "name": "VeryLucky888",
+    "outcome": "No",
+    "outcome_index": 1,
+    "price": 0.3800000738,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 4.064515,
+    "slug": "spl-haz-qad-2026-12-15-btts",
+    "timestamp": 1797333044,
+    "title": "Al Hazem SC vs. Al Qadisiyah Saudi Club: Both Teams to Score",
+    "token_id": "832954719304617034443128344911648929111288173724194597688681228184131207169",
+    "transaction_hash": "0xab10e39c20ad26db7705d28f153cdca61f70dafe2ff3eddab1013bfb8ab74f23",
+    "type": "TRADE",
+    "usdc_size": 1.544516
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "takentrades|0xac796d303d5f3d0d7dad172ffe5b5f3b0c209e53c094de71c62a03fc7ae95b7b|455345653323433621612345399064554205485622830909911163940773862523294187520": {
    "book": "takentrades",
    "tr": {
@@ -12311,62 +12379,6 @@
     "transaction_hash": "0xac796d303d5f3d0d7dad172ffe5b5f3b0c209e53c094de71c62a03fc7ae95b7b",
     "type": "TRADE",
     "usdc_size": 121.5
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
-  "takentrades|0xc819642e40a56f11e7e9013882e3c690a9a008d893db1c8c4e3952f804498ed1|534986152140632938778868370492827983672140967007936867657496693931153293313": {
-   "book": "takentrades",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x012eca9b42b1da64526632dff48555bcb9000000000000000000000000000000",
-    "event_slug": "cs2-lg6-mnte-2026-12-15",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/counter-strike-image-16c415c538.png",
-    "name": "VeryLucky888",
-    "outcome": "Monte",
-    "outcome_index": 1,
-    "price": 0.3400000037,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 65.151514,
-    "slug": "cs2-lg6-mnte-2026-12-15",
-    "timestamp": 1797332453,
-    "title": "Counter-Strike: Luminosity vs Monte (BO1) - DraculaN Group H",
-    "token_id": "534986152140632938778868370492827983672140967007936867657496693931153293313",
-    "transaction_hash": "0xc819642e40a56f11e7e9013882e3c690a9a008d893db1c8c4e3952f804498ed1",
-    "type": "TRADE",
-    "usdc_size": 22.151515
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
-  "takentrades|0xcd937d1175d97a3483571b7b1f3349c90ae36b096f36a25077c81539d800ec23|738746485641570890074228557254540452149024210011079377972324809068297322497": {
-   "book": "takentrades",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01a21d9e1559fc3872b4468acc7028026c000000000000000000000000000000",
-    "event_slug": "wta-tubello-teichma-2026-12-14",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/wta-logo-41f331bdf1.png",
-    "name": "VeryLucky888",
-    "outcome": "Jil Teichmann",
-    "outcome_index": 1,
-    "price": 0.64,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 50.0,
-    "slug": "wta-tubello-teichma-2026-12-14",
-    "timestamp": 1797332504,
-    "title": "Limoges: Alice Tubello vs Jil Teichmann",
-    "token_id": "738746485641570890074228557254540452149024210011079377972324809068297322497",
-    "transaction_hash": "0xcd937d1175d97a3483571b7b1f3349c90ae36b096f36a25077c81539d800ec23",
-    "type": "TRADE",
-    "usdc_size": 32.0
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -12427,61 +12439,33 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "us_usgate|0x6ae5bdab8aacb215e3438691c0fc9c43dd1088ae6f9d38695afba3b9c78a5a5f|768537958583566621586586458450045401071777240828481196292514099986434097153": {
-   "book": "us_usgate",
+  "takentrades|0xf6ee0a0c18f239619589f2909741a96227682b65948a091fa4791ff2aabd77aa|1035611234148738607904148271337742199048523186128035680120392447726133969152": {
+   "book": "takentrades",
    "tr": {
-    "bio": "JAM",
-    "condition_id": "0x01b2fa213aeb0ed87f675d465575db5481000000000000000000000000000000",
-    "event_slug": "cs2-spe1-ytigeres-2026-12-15",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/counter-strike-image-16c415c538.png",
-    "name": "JAMJAMJAM4",
-    "outcome": "Young TigeRES",
-    "outcome_index": 1,
-    "price": 0.3400000046,
-    "profile_image": "",
+    "bio": "",
+    "condition_id": "0x024a229b9821173f518a73ec26f6a5b4e9000300000000000000000000000100",
+    "event_slug": "epl-sun-cry-2026-12-20",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/Repetitive-markets/premier+league.jpg",
+    "name": "VeryLucky888",
+    "outcome": "Yes",
+    "outcome_index": 0,
+    "price": 0.28,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
     "profile_image_optimized": "",
-    "proxy_wallet": "0xe8c4d68aff65b38cac46987b9b65e01eb47d395d",
-    "pseudonym": "Obvious-Geyser-Cutlet",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
     "side": "BUY",
-    "size": 30.303029,
-    "slug": "cs2-spe1-ytigeres-2026-12-15",
-    "timestamp": 1797332429,
-    "title": "Counter-Strike: Spectre Esports vs Young TigeRES (BO3) - ESL Challenger League Europe Finals Playoffs",
-    "token_id": "768537958583566621586586458450045401071777240828481196292514099986434097153",
-    "transaction_hash": "0x6ae5bdab8aacb215e3438691c0fc9c43dd1088ae6f9d38695afba3b9c78a5a5f",
+    "size": 117.38,
+    "slug": "epl-sun-cry-2026-12-20-draw",
+    "timestamp": 1797333089,
+    "title": "Will Sunderland AFC vs. Crystal Palace FC end in a draw?",
+    "token_id": "1035611234148738607904148271337742199048523186128035680120392447726133969152",
+    "transaction_hash": "0xf6ee0a0c18f239619589f2909741a96227682b65948a091fa4791ff2aabd77aa",
     "type": "TRADE",
-    "usdc_size": 10.30303
+    "usdc_size": 32.8664
    },
-   "trader": "JAMJAMJAM4",
-   "wallet": "0xe8c4d68aff65b38cac46987b9b65e01eb47d395d"
-  },
-  "us_usgate|0xdff87fbee6a5d46e17d28fb73da39d414c4f036f231c5f37eb9e571f0c50244b|768537958583566621586586458450045401071777240828481196292514099986434097153": {
-   "book": "us_usgate",
-   "tr": {
-    "bio": "JAM",
-    "condition_id": "0x01b2fa213aeb0ed87f675d465575db5481000000000000000000000000000000",
-    "event_slug": "cs2-spe1-ytigeres-2026-12-15",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/counter-strike-image-16c415c538.png",
-    "name": "JAMJAMJAM4",
-    "outcome": "Young TigeRES",
-    "outcome_index": 1,
-    "price": 0.3400000021,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0xe8c4d68aff65b38cac46987b9b65e01eb47d395d",
-    "pseudonym": "Obvious-Geyser-Cutlet",
-    "side": "BUY",
-    "size": 75.757576,
-    "slug": "cs2-spe1-ytigeres-2026-12-15",
-    "timestamp": 1797332429,
-    "title": "Counter-Strike: Spectre Esports vs Young TigeRES (BO3) - ESL Challenger League Europe Finals Playoffs",
-    "token_id": "768537958583566621586586458450045401071777240828481196292514099986434097153",
-    "transaction_hash": "0xdff87fbee6a5d46e17d28fb73da39d414c4f036f231c5f37eb9e571f0c50244b",
-    "type": "TRADE",
-    "usdc_size": 25.757576
-   },
-   "trader": "JAMJAMJAM4",
-   "wallet": "0xe8c4d68aff65b38cac46987b9b65e01eb47d395d"
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   }
  }
 }
