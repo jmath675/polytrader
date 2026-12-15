@@ -1,0 +1,17 @@
+rule,disc_n,disc_win,disc_ci,hold_n,hold_win,hold_ci,pm_T3d_n,pm_T3d_win,promising,disc_corr,disc_cn,hold_corr,hold_cn
+"PT1 off primetime win>=14, fade",118,0.483,0.09,99,0.515,0.098,33.0,0.576,False,0.022,122,-0.016,100
+"PT2 off primetime win>=21, fade",59,0.373,0.123,45,0.511,0.146,16.0,,False,-0.195,62,-0.05,45
+"PT3 off primetime win>=7, fade",212,0.491,0.067,166,0.464,0.076,50.0,0.54,False,0.015,218,-0.111,168
+MO1 alive(>=8W) vs dead(>=9L) wk13+,106,0.453,0.095,108,0.565,0.094,24.0,,False,0.018,111,0.157,109
+MO2 alive(>=9W) vs dead(>=10L) wk14+,48,0.479,0.141,54,0.537,0.133,15.0,,False,0.031,49,0.036,54
+MO3 alive(>=7.5W) vs dead(>=8L) wk12+,149,0.497,0.08,139,0.511,0.083,35.0,0.543,False,0.099,155,0.064,143
+REF1 prior ref total resid >=1.0 shrunk,264,0.489,0.06,271,0.432,0.059,,,False,0.002,1281,-0.041,1354
+REF2 >=0.6,583,0.513,0.041,533,0.445,0.042,,,False,0.002,1281,-0.041,1354
+REF3 >=1.5 raw-ish,14,0.5,0.262,104,0.452,0.096,,,False,0.002,1281,-0.041,1354
+LR1 fade last-game ATS margin diff >=14,811,0.512,0.034,670,0.531,0.038,186.0,0.57,False,0.006,1850,0.035,1607
+LR2 fade 2-game avg ATS margin diff >=10,791,0.536,0.035,675,0.473,0.038,199.0,0.487,False,0.037,1853,-0.013,1615
+LR3 fade 3-game avg ATS margin diff >=7,911,0.527,0.032,784,0.504,0.035,227.0,0.529,False,0.02,1844,0.003,1613
+"LA1 fav(>=3) with next game div AND primetime, bet dog",115,0.591,0.09,89,0.551,0.103,18.0,,False,0.06,120,-0.036,91
+"LA2 fav(>=7) with next game div, bet dog",193,0.534,0.07,144,0.535,0.081,34.0,0.471,True,-0.053,199,0.006,153
+"LA3 fav(>=7) with next game primetime, bet dog",111,0.523,0.093,105,0.562,0.095,33.0,0.606,False,-0.005,116,0.015,109
+"LD1 team off dog(>=3) outright win, fade",370,0.511,0.051,306,0.503,0.056,89.0,0.562,False,0.033,377,0.063,314

@@ -1,0 +1,16 @@
+rule,disc_n,disc_win,disc_ci,hold_n,hold_win,hold_ci,pm_T3d_n,pm_T3d_win,promising,corr_disc,nflag_disc,corr_hold,nflag_hold,theory
+1|all backups fade,79,0.494,0.11,155,0.477,0.079,91,0.484,False,-0.012,80,-0.005,161,bet against flagged
+1|unknown backup (<3 prior starts) fade,34,0.412,0.165,41,0.585,0.151,25,,False,0.024,34,-0.028,45,bet against flagged
+1|experienced backup (>=3) fade,45,0.556,0.145,118,0.441,0.09,68,0.441,False,-0.037,46,0.012,122,bet against flagged
+2|returner (missed 2+) fade,29,0.586,0.179,90,0.4,0.101,52,0.385,False,-0.032,30,0.028,94,bet against flagged
+2|returner bet,29,0.414,0.179,90,0.6,0.101,52,0.615,False,-0.032,30,0.028,94,bet flagged
+"2|returner after 3+ missed? (pa,pa2 diff & prior start cnt>=30) fade",11,0.636,0.284,57,0.404,0.127,36,0.444,False,-0.028,11,0.005,59,bet against flagged
+3|first4 starts fade,231,0.468,0.064,200,0.53,0.069,58,0.638,False,0.01,234,-0.043,213,bet against flagged
+3|first4 starts bet,231,0.532,0.064,200,0.47,0.069,58,0.362,False,0.01,234,-0.043,213,bet flagged
+3|first4 on road (T.home==0) fade,130,0.423,0.085,104,0.548,0.096,30,0.567,False,0.03,131,-0.035,108,bet against flagged
+4|third straight road fade,50,0.58,0.137,48,0.5,0.141,12,,False,-0.017,52,-0.032,50,bet against flagged
+4|sandwich fade,526,0.496,0.043,468,0.453,0.045,144,0.424,False,0.003,539,0.032,502,bet against flagged
+4|after OT fade,169,0.586,0.074,177,0.492,0.074,54,0.574,False,-0.043,171,-0.005,183,bet against flagged
+5|Thu road 1500+mi fade,6,0.5,0.4,8,0.75,0.3,1,,False,-0.026,7,-0.02,8,bet against flagged
+5|rest<=5 road 1500+mi fade,5,0.4,0.429,6,1.0,0.0,1,,False,-0.016,6,-0.043,6,bet against flagged
+5|road 2000+mi & rest<=7 fade,154,0.429,0.078,109,0.541,0.094,36,0.583,False,0.041,158,-0.024,114,bet against flagged

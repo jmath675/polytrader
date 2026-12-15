@@ -1,0 +1,5 @@
+# Round 2 QB / schedule spots (run.py -> results.csv)
+Signal: bet against (fade) the flagged team unless noted; only games where exactly one team flagged. Pre-registered 3 variants per idea (listed in run.py), no tuning. Corr = (flag_home - flag_away) vs ATS margin (result - spread_line); sign + = flagged home covers more.
+Definitions: expected QB = *_qb_exp; backup = expected QB != last game's actual starter (same season); returner = expected QB not the starter in last 2 games, >=8 prior starts; first-4 = <4 prior starts in data and first seen 2013+ (2012 QBs excluded as unknown); sandwich = prev and next game each div/primetime; travel = haversine home-team city to road-team city (approx), Thursday/rest<=5 variants.
+Result: nothing promising. See results.csv. Sample for travel+Thursday (n<10) too small; widening to 2000mi/rest<=7 flips sign between periods.
+Not tested (3-variant cap): international return/pre-international (n~93 each), prior-dropback-based backup experience (used prior starts instead).
