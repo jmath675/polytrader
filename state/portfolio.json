@@ -14316,8 +14316,8 @@
    "start_cash": 10000.0
   },
   "millionaires": {
-   "cash": 5813.073531073502,
-   "fees": 1289.016126478717,
+   "cash": 5793.116515180844,
+   "fees": 1289.6764306398825,
    "pending": {},
    "positions": {
     "0x629bc4a1e53e1d475beb7ea3d388791e96dd995a:55764212211467781322980371912612507865974994976253196346176314491480419639168": {
@@ -14398,6 +14398,22 @@
      "token_id": "1021040201107393258930224139392000161573524701527335378969074154638248247809",
      "trader": "VeryLucky888",
      "trader_price": 0.23,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:102189294534624342812226772286504342965365803028192634728493285007633457847604": {
+     "category": "Sports",
+     "condition_id": "0xb8fbe0baf8aa2ebe08827ab34bff4fe8c732e0441faa3fec82e327f0d12945f3",
+     "cost": 9.677169621429124,
+     "event_slug": "cbb-tmrt-pennst-2026-12-16",
+     "fee": 0.32283037857087565,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-16 17:28",
+     "outcome": "UT Martin Skyhawks",
+     "shares": 18.609941579671393,
+     "title": "Spread: Penn State Nittany Lions (-9.5)",
+     "token_id": "102189294534624342812226772286504342965365803028192634728493285007633457847604",
+     "trader": "VeryLucky888",
+     "trader_price": 0.51,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:102827229918404634863936222312416346010875758955720302981903550667040401291914": {
@@ -15664,6 +15680,22 @@
      "trader_price": 0.41,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:30861189208955807968561320301108264572601304235665315582018186449540595047016": {
+     "category": "Sports",
+     "condition_id": "0xa09850368544ad9e9e0beb7a9d416f0b298939bf854ea8ad8c34f45a279312bc",
+     "cost": 9.664170089393574,
+     "event_slug": "nba-was-bos-2026-12-16",
+     "fee": 0.3358299106064267,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-16 17:27",
+     "outcome": "Over",
+     "shares": 19.328340178787148,
+     "title": "Wizards vs. Celtics: O/U 216.5",
+     "token_id": "30861189208955807968561320301108264572601304235665315582018186449540595047016",
+     "trader": "VeryLucky888",
+     "trader_price": 0.49,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:35019732832591118230561257361111991998469150969797742659680831744311248719311": {
      "category": "Sports",
      "condition_id": "0xfff0ba364ee31dec7847b97a65f65a36920946cdac5fd0671ca85053324022e7",
@@ -16755,13 +16787,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:85549091097434867170193590392810173291319209117177274029064246900366601200674": {
      "category": "Sports",
      "condition_id": "0xa389251c9206a7057550c35077e08397780d2b72b53b2c12c42e1d1183dc94d0",
-     "cost": 4.182990155065412,
+     "cost": 4.1355135692788325,
      "event_slug": "nba-cle-orl-2026-12-16",
-     "fee": 0.14535890788852307,
+     "fee": 0.14370909653243943,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-16 17:20",
      "outcome": "Under",
-     "shares": 8.365980310130825,
+     "shares": 8.271027138557665,
      "title": "Cavaliers vs. Magic: 1H O/U 105.5",
      "token_id": "85549091097434867170193590392810173291319209117177274029064246900366601200674",
      "trader": "VeryLucky888",
@@ -17489,13 +17521,32 @@
      "wallet": "0xf705fa045201391d9632b7f3cde06a5e24453ca7"
     }
    },
-   "realized_pnl": -2457.4891085373215,
+   "realized_pnl": -2457.4952508271217,
    "start_cash": 10000.0
   },
   "millionaires_limit": {
-   "cash": 9718.934688379884,
+   "cash": 9688.934688379884,
    "fees": 47.30695041052307,
    "pending": {
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:102189294534624342812226772286504342965365803028192634728493285007633457847604": {
+     "bid": 0.51,
+     "book": "millionaires_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0xb8fbe0baf8aa2ebe08827ab34bff4fe8c732e0441faa3fec82e327f0d12945f3",
+     "event_slug": "cbb-tmrt-pennst-2026-12-16",
+     "market_slug": "cbb-tmrt-pennst-2026-12-16-spread-home-9pt5",
+     "outcome": "UT Martin Skyhawks",
+     "posted_ts": 1797442135,
+     "time_utc": "2026-12-16 17:28",
+     "title": "Spread: Penn State Nittany Lions (-9.5)",
+     "token_id": "102189294534624342812226772286504342965365803028192634728493285007633457847604",
+     "trade_ts": 1797442110,
+     "trader": "VeryLucky888",
+     "trader_price": 0.51,
+     "tx": "0xebe5233c93422ec1f31957ad188436b14dd1083808c2f024743727d0745d5e76",
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1058765237644456859051047631237442826213012902777970153658627144475975090433": {
      "bid": 0.7300000216,
      "book": "millionaires_limit",
@@ -17591,6 +17642,25 @@
      "tx": "0xfc0b46293e2667c41f4e3cda25a5840cd1d3598556efe26cf392e134c6a91e03",
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:28043377681389993300785103887829421821746095436812567988656738254773642821885": {
+     "bid": 0.4500000193,
+     "book": "millionaires_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0xe9f2677b38416611878284f0b3cb29515ad370cec32279bc205d82d0b7e639fe",
+     "event_slug": "nba-phx-det-2026-12-16",
+     "market_slug": "nba-phx-det-2026-12-16-points-daniss-jenkins-15pt5",
+     "outcome": "No",
+     "posted_ts": 1797442205,
+     "time_utc": "2026-12-16 17:29",
+     "title": "Daniss Jenkins: Points O/U 15.5",
+     "token_id": "28043377681389993300785103887829421821746095436812567988656738254773642821885",
+     "trade_ts": 1797442165,
+     "trader": "VeryLucky888",
+     "trader_price": 0.4500000193,
+     "tx": "0xb707ebc23199a56d963b21db938a4d29fc75ddb93a0fc546a83f40dc27f0869d",
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:30556076885460565700014178587482518706945083478297079664535365061979266468368": {
      "bid": 0.40000012,
      "book": "millionaires_limit",
@@ -17608,6 +17678,25 @@
      "trader": "VeryLucky888",
      "trader_price": 0.40000012,
      "tx": "0x26d341f2e879429a78ac48f5a4883fcfa057920b7d020c8ed64421d2b811d1af",
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:30861189208955807968561320301108264572601304235665315582018186449540595047016": {
+     "bid": 0.49,
+     "book": "millionaires_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0xa09850368544ad9e9e0beb7a9d416f0b298939bf854ea8ad8c34f45a279312bc",
+     "event_slug": "nba-was-bos-2026-12-16",
+     "market_slug": "nba-was-bos-2026-12-16-total-216pt5",
+     "outcome": "Over",
+     "posted_ts": 1797442071,
+     "time_utc": "2026-12-16 17:27",
+     "title": "Wizards vs. Celtics: O/U 216.5",
+     "token_id": "30861189208955807968561320301108264572601304235665315582018186449540595047016",
+     "trade_ts": 1797442067,
+     "trader": "VeryLucky888",
+     "trader_price": 0.49,
+     "tx": "0xcb0e985db026affdb0ef384559a7ddf03ebb67efcd9c171cb596301d2fa35ea4",
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:38736432544031190881617329991524143336756311533895186059968046534351403467041": {
@@ -17724,6 +17813,25 @@
      "tx": "0x5bb1c15e821eb0221d8ea1e97578dd032065ac22d673cce46a8df3f2195ba72d",
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:78434993986947091854213796320239865006692793787033403423578784046103100849455": {
+     "bid": 0.2,
+     "book": "millionaires_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0x9e0940b1c471e6f1581b449d99cbe267617e60fcc957c85f09d83e5ee6f435f1",
+     "event_slug": "cbb-sf-txst-2026-12-16",
+     "market_slug": "cbb-sf-txst-2026-12-16",
+     "outcome": "San Francisco Dons",
+     "posted_ts": 1797442136,
+     "time_utc": "2026-12-16 17:28",
+     "title": "San Francisco Dons vs. Texas State Bobcats",
+     "token_id": "78434993986947091854213796320239865006692793787033403423578784046103100849455",
+     "trade_ts": 1797442121,
+     "trader": "VeryLucky888",
+     "trader_price": 0.2,
+     "tx": "0xd1a744db83c74a5bd181fffe357ae2ab508699a3ad5172ef61cf4537892d25ca",
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:82067005221896560940536129369165603941603229519696653172241825281135016292530": {
      "bid": 0.4900000364796983,
      "book": "millionaires_limit",
@@ -17760,25 +17868,6 @@
      "trader": "VeryLucky888",
      "trader_price": 0.45,
      "tx": "0xce4101ab4e7220c97f7fc445ddf2f6c2a7de720f2deff75619d11a91511cc142",
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:85549091097434867170193590392810173291319209117177274029064246900366601200674": {
-     "bid": 0.5,
-     "book": "millionaires_limit",
-     "budget": 10.0,
-     "category": "Sports",
-     "condition_id": "0xa389251c9206a7057550c35077e08397780d2b72b53b2c12c42e1d1183dc94d0",
-     "event_slug": "nba-cle-orl-2026-12-16",
-     "market_slug": "nba-cle-orl-2026-12-16-1h-total-105pt5",
-     "outcome": "Under",
-     "posted_ts": 1797441824,
-     "time_utc": "2026-12-16 17:22",
-     "title": "Cavaliers vs. Magic: 1H O/U 105.5",
-     "token_id": "85549091097434867170193590392810173291319209117177274029064246900366601200674",
-     "trade_ts": 1797441722,
-     "trader": "VeryLucky888",
-     "trader_price": 0.5,
-     "tx": "0x4e04bd94b9c42d4c7bf1eab3fa0c604b124fc6f6b8eb6ccb983876d942501b71",
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:85839356453677073841671677519302216960928977305496383625242776710812447917502": {
@@ -18258,8 +18347,8 @@
    "start_cash": 10000.0
   },
   "millionaires_mid": {
-   "cash": 9125.821845825172,
-   "fees": 296.16368285042296,
+   "cash": 9115.921154145082,
+   "fees": 296.4903111481638,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:100063123781728827677368996394433586217452997166225077502152492326475316003877": {
@@ -18292,6 +18381,22 @@
      "token_id": "100423098446201769709368247835145011669554877997969832861077721790499622582141",
      "trader": "VeryLucky888",
      "trader_price": 0.5,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:102189294534624342812226772286504342965365803028192634728493285007633457847604": {
+     "category": "Sports",
+     "condition_id": "0xb8fbe0baf8aa2ebe08827ab34bff4fe8c732e0441faa3fec82e327f0d12945f3",
+     "cost": 9.677169621429124,
+     "event_slug": "cbb-tmrt-pennst-2026-12-16",
+     "fee": 0.32283037857087565,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-16 17:28",
+     "outcome": "UT Martin Skyhawks",
+     "shares": 18.609941579671393,
+     "title": "Spread: Penn State Nittany Lions (-9.5)",
+     "token_id": "102189294534624342812226772286504342965365803028192634728493285007633457847604",
+     "trader": "VeryLucky888",
+     "trader_price": 0.51,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:102827229918404634863936222312416346010875758955720302981903550667040401291914": {
@@ -19113,13 +19218,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:85549091097434867170193590392810173291319209117177274029064246900366601200674": {
      "category": "Sports",
      "condition_id": "0xa389251c9206a7057550c35077e08397780d2b72b53b2c12c42e1d1183dc94d0",
-     "cost": 9.664170089393574,
+     "cost": 9.554482573215804,
      "event_slug": "nba-cle-orl-2026-12-16",
-     "fee": 0.3358299106064267,
+     "fee": 0.3320182694192492,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-16 17:22",
      "outcome": "Under",
-     "shares": 19.328340178787148,
+     "shares": 19.108965146431604,
      "title": "Cavaliers vs. Magic: 1H O/U 105.5",
      "token_id": "85549091097434867170193590392810173291319209117177274029064246900366601200674",
      "trader": "VeryLucky888",
@@ -19287,12 +19392,12 @@
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     }
    },
-   "realized_pnl": -334.74570436425086,
+   "realized_pnl": -334.75989520170623,
    "start_cash": 10000.0
   },
   "millionaires_rules": {
-   "cash": 7376.644731903142,
-   "fees": 794.9609588731659,
+   "cash": 7356.687716010484,
+   "fees": 795.6212630343312,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:100063123781728827677368996394433586217452997166225077502152492326475316003877": {
@@ -19341,6 +19446,22 @@
      "token_id": "101118820002020490083911200117745177496896708963982613475769073809447064362300",
      "trader": "VeryLucky888",
      "trader_price": 0.44000000448,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:102189294534624342812226772286504342965365803028192634728493285007633457847604": {
+     "category": "Sports",
+     "condition_id": "0xb8fbe0baf8aa2ebe08827ab34bff4fe8c732e0441faa3fec82e327f0d12945f3",
+     "cost": 9.677169621429124,
+     "event_slug": "cbb-tmrt-pennst-2026-12-16",
+     "fee": 0.32283037857087565,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-16 17:28",
+     "outcome": "UT Martin Skyhawks",
+     "shares": 18.609941579671393,
+     "title": "Spread: Penn State Nittany Lions (-9.5)",
+     "token_id": "102189294534624342812226772286504342965365803028192634728493285007633457847604",
+     "trader": "VeryLucky888",
+     "trader_price": 0.51,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:102827229918404634863936222312416346010875758955720302981903550667040401291914": {
@@ -20429,6 +20550,22 @@
      "token_id": "30556076885460565700014178587482518706945083478297079664535365061979266468368",
      "trader": "VeryLucky888",
      "trader_price": 0.41,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:30861189208955807968561320301108264572601304235665315582018186449540595047016": {
+     "category": "Sports",
+     "condition_id": "0xa09850368544ad9e9e0beb7a9d416f0b298939bf854ea8ad8c34f45a279312bc",
+     "cost": 9.664170089393574,
+     "event_slug": "nba-was-bos-2026-12-16",
+     "fee": 0.3358299106064267,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-16 17:27",
+     "outcome": "Over",
+     "shares": 19.328340178787148,
+     "title": "Wizards vs. Celtics: O/U 216.5",
+     "token_id": "30861189208955807968561320301108264572601304235665315582018186449540595047016",
+     "trader": "VeryLucky888",
+     "trader_price": 0.49,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:35019732832591118230561257361111991998469150969797742659680831744311248719311": {
@@ -21602,13 +21739,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:85549091097434867170193590392810173291319209117177274029064246900366601200674": {
      "category": "Sports",
      "condition_id": "0xa389251c9206a7057550c35077e08397780d2b72b53b2c12c42e1d1183dc94d0",
-     "cost": 4.182990155065412,
+     "cost": 4.1355135692788325,
      "event_slug": "nba-cle-orl-2026-12-16",
-     "fee": 0.14535890788852307,
+     "fee": 0.14370909653243943,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-16 17:20",
      "outcome": "Under",
-     "shares": 8.365980310130825,
+     "shares": 8.271027138557665,
      "title": "Cavaliers vs. Magic: 1H O/U 105.5",
      "token_id": "85549091097434867170193590392810173291319209117177274029064246900366601200674",
      "trader": "VeryLucky888",
@@ -22080,7 +22217,7 @@
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     }
    },
-   "realized_pnl": -1133.289668105133,
+   "realized_pnl": -1133.2958103949331,
    "start_cash": 10000.0
   },
   "millionaires_usgate": {
@@ -22092,8 +22229,8 @@
    "start_cash": 10000.0
   },
   "millionaires_usgate1c": {
-   "cash": 8139.064748659443,
-   "fees": 624.6576567713438,
+   "cash": 8119.162175194882,
+   "fees": 625.5046865102121,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:100423098446201769709368247835145011669554877997969832861077721790499622582141": {
@@ -22142,6 +22279,22 @@
      "token_id": "1021040201107393258930224139392000161573524701527335378969074154638248247809",
      "trader": "VeryLucky888",
      "trader_price": 0.2300000162,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:102189294534624342812226772286504342965365803028192634728493285007633457847604": {
+     "category": "Sports",
+     "condition_id": "0xb8fbe0baf8aa2ebe08827ab34bff4fe8c732e0441faa3fec82e327f0d12945f3",
+     "cost": 9.677169621429124,
+     "event_slug": "cbb-tmrt-pennst-2026-12-16",
+     "fee": 0.32283037857087565,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-16 17:28",
+     "outcome": "UT Martin Skyhawks",
+     "shares": 18.609941579671393,
+     "title": "Spread: Penn State Nittany Lions (-9.5)",
+     "token_id": "102189294534624342812226772286504342965365803028192634728493285007633457847604",
+     "trader": "VeryLucky888",
+     "trader_price": 0.51,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:102827229918404634863936222312416346010875758955720302981903550667040401291914": {
@@ -23824,6 +23977,22 @@
      "trader_price": 0.35,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:78434993986947091854213796320239865006692793787033403423578784046103100849455": {
+     "category": "Sports",
+     "condition_id": "0x9e0940b1c471e6f1581b449d99cbe267617e60fcc957c85f09d83e5ee6f435f1",
+     "cost": 9.479526592441973,
+     "event_slug": "cbb-sf-txst-2026-12-16",
+     "fee": 0.5204734075580266,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-16 17:28",
+     "outcome": "San Francisco Dons",
+     "shares": 45.14060282115226,
+     "title": "San Francisco Dons vs. Texas State Bobcats",
+     "token_id": "78434993986947091854213796320239865006692793787033403423578784046103100849455",
+     "trader": "VeryLucky888",
+     "trader_price": 0.2,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:79148524168750814953704280918223397071397184568715263424479268380919166557314": {
      "category": "Sports",
      "condition_id": "0xc6f13ac1ac1bf0b854a7eee33644a3460d69bbebcd145afc38f519576d541220",
@@ -23955,13 +24124,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:85549091097434867170193590392810173291319209117177274029064246900366601200674": {
      "category": "Sports",
      "condition_id": "0xa389251c9206a7057550c35077e08397780d2b72b53b2c12c42e1d1183dc94d0",
-     "cost": 9.670665486845477,
+     "cost": 9.560904248453955,
      "event_slug": "nba-cle-orl-2026-12-16",
-     "fee": 0.3293345131545228,
+     "fee": 0.32559659418109943,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-16 17:22",
      "outcome": "Under",
-     "shares": 18.962089189893092,
+     "shares": 18.74687107539991,
      "title": "Cavaliers vs. Magic: 1H O/U 105.5",
      "token_id": "85549091097434867170193590392810173291319209117177274029064246900366601200674",
      "trader": "VeryLucky888",
@@ -24289,12 +24458,12 @@
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     }
    },
-   "realized_pnl": -669.370366827032,
+   "realized_pnl": -669.3864394489569,
    "start_cash": 10000.0
   },
   "millionaires_usgate2c": {
-   "cash": 7430.9677337843295,
-   "fees": 792.9536616779711,
+   "cash": 7411.065160319769,
+   "fees": 793.6095525224359,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:100063123781728827677368996394433586217452997166225077502152492326475316003877": {
@@ -24359,6 +24528,22 @@
      "token_id": "1021040201107393258930224139392000161573524701527335378969074154638248247809",
      "trader": "VeryLucky888",
      "trader_price": 0.23,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:102189294534624342812226772286504342965365803028192634728493285007633457847604": {
+     "category": "Sports",
+     "condition_id": "0xb8fbe0baf8aa2ebe08827ab34bff4fe8c732e0441faa3fec82e327f0d12945f3",
+     "cost": 9.677169621429124,
+     "event_slug": "cbb-tmrt-pennst-2026-12-16",
+     "fee": 0.32283037857087565,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-16 17:28",
+     "outcome": "UT Martin Skyhawks",
+     "shares": 18.609941579671393,
+     "title": "Spread: Penn State Nittany Lions (-9.5)",
+     "token_id": "102189294534624342812226772286504342965365803028192634728493285007633457847604",
+     "trader": "VeryLucky888",
+     "trader_price": 0.51,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:102827229918404634863936222312416346010875758955720302981903550667040401291914": {
@@ -25641,6 +25826,22 @@
      "trader_price": 0.41,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:30861189208955807968561320301108264572601304235665315582018186449540595047016": {
+     "category": "Sports",
+     "condition_id": "0xa09850368544ad9e9e0beb7a9d416f0b298939bf854ea8ad8c34f45a279312bc",
+     "cost": 9.670665486845477,
+     "event_slug": "nba-was-bos-2026-12-16",
+     "fee": 0.3293345131545228,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-16 17:27",
+     "outcome": "Over",
+     "shares": 18.962089189893092,
+     "title": "Wizards vs. Celtics: O/U 216.5",
+     "token_id": "30861189208955807968561320301108264572601304235665315582018186449540595047016",
+     "trader": "VeryLucky888",
+     "trader_price": 0.49,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:35019732832591118230561257361111991998469150969797742659680831744311248719311": {
      "category": "Sports",
      "condition_id": "0xfff0ba364ee31dec7847b97a65f65a36920946cdac5fd0671ca85053324022e7",
@@ -26764,13 +26965,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:85549091097434867170193590392810173291319209117177274029064246900366601200674": {
      "category": "Sports",
      "condition_id": "0xa389251c9206a7057550c35077e08397780d2b72b53b2c12c42e1d1183dc94d0",
-     "cost": 9.670665486845477,
+     "cost": 9.560904248453955,
      "event_slug": "nba-cle-orl-2026-12-16",
-     "fee": 0.3293345131545228,
+     "fee": 0.32559659418109943,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-16 17:22",
      "outcome": "Under",
-     "shares": 18.962089189893092,
+     "shares": 18.74687107539991,
      "title": "Cavaliers vs. Magic: 1H O/U 105.5",
      "token_id": "85549091097434867170193590392810173291319209117177274029064246900366601200674",
      "trader": "VeryLucky888",
@@ -27274,7 +27475,7 @@
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     }
    },
-   "realized_pnl": -950.0503234298302,
+   "realized_pnl": -950.0663960517552,
    "start_cash": 10000.0
   },
   "monthly_picks": {
@@ -28979,7 +29180,7 @@
   "consistent:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "consistent:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796589751,
   "consistent:0x9d16fe58e4273c3950b437364ad650f43c535684": 1797250428,
-  "consistent:0xa080dadd87036ad01dbf5e9c254b0c3dbdba234f": 1797442044,
+  "consistent:0xa080dadd87036ad01dbf5e9c254b0c3dbdba234f": 1797442177,
   "consistent:0xa18d2ec785c1fa0b0d12aca986eed3e9cd8d9b51": 1797130215,
   "consistent:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1797163966,
   "consistent:0xa3fec54e1310fb6a05191420c9d44df4087caac5": 1797212864,
@@ -29030,7 +29231,7 @@
   "consistent_limit:0x94c4fe3b18435aa92024c7c1589537fcda3f43ca": 1796077486,
   "consistent_limit:0x94d6530c8d66cf9a789c7f2e6a9c4f2cb20cf121": 1796589751,
   "consistent_limit:0x9d16fe58e4273c3950b437364ad650f43c535684": 1797250428,
-  "consistent_limit:0xa080dadd87036ad01dbf5e9c254b0c3dbdba234f": 1797442044,
+  "consistent_limit:0xa080dadd87036ad01dbf5e9c254b0c3dbdba234f": 1797442177,
   "consistent_limit:0xa18d2ec785c1fa0b0d12aca986eed3e9cd8d9b51": 1797130215,
   "consistent_limit:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1797163966,
   "consistent_limit:0xa3fec54e1310fb6a05191420c9d44df4087caac5": 1797212864,
@@ -29055,7 +29256,7 @@
   "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796616295,
   "conviction:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797441735,
   "conviction:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1797441291,
-  "conviction:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797442036,
+  "conviction:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797442197,
   "conviction:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797406417,
   "conviction:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797306677,
   "conviction_live:0x1d3a805284bc8029cd6acd06d5a2b8b2b1807b63": 1797353975,
@@ -29086,7 +29287,7 @@
   "edge_sized_usgate:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796700494,
   "edge_sized_usgate:0x5559149a3cad2939ddadbbb7b52a4a48b0cb7c30": 1797403712,
   "edge_sized_usgate:0x56280cd4cf8f902b3971338ddb04038e9dbfabbc": 1797310200,
-  "edge_sized_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797442036,
+  "edge_sized_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797442197,
   "edge_sized_usgate:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797274820,
   "edge_sized_usgate:0x96020c20842a5175e3e0aeef7843d1dbb7bc4d02": 1797373854,
   "edge_sized_usgate:0x970998da056e60c707d9b1fc55cfdf3d68c252ab": 1797390305,
@@ -29114,7 +29315,7 @@
   "millionaires:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797442036,
+  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797442197,
   "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
@@ -29130,7 +29331,7 @@
   "millionaires:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_limit:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797442036,
+  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797442197,
   "millionaires_limit:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_limit:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_limit:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -29141,28 +29342,28 @@
   "millionaires_limit:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797197330,
   "millionaires_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_mid:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796601189,
-  "millionaires_mid:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797442036,
+  "millionaires_mid:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797442197,
   "millionaires_mid:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796601189,
   "millionaires_mid:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796601189,
   "millionaires_mid:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797306677,
   "millionaires_mid:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797197071,
   "millionaires_mid:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797197330,
   "millionaires_rules:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796678228,
-  "millionaires_rules:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797442036,
+  "millionaires_rules:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797442197,
   "millionaires_rules:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796678228,
   "millionaires_rules:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796678228,
   "millionaires_rules:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797306677,
   "millionaires_rules:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797197071,
   "millionaires_rules:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797197330,
   "millionaires_usgate1c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
-  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797442036,
+  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797442197,
   "millionaires_usgate1c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate1c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate1c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797306677,
   "millionaires_usgate1c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797197071,
   "millionaires_usgate1c:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797197330,
   "millionaires_usgate2c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
-  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797442036,
+  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797442197,
   "millionaires_usgate2c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate2c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate2c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797306677,
@@ -29217,7 +29418,7 @@
   "nonsports_limit:0x2ddc51c35353fd5147c5b5cea6c8180c187978a3": 1797248091,
   "nonsports_limit:0x349606c1b77f3ba668879cbc9347f15a44cf8fc4": 1797371562,
   "nonsports_limit:0x3835957ad7188313391213e8647baaf4a2ed3493": 1796645278,
-  "nonsports_limit:0x38f50488b14a87769e0c5cd6c514b6c2e8ec6824": 1797440943,
+  "nonsports_limit:0x38f50488b14a87769e0c5cd6c514b6c2e8ec6824": 1797442189,
   "nonsports_limit:0x3e03eaee9fa9d188e2a15e8bfd9c34b95e44b571": 1796422517,
   "nonsports_limit:0x40c5a949d84bbe1eecef2fb74a6d53c9a05f1c18": 1796077486,
   "nonsports_limit:0x413f29bc7f5ce2a2d8d28fb3a8b5d75199d247f3": 1797400042,
@@ -29257,7 +29458,7 @@
   "nonsports_limit:0x99aa00fde98f1ee632a3a60c7d13cf0d14716c5a": 1796631436,
   "nonsports_limit:0x9ba7ae7ae11df2477c567d6a5aeb5b3bc9cf00ef": 1797165075,
   "nonsports_limit:0x9d16fe58e4273c3950b437364ad650f43c535684": 1797250428,
-  "nonsports_limit:0xa080dadd87036ad01dbf5e9c254b0c3dbdba234f": 1797442044,
+  "nonsports_limit:0xa080dadd87036ad01dbf5e9c254b0c3dbdba234f": 1797442177,
   "nonsports_limit:0xa18d2ec785c1fa0b0d12aca986eed3e9cd8d9b51": 1797130215,
   "nonsports_limit:0xa29a95714f8dd50a11ef1d80ce5b5485fa408264": 1797163966,
   "nonsports_limit:0xa30e451354cb41cfd46689a065defed989ea49d5": 1796157316,
@@ -29278,7 +29479,7 @@
   "nonsports_limit:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796643964,
   "nonsports_limit:0xc289082ddba5a95e95efa216adbed7cc8ab4ab37": 1797196933,
   "nonsports_limit:0xc4a68d127318fd917a188c35e839a0707e374e4e": 1796645278,
-  "nonsports_limit:0xc9f4bec86118be62d973fd53004efca8fed8c1e4": 1797442018,
+  "nonsports_limit:0xc9f4bec86118be62d973fd53004efca8fed8c1e4": 1797442159,
   "nonsports_limit:0xd1049158a102840ce595efc6ab683a0cb6fbacef": 1796635750,
   "nonsports_limit:0xd202bf6d89dc6bab1b9f00ead175f75466348973": 1797255796,
   "nonsports_limit:0xd32ce89f16509d3c8f8b5e9750305a5b2bc2a4c2": 1797249601,
@@ -29315,7 +29516,7 @@
   "slices_usgate:0xeecca68c6ba447d104fe8945aa143344dd858392": 1797440725,
   "takentrades:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797441735,
   "takentrades:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1797441291,
-  "takentrades:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797442036,
+  "takentrades:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797442197,
   "takentrades:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797406417,
   "takentrades:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797306677,
   "tryout:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
@@ -29458,7 +29659,7 @@
   "us_usgate:0xedbb42bbfc9ad660396989a0aafebdb724f8c766": 1797280518,
   "us_usgate:0xfb88f6a86b877d2704328fc9f1ed63b41f8b0e4c": 1797307409
  },
- "last_run_utc": "2026-12-16 17:27",
+ "last_run_utc": "2026-12-16 17:30",
  "taker_wait": {
   "clv_usgate|0x3d63c19590696a17cb137fd184ec1a44b865919077d91101777700fd9554d561|1614966996620387701432394864791536852850385298297862546604616675898922369024": {
    "book": "clv_usgate",
@@ -29804,6 +30005,34 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "conviction|0x1ae06cefe38e2eba51714abeb52bdcf2060283da45b30a982049c94da30ec761|82067005221896560940536129369165603941603229519696653172241825281135016292530": {
+   "book": "conviction",
+   "tr": {
+    "bio": "",
+    "condition_id": "0xc7119e15b9496d7f3f8ab47d73c09325e5328d7fb30ca22f48e5970a44232248",
+    "event_slug": "nba-uta-chi-2026-12-16",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "Bulls",
+    "outcome_index": 1,
+    "price": 0.49,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 70.5,
+    "slug": "nba-uta-chi-2026-12-16",
+    "timestamp": 1797442197,
+    "title": "Jazz vs. Bulls",
+    "token_id": "82067005221896560940536129369165603941603229519696653172241825281135016292530",
+    "transaction_hash": "0x1ae06cefe38e2eba51714abeb52bdcf2060283da45b30a982049c94da30ec761",
+    "type": "TRADE",
+    "usdc_size": 34.545
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "conviction|0x2bd02dbf6c565135672fd230ee6a989839a338a01ca9c96dd1c1b7d253213a25|895791453686352735630203536731037258275342912550726935444726122875847704576": {
    "book": "conviction",
    "tr": {
@@ -30011,26 +30240,6 @@
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
-  "conviction|0x5c76b48ccb13bf13232899d289bcb4b72bf6df28c8a75efd3051317f5f0b08d1|23495154693339528772116612077728967592611667708260971072904512262717575542816": {
-   "book": "conviction",
-   "tr": {
-    "condition_id": "0xe627b1654bc06ee8c3417211ad29d0a8cc66255cc0b277eab5e3133c6da17ea0",
-    "event_slug": "cbb-mdes-stjoe-2026-12-16",
-    "outcome": "Under",
-    "price": 0.5,
-    "seen_ts": 1797441510.9811993,
-    "side": "BUY",
-    "size": 5.0,
-    "slug": "cbb-mdes-stjoe-2026-12-16-total-131pt5",
-    "timestamp": 1797441510,
-    "title": "Maryland Eastern Shore Hawks vs. Saint Joseph's Hawks: O/U 131.5",
-    "token_id": "23495154693339528772116612077728967592611667708260971072904512262717575542816",
-    "transaction_hash": "0x5c76b48ccb13bf13232899d289bcb4b72bf6df28c8a75efd3051317f5f0b08d1",
-    "type": "TRADE"
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
   "conviction|0x621af6dd65abaf8fffde9aac06e94751c6a898a4c226834509bb3b10f698b6c5|85549091097434867170193590392810173291319209117177274029064246900366601200674": {
    "book": "conviction",
@@ -30624,6 +30833,34 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "conviction|0xaa94e98ad0c3995166fcd2f6d4a242138a5afa16f513a53f48c01da6c1fe8277|1167546786301432928252525664066965547335397818088961768211947911950360379392": {
+   "book": "conviction",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x0294cedd35ab5d779bf16005fe7a7d7f24000300000000000000000000000000",
+    "event_slug": "col-ata-ma-2026-12-17",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/uefa-conference-league-798904aed0.png",
+    "name": "VeryLucky888",
+    "outcome": "Yes",
+    "outcome_index": 0,
+    "price": 0.8,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 5.44,
+    "slug": "col-ata-ma-2026-12-17-ata",
+    "timestamp": 1797442125,
+    "title": "Will Atalanta BC win on 2026-12-17?",
+    "token_id": "1167546786301432928252525664066965547335397818088961768211947911950360379392",
+    "transaction_hash": "0xaa94e98ad0c3995166fcd2f6d4a242138a5afa16f513a53f48c01da6c1fe8277",
+    "type": "TRADE",
+    "usdc_size": 4.352
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "conviction|0xb6930378135c8f7c363dfbca6feeb9a669a9a5d04d90732b382aae40abfd9e8f|901506174993105091991447536203143845405442072753950757807546354612754710528": {
    "book": "conviction",
    "tr": {
@@ -30648,6 +30885,34 @@
     "transaction_hash": "0xb6930378135c8f7c363dfbca6feeb9a669a9a5d04d90732b382aae40abfd9e8f",
     "type": "TRADE",
     "usdc_size": 19.5294
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "conviction|0xb707ebc23199a56d963b21db938a4d29fc75ddb93a0fc546a83f40dc27f0869d|28043377681389993300785103887829421821746095436812567988656738254773642821885": {
+   "book": "conviction",
+   "tr": {
+    "bio": "",
+    "condition_id": "0xe9f2677b38416611878284f0b3cb29515ad370cec32279bc205d82d0b7e639fe",
+    "event_slug": "nba-phx-det-2026-12-16",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "No",
+    "outcome_index": 1,
+    "price": 0.4500000193,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 18.181817,
+    "slug": "nba-phx-det-2026-12-16-points-daniss-jenkins-15pt5",
+    "timestamp": 1797442165,
+    "title": "Daniss Jenkins: Points O/U 15.5",
+    "token_id": "28043377681389993300785103887829421821746095436812567988656738254773642821885",
+    "transaction_hash": "0xb707ebc23199a56d963b21db938a4d29fc75ddb93a0fc546a83f40dc27f0869d",
+    "type": "TRADE",
+    "usdc_size": 8.181818
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -30792,26 +31057,6 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "conviction|0xbf4c1c1016dab942551265354bcd7ca37512e49e742a95333f3b08f9938691a6|110150265789815039144089568045901867989031872856195689348130011218357403764458": {
-   "book": "conviction",
-   "tr": {
-    "condition_id": "0x17b55c62f44961a8c4976ec0ec36652d42fadb9e978939a55fbf5cc7404f3de0",
-    "event_slug": "cbb-txs-minnst-2026-12-16",
-    "outcome": "Over",
-    "price": 0.5200001535999508,
-    "seen_ts": 1797441585.7804928,
-    "side": "BUY",
-    "size": 2.083334,
-    "slug": "cbb-txs-minnst-2026-12-16-total-145pt5",
-    "timestamp": 1797441585,
-    "title": "Texas Southern Tigers vs. Minnesota Golden Gophers: O/U 145.5",
-    "token_id": "110150265789815039144089568045901867989031872856195689348130011218357403764458",
-    "transaction_hash": "0xbf4c1c1016dab942551265354bcd7ca37512e49e742a95333f3b08f9938691a6",
-    "type": "TRADE"
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
   "conviction|0xc3f40eca71c22fc41116ee28b6956ba683abec410afbb2934163a44f45fa0fb1|107347624352758528928158476286536087765771848805241321687073936509320397226676": {
    "book": "conviction",
    "tr": {
@@ -30916,21 +31161,41 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "conviction|0xdc1d10071bc0651381212519b0129ccc0888f9aef048d194e9ff3518a4bdf943|11699687981771305017730732317468175745686628106855742205557613471247043298163": {
+  "conviction|0xcb0e985db026affdb0ef384559a7ddf03ebb67efcd9c171cb596301d2fa35ea4|30861189208955807968561320301108264572601304235665315582018186449540595047016": {
    "book": "conviction",
    "tr": {
-    "condition_id": "0xcbfada1800447a52ef1c8b6a0c3f9645e01d3f06ab86e7e10861050ea0443fa3",
-    "event_slug": "nba-sas-tor-2026-12-16",
-    "outcome": "Raptors",
-    "price": 0.54,
-    "seen_ts": 1797441488.4953067,
+    "condition_id": "0xa09850368544ad9e9e0beb7a9d416f0b298939bf854ea8ad8c34f45a279312bc",
+    "event_slug": "nba-was-bos-2026-12-16",
+    "outcome": "Over",
+    "price": 0.49,
+    "seen_ts": 1797442067.7610433,
     "side": "BUY",
-    "size": 278.24,
-    "slug": "nba-sas-tor-2026-12-16-spread-away-1pt5",
-    "timestamp": 1797441488,
-    "title": "Spread: Spurs (-1.5)",
-    "token_id": "11699687981771305017730732317468175745686628106855742205557613471247043298163",
-    "transaction_hash": "0xdc1d10071bc0651381212519b0129ccc0888f9aef048d194e9ff3518a4bdf943",
+    "size": 250.0,
+    "slug": "nba-was-bos-2026-12-16-total-216pt5",
+    "timestamp": 1797442067,
+    "title": "Wizards vs. Celtics: O/U 216.5",
+    "token_id": "30861189208955807968561320301108264572601304235665315582018186449540595047016",
+    "transaction_hash": "0xcb0e985db026affdb0ef384559a7ddf03ebb67efcd9c171cb596301d2fa35ea4",
+    "type": "TRADE"
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "conviction|0xd1a744db83c74a5bd181fffe357ae2ab508699a3ad5172ef61cf4537892d25ca|78434993986947091854213796320239865006692793787033403423578784046103100849455": {
+   "book": "conviction",
+   "tr": {
+    "condition_id": "0x9e0940b1c471e6f1581b449d99cbe267617e60fcc957c85f09d83e5ee6f435f1",
+    "event_slug": "cbb-sf-txst-2026-12-16",
+    "outcome": "San Francisco Dons",
+    "price": 0.2,
+    "seen_ts": 1797442121.6480007,
+    "side": "BUY",
+    "size": 5.91,
+    "slug": "cbb-sf-txst-2026-12-16",
+    "timestamp": 1797442121,
+    "title": "San Francisco Dons vs. Texas State Bobcats",
+    "token_id": "78434993986947091854213796320239865006692793787033403423578784046103100849455",
+    "transaction_hash": "0xd1a744db83c74a5bd181fffe357ae2ab508699a3ad5172ef61cf4537892d25ca",
     "type": "TRADE"
    },
    "trader": "VeryLucky888",
@@ -30956,41 +31221,21 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
-  "conviction|0xe178b0b5aa893ec84c7da116bb11235e1d0b565332f3fbbfe7a6336bf8e1c2af|107347624352758528928158476286536087765771848805241321687073936509320397226676": {
+  "conviction|0xebe5233c93422ec1f31957ad188436b14dd1083808c2f024743727d0745d5e76|102189294534624342812226772286504342965365803028192634728493285007633457847604": {
    "book": "conviction",
    "tr": {
-    "condition_id": "0xb26cc9693faa4bebf40aa1385399084d30ad1373858ce3babb0aafa7d9afd701",
-    "event_slug": "nba-sas-tor-2026-12-16",
-    "outcome": "Spurs",
-    "price": 0.47,
-    "seen_ts": 1797441453.4113767,
+    "condition_id": "0xb8fbe0baf8aa2ebe08827ab34bff4fe8c732e0441faa3fec82e327f0d12945f3",
+    "event_slug": "cbb-tmrt-pennst-2026-12-16",
+    "outcome": "UT Martin Skyhawks",
+    "price": 0.51,
+    "seen_ts": 1797442110.9297771,
     "side": "BUY",
-    "size": 48.13,
-    "slug": "nba-sas-tor-2026-12-16",
-    "timestamp": 1797441453,
-    "title": "Spurs vs. Raptors",
-    "token_id": "107347624352758528928158476286536087765771848805241321687073936509320397226676",
-    "transaction_hash": "0xe178b0b5aa893ec84c7da116bb11235e1d0b565332f3fbbfe7a6336bf8e1c2af",
-    "type": "TRADE"
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
-  "conviction|0xebe52d294d3ee77ed1db2ce070115e0c342634aa0a722986da87546f213ef275|38736432544031190881617329991524143336756311533895186059968046534351403467041": {
-   "book": "conviction",
-   "tr": {
-    "condition_id": "0x61b98454a9c8dcfeca0f119a65d8b85587ba6e6ae58426bb5428689465d8b01e",
-    "event_slug": "cbb-bella-usi-2026-12-16",
-    "outcome": "Southern Indiana Screaming Eagles",
-    "price": 0.5,
-    "seen_ts": 1797441457.9036794,
-    "side": "BUY",
-    "size": 2.0,
-    "slug": "cbb-bella-usi-2026-12-16-spread-away-2pt5",
-    "timestamp": 1797441457,
-    "title": "Spread: Bellarmine Knights (-2.5)",
-    "token_id": "38736432544031190881617329991524143336756311533895186059968046534351403467041",
-    "transaction_hash": "0xebe52d294d3ee77ed1db2ce070115e0c342634aa0a722986da87546f213ef275",
+    "size": 45.0,
+    "slug": "cbb-tmrt-pennst-2026-12-16-spread-home-9pt5",
+    "timestamp": 1797442110,
+    "title": "Spread: Penn State Nittany Lions (-9.5)",
+    "token_id": "102189294534624342812226772286504342965365803028192634728493285007633457847604",
+    "transaction_hash": "0xebe5233c93422ec1f31957ad188436b14dd1083808c2f024743727d0745d5e76",
     "type": "TRADE"
    },
    "trader": "VeryLucky888",
@@ -31071,46 +31316,6 @@
     "title": "Spread: Elon Phoenix (-4.5)",
     "token_id": "85686405421288888219317749413498035346290391916490598562340660419257697911124",
     "transaction_hash": "0x184293b3f2f63b74c6a015cf15d4b431d104943152a48697e37d0838d1972402",
-    "type": "TRADE"
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "hrh_usgate|0x5c76b48ccb13bf13232899d289bcb4b72bf6df28c8a75efd3051317f5f0b08d1|23495154693339528772116612077728967592611667708260971072904512262717575542816": {
-   "book": "hrh_usgate",
-   "tr": {
-    "condition_id": "0xe627b1654bc06ee8c3417211ad29d0a8cc66255cc0b277eab5e3133c6da17ea0",
-    "event_slug": "cbb-mdes-stjoe-2026-12-16",
-    "outcome": "Under",
-    "price": 0.5,
-    "seen_ts": 1797441510.9811993,
-    "side": "BUY",
-    "size": 5.0,
-    "slug": "cbb-mdes-stjoe-2026-12-16-total-131pt5",
-    "timestamp": 1797441510,
-    "title": "Maryland Eastern Shore Hawks vs. Saint Joseph's Hawks: O/U 131.5",
-    "token_id": "23495154693339528772116612077728967592611667708260971072904512262717575542816",
-    "transaction_hash": "0x5c76b48ccb13bf13232899d289bcb4b72bf6df28c8a75efd3051317f5f0b08d1",
-    "type": "TRADE"
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "hrh_usgate|0xbf4c1c1016dab942551265354bcd7ca37512e49e742a95333f3b08f9938691a6|110150265789815039144089568045901867989031872856195689348130011218357403764458": {
-   "book": "hrh_usgate",
-   "tr": {
-    "condition_id": "0x17b55c62f44961a8c4976ec0ec36652d42fadb9e978939a55fbf5cc7404f3de0",
-    "event_slug": "cbb-txs-minnst-2026-12-16",
-    "outcome": "Over",
-    "price": 0.5200001535999508,
-    "seen_ts": 1797441585.7804928,
-    "side": "BUY",
-    "size": 2.083334,
-    "slug": "cbb-txs-minnst-2026-12-16-total-145pt5",
-    "timestamp": 1797441585,
-    "title": "Texas Southern Tigers vs. Minnesota Golden Gophers: O/U 145.5",
-    "token_id": "110150265789815039144089568045901867989031872856195689348130011218357403764458",
-    "transaction_hash": "0xbf4c1c1016dab942551265354bcd7ca37512e49e742a95333f3b08f9938691a6",
     "type": "TRADE"
    },
    "trader": "HomeRunHazard",
@@ -31336,6 +31541,34 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "takentrades|0x1ae06cefe38e2eba51714abeb52bdcf2060283da45b30a982049c94da30ec761|82067005221896560940536129369165603941603229519696653172241825281135016292530": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0xc7119e15b9496d7f3f8ab47d73c09325e5328d7fb30ca22f48e5970a44232248",
+    "event_slug": "nba-uta-chi-2026-12-16",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "Bulls",
+    "outcome_index": 1,
+    "price": 0.49,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 70.5,
+    "slug": "nba-uta-chi-2026-12-16",
+    "timestamp": 1797442197,
+    "title": "Jazz vs. Bulls",
+    "token_id": "82067005221896560940536129369165603941603229519696653172241825281135016292530",
+    "transaction_hash": "0x1ae06cefe38e2eba51714abeb52bdcf2060283da45b30a982049c94da30ec761",
+    "type": "TRADE",
+    "usdc_size": 34.545
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "takentrades|0x2bd02dbf6c565135672fd230ee6a989839a338a01ca9c96dd1c1b7d253213a25|895791453686352735630203536731037258275342912550726935444726122875847704576": {
    "book": "takentrades",
    "tr": {
@@ -31543,26 +31776,6 @@
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
-  "takentrades|0x5c76b48ccb13bf13232899d289bcb4b72bf6df28c8a75efd3051317f5f0b08d1|23495154693339528772116612077728967592611667708260971072904512262717575542816": {
-   "book": "takentrades",
-   "tr": {
-    "condition_id": "0xe627b1654bc06ee8c3417211ad29d0a8cc66255cc0b277eab5e3133c6da17ea0",
-    "event_slug": "cbb-mdes-stjoe-2026-12-16",
-    "outcome": "Under",
-    "price": 0.5,
-    "seen_ts": 1797441510.9811993,
-    "side": "BUY",
-    "size": 5.0,
-    "slug": "cbb-mdes-stjoe-2026-12-16-total-131pt5",
-    "timestamp": 1797441510,
-    "title": "Maryland Eastern Shore Hawks vs. Saint Joseph's Hawks: O/U 131.5",
-    "token_id": "23495154693339528772116612077728967592611667708260971072904512262717575542816",
-    "transaction_hash": "0x5c76b48ccb13bf13232899d289bcb4b72bf6df28c8a75efd3051317f5f0b08d1",
-    "type": "TRADE"
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
   "takentrades|0x621af6dd65abaf8fffde9aac06e94751c6a898a4c226834509bb3b10f698b6c5|85549091097434867170193590392810173291319209117177274029064246900366601200674": {
    "book": "takentrades",
@@ -32156,6 +32369,34 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "takentrades|0xaa94e98ad0c3995166fcd2f6d4a242138a5afa16f513a53f48c01da6c1fe8277|1167546786301432928252525664066965547335397818088961768211947911950360379392": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x0294cedd35ab5d779bf16005fe7a7d7f24000300000000000000000000000000",
+    "event_slug": "col-ata-ma-2026-12-17",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/uefa-conference-league-798904aed0.png",
+    "name": "VeryLucky888",
+    "outcome": "Yes",
+    "outcome_index": 0,
+    "price": 0.8,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 5.44,
+    "slug": "col-ata-ma-2026-12-17-ata",
+    "timestamp": 1797442125,
+    "title": "Will Atalanta BC win on 2026-12-17?",
+    "token_id": "1167546786301432928252525664066965547335397818088961768211947911950360379392",
+    "transaction_hash": "0xaa94e98ad0c3995166fcd2f6d4a242138a5afa16f513a53f48c01da6c1fe8277",
+    "type": "TRADE",
+    "usdc_size": 4.352
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "takentrades|0xb6930378135c8f7c363dfbca6feeb9a669a9a5d04d90732b382aae40abfd9e8f|901506174993105091991447536203143845405442072753950757807546354612754710528": {
    "book": "takentrades",
    "tr": {
@@ -32180,6 +32421,34 @@
     "transaction_hash": "0xb6930378135c8f7c363dfbca6feeb9a669a9a5d04d90732b382aae40abfd9e8f",
     "type": "TRADE",
     "usdc_size": 19.5294
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "takentrades|0xb707ebc23199a56d963b21db938a4d29fc75ddb93a0fc546a83f40dc27f0869d|28043377681389993300785103887829421821746095436812567988656738254773642821885": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0xe9f2677b38416611878284f0b3cb29515ad370cec32279bc205d82d0b7e639fe",
+    "event_slug": "nba-phx-det-2026-12-16",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "No",
+    "outcome_index": 1,
+    "price": 0.4500000193,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 18.181817,
+    "slug": "nba-phx-det-2026-12-16-points-daniss-jenkins-15pt5",
+    "timestamp": 1797442165,
+    "title": "Daniss Jenkins: Points O/U 15.5",
+    "token_id": "28043377681389993300785103887829421821746095436812567988656738254773642821885",
+    "transaction_hash": "0xb707ebc23199a56d963b21db938a4d29fc75ddb93a0fc546a83f40dc27f0869d",
+    "type": "TRADE",
+    "usdc_size": 8.181818
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -32324,26 +32593,6 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "takentrades|0xbf4c1c1016dab942551265354bcd7ca37512e49e742a95333f3b08f9938691a6|110150265789815039144089568045901867989031872856195689348130011218357403764458": {
-   "book": "takentrades",
-   "tr": {
-    "condition_id": "0x17b55c62f44961a8c4976ec0ec36652d42fadb9e978939a55fbf5cc7404f3de0",
-    "event_slug": "cbb-txs-minnst-2026-12-16",
-    "outcome": "Over",
-    "price": 0.5200001535999508,
-    "seen_ts": 1797441585.7804928,
-    "side": "BUY",
-    "size": 2.083334,
-    "slug": "cbb-txs-minnst-2026-12-16-total-145pt5",
-    "timestamp": 1797441585,
-    "title": "Texas Southern Tigers vs. Minnesota Golden Gophers: O/U 145.5",
-    "token_id": "110150265789815039144089568045901867989031872856195689348130011218357403764458",
-    "transaction_hash": "0xbf4c1c1016dab942551265354bcd7ca37512e49e742a95333f3b08f9938691a6",
-    "type": "TRADE"
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
   "takentrades|0xc3f40eca71c22fc41116ee28b6956ba683abec410afbb2934163a44f45fa0fb1|107347624352758528928158476286536087765771848805241321687073936509320397226676": {
    "book": "takentrades",
    "tr": {
@@ -32448,21 +32697,41 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "takentrades|0xdc1d10071bc0651381212519b0129ccc0888f9aef048d194e9ff3518a4bdf943|11699687981771305017730732317468175745686628106855742205557613471247043298163": {
+  "takentrades|0xcb0e985db026affdb0ef384559a7ddf03ebb67efcd9c171cb596301d2fa35ea4|30861189208955807968561320301108264572601304235665315582018186449540595047016": {
    "book": "takentrades",
    "tr": {
-    "condition_id": "0xcbfada1800447a52ef1c8b6a0c3f9645e01d3f06ab86e7e10861050ea0443fa3",
-    "event_slug": "nba-sas-tor-2026-12-16",
-    "outcome": "Raptors",
-    "price": 0.54,
-    "seen_ts": 1797441488.4953067,
+    "condition_id": "0xa09850368544ad9e9e0beb7a9d416f0b298939bf854ea8ad8c34f45a279312bc",
+    "event_slug": "nba-was-bos-2026-12-16",
+    "outcome": "Over",
+    "price": 0.49,
+    "seen_ts": 1797442067.7610433,
     "side": "BUY",
-    "size": 278.24,
-    "slug": "nba-sas-tor-2026-12-16-spread-away-1pt5",
-    "timestamp": 1797441488,
-    "title": "Spread: Spurs (-1.5)",
-    "token_id": "11699687981771305017730732317468175745686628106855742205557613471247043298163",
-    "transaction_hash": "0xdc1d10071bc0651381212519b0129ccc0888f9aef048d194e9ff3518a4bdf943",
+    "size": 250.0,
+    "slug": "nba-was-bos-2026-12-16-total-216pt5",
+    "timestamp": 1797442067,
+    "title": "Wizards vs. Celtics: O/U 216.5",
+    "token_id": "30861189208955807968561320301108264572601304235665315582018186449540595047016",
+    "transaction_hash": "0xcb0e985db026affdb0ef384559a7ddf03ebb67efcd9c171cb596301d2fa35ea4",
+    "type": "TRADE"
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "takentrades|0xd1a744db83c74a5bd181fffe357ae2ab508699a3ad5172ef61cf4537892d25ca|78434993986947091854213796320239865006692793787033403423578784046103100849455": {
+   "book": "takentrades",
+   "tr": {
+    "condition_id": "0x9e0940b1c471e6f1581b449d99cbe267617e60fcc957c85f09d83e5ee6f435f1",
+    "event_slug": "cbb-sf-txst-2026-12-16",
+    "outcome": "San Francisco Dons",
+    "price": 0.2,
+    "seen_ts": 1797442121.6480007,
+    "side": "BUY",
+    "size": 5.91,
+    "slug": "cbb-sf-txst-2026-12-16",
+    "timestamp": 1797442121,
+    "title": "San Francisco Dons vs. Texas State Bobcats",
+    "token_id": "78434993986947091854213796320239865006692793787033403423578784046103100849455",
+    "transaction_hash": "0xd1a744db83c74a5bd181fffe357ae2ab508699a3ad5172ef61cf4537892d25ca",
     "type": "TRADE"
    },
    "trader": "VeryLucky888",
@@ -32488,41 +32757,21 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
-  "takentrades|0xe178b0b5aa893ec84c7da116bb11235e1d0b565332f3fbbfe7a6336bf8e1c2af|107347624352758528928158476286536087765771848805241321687073936509320397226676": {
+  "takentrades|0xebe5233c93422ec1f31957ad188436b14dd1083808c2f024743727d0745d5e76|102189294534624342812226772286504342965365803028192634728493285007633457847604": {
    "book": "takentrades",
    "tr": {
-    "condition_id": "0xb26cc9693faa4bebf40aa1385399084d30ad1373858ce3babb0aafa7d9afd701",
-    "event_slug": "nba-sas-tor-2026-12-16",
-    "outcome": "Spurs",
-    "price": 0.47,
-    "seen_ts": 1797441453.4113767,
+    "condition_id": "0xb8fbe0baf8aa2ebe08827ab34bff4fe8c732e0441faa3fec82e327f0d12945f3",
+    "event_slug": "cbb-tmrt-pennst-2026-12-16",
+    "outcome": "UT Martin Skyhawks",
+    "price": 0.51,
+    "seen_ts": 1797442110.9297771,
     "side": "BUY",
-    "size": 48.13,
-    "slug": "nba-sas-tor-2026-12-16",
-    "timestamp": 1797441453,
-    "title": "Spurs vs. Raptors",
-    "token_id": "107347624352758528928158476286536087765771848805241321687073936509320397226676",
-    "transaction_hash": "0xe178b0b5aa893ec84c7da116bb11235e1d0b565332f3fbbfe7a6336bf8e1c2af",
-    "type": "TRADE"
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
-  "takentrades|0xebe52d294d3ee77ed1db2ce070115e0c342634aa0a722986da87546f213ef275|38736432544031190881617329991524143336756311533895186059968046534351403467041": {
-   "book": "takentrades",
-   "tr": {
-    "condition_id": "0x61b98454a9c8dcfeca0f119a65d8b85587ba6e6ae58426bb5428689465d8b01e",
-    "event_slug": "cbb-bella-usi-2026-12-16",
-    "outcome": "Southern Indiana Screaming Eagles",
-    "price": 0.5,
-    "seen_ts": 1797441457.9036794,
-    "side": "BUY",
-    "size": 2.0,
-    "slug": "cbb-bella-usi-2026-12-16-spread-away-2pt5",
-    "timestamp": 1797441457,
-    "title": "Spread: Bellarmine Knights (-2.5)",
-    "token_id": "38736432544031190881617329991524143336756311533895186059968046534351403467041",
-    "transaction_hash": "0xebe52d294d3ee77ed1db2ce070115e0c342634aa0a722986da87546f213ef275",
+    "size": 45.0,
+    "slug": "cbb-tmrt-pennst-2026-12-16-spread-home-9pt5",
+    "timestamp": 1797442110,
+    "title": "Spread: Penn State Nittany Lions (-9.5)",
+    "token_id": "102189294534624342812226772286504342965365803028192634728493285007633457847604",
+    "transaction_hash": "0xebe5233c93422ec1f31957ad188436b14dd1083808c2f024743727d0745d5e76",
     "type": "TRADE"
    },
    "trader": "VeryLucky888",
