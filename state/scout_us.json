@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-16 05:02",
+ "updated_utc": "2026-12-16 07:03",
  "rule": "50+ copies on real Polymarket US asks (price gate, API fee) in 60d, return > 10%",
  "lookback_days": 60,
  "pool": {
@@ -15,7 +15,7 @@
    "per_day": 3.27,
    "ret_per_30d": 5.9732,
    "exp_profit_per_day_at_10": 6.55,
-   "flat_ret": 0.1123,
+   "flat_ret": 0.1162,
    "skip_slices": [],
    "strong_slices": [
     "cbb moneyline",
@@ -23,23 +23,24 @@
     "nba total"
    ],
    "clv_c": 2.32,
-   "clv_n": 390,
+   "clv_n": 392,
    "admitted_by": "US copy return",
    "first_scouted": "2026-12-14"
   },
   "0x2b344112f63e69a2e411b0cb7f200cbc0051176e": {
    "name": "MAGATheeStallion",
    "boards": [
+    "month",
     "week"
    ],
-   "copies": 214,
+   "copies": 215,
    "fill": 0.76,
-   "ret": 0.1353,
-   "t": 1.79,
-   "per_day": 3.57,
-   "ret_per_30d": 5.3094,
-   "exp_profit_per_day_at_10": 4.83,
-   "flat_ret": 0.0099,
+   "ret": 0.1387,
+   "t": 1.84,
+   "per_day": 3.58,
+   "ret_per_30d": 5.4557,
+   "exp_profit_per_day_at_10": 4.97,
+   "flat_ret": 0.0126,
    "skip_slices": [
     "cbb spread",
     "cfb moneyline",
@@ -47,8 +48,8 @@
     "nfl spread"
    ],
    "strong_slices": [],
-   "clv_c": 0.21,
-   "clv_n": 288,
+   "clv_c": 0.19,
+   "clv_n": 289,
    "admitted_by": "US copy return",
    "first_scouted": "2026-12-14"
   },
@@ -189,29 +190,6 @@
    "admitted_by": "US copy return",
    "first_scouted": "2026-12-14"
   },
-  "0xe18ecc345e00ee7c4f2d1f676f3dd2acb112f826": {
-   "name": "ArielFilipino",
-   "boards": [
-    "us_markets"
-   ],
-   "copies": 58,
-   "fill": 0.76,
-   "ret": 0.2225,
-   "t": 1.88,
-   "per_day": 0.97,
-   "ret_per_30d": 5.5946,
-   "exp_profit_per_day_at_10": 2.15,
-   "flat_ret": 0.2008,
-   "skip_slices": [
-    "cfb spread",
-    "nba spread"
-   ],
-   "strong_slices": [],
-   "clv_c": -0.18,
-   "clv_n": 77,
-   "admitted_by": "US copy return",
-   "first_scouted": "2026-12-14"
-  },
   "0x3e04fbc51adb75418129f6ce2091ae633070564d": {
    "name": "roldy",
    "boards": [
@@ -299,6 +277,29 @@
    "strong_slices": [],
    "clv_c": -0.51,
    "clv_n": 88,
+   "admitted_by": "US copy return",
+   "first_scouted": "2026-12-14"
+  },
+  "0xe18ecc345e00ee7c4f2d1f676f3dd2acb112f826": {
+   "name": "ArielFilipino",
+   "boards": [
+    "us_markets"
+   ],
+   "copies": 54,
+   "fill": 0.76,
+   "ret": 0.2069,
+   "t": 1.69,
+   "per_day": 0.9,
+   "ret_per_30d": 5.1401,
+   "exp_profit_per_day_at_10": 1.86,
+   "flat_ret": 0.1841,
+   "skip_slices": [
+    "cfb spread",
+    "nba spread"
+   ],
+   "strong_slices": [],
+   "clv_c": -0.07,
+   "clv_n": 72,
    "admitted_by": "US copy return",
    "first_scouted": "2026-12-14"
   },
@@ -415,18 +416,5 @@
    "first_scouted": "2026-12-16"
   }
  },
- "previous": {
-  "0x1800565111f3d3028f93fb0fe46bb802c75f2faa": "cp124",
-  "0xd0e583f76a339219339d3c17f019460ab7839105": "yu6618",
-  "0x0f4020972342a4f1b1d546491d59c6c39cd3567c": "AltMind",
-  "0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": "double6",
-  "0xeecca68c6ba447d104fe8945aa143344dd858392": "lightotunnel35",
-  "0xc9ce867853e97f6a58d5befb7464369910251533": "Jjito",
-  "0x08076abbf9a514440f4ffee84bc783727bf4c7c2": "xiaobao0423",
-  "0xfb88f6a86b877d2704328fc9f1ed63b41f8b0e4c": "imposeidon",
-  "0x5993ba19348ed5f2f265464148ee82f9693033a2": "willylee",
-  "0x8bcfc30236b80d788e55f9bfb4bf3e9cf80fc767": "Fujimi888",
-  "0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": "BigRabbit",
-  "0x916ec1716976d7b72c89d8f845cea4764428ee60": "BestSel1er"
- }
+ "previous": {}
 }
