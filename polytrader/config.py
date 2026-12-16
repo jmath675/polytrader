@@ -133,6 +133,10 @@ BOOKS = {
     # Dec 14: traders found by the wider US-market scout (scout.py --us), judged on real US prices.
     "us_usgate": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "source": "scout_us", "us_price_gate": True,
                   "skip_in_game": True, "skip_if_other_side": True},
+    # Dec 15 (user chose "Add paper book"): top 10 trader x sport slices from the --us scout (state/scout_slices.json),
+    # same live filters (US gate, taken trades, pre-game, 15-min skip). Research only; frozen rule, review after 8-12 weeks.
+    "slices_usgate": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "source": "scout_slices", "us_price_gate": True,
+                      "skip_in_game": True, "skip_if_other_side": True, "taker_only": True, "min_minutes_before": 15},
     "hrh_usgate": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "us_price_gate": True,
                    "wallets": {"0x5268527977f700f9bf9b6d5cd843859e4e70135d": "HomeRunHazard"},
                    "pregame_only": True, "skip_if_other_side": True, "hot_7d_pnl": 210_000},
@@ -311,6 +315,7 @@ OUT_REASONS = {
     "early_birds": "Too new: no settled bets yet.",
     "clv_strong": "Research (Dec 10): CLV pool plus 13 pinned scan traders, only each trader's strong markets (CLV > 2c on 20+).",
     "conviction": "Research (Dec 14): takentrades with the stake scaled 0.5-2x by the trader's bet size vs their usual. Too new to judge.",
+    "slices_usgate": "Research (Dec 15): top 10 trader x sport slices on US copy return. Backtest +7.3%; paper only.",
     "takentrades": "Research (Dec 10): copies only trades the kept traders took themselves. Too new to judge.", "elections": "Too new: no settled bets yet.",
 }
 

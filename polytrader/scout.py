@@ -355,6 +355,18 @@ def hold_days(e, m):
 
 
 # ---------- scoring ----------
+SLICES = {}  # (wallet, sport) -> [gated US copy returns], filled by score()
+# Dec 15 (user chose "Add paper book"): backtest/ ideas slices_top10, 13-month walk-forward +7.3% [90%: +1.9, +13.2],
+# 35/52 green weeks vs +5.2% for the live top 5. Frozen rule: 30+ copies in that sport, return > 10%, top 10 by
+# shrunk return (ret x n / (n + 100)). Paper only; review after 8-12 weeks.
+SLICE_MIN_COPIES, SLICE_MIN_RET, SLICE_TOP, SLICE_SHRINK = 30, 0.10, 10, 100
+
+
+def top_slices(names):
+    rows = [(w, sp, len(r), sum(r) / len(r)) for (w, sp), r in SLICES.items() if sp and len(r) >= SLICE_MIN_COPIES]
+    rows = [x for x in rows if x[3] > SLICE_MIN_RET]
+    rows.sort(key=lambda x: -x[3] * x[2] / (x[2] + SLICE_SHRINK))
+    return [{"wallet": w, "name": names.get(w, w[:10]), "sport": sp, "copies": n, "ret": round(m, 4)} for w, sp, n, m in rows[:SLICE_TOP]]
 # Dec 4 (user): judge traders without election bets; an edge there only pays every couple of years.
 # Dec 4 (user): still follow proven election bettors in election season, judged on election bets only (--elections).
 ELECTION = re.compile(r"elect|midterm|senate|\bhouse\b|governor|congress|primary|mayor|ballot|democrat|republican|\bgop\b|uss-|ush-|usse-|usho-|usgub-", re.I)
@@ -394,6 +406,9 @@ def score(entries, mk, as_of, lookback=LOOKBACK_DAYS, replay=True, log=print, re
         res = list(ex.map(lambda j: copy_fn(j[1], mk[j[1]["condition_id"]]), jobs))
     with ThreadPoolExecutor(8) as ex:  # warm the closing-price cache in parallel
         list(ex.map(lambda j: closing_value(j[1], mk[j[1]["condition_id"]]), jobs))
+    for (w, x), r in zip(jobs, res):  # Dec 15: per trader x sport gated US copy results (slices book)
+        if r[0]:
+            SLICES.setdefault((w, str(x.get("event_slug") or "").split("-")[0]), []).append(r[1])
     out = {}
     for w in s1:
         rs = [(r, j[1]) for j, r in zip(jobs, res) if j[0] == w and r[0] is not None]
@@ -546,6 +561,11 @@ def main_clv():
     out = {"updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"), "rule": f"CLV > {CLV_MIN_C}c on {CLV_MIN_N}+ pre-game entries, positive real copy return",
            "lookback_days": LOOKBACK_DAYS, "pool": pool, "live": live_results("clv_tryout")}
     with open(path, "w") as f: json.dump(out, f, indent=1)
+    sl = top_slices({w: c["name"] for w, c in cands.items()})
+    with open(os.path.join(C.STATE, "scout_slices.json"), "w") as f:
+        json.dump({"updated_utc": out["updated_utc"], "rule": f"trader x sport: {SLICE_MIN_COPIES}+ gated US copies in "
+                   f"{LOOKBACK_DAYS}d, return > {SLICE_MIN_RET:.0%}, top {SLICE_TOP} by shrunk return", "slices": sl}, f, indent=1)
+    log(f"slices: " + ", ".join(f"{x['name'][:14]} {x['sport']} {x['ret']:+.0%}" for x in sl))
     log(f"pool {len(pool)}")
     for w, s in pool.items():
         log(f"  {s['name'][:20]:20} copies {s['copies']:4}  ret {s['ret']:+.1%}  clv {s.get('clv_c')}c  $/day@10 {s['exp_profit_per_day_at_10']:.2f}")
@@ -582,6 +602,11 @@ def main_us():
            "lookback_days": LOOKBACK_DAYS, "pool": pool,
            "previous": {w: v["name"] for w, v in old.get("pool", {}).items() if w not in pool}}
     with open(path, "w") as f: json.dump(out, f, indent=1)
+    sl = top_slices({w: c["name"] for w, c in cands.items()})
+    with open(os.path.join(C.STATE, "scout_slices.json"), "w") as f:
+        json.dump({"updated_utc": out["updated_utc"], "rule": f"trader x sport: {SLICE_MIN_COPIES}+ gated US copies in "
+                   f"{LOOKBACK_DAYS}d, return > {SLICE_MIN_RET:.0%}, top {SLICE_TOP} by shrunk return", "slices": sl}, f, indent=1)
+    log(f"slices: " + ", ".join(f"{x['name'][:14]} {x['sport']} {x['ret']:+.0%}" for x in sl))
     log(f"pool {len(pool)}")
     for w, s in pool.items():
         log(f"  {s['name'][:20]:20} copies {s['copies']:4}  ret {s['ret']:+.1%}  clv {s.get('clv_c')}c  $/day@10 {s['exp_profit_per_day_at_10']:.2f}")
@@ -613,6 +638,11 @@ def main_millionaires():
            "pool": pool, "previous": {w: v["name"] for w, v in old.get("pool", {}).items() if w not in pool},
            "live": live_results("millionaires")}
     with open(path, "w") as f: json.dump(out, f, indent=1)
+    sl = top_slices({w: c["name"] for w, c in cands.items()})
+    with open(os.path.join(C.STATE, "scout_slices.json"), "w") as f:
+        json.dump({"updated_utc": out["updated_utc"], "rule": f"trader x sport: {SLICE_MIN_COPIES}+ gated US copies in "
+                   f"{LOOKBACK_DAYS}d, return > {SLICE_MIN_RET:.0%}, top {SLICE_TOP} by shrunk return", "slices": sl}, f, indent=1)
+    log(f"slices: " + ", ".join(f"{x['name'][:14]} {x['sport']} {x['ret']:+.0%}" for x in sl))
     log(f"pool {len(pool)}")
     for w, s in pool.items():
         log(f"  {s['name'][:20]:20} copies {s['copies']:4}  ret {s['ret']:+.1%}  clv {s.get('clv_c')}c  $/day@10 {s['exp_profit_per_day_at_10']:.2f}")
@@ -651,6 +681,11 @@ def main_elections():
            "pool": pool, "previous": {w: v["name"] for w, v in old.get("pool", {}).items() if w not in pool},
            "live": live_results("elections")}
     with open(path, "w") as f: json.dump(out, f, indent=1)
+    sl = top_slices({w: c["name"] for w, c in cands.items()})
+    with open(os.path.join(C.STATE, "scout_slices.json"), "w") as f:
+        json.dump({"updated_utc": out["updated_utc"], "rule": f"trader x sport: {SLICE_MIN_COPIES}+ gated US copies in "
+                   f"{LOOKBACK_DAYS}d, return > {SLICE_MIN_RET:.0%}, top {SLICE_TOP} by shrunk return", "slices": sl}, f, indent=1)
+    log(f"slices: " + ", ".join(f"{x['name'][:14]} {x['sport']} {x['ret']:+.0%}" for x in sl))
     log(f"pool {len(pool)}")
     for w, v in pool.items():
         log(f"  {v['name'][:20]:20} copies {v['copies']:4}  ret {v['ret']:+.1%}")
