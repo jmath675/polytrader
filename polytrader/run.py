@@ -322,6 +322,8 @@ def _book_wallets(name, cfg):
     scout = load(os.path.join(C.STATE, "scout.json"), {})
     if cfg.get("source") == "scout":
         return {w: v["name"] for w, v in scout.get("pool", {}).items()}
+    if cfg.get("source") == "scout_slices":
+        return {x["wallet"]: x["name"] for x in load(os.path.join(C.STATE, "scout_slices.json"), {}).get("slices", [])}
     if cfg.get("source") == "scout_us":
         return {w: v["name"] for w, v in load(os.path.join(C.STATE, "scout_us.json"), {}).get("pool", {}).items()}
     if cfg.get("source") == "scout_elections":
@@ -329,6 +331,11 @@ def _book_wallets(name, cfg):
     if cfg.get("source") == "scout_clv":
         clv = load(os.path.join(C.STATE, "scout_clv.json"), {})
         out = {w: v["name"] for w, v in clv.get("pool", {}).items()}
+        if cfg.get("source") == "scout_slices":  # copy a trader only in the sports where the slice scout picked them
+            sport = str(tr.get("event_slug") or "").split("-")[0]
+            if sport not in {x["sport"] for x in load(os.path.join(C.STATE, "scout_slices.json"), {}).get("slices", [])
+                             if x["wallet"] == wallet}:
+                return
         if cfg.get("strong_slices_only"):
             out.update({w: n for w, (n, _) in C.CLV_PINNED.items() if w not in {k.lower() for k in out}})
         return out
@@ -535,6 +542,11 @@ def handle(bk, bname, cfg, wallet, trader, tr):
             if sl in skip_slices(wallet):
                 log_fill({**base, "action": "SKIP", "category": mi["category"],
                           "note": f"skipped: trader loses to the closing line in {sl}"})
+                return
+        if cfg.get("source") == "scout_slices":  # copy a trader only in the sports where the slice scout picked them
+            sport = str(tr.get("event_slug") or "").split("-")[0]
+            if sport not in {x["sport"] for x in load(os.path.join(C.STATE, "scout_slices.json"), {}).get("slices", [])
+                             if x["wallet"] == wallet}:
                 return
         if cfg.get("strong_slices_only"):
             from .scout import slice_of
