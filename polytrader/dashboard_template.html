@@ -197,7 +197,7 @@ html { overflow-anchor: none; }
 .tapdetail .row span:first-child { color: var(--text-secondary); }
 .tapnav { display: flex; gap: 6px; }
 .tapnav button { font: inherit; font-size: 18px; line-height: 1; min-width: 40px; min-height: 40px; border-radius: 8px; border: 1px solid var(--border); background: var(--accent-bg); color: var(--text-primary); cursor: pointer; }
-@media (max-width: 600px) { .summary { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; margin: 0 0 8px; }
+@media (max-width: 600px) { .summary { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; margin: 0 0 8px; } }
 @media (max-width: 600px) {
   main { padding: 16px 12px 40px; }
   .card { padding: 16px; border-radius: 12px; }
@@ -223,6 +223,10 @@ tr.inactive td:first-child::after { content: " (retired)"; color: var(--text-mut
 .note { font-size: 13px; color: var(--text-secondary); margin: 4px 0 0; }
 .kv { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; margin-top: 8px; }
 .kv span b { font-weight: 600; }
+.rs tbody tr { cursor: default; } .rs tbody tr:hover { background: none; }
+.rs .up { color: var(--pos-ink); } .rs .dn { color: var(--neg-ink); } .rs .hl td { font-weight: 600; }
+.rs ul { margin: 0 0 12px; padding-left: 18px; max-width: 760px; } .rs li { margin: 4px 0; }
+.rs .src { font-size: 12px; color: var(--text-muted); margin: 8px 0 0; }
 footer { margin-top: 32px; font-size: 12px; color: var(--text-muted); max-width: 760px; }
 .theme { margin-left: auto; }
 </style>
@@ -262,6 +266,7 @@ footer { margin-top: 32px; font-size: 12px; color: var(--text-muted); max-width:
     <button role="tab" data-tab="books">Books</button>
     <button role="tab" data-tab="open">Open<span class="long"> bets</span> <span class="count" id="openCount"></span></button>
     <button role="tab" data-tab="streaks">Streaks</button>
+    <button role="tab" data-tab="research">Research</button>
   </nav>
 
   <section class="tab" data-tab="summary">
@@ -327,6 +332,55 @@ footer { margin-top: 32px; font-size: 12px; color: var(--text-muted); max-width:
     </div>
   </section>
 
+
+  <section class="tab rs" data-tab="research">
+    <div class="tiles">
+      <div class="tile good"><div class="k">Copy backtest, live set</div><div class="v">+5.2%</div><div class="s">top 5 by shrunk return, 13 months</div></div>
+      <div class="tile"><div class="k">NFL rules tested</div><div class="v">215</div><div class="s">none proven, 2 worth watching</div></div>
+      <div class="tile"><div class="k">NFL break-even</div><div class="v">51.7%</div><div class="s">50c plus Polymarket US fee</div></div>
+      <div class="tile"><div class="k">Bet-timing cutoff</div><div class="v">None</div><div class="s">far-out losses were postponed games</div></div>
+    </div>
+
+    <div class="card">
+      <h2>13-month copy backtest</h2>
+      <p class="sub">Weekly walk-forward, Dec 2025 to Dec 2026. Real Polymarket US asks 30 seconds after the trader, US taker fee, $10 a bet. Each Monday we pick from traders with 50+ copies and over 10% return in the last 60 days. Shrunk return pulls small samples toward 0, so a few lucky bets can't win the pick.</p>
+      <h3>How many traders to follow (ranked by shrunk return)</h3>
+      <div class="tablewrap"><table class="stack"><thead><tr><th>Follow</th><th>Bets</th><th>ROI</th><th>90% range</th><th>$ at $10</th><th>Green weeks</th></tr></thead><tbody><tr><td>Top 3</td><td data-l="Bets">1,442</td><td data-l="ROI" class="up">+6.3%</td><td data-l="90% range">+0.3 to +12.9</td><td data-l="$ at $10">$902</td><td data-l="Green weeks">28/52</td></tr><tr class=hl><td>Top 5 (live)</td><td data-l="Bets">2,192</td><td data-l="ROI" class="up">+5.2%</td><td data-l="90% range">+0.4 to +9.9</td><td data-l="$ at $10">$1,139</td><td data-l="Green weeks">32/52</td></tr><tr><td>Top 8</td><td data-l="Bets">3,016</td><td data-l="ROI" class="up">+3.1%</td><td data-l="90% range">-1.3 to +7.3</td><td data-l="$ at $10">$945</td><td data-l="Green weeks">24/52</td></tr><tr><td>Top 12</td><td data-l="Bets">3,748</td><td data-l="ROI" class="up">+0.8%</td><td data-l="90% range">-3.4 to +4.7</td><td data-l="$ at $10">$284</td><td data-l="Green weeks">21/52</td></tr><tr><td>Everyone passing the bar</td><td data-l="Bets">5,301</td><td data-l="ROI" class="dn">-1.0%</td><td data-l="90% range">-4.7 to +2.7</td><td data-l="$ at $10">-$509</td><td data-l="Green weeks">22/52</td></tr></tbody></table></div>
+      <h3>By month: top 5 by shrunk return vs top 12 by return</h3>
+      <p class="sub">Top 5 by shrunk return made <b>+5.2%</b> ($1,139); the old top 12 by return made <b>+1.1%</b> ($401). Both lost Feb-Mar and Aug-Oct. Months go by the Monday the pick was made.</p>
+      <div class="tablewrap"><table class="stack"><thead><tr><th>Month</th><th>Top 5 bets</th><th>Top 5 ROI</th><th>Top 5 $</th><th>Top 12 bets</th><th>Top 12 ROI</th><th>Top 12 $</th></tr></thead><tbody><tr><td>Dec 2025</td><td data-l="Top 5 bets">196</td><td data-l="Top 5 ROI" class="up">+23.6%</td><td data-l="Top 5 $">$463</td><td data-l="Top 12 bets">373</td><td data-l="Top 12 ROI" class="up">+14.4%</td><td data-l="Top 12 $">$538</td></tr><tr><td>Jan</td><td data-l="Top 5 bets">267</td><td data-l="Top 5 ROI" class="up">+21.6%</td><td data-l="Top 5 $">$578</td><td data-l="Top 12 bets">536</td><td data-l="Top 12 ROI" class="up">+12.4%</td><td data-l="Top 12 $">$662</td></tr><tr><td>Feb</td><td data-l="Top 5 bets">114</td><td data-l="Top 5 ROI" class="dn">-15.4%</td><td data-l="Top 5 $">-$175</td><td data-l="Top 12 bets">248</td><td data-l="Top 12 ROI" class="dn">-18.8%</td><td data-l="Top 12 $">-$465</td></tr><tr><td>Mar</td><td data-l="Top 5 bets">169</td><td data-l="Top 5 ROI" class="dn">-5.5%</td><td data-l="Top 5 $">-$93</td><td data-l="Top 12 bets">409</td><td data-l="Top 12 ROI" class="dn">-6.3%</td><td data-l="Top 12 $">-$256</td></tr><tr><td>Apr</td><td data-l="Top 5 bets">97</td><td data-l="Top 5 ROI" class="up">+19.7%</td><td data-l="Top 5 $">$191</td><td data-l="Top 12 bets">281</td><td data-l="Top 12 ROI" class="dn">-3.9%</td><td data-l="Top 12 $">-$109</td></tr><tr><td>May</td><td data-l="Top 5 bets">171</td><td data-l="Top 5 ROI" class="up">+14.0%</td><td data-l="Top 5 $">$240</td><td data-l="Top 12 bets">339</td><td data-l="Top 12 ROI" class="up">+2.7%</td><td data-l="Top 12 $">$92</td></tr><tr><td>Jun</td><td data-l="Top 5 bets">336</td><td data-l="Top 5 ROI" class="dn">-4.2%</td><td data-l="Top 5 $">-$139</td><td data-l="Top 12 bets">435</td><td data-l="Top 12 ROI" class="dn">-3.4%</td><td data-l="Top 12 $">-$146</td></tr><tr><td>Jul</td><td data-l="Top 5 bets">73</td><td data-l="Top 5 ROI" class="up">+7.0%</td><td data-l="Top 5 $">$51</td><td data-l="Top 12 bets">73</td><td data-l="Top 12 ROI" class="up">+7.0%</td><td data-l="Top 12 $">$51</td></tr><tr><td>Aug</td><td data-l="Top 5 bets">75</td><td data-l="Top 5 ROI" class="dn">-14.5%</td><td data-l="Top 5 $">-$109</td><td data-l="Top 12 bets">79</td><td data-l="Top 12 ROI" class="dn">-18.8%</td><td data-l="Top 12 $">-$149</td></tr><tr><td>Sep</td><td data-l="Top 5 bets">119</td><td data-l="Top 5 ROI" class="dn">-6.1%</td><td data-l="Top 5 $">-$72</td><td data-l="Top 12 bets">157</td><td data-l="Top 12 ROI" class="dn">-1.3%</td><td data-l="Top 12 $">-$20</td></tr><tr><td>Oct</td><td data-l="Top 5 bets">147</td><td data-l="Top 5 ROI" class="dn">-1.5%</td><td data-l="Top 5 $">-$21</td><td data-l="Top 12 bets">190</td><td data-l="Top 12 ROI" class="dn">-4.8%</td><td data-l="Top 12 $">-$92</td></tr><tr><td>Nov 2026</td><td data-l="Top 5 bets">428</td><td data-l="Top 5 ROI" class="up">+5.3%</td><td data-l="Top 5 $">$225</td><td data-l="Top 12 bets">497</td><td data-l="Top 12 ROI" class="up">+5.9%</td><td data-l="Top 12 $">$294</td></tr></tbody></table></div>
+      <p class="src">Source: backtest/RESULTS.md (PR 24).</p>
+    </div>
+
+    <div class="card">
+      <h2>Bet timing: no cutoff</h2>
+      <p class="sub">Does copying a bet placed days before the game lose money? It looked that way at first (-7% on 2+ days out), but the 30+ day bets were postponed games whose listed start moved to the makeup date. After dropping those 571 rows, nothing far out loses reliably.</p>
+      <ul>
+        <li>Whole pool, 2+ days out: <b>+2.4%</b> vs +0.4% under 48 hours.</li>
+        <li>Live top 5: no cap <b>+5.1%</b> ($1,113), 2-day cap +5.8% ($1,233). About $120 over 13 months, too small to act on.</li>
+        <li>The only big loss left is 7+ days out, on 44 bets.</li>
+      </ul>
+      <div class="tablewrap"><table class="stack"><thead><tr><th>Placed before the game (whole pool)</th><th>ROI</th></tr></thead><tbody><tr><td>15m-3h</td><td data-l="ROI" class="up">+0.2%</td></tr><tr><td>3-24h</td><td data-l="ROI" class="up">+0.4%</td></tr><tr><td>1-2d</td><td data-l="ROI" class="up">+1.4%</td></tr><tr><td>2-4d</td><td data-l="ROI" class="up">+7.1%</td></tr><tr><td>4-7d</td><td data-l="ROI" class="dn">-4.2%</td></tr><tr><td>7d+ (44 bets)</td><td data-l="ROI" class="dn">-21.0%</td></tr></tbody></table></div>
+      <p class="src">Source: timing/REPORT.md.</p>
+    </div>
+
+    <div class="card">
+      <h2>NFL spread lab: 215 rules, none proven</h2>
+      <p class="sub">Rules were found on 2014-2020 and checked on 2021-2026, with 2012-13 kept as a never-used holdout. With 215 tries, about 10 would look this good by luck: the best p-values (0.027 and 0.037) are far from the corrected bar of 0.0002. Break-even is <b>51.7%</b> on Polymarket US.</p>
+      <div class="tablewrap"><table class="stack"><thead><tr><th>Area</th><th>Rules</th><th>Passed</th><th>Best</th></tr></thead><tbody><tr><td>Player availability</td><td data-l="Rules">85</td><td data-l="Passed">2</td><td data-l="Best">Returning starters 54.9% / 53.4%</td></tr><tr><td>Coaching</td><td data-l="Rules">14</td><td data-l="Passed">0</td><td data-l="Best">Coach records flip between periods</td></tr><tr><td>Team matchups, home/away</td><td data-l="Rules">18</td><td data-l="Passed">0</td><td data-l="Best">About 51-52%</td></tr><tr><td>Market structure, rest, weather</td><td data-l="Rules">98</td><td data-l="Passed">0</td><td data-l="Best">Wind 15+ under 52.3% / 61.3%</td></tr></tbody></table></div>
+      <h3>The five best, re-checked (win rate, bets)</h3>
+      <p class="sub">Worth watching live: <b>wind 15+ unders</b> and <b>returning starters</b>.</p>
+      <div class="tablewrap"><table class="stack"><thead><tr><th>Rule</th><th>2012-13</th><th>2014-20</th><th>2021-26</th><th>Seasons over 50%</th><th>Polymarket 2026</th></tr></thead><tbody><tr class=hl><td>Wind 15+ mph outdoors: under</td><td data-l="2012-13">60.0% (45)</td><td data-l="2014-20">52.3% (153)</td><td data-l="2021-26">61.3% (93)</td><td data-l="Seasons over 50%">8 of 12</td><td data-l="Polymarket 2026">no data</td></tr><tr class=hl><td>Returning starters: team with more back</td><td data-l="2012-13">no data</td><td data-l="2014-20">54.9% (288)</td><td data-l="2021-26">53.4% (234)</td><td data-l="Seasons over 50%">9 of 13</td><td data-l="Polymarket 2026">54.8% (73)</td></tr><tr><td>Away team with 3+ more rest days</td><td data-l="2012-13">47.1% (70)</td><td data-l="2014-20">52.3% (222)</td><td data-l="2021-26">54.0% (174)</td><td data-l="Seasons over 50%">8 of 13</td><td data-l="Polymarket 2026">52.5% (59)</td></tr><tr><td>Healthier secondary (DB injuries)</td><td data-l="2012-13">50.0% (20)</td><td data-l="2014-20">53.2% (173)</td><td data-l="2021-26">53.4% (163)</td><td data-l="Seasons over 50%">8 of 13</td><td data-l="Polymarket 2026">47.7% (44)</td></tr><tr><td>West Coast visitor at 1pm ET</td><td data-l="2012-13">31.0% (42)</td><td data-l="2014-20">50.0% (120)</td><td data-l="2021-26">42.9% (98)</td><td data-l="Seasons over 50%">5 of 13</td><td data-l="Polymarket 2026">53.3% (30)</td></tr></tbody></table></div>
+      <p class="src">Didn't work: key numbers 3 and 7, following or fading line moves, coach records, head-to-head, ATS streaks, travel, dome teams in the cold. Source: models/nfl/lab/REPORT_2026-12-15.md.</p>
+    </div>
+
+    <div class="card">
+      <h2>NFL betting trends</h2>
+      <p class="sub">31 well-known situational trends on closing lines. Found on 1999-2016, tested on 2017-2026. <b>5 held weakly, 5 only showed up later, 21 are dead.</b> None clears p &lt; 0.05 out of sample. Green is above the 51.7% break-even.</p>
+      <div class="tablewrap"><table class="stack"><thead><tr><th>Trend</th><th>1999-2016</th><th>2017-2026</th><th>Verdict</th></tr></thead><tbody><tr><td>Wind 15+ mph unders</td><td data-l="1999-2016">56.8% (495)</td><td class="up" data-l="2017-2026">57.5% (179)</td><td data-l="Verdict">held (weak)</td></tr><tr><td>Home dogs +7 or more</td><td data-l="1999-2016">55.3% (300)</td><td class="up" data-l="2017-2026">56.1% (221)</td><td data-l="Verdict">held (weak)</td></tr><tr><td>Playoff underdogs</td><td data-l="1999-2016">51.8% (191)</td><td class="up" data-l="2017-2026">59.5% (111)</td><td data-l="Verdict">held (weak)</td></tr><tr><td>Off blowout loss as dog</td><td data-l="1999-2016">52.6% (567)</td><td class="up" data-l="2017-2026">54.8% (321)</td><td data-l="Verdict">held (weak)</td></tr><tr><td>Off blowout loss (20+)</td><td data-l="1999-2016">52.0% (866)</td><td class="up" data-l="2017-2026">52.9% (454)</td><td data-l="Verdict">held (weak)</td></tr><tr><td>Primetime unders (7pm+)</td><td data-l="1999-2016">50.5% (640)</td><td class="up" data-l="2017-2026">54.9% (561)</td><td data-l="Verdict">OOS only</td></tr><tr><td>Winning team as dog vs losing fav</td><td data-l="1999-2016">49.7% (177)</td><td class="up" data-l="2017-2026">56.3% (87)</td><td data-l="Verdict">OOS only</td></tr></tbody></table></div>
+      <p class="src">Source: backtest/nfl_trends_results.csv (PR 25, not merged yet).</p>
+    </div>
+  </section>
   <footer id="foot"></footer>
 </main>
 <div class="tip" id="tip"></div>
@@ -767,7 +821,8 @@ function renderStrategy() {
 
 // ---------- tabs ----------
 function setTab(t, quiet) {
-  S.tab = ["summary", "books", "open", "streaks"].includes(t) ? t : "summary";
+  S.tab = ["summary", "books", "open", "streaks", "research"].includes(t) ? t : "summary";
+  document.querySelector(".controls").style.display = S.tab === "research" ? "none" : "";   // filters don't apply to research
   document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === S.tab)));
   document.querySelectorAll("section.tab").forEach(sec => sec.hidden = sec.dataset.tab !== S.tab);
   if (location.hash !== "#" + S.tab) history.replaceState(null, "", "#" + S.tab);
