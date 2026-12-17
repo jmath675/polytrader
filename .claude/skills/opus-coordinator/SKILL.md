@@ -14,6 +14,8 @@ Follow this on every task in this repo. Josh should never have to restate it.
 - Skip subagents for one-step tasks (a single small edit or a quick answer). Spawning costs more than doing it.
 
 ## 2. Research questions: debate
+Save debates for **real-money decisions**. If one query can answer it (e.g. a 2-day cutoff), just run the query.
+
 Use this for "is X worth doing / does X work" questions (e.g. "should we copy bets placed a week vs a day out?").
 1. **Opus frames it:** the exact question, the data files to use (reuse `data/`, `backtest/`, and the project files before downloading anything), and what counts as evidence (ROI, CLV, sample size, out-of-sample result).
 2. **Spawn two subagents in parallel** (Sonnet by default, Haiku for simple ones):
@@ -29,11 +31,19 @@ Thresholds (like "1 week / few days / day of") are starting points. Change them 
 - Big downloads, long backtests, anything over ~5 minutes or ~100 MB: write or reuse a workflow in `.github/workflows/` (see `backtest-history.yml` for the resumable pattern) and trigger it. Don't run it in the session.
 - Read the committed results afterward instead of re-fetching.
 
-## 4. Replies to Josh (ADHD-friendly)
+## 4. Save credits
+- **Few threads:** resolve finished threads; send follow-ups to an existing thread instead of starting a new one.
+- **Load data once:** one research thread owns backtests; reuse its saved results instead of reloading the 13-month backtest and big CSVs.
+- **Check data first:** before any backtest, run a quick sanity check (postponed games, bad or partial pulls).
+- **No overfitting sweeps:** test on a held-out half of the data and stop at the first clear answer.
+- **No live polling:** let a GitHub job post a daily summary instead of checking until orders fill.
+- **Worth testing?** Set a minimum expected edge before starting. Don't re-run a test, and expect ~5% of rules to look good by luck (215 rules → ~10 false winners).
+
+## 5. Replies to Josh (ADHD-friendly)
 - Lead with the answer or verdict in the first line.
 - Short bullets, **bold** the key numbers and decisions.
 - No filler, no replaying the process. Under ~150 words unless he asks for more.
 - End with at most one next step.
 
-## 5. Code
+## 6. Code
 - Minimal code; test risky logic (sizing, fees, settlement, P&L math).
