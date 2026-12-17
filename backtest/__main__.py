@@ -20,7 +20,7 @@ for i in ideas:
     if i["select"] is not None:
         if i["delay"] not in data:
             data[i["delay"]] = load(i["delay"])
-        r.update(summarize(walk_forward(data[i["delay"]], i["select"], i["bet"], look=i["look"])))
+        r.update(summarize(walk_forward(data[i["delay"]], i["select"], i["bet"], look=i["look"], by=i["by"])))
     rows.append(r)
     print(r["id"], r.get("roi"), r.get("bets"))
 res = pd.DataFrame(rows)

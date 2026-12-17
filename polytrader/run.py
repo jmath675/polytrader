@@ -531,7 +531,7 @@ def handle(bk, bname, cfg, wallet, trader, tr):
         mi = market_info(cond, tr.get("event_slug"))
         if mi["category"] in cfg.get("exclude_categories", []):
             return
-        if cfg.get("only_elections") or cfg.get("sports_only"):
+        if (cfg.get("only_elections") or cfg.get("sports_only")) and not cfg.get("allow_elections"):
             from .scout import is_election
             if is_election(tr) != bool(cfg.get("only_elections")):
                 return  # sports and election skill are judged separately

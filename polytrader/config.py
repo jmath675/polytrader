@@ -220,6 +220,9 @@ for _b in LIVE_BOOKS:
     BOOKS[_b]["taker_only"] = True
     BOOKS[_b]["live_only"] = True
     BOOKS[_b]["min_minutes_before"] = 15  # Dec 14: skip bets placed in the last 15 min before the game
+    # Dec 15 (user: "if users we follow have high ROI in politics, still take their positions"): followed traders'
+    # election bets made +5.2% at their own price (642 bets, trader_scope.py); in-game bets lost (-7.1%) and stay out.
+    BOOKS[_b]["allow_elections"] = True
 # Dec 15 (user: "keep it flat and add conviction sizing to the test"): the live books' traders and rules, stake $5-20 by
 # the trader's bet vs their 30-day median. Backtest on the top 12: flat +4.2% vs conviction +2.7%. Research only.
 BOOKS["conviction_live"] = {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "us_price_gate": True, "taker_only": True,
