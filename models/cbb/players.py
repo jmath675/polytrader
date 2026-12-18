@@ -1,13 +1,14 @@
 """Player availability for CBB (the college version of the NFL QB-value upgrade).
 Player value = Game Score per minute, season-to-date over earlier games only, shrunk toward replacement (100 phantom minutes).
-Expected minutes = player's average minutes in his earlier games this season (regulars: 10+ min average, 3+ games).
+Expected minutes = player's average minutes in his earlier games this season (regulars: 10+ min average, 3+ games,
+and not already out for 3+ straight games: long absences are already in the team rating).
 Two team adjustments per game, in points of team quality:
   avail_actual  : value of regulars who did NOT play this game (look-ahead: who played is known only at tip)
   avail_prev    : value of regulars who did not play the team's PREVIOUS game (known before the line opens)
 Output: data/cbb/avail_<season>.csv.gz with event_id, team_id, avail_actual, avail_prev.
 Usage: python models/cbb/players.py 2024 2025 ..."""
 import sys, numpy as np, pandas as pd
-D = "data/cbb"; K = 100.0
+D = "data/cbb"; K = 100.0; STREAK = 3
 
 def made_att(s):
     s = s.astype(str).str.split("-", expand=True)
@@ -40,6 +41,10 @@ def season(s):
     full["value"] = (full.exp_min * (full.rate - repl)).fillna(0)
     full["regular"] = (full.exp_min >= 10) & (full.cgp >= 3)
     full["prev_p"] = gp.p.shift().fillna(True).astype(bool)
+    # consecutive team games missed before this one: long absences are already in the team rating, so count only fresh ones
+    run = (~full.p).astype(int); blk = (full.p | (gp.cumcount() == 0)).groupby([full.team_id, full.athlete_id]).cumsum()
+    full["streak"] = run.groupby([full.team_id, full.athlete_id, blk]).cumsum().groupby([full.team_id, full.athlete_id]).shift().fillna(0)
+    full["regular"] &= full.streak < STREAK
     full["miss_now"] = np.where(full.regular & ~full.p, full.value, 0)
     full["miss_prev"] = np.where(full.regular & ~full.prev_p, full.value, 0)
     a = full.groupby(["event_id", "team_id"]).agg(avail_actual=("miss_now", "sum"), avail_prev=("miss_prev", "sum")).reset_index()

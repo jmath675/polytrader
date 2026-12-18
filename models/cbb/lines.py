@@ -1,4 +1,4 @@
-"""Flatten ESPN odds into data/cbb/lines_<season>.csv.gz: open/close home spread, total and moneylines (first provider listed)."""
+"""Flatten ESPN odds into data/cbb/lines_<season>.csv.gz: open/close home spread, total and moneylines (first pre-game provider listed; in-game "Live Odds" skipped)."""
 import gzip, json, sys, pandas as pd
 def num(x):
     try: return float(str(x).replace("+", "")) if x not in (None, "", "EVEN") else (100.0 if x == "EVEN" else None)
@@ -8,7 +8,9 @@ def flat(season):
     for l in gzip.open(f"data/cbb/espn_odds_{season}.jsonl.gz", "rt"):
         r = json.loads(l)
         if not r["items"]: continue
-        it = sorted(r["items"], key=lambda i: (i.get("provider") or {}).get("priority", 9))[0]
+        pre = [i for i in r["items"] if "live" not in str((i.get("provider") or {}).get("name", "")).lower()]  # live = in-game line
+        if not pre: continue
+        it = sorted(pre, key=lambda i: (i.get("provider") or {}).get("priority", 9))[0]
         h = it.get("homeTeamOdds") or {}; a = it.get("awayTeamOdds") or {}
         g = lambda side, when, k: num((((side.get(when) or {}).get(k) or {}).get("american")))
         tot = lambda when: num(((it.get(when) or {}).get("total") or {}).get("american"))

@@ -39,6 +39,7 @@ if __name__ == "__main__":
     ahead = int(sys.argv[1]) if len(sys.argv) > 1 else 2
     today = dt.date.today()
     up = pd.DataFrame([r for n in range(ahead) for r in pull.espn_day(today + dt.timedelta(n))])
+    if up.empty: print("no games scheduled"); sys.exit()
     up = up[up.status == "STATUS_SCHEDULED"].copy()
     up["neutral"] = up.neutral.astype(str).eq("True")
     for c in ("home_id", "away_id"): up[c] = up[c].astype(int)

@@ -1,0 +1,26 @@
+calibration (2020-23): margin slope 0.936, residual SD 11.19; total slope 0.820
+
+held-out 2024-27, n=13699: margin MAE raw 8.943  calibrated 8.936  open 8.810  close 8.745
+
+ATS vs OPEN (calibrated model):
+  |edge|>=0: n 13689  win 0.496 ±0.004  avg CLV +0.24 pts
+  |edge|>=2: n  3854  win 0.504 ±0.008  avg CLV +0.54 pts
+  |edge|>=4: n   746  win 0.550 ±0.018  avg CLV +1.40 pts  by season 2024:0.476 2025:0.565 2026:0.570 2027:0.555
+  |edge|>=6: n   193  win 0.663 ±0.034  avg CLV +3.91 pts  by season 2024:0.688 2025:0.697 2026:0.673 2027:0.607
+  |edge|>=8: n    67  win 0.776 ±0.051  avg CLV +8.19 pts  by season 2024:0.800 2025:0.826 2026:0.739 2027:0.750
+
+ATS vs CLOSE (calibrated model):
+  |edge|>=0: n 13680  win 0.495 ±0.004  avg CLV +0.00 pts
+  |edge|>=2: n  4613  win 0.493 ±0.007  avg CLV +0.00 pts
+  |edge|>=4: n   989  win 0.506 ±0.016  avg CLV +0.00 pts  by season 2024:0.475 2025:0.507 2026:0.521 2027:0.513
+  |edge|>=6: n   188  win 0.511 ±0.036  avg CLV +0.00 pts  by season 2024:0.450 2025:0.396 2026:0.591 2027:0.551
+  |edge|>=8: n    35  win 0.600 ±0.083  avg CLV +0.00 pts  by season 2024:0.000 2025:0.625 2026:0.714 2027:0.500
+
+P(home covers close): model bucket -> actual
+               mean  size
+b                        
+(0.0, 0.35]   0.509   454
+(0.35, 0.45]  0.501  3143
+(0.45, 0.55]  0.497  6927
+(0.55, 0.65]  0.482  2842
+(0.65, 1.0]   0.532   314

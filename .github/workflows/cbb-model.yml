@@ -1,7 +1,10 @@
 name: cbb-model
 # College basketball model data (models/cbb/): refresh this season's ESPN games + lines, Polymarket CBB markets and prices,
-# and player box scores (resumable, skips games already pulled). Commits data/cbb/. Runs on push of models/cbb/steps.txt.
+# player box scores (resumable, skips games already pulled), then predictions (state/cbb_preds.csv, data/cbb/preds_v2_2027.csv.gz).
+# Commits data/cbb/ and state/. Runs daily (once merged to main) and on push of models/cbb/steps.txt.
 on:
+  schedule:
+    - cron: "0 15 * * *"
   push:
     paths: ["models/cbb/steps.txt", ".github/workflows/cbb-model.yml"]
   workflow_dispatch:
@@ -24,6 +27,7 @@ jobs:
               espn|espn_odds) python models/cbb/pull.py $s ;;
               lines) python models/cbb/lines.py 2027 ;;
               pm) python models/cbb/pm_cbb.py 2027 ;;
+              preds) python models/cbb/predict.py 2 ;;
               box) timeout 270m python models/cbb/boxscores.py 2027 2026 2025 2024 || echo "box stopped early: push steps.txt again to resume" ;;
             esac
           done
@@ -32,6 +36,6 @@ jobs:
         run: |
           git config user.name "polytrader-bot"
           git config user.email "polytrader-bot@users.noreply.github.com"
-          git add data/cbb
+          git add data/cbb state/cbb_preds.csv
           git diff --cached --quiet || git commit -m "cbb data $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 10; done

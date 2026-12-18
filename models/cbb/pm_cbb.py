@@ -4,7 +4,7 @@
 Usage: python models/cbb/pm_cbb.py [season]   (season = end year, default 2027)"""
 import csv, gzip, json, re, sys, time, requests, pandas as pd
 from concurrent.futures import ThreadPoolExecutor
-SEASON = int(sys.argv[1]) if len(sys.argv) > 1 else 2027
+SEASON = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 2027
 D = "data/cbb"; S = requests.Session(); S.headers["Accept-Encoding"] = "gzip"
 
 def get(url, params):
@@ -55,19 +55,33 @@ def markets(ev):
     return pd.DataFrame(rows)
 
 def match(m):
-    """Attach the ESPN event: both teams' ESPN display names must match the Polymarket names, tip within 1 day."""
+    """Attach the ESPN event: exact display-name match first, else the same-day ESPN game whose two names share the
+    most words with the Polymarket names (each side must share at least one word that isn't the mascot alone)."""
     g = pd.read_csv(f"{D}/espn_games_{SEASON}.csv.gz", dtype={"event_id": str})
     g["t"] = pd.to_datetime(g.date, utc=True); m["t"] = pd.to_datetime(m.tip, utc=True)
     norm = lambda s: re.sub(r"[^a-z0-9]", "", str(s).lower())
+    words = lambda s: set(re.sub(r"[^a-z0-9 ]", " ", str(s).lower().replace("state", "st")).split())
     key = {}
     for r in g.itertuples():
         key.setdefault(frozenset((norm(r.home_name), norm(r.away_name))), []).append((r.t, r.event_id, norm(r.home_name)))
+    def sim(a, b):
+        wa, wb = words(a), words(b)
+        return len(wa & wb) / len(wa | wb) if wa and wb else 0
     ev, home = [], []
     for r in m.itertuples():
-        c = [x for x in key.get(frozenset((norm(r.team), norm(r.other))), []) if pd.notna(r.t) and abs(x[0] - r.t) <= pd.Timedelta(days=1)]
-        ev.append(c[0][1] if c else None); home.append(c[0][2] == norm(r.team) if c else None)
+        near = lambda t: pd.notna(r.t) and abs(t - r.t) <= pd.Timedelta(days=1)
+        c = [x for x in key.get(frozenset((norm(r.team), norm(r.other))), []) if near(x[0])]
+        if c:
+            ev.append(c[0][1]); home.append(c[0][2] == norm(r.team)); continue
+        best, bs = None, 0.0
+        for x in g[g.t.between(r.t - pd.Timedelta(days=1), r.t + pd.Timedelta(days=1))].itertuples() if pd.notna(r.t) else []:
+            for h_is_team in (True, False):
+                a, b = (x.home_name, x.away_name) if h_is_team else (x.away_name, x.home_name)
+                s1, s2 = sim(r.team, a), sim(r.other, b)
+                if min(s1, s2) >= 0.34 and s1 + s2 > bs: best, bs = (x.event_id, h_is_team), s1 + s2
+        ev.append(best[0] if best else None); home.append(best[1] if best else None)
     m["event_id"], m["team_is_home"] = ev, home
-    print("matched", m.event_id.notna().mean().round(3), "of", len(m), flush=True)
+    print("matched", round(m.event_id.notna().mean(), 3), "of", len(m), flush=True)
     return m.drop(columns="t")
 
 def history(r):
@@ -76,6 +90,8 @@ def history(r):
     return [] if not j else [(r.token, x["timestamp"], x["price"]) for x in j.get("data", [])]
 
 if __name__ == "__main__":
+    if "--rematch" in sys.argv:  # re-run matching on saved markets only
+        m = match(pd.read_csv(f"{D}/pm_markets_{SEASON}.csv", dtype={"token": str})); m.to_csv(f"{D}/pm_markets_{SEASON}.csv", index=False); sys.exit()
     m = match(markets(events()))
     m.to_csv(f"{D}/pm_markets_{SEASON}.csv", index=False)
     done = m[m.tip.notna() & (pd.to_datetime(m.tip, utc=True) < pd.Timestamp.now(tz="UTC"))]
