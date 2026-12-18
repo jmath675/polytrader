@@ -1,0 +1,19 @@
+games: tune 2024 4381, test 2025-27 9563; share of games with any regular out: 0.68
+
+[act] beta 0.13 pts per unit. Test MAE: v2 8.991 -> 8.976   (games with a change: n 6480, 8.803 -> 8.780)
+  corr(adjustment, line move open->close) 0.126   corr(adjustment, result vs close) 0.030
+  ATS vs open_ |edge|>=2: n  2855 win 0.520 ±0.009
+  ATS vs open_ |edge|>=4: n   633 win 0.578 ±0.020
+  ATS vs open_ |edge|>=6: n   187 win 0.642 ±0.037
+  ATS vs close |edge|>=2: n  3219 win 0.503 ±0.009
+  ATS vs close |edge|>=4: n   735 win 0.513 ±0.018
+  ATS vs close |edge|>=6: n   161 win 0.522 ±0.039
+
+[prev] beta 0.13 pts per unit. Test MAE: v2 8.991 -> 8.985   (games with a change: n 5859, 9.131 -> 9.120)
+  corr(adjustment, line move open->close) 0.095   corr(adjustment, result vs close) 0.017
+  ATS vs open_ |edge|>=2: n  2839 win 0.514 ±0.009
+  ATS vs open_ |edge|>=4: n   627 win 0.568 ±0.020
+  ATS vs open_ |edge|>=6: n   183 win 0.650 ±0.037
+  ATS vs close |edge|>=2: n  3258 win 0.496 ±0.009
+  ATS vs close |edge|>=4: n   729 win 0.514 ±0.019
+  ATS vs close |edge|>=6: n   160 win 0.550 ±0.040
