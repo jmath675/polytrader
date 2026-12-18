@@ -32,6 +32,7 @@ Thresholds (like "1 week / few days / day of") are starting points. Change them 
 - Read the committed results afterward instead of re-fetching.
 
 ## 4. Save credits
+See also `save-tokens` (how lean to work), `run-backtest` and `podcast-picks`.
 - **Few threads:** resolve finished threads; send follow-ups to an existing thread instead of starting a new one.
 - **Load data once:** one research thread owns backtests; reuse its saved results instead of reloading the 13-month backtest and big CSVs.
 - **Check data first:** before any backtest, run a quick sanity check (postponed games, bad or partial pulls).
