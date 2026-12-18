@@ -96,6 +96,6 @@ def espn_odds():
         with gzip.open(os.path.join(OUT, f"espn_odds_{season}.jsonl.gz"), "wt") as f:
             for r in res: f.write(json.dumps(r) + "\n")
         print("espn_odds", season, len(ids), "games,", sum(1 for r in res if r["items"]), "with odds", flush=True)
-steps = sys.argv[1:] or open("models/cbb/steps.txt").read().split()
-for step in steps:
-    globals()[step]()
+if __name__ == "__main__":
+    for step in sys.argv[1:] or open("models/cbb/steps.txt").read().split():
+        globals()[step]()

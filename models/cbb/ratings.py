@@ -10,9 +10,9 @@ def load(season):
     g = g[g.status == "STATUS_FINAL"].dropna(subset=["home_score", "away_score"]).copy()
     g["neutral"] = g.neutral.astype(str).eq("True")
     g["day"] = (g.date - pd.Timedelta(hours=10)).dt.floor("D")  # US local game day
-    # keep D1 vs D1: non-D1 opponents show up only a few times a season
+    # keep D1 vs D1: non-D1 opponents show up only once or twice a season
     cnt = pd.concat([g.home_id, g.away_id]).value_counts()
-    d1 = set(cnt[cnt >= 10].index)
+    d1 = set(cnt[cnt >= min(10, max(3, cnt.max() // 3))].index)  # in-progress season: lower bar
     g = g[g.home_id.isin(d1) & g.away_id.isin(d1)]
     return g.sort_values("date").reset_index(drop=True)
 def fit(g, asof, prior, lam=4.0, half_life=40.0, hca0=3.0):
@@ -29,7 +29,7 @@ def fit(g, asof, prior, lam=4.0, half_life=40.0, hca0=3.0):
     pr = np.zeros(P); pen = np.full(P, float(lam))
     for t, (o, d) in prior.items():
         k = teams.get_loc(t); pr[k], pr[n + k] = o, d
-    pen[2 * n] = 1e-6; pr[2 * n + 1] = hca0; pen[2 * n + 1] = 50.0
+    pen[2 * n] = 1e-6; pr[2 * n] = 71.0; pr[2 * n + 1] = hca0; pen[2 * n + 1] = 50.0  # mu prior 71 pts matters only with no games yet
     A = X.T @ (X * W[:, None]) + np.diag(pen)
     b = X.T @ (W * y) + pen * pr
     beta = np.linalg.solve(A, b)
