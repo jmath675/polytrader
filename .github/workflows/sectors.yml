@@ -1,0 +1,29 @@
+name: set-sectors
+# Dec 20: the dashboard's Sectors panel runs this to save which sectors are switched off (state/sectors.json).
+# The sandbox cycle re-reads it every cycle and skips new buys in those sectors.
+on:
+  workflow_dispatch:
+    inputs:
+      off: {description: "sectors to switch off, comma-separated (e.g. nba under,nfl ml fav); blank = all on", required: false}
+concurrency: {group: set-sectors, cancel-in-progress: false}
+permissions: {contents: write}
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write state/sectors.json and commit
+        env: {OFF: "${{ github.event.inputs.off }}"}
+        run: |
+          python3 - <<'PY'
+          import json, os, datetime as d
+          off = sorted({s.strip().lower() for s in os.environ["OFF"].split(",") if s.strip()})
+          json.dump({"off": off, "updated_utc": d.datetime.now(d.timezone.utc).strftime("%Y-%m-%d %H:%M")},
+                    open("state/sectors.json", "w"), indent=1)
+          print("off:", off)
+          PY
+          git config user.name "polytrader-bot"
+          git config user.email "polytrader-bot@users.noreply.github.com"
+          git add state/sectors.json
+          git diff --cached --quiet || git commit -m "sectors off: ${OFF:-none}"
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 10; done

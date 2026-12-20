@@ -150,6 +150,18 @@ header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-conten
 .legend { display: flex; gap: 14px; font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
 .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
 .tablewrap { overflow-x: auto; }
+.secbar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 10px 0; background: var(--surface-1); font-size: 13px; color: var(--text-secondary); }
+.secbar button { font: inherit; font-weight: 500; padding: 8px 14px; min-height: 40px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); cursor: pointer; }
+.secbar button.primary { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); }
+.secbar button:disabled { opacity: .4; cursor: default; }
+.secbar input { font: inherit; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); min-width: 220px; }
+table.sec tr.grp td { background: var(--grid); font-weight: 600; }
+table.sec tr.off td:not(:first-child) { opacity: .45; }
+table.sec input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--text-primary); cursor: pointer; vertical-align: middle; }
+table.sec .h { color: var(--text-muted); font-size: 12px; }
+table.sec .coarse { color: var(--text-muted); }
+@media (max-width: 600px) { table.sec tr.grp td + td { display: none; } }
+
 table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
 th, td { padding: 8px 8px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
 th:first-child, td:first-child { text-align: left; }
@@ -266,6 +278,7 @@ footer { margin-top: 32px; font-size: 12px; color: var(--text-muted); max-width:
     <button role="tab" data-tab="books">Books</button>
     <button role="tab" data-tab="open">Open<span class="long"> bets</span> <span class="count" id="openCount"></span></button>
     <button role="tab" data-tab="streaks">Streaks</button>
+    <button role="tab" data-tab="sectors">Sectors</button>
     <button role="tab" data-tab="research">Research</button>
   </nav>
 
@@ -332,6 +345,16 @@ footer { margin-top: 32px; font-size: 12px; color: var(--text-muted); max-width:
     </div>
   </section>
 
+
+  <section class="tab" data-tab="sectors">
+    <div class="card">
+      <h2>Sectors</h2>
+      <p class="sub">Sport, bet type and side. Uncheck a sector to stop copying new bets there (every book, real money included); open bets are kept.
+        <b>Paper</b> is our own copies across all books. <b>Backtest</b> is 13 months of US-gated copies: the whole trader pool, then the best research pick (top 10 trader-sport slices), with first-half / second-half ROI. A sector only looks real when both halves agree. Grey backtest numbers cover over+under or fav+dog together until the history is rebuilt.</p>
+      <div class="secbar" id="secBar"></div>
+      <div class="tablewrap"><table id="secTable" class="stack sec"></table></div>
+    </div>
+  </section>
 
   <section class="tab rs" data-tab="research">
     <div class="tiles">
@@ -819,10 +842,57 @@ function renderStrategy() {
     + `</div>`;
 }
 
+// ---------- sectors: on/off per sport x bet type x side, saved by the set-sectors workflow ----------
+const SEC = D.sectors || [], SEC_ON = Object.fromEntries(SEC.map(r => [r.sector, r.on]));
+const NONSPORT = s => !s.includes(" ");
+function secGroup(s) { return NONSPORT(s) ? "non-sports" : s.split(" ")[0]; }
+function btCell(b, k, coarse) {
+  if (!b || b[k + "_roi"] == null) return "–";
+  const v = b[k + "_roi"], cls = v > 0 ? "posv" : v < 0 ? "negv" : "";
+  const h = [b[k + "_h1"], b[k + "_h2"]].map(x => x == null ? "–" : (x > 0 ? "+" : "") + x.toFixed(0)).join(" / ");
+  return `<span class="${coarse ? "coarse" : cls}">${v > 0 ? "+" : ""}${v.toFixed(1)}%</span> <span class="h">${Math.round(b[k + "_bets"]).toLocaleString()} · ${h}</span>`;
+}
+function renderSectors() {
+  const off = SEC.filter(r => !SEC_ON[r.sector]).map(r => r.sector), changed = SEC.filter(r => SEC_ON[r.sector] !== r.on).length;
+  const tok = localStorage.getItem("ghTok") || "";
+  $("secBar").innerHTML = `<span><b>${SEC.length - off.length}</b> of ${SEC.length} on${changed ? ` · <b>${changed}</b> unsaved` : ""}</span>`
+    + `<button class="primary" id="secSave" ${changed ? "" : "disabled"}>${tok ? "Save" : "Copy list and open GitHub"}</button>`
+    + (tok ? `<button id="secTokClear">Forget token</button>` : `<input id="secTok" type="password" placeholder="GitHub token (optional)" aria-label="GitHub token">`)
+    + `<span id="secMsg"></span>`;
+  const groups = {};
+  for (const r of SEC) (groups[secGroup(r.sector)] ||= []).push(r);
+  const order = Object.keys(groups).sort((a, b) => (a === "non-sports") - (b === "non-sports")
+    || groups[b].reduce((n, r) => n + (r.paper ? r.paper.buys : 0), 0) - groups[a].reduce((n, r) => n + (r.paper ? r.paper.buys : 0), 0));
+  $("secTable").innerHTML = `<thead><tr><th>Sector</th><th>Paper ROI</th><th>Paper bets</th><th>Backtest, all traders</th><th>Backtest, top picks</th></tr></thead><tbody>`
+    + order.map(g => { const rs = groups[g], allOn = rs.every(r => SEC_ON[r.sector]);
+      return `<tr class="grp"><td data-l="Sport"><label><input type="checkbox" data-g="${esc(g)}" ${allOn ? "checked" : ""}> ${esc(g.toUpperCase())}</label></td><td colspan="4"></td></tr>`
+        + rs.map(r => { const co = r.bt_level && r.bt_level !== r.sector, p = r.paper;
+          return `<tr class="${SEC_ON[r.sector] ? "" : "off"}"><td data-l="Sector"><label><input type="checkbox" data-s="${esc(r.sector)}" ${SEC_ON[r.sector] ? "checked" : ""}> ${esc(r.sector)}</label></td>`
+            + `<td data-l="Paper ROI">${p ? roiPill(p) : "–"}</td><td data-l="Paper bets">${p ? p.buys.toLocaleString() : "–"}</td>`
+            + `<td data-l="Backtest, all">${btCell(r.bt, "all", co)}</td><td data-l="Backtest, picks">${btCell(r.bt, "top10", co)}</td></tr>`; }).join(""); }).join("") + "</tbody>";
+  $("secTable").querySelectorAll("input[data-s]").forEach(c => c.onchange = () => { SEC_ON[c.dataset.s] = c.checked; renderSectors(); });
+  $("secTable").querySelectorAll("input[data-g]").forEach(c => c.onchange = () => { groups[c.dataset.g].forEach(r => SEC_ON[r.sector] = c.checked); renderSectors(); });
+  const ti = $("secTok"); if (ti) ti.onchange = () => { localStorage.setItem("ghTok", ti.value.trim()); renderSectors(); };
+  const tc = $("secTokClear"); if (tc) tc.onclick = () => { localStorage.removeItem("ghTok"); renderSectors(); };
+  $("secSave").onclick = async () => {
+    const list = off.join(","), wf = `https://github.com/${D.repo}/actions/workflows/sectors.yml`;
+    if (!tok) {
+      try { await navigator.clipboard.writeText(list); } catch (e) {}
+      $("secMsg").textContent = "List copied. On GitHub: Run workflow, paste it into the box, run.";
+      window.open(wf, "_blank", "noopener"); return;
+    }
+    $("secMsg").textContent = "Saving…";
+    const r = await fetch(`https://api.github.com/repos/${D.repo}/actions/workflows/sectors.yml/dispatches`, { method: "POST",
+      headers: { Authorization: "Bearer " + tok, Accept: "application/vnd.github+json" }, body: JSON.stringify({ ref: "main", inputs: { off: list } }) }).catch(() => null);
+    if (r && r.status === 204) { SEC.forEach(x => x.on = SEC_ON[x.sector]); renderSectors(); }
+    $("secMsg").textContent = r && r.status === 204 ? "Saved. Takes effect within a few minutes; this page shows it after the next rebuild." : `Save failed (${r ? r.status : "network"}). Check the token can run Actions.`;
+  };
+}
+
 // ---------- tabs ----------
 function setTab(t, quiet) {
-  S.tab = ["summary", "books", "open", "streaks", "research"].includes(t) ? t : "summary";
-  document.querySelector(".controls").style.display = S.tab === "research" ? "none" : "";   // filters don't apply to research
+  S.tab = ["summary", "books", "open", "streaks", "sectors", "research"].includes(t) ? t : "summary";
+  document.querySelector(".controls").style.display = ["research", "sectors"].includes(S.tab) ? "none" : "";   // filters don't apply to research or sectors
   document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === S.tab)));
   document.querySelectorAll("section.tab").forEach(sec => sec.hidden = sec.dataset.tab !== S.tab);
   if (location.hash !== "#" + S.tab) history.replaceState(null, "", "#" + S.tab);
@@ -982,6 +1052,7 @@ let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTime
 document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { setTab(b.dataset.tab); window.scrollTo(0, 0); });
 window.addEventListener("hashchange", () => setTab(location.hash.slice(1)));
 setTab(location.hash.slice(1), true);
+renderSectors();
 render();
 })();
 </script>
