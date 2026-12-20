@@ -21,7 +21,7 @@ you do steps 1-6 yourself. Claude never sets the live switch or handles your key
 | Max cost of one order | $12 |
 | New buys per UTC day | $300, 40 orders |
 | All open real bets | $600 |
-| Daily loss stop (no new buys rest of day) | $100 |
+| Daily loss stop (no new buys rest of day; bot's realized P&L only, manual trades ignored) | $100 |
 | Account floor (sets STOP) | $1,600 |
 | Gap between orders | 2 s |
 

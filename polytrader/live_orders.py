@@ -92,8 +92,10 @@ def fills_at(order, bbo):
     return 1 - ask if ask is not None and ask <= yes + 1e-9 else None  # SELL_SHORT
 
 
-def risk_block(ledger, open_usd, max_cost, equity, now=None):
-    """Reason the next buy must not go out, or None. ledger = the persisted day totals."""
+def risk_block(ledger, open_usd, max_cost, bot_pnl, now=None):
+    """Reason the next buy must not go out, or None. ledger = the persisted day totals.
+    bot_pnl = the real book's realized P&L now: the day-loss stop counts only the bot's own trades, so manual
+    trades in the same account can't pause it (Dec 20 user)."""
     R, day = C.REAL, _day(now)
     d = ledger.get("days", {}).get(day, {})
     if max_cost > R["max_order_usd"]:
@@ -104,8 +106,8 @@ def risk_block(ledger, open_usd, max_cost, equity, now=None):
         return f"{R['max_orders_day']} orders today"
     if open_usd + max_cost > R["max_open_usd"]:
         return f"open bets ${open_usd:.0f} would pass the ${R['max_open_usd']} cap"
-    if equity is not None and d.get("start_equity") is not None and d["start_equity"] - equity >= R["day_loss_stop"]:
-        return f"down ${d['start_equity'] - equity:.0f} today (stop at ${R['day_loss_stop']})"
+    if bot_pnl is not None and d.get("start_bot_pnl") is not None and d["start_bot_pnl"] - bot_pnl >= R["day_loss_stop"]:
+        return f"bot down ${d['start_bot_pnl'] - bot_pnl:.0f} today (stop at ${R['day_loss_stop']})"
     return None
 
 
@@ -159,8 +161,10 @@ def _headers(method, path):
             "Content-Type": "application/json"}
 
 
-def _api(method, path, body=None, extra=None, timeout=15):
-    return requests.request(method, API + path, json=body, headers={**_headers(method, path), **(extra or {})}, timeout=timeout)
+def _api(method, path, body=None, extra=None, timeout=15, params=None):
+    # query params go on the URL but are not signed (docs.polymarket.us raw REST signing)
+    return requests.request(method, API + path, json=body, params=params,
+                            headers={**_headers(method, path), **(extra or {})}, timeout=timeout)
 
 
 def market(slug):
@@ -175,6 +179,56 @@ def equity():
         return None
     b = _api("GET", "/v1/account/balances").json()["balances"][0]
     return float(b["currentBalance"]) + float(b.get("assetNotional") or 0), float(b["buyingPower"])
+
+
+DEPOSIT_TYPES = {"ACTIVITY_TYPE_ACCOUNT_DEPOSIT": 1, "ACTIVITY_TYPE_ACCOUNT_WITHDRAWAL": -1, "ACTIVITY_TYPE_TRANSFER": 0}
+
+
+def net_deposits():
+    """Money put in minus money taken out (completed deposits, withdrawals, transfers). Transfers keep their sign."""
+    tot, cur = 0.0, None
+    while True:
+        q = {"limit": 100, "types": list(DEPOSIT_TYPES), **({"cursor": cur} if cur else {})}
+        d = _api("GET", "/v1/portfolio/activities", params=q).json()
+        for a in d.get("activities") or []:
+            c, sign = a.get("accountBalanceChange") or {}, DEPOSIT_TYPES.get(a.get("type"))
+            if sign is None or c.get("status") != "ACCOUNT_BALANCE_CHANGE_STATUS_COMPLETED":
+                continue
+            v = float((c.get("amount") or {}).get("value") or 0)
+            tot += sign * abs(v) if sign else v
+        cur = d.get("nextCursor")
+        if d.get("eof", True) or not cur:
+            return tot
+
+
+def bot_open_value(bk):
+    """The bot's open real positions at the current bid for our side (public BBO, no keys)."""
+    v = 0.0
+    for p in bk.get("positions", {}).values():
+        try:
+            b = requests.get(f"{GW}/v1/markets/{p['us_slug']}/bbo", timeout=10).json()["marketData"]
+            q = b.get("bestBid") if p["long"] else b.get("bestAsk")
+            px = float(q["value"]) if q else None
+            px = (px if p["long"] else 1 - px) if px is not None else None
+        except (requests.RequestException, ValueError, KeyError, TypeError):
+            px = None
+        v += p["shares"] * px if px is not None else p["cost"] + p["fee"]   # unpriced: at cost
+    return v
+
+
+def account_split(bk):
+    """Real account P&L split into the bot's copies and everything else (manual trades, interest, rebates).
+    None in a dry run or if the account can't be read."""
+    if not live():
+        return None
+    try:
+        value, dep = equity()[0], net_deposits()
+    except (requests.RequestException, ValueError, KeyError, IndexError):
+        return None
+    total = value - dep
+    bot = bk["cash"] + bot_open_value(bk) - bk["start_cash"]
+    return {"value": round(value, 2), "deposits": round(dep, 2), "pnl": round(total, 2),
+            "bot_pnl": round(bot, 2), "manual_pnl": round(total - bot, 2)}
 
 
 def held(slug):
@@ -256,9 +310,10 @@ def buy(pf, pid, base, us_slug, long, paper_px, log_fill, stake=None):
         if eq[1] < max_cost:
             return log_order({**row, "status": "SKIP", "note": f"buying power ${eq[1]:.2f}"})
     day = lg.setdefault("days", {}).setdefault(_day(), {"spent": 0.0, "orders": 0})
-    day.setdefault("start_equity", eq[0] if eq else None)
+    day.setdefault("start_equity", eq[0] if eq else None)   # kept for the record; the stop uses start_bot_pnl
+    day.setdefault("start_bot_pnl", bk["realized_pnl"])
     open_usd = sum(p["cost"] + p["fee"] for p in bk["positions"].values())
-    why = risk_block(lg, open_usd, max_cost, eq[0] if eq else None)
+    why = risk_block(lg, open_usd, max_cost, bk["realized_pnl"])
     if why:
         save_ledger(lg)
         return log_order({**row, "status": "SKIP", "note": why})
