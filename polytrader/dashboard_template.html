@@ -921,6 +921,9 @@ function renderAll() {
       + `<div class="kv"><span>Mode <b>${esc(bk.mode)}</b></span><span>Stake <b>${bk.stake ? "$" + bk.stake : "–"}</b></span><span>Trader source <b>${esc(bk.source)}</b></span>`
       + `<span>Cash <b>${money(bk.cash, 2)}</b></span><span>Equity at cost <b>${money(eq, 2)}</b> (${pct(eq / bk.start_cash - 1, 2)})</span>`
       + `<span>Realized all time <b>${smoney(bk.realized, 2)}</b></span><span>Resting limits <b>${bk.pending}</b></span></div>`
+      + (bk.account ? `<div class="kv"><span>Whole account <b>${smoney(bk.account.pnl, 2)}</b></span><span>Bot copies <b>${smoney(bk.account.bot_pnl, 2)}</b></span>`
+        + `<span>Manual &amp; other <b>${smoney(bk.account.manual_pnl, 2)}</b></span></div>`
+        + `<p class="note">Account value ${money(bk.account.value, 2)} minus ${money(bk.account.deposits, 2)} deposited. Bot copies count open bets at the bid. Manual &amp; other is the rest: your own trades, plus any interest or fee rebates.</p>` : "")
       + (bk.skips.length ? `<p class="note" style="margin-top:10px">Top skip reasons (all time): ${bk.skips.map(([k, n]) => `${n.toLocaleString()}× ${esc(k)}`).join(" · ")}</p>` : "");
   } else $("bookInfo").style.display = "none";
 
