@@ -14,7 +14,7 @@ import sys
 from collections import defaultdict
 from zoneinfo import ZoneInfo
 
-from . import config as C, sectors as SEC
+from . import config as C, live_orders, sectors as SEC
 
 TZ = ZoneInfo("America/Los_Angeles")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -282,6 +282,8 @@ def build():
             "open_n": len(pos), "open_cost": round(sum(x["cost"] + x["fee"] for x in pos.values()), 2),
             "pending": len(bk.get("pending") or {}),
             "skips": sorted(skips[name].items(), key=lambda kv: -kv[1])[:6],
+            # Dec 20 (user): manual trades in the real account kept apart from the bot's copies
+            "account": live_orders.account_split(bk) if name == "real" else None,
         })
     r2 = lambda v: round(v, 4)
     rd = lambda a: {k: r2(v) for k, v in a.items()}

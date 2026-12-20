@@ -237,7 +237,7 @@ REAL = {
     "max_day_usd": 300,     # total new buys per UTC day
     "max_orders_day": 40,
     "max_open_usd": 600,    # cost of all open real bets
-    "day_loss_stop": 100,   # no new buys after the account is down this much since the day's first order
+    "day_loss_stop": 100,   # no new buys after the bot's realized P&L drops this much since the day's first order (manual trades ignored)
     "floor": 1600,          # account value below this sets the STOP file (needs a human to restart)
     "min_gap_s": 2,         # seconds between orders
 }
