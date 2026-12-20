@@ -17,8 +17,9 @@ import time
 
 from . import api
 from . import bench, conflict, config as C
-from . import pauses, live_orders
+from . import pauses, live_orders, sectors
 
+SECTORS_OFF = set()  # re-read from state/sectors.json each cycle
 _PF = None  # the portfolio of the running cycle (the conflict rule looks across all live books)
 
 PORTFOLIO = os.path.join(C.STATE, "portfolio.json")
@@ -383,7 +384,8 @@ def skip_slices(wallet):
 
 def main(fast=False):
     os.makedirs(C.STATE, exist_ok=True)
-    global _PF
+    global _PF, SECTORS_OFF
+    SECTORS_OFF = sectors.off_set(C.STATE)
     pf = _PF = load(PORTFOLIO, {"books": {}, "cursor": {}, "created_utc": iso(now_ts())})
     for name, cfg in C.BOOKS.items():
         pf["books"].setdefault(name, {"cash": cfg["start_cash"], "start_cash": cfg["start_cash"],
@@ -530,6 +532,10 @@ def handle(bk, bname, cfg, wallet, trader, tr):
             return  # per-book price band (Dec 6: 50-65c entries were the only band near breakeven across traders)
         mi = market_info(cond, tr.get("event_slug"))
         if mi["category"] in cfg.get("exclude_categories", []):
+            return
+        sec = sectors.sector_of(tr.get("title"), tr.get("outcome"), tr.get("event_slug"), tr["price"], mi["category"])
+        if sec in SECTORS_OFF:  # Dec 20 (user): sectors switched off on the dashboard's Sectors panel
+            log_fill({**base, "action": "SKIP", "category": mi["category"], "note": f"sector off: {sec}"})
             return
         if (cfg.get("only_elections") or cfg.get("sports_only")) and not cfg.get("allow_elections"):
             from .scout import is_election

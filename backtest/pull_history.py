@@ -25,6 +25,7 @@ A = ap.parse_args()
 os.makedirs(A.work, exist_ok=True)
 os.environ.setdefault("POLY_CACHE", os.path.join(A.work, "http.sqlite"))  # settled US prices are cached here
 from polytrader import scout as S, us_prices as U  # noqa: E402  (scout reads POLY_CACHE at import)
+from polytrader.sectors import sector_of  # noqa: E402
 
 T0, DEADLINE = time.time(), time.time() + A.hours * 3600
 ts = lambda d: int(dt.datetime.fromisoformat(d).replace(tzinfo=dt.timezone.utc).timestamp())
@@ -122,11 +123,19 @@ def main():
             keep.append({**e, "payout": p, "gs": gs, "us_slug": slug, "us_side": side,
                          "smt": "total" if "O/U" in str(e["title"]) else "spread" if str(e["title"]).lower().startswith("spread") else "ml"})
     log(f"{len(keep)} resolved pre-game entries matched to a US market")
+    def outcome(e):  # outcome name from the cached market (entries don't store it)
+        m = mk.get(e["condition_id"]) or {}
+        try:
+            toks, names = (json.loads(x) if isinstance(x, str) else x for x in (m["clob_token_ids"], m["outcomes"]))
+            return names[[str(t) for t in toks].index(str(e["token_id"]))]
+        except (KeyError, TypeError, ValueError, IndexError):
+            return ""
     key = lambda e: f'{e["us_slug"]}|{e["us_side"]}|{e["timestamp"]}'
     asks = chunked("us_asks", [key(e) for e in keep],
                    lambda k: [U.us_ask(k.split("|")[0], k.split("|")[1], int(k.split("|")[2]) + d) for d in (30, 60)])
     df = pd.DataFrame([{"trader": e["wallet"][:10], "ts": e["timestamp"], "event": e["event_slug"],
                         "title": f'{str(e["event_slug"]).split("-")[0]} {e["smt"]}', "price": e["price"], "payout": e["payout"],
+                        "sector": sector_of(e["title"], outcome(e), e["event_slug"], e["price"]),
                         "clv_c": None, "hours_before": round((e["gs"] - e["timestamp"]) / 3600, 2),
                         "us_ask30": asks[key(e)][0], "us_ask60": asks[key(e)][1]} for e in keep])
     if df.empty:

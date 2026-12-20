@@ -37,6 +37,12 @@ supplying more than half their profit. Unredeemed losing bets on ended markets c
 
 Why the limit-order books: a rolling 16-week backtest found that picked traders keep a real but small edge (+2 to 5% per bet). Buying at market costs about 6 to 7% (slippage plus taker fee), which wipes it out. The limit books test whether copying at their price, with no fee, keeps the edge, and how often those orders actually fill.
 
+## Sectors (Dec 20)
+Every bet gets a sector: sport x bet type x side, e.g. `nba under`, `nfl spread fav`, `cbb ml dog`, `nba prop`, `crypto`
+(`polytrader/sectors.py`). The dashboard's **Sectors** tab shows paper and backtest ROI per sector with a checkbox each;
+saving runs the **set-sectors** workflow, which writes `state/sectors.json`, and the sandbox skips new buys in sectors
+that are off (logged as `SKIP sector off: ...`). `python -m backtest.sectors` writes `backtest/sectors_results.csv`.
+
 ## Polymarket US terms
 
 All books copy only bets whose market is also listed on Polymarket US and pay the US API taker fee (0.0695 × price × (1 − price), every market). See `US_MODE` in `polytrader/config.py`.
