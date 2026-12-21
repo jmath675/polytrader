@@ -1,7 +1,7 @@
 """Paper-track the CBB model and the five NFL rules (Dec 21, user: "add paper tracking for both"). No real orders.
 
 Hourly job (.github/workflows/model-bets.yml). One row per bet in state/model_bets.csv, totals in state/model_summary.csv.
-CBB  cbb_early: 18-27h before tip, spread rung nearest 50c, bet the side the model prices 8c+ above the mid. Same test as
+CBB  cbb_early (v2 model) and cbb_early_v3 (v3, since Dec 21): 18-27h before tip, spread rung nearest 50c, bet the side the model prices 8c+ above the mid. Same test as
      the backtest, which used mids. Early books are often 20c+ wide, so the summary also has cbb_early_bettable: only the
      bets where the model still had an edge after paying the real ask and the fee.
 NFL (3-7h before kickoff):
@@ -92,15 +92,16 @@ def cbb_picks(now):
         return []
     preds = pd.read_csv("state/cbb_preds.csv", dtype={"event_id": str})
     m = pm_cbb.match(pd.DataFrame([{"team": r["outs"][0], "other": r["outs"][1], "tip": t} for _, t, _, r in G]), preds)
-    margin = preds.drop_duplicates("event_id").set_index("event_id").pred_margin
+    preds = preds.drop_duplicates("event_id").set_index("event_id")
     out = []
-    for (e, t, h, r), eid, home in zip(G, m.event_id, m.team_is_home):
-        if eid is None or pd.isna(eid) or pd.isna(margin[eid]):
-            continue
-        p = p_cover(margin[eid] if home else -margin[eid], r["line"])
-        if abs(p - r["mid"]) >= CBB_EDGE:
-            side = 0 if p > r["mid"] else 1
-            out.append(("cbb_early", e, t, h, r, side, p if side == 0 else 1 - p))
+    for rule, margin in (("cbb_early", preds.pred_margin_v2), ("cbb_early_v3", preds.pred_margin)):
+        for (e, t, h, r), eid, home in zip(G, m.event_id, m.team_is_home):
+            if eid is None or pd.isna(eid) or pd.isna(margin[eid]):
+                continue
+            p = p_cover(margin[eid] if home else -margin[eid], r["line"])
+            if abs(p - r["mid"]) >= CBB_EDGE:
+                side = 0 if p > r["mid"] else 1
+                out.append((rule, e, t, h, r, side, p if side == 0 else 1 - p))
     return out
 
 
@@ -259,7 +260,7 @@ def summarize(bets):
     out = []
     groups = [(r, [b for b in bets if b["rule"] == r]) for r in sorted({b["rule"] for b in bets})]
     # win rate only means something near 50c, so the NFL total leaves out the ladder and longshot rules
-    groups += [("cbb_early_bettable", [b for b in bets if b["model_p"] and float(b["model_p"]) > float(b["price"]) + fee(float(b["price"]))])]
+    groups += [(k + "_bettable", [b for b in bets if b["rule"] == k and b["model_p"] and float(b["model_p"]) > float(b["price"]) + fee(float(b["price"]))]) for k in ("cbb_early", "cbb_early_v3")]
     groups += [("nfl_three_spots", [b for b in bets if b["rule"] in ("nfl_wind", "nfl_returners", "nfl_lookahead")])]
     for name, bs in groups:
         done = [b for b in bs if b["status"] in ("won", "lost")]

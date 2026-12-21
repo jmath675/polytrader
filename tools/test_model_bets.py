@@ -46,4 +46,5 @@ row = lambda price, st, pnl: dict(rule="cbb_early", status=st, event_slug=str(pr
 s = {r["rule"]: r for r in M.summarize([row("0.5", "won", "0.48"), row("0.7", "lost", "-0.71")])}
 assert s["cbb_early"]["win_rate"] == 0.5 and s["cbb_early"]["cents"] == -11.5 and s["cbb_early"]["move_cents"] == 3.0
 assert s["cbb_early_bettable"]["settled"] == 1 and s["cbb_early_bettable"]["win_rate"] == 1.0
+assert s["cbb_early_v3_bettable"]["settled"] == 0   # the two CBB models keep separate records
 print("model_bets ok")
