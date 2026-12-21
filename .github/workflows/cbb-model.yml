@@ -27,7 +27,7 @@ jobs:
               espn|espn_odds) python models/cbb/pull.py $s ;;
               lines) python models/cbb/lines.py 2027 ;;
               pm) python models/cbb/pm_cbb.py 2027 ;;
-              preds) python models/cbb/predict.py 2 ;;
+              preds) python models/cbb/predict.py 3 ;;
               box) timeout 270m python models/cbb/boxscores.py 2027 2026 2025 2024 || echo "box stopped early: push steps.txt again to resume" ;;
             esac
           done
