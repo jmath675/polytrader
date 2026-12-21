@@ -43,6 +43,13 @@ Every bet gets a sector: sport x bet type x side, e.g. `nba under`, `nfl spread 
 saving runs the **set-sectors** workflow, which writes `state/sectors.json`, and the sandbox skips new buys in sectors
 that are off (logged as `SKIP sector off: ...`). `python -m backtest.sectors` writes `backtest/sectors_results.csv`.
 
+## Early cash-outs (Dec 21, research only)
+The API can sell a position any time (it already mirrors trader sells). `polytrader/cashout.py` sells nothing: each full
+cycle it reads the US best bid for every open bet in the live books and the real book, and at settlement writes a row
+to `state/cashout.csv` with the lowest/highest bid and what selling at the first touch of 5/10/15/20/30c would have
+changed vs holding (`saved_X`, after the fee, limited to the shares bid). The **cashout-backtest** workflow runs
+`backtest/cashout.py` on all settled US-gated copies (traded prices, so optimistic) and commits `backtest/CASHOUT.md`.
+
 ## Polymarket US terms
 
 All books copy only bets whose market is also listed on Polymarket US and pay the US API taker fee (0.0695 × price × (1 − price), every market). See `US_MODE` in `polytrader/config.py`.
