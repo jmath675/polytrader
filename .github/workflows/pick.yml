@@ -27,5 +27,5 @@ jobs:
           git add state/watchlist.json state/candidates_scored.json
           git diff --cached --quiet || git commit -m "weekly trader pick $(date -u +%Y-%m-%d)"
           # the trading loop pushes to main every few minutes, so a single push can lose the race
-          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep 10; done
+          for i in 1 2 3 4 5; do timeout 90 git pull --rebase -q && timeout 90 git push -q && exit 0; sleep 10; done
           exit 1
