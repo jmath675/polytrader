@@ -27,7 +27,7 @@ jobs:
               espn|espn_odds) python models/cbb/pull.py $s ;;
               lines) python models/cbb/lines.py 2027 ;;
               pm) python models/cbb/pm_cbb.py 2027 ;;
-              preds) python models/cbb/predict.py 2 ;;
+              preds) python models/cbb/predict.py 3 ;;
               box) timeout 270m python models/cbb/boxscores.py 2027 2026 2025 2024 || echo "box stopped early: push steps.txt again to resume" ;;
             esac
           done
@@ -38,4 +38,4 @@ jobs:
           git config user.email "polytrader-bot@users.noreply.github.com"
           git add data/cbb state/cbb_preds.csv
           git diff --cached --quiet || git commit -m "cbb data $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 10; done
+          for i in 1 2 3 4; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 10; done

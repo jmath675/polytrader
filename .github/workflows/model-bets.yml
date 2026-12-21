@@ -1,0 +1,30 @@
+name: model-bets
+# Paper-tracks the CBB model and five NFL rules (polytrader/model_bets.py). Commits state/model_*.csv. No real orders.
+on:
+  schedule:
+    - cron: "37 * * * *"
+  push:
+    paths: ["polytrader/model_bets.py", ".github/workflows/model-bets.yml"]
+    branches-ignore: [main]
+  workflow_dispatch:
+concurrency: {group: "model-bets-${{ github.ref }}", cancel-in-progress: false}
+permissions: {contents: write}
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt pandas numpy
+      - run: python tools/test_model_bets.py
+      - run: python -m polytrader.model_bets
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "polytrader-bot"
+          git config user.email "polytrader-bot@users.noreply.github.com"
+          git add state/model_bets.csv state/model_summary.csv
+          git diff --cached --quiet || git commit -qm "model bets $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 10; done
