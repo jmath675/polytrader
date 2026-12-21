@@ -1,0 +1,33 @@
+"""PostToolUse hook: after an edit to money/backtest code, run its tools/test_*.py (fast, no network).
+A failure is fed back to Claude (exit 2) so it fixes it before moving on."""
+import json, os, subprocess, sys
+
+TESTS = {
+    "polytrader/live_orders.py": ["test_live_orders"],
+    "polytrader/config.py": ["test_live_orders", "test_backtest"],
+    "polytrader/trust.py": ["test_trust"],
+    "polytrader/conviction.py": ["test_conviction"],
+    "polytrader/sectors.py": ["test_sectors"],
+    "backtest/sectors.py": ["test_sectors"],
+    "backtest/engine.py": ["test_backtest"],
+    "tools/profiles.py": ["test_profiles"],
+}
+
+def tests_for(path, root):
+    rel = os.path.relpath(path, root).replace("\\", "/") if os.path.isabs(path) else path
+    if rel.startswith("tools/test_") and rel.endswith(".py"):
+        return [rel[6:-3]]
+    return TESTS.get(rel, [])
+
+if __name__ == "__main__":
+    data = json.load(sys.stdin)
+    root = os.environ.get("CLAUDE_PROJECT_DIR") or data.get("cwd") or os.getcwd()
+    path = (data.get("tool_input") or {}).get("file_path", "")
+    failed = []
+    for t in tests_for(path, root):
+        p = subprocess.run([sys.executable, f"tools/{t}.py"], cwd=root, capture_output=True, text=True, timeout=120)
+        if p.returncode:
+            failed.append(f"tools/{t}.py failed:\n{(p.stdout + p.stderr)[-1500:]}")
+    if failed:
+        print("\n\n".join(failed), file=sys.stderr)
+        sys.exit(2)

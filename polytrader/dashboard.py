@@ -14,7 +14,7 @@ import sys
 from collections import defaultdict
 from zoneinfo import ZoneInfo
 
-from . import config as C
+from . import config as C, live_orders, sectors as SEC
 
 TZ = ZoneInfo("America/Los_Angeles")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -181,6 +181,7 @@ def build():
     sp = getattr(C, "SPOTLIGHT", None)
     sp_acc = defaultdict(lambda: {"buys": 0, "buy_usd": 0.0, "closes": 0, "pnl": 0.0, "basis": 0.0, "wins": 0, "pp": 0.0, "bb": 0.0, "pb": 0.0})
     sp_mult, sp_vsbuy = {}, {}   # token -> conviction multiplier of our buy; token -> flat twin's buy USDC
+    sec_of, sec_acc = {}, defaultdict(lambda: {"buys": 0, "closes": 0, "pnl": 0.0, "basis": 0.0, "wins": 0, "pp": 0.0, "bb": 0.0, "pb": 0.0})
     from . import fills as F
     if True:
         for f in F.rows():
@@ -240,6 +241,15 @@ def build():
                         p_ = num(f["pnl"]); b_ = num(f["usdc"]) - num(f["fee"]) - p_
                         a["closes"] += 1; a["pnl"] += p_; a["basis"] += b_; a["wins"] += p_ > 0
                         a["pp"] += p_ * p_; a["bb"] += b_ * b_; a["pb"] += p_ * b_
+            if act == "BUY":   # Dec 20: sector of each copy, from its buy (fav/dog needs the entry price)
+                sec_of[(book, f.get("token_id"))] = SEC.sector_of(f["title"], f["outcome"], f["event_slug"],
+                                                                  f["trader_price"], f["category"])
+                sec_acc[sec_of[(book, f.get("token_id"))]]["buys"] += 1
+            elif act in ("SELL", "SETTLE") and (book, f.get("token_id")) in sec_of:
+                a = sec_acc[sec_of[(book, f.get("token_id"))]]
+                p_ = num(f["pnl"]); b_ = num(f["usdc"]) - num(f["fee"]) - p_
+                a["closes"] += 1; a["pnl"] += p_; a["basis"] += b_; a["wins"] += p_ > 0
+                a["pp"] += p_ * p_; a["bb"] += b_ * b_; a["pb"] += p_ * b_
             if act == "SKIP":
                 skips[book][skip_reason(f.get("note"))] += 1
             elif act in ("SELL", "SETTLE"):
@@ -272,6 +282,8 @@ def build():
             "open_n": len(pos), "open_cost": round(sum(x["cost"] + x["fee"] for x in pos.values()), 2),
             "pending": len(bk.get("pending") or {}),
             "skips": sorted(skips[name].items(), key=lambda kv: -kv[1])[:6],
+            # Dec 20 (user): manual trades in the real account kept apart from the bot's copies
+            "account": live_orders.account_split(bk) if name == "real" else None,
         })
     r2 = lambda v: round(v, 4)
     rd = lambda a: {k: r2(v) for k, v in a.items()}
@@ -285,6 +297,7 @@ def build():
                 "traders": sorted(({"name": k[1], **rd(v)} for k, v in sp_acc.items() if isinstance(k, tuple) and k[0] == "trader"),
                                   key=lambda r: -r["basis"])}
     return {
+        "sectors": sector_rows(sec_acc, rd), "repo": os.environ.get("GITHUB_REPOSITORY", "jmath675/polytrader"),
         "spotlight": spot,
         "form": trader_form(seqs), "hot": hot_weeks(),
         "strategy": {**cs, "live": {k: round(v, 4) for k, v in cur.items()},
@@ -298,6 +311,26 @@ def build():
         "traders": [[b, t, d] + [r2(v) for v in vals] for (b, t, d), vals in sorted(tdaily.items())],
         "clv": [[t, d, n, r2(s), w] for (t, d), (n, s, w) in sorted(clv.items())],
     }
+
+
+def sector_rows(paper, rd):
+    """One row per sector: paper copies (all books), the backtest (backtest/sectors_results.csv) and on/off."""
+    bt = {}
+    p = os.path.join(C.ROOT, "backtest", "sectors_results.csv")
+    if os.path.exists(p):
+        with open(p, newline="") as fh:
+            bt = {r["sector"]: r for r in csv.DictReader(fh)}
+    off = SEC.off_set(C.STATE)
+    out = []
+    split = {"total": ("over", "under"), "spread": ("spread fav", "spread dog")}   # live bets always know the side
+    from_bt = {f"{k.rsplit(' ', 1)[0]} {x}" if k.rsplit(" ", 1)[-1] in split else k
+               for k, r in bt.items() if num(r.get("all_bets")) >= 50 for x in split.get(k.rsplit(" ", 1)[-1], (k,))}
+    for s in sorted(set(paper) | from_bt | off):
+        b = bt.get(s) or bt.get(SEC.coarse(s)) or {}
+        out.append({"sector": s, "on": s not in off, "paper": rd(paper[s]) if s in paper else None,
+                    "bt_level": b.get("sector", ""),
+                    "bt": {k: (num(v) if v not in ("", None) else None) for k, v in b.items() if k != "sector"}})
+    return out
 
 
 def main():

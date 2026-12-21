@@ -27,12 +27,13 @@ assert L.fills_at(buy(True, 0.6), {"bestAsk": None}) is None
 
 # --- caps ---
 R = C.REAL
-lg = {"days": {L._day(): {"spent": R["max_day_usd"] - 5, "orders": 1, "start_equity": 2000}}}
+lg = {"days": {L._day(): {"spent": R["max_day_usd"] - 5, "orders": 1, "start_bot_pnl": 50}}}
 assert "per-bet" in L.risk_block({}, 0, R["max_order_usd"] + 1, None)
 assert "daily spend" in L.risk_block(lg, 0, 9, None)
-assert L.risk_block(lg, 0, 4, 2000) is None
+assert L.risk_block(lg, 0, 4, 50) is None
+assert L.risk_block(lg, 0, 4, 50 - R["day_loss_stop"] + 1) is None
 assert "open bets" in L.risk_block({}, R["max_open_usd"] - 5, 9, None)
-assert "down" in L.risk_block(lg, 0, 4, 2000 - R["day_loss_stop"])
+assert "down" in L.risk_block(lg, 0, 4, 50 - R["day_loss_stop"])
 assert "orders today" in L.risk_block({"days": {L._day(): {"orders": R["max_orders_day"]}}}, 0, 4, None)
 
 # --- end to end with fakes ---
@@ -40,7 +41,7 @@ tmp = tempfile.mkdtemp()
 L.DIR, L.STOP, L.ORDERS = tmp, os.path.join(tmp, "STOP"), os.path.join(tmp, "orders.csv")
 L.market = lambda slug: ({"status": "MARKET_STATUS_OPEN", "orderPriceMinTickSize": 0.01, "minimumTradeQty": 1}, bbo)
 calls = []
-def fake_api(method, path, body=None, extra=None, timeout=15):
+def fake_api(method, path, body=None, extra=None, timeout=15, params=None):
     calls.append(path)
     if path == "/v1/account/balances":
         return type("R", (), {"status_code": 200, "json": lambda s: {"balances": [{"currentBalance": 2000, "assetNotional": 0, "buyingPower": 2000}]}})()
@@ -56,7 +57,7 @@ os.environ.pop("POLYMARKET_LIVE_TRADING", None)                     # dry run: n
 pf = {"books": {}}
 L.buy(pf, "w:tok", base("g1"), "aec-g1", True, 0.55, fills.append)
 assert calls == [] and "w:tok" in pf["books"]["real_dry"]["positions"] and fills[-1]["book"] == "real_dry"
-assert pf["books"]["real_dry"]["positions"]["w:tok"]["shares"] == 17   # $10 at 0.55 + fee
+assert pf["books"]["real_dry"]["positions"]["w:tok"]["shares"] == 25   # $15 stake at 0.55 + fee
 L.buy(pf, "w:tok2", base("g1"), "aec-g1", False, 0.45, fills.append)  # same game again: skipped
 assert len(pf["books"]["real_dry"]["positions"]) == 1
 assert os.path.exists(os.path.join(tmp, "ledger_dry.json")) and not os.path.exists(os.path.join(tmp, "ledger.json"))
@@ -85,5 +86,22 @@ L.sell(pf, "w:tok", 1.0, 0.54, "tx1", fills.append)
 assert sent[-1]["quantity"] == 7.0 and sent[-1]["intent"] == "ORDER_INTENT_SELL_LONG"
 L.sell(pf, "w:tok", 1.0, 0.54, "tx1", fills.append)                 # same trader sell seen from a 2nd book: once only
 assert len(sent) == 1
+
+# account split: manual trades = account P&L minus the bot's P&L; deposits paged, only completed ones count
+acts = [{"activities": [{"type": "ACTIVITY_TYPE_ACCOUNT_DEPOSIT", "accountBalanceChange": {"status": "ACCOUNT_BALANCE_CHANGE_STATUS_COMPLETED", "amount": {"value": "2000"}}},
+                        {"type": "ACTIVITY_TYPE_ACCOUNT_DEPOSIT", "accountBalanceChange": {"status": "ACCOUNT_BALANCE_CHANGE_STATUS_REJECTED", "amount": {"value": "500"}}}],
+         "nextCursor": "c2", "eof": False},
+        {"activities": [{"type": "ACTIVITY_TYPE_ACCOUNT_WITHDRAWAL", "accountBalanceChange": {"status": "ACCOUNT_BALANCE_CHANGE_STATUS_COMPLETED", "amount": {"value": "100"}}}],
+         "nextCursor": "", "eof": True}]
+def split_api(method, path, body=None, extra=None, timeout=15, params=None):
+    if path == "/v1/account/balances":
+        return type("R", (), {"json": lambda s: {"balances": [{"currentBalance": 1950, "assetNotional": 30, "buyingPower": 1900}]}})()
+    page = acts[1] if (params or {}).get("cursor") == "c2" else acts[0]
+    return type("R", (), {"json": lambda s: page})()
+L._api = split_api
+L.bot_open_value = lambda bk: 20.0
+sp = L.account_split({"cash": 1990.0, "start_cash": 2000, "positions": {}})
+assert sp == {"value": 1980.0, "deposits": 1900.0, "pnl": 80.0, "bot_pnl": 10.0, "manual_pnl": 70.0}, sp
 os.environ.pop("POLYMARKET_LIVE_TRADING")
+assert L.account_split({}) is None                                   # dry run: no account
 print("ok")
