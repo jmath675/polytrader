@@ -5,7 +5,7 @@ Runs in the nfl-history workflow (about 1 GB of downloads).
   qb_dropbacks   1999+  per game and QB: dropbacks, EPA (predict.py reads this one)
   qb_depth       2001-2024  weekly depth-chart order of QBs (later seasons are daily files; predict.py reads those live)
   injuries       2009+  final report status (blank statuses dropped)
-  snaps          2012+  offense/defense snap share per player and game
+  snaps          2013+  offense/defense snap share per player and game
   win_totals     2003-2020  preseason win totals"""
 from concurrent.futures import ProcessPoolExecutor
 import pandas as pd
