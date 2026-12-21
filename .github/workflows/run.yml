@@ -34,7 +34,7 @@ jobs:
           # live trade feed: queues watched traders' trades ~1s after they happen (polytrader/live.py)
           python -m polytrader.live 3360 > live.log 2>&1 &
           while [ "$(date +%s)" -lt "$end" ]; do
-            git pull --rebase -q || true
+            git pull --rebase -q origin "$GITHUB_REF_NAME" || true  # a bare pull fetches every branch: ~20 min of history on a fresh checkout
             python -m polytrader.run || echo "cycle failed, continuing"
             # GitHub's own cron for the weekly pick is unreliable, so this loop covers it too
             today=$(date -u +%Y-%m-%d)
@@ -44,7 +44,7 @@ jobs:
             git add state
             if ! git diff --cached --quiet; then
               git commit -q -m "cycle $(date -u +%Y-%m-%dT%H:%MZ)"
-              git pull --rebase -q && git push -q || echo "push failed, will retry next cycle"
+              git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q || echo "push failed, will retry next cycle"
             fi
             # metrics dashboard (polytrader/dashboard.py): rebuild every ~30 min and publish it as a one-commit
             # gh-pages branch, so GitHub Pages serves it without a Pages build on every cycle commit to main
@@ -75,7 +75,7 @@ jobs:
             "https://api.github.com/repos/${{ github.repository }}/actions/workflows/run.yml/dispatches" \
             -d '{"ref":"main"}' && echo "next run requested"
           # weekly scout: start it if the pool is more than 6 days old (GitHub's cron for it is unreliable)
-          git pull -q || true
+          git pull -q origin "$GITHUB_REF_NAME" || true
           last=$(python -c "import json;print(json.load(open('state/scout.json'))['updated_utc'][:10])" 2>/dev/null || echo 2000-01-01)
           busy=0
           for st in in_progress queued; do
