@@ -1,0 +1,45 @@
+"""Checks for models/nfl/predict.py on made-up games: signs, no look-ahead, QB and saved results. No network."""
+import os, sys, tempfile
+import numpy as np, pandas as pd
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "models", "nfl"))
+import predict as N
+
+rng, T = np.random.default_rng(0), list("ABCDEFGH")
+strength = dict(zip(T, range(8)))   # H is 7 points better than A on offense
+rows = []
+for k in range(400):
+    h, a = rng.choice(T, 2, replace=False); dome, mph = float(k % 2), 0.0 if k % 2 else float(rng.integers(0, 20))
+    env = 2 * dome - 0.2 * mph
+    rows.append(dict(game_id=str(k), season=2020, week=k // 20, gameday=pd.Timestamp("2020-01-01") + pd.Timedelta(days=k), home_team=h, away_team=a,
+                     location="Home", indoor=dome, mph=mph, home_qbv=0.0, away_qbv=0.0, home_score=20 + 2 + strength[h] + env, away_score=20 + strength[a] + env))
+g = pd.DataFrame(rows); g["result"] = g.home_score - g.away_score; g["total"] = g.home_score + g.away_score
+g.loc[::3, "home_qbv"] = 0.1; g.loc[::3, "home_score"] += 0.1 * N.DB_PER_GAME   # QB worth his full value
+
+asof = pd.Timestamp("2020-12-01"); model = N.fit(g, asof, lam=0.01)
+def line(**kw):
+    h, a = N.points(pd.DataFrame([{**dict(home_team="H", away_team="A", location="Home", indoor=1.0, mph=0.0, home_qbv=0.0, away_qbv=0.0), **kw}]), model)
+    return round((h - a)[0], 1), round((h + a)[0], 1)
+assert line() == (9.0, 53.0), line()                                              # +7 team, +2 home field
+assert line(location="Neutral") == (7.0, 51.0), line(location="Neutral")
+assert line(indoor=0.0, mph=10.0) == (9.0, 45.0), line(indoor=0.0, mph=10.0)      # wind and no dome lower the total only
+assert line(home_qbv=0.1) == (12.6, 56.6), line(home_qbv=0.1)
+late = g.copy(); late.loc[late.gameday >= asof, ["home_score", "away_score"]] = 99
+assert np.allclose(N.fit(late, asof, lam=0.01)[1], model[1])                      # later games can't leak in
+
+# QB value: only dropbacks before the game count, unknown QBs get replacement level
+gg = pd.DataFrame({"game_id": ["1", "2"], "gameday": pd.to_datetime(["2020-09-01", "2020-09-08"]), "home_qb": ["q", "q"], "away_qb": [None, "x"]})
+qb = pd.DataFrame({"game_id": ["1", "1"], "season": 2020, "id": ["q", "z"], "dropbacks": [150, 150], "epa": [30.0, -30.0]})
+home, away = N.qb_values(gg, qb, gg)
+assert home[0] == N.REPLACEMENT and home[1] > 0 and away == [N.REPLACEMENT] * 2, (home, away)
+assert N.qb_values(gg[1:], qb, gg)[0] == home[1:]   # same answer when asked about the upcoming game alone
+
+# saved file: a started game keeps its last prediction and gets its score; an upcoming one is replaced
+with tempfile.TemporaryDirectory() as d:
+    N.PREDS = os.path.join(d, "p.csv")
+    row = lambda i, m: {"game_id": i, "start_utc": "2026-01-0" + i[1], "pred_margin": m}
+    none = pd.DataFrame({"game_id": ["g1", "g2"], "result": [np.nan] * 2, "total": [np.nan] * 2})
+    N.save_preds(pd.DataFrame([row("g1", 3.0), row("g2", 1.0)]), none)
+    N.save_preds(pd.DataFrame([row("g2", 5.0)]), none.assign(result=[7, np.nan], total=[41, np.nan]))
+    p = pd.read_csv(N.PREDS)
+    assert list(p.pred_margin) == [3.0, 5.0] and p.result[0] == 7 and p.total[0] == 41 and pd.isna(p.result[1])
+print("nfl preds ok")

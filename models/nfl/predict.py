@@ -1,0 +1,170 @@
+"""Expected spread and total for every upcoming NFL game -> state/nfl_preds.csv, team ratings -> state/nfl_ratings.csv.
+Points = average + home field + offense - opponent defense + QB value + indoor + wind. Ridge fit on the last 3 seasons, recent games
+count more. Settings and calibration were picked on 2014-19 and scored on 2020+ (see `backtest`).
+QB = top healthy name on the depth chart (not listed Out/Doubtful this week). Spreads here are home margins (+ = home favored).
+Usage: python models/nfl/predict.py            (predict; runs in the nfl-model workflow)
+       python models/nfl/predict.py backtest   (walk-forward 2014+, a few seconds)"""
+import os, sys
+import numpy as np, pandas as pd
+
+NV = "https://github.com/nflverse/nflverse-data/releases/download"
+SCHEDULE = "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv"
+QB_HIST, QB_EXPECTED = "data/nfl/qb_dropbacks.csv.gz", "data/nfl/expected_qb.csv.gz"
+DB_PER_GAME, K_SHRINK, REPLACEMENT, QB_HL = 36.0, 150.0, -0.15, 365.0
+CALM = 7.0   # mph used when there is no reading or forecast; about the outdoor average
+M_SLOPE, T_SLOPE, T_INT = 0.853, 0.614, 17.37   # fit on 2014-19: raw ratings overstate gaps between teams
+PREDS, RATINGS = "state/nfl_preds.csv", "state/nfl_ratings.csv"
+
+
+def load_games():
+    g = pd.read_csv(SCHEDULE, parse_dates=["gameday"])
+    g = g[g.season >= 2012].copy()
+    g["indoor"] = (~g.roof.isin(["outdoors", "open"])).astype(float)   # retractable roofs are blank until game day: usually closed
+    g["mph"] = np.where(g.indoor == 1, 0.0, g.wind.fillna(CALM))
+    return g
+
+
+def qb_values(g, qb, dates):
+    """EPA per dropback above league average for home_qb/away_qb, using only dropbacks before each game.
+    dates = every game with its gameday, because g may hold only upcoming games."""
+    season = qb.groupby("season")[["epa", "dropbacks"]].sum()
+    qb = qb.assign(rel=qb.epa - qb.dropbacks * qb.season.map(season.epa / season.dropbacks)).merge(dates[["game_id", "gameday"]], on="game_id")
+    hist = {k: (d.gameday.values, d.rel.values, d.dropbacks.values) for k, d in qb.groupby("id")}
+    def value(day, q):
+        if q not in hist:
+            return REPLACEMENT
+        days, rel, n = hist[q]
+        w = np.where(days < day, 0.5 ** ((day - days) / np.timedelta64(1, "D") / QB_HL), 0)
+        return ((w * rel).sum() + K_SHRINK * REPLACEMENT) / ((w * n).sum() + K_SHRINK)
+    return [[value(d, q) for d, q in zip(g.gameday.values, g[c])] for c in ("home_qb", "away_qb")]
+
+
+def design(g, teams):
+    n, m, r = len(teams), len(g), np.arange(len(g))
+    h, a = teams.get_indexer(g.home_team), teams.get_indexer(g.away_team)
+    X = np.zeros((2 * m, 2 * n + 5))   # offense, defense, average, home field, QB, indoor, wind
+    X[r, h] = X[m + r, a] = 1
+    X[r, n + a] = X[m + r, n + h] = -1
+    X[:, 2 * n] = 1
+    X[r, 2 * n + 1] = g.location == "Home"
+    X[:, 2 * n + 2] = np.r_[g.home_qbv, g.away_qbv] * DB_PER_GAME
+    X[:, 2 * n + 3], X[:, 2 * n + 4] = np.tile(g.indoor, 2), np.tile(g.mph, 2)
+    return X
+
+
+def fit(done, asof, lam=3.0, hl=250.0):
+    """Ratings from games before asof."""
+    tr = done[(done.gameday < asof) & (done.gameday >= asof - pd.Timedelta(days=3 * 365))]
+    teams = pd.Index(sorted(set(tr.home_team) | set(tr.away_team)))
+    X, y = design(tr, teams), np.r_[tr.home_score, tr.away_score].astype(float)
+    w = np.tile(0.5 ** ((asof - tr.gameday).dt.days.values / hl), 2)
+    pen = np.r_[np.full(2 * len(teams), lam), np.full(5, 1e-6)]
+    return teams, np.linalg.solve(X.T @ (X * w[:, None]) + np.diag(pen), X.T @ (w * y))
+
+
+def points(g, model):
+    p = design(g, model[0]) @ model[1]
+    return p[:len(g)], p[len(g):]
+
+
+def walk(g, start=2014):
+    """Predict each past week from earlier games only, with the QB expected to start."""
+    done, out = g[g.result.notna()], []
+    for _, te in done[done.season >= start].groupby(["season", "week"]):
+        h, a = points(te.assign(home_qbv=te.home_qbx, away_qbv=te.away_qbx), fit(done, te.gameday.min()))
+        out.append(te.assign(m=h - a, t=h + a))
+    return pd.concat(out)
+
+
+def backtest():
+    g, qb = load_games(), pd.read_csv(QB_HIST)
+    g = g.merge(pd.read_csv(QB_EXPECTED), on="game_id")
+    g["home_qbv"], g["away_qbv"] = qb_values(g.assign(home_qb=g.home_qb_id, away_qb=g.away_qb_id), qb, g)
+    g["home_qbx"], g["away_qbx"] = qb_values(g.assign(home_qb=g.home_qb_exp, away_qb=g.away_qb_exp), qb, g)
+    d = walk(g); old, new = d[d.season <= 2019], d[d.season >= 2020]
+    print("calibration on 2014-19: M_SLOPE %.3f" % ((old.m * old.result).sum() / (old.m ** 2).sum()), "T_SLOPE, T_INT %.3f %.2f" % tuple(np.polyfit(old.t, old.total, 1)))
+    for name, y, pred, line in (("spread", new.result, M_SLOPE * new.m, new.spread_line), ("total", new.total, T_SLOPE * new.t + T_INT, new.total_line)):
+        gap, res = pred - line, (y - line) * np.sign(pred - line)
+        hit = {k: f"{(res[(abs(gap) >= k) & (res != 0)] > 0).mean():.1%} of {((abs(gap) >= k) & (res != 0)).sum()}" for k in (1, 2, 3, 4)}
+        print(f"{name} 2020+ ({len(new)} games): avg miss model {abs(y - pred).mean():.2f}, closing line {abs(y - line).mean():.2f}, "
+              f"typical gap to line {abs(gap).mean():.2f}; wins vs line by gap {hit}")
+
+
+def current_dropbacks(seasons):
+    """Same table as QB_HIST, from play-by-play."""
+    out = []
+    for s in seasons:
+        p = pd.read_csv(f"{NV}/pbp/play_by_play_{s}.csv.gz", usecols=["game_id", "season", "week", "posteam", "play_type", "qb_dropback", "epa", "id", "name"], low_memory=False)
+        p = p[p.play_type.isin(["pass", "run"]) & p.epa.notna() & (p.qb_dropback == 1)]
+        out.append(p.groupby(["game_id", "season", "week", "posteam", "id"]).agg(name=("name", "last"), dropbacks=("epa", "size"), epa=("epa", "sum")).reset_index())
+    return pd.concat(out)
+
+
+def starters(season):
+    """{team: [(player id, name), ...]} QBs in depth-chart order, and {(week, player id)} listed Out or Doubtful."""
+    dc = pd.read_csv(f"{NV}/depth_charts/depth_charts_{season}.csv", nrows=20000)   # newest snapshot is first; the file is 90 MB
+    dc = dc[(dc.pos_abb == "QB") & dc.gsis_id.notna()]
+    dc = dc[dc.dt == dc.groupby("team").dt.transform("max")].sort_values("pos_rank")
+    inj = pd.read_csv(f"{NV}/injuries/injuries_{season}.csv", usecols=["week", "gsis_id", "report_status"])
+    inj = inj[inj.report_status.isin(["Out", "Doubtful"])]
+    return ({t: list(zip(d.gsis_id, d.player_name)) for t, d in dc.groupby("team")}, set(zip(inj.week, inj.gsis_id)))
+
+
+def upcoming(g, now, days=8):
+    start = pd.to_datetime(g.gameday.dt.strftime("%Y-%m-%d ") + g.gametime.fillna("13:00")).dt.tz_localize("America/New_York").dt.tz_convert("UTC")
+    return g.assign(start=start)[(start > now) & (start < now + pd.Timedelta(days=days)) & g.result.isna()]
+
+
+def add_wind(up):
+    sys.path.insert(0, ".")
+    from polytrader.model_bets import STADIUMS, wind_mph
+    up["forecast"] = np.nan
+    for i, r in up[(up.indoor == 0) & (up.location == "Home") & up.home_team.isin(STADIUMS)].iterrows():
+        try:
+            up.loc[i, "forecast"] = wind_mph(r.home_team, r.start)
+        except Exception as x:
+            print("wind skipped:", type(x).__name__); break   # api.get already retried for 30s; don't repeat that per game
+    up["mph"] = np.where(up.indoor == 1, 0.0, up.forecast.fillna(CALM))
+    return up
+
+
+def save_preds(new, g):
+    """Keep each game's last pre-kickoff prediction and fill in scores, so the file doubles as a live track record."""
+    if os.path.exists(PREDS):
+        old = pd.read_csv(PREDS)
+        new = pd.concat([old[~old.game_id.isin(new.game_id)], new])
+    res = g.drop_duplicates("game_id").set_index("game_id")
+    new["result"], new["total"] = new.game_id.map(res.result), new.game_id.map(res.total)
+    new.sort_values(["start_utc", "game_id"]).to_csv(PREDS, index=False)
+
+
+def main():
+    now, g, hist = pd.Timestamp.now(tz="UTC"), load_games(), pd.read_csv(QB_HIST)
+    up = upcoming(g, now).copy()
+    if up.empty:
+        save_preds(pd.DataFrame(columns=["game_id", "start_utc"]), g); print("no games in the next 8 days"); return
+    season = int(up.season.max())
+    last = int(hist.season.max())
+    qb = pd.concat([hist[hist.season < last], current_dropbacks(range(last, season + 1))])
+    done = g[g.result.notna()].copy()
+    done["home_qbv"], done["away_qbv"] = qb_values(done.assign(home_qb=done.home_qb_id, away_qb=done.away_qb_id), qb, g)
+    chart, out = starters(season)
+    for s in ("home", "away"):
+        pick = [next((q for q in chart.get(t, []) if (w, q[0]) not in out), (None, "unknown")) for t, w in zip(up[f"{s}_team"], up.week)]
+        up[f"{s}_qb"], up[f"{s}_qb_name"] = [p[0] for p in pick], [p[1] for p in pick]
+    up["home_qbv"], up["away_qbv"] = qb_values(up, qb, g)
+    up = add_wind(up)
+    model = teams, b = fit(done, now.tz_localize(None).normalize() + pd.Timedelta(days=1))
+    h, a = points(up, model)
+    m, t = M_SLOPE * (h - a), T_SLOPE * (h + a) + T_INT
+    save_preds(pd.DataFrame({"game_id": up.game_id, "start_utc": up.start.dt.strftime("%Y-%m-%dT%H:%MZ"), "week": up.week, "away": up.away_team, "home": up.home_team,
+        "pred_margin": m.round(1), "pred_total": t.round(1), "book_margin": up.spread_line, "book_total": up.total_line,
+        "away_qb": up.away_qb_name, "home_qb": up.home_qb_name, "wind": up.forecast}), g)
+    n = len(teams); r = pd.DataFrame({"team": teams, "offense": b[:n].round(1), "defense": b[n:2 * n].round(1)})
+    r["overall"] = (r.offense + r.defense).round(1)
+    r.sort_values("overall", ascending=False).to_csv(RATINGS, index=False)
+    print(len(up), "games; home field %.1f, QB weight %.2f, indoor %+.1f, wind %+.2f points per team per mph" % tuple(b[2 * n + 1:]))
+
+
+if __name__ == "__main__":
+    backtest() if "backtest" in sys.argv[1:] else main()
