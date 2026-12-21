@@ -4,7 +4,11 @@ name: set-sectors
 on:
   workflow_dispatch:
     inputs:
-      off: {description: "sectors to switch off, comma-separated (e.g. nba under,nfl ml fav); blank = all on", required: false}
+      off:
+        description: "Sectors to switch off, comma-separated (e.g. nba under, nfl ml fav). Blank = all on."
+        required: false
+        type: string
+        default: ""
 concurrency: {group: set-sectors, cancel-in-progress: false}
 permissions: {contents: write}
 jobs:
