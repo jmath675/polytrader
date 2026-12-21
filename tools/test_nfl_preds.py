@@ -53,3 +53,9 @@ with tempfile.TemporaryDirectory() as d:
     p = pd.read_csv(N.PREDS)
     assert list(p.pred_margin) == [3.0, 5.0] and p.result[0] == 7 and p.total[0] == 41 and pd.isna(p.result[1])
 print("nfl preds ok")
+
+# saved market prices: last price at or before each time, blank before the first one
+import us_prices as U
+p = U.at_hours([{"timestamp": 0, "longPrice": 0.4, "shortPrice": 0.62}, {"timestamp": 3600, "longPrice": 0.5, "shortPrice": None}], 7200)
+assert (p["l_2"], p["l_1.5"], p["l_1"], p["l_0"], p["s_1.5"], p["s_1"], p["l_3"]) == (40, 40, 50, 50, 62, None, None)
+print("us prices ok")

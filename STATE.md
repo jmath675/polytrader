@@ -24,6 +24,8 @@ _Updated 2026-12-21. One page. Overwrite stale lines, don't append a log._
   misses by 9.07 on spreads (old 9.25, close 8.90) and 13.38 on totals (close 13.00), 2024-27. No proven edge on the close.
 - CBB data back to 2003 is in `data/cbb/hist_*` (list: top of `models/cbb/history.py`).
 - NFL data back to 1999 is in `data/nfl/` (list: top of `models/nfl/history.py`). Use it for new accuracy tests.
+- `nfl-us-prices` job (daily): real Polymarket US prices for every market of each 2026 NFL game, props and halves included
+  (`data/nfl/us_prices/`). `backtest/nfl_thin.py` tests rules on them: 52 tried, 1 passed (first-half team totals, mostly weeks 1-2).
 - NFL matchup, coach and QB spots (80 rules): none pass. Records by spot: `backtest/nfl_spots_people.csv`. Only lead: `nfl_fade_rush_mismatch`.
 
 ## Open
@@ -31,6 +33,7 @@ _Updated 2026-12-21. One page. Overwrite stale lines, don't append a log._
 
 ## Next
 - Early February: review `state/model_summary.csv`, keep only rules still at about 52% or better, then decide on real money.
+- Same time: rerun `python backtest/nfl_thin.py`; games from week 16 on are unseen. Keep first-half team totals only if they still pay.
 
 ## Known issues
 - Night NFL games: Polymarket US dates the event a day earlier, so `run.us_match` misses them (`model_bets.us_ask` handles it).
