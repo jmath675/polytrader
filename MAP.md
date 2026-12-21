@@ -31,6 +31,7 @@ flowchart LR
   pod --> tools[tools/podcast.py] --> exp[experts.py]
   hist --> ph
   nightly --> night
+  mb[model-bets.yml<br/>hourly] --> mbp[model_bets.py<br/>CBB + NFL paper picks] --> state
   runpy --> state[(state/)]
 ```
 

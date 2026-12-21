@@ -54,10 +54,10 @@ def markets(ev):
         if best: rows.append(best)
     return pd.DataFrame(rows)
 
-def match(m):
+def match(m, g=None):
     """Attach the ESPN event: exact display-name match first, else the same-day ESPN game whose two names share the
     most words with the Polymarket names (each side must share at least one word that isn't the mascot alone)."""
-    g = pd.read_csv(f"{D}/espn_games_{SEASON}.csv.gz", dtype={"event_id": str})
+    g = pd.read_csv(f"{D}/espn_games_{SEASON}.csv.gz", dtype={"event_id": str}) if g is None else g.copy()
     g["t"] = pd.to_datetime(g.date, utc=True); m["t"] = pd.to_datetime(m.tip, utc=True)
     norm = lambda s: re.sub(r"[^a-z0-9]", "", str(s).lower())
     words = lambda s: set(re.sub(r"[^a-z0-9 ]", " ", str(s).lower().replace("state", "st")).split())

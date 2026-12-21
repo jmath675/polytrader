@@ -15,12 +15,16 @@ _Updated 2026-12-21. One page. Overwrite stale lines, don't append a log._
 - `conviction_live`: stake sized by how big the trader bet.
 - Early cash-outs: logged to `state/cashout.csv`, nothing is sold.
 - `experts`: podcast picks.
+- `model_bets` (hourly job): CBB model on early spreads, and 5 NFL rules. Totals in `state/model_summary.csv`.
+  Backtests: CBB **55.2%** on 310 (24h out, mid prices); NFL wind + returners + lookahead **55.1%** on 430 (2021-26), but
+  19 of 39 this season. Early CBB books are often 20c+ wide, so watch `cbb_early_bettable`.
 
 ## Open
 - PR 38: college basketball model trust, paper only, no signal found.
 
 ## Next
-- Josh picks the next step now that the handoff, ledger and idea queue exist.
+- Early February: review `state/model_summary.csv`, keep only rules still at about 52% or better, then decide on real money.
 
 ## Known issues
+- Night NFL games: Polymarket US dates the event a day earlier, so `run.us_match` misses them (`model_bets.us_ask` handles it).
 - The 13-month backtest data has no closing line, so CLV rules can't be replayed.
