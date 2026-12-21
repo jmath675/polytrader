@@ -1050,7 +1050,7 @@ document.querySelectorAll(".theme button").forEach(b => b.onclick = () => {
   document.querySelectorAll(".theme button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.t === next)));
 });
 $("foot").textContent = "Built from state/fills.csv, state/portfolio.json and state/clv_signals.csv by polytrader/dashboard.py. "
-  + "P&L is realized only (open positions are not marked to market here; the daily digest does that). Combined view sums books that copy the same bets, so treat it as activity, not one bankroll.";
+  + "P&L is realized only (open positions are not marked to market here). Combined view sums books that copy the same bets, so treat it as activity, not one bankroll.";
 let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(render, 120); });
 document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { setTab(b.dataset.tab); window.scrollTo(0, 0); });
 window.addEventListener("hashchange", () => setTab(location.hash.slice(1)));

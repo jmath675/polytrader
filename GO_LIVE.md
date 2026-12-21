@@ -42,7 +42,7 @@ Turning the `POLYMARKET_LIVE_TRADING` variable off (step 6) also stops real orde
 4. **GitHub secrets:** repo → Settings → Secrets and variables → Actions → New repository secret:
    `POLYMARKET_KEY_ID` and `POLYMARKET_SECRET_KEY`.
 5. **Wire them into the cycle:** in `.github/workflows/run.yml`, add these three lines under the cycle step's
-   existing `env:` (next to `GMAIL_USER`):
+   existing `env:`:
    ```yaml
              POLYMARKET_LIVE_TRADING: ${{ vars.POLYMARKET_LIVE_TRADING }}
              POLYMARKET_KEY_ID: ${{ secrets.POLYMARKET_KEY_ID }}

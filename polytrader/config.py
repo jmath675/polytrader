@@ -3,7 +3,6 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "state")
-REPORTS = os.path.join(ROOT, "reports")
 
 # --- Trader selection (pick.py, weekly) ---
 LOOKBACK_DAYS = 45
@@ -324,10 +323,3 @@ OUT_REASONS = {
 
 # Dec 7 (user): dropped from every book (catalogue: -34% over 95 bets, losing in every timing window).
 DROPPED_WALLETS = {"0xe47c09fc713a466b73f8776c26008c4fe38ce31a"}  # bigbigrocket1
-
-# --- Digest email (GitHub secrets) ---
-SMTP_HOST = os.environ.get("SMTP_HOST", "smtp.gmail.com")
-SMTP_PORT = int(os.environ.get("SMTP_PORT", "465"))
-SMTP_USER = os.environ.get("GMAIL_USER", "")
-SMTP_PASS = os.environ.get("GMAIL_APP_PASSWORD", "")
-DIGEST_TO = os.environ.get("DIGEST_TO", "")

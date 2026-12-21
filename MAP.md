@@ -7,7 +7,6 @@ flowchart LR
   subgraph Actions["GitHub Actions (.github/workflows)"]
     run[run.yml<br/>hourly loop]
     pick[pick.yml<br/>Mon]
-    digest[digest.yml<br/>daily 8am PT]
     pod[podcast / favorites.yml]
     hist[backtest-history.yml]
     nightly[ideas.yml<br/>nightly]
@@ -29,7 +28,6 @@ flowchart LR
   end
   run --> runpy
   pick --> pk[pick.py]
-  digest --> dg[digest.py] --> reports[(reports/)]
   pod --> tools[tools/podcast.py] --> exp[experts.py]
   hist --> ph
   nightly --> night
@@ -38,9 +36,8 @@ flowchart LR
 
 | Folder | What's in it |
 |---|---|
-| `polytrader/` | The bot: watch traders, paper/real copy, books, dashboard, digest |
+| `polytrader/` | The bot: watch traders, paper/real copy, books, dashboard |
 | `backtest/` | Test suite: `queue/` for new ideas, `nightly.py`, `engine.py`, `ideas.py` (older ideas), side studies (`slices.py`, `nfl_trends.py`, `trust_nfl.py`) |
 | `tools/` | One-off research + podcast/LLM pipeline, and the `test_*.py` checks |
 | `state/` | Live bot state: fills, portfolio, scout picks (written by Actions) |
-| `reports/` | Daily digests |
 | `.claude/skills/` | Task guides: `run-backtest`, `podcast-picks`, `opus-coordinator` (subagents). Rules for every task: `CLAUDE.md` |

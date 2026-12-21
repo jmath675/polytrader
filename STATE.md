@@ -23,5 +23,4 @@ _Updated 2026-12-21. One page. Overwrite stale lines, don't append a log._
 - Josh picks the next step now that the handoff, ledger and idea queue exist.
 
 ## Known issues
-- `daily-digest` has failed or timed out almost every day since Dec 12, so its email is not going out. The cycle job writes `reports/` anyway.
 - The 13-month backtest data has no closing line, so CLV rules can't be replayed.
