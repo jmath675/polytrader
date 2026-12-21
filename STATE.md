@@ -18,7 +18,7 @@ _Updated 2026-12-21. One page. Overwrite stale lines, don't append a log._
 - `model_bets` (hourly job): CBB model on early spreads, and 5 NFL rules. Totals: `state/model_summary.csv` and the site's Models tab.
   Backtests: CBB **55.2%** on 310 (24h out, mid prices); NFL wind + returners + lookahead **55.1%** on 430 (2021-26), but
   19 of 39 this season. Early CBB books are often 20c+ wide, so watch `cbb_early_bettable`.
-- `nfl-model` job (3x a day): expected NFL spread and total per game, `state/nfl_preds.csv` and the Models tab. Reference only.
+- `nfl-model` job (twice a day, plus Sunday morning): expected NFL spread and total per game, `state/nfl_preds.csv` and the Models tab. Reference only.
   Misses by 10.06 on spreads (close 9.72) and 10.56 on totals (close 10.32), 2020-26; no betting edge at any gap size.
 
 ## Open
