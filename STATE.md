@@ -21,6 +21,7 @@ _Updated 2026-12-21. One page. Overwrite stale lines, don't append a log._
 - `nfl-model` job (twice a day, plus Sunday morning): expected NFL spread and total per game, `state/nfl_preds.csv` and the Models tab. Reference only.
   Misses by 10.00 on spreads (close 9.72) and 10.57 on totals (close 10.32), 2020-26; no betting edge at any gap size.
 - NFL data back to 1999 is in `data/nfl/` (list: top of `models/nfl/history.py`). Use it for new accuracy tests.
+- NFL matchup, coach and QB spots (80 rules): none pass. Records by spot: `backtest/nfl_spots_people.csv`. Only lead: `nfl_fade_rush_mismatch`.
 
 ## Open
 - PR 38: college basketball model trust, paper only, no signal found.
