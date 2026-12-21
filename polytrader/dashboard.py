@@ -298,7 +298,7 @@ def build():
                                   key=lambda r: -r["basis"])}
     return {
         "sectors": sector_rows(sec_acc, rd), "repo": os.environ.get("GITHUB_REPOSITORY", "jmath675/polytrader"),
-        "spotlight": spot,
+        "spotlight": spot, "models": model_rows(),
         "form": trader_form(seqs), "hot": hot_weeks(),
         "strategy": {**cs, "live": {k: round(v, 4) for k, v in cur.items()},
                      "open_n": sum(1 for b in live_b for p in pf["books"].get(b, {}).get("positions", {}).values()
@@ -311,6 +311,20 @@ def build():
         "traders": [[b, t, d] + [r2(v) for v in vals] for (b, t, d), vals in sorted(tdaily.items())],
         "clv": [[t, d, n, r2(s), w] for (t, d), (n, s, w) in sorted(clv.items())],
     }
+
+
+def model_rows():
+    """Paper picks from the CBB model and NFL rules (model_bets.py): the totals, all open picks, last 200 settled."""
+    def read(name):
+        p = os.path.join(C.STATE, name)
+        if not os.path.exists(p):
+            return []
+        with open(p, newline="") as fh:
+            return list(csv.DictReader(fh))
+    keep = ("sport", "rule", "event_slug", "start_utc", "pick", "model_p", "price", "status", "pnl")
+    bets = [{k: b[k] for k in keep} for b in read("model_bets.csv")]
+    return {"summary": read("model_summary.csv"),
+            "bets": [b for b in bets if b["status"] == "open"] + [b for b in bets if b["status"] != "open"][-200:]}
 
 
 def sector_rows(paper, rd):
