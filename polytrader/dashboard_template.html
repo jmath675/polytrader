@@ -883,7 +883,7 @@ function renderSectors() {
     }
     $("secMsg").textContent = "Saving…";
     const r = await fetch(`https://api.github.com/repos/${D.repo}/actions/workflows/sectors.yml/dispatches`, { method: "POST",
-      headers: { Authorization: "Bearer " + tok, Accept: "application/vnd.github+json" }, body: JSON.stringify({ ref: "main", inputs: { off: list } }) }).catch(() => null);
+      headers: { Authorization: "Bearer " + tok, Accept: "application/vnd.github+json" }, body: JSON.stringify({ ref: "main", inputs: { sectors_off: list } }) }).catch(() => null);
     if (r && r.status === 204) { SEC.forEach(x => x.on = SEC_ON[x.sector]); renderSectors(); }
     $("secMsg").textContent = r && r.status === 204 ? "Saved. Takes effect within a few minutes; this page shows it after the next rebuild." : `Save failed (${r ? r.status : "network"}). Check the token can run Actions.`;
   };
