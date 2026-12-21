@@ -17,7 +17,7 @@ import time
 
 from . import api
 from . import bench, conflict, config as C
-from . import pauses, live_orders, sectors
+from . import pauses, live_orders, sectors, cashout
 
 SECTORS_OFF = set()  # re-read from state/sectors.json each cycle
 _PF = None  # the portfolio of the running cycle (the conflict rule looks across all live books)
@@ -486,6 +486,11 @@ def main(fast=False):
             except Exception as e:
                 print(f"[{bname}] limit check error {o['title']}: {e}")
 
+    try:  # Dec 21: research only, logs what selling a likely loser early would have returned
+        cashout.track(pf)
+    except Exception as e:
+        print(f"cashout track error: {e}")
+
     # 4: settlement (one gamma call per 40 markets)
     conds = sorted({p["condition_id"] for bk in pf["books"].values() for p in bk["positions"].values() if p["condition_id"]})
     mk = {}
@@ -701,6 +706,7 @@ def handle(bk, bname, cfg, wallet, trader, tr):
         if bname in C.LIVE_BOOKS and cfg.get("us_price_gate"):  # Dec 15: real-money copy (dry run unless enabled)
             pick = _us_pick.get((tr.get("event_slug"), tr.get("slug"), tr.get("outcome")))
             if pick:
+                bk["positions"][pid].update(us_slug=pick[0], us_long=pick[1])  # for cashout tracking
                 try:
                     live_orders.buy(_PF, pid, {**base, "category": mi["category"]}, pick[0], pick[1], usp, log_fill)
                 except Exception as e:
@@ -811,6 +817,10 @@ def settle(bk, bname, pid, p, m):
               "title": p["title"], "outcome": p["outcome"], "category": p["category"], "our_price": px,
               "shares": round(p["shares"], 2), "usdc": round(proceeds, 2), "pnl": round(pnl, 2),
               "condition_id": p["condition_id"], "token_id": p["token_id"], "event_slug": p.get("event_slug", "")})
+    try:
+        cashout.on_settle(bname, p, px, iso(now_ts()))
+    except Exception as e:
+        print(f"cashout log error: {e}")
     del bk["positions"][pid]
 
 
