@@ -24,6 +24,7 @@ _Updated 2026-12-21. One page. Overwrite stale lines, don't append a log._
   misses by 9.07 on spreads (old 9.25, close 8.90) and 13.38 on totals (close 13.00), 2024-27. No proven edge on the close.
 - CBB data back to 2003 is in `data/cbb/hist_*` (list: top of `models/cbb/history.py`).
 - NFL data back to 1999 is in `data/nfl/` (list: top of `models/nfl/history.py`). Use it for new accuracy tests.
+- NFL matchup, coach and QB spots (80 rules): none pass. Records by spot: `backtest/nfl_spots_people.csv`. Only lead: `nfl_fade_rush_mismatch`.
 
 ## Open
 - PR 38: college basketball model trust, paper only, no signal found.
