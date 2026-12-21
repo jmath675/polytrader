@@ -60,5 +60,4 @@ if __name__ == "__main__":
     f = f[pd.to_numeric(f.trader_price, errors="coerce").notna()].assign(who=lambda x: x.trader)
     d2 = score(f, "title", "outcome", "event_slug", "trader_price", "time_utc")
     if len(d2): parts.append(report(d2, "Followed traders, sandbox fills since Nov 30"))
-    open("backtest/TRUST_NFL.md", "w").write("\n".join(parts))
     print("\n".join(parts))

@@ -6,7 +6,7 @@ from our buy to settlement. "saved" = shares x (price at first touch - settle pr
 losers we got something out of, negative on comebacks we cut. Uses traded prices, not the US bid, so it is
 optimistic; polytrader/cashout.py logs the real US bids going forward.
 
-python -m backtest.cashout   (Actions: cashout-backtest.yml) -> backtest/cashout_results.csv, backtest/CASHOUT.md
+python -m backtest.cashout   (Actions: cashout-backtest.yml) -> backtest/cashout_results.csv
 """
 import os
 from concurrent.futures import ThreadPoolExecutor
@@ -82,7 +82,6 @@ def main():
             lost, won = hit & (g.px < 0.5), hit & (g.px >= 0.5)
             lines.append(f"| {n}c | {name} {len(g)} | {hit.sum()} | {lost.sum()} (+${s[lost].sum():.0f}) | "
                          f"{won.sum()} ({s[won].sum():+.0f}) | {s.sum():+.0f} | {100 * s.sum() / g.cost.sum():+.2f} |")
-    open(os.path.join(HERE, "CASHOUT.md"), "w").write("\n".join(lines) + "\n")
     print("\n".join(lines))
 
 

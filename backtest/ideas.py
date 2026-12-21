@@ -1,4 +1,4 @@
-"""Registry of every strategy idea we've tested. Add new ideas here so they are re-run with the same data and costs.
+"""Registry of the ideas tested before the nightly queue. New ideas go in backtest/queue/; results live in ideas.csv.
 
 Runnable ideas have `select` (who to copy each week) and optionally `bet` (which of their bets to copy) and `delay`.
 Unless an idea says otherwise it uses the live bet filter (skip the last 15 min before the game), so ideas are
@@ -104,7 +104,7 @@ IDEAS = [
     idea("nfl_trends", "2026-12-15", "31 podcast-style NFL betting trends", "research", "backtest/nfl_trends.py",
          "0 of 31 significant out of sample; wind 15+ mph unders 57.5% (179)"),
     idea("nfl_model_trust", "2026-12-15", "Copy only when the NFL model agrees with the trader", "rejected",
-         "backtest/TRUST_NFL.md", "agree +1.4% vs disagree +5.4% (4,919 picks)"),
+         "backtest/trust_nfl.py", "agree +1.4% vs disagree +5.4% (4,919 picks)"),
     idea("time_cap_48h", "2026-12-15", "Skip bets placed 48h+ before the game", "rejected", "timing/REPORT.md",
          "loss was postponed games; without them 2d+ +2.4% vs +0.4%"),
     idea("slices_mtype", "2026-12-16", "Trader x market-type slices (ml/spread/total)", "rejected", "backtest/slices.py",

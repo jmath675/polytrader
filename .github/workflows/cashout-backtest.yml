@@ -1,6 +1,6 @@
 name: cashout-backtest
 # Early cash-out (stop-loss) backtest on the settled US-gated copies: backtest/cashout.py.
-# Runs by hand, or when backtest/cashout.py changes on any branch; commits CASHOUT.md and the CSV to that branch.
+# Runs by hand, or when backtest/cashout.py changes on any branch; commits the CSV to that branch.
 on:
   workflow_dispatch:
   push:
@@ -25,6 +25,6 @@ jobs:
         run: |
           git config user.name "polytrader-bot"
           git config user.email "polytrader-bot@users.noreply.github.com"
-          git add backtest/CASHOUT.md backtest/cashout_results.csv
+          git add backtest/cashout_results.csv
           git diff --cached --quiet || git commit -m "cashout backtest $(date -u +%Y-%m-%d)"
           for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 10; done

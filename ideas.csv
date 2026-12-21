@@ -1,0 +1,83 @@
+idea,result,verdict,date
+"live_top5_shrunk: Live rule: 50+ copies and > 10% in 60d, top 5 by shrunk return","+5.5% [+1.0, +10.4] on 2331 bets, 33/53 green weeks",live,2026-12-21
+"live_top3_shrunk: Same rule, top 3","+6.4% [-0.2, +12.9] on 1465 bets, 30/53 green weeks",unclear,2026-12-21
+"live_top10_shrunk: Same rule, top 10","+1.6% [-2.6, +5.9] on 3567 bets, 24/53 green weeks; top 8 +3.9%, top 12 +1.5%, top 20 -0.3%",unclear,2026-12-21
+"live_top5_ret: Same rule, top 5 by raw return","+4.6% [-0.7, +10.2] on 1913 bets, 30/53 green weeks; top 12 +1.8%",unclear,2026-12-21
+"live_top5_n: Same rule, top 5 by most copies","+1.4% [-2.4, +5.3] on 2817 bets, 24/53 green weeks",unclear,2026-12-21
+live_50_10: Follow everyone with 50+ copies and > 10% in 60d,"-0.2% [-4.1, +3.4] on 5468 bets, 23/53 green weeks",rejected,2026-12-21
+everyone: Copy every trader in the US pool,"-0.2% [-2.0, +1.9] on 78239 bets, 20/53 green weeks",baseline,2026-12-21
+"bar_30_4: 30+ copies, return > 4% (auto-keep card)","-0.7% [-3.0, +2.0] on 15342 bets, 25/53 green weeks",rejected,2026-12-21
+"bar_50_4: 50+ copies, return > 4%","-1.1% [-4.2, +2.1] on 10457 bets, 26/53 green weeks",rejected,2026-12-21
+"bar_50_0: 50+ copies, return > 0%","-1.5% [-4.0, +1.0] on 14978 bets, 22/53 green weeks",rejected,2026-12-21
+"bar_30_10: 30+ copies, return > 10%","+0.7% [-1.9, +3.7] on 9072 bets, 27/53 green weeks",rejected,2026-12-21
+"bar_50_20: 50+ copies, return > 20% (stricter live bar)","-0.6% [-8.7, +7.0] on 1987 bets, 22/53 green weeks",rejected,2026-12-21
+ret_30: Old scout: return > 30% (10+ copies),"+7.2% [+0.6, +13.6] on 5063 bets, 28/53 green weeks; -4.6% in the older wide-pool test",unclear,2026-12-21
+live_look30: Live bar on a 30-day lookback,"+2.2% [-2.0, +6.2] on 4185 bets, 26/53 green weeks",unclear,2026-12-21
+live_look90: Live bar on a 90-day lookback,"-1.2% [-4.9, +2.5] on 6536 bets, 26/53 green weeks",rejected,2026-12-21
+"slices_top10: Trader x sport slices: 30+ copies in that sport, > 10%, top 10 by shrunk return","+7.8% [+2.5, +13.5] on 2958 bets, 36/53 green weeks; paper book slices_usgate",paper test,2026-12-21
+"slices_top5: Trader x sport slices, top 5 by shrunk return","+10.5% [+4.3, +17.4] on 1818 bets, 34/53 green weeks",promising,2026-12-21
+"live_no_skip15: Live traders, without the 15-min pre-game skip","-0.8% [-4.5, +2.6] on 5885 bets, 24/53 green weeks",rejected,2026-12-21
+"live_skip60: Live traders, skip the last 60 min before the game","+0.2% [-4.2, +4.5] on 4658 bets, 27/53 green weeks",unclear,2026-12-21
+"live_50_65c: Live traders, only 50-65c entries","-3.8% [-7.5, +0.2] on 1996 bets, 21/53 green weeks; whole range near or below zero",rejected,2026-12-21
+live_pause50_0: Live + pause a trader while last 50 copies < 0%,"-0.0% [-4.4, +4.0] on 4566 bets, 26/53 green weeks; no help over 13 months; shadow-logged",rejected,2026-12-21
+live_pause50_m5: Live + pause while last 50 copies < -5%,"-0.6% [-4.6, +3.2] on 5019 bets, 24/53 green weeks; no help over 13 months; shadow-logged",rejected,2026-12-21
+live_delay60: Copy 60s after the trader instead of 30s,"-0.3% [-4.7, +4.1] on 5548 bets, 27/53 green weeks; same as 30s, so speed barely matters",rejected,2026-12-21
+clv_2c: CLV scout: avg CLV > 2c on 10+ copies,"+9.0% on intl prices, -2.3% on US prices; not replayable, 13-month data has no closing line",unclear,2026-12-03
+"bar_30_4_clv0: 30+ copies, > 4%, CLV >= 0","+0.8% over 8 weeks; not replayable, no closing line in the 13-month data",unclear,2026-12-14
+"millionaires_like: Millionaires scout minus the $250k all-time filter: 30+, > 3%, CLV >= 0",Feeds a live pool; never walk-forward tested,unclear,2026-12-04
+net_clv_1c: Net CLV (CLV - fee - delay) > 1c and return > 0 (10+ copies),"+5.1% [-1.0, +11.9] on intl prices, 687 bets; not replayable",unclear,2026-12-14
+taker_only: Copy only trades the trader took (not resting-order fills),"taken +4.2% vs all fills -2.5% (75d, real US prices); built into this dataset",live,2026-12-10
+conflict_rule: Never hold both sides; follow the better trader in that sport/market,fired once live; no measurable effect yet,live,2026-12-10
+us_gate_tolerance: Buy when US ask <= trader price + 1c/2c,extra bets lost -12% to -15%,rejected,2026-12-04
+"limit_orders: Limit order at the trader's price (maker, no fee)",rarely fill (2 of 21 for HRH); fills judged on intl tape,paper test,2026-12-03
+conviction_sizing: Stake 0.5-2x by trader's bet size vs usual,+6.9% vs flat +4.4%,paper test,2026-12-14
+kelly_sizing: Kelly stake from trailing record,"-1 to -2%, drawdown 60%+",rejected,2026-12-14
+drawdown_stop: Stop after a drawdown,costs profit,rejected,2026-12-14
+per_game_cap: Cap bets per game,later bets in a game are no worse,rejected,2026-12-14
+due_hot_hand: Bet 1.5-2x after losing (or winning) weeks,no due or hot-hand effect,rejected,2026-12-04
+clv_bench: Bench trader while last 15 CLV < 0,+3.54% vs +4.95%,rejected,2026-12-04
+losing_market_cut: Cut trader x market after 50+ bets at < -10%,+0.2 pts per bet,unclear,2026-12-10
+slice_filter: Skip trader x sport slices with CLV <= 0,+2.2% vs -0.6% intl; on US prices no better than whole traders,live,2026-12-04
+consensus_sizing: Size up when several traders agree,no gain,rejected,2026-12-03
+hrh_hot_week: Pause HomeRunHazard after his best weeks,next fills -5.3% after top-20% weeks,paper test,2026-11-30
+fast_copy: Websocket copy in ~1s instead of 30s,+0.5 to +1.2 pts intl; no difference on US prices,live,2026-12-04
+first_mover: Copy only first movers (no price rise in the 5 min before),"+2.2% (1,073) vs chasers +7.2% (876)",rejected,2026-12-14
+price_cushion: Buy only when ask <= trader price minus 0.5-2c,ROI +11 to +14% but profit -$110 to -$522,rejected,2026-12-14
+sell_at_kickoff: Sell the copy at kickoff instead of holding,"-5.5%, -$1,935 [-2,965, -979]",rejected,2026-12-14
+"trader_profiles: Filter by trader profile (sectors, streak, form)",no gain on vetted pools; helps only a weak wide pool,rejected,2026-12-14
+own_size: Copy top 5 at their own bet size,"+8.1% [-4.3, +19.5] uncapped, max DD $6,073; not bankroll-safe",rejected,2026-12-15
+"conviction_cap: Conviction sizing with a cap above 2x (3x-5x, none)","ROI flat ~+2.7%, drawdown up (no cap DD $1,672)",rejected,2026-12-15
+steam_follow: Follow sharp 3c+ line moves on intl Polymarket,"-6.6% a bet (157), CLV -0.9c",rejected,2026-12-15
+time_cap_48h: Skip bets placed 48h+ before the game,loss was postponed games; without them 2d+ +2.4% vs +0.4%,rejected,2026-12-15
+slices_mtype: Trader x market-type slices (ml/spread/total),"top 10 +1.6%, second half -5.6%; sport slices do better",rejected,2026-12-16
+"top5_strong_sports: Top 5 traders, only their strong sports","+7.7% all, second half -2.1%",rejected,2026-12-16
+agreement_bets: Bet more when another tracked trader is on the same side,+20.8% agreed vs +3.1% solo (250); -2.0% without the 10 best bets,unclear,2026-12-16
+"own_size_scaled: Copy top 5 at a fixed % of their dollars, same total stake as flat","+12.2% [+3.6, +20.9] vs flat +5.9%, 1,612 bets",promising,2026-12-15
+fade_losing_slices: Bet against a trader's losing markets,loses 7-13%; losing markets drift back to breakeven,rejected,2026-12-10
+timing_window: Copy only 3-24h before the game,"+7.8% vs +1.9% closer in, but recent half -4.5%; looks like NBA mix",rejected,2026-12-15
+cashout_stop: Sell losers early at 3c to 30c,"15-20c +4% of stake on all 1,959 copies, but -2% to -3% on the 346 live ones; 30c loses. Prices optimistic",unclear,2026-12-21
+nba_ml_fav_off: Skip NBA moneyline favourites,"-5.5% on 13,640 bets, both halves negative; switched off",live,2026-12-21
+"sector_nba_ml_dog: NBA moneyline underdogs, whole pool","+10.3% on 14,012 bets, halves +11.1% / +6.8%",promising,2026-12-21
+politics_live: Copy followed traders' election bets too,"+5.2% at their own price, 642 bets",live,2026-12-15
+consistent_45d: Traders with 70%+ green weeks and > 3% over 45d,"about -4% a bet after costs, 16-week walk-forward",rejected,2026-11-30
+"hrh_filtered: Copy HomeRunHazard pre-game, unhedged, not after hot weeks","+1.8% [-0.2, +4.0]; -0.5% on 1,429 bets on US prices, dropped from live Dec 14",rejected,2026-12-14
+millionaires_1m: Copy $1M+ traders' pre-game one-sided bets,"+7.4% [+3.4, +11.5] intl; most have no US-listed bets",unclear,2026-12-01
+monthly_board: Copy top monthly-leaderboard traders,"+16% to +84% a copy intl, mostly politics, small and picked after the fact",unclear,2026-12-01
+ret_bars_wide: Pick by past return at any bar (0% to 30%),-3.3% to -4.6% in the wide pool,rejected,2026-12-04
+weather_specialists: Copy weather traders,strong edge but only about $60 of depth near the price,rejected,2026-11-25
+nfl_model_trust: Copy only when the NFL model agrees with the trader,"agree +1.4% vs disagree +5.4% (4,919 picks)",rejected,2026-12-15
+nfl_line_model: NFL ratings + QB model vs the market,"43-51% vs Polymarket lines, no edge",rejected,2026-12-15
+nfl_rule_search: 215 NFL betting rules,none survives correction for how many were tried,rejected,2026-12-15
+nfl_wind_under: NFL unders in 15+ mph wind,57.5% on 179 (2017-26); break-even about 52%,unclear,2026-12-15
+nfl_returners: Bet the NFL team getting more starters back,"54.9% on 288, then 53.4% on 234",unclear,2026-12-15
+nfl_lookahead_dog: Dog vs a 7+ favorite with a division game next,"53.3% on 135, then 53.8% on 104",unclear,2026-12-15
+pm_ladder_gaps: Buy NFL spread rungs 5c+ below the fitted curve,"+4.5c, 116 games, one season, mid prices",unclear,2026-12-15
+pm_longshot_fade: Sell NFL spread rungs priced 3-20c,"+2.2c before fees, 176 games",unclear,2026-12-15
+nfl_trends: 31 podcast-style NFL betting trends,0 of 31 significant out of sample,rejected,2026-12-15
+cbb_line_model: College basketball model vs the close and Polymarket,loses at 6h and 1h before tip; no edge on the close,rejected,2026-12-18
+cbb_early_lines: College basketball model vs brand-new spread markets,"56.7% at 48c on 252 bets a day out, gone by 12h",promising,2026-12-18
+cbb_model_trust: Copy only when the CBB model agrees (PR 38),"agree +2.7% vs disagree +2.4%, 6,433 picks",rejected,2026-12-18
+podcast_sharp_square: Follow Sharp or Square's official five,"28-32, -10.9%",rejected,2026-12-14
+podcast_favorites: Follow The Favorites podcast top 5,-6.7% on 59 graded picks,paper test,2026-12-15
+action_experts_nfl: Follow Koerner and Raybon NFL picks,"about +6.5% over 2,200 and 1,900 picks by their own record; not graded by us",unclear,2026-12-14
+action_scrape: Pull Action Network data automatically,their terms ban it,rejected,2026-12-10
