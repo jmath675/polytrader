@@ -364,6 +364,11 @@ footer { margin-top: 32px; font-size: 12px; color: var(--text-muted); max-width:
       <div class="tablewrap"><table id="mdCbb" class="stack"></table></div>
     </div>
     <div class="card">
+      <h2>NFL expected lines</h2>
+      <p class="sub">Spread and total from team ratings, quarterback, injuries, home field, dome and wind. A reference, not picks: since 2020 the closing line has been closer to the final score, by about 0.3 points on spreads and totals.</p>
+      <div class="tablewrap"><table id="nflLines" class="stack"></table></div>
+    </div>
+    <div class="card">
       <h2>NFL rules</h2>
       <p class="sub">Five rules, checked 3 to 7 hours before kickoff. Paper only. Judge the two price rules by profit, because their bets aren't near 50¢.</p>
       <div class="tablewrap"><table id="mdNfl" class="stack"></table></div>
@@ -922,6 +927,23 @@ const MD_RULES = [   // [rule, name, backtest]
   ["nfl_longshot", "Fade a 3–20¢ longshot", "about +1.7¢, before fees"]];
 const MD_SEG = [["Main picks", b => !/ladder|longshot/.test(b.rule)], ["CBB", b => b.sport === "cbb"], ["NFL", b => b.sport === "nfl"]];
 let mdSeg = 0, mdAll = false, mdSort = ["start", -1];
+const NFL = D.nfl || [];
+let nflSort = ["start_utc", 1];
+const nflSpread = (r, v) => v === "" ? "–" : +v === 0 ? "Even" : `${esc(+v > 0 ? r.home : r.away)} −${Math.abs(+v)}`;   // v = expected home margin
+function renderNfl() {
+  const gap = (a, b) => b === "" ? null : Math.abs(a - b);
+  table($("nflLines"), [
+    { k: "start_utc", t: "Game time", f: r => esc(utcToPacific(r.start_utc.replace("T", " ").replace("Z", ""))) },
+    { k: "home", t: "Game", f: r => `<b>${esc(r.away)} at ${esc(r.home)}</b>`, asc: true },
+    { k: "pred_margin", t: "Model spread", f: r => nflSpread(r, r.pred_margin), sort: r => +r.pred_margin },
+    { k: "book_margin", t: "Market spread", f: r => nflSpread(r, r.book_margin), sort: r => r.book_margin === "" ? null : +r.book_margin },
+    { k: "sgap", t: "Spread gap", f: r => r.book_margin === "" ? "–" : gap(r.pred_margin, r.book_margin).toFixed(1), sort: r => gap(r.pred_margin, r.book_margin) },
+    { k: "pred_total", t: "Model total", f: r => (+r.pred_total).toFixed(1), sort: r => +r.pred_total },
+    { k: "book_total", t: "Market total", f: r => r.book_total === "" ? "–" : (+r.book_total).toFixed(1), sort: r => r.book_total === "" ? null : +r.book_total },
+    { k: "tgap", t: "Total gap", f: r => r.book_total === "" ? "–" : gap(r.pred_total, r.book_total).toFixed(1), sort: r => gap(r.pred_total, r.book_total) },
+    { k: "home_qb", t: "Quarterbacks", f: r => `${esc(r.away_qb)} / ${esc(r.home_qb)}`, asc: true, cls: "wide" },
+  ], NFL, nflSort, s => { nflSort = s; renderNfl(); });
+}
 function renderModels() {
   const sum = Object.fromEntries(MD.summary.map(r => [r.rule, r])), n = v => v === "" || v == null ? null : +v;
   const tone = v => v > 0 ? "good" : v < 0 ? "bad" : "";
@@ -1119,7 +1141,7 @@ document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { setTa
 window.addEventListener("hashchange", () => setTab(location.hash.slice(1)));
 setTab(location.hash.slice(1), true);
 renderSectors();
-renderModels();
+renderModels(); renderNfl();
 render();
 })();
 </script>

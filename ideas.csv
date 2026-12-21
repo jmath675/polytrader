@@ -81,3 +81,10 @@ podcast_sharp_square: Follow Sharp or Square's official five,"28-32, -10.9%",rej
 podcast_favorites: Follow The Favorites podcast top 5,-6.7% on 59 graded picks,paper test,2026-12-15
 action_experts_nfl: Follow Koerner and Raybon NFL picks,"about +6.5% over 2,200 and 1,900 picks by their own record; not graded by us",unclear,2026-12-14
 action_scrape: Pull Action Network data automatically,their terms ban it,rejected,2026-12-10
+nfl_total_model: NFL ratings model totals (dome + wind added) vs the closing total,"49.6-51.2% on 1,323 to 240 bets by gap size (2020-26); avg miss 10.56 vs close 10.32",rejected,2026-12-21
+nfl_acc_injuries: NFL spread model + missing non-QB starters,"avg miss 10.058 -> 10.018 on 1,916 games (2020-26), t -2.1; about 0.8 pts per full-time starter; helps in all 4 eras. Totals: no help",live,2026-12-21
+nfl_acc_offseason: NFL spread model + extra discount on earlier seasons (0.8x),"avg miss 10.058 -> 10.047, t -1.3; also better in 2002-13 and 2014-19",live,2026-12-21
+nfl_acc_pace: NFL totals model + pace and pass rate,"pace no change (+0.003), pace + pass rate worse (+0.045)",rejected,2026-12-21
+nfl_acc_win_totals: NFL spread model + preseason win totals (data 2003-2020 only),"worse, +0.006 on 1,871 games (2014-20) and +0.009 in weeks 1-6; ratings already hold it",rejected,2026-12-21
+nfl_acc_qb_swing: NFL model + bigger QB changes,"no gain on spreads (+0.004 to +0.006); totals -0.004, t -0.5",rejected,2026-12-21
+nfl_acc_rest: NFL model + bye and short week,"spreads -0.003 (t -1.0), totals +0.014 worse",rejected,2026-12-21

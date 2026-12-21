@@ -1,0 +1,26 @@
+name: nfl-history
+# Rebuilds the NFL history tables back to 1999 (models/nfl/history.py). Run by hand, or when that file changes.
+on:
+  push:
+    paths: ["models/nfl/history.py"]
+  workflow_dispatch:
+concurrency: {group: "nfl-history-${{ github.ref }}", cancel-in-progress: false}
+permissions: {contents: write}
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt pandas numpy
+      - run: python models/nfl/history.py
+      - name: Commit
+        run: |
+          git config user.name "polytrader-bot"
+          git config user.email "polytrader-bot@users.noreply.github.com"
+          ls -l data/nfl
+          git add data/nfl
+          git diff --cached --quiet || git commit -qm "nfl history $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 10; done

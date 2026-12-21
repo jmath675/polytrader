@@ -298,7 +298,7 @@ def build():
                                   key=lambda r: -r["basis"])}
     return {
         "sectors": sector_rows(sec_acc, rd), "repo": os.environ.get("GITHUB_REPOSITORY", "jmath675/polytrader"),
-        "spotlight": spot, "models": model_rows(),
+        "spotlight": spot, "models": model_rows(), "nfl": nfl_rows(),
         "form": trader_form(seqs), "hot": hot_weeks(),
         "strategy": {**cs, "live": {k: round(v, 4) for k, v in cur.items()},
                      "open_n": sum(1 for b in live_b for p in pf["books"].get(b, {}).get("positions", {}).values()
@@ -325,6 +325,16 @@ def model_rows():
     bets = [{k: b[k] for k in keep} for b in read("model_bets.csv")]
     return {"summary": read("model_summary.csv"),
             "bets": [b for b in bets if b["status"] == "open"] + [b for b in bets if b["status"] != "open"][-200:]}
+
+
+def nfl_rows():
+    """NFL expected spreads and totals (models/nfl/predict.py), upcoming games only."""
+    p = os.path.join(C.STATE, "nfl_preds.csv")
+    if not os.path.exists(p):
+        return []
+    now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+    with open(p, newline="") as fh:
+        return [r for r in csv.DictReader(fh) if r["start_utc"] > now]
 
 
 def sector_rows(paper, rd):
