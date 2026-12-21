@@ -15,7 +15,7 @@ for k in range(400):
 g = pd.DataFrame(rows); g["result"] = g.home_score - g.away_score; g["total"] = g.home_score + g.away_score
 g.loc[::3, "home_qbv"] = 0.1; g.loc[::3, "home_score"] += 0.1 * N.DB_PER_GAME   # QB worth his full value
 
-asof = pd.Timestamp("2020-12-01"); model = N.fit(g, asof, lam=0.01)
+asof = pd.Timestamp("2020-12-01"); model = N.fit(g, asof, 2020, lam=0.01)
 def line(**kw):
     h, a = N.points(pd.DataFrame([{**dict(home_team="H", away_team="A", location="Home", indoor=1.0, mph=0.0, home_qbv=0.0, away_qbv=0.0), **kw}]), model)
     return round((h - a)[0], 1), round((h + a)[0], 1)
@@ -24,7 +24,7 @@ assert line(location="Neutral") == (7.0, 51.0), line(location="Neutral")
 assert line(indoor=0.0, mph=10.0) == (9.0, 45.0), line(indoor=0.0, mph=10.0)      # wind and no dome lower the total only
 assert line(home_qbv=0.1) == (12.6, 56.6), line(home_qbv=0.1)
 late = g.copy(); late.loc[late.gameday >= asof, ["home_score", "away_score"]] = 99
-assert np.allclose(N.fit(late, asof, lam=0.01)[1], model[1])                      # later games can't leak in
+assert np.allclose(N.fit(late, asof, 2020, lam=0.01)[1], model[1])                      # later games can't leak in
 
 # QB value: only dropbacks before the game count, unknown QBs get replacement level
 gg = pd.DataFrame({"game_id": ["1", "2"], "gameday": pd.to_datetime(["2020-09-01", "2020-09-08"]), "home_qb": ["q", "q"], "away_qb": [None, "x"]})
@@ -32,6 +32,16 @@ qb = pd.DataFrame({"game_id": ["1", "1"], "season": 2020, "id": ["q", "z"], "dro
 home, away = N.qb_values(gg, qb, gg)
 assert home[0] == N.REPLACEMENT and home[1] > 0 and away == [N.REPLACEMENT] * 2, (home, away)
 assert N.qb_values(gg[1:], qb, gg)[0] == home[1:]   # same answer when asked about the upcoming game alone
+
+# missing starters: share over the last 8 games, only games already played, QBs and Questionable ignored, moved teams joined
+wk = pd.DataFrame({"game_id": [f"m{i}" for i in range(9)], "season": 2019, "week": range(1, 10), "gameday": pd.date_range("2019-09-01", periods=9, freq="7D"),
+                   "home_team": "LV", "away_team": "KC"})
+sn = pd.DataFrame([dict(season=2019, week=w, team="OAK", pfr_player_id=p, offense_pct=0.8, defense_pct=0.0) for w in range(1, 10) for p in "abc" if p != "b" or w > 4])
+ids = pd.DataFrame({"gsis_id": ["A", "B", "C"], "pfr_id": ["a", "b", "c"]})
+ij = pd.DataFrame([dict(season=2019, week=9, team="OAK", gsis_id=i, position=p, report_status=r) for i, p, r in
+                   (("A", "T", "Out"), ("B", "WR", "Doubtful"), ("C", "QB", "Out"), ("C", "CB", "Questionable"))])
+h, a = N.missing(wk, ij, sn, ids)
+assert np.allclose(h, [0] * 8 + [0.8 + 0.4]) and not a.any(), (h, a)
 
 # saved file: a started game keeps its last prediction and gets its score; an upcoming one is replaced
 with tempfile.TemporaryDirectory() as d:

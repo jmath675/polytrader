@@ -19,7 +19,8 @@ _Updated 2026-12-21. One page. Overwrite stale lines, don't append a log._
   Backtests: CBB **55.2%** on 310 (24h out, mid prices); NFL wind + returners + lookahead **55.1%** on 430 (2021-26), but
   19 of 39 this season. Early CBB books are often 20c+ wide, so watch `cbb_early_bettable`.
 - `nfl-model` job (twice a day, plus Sunday morning): expected NFL spread and total per game, `state/nfl_preds.csv` and the Models tab. Reference only.
-  Misses by 10.06 on spreads (close 9.72) and 10.56 on totals (close 10.32), 2020-26; no betting edge at any gap size.
+  Misses by 10.00 on spreads (close 9.72) and 10.57 on totals (close 10.32), 2020-26; no betting edge at any gap size.
+- NFL data back to 1999 is in `data/nfl/` (list: top of `models/nfl/history.py`). Use it for new accuracy tests.
 
 ## Open
 - PR 38: college basketball model trust, paper only, no signal found.
