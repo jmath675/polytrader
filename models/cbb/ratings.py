@@ -41,8 +41,8 @@ def predict(g, model):
     oa = np.where(ai >= 0, off[ai], 0); da = np.where(ai >= 0, de[ai], 0)
     ph = mu + hca * (~g.neutral.values) + oh - da; pa = mu + oa - dh
     return ph - pa, ph + pa
-def run(season, prior=None, carry=0.6, step=7, **kw):
-    g = load(season); prior = {t: (o * carry, d * carry) for t, (o, d) in (prior or {}).items()}
+def run(season, prior=None, carry=0.6, step=7, g=None, **kw):
+    g = load(season) if g is None else g; prior = {t: (o * carry, d * carry) for t, (o, d) in (prior or {}).items()}
     days = pd.date_range(g.day.min() + pd.Timedelta(days=step), g.day.max() + pd.Timedelta(days=step), freq=f"{step}D")
     out = []
     first = g[g.day < days[0]].copy(); first["pred_margin"], first["pred_total"] = predict(first, fit(g.iloc[:0], days[0], prior, **kw)) if prior else (np.nan, np.nan)

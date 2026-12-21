@@ -81,3 +81,18 @@ podcast_sharp_square: Follow Sharp or Square's official five,"28-32, -10.9%",rej
 podcast_favorites: Follow The Favorites podcast top 5,-6.7% on 59 graded picks,paper test,2026-12-15
 action_experts_nfl: Follow Koerner and Raybon NFL picks,"about +6.5% over 2,200 and 1,900 picks by their own record; not graded by us",unclear,2026-12-14
 action_scrape: Pull Action Network data automatically,their terms ban it,rejected,2026-12-10
+nfl_total_model: NFL ratings model totals (dome + wind added) vs the closing total,"49.6-51.2% on 1,323 to 240 bets by gap size (2020-26); avg miss 10.56 vs close 10.32",rejected,2026-12-21
+nfl_acc_injuries: NFL spread model + missing non-QB starters,"avg miss 10.058 -> 10.018 on 1,916 games (2020-26), t -2.1; about 0.8 pts per full-time starter; helps in all 4 eras. Totals: no help",live,2026-12-21
+nfl_acc_offseason: NFL spread model + extra discount on earlier seasons (0.8x),"avg miss 10.058 -> 10.047, t -1.3; also better in 2002-13 and 2014-19",live,2026-12-21
+nfl_acc_pace: NFL totals model + pace and pass rate,"pace no change (+0.003), pace + pass rate worse (+0.045)",rejected,2026-12-21
+nfl_acc_win_totals: NFL spread model + preseason win totals (data 2003-2020 only),"worse, +0.006 on 1,871 games (2014-20) and +0.009 in weeks 1-6; ratings already hold it",rejected,2026-12-21
+nfl_acc_qb_swing: NFL model + bigger QB changes,"no gain on spreads (+0.004 to +0.006); totals -0.004, t -0.5",rejected,2026-12-21
+nfl_acc_rest: NFL model + bye and short week,"spreads -0.003 (t -1.0), totals +0.014 worse",rejected,2026-12-21
+cbb_acc_roster: CBB model + roster turnover (value kept lost transferred in) + conference average,"avg spread miss 9.256 -> 9.145 on 19,024 games (2024-27), t -10.6; -0.29 in first 30 days; same with rosters known only from first 2 games",live,2026-12-21
+cbb_acc_3pt_luck: CBB model trained on scores with 40% of 3-point shooting luck removed,"spreads 9.256 -> 9.192 (t -8.4), totals 13.427 -> 13.379 (t -6.2)",live,2026-12-21
+cbb_model_v3: CBB model with roster + 3pt luck together,"spread miss 9.25 -> 9.07 (open 9.01, close 8.90), total 13.38 (close 13.00); vs close at 4+ pts 52.0% on 1,497 = no proven edge; vs sportsbook openers 57.5% on 1,375 (old 50.4%)",live,2026-12-21
+cbb_early_v3: New CBB model vs Polymarket spreads 24h out,"54.0% at 48.5c on 265 (old model 55.2% on 310), mid prices; no better than the old one yet",unclear,2026-12-21
+cbb_acc_pace: CBB model split into pace and efficiency,"no gain: spreads +0.005, totals +0.004",rejected,2026-12-21
+cbb_acc_blowouts: CBB model with blowout margins capped at 15 or 25,"worse, +0.044 and +0.021 on spreads",rejected,2026-12-21
+cbb_acc_rest: CBB model + days of rest,"-0.004 on spreads, too small to add",rejected,2026-12-21
+cbb_acc_home_court: CBB model + each team's own home edge and altitude,"-0.004 and -0.002 on spreads, too small to add",rejected,2026-12-21

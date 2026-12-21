@@ -364,6 +364,16 @@ footer { margin-top: 32px; font-size: 12px; color: var(--text-muted); max-width:
       <div class="tablewrap"><table id="mdCbb" class="stack"></table></div>
     </div>
     <div class="card">
+      <h2>College expected lines</h2>
+      <p class="sub">Spread and total from team ratings, roster changes and home court. A reference, not picks: since 2024 the closing line has been closer to the final score, by about 0.2 points on spreads and 0.4 on totals.</p>
+      <div class="tablewrap"><table id="cbbLines" class="stack"></table></div>
+    </div>
+    <div class="card">
+      <h2>NFL expected lines</h2>
+      <p class="sub">Spread and total from team ratings, quarterback, injuries, home field, dome and wind. A reference, not picks: since 2020 the closing line has been closer to the final score, by about 0.3 points on spreads and totals.</p>
+      <div class="tablewrap"><table id="nflLines" class="stack"></table></div>
+    </div>
+    <div class="card">
       <h2>NFL rules</h2>
       <p class="sub">Five rules, checked 3 to 7 hours before kickoff. Paper only. Judge the two price rules by profit, because their bets aren't near 50¢.</p>
       <div class="tablewrap"><table id="mdNfl" class="stack"></table></div>
@@ -912,8 +922,10 @@ function renderSectors() {
 // ---------- models tab: paper picks from the CBB model and the NFL rules (polytrader/model_bets.py) ----------
 const MD = D.models || { summary: [], bets: [] };
 const MD_RULES = [   // [rule, name, backtest]
-  ["cbb_early", "All early picks", "55.2% of 310, at mid prices"],
-  ["cbb_early_bettable", "Edge left at the real price", "Not tested"],
+  ["cbb_early", "Old model, all early picks", "55.2% of 310, at mid prices"],
+  ["cbb_early_bettable", "Old model, edge left at the real price", "Not tested"],
+  ["cbb_early_v3", "New model, all early picks", "54.0% of 265, at mid prices"],
+  ["cbb_early_v3_bettable", "New model, edge left at the real price", "Not tested"],
   ["nfl_three_spots", "Three spots together", "55.1% of 430"],
   ["nfl_wind", "Under in 15+ mph wind", "61.3% of 93"],
   ["nfl_returners", "Team getting starters back", "53.4% of 234"],
@@ -922,6 +934,37 @@ const MD_RULES = [   // [rule, name, backtest]
   ["nfl_longshot", "Fade a 3–20¢ longshot", "about +1.7¢, before fees"]];
 const MD_SEG = [["Main picks", b => !/ladder|longshot/.test(b.rule)], ["CBB", b => b.sport === "cbb"], ["NFL", b => b.sport === "nfl"]];
 let mdSeg = 0, mdAll = false, mdSort = ["start", -1];
+const NFL = D.nfl || [];
+const CBB = D.cbb || [];
+let nflSort = ["start_utc", 1], cbbSort = ["start_utc", 1], cbbAll = false;
+const nflSpread = (r, v) => v === "" ? "–" : +v === 0 ? "Even" : `${esc(+v > 0 ? r.home : r.away)} −${Math.abs(+v)}`;   // v = expected home margin
+const lineCols = () => {
+  const gap = (a, b) => b === "" ? null : Math.abs(a - b);
+  return [
+    { k: "start_utc", t: "Game time", f: r => esc(utcToPacific(r.start_utc.replace("T", " ").replace("Z", ""))) },
+    { k: "home", t: "Game", f: r => `<b>${esc(r.away)} at ${esc(r.home)}</b>`, asc: true },
+    { k: "pred_margin", t: "Model spread", f: r => nflSpread(r, r.pred_margin), sort: r => +r.pred_margin },
+    { k: "book_margin", t: "Market spread", f: r => nflSpread(r, r.book_margin), sort: r => r.book_margin === "" ? null : +r.book_margin },
+    { k: "sgap", t: "Spread gap", f: r => r.book_margin === "" ? "–" : gap(r.pred_margin, r.book_margin).toFixed(1), sort: r => gap(r.pred_margin, r.book_margin) },
+    { k: "pred_total", t: "Model total", f: r => (+r.pred_total).toFixed(1), sort: r => +r.pred_total },
+    { k: "book_total", t: "Market total", f: r => r.book_total === "" ? "–" : (+r.book_total).toFixed(1), sort: r => r.book_total === "" ? null : +r.book_total },
+    { k: "tgap", t: "Total gap", f: r => r.book_total === "" ? "–" : gap(r.pred_total, r.book_total).toFixed(1), sort: r => gap(r.pred_total, r.book_total) },
+  ];
+};
+function renderNfl() {
+  table($("nflLines"), [...lineCols(),
+    { k: "home_qb", t: "Quarterbacks", f: r => `${esc(r.away_qb)} / ${esc(r.home_qb)}`, asc: true, cls: "wide" },
+  ], NFL, nflSort, s => { nflSort = s; renderNfl(); });
+}
+function renderCbb() {
+  table($("cbbLines"), lineCols(), CBB, cbbSort, s => { cbbSort = s; renderCbb(); });
+  const cap = window.innerWidth < 600 ? 8 : 25, tb = $("cbbLines").tBodies[0];
+  if (!cbbAll && CBB.length > cap) {   // up to 150 games a day
+    [...tb.rows].slice(cap).forEach(tr => tr.remove());
+    tb.insertAdjacentHTML("beforeend", `<tr class="more"><td colspan="8"><button class="morebtn" id="cbbMore">Show all ${CBB.length} games</button></td></tr>`);
+    $("cbbMore").onclick = () => { cbbAll = true; renderCbb(); };
+  }
+}
 function renderModels() {
   const sum = Object.fromEntries(MD.summary.map(r => [r.rule, r])), n = v => v === "" || v == null ? null : +v;
   const tone = v => v > 0 ? "good" : v < 0 ? "bad" : "";
@@ -934,7 +977,7 @@ function renderModels() {
   $("mdCbb").innerHTML = thead + `<tbody>${rows("cbb")}</tbody>`; $("mdNfl").innerHTML = thead + `<tbody>${rows("nfl")}</tbody>`;
   $("mdSeg").innerHTML = MD_SEG.map(([t, f], i) => `<button aria-pressed="${i === mdSeg}">${t} (${MD.bets.filter(f).length})</button>`).join("");
   $("mdSeg").querySelectorAll("button").forEach((b, i) => b.onclick = () => { mdSeg = i; mdAll = false; renderModels(); });
-  const names = Object.fromEntries(MD_RULES.map(r => [r[0], r[1]])); names.cbb_early = "CBB model";
+  const names = Object.fromEntries(MD_RULES.map(r => [r[0], r[1]])); names.cbb_early = "CBB old model"; names.cbb_early_v3 = "CBB new model";
   const list = MD.bets.filter(MD_SEG[mdSeg][1]).map(b => ({ ...b, start: b.start_utc, name: names[b.rule] || b.rule, paid: +b.price, prob: n(b.model_p), res: n(b.pnl) }));
   table($("mdBets"), [
     { k: "start", t: "Game time", f: r => esc(utcToPacific(r.start.replace("T", " ").replace("Z", ""))) },
@@ -1119,7 +1162,7 @@ document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { setTa
 window.addEventListener("hashchange", () => setTab(location.hash.slice(1)));
 setTab(location.hash.slice(1), true);
 renderSectors();
-renderModels();
+renderModels(); renderNfl(); renderCbb();
 render();
 })();
 </script>
