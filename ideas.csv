@@ -88,3 +88,11 @@ nfl_acc_pace: NFL totals model + pace and pass rate,"pace no change (+0.003), pa
 nfl_acc_win_totals: NFL spread model + preseason win totals (data 2003-2020 only),"worse, +0.006 on 1,871 games (2014-20) and +0.009 in weeks 1-6; ratings already hold it",rejected,2026-12-21
 nfl_acc_qb_swing: NFL model + bigger QB changes,"no gain on spreads (+0.004 to +0.006); totals -0.004, t -0.5",rejected,2026-12-21
 nfl_acc_rest: NFL model + bye and short week,"spreads -0.003 (t -1.0), totals +0.014 worse",rejected,2026-12-21
+nfl_us_news_qb: Bet the side a QB change helps at the next Polymarket US price after the depth chart moves,"+7.3c a contract, 22 bets, t 0.7; price didn't move after the change, too few to judge",unclear,2026-12-21
+nfl_us_news_injuries: Back the healthier team after the final injury report (24-36h out) or game-day inactives (1-1.5h out),"report -3.9c on 106, inactives +4.7c on 56 (t 0.7); 2026 US prices",rejected,2026-12-21
+nfl_us_1h_team_totals: Buy first-half team totals 6c+ below fair value (from the main lines and past games) 24h out,"+23.8c on 63 bets but only 24 games, 17 of them weeks 1-2; unders carry it; ask moved 3.7c toward us within 12h",promising,2026-12-21
+"nfl_us_derivs: Same fair-value rule on full-game team totals, game first-half totals and first-half spreads","-15.9c to +0.4c at 24h, -15.4c to +0.1c at 3h",rejected,2026-12-21
+nfl_us_early_totals: NFL model vs early totals on Polymarket US,"loses at every time: 4c+ gap -5.6c (120h), -3.8c (72h), -7.2c (24h); 8c+ gap -9c to -14c",rejected,2026-12-21
+nfl_us_early_spreads: NFL model vs spreads 5 days out on Polymarket US,"8c+ gap +9.0c on 63 (t 1.5), gone by 72h (-0.8c on 61)",unclear,2026-12-21
+nfl_us_props_out: Receiver and back overs when a regular teammate is out,"receiving yards -3.6c on 127, receptions -8.7c on 133, rushing -11.9c on 28 (24h); no better at 1h",rejected,2026-12-21
+"nfl_us_props_blanket: Every over or every under on receiving yards, receptions and rushing yards near 50c","overs -2c to -6.5c; receiving and reception unders -2c to -4c; rushing unders +0.6c on 650 (t 0.4)",rejected,2026-12-21

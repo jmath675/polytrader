@@ -173,8 +173,9 @@ def news(d, g26, ab):
 
 def model(d, g):
     qb = pd.read_csv(N.QB_HIST); x = g[g.season >= 2023].copy(); x["mph"] = np.where(x.indoor == 1, 0, N.CALM)   # no forecast days ahead
-    x = x.merge(pd.read_csv(N.QB_EXPECTED), on="game_id", how="left")
-    for s in ("home", "away"): x[f"{s}_qb_exp"] = x[f"{s}_qb_exp"].fillna(x[f"{s}_qb_id"])
+    lg = pd.concat([x.assign(team=x[s + "_team"], qb=x[s + "_qb_id"], side=s) for s in ("home", "away")]).sort_values(["gameday", "game_id"])
+    lg["last"] = lg.groupby("team").qb.shift().fillna(lg.qb)   # last game's starter: the injury report isn't out 5 days ahead
+    for s in ("home", "away"): x[f"{s}_qb_exp"] = x.game_id.map(lg[lg.side == s].set_index("game_id")["last"])
     x["home_qbv"], x["away_qbv"] = N.qb_values(x.assign(home_qb=x.home_qb_id, away_qb=x.away_qb_id), qb, x)
     x["home_qbx"], x["away_qbx"] = N.qb_values(x.assign(home_qb=x.home_qb_exp, away_qb=x.away_qb_exp), qb, x)
     w = N.walk(x, 2026); m, t = dict(zip(w.game_id, N.M_SLOPE * w.m)), dict(zip(w.game_id, N.T_SLOPE * w.t + N.T_INT))
