@@ -96,6 +96,10 @@ nfl_us_early_totals: NFL model vs early totals on Polymarket US,"loses at every 
 nfl_us_early_spreads: NFL model vs spreads 5 days out on Polymarket US,"8c+ gap +9.0c on 63 (t 1.5), gone by 72h (-0.8c on 61)",unclear,2026-12-21
 nfl_us_props_out: Receiver and back overs when a regular teammate is out,"receiving yards -3.6c on 127, receptions -8.7c on 133, rushing -11.9c on 28 (24h); no better at 1h",rejected,2026-12-21
 "nfl_us_props_blanket: Every over or every under on receiving yards, receptions and rushing yards near 50c","overs -2c to -6.5c; receiving and reception unders -2c to -4c; rushing unders +0.6c on 650 (t 0.4)",rejected,2026-12-21
+"nfl_matchups: 40 NFL offense vs defense mismatch rules (rush, pass, EPA, sacks, big plays) vs the closing spread and total","0 of 40 pass; average 51.1% on 2017-26 (break-even 51.7%)",rejected,2026-12-21
+nfl_fade_rush_mismatch: Bet against a top-25% rushing offense facing a bottom-25% run defense,"52.8% on 443 (2000-16), then 58.4% on 269 (2017-26); best of 80 rules tried, so likely part luck",unclear,2026-12-21
+"nfl_coach_ats: Follow coaches 57%+ and fade 43%- against the spread, overall and in 19 spots","overall 51.1% on 3,071; 0 of 20 spots pass; records spread no wider than coin flips",rejected,2026-12-21
+"nfl_qb_ats: Follow QBs 57%+ and fade 43%- against the spread, overall and in 19 spots","overall 50.0% on 3,203; 0 of 20 spots pass. Coach + QB records of 60%+ through 2016 hit 51.1% since",rejected,2026-12-21
 cbb_acc_roster: CBB model + roster turnover (value kept lost transferred in) + conference average,"avg spread miss 9.256 -> 9.145 on 19,024 games (2024-27), t -10.6; -0.29 in first 30 days; same with rosters known only from first 2 games",live,2026-12-21
 cbb_acc_3pt_luck: CBB model trained on scores with 40% of 3-point shooting luck removed,"spreads 9.256 -> 9.192 (t -8.4), totals 13.427 -> 13.379 (t -6.2)",live,2026-12-21
 cbb_model_v3: CBB model with roster + 3pt luck together,"spread miss 9.25 -> 9.07 (open 9.01, close 8.90), total 13.38 (close 13.00); vs close at 4+ pts 52.0% on 1,497 = no proven edge; vs sportsbook openers 57.5% on 1,375 (old 50.4%)",live,2026-12-21

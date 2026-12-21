@@ -14,7 +14,7 @@ _Updated 2026-12-21. One page. Overwrite stale lines, don't append a log._
 - `slices_usgate`: top 10 trader x sport slices (backtest +7.8%).
 - `conviction_live`: stake sized by how big the trader bet.
 - Early cash-outs: logged to `state/cashout.csv`, nothing is sold.
-- `experts`: podcast picks.
+- `experts`: podcast picks. Stuck Dec 17-21 (`parse_favorites` crash), fixed and backfilled Dec 21, except the Dec 13 episode.
 - `model_bets` (hourly job): CBB model on early spreads (`cbb_early` = old model, `cbb_early_v3` = new, tracked side by side), and 5 NFL rules. Totals: `state/model_summary.csv` and the site's Models tab.
   Backtests: CBB **55.2%** on 310 (24h out, mid prices); NFL wind + returners + lookahead **55.1%** on 430 (2021-26), but
   19 of 39 this season. Early CBB books are often 20c+ wide, so watch `cbb_early_bettable`.
@@ -26,6 +26,7 @@ _Updated 2026-12-21. One page. Overwrite stale lines, don't append a log._
 - NFL data back to 1999 is in `data/nfl/` (list: top of `models/nfl/history.py`). Use it for new accuracy tests.
 - `nfl-us-prices` job (daily): real Polymarket US prices for every market of each 2026 NFL game, props and halves included
   (`data/nfl/us_prices/`). `backtest/nfl_thin.py` tests rules on them: 52 tried, 1 passed (first-half team totals, mostly weeks 1-2).
+- NFL matchup, coach and QB spots (80 rules): none pass. Records by spot: `backtest/nfl_spots_people.csv`. Only lead: `nfl_fade_rush_mismatch`.
 
 ## Open
 - PR 38: college basketball model trust, paper only, no signal found.
