@@ -3,9 +3,6 @@ name: model-bets
 on:
   schedule:
     - cron: "37 * * * *"
-  push:
-    paths: ["polytrader/model_bets.py", ".github/workflows/model-bets.yml"]
-    branches-ignore: [main]
   workflow_dispatch:
 concurrency: {group: "model-bets-${{ github.ref }}", cancel-in-progress: false}
 permissions: {contents: write}

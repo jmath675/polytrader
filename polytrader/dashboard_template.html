@@ -106,7 +106,7 @@ header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-conten
 .bkblk .tr:last-child { border-bottom: 0; }
 .bkblk.out { opacity: .8; }
 .bkblk .note { font-size: 12px; color: var(--text-muted); padding: 6px 0 2px; }
-@media (max-width: 600px) { .tabs button { flex: 1 1 auto; padding: 10px 4px; font-size: 13px; } .tabs .long { display: none; } .bkblk { padding: 2px 8px 4px; } .bkblk .tr .nm { padding-left: 8px; } }
+@media (max-width: 600px) { .tabs { overflow-x: auto; scrollbar-width: none; } .tabs button { flex: 1 0 auto; padding: 10px 6px; font-size: 13px; white-space: nowrap; } .tabs .long { display: none; } .bkblk { padding: 2px 8px 4px; } .bkblk .tr .nm { padding-left: 8px; } }
 .fm { padding: 10px 0; border-bottom: 1px solid var(--grid); }
 .fm:last-child { border-bottom: 0; }
 .fm .top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
@@ -279,6 +279,7 @@ footer { margin-top: 32px; font-size: 12px; color: var(--text-muted); max-width:
     <button role="tab" data-tab="open">Open<span class="long"> bets</span> <span class="count" id="openCount"></span></button>
     <button role="tab" data-tab="streaks">Streaks</button>
     <button role="tab" data-tab="sectors">Sectors</button>
+    <button role="tab" data-tab="models">Models</button>
     <button role="tab" data-tab="research">Research</button>
   </nav>
 
@@ -353,6 +354,24 @@ footer { margin-top: 32px; font-size: 12px; color: var(--text-muted); max-width:
         <b>Paper</b> is our own copies across all books. <b>Backtest</b> is 13 months of US-gated copies: the whole trader pool, then the best research pick (top 10 trader-sport slices), with first-half / second-half ROI. A sector only looks real when both halves agree. Grey backtest numbers cover over+under or fav+dog together until the history is rebuilt.</p>
       <div class="secbar" id="secBar"></div>
       <div class="tablewrap"><table id="secTable" class="stack sec"></table></div>
+    </div>
+  </section>
+
+  <section class="tab" data-tab="models">
+    <div class="card">
+      <h2>College basketball model</h2>
+      <p class="sub">Team ratings against Polymarket spreads, 18 to 27 hours before tip. Paper only. A bet needs the model and the price to differ by 8¢ or more.</p>
+      <div class="tablewrap"><table id="mdCbb" class="stack"></table></div>
+    </div>
+    <div class="card">
+      <h2>NFL rules</h2>
+      <p class="sub">Five rules, checked 3 to 7 hours before kickoff. Paper only. Judge the two price rules by profit, because their bets aren't near 50¢.</p>
+      <div class="tablewrap"><table id="mdNfl" class="stack"></table></div>
+    </div>
+    <div class="card">
+      <h2>Paper picks</h2>
+      <div class="seg" id="mdSeg" role="group" aria-label="Which picks"></div>
+      <div class="tablewrap" style="margin-top:12px"><table id="mdBets" class="stack"></table></div>
     </div>
   </section>
 
@@ -890,10 +909,54 @@ function renderSectors() {
 }
 
 // ---------- tabs ----------
+// ---------- models tab: paper picks from the CBB model and the NFL rules (polytrader/model_bets.py) ----------
+const MD = D.models || { summary: [], bets: [] };
+const MD_RULES = [   // [rule, name, backtest]
+  ["cbb_early", "All early picks", "55.2% of 310, at mid prices"],
+  ["cbb_early_bettable", "Edge left at the real price", "Not tested"],
+  ["nfl_three_spots", "Three spots together", "55.1% of 430"],
+  ["nfl_wind", "Under in 15+ mph wind", "61.3% of 93"],
+  ["nfl_returners", "Team getting starters back", "53.4% of 234"],
+  ["nfl_lookahead", "Dog when a big favorite has a division game next", "53.4% of 103"],
+  ["nfl_ladder", "Underpriced alternate spread", "+4.5¢ a contract"],
+  ["nfl_longshot", "Fade a 3–20¢ longshot", "about +1.7¢, before fees"]];
+const MD_SEG = [["Main picks", b => !/ladder|longshot/.test(b.rule)], ["CBB", b => b.sport === "cbb"], ["NFL", b => b.sport === "nfl"]];
+let mdSeg = 0, mdAll = false, mdSort = ["start", -1];
+function renderModels() {
+  const sum = Object.fromEntries(MD.summary.map(r => [r.rule, r])), n = v => v === "" || v == null ? null : +v;
+  const tone = v => v > 0 ? "good" : v < 0 ? "bad" : "";
+  const head = ["Rule", "Backtest", "Paper win rate", "Break-even", "Profit per contract", "Settled", "Open", "Price move"];
+  const rows = pre => MD_RULES.filter(r => r[0].startsWith(pre)).map(([k, name, bt]) => {
+    const r = sum[k] || {}, done = n(r.settled) || 0;
+    const v = [name, bt, upct(n(r.win_rate), 1), upct(n(r.break_even), 1), done ? `<span class="pill ${tone(n(r.cents))}">${cents(n(r.cents))}</span>` : "–", done, n(r.open) || 0, cents(n(r.move_cents))];
+    return "<tr>" + v.map((x, i) => `<td data-l="${head[i]}"${i === 1 ? ' class="wide"' : ""}>${x}</td>`).join("") + "</tr>"; }).join("");
+  const thead = `<thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead>`;
+  $("mdCbb").innerHTML = thead + `<tbody>${rows("cbb")}</tbody>`; $("mdNfl").innerHTML = thead + `<tbody>${rows("nfl")}</tbody>`;
+  $("mdSeg").innerHTML = MD_SEG.map(([t, f], i) => `<button aria-pressed="${i === mdSeg}">${t} (${MD.bets.filter(f).length})</button>`).join("");
+  $("mdSeg").querySelectorAll("button").forEach((b, i) => b.onclick = () => { mdSeg = i; mdAll = false; renderModels(); });
+  const names = Object.fromEntries(MD_RULES.map(r => [r[0], r[1]])); names.cbb_early = "CBB model";
+  const list = MD.bets.filter(MD_SEG[mdSeg][1]).map(b => ({ ...b, start: b.start_utc, name: names[b.rule] || b.rule, paid: +b.price, prob: n(b.model_p), res: n(b.pnl) }));
+  table($("mdBets"), [
+    { k: "start", t: "Game time", f: r => esc(utcToPacific(r.start.replace("T", " ").replace("Z", ""))) },
+    { k: "pick", t: "Pick", f: r => `<span><b>${esc(r.pick)}</b> · ${esc(r.event_slug.split("-").slice(1, 3).join(" at ").toUpperCase())}</span>`, asc: true, cls: "wide" },
+    { k: "name", t: "Rule", f: r => esc(r.name), asc: true, cls: "wide" },
+    { k: "paid", t: "Paid", f: r => (r.paid * 100).toFixed(1) + "¢" },
+    { k: "prob", t: "Model says", f: r => upct(r.prob) },
+    { k: "status", t: "Result", f: r => r.status === "open" ? "Open" : `<span class="pill ${tone(r.res)}">${r.status === "won" ? "Won" : r.status === "lost" ? "Lost" : "Void"} ${cents(r.res * 100)}</span>`, asc: true },
+  ], list, mdSort, s => { mdSort = s; renderModels(); });
+  const cap = window.innerWidth < 600 ? 8 : 25, tb = $("mdBets").tBodies[0];
+  if (!mdAll && list.length > cap) {
+    [...tb.rows].slice(cap).forEach(tr => tr.remove());
+    tb.insertAdjacentHTML("beforeend", `<tr class="more"><td colspan="6"><button class="morebtn" id="mdMore">Show all ${list.length} picks</button></td></tr>`);
+    $("mdMore").onclick = () => { mdAll = true; renderModels(); };
+  }
+}
+
 function setTab(t, quiet) {
-  S.tab = ["summary", "books", "open", "streaks", "sectors", "research"].includes(t) ? t : "summary";
-  document.querySelector(".controls").style.display = ["research", "sectors"].includes(S.tab) ? "none" : "";   // filters don't apply to research or sectors
+  S.tab = ["summary", "books", "open", "streaks", "sectors", "models", "research"].includes(t) ? t : "summary";
+  document.querySelector(".controls").style.display = ["research", "sectors", "models"].includes(S.tab) ? "none" : "";   // filters don't apply to these
   document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === S.tab)));
+  const bar = $("tabs"), on = bar.querySelector('[aria-selected="true"]'); bar.scrollLeft = on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2;   // seven tabs scroll on a phone
   document.querySelectorAll("section.tab").forEach(sec => sec.hidden = sec.dataset.tab !== S.tab);
   if (location.hash !== "#" + S.tab) history.replaceState(null, "", "#" + S.tab);
   if (!quiet) render();   // charts need a visible host to size themselves
@@ -1056,6 +1119,7 @@ document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { setTa
 window.addEventListener("hashchange", () => setTab(location.hash.slice(1)));
 setTab(location.hash.slice(1), true);
 renderSectors();
+renderModels();
 render();
 })();
 </script>
