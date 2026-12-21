@@ -91,7 +91,9 @@ def upcoming(up, season):
         d[c] = d.event_id.map(real[c])   # training scores have shooting luck removed
     d[["day", "event_id", "home", "away", "neutral", "home_score", "away_score", "pred_margin", "pred_total"]].round({"pred_margin": 2, "pred_total": 1, "home_score": 0, "away_score": 0}).to_csv(
         f"data/cbb/preds_v3_{season}.csv.gz", index=False)
-    return calibrate(*R.predict(up, R.fit(g, pd.Timestamp.now(tz="UTC").floor("D"), prior, **P)))
+    margin, total = calibrate(*R.predict(up, R.fit(g, pd.Timestamp.now(tz="UTC").floor("D"), prior, **P)))
+    rated = up.home_id.isin(teams := set(g.home_id) | set(g.away_id)) & up.away_id.isin(teams)   # non-D1 opponents have no rating
+    return np.where(rated, margin, np.nan), np.where(rated, total, np.nan)
 
 
 if __name__ == "__main__":
