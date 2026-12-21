@@ -4,7 +4,7 @@ name: set-sectors
 on:
   workflow_dispatch:
     inputs:
-      off:
+      sectors_off:
         description: "Sectors to switch off, comma-separated (e.g. nba under, nfl ml fav). Blank = all on."
         required: false
         type: string
@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Write state/sectors.json and commit
-        env: {OFF: "${{ github.event.inputs.off }}"}
+        env: {OFF: "${{ github.event.inputs.sectors_off }}"}
         run: |
           python3 - <<'PY'
           import json, os, datetime as d
