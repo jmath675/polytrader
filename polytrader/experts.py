@@ -115,7 +115,7 @@ def parse_favorites(path):
     takes the first "plus/minus N" before the next team; opponents ("against the Chiefs") are skipped; a team named
     without a line takes the last line said for it in the ~60 lines before."""
     body = [re.sub(r"^\[\s*\d+:\d\d\]\s*", "", l) for l in open(path).read().splitlines()[2:]]
-    end = next((i for i in range(len(body) - 1, -1, -1) if _FAV_END.search(body[i])), len(body))
+    end = next((i for i in range(len(body) - 1, -1, -1) if _FAV_END.search(body[i])), len(body) - 1)
     start = next((i for i in range(end, max(-1, end - 15), -1) if _FAV_START.search(body[i])), max(0, end - 6))
     clean = lambda t: re.sub(r"[.,!?]", " ", t)
     text, before = clean(" ".join(body[start:end + 1])), clean(" ".join(body[max(0, start - 60):start]))
