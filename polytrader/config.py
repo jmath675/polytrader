@@ -232,12 +232,12 @@ BOOKS["conviction_live"] = {"start_cash": 10_000.0, "stake": 10.0, "mode": "take
 # workflow sets POLYMARKET_LIVE_TRADING=1. Bankroll is the user's Dec 4 plan; the caps are hard limits checked per order.
 REAL = {
     "bankroll": 2000,       # USD in the Polymarket US account
-    "stake": 10,            # flat USD per copy, fee included (Dec 15 user: flat; conviction sizing stays research)
-    "max_order_usd": 12,    # no single order may cost more (price x qty + max fee)
-    "max_day_usd": 300,     # total new buys per UTC day
+    "stake": 15,            # flat USD per copy, fee included (Dec 15 user: flat; Dec 21 user: $10 -> $15)
+    "max_order_usd": 18,    # no single order may cost more (price x qty + max fee)
+    "max_day_usd": 450,     # total new buys per UTC day
     "max_orders_day": 40,
-    "max_open_usd": 600,    # cost of all open real bets
-    "day_loss_stop": 100,   # no new buys after the bot's realized P&L drops this much since the day's first order (manual trades ignored)
+    "max_open_usd": 900,    # cost of all open real bets
+    "day_loss_stop": 150,   # no new buys after the bot's realized P&L drops this much since the day's first order (manual trades ignored)
     "floor": 1600,          # account value below this sets the STOP file (needs a human to restart)
     "min_gap_s": 2,         # seconds between orders
 }
