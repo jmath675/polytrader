@@ -9,7 +9,6 @@ _Updated 2026-12-21. One page. Overwrite stale lines, don't append a log._
 - **Which bets:** trades they took themselves, pre-game, 15-85c, not in the last 15 min, US ask at or below their price.
 - **Off:** NBA moneyline favourites (`state/sectors.json`).
 - **Backtest of the live rule:** +5.5% a bet [+1.0, +10.4], 13 months. Fees assume no API rebate.
-
 ## Being tested on paper
 - `slices_usgate`: top 10 trader x sport slices (backtest +7.8%).
 - `conviction_live`: stake sized by how big the trader bet.
@@ -33,7 +32,7 @@ _Updated 2026-12-21. One page. Overwrite stale lines, don't append a log._
 
 ## Next
 - Early February: review `state/model_summary.csv`, keep only rules still at about 52% or better, then decide on real money.
-- Same time: rerun `python backtest/nfl_thin.py`; games from week 16 on are unseen. Keep first-half team totals only if they still pay.
+- Same time: rerun `python backtest/nfl_thin.py` and `python backtest/nfl_streaks.py`; games from week 16 on are unseen. Keep first-half team totals and catch-rate-hot receptions unders (+12.3c on 100) only if they still pay.
 
 ## Known issues
 - Night NFL games: Polymarket US dates the event a day earlier, so `run.us_match` misses them (`model_bets.us_ask` handles it).
