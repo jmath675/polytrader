@@ -1,7 +1,7 @@
 name: backtest-history
 # Rebuilds backtest/us_copies.csv.gz from Nov 2025 (first Polymarket US events) and re-runs the backtest suite.
 # Heavy (hours): each run stops cleanly before GitHub's 6h limit, saves its progress in the Actions cache and starts
-# the next run, until the data is complete. Then it commits the data and backtest/RESULTS.md.
+# the next run, until the data is complete. Then it commits the data and backtest/results.csv.
 on:
   workflow_dispatch:
     inputs:
@@ -58,6 +58,6 @@ jobs:
           python -m backtest.sectors
           git config user.name "polytrader-bot"
           git config user.email "polytrader-bot@users.noreply.github.com"
-          git add backtest/us_copies.csv.gz backtest/results.csv backtest/RESULTS.md backtest/sectors_results.csv
+          git add backtest/us_copies.csv.gz backtest/results.csv backtest/RESULTS.svg backtest/sectors_results.csv
           git diff --cached --quiet || git commit -m "backtest data since ${{ inputs.since }} $(date -u +%Y-%m-%d)"
           for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 10; done

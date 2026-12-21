@@ -1,0 +1,36 @@
+name: nightly-ideas
+# Runs every rule file in backtest/queue/ on one load of the data and appends one row per idea to ideas.csv.
+on:
+  schedule:
+    - cron: "0 8 * * *"    # midnight PT; GitHub often starts it a few hours late
+  workflow_dispatch:
+concurrency:
+  group: nightly-ideas
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Anything queued?
+        id: q
+        run: echo "n=$(ls backtest/queue/*.py | grep -vc '/_')" >> "$GITHUB_OUTPUT" || true
+      - uses: actions/setup-python@v5
+        if: steps.q.outputs.n != '0'
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Run the queue and commit
+        if: steps.q.outputs.n != '0'
+        run: |
+          pip install -q -r requirements.txt pandas numpy
+          python -m backtest.nightly
+          git config user.name "polytrader-bot"
+          git config user.email "polytrader-bot@users.noreply.github.com"
+          git add -A backtest/queue ideas.csv
+          git commit -m "ideas: nightly results $(date -u +%Y-%m-%d)"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep 10; done
+          exit 1

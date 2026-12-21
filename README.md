@@ -9,7 +9,6 @@ traders. It uses public data only and places no real order unless you switch it 
 |---|---|---|
 | `weekly-trader-pick` | Mondays 12:00 UTC | Scores the top 300 traders on the weekly and monthly leaderboards over the last 45 days and writes `state/watchlist.json` |
 | `sandbox-cycle` | starts hourly, then cycles back to back (~30-40s apart) | Reads new trades from watched wallets and paper-copies them (see below). Commits `state/` |
-| `daily-digest` | 16:00 UTC (8am PT) | Writes `reports/YYYY-MM-DD.md` and emails it |
 | metrics dashboard | every ~30 min, inside `sandbox-cycle` | `polytrader/dashboard.py` builds one HTML page (daily/weekly/monthly P&L, ROI, win rate, fill rate, CLV, per-book and per-trader tables) and force-pushes it to the `gh-pages` branch. Turn on GitHub Pages for that branch to view it at https://jmath675.github.io/polytrader/ |
 
 **Trader rule** (it held up in a walk-forward backtest; see the research log): over 45 days a trader needs
@@ -48,33 +47,29 @@ The API can sell a position any time (it already mirrors trader sells). `polytra
 cycle it reads the US best bid for every open bet in the live books and the real book, and at settlement writes a row
 to `state/cashout.csv` with the lowest/highest bid and what selling at the first touch of 5/10/15/20/30c would have
 changed vs holding (`saved_X`, after the fee, limited to the shares bid). The **cashout-backtest** workflow runs
-`backtest/cashout.py` on all settled US-gated copies (traded prices, so optimistic) and commits `backtest/CASHOUT.md`.
+`backtest/cashout.py` on all settled US-gated copies (traded prices, so optimistic) and commits `backtest/cashout_results.csv`.
 
 ## Polymarket US terms
 
 All books copy only bets whose market is also listed on Polymarket US and pay the US API taker fee (0.0695 × price × (1 − price), every market). See `US_MODE` in `polytrader/config.py`.
 
 ## Backtest suite (`backtest/`)
-Every strategy idea we've tested is registered in `backtest/ideas.py` (id, date, status, source, first result).
-`python -m backtest` re-runs the replayable ones on the same data and costs and writes `backtest/RESULTS.md`
-(~30s): weekly walk-forward Oct 5-Nov 29, 1,068-wallet US pool (`backtest/us_copies.csv.gz`), real Polymarket US
-asks 30s after the trader with the live price gate, US API taker fee. To test a new idea, add one `idea(...)` line
-and re-run. `python3 tools/test_backtest.py` checks the engine (fee, gate, no look-ahead).
-To rebuild the data from Nov 2025 (first Polymarket US events), run the **backtest-history** workflow (Actions tab).
-It takes hours, resumes across runs by itself, and commits the new data and `RESULTS.md` when done.
+`ideas.csv` has one row per idea ever tested: idea, result, verdict, date. To test a new one, add a rule file to
+`backtest/queue/` (copy `_template.py`). The **nightly-ideas** workflow runs everything queued on one load of the data
+and adds the rows. The test is a weekly walk-forward on real Polymarket US asks 30s after the trader, with the live
+price gate and the US API taker fee (`backtest/us_copies.csv.gz`, 13 months).
+
+`python -m backtest` re-runs the older ideas in `backtest/ideas.py` and writes `backtest/results.csv` and the chart
+`RESULTS.svg`. `python3 tools/test_backtest.py` checks the engine (fee, gate, no look-ahead). To rebuild the data from
+Nov 2025, run the **backtest-history** workflow. It takes hours, resumes by itself, and commits the data and results.
 
 ## Files
 - `state/portfolio.json`: cash, open positions and realized P&L per book.
 - `state/fills/YYYY-MM-DD.csv`: every paper BUY / SELL / SETTLE / SKIP, with prices, fees and the US match, one file per UTC day (older rows in `state/fills_archive/`). Read them all with `polytrader.fills.rows()`.
 - `state/watchlist.json`: the current traders and their stats.
-- `reports/`: the daily digests.
 
 ## Setup
 1. Repo → Settings → Actions → General → Workflow permissions: **Read and write**.
-2. Repo → Settings → Secrets and variables → Actions → add:
-   - `GMAIL_USER`: the Gmail address that sends the digest.
-   - `GMAIL_APP_PASSWORD`: a Gmail [app password](https://myaccount.google.com/apppasswords) (needs 2-step verification).
-   - `DIGEST_TO`: where to send it (comma-separated for several).
-3. Actions tab → run **weekly-trader-pick** once by hand, then **sandbox-cycle** starts copying.
+2. Actions tab → run **weekly-trader-pick** once by hand, then **sandbox-cycle** starts copying.
 
 Run locally: `pip install -r requirements.txt && python -m polytrader.pick && python -m polytrader.run`

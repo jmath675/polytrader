@@ -24,14 +24,10 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Paper cycles back to back (~15s pause)
         env:
-          GMAIL_USER: ${{ secrets.GMAIL_USER }}
-          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-          DIGEST_TO: ${{ secrets.DIGEST_TO }}
           POLYMARKET_LIVE_TRADING: ${{ vars.POLYMARKET_LIVE_TRADING }}
           POLYMARKET_KEY_ID: ${{ secrets.POLYMARKET_KEY_ID }}
           POLYMARKET_SECRET_KEY: ${{ secrets.POLYMARKET_SECRET_KEY }}
         run: |
-          mkdir -p reports
           git config user.name "polytrader-bot"
           git config user.email "polytrader-bot@users.noreply.github.com"
           end=$(( $(date +%s) + 55*60 ))
@@ -40,15 +36,12 @@ jobs:
           while [ "$(date +%s)" -lt "$end" ]; do
             git pull --rebase -q || true
             python -m polytrader.run || echo "cycle failed, continuing"
-            # GitHub's own cron for the digest and weekly pick is unreliable, so this loop covers them too
+            # GitHub's own cron for the weekly pick is unreliable, so this loop covers it too
             today=$(date -u +%Y-%m-%d)
-            if [ "$(date -u +%H)" -ge 16 ] && [ ! -f "reports/$today.md" ]; then
-              python -m polytrader.digest || echo "digest failed"
-            fi
             if [ "$(date -u +%u)" = 1 ] && [ "$(date -u +%H)" -ge 12 ] && ! grep -q "$today" state/watchlist.json 2>/dev/null; then
               python -m polytrader.pick || echo "pick failed"
             fi
-            git add state reports 2>/dev/null || git add state
+            git add state
             if ! git diff --cached --quiet; then
               git commit -q -m "cycle $(date -u +%Y-%m-%dT%H:%MZ)"
               git pull --rebase -q && git push -q || echo "push failed, will retry next cycle"
