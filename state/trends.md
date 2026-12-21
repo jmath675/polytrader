@@ -1,5 +1,11 @@
 # Spoken betting trends (Sharp or Square)
 
+## 2026-12-17 · SHARP NFL Week 15 Bets: Bears-Bills, Lions-Vikings and more
+
+- `8:54` I told you though, Signeti, I've been fading them all year just blindly and I told you I think they're three and eight or four and eight against the spread. It's like, I just expected a let down for losing a Fernando
+- `13:02` there's also a lot on our line numbers per set. I believe a six and O this season against the spread on the road. You've been great on the road.
+- `13:17` and especially after loss of Mark, McCarthy is eight and three with Pittsburgh after losses against the spread. And you know, I keep looking at this line.
+
 ## 2026-12-03 · SHARP NFL Week 13 Bets: Bengals-Browns, Lions-Falcons and more
 
 - `4:18` But yeah, I had so many guys send me these Sean McVay stats. Sean McVay in December, twenty and six against the spread in his career. So maybe I'll just end up giving in, be a coward and just tease up the Rams.
