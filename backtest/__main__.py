@@ -47,8 +47,13 @@ out = ["# Backtest suite results", "",
        "asks 30s after the trader (gate: ask <= trader price), US API taker fee 0.0695·p·(1-p), $10 a bet.",
        "Every idea skips the last 15 min before the game unless it says otherwise. roi = % per bet; lo90/hi90 = 90% range",
        "(weeks resampled); pnl10 = profit at $10 a bet; prior = the result when the idea was first tested.", "",
+       "**Find a test:** search this page for a word (e.g. `conviction`, `slices`); the `source` column says where the",
+       "full write-up lives. Add new ideas to `ideas.py`, never a new results file.", "",
+       "![ROI per idea](RESULTS.svg)", "",
        "## Re-run ideas", "", md(ran[~ran.status.eq("follow-count")]), "",
        "## How many traders to follow", "", md(ran[ran.status.eq("follow-count")]), "",
        "## Record-only ideas (not replayable on this data)", "", md(res[res.get("bets", pd.Series(index=res.index)).isna()], ("id", "what", "status", "date", "source", "prior")), ""]
 if not args.only:
     open(os.path.join(HERE, "RESULTS.md"), "w").write("\n".join(out))
+    from .chart import write
+    write(res)

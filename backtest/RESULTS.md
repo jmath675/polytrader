@@ -5,6 +5,11 @@ asks 30s after the trader (gate: ask <= trader price), US API taker fee 0.0695·
 Every idea skips the last 15 min before the game unless it says otherwise. roi = % per bet; lo90/hi90 = 90% range
 (weeks resampled); pnl10 = profit at $10 a bet; prior = the result when the idea was first tested.
 
+**Find a test:** search this page for a word (e.g. `conviction`, `slices`); the `source` column says where the
+full write-up lives. Add new ideas to `ideas.py`, never a new results file.
+
+![ROI per idea](RESULTS.svg)
+
 ## Re-run ideas
 
 | id | what | status | traders_wk | bets | roi | lo90 | hi90 | pnl10 | green | prior |
@@ -78,3 +83,16 @@ Every idea skips the last 15 min before the game unless it says otherwise. roi =
 | consensus_sizing | Size up when several traders agree | rejected | 2026-12-03 | RESEARCH_LOG item 14 | no gain |
 | hrh_hot_week | Pause HomeRunHazard after his best weeks | research (hrh_usgate) | 2026-11-30 | RESEARCH_LOG item 7 | next fills -5.3% after top-20% weeks |
 | fast_copy | Websocket copy in ~1s instead of 30s | live | 2026-12-04 | RESEARCH_LOG item 18 | +0.5 to +1.2 pts intl; no difference on US prices |
+| first_mover | Copy only first movers (no price rise in the 5 min before) | rejected | 2026-12-14 | research/roi_ideas | +2.2% (1,073) vs chasers +7.2% (876) |
+| price_cushion | Buy only when ask <= trader price minus 0.5-2c | rejected | 2026-12-14 | research/roi_ideas | ROI +11 to +14% but profit -$110 to -$522 |
+| sell_at_kickoff | Sell the copy at kickoff instead of holding | rejected | 2026-12-14 | research/roi_ideas | -5.5%, -$1,935 [-2,965, -979] |
+| trader_profiles | Filter by trader profile (sectors, streak, form) | rejected (vetted pools) | 2026-12-14 | tools/profiles.py | no gain on vetted pools; helps only a weak wide pool |
+| own_size | Copy top 5 at their own bet size | rejected | 2026-12-15 | research/own_size | +8.1% [-4.3, +19.5] uncapped, max DD $6,073; not bankroll-safe |
+| conviction_cap | Conviction sizing with a cap above 2x (3x-5x, none) | rejected | 2026-12-15 | research/cap_test | ROI flat ~+2.7%, drawdown up (no cap DD $1,672) |
+| steam_follow | Follow sharp 3c+ line moves on intl Polymarket | rejected | 2026-12-15 | research/steam | -6.6% a bet (157), CLV -0.9c |
+| nfl_trends | 31 podcast-style NFL betting trends | research | 2026-12-15 | backtest/nfl_trends.py | 0 of 31 significant out of sample; wind 15+ mph unders 57.5% (179) |
+| nfl_model_trust | Copy only when the NFL model agrees with the trader | rejected | 2026-12-15 | backtest/TRUST_NFL.md | agree +1.4% vs disagree +5.4% (4,919 picks) |
+| time_cap_48h | Skip bets placed 48h+ before the game | rejected | 2026-12-15 | timing/REPORT.md | loss was postponed games; without them 2d+ +2.4% vs +0.4% |
+| slices_mtype | Trader x market-type slices (ml/spread/total) | rejected | 2026-12-16 | backtest/slices.py | top 10 +1.6%, second half -5.6%; sport slices do better |
+| top5_strong_sports | Top 5 traders, only their strong sports | rejected | 2026-12-16 | backtest/slices.py | +7.7% all, second half -2.1% |
+| agreement_bets | Bet more when another tracked trader is on the same side | research | 2026-12-16 | backtest/slices.py | +20.8% agreed vs +3.1% solo (250); -2.0% without the 10 best bets |
