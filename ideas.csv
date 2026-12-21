@@ -108,3 +108,7 @@ cbb_acc_pace: CBB model split into pace and efficiency,"no gain: spreads +0.005,
 cbb_acc_blowouts: CBB model with blowout margins capped at 15 or 25,"worse, +0.044 and +0.021 on spreads",rejected,2026-12-21
 cbb_acc_rest: CBB model + days of rest,"-0.004 on spreads, too small to add",rejected,2026-12-21
 cbb_acc_home_court: CBB model + each team's own home edge and altitude,"-0.004 and -0.002 on spreads, too small to add",rejected,2026-12-21
+"nfl_streak_fade: Fade (or follow) hot NFL offenses, defenses and QBs at the closing spread, team total and total",0 of 25 pass (2007-26). Hot = top 20% last 3 games; next game keeps 12-22% of the jump; streak length says little,rejected,2026-12-21
+nfl_streak_drivers: What ends an NFL hot streak,"opponent quality first, then wind: 2020-26 drop rate low vs high risk 35% vs 51% offense, 32% vs 54% defense, 41% vs 56% QB; the line already has it",rejected,2026-12-21
+"nfl_us_hot_catch_rate_under: Receptions under on receivers hot over 3 games mainly from catch rate, 24h out on Polymarket US","+12.3c on 100 bets, 73 games (t 2.6), both halves up; best of 38 looks, 2026 only, size for sale unknown. All unders -4.3c, hot on targets loses",promising,2026-12-21
+nfl_us_hot_props_other: Unders on hot receivers' yards and hot QBs' passing yards; overs on cold players; forecast vs price,none pass; overs on hot receivers lose 8.6c (catches) and 10.4c (yards) on about 190 each,rejected,2026-12-21
