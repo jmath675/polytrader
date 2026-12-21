@@ -10,6 +10,8 @@ Code in `models/cbb/`, data in `data/cbb/` (gzipped). Older raw ESPN odds files 
 | lines_<season>.csv.gz | Flattened open/close lines (lines.py) | 2023-2027 |
 | preds_<season>.csv.gz | Baseline walk-forward predictions (ratings.py), project folder only | 2019-2027 |
 | box_<season>.csv.gz | Player box scores per game (boxscores.py; ESPN summary) | 2024-2027 |
+| hist_games, hist_team_box, hist_player_seasons (.csv.gz) | Schedule and scores 2003+; team box scores and player season totals 2006+ (history.py, `cbb-history` job). ESPN marks no neutral courts before 2008: infer them from venue_id | 2003-2027 |
+| preds_v3_2027.csv.gz | v3 walk-forward predictions this season with final scores | 2026-27 |
 | inj_<season>.csv.gz | ESPN injury lists: came back empty for every game, so unused | - |
 | avail_<season>.csv.gz | Player-availability adjustments per team-game (players.py) | 2024-2027 |
 | pm_markets_2027.csv, pm_prices_2027.csv.gz | Polymarket CBB moneyline + most-traded spread rung, matched to ESPN (86%), prices for the last 48h before tip (pm_cbb.py) | 2026-27 |
@@ -37,6 +39,12 @@ differs from the opener by 6+ points gained +1.0 point of CLV on average (561 ga
 Results (held-out 2024-27, `results_v2.txt`): MAE 8.94 vs open 8.81 vs close 8.75. ATS vs close ~50% at every edge size.
 vs the opener: 55.0% (n 746) at edge 4+, 66.3% (n 193) at 6+, but the edge rides on big opener-to-close moves
 (sign flips, stale openers, news), so it is not a model that beats the market.
+
+## v3 (Dec 21, v3.py): the daily model now
+Roster turnover + conference average in the preseason rating, and 3-point luck taken out of the training scores. Weights fit on 2009-23.
+Held-out 2024-27, all games with a closing line (n 18,877): spread miss 9.07 vs v2 9.25, open 9.01, close 8.90. Reproduce: `python models/cbb/v3.py`.
+A player counts as on the roster once he has appeared this season; before a team's first game it gets average turnover.
+v2 still runs as `pred_margin_v2`, so the `cbb_early` paper record stays comparable. What was tried and dropped: `cbb_acc_*` in ideas.csv.
 
 ## Player availability (players.py, avail_eval.py; `results_avail.txt`)
 CBB version of the NFL QB value: Game Score per minute, shrunk to replacement, times expected minutes, for regulars missing a game

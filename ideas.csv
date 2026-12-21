@@ -96,3 +96,11 @@ nfl_us_early_totals: NFL model vs early totals on Polymarket US,"loses at every 
 nfl_us_early_spreads: NFL model vs spreads 5 days out on Polymarket US,"8c+ gap +9.0c on 63 (t 1.5), gone by 72h (-0.8c on 61)",unclear,2026-12-21
 nfl_us_props_out: Receiver and back overs when a regular teammate is out,"receiving yards -3.6c on 127, receptions -8.7c on 133, rushing -11.9c on 28 (24h); no better at 1h",rejected,2026-12-21
 "nfl_us_props_blanket: Every over or every under on receiving yards, receptions and rushing yards near 50c","overs -2c to -6.5c; receiving and reception unders -2c to -4c; rushing unders +0.6c on 650 (t 0.4)",rejected,2026-12-21
+cbb_acc_roster: CBB model + roster turnover (value kept lost transferred in) + conference average,"avg spread miss 9.256 -> 9.145 on 19,024 games (2024-27), t -10.6; -0.29 in first 30 days; same with rosters known only from first 2 games",live,2026-12-21
+cbb_acc_3pt_luck: CBB model trained on scores with 40% of 3-point shooting luck removed,"spreads 9.256 -> 9.192 (t -8.4), totals 13.427 -> 13.379 (t -6.2)",live,2026-12-21
+cbb_model_v3: CBB model with roster + 3pt luck together,"spread miss 9.25 -> 9.07 (open 9.01, close 8.90), total 13.38 (close 13.00); vs close at 4+ pts 52.0% on 1,497 = no proven edge; vs sportsbook openers 57.5% on 1,375 (old 50.4%)",live,2026-12-21
+cbb_early_v3: New CBB model vs Polymarket spreads 24h out,"54.0% at 48.5c on 265 (old model 55.2% on 310), mid prices; no better than the old one yet",unclear,2026-12-21
+cbb_acc_pace: CBB model split into pace and efficiency,"no gain: spreads +0.005, totals +0.004",rejected,2026-12-21
+cbb_acc_blowouts: CBB model with blowout margins capped at 15 or 25,"worse, +0.044 and +0.021 on spreads",rejected,2026-12-21
+cbb_acc_rest: CBB model + days of rest,"-0.004 on spreads, too small to add",rejected,2026-12-21
+cbb_acc_home_court: CBB model + each team's own home edge and altitude,"-0.004 and -0.002 on spreads, too small to add",rejected,2026-12-21

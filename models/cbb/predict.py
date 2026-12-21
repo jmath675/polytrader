@@ -1,5 +1,6 @@
-"""Predictions for upcoming CBB games -> state/cbb_preds.csv (for the trust-% paper test and daily use).
-Model: v2 ratings (ratings.py, lam 4, 150-day half-life, carry 0.9) refit on every final game so far,
+"""Predictions for upcoming CBB games -> state/cbb_preds.csv.
+pred_margin / pred_total: the v3 model (v3.py). pred_margin_v2: the older model, kept so its paper track (cbb_early) stays comparable.
+v2: ratings (ratings.py, lam 4, 150-day half-life, carry 0.9) refit on every final game so far,
 margin x 0.936 and total x 0.819 + 25.58 (calibration fit on 2020-23); residual SD margin 11.19, total 16.59.
 Also writes point-in-time (walk-forward, weekly refit) predictions for every game this season: data/cbb/preds_v2_2027.csv.gz.
 P(home covers line L, L = home spread like -5.5) = Phi((pred_margin + L) / SD).
@@ -7,7 +8,7 @@ Usage: python models/cbb/predict.py [days_ahead=2]  (needs ESPN; runs in the cbb
 import datetime as dt, sys, numpy as np, pandas as pd
 from math import erf
 sys.path.insert(0, "models/cbb")
-import ratings as R, pull
+import ratings as R, pull, v3
 P = dict(lam=4.0, half_life=150.0); CARRY, SLOPE, SD, SEASON = 0.9, 0.936, 11.19, 2027
 T_SLOPE, T_INT, SD_TOTAL = 0.819, 25.58, 16.59
 phi = lambda z: 0.5 * (1 + erf(z / 2 ** 0.5))
@@ -44,7 +45,14 @@ if __name__ == "__main__":
     up["neutral"] = up.neutral.astype(str).eq("True")
     for c in ("home_id", "away_id"): up[c] = up[c].astype(int)
     margin, total = R.predict(up, current_model())
-    up = calibrate(up, margin, total)
+    up["pred_margin_v2"] = calibrate(up, margin, total).pred_margin
+    failed = None
+    try:
+        m3, t3 = v3.upcoming(up, SEASON)
+        up["pred_margin"], up["pred_total"] = np.round(m3, 2), np.round(t3, 1)
+    except Exception as x:   # v3 also needs a download; without it the v2 track must still go on
+        failed = x; up["pred_margin"] = up["pred_total"] = np.nan
+    up["p_home_win"] = [round(phi(m / SD), 3) for m in up.pred_margin]
     def home_spread(r):  # ESPN 'details' looks like "DUKE -5.5" (favorite and its line) or "EVEN"
         d = str(r.details or "")
         if d.upper() == "EVEN": return 0.0
@@ -55,8 +63,9 @@ if __name__ == "__main__":
         return v if parts[0] == r.home_abbr else -v if parts[0] == r.away_abbr else None
     sp = up.apply(home_spread, axis=1)
     up["espn_home_spread"] = sp
-    up["p_home_cover_espn"] = [round(p_cover(m, s), 3) if pd.notna(s) else None for m, s in zip(up.pred_margin, sp)]
-    cols = ["date", "event_id", "home", "away", "home_name", "away_name", "neutral", "pred_margin", "pred_total",
+    up["p_home_cover_espn"] = [round(p_cover(m, s), 3) if pd.notna(s) and pd.notna(m) else None for m, s in zip(up.pred_margin, sp)]
+    cols = ["date", "event_id", "home", "away", "home_name", "away_name", "neutral", "pred_margin", "pred_total", "pred_margin_v2",
             "p_home_win", "espn_home_spread", "p_home_cover_espn", "over_under"]
     up[cols].sort_values("date").to_csv("state/cbb_preds.csv", index=False)
     print(len(up), "games ->", "state/cbb_preds.csv")
+    if failed: raise failed
