@@ -20,6 +20,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
       - run: pip install requests pandas numpy
+      - run: python tools/test_cbb_v3.py
       - name: Pull (steps listed in models/cbb/steps.txt)
         run: |
           for s in $(cat models/cbb/steps.txt); do

@@ -15,11 +15,14 @@ _Updated 2026-12-21. One page. Overwrite stale lines, don't append a log._
 - `conviction_live`: stake sized by how big the trader bet.
 - Early cash-outs: logged to `state/cashout.csv`, nothing is sold.
 - `experts`: podcast picks.
-- `model_bets` (hourly job): CBB model on early spreads, and 5 NFL rules. Totals: `state/model_summary.csv` and the site's Models tab.
+- `model_bets` (hourly job): CBB model on early spreads (`cbb_early` = old model, `cbb_early_v3` = new, tracked side by side), and 5 NFL rules. Totals: `state/model_summary.csv` and the site's Models tab.
   Backtests: CBB **55.2%** on 310 (24h out, mid prices); NFL wind + returners + lookahead **55.1%** on 430 (2021-26), but
   19 of 39 this season. Early CBB books are often 20c+ wide, so watch `cbb_early_bettable`.
 - `nfl-model` job (twice a day, plus Sunday morning): expected NFL spread and total per game, `state/nfl_preds.csv` and the Models tab. Reference only.
   Misses by 10.00 on spreads (close 9.72) and 10.57 on totals (close 10.32), 2020-26; no betting edge at any gap size.
+- `cbb-model` job (daily): expected CBB spread and total per game, `state/cbb_preds.csv` and the Models tab. v3 since Dec 21 (roster turnover + 3-point luck):
+  misses by 9.07 on spreads (old 9.25, close 8.90) and 13.38 on totals (close 13.00), 2024-27. No proven edge on the close.
+- CBB data back to 2003 is in `data/cbb/hist_*` (list: top of `models/cbb/history.py`).
 - NFL data back to 1999 is in `data/nfl/` (list: top of `models/nfl/history.py`). Use it for new accuracy tests.
 
 ## Open

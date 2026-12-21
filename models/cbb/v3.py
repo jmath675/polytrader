@@ -1,0 +1,109 @@
+"""CBB v3 = the v2 ratings plus the two ideas that lowered the miss (ideas.csv, cbb_acc_*):
+- luck: ratings train on scores with 40% of each team's hot or cold 3-point shooting taken out
+- roster: preseason rating = last season's rating, plus player value kept, lost and transferred in, plus the conference average
+Weights were fit on 2009-2023 and scored on 2024-27. Player value = Game Score per minute above a bench player x minutes per game.
+Usage: python models/cbb/v3.py  -> backtest (2020-27, about 1 minute)"""
+import numpy as np, pandas as pd
+import history as H, ratings as R
+LUCK, CARRY, P = 0.4, 0.9, dict(lam=5.0, half_life=150.0)
+OFF = dict(own=.745, kept=.077, lost=-.136, tin=.123, conf=.201)
+DEF = dict(own=.733, kept=.080, lost=-.002, tin=.045, conf=.206)
+SLOPE, T_SLOPE, T_INT = 1.097, 0.912, 11.99   # calibration, 2020-23
+
+
+def deluck(g, box):
+    """Scores with LUCK x (3s made above what the season's average shooter makes on the same attempts) x 3 removed. No box score = no change."""
+    b = box.set_index(["game_id", "team_id"])[["fg3m", "fg3a"]]
+    avg = b.fg3m.sum() / b.fg3a.sum()
+    extra = (LUCK * 3 * (b.fg3m - avg * b.fg3a)).to_dict()
+    g = g.copy()
+    for side in ("home", "away"):
+        x = pd.Series([extra.get(k, 0.0) for k in zip(g.event_id, g[side + "_id"])], index=g.index).fillna(0.0)
+        g[side + "_score"] = g[side + "_score"] - x
+    return g
+
+
+def player_values(p):
+    """One season of hist_player_seasons -> value per game for each (team, player)."""
+    gs = (p.points + .4 * p.fgm - .7 * p.fga - .4 * (p.fta - p.ftm) + .7 * p.oreb + .3 * p.dreb + p.stl + .7 * p.ast + .7 * p.blk - .4 * p.pf - p.tov)
+    bench = .5 * gs.sum() / p.minutes.sum()
+    mpg = p.minutes / p.groupby("team_id").games.transform("max")
+    return p[["team_id", "athlete_id"]].assign(val=((gs + 100 * bench) / (p.minutes + 100) - bench) * mpg)
+
+
+def preseason(end, last, now, conf):
+    """Prior ratings {team: (off, def)}. end = last season's final ratings, last/now = player-season rows,
+    conf = {team: conference} this season. now only says who is on the team; its stats are not used."""
+    v = player_values(last)
+    v["here"] = pd.MultiIndex.from_frame(v[["team_id", "athlete_id"]]).isin(pd.MultiIndex.from_frame(now[["team_id", "athlete_id"]]))
+    m = now[["team_id", "athlete_id"]].merge(v.rename(columns={"team_id": "old"}), on="athlete_id")
+    d = pd.DataFrame({"o": {t: end[t][0] for t in conf if t in end}, "d": {t: end[t][1] for t in conf if t in end}})
+    d["kept"], d["lost"] = v[v.here].groupby("team_id").val.sum(), v[~v.here].groupby("team_id").val.sum()
+    d["tin"] = m[m.old != m.team_id].groupby("team_id").val.sum()
+    cols = ["kept", "lost", "tin"]
+    seen = d.index.isin(now.team_id) & d.index.isin(last.team_id)   # no roster yet = treat as average turnover
+    d.loc[seen, cols] = d.loc[seen, cols].fillna(0)
+    d.loc[~seen, cols] = np.nan
+    d[cols] = (d[cols] - d[cols].mean()).fillna(0)
+    c = d.index.map(conf)
+    calc = lambda k, w: w["own"] * d[k] + sum(w[x] * d[x] for x in cols) + w["conf"] * d[k].groupby(c).transform("mean")
+    return dict(zip(d.index, zip(calc("o", OFF), calc("d", DEF))))
+
+
+def conferences(games):
+    g = pd.concat([games[[s + "_id", s + "_conference_id"]].set_axis(["t", "c"], axis=1) for s in ("home", "away")]).dropna()
+    return g.groupby("t").c.agg(lambda x: x.mode().iloc[0]).to_dict()
+
+
+def tables(live=None):
+    """History tables from the repo; season `live` is downloaded fresh instead (the repo copy only updates by hand)."""
+    out = {}
+    for name, f in (("games", H.games), ("team_box", H.team_box), ("player_seasons", H.players)):
+        d = pd.read_csv(f"data/cbb/hist_{name}.csv.gz", low_memory=False)
+        out[name] = d if live is None else pd.concat([d[d.season != live], f(live)])
+    return out
+
+
+def walk(first, last, tab):
+    """Walk-forward predictions per season, and what is needed to predict the next games: (games, prior) of the last season."""
+    at = lambda name, s: tab[name][tab[name].season == s]
+    end, out = None, {}
+    for s in range(2019, last + 1):
+        g = deluck(R.load(s), at("team_box", s))
+        prior = preseason(end, at("player_seasons", s - 1), at("player_seasons", s), conferences(at("games", s))) if end else None
+        if s >= first:
+            out[s] = R.run(s, prior, carry=1.0, g=g, **P)[0]
+        if s < last:   # the chain of season-end ratings the weights were fit on starts each season from CARRY x last season
+            end = R.run(s, end, carry=CARRY, g=g, step=400, **P)[1]
+    return out, g, prior
+
+
+def calibrate(margin, total):
+    return SLOPE * margin, T_SLOPE * total + T_INT
+
+
+def upcoming(up, season):
+    """Predictions for the games in `up`. Also saves this season's walk-forward ones, with final scores, as the track record."""
+    out, g, prior = walk(season, season, tables(live=season))
+    d, real = out[season], R.load(season).set_index("event_id")
+    d["pred_margin"], d["pred_total"] = calibrate(d.pred_margin, d.pred_total)
+    for c in ("home_score", "away_score"):
+        d[c] = d.event_id.map(real[c])   # training scores have shooting luck removed
+    d[["day", "event_id", "home", "away", "neutral", "home_score", "away_score", "pred_margin", "pred_total"]].round({"pred_margin": 2, "pred_total": 1, "home_score": 0, "away_score": 0}).to_csv(
+        f"data/cbb/preds_v3_{season}.csv.gz", index=False)
+    return calibrate(*R.predict(up, R.fit(g, pd.Timestamp.now(tz="UTC").floor("D"), prior, **P)))
+
+
+if __name__ == "__main__":
+    out = walk(2020, 2027, tables())[0]
+    d = pd.concat([x.assign(season=s) for s, x in out.items()]).dropna(subset=["pred_margin"])
+    real = pd.concat([R.load(s) for s in out]).set_index("event_id")
+    d["margin"] = d.event_id.map(real.home_score - real.away_score); d["total"] = d.event_id.map(real.home_score + real.away_score)
+    t = d[d.season <= 2023]
+    sl = (t.pred_margin * t.margin).sum() / (t.pred_margin ** 2).sum(); ts, ti = np.polyfit(t.pred_total, t.total, 1)
+    print(f"calibration 2020-23: margin x {sl:.3f}, total x {ts:.3f} + {ti:.2f}")
+    x = d.merge(pd.concat([pd.read_csv(f"data/cbb/lines_{s}.csv.gz") for s in range(2024, 2028)]), on="event_id")
+    x["v2"] = x.event_id.map(pd.read_csv("data/cbb/preds_v2_all.csv.gz").set_index("event_id").cal_margin)
+    x = x.dropna(subset=["close_spread", "v2"]); mae = lambda e: e.abs().mean()
+    print(f"2024-27, n {len(x)}: margin miss v3 {mae(x.margin - sl * x.pred_margin):.3f}, v2 {mae(x.margin - x.v2):.3f}, open {mae(x.margin + x.open_spread):.3f}, "
+          f"close {mae(x.margin + x.close_spread):.3f}; total v3 {mae(x.total - ts * x.pred_total - ti):.3f}, close {mae(x.total - x.close_total):.3f}")
