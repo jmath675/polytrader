@@ -13,7 +13,8 @@ from concurrent.futures import ThreadPoolExecutor
 
 import pandas as pd
 
-from polytrader import api, fills, config as C
+from shared import api
+from polytrader import fills, config as C
 
 HERE = os.path.dirname(__file__)
 THRESHOLDS = (0.03, 0.05, 0.10, 0.15, 0.20, 0.30)

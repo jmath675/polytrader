@@ -24,7 +24,8 @@ ap.add_argument("--out", default=os.path.join(os.path.dirname(__file__), "us_cop
 A = ap.parse_args()
 os.makedirs(A.work, exist_ok=True)
 os.environ.setdefault("POLY_CACHE", os.path.join(A.work, "http.sqlite"))  # settled US prices are cached here
-from polytrader import api, scout as S, us_prices as U  # noqa: E402  (scout reads POLY_CACHE at import)
+from shared import api  # noqa: E402
+from polytrader import scout as S, us_prices as U  # noqa: E402  (scout reads POLY_CACHE at import)
 from polytrader.sectors import sector_of  # noqa: E402
 
 T0, DEADLINE = time.time(), time.time() + A.hours * 3600

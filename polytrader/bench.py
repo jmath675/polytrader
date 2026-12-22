@@ -12,7 +12,7 @@ import os
 import re
 import time
 
-from . import api
+from shared import api
 from . import config as C
 
 PATH = os.path.join(C.STATE, "clv_signals.csv")

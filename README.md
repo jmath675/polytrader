@@ -80,8 +80,13 @@ flowchart LR
     runpy --> lo[live_orders.py<br/>real money, see GO_LIVE.md]
     runpy --> dash[dashboard.py]
     fills --> conv[conviction / conflict / pauses]
-    api[api.py + us_prices.py]
+    up[us_prices.py]
   end
+  subgraph Shared["shared/ (both sides)"]
+    api[api.py<br/>Polymarket calls] --> us[us.py<br/>US market matching]
+  end
+  us --> runpy
+  us --> mbp
   subgraph Test["backtest/ (research)"]
     q[queue/<br/>new ideas] --> night[nightly.py] --> led[(ideas.csv)]
     night --> eng[engine.py]
@@ -93,7 +98,7 @@ flowchart LR
   pod --> tools[tools/podcast.py] --> exp[experts.py]
   hist --> ph
   nightly --> night
-  mb[model-bets.yml<br/>hourly] --> mbp[model_bets.py<br/>CBB + NFL paper picks] --> state
+  mb[model-bets.yml<br/>hourly] --> mbp[models/model_bets.py<br/>CBB + NFL paper picks] --> state
   runpy --> state[(state/)]
 ```
 

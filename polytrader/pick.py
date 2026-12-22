@@ -10,7 +10,8 @@ import json
 import os
 from collections import defaultdict
 
-from . import api, config as C
+from shared import api
+from . import config as C
 
 
 def score_wallet(wallet, now):

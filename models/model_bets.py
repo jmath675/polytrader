@@ -13,13 +13,13 @@ NFL (3-7h before kickoff):
   nfl_ladder     spread rungs 5c+ away from a curve fitted to the game's other rungs: the cheap side
   nfl_longshot   spread rungs priced 3-20c: the other side
 Price paid = Polymarket US ask when that line is listed there, else the international ask, plus the US taker fee.
-Usage: python -m polytrader.model_bets"""
+Usage: python -m models.model_bets"""
 import csv, datetime as dt, json, os, re, sys
 from math import erf
 import numpy as np, pandas as pd
-from . import api, config as C
+from shared import US_TAKER_FEE, api, us
 
-BETS, SUMMARY = os.path.join(C.STATE, "model_bets.csv"), os.path.join(C.STATE, "model_summary.csv")
+BETS, SUMMARY = "state/model_bets.csv", "state/model_summary.csv"
 FIELDS = ["placed_utc", "sport", "rule", "event_slug", "start_utc", "hours_out", "market_id", "pick", "side", "model_p",
           "mid", "book_spread", "ask", "ask_shares", "us_ask", "venue", "price", "last_mid", "status", "payout", "pnl"]
 CBB_SD, CBB_EDGE = 11.19, 0.08                    # SD from models/cbb/predict.py
@@ -35,7 +35,7 @@ STADIUMS = {"BAL": (39.278, -76.623), "BUF": (42.774, -78.787), "CAR": (35.226, 
             "WAS": (38.908, -76.864)}
 
 
-def fee(p): return C.US_TAKER_FEE * p * (1 - p)
+def fee(p): return US_TAKER_FEE * p * (1 - p)
 def p_cover(margin, line): return 0.5 * (1 + erf((margin + line) / CBB_SD / 2 ** 0.5))
 
 
@@ -232,12 +232,11 @@ def nfl_picks(now):
 
 # ---- place, settle, summarize ----------------------------------------------
 def us_ask(event_slug, market_slug, outcome):
-    from . import run
-    if event_slug not in run._us_cache:   # US slugs use the US date, so night games can be a day earlier there
+    if event_slug not in us._us_cache:   # US slugs use the US date, so night games can be a day earlier there
         d = dt.date.fromisoformat(event_slug[-10:]) - dt.timedelta(days=1)
-        run._us_cache[event_slug] = run.us_event_for(event_slug) or run.us_event_for(event_slug[:-10] + d.isoformat())
-    p = run.us_match(event_slug, market_slug, outcome)[2]
-    return float(p) if p and (event_slug, market_slug, outcome) in run._us_pick and 0 < float(p) < 1 else None
+        us._us_cache[event_slug] = us.us_event_for(event_slug) or us.us_event_for(event_slug[:-10] + d.isoformat())
+    p = us.us_match(event_slug, market_slug, outcome)[2]
+    return float(p) if p and (event_slug, market_slug, outcome) in us._us_pick and 0 < float(p) < 1 else None
 
 
 def place(pick, now):

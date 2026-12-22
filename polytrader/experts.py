@@ -12,7 +12,8 @@ we saw them are graded for the record only (no bet).
 """
 import csv, datetime as dt, functools, glob, json, os, re, time
 
-from . import api, config as C
+from shared import api
+from . import config as C
 
 STAKE = 10.0
 PATH = os.path.join(C.STATE, "experts.csv")

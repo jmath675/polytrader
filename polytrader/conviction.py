@@ -2,7 +2,8 @@
 Stake x clamp(trader's USDC on this outcome in its first 30s / their median first-30s stake, 0.5, 2).
 Backtest (taken trades of the kept traders, real US prices, Sep 26-Dec 9): flat $10 +4.4% vs sized +6.9%."""
 import os, json, time, statistics
-from . import api, config as C
+from shared import api
+from . import config as C
 
 WINDOW_S, LO, HI, LOOKBACK_D = 30, 0.5, 2.0, 30
 PATH = os.path.join(C.STATE, "conviction.json")   # wallet -> {"median": usd, "n": outcomes, "utc": ...}

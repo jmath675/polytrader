@@ -1,6 +1,8 @@
 """All tunable settings in one place."""
 import os
 
+from shared import US_TAKER_FEE  # noqa: F401  (used as C.US_TAKER_FEE)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "state")
 
@@ -30,7 +32,6 @@ MAKER_ORDER_TTL_MIN = 30            # resting limit order at the trader's price 
 # (0.0695 x price x (1 - price) per contract, every market). The 70% API rebate through Dec 31, 2026
 # is deliberately ignored so results don't depend on a promotion.
 US_MODE = True
-US_TAKER_FEE = 0.0695
 
 
 # Dec 10 (user): research only. Traders from the US discovery scan (not in our pools) who beat the close by 2c+
