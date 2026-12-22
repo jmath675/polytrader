@@ -965,7 +965,7 @@ function renderNfl() {
 }
 function renderNba() {
   table($("nbaLines"), [...lineCols(),
-    { k: "home_out", t: "Players out", f: r => [[r.away, r.away_out], [r.home, r.home_out]].filter(x => x[1]).map(x => `${esc(x[0])}: ${esc(x[1])}`).join("; ") || "None", asc: true, cls: "wide" },
+    { k: "home_out", t: "Players out", f: r => `<span style="display:inline-block;white-space:normal;text-align:left;min-width:min(260px,100%)">${[[r.away, r.away_out], [r.home, r.home_out]].filter(x => x[1]).map(x => `${esc(x[0])}: ${esc(x[1])}`).join("; ") || "None"}</span>`, asc: true, cls: "wide" },
   ], NBA, nbaSort, s => { nbaSort = s; renderNba(); });
 }
 function renderCbb() {
