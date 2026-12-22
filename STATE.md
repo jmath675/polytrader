@@ -23,7 +23,7 @@ _Updated 2026-12-22. One page. Overwrite stale lines, don't append a log._
 - `cbb-us-prices` job (daily): real Polymarket US prices for CBB spreads, totals, halves and team totals (`data/cbb/us_prices/`).
   `backtest/cbb_us.py` tests picks on them: no edge in 1,935 games.
 - History: CBB from 2003 in `data/cbb/hist_*`, NFL from 1999 in `data/nfl/` (lists: top of `models/*/history.py`). Use it for new tests.
-- `book-odds` job (daily): timestamped sportsbook line moves, CBB + NFL, free (`data/odds/`). Weighting books + CBB model: no edge on 1,355 games (`backtest/book_weights.py`). NFL and international Polymarket prices: same (`backtest/multi_source.py`).
+- `book-odds` job (daily): timestamped sportsbook line moves, CBB + NFL, free (`data/odds/`). Weighting books + CBB model: no edge on 1,355 games (`backtest/book_weights.py`). NFL and international Polymarket prices: same (`backtest/multi_source.py`). Kalshi matches Polymarket US within 0.5c, so it adds nothing.
 - `nfl-us-prices` job (daily): real Polymarket US prices for every market of each 2026 NFL game, props and halves included
   (`data/nfl/us_prices/`). `backtest/nfl_thin.py` tests rules on them: 52 tried, 1 passed (first-half team totals, mostly weeks 1-2). A first-half ratings model (`backtest/nfl_halves.py`) and injuries weighted by position were tested Dec 22: neither helps, nothing changed in the live model.
 - NFL weather, home/road and team-stat angles (65 rules, `backtest/nfl_angles.py`): none pass every check. Best leads: `nfl_weather_unders` (59.1% since 2017; on day-ahead forecasts 54.4% on 169, paper tracked as `nfl_weather`) and `nfl_special_teams` (56.8%).
