@@ -45,7 +45,7 @@ def espn_day(d):
             "over_under": o.get("overUnder"),
             "home_ml": (o.get("homeTeamOdds") or {}).get("moneyLine"), "away_ml": (o.get("awayTeamOdds") or {}).get("moneyLine"),
             "home_fav": (o.get("homeTeamOdds") or {}).get("favorite"),
-            "home_name": t["home"]["team"].get("displayName"), "away_name": t["away"]["team"].get("displayName"),
+            "period": c["status"].get("period"), "home_name": t["home"]["team"].get("displayName"), "away_name": t["away"]["team"].get("displayName"),
         })
     return rows
 def espn():
