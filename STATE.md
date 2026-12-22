@@ -18,7 +18,7 @@ _Updated 2026-12-22. One page. Overwrite stale lines, don't append a log._
 - `nfl-model` job (twice a day, plus Sunday morning): expected NFL spread and total per game, `state/nfl_preds.csv` and the Models tab. Reference only.
   Since Dec 22 it also uses ratings from past closing lines: misses by **9.94** on spreads (was 10.00, close 9.72) and **10.48** on totals (was 10.56, close 10.32), 2020-26. Still no betting edge on the close.
 - `cbb-model` job (daily): expected CBB spread and total per game, `state/cbb_preds.csv` and the Models tab. Since Dec 22 v3 also learns from past
-  sportsbook closing lines: misses by 9.03 on spreads (was 9.07, close 8.90) and 13.35 on totals (close 13.00), 2024-27. Small schools are rated since Dec 22. It beats sportsbook openers (~55%),
+  sportsbook closing lines: misses by 9.03 on spreads (was 9.07, close 8.90) and 13.35 on totals (close 13.00), 2024-27. Small schools are rated since Dec 22. Each input was challenged Dec 22 (`backtest/cbb_ablate.py`, `cbb_ablation`): drop players kept, use a fixed 3.0 home edge, no line ratings on totals. The 9.03 uses full-season rosters; honest is ~9.04-9.05, and week 1 is the weak spot. It beats sportsbook openers (~54% without broken openers),
   but **not Polymarket US prices**. Only lead: spreads 24h out (+5.2c on 174, t 1.4), paper tracked as `cbb_early_v3`.
 - `cbb-us-prices` job (daily): real Polymarket US prices for CBB spreads, totals, halves and team totals (`data/cbb/us_prices/`).
   `backtest/cbb_us.py` tests picks on them: no edge in 1,935 games.
