@@ -1,6 +1,6 @@
 # State
 
-_Updated 2026-12-21. One page. Overwrite stale lines, don't append a log._
+_Updated 2026-12-22. One page. Overwrite stale lines, don't append a log._
 
 ## Live now
 - **Real money is on**, Polymarket US, $2,000 bankroll, **$15 flat** a bet (raised from $10 on Dec 21).
@@ -22,7 +22,7 @@ _Updated 2026-12-21. One page. Overwrite stale lines, don't append a log._
   misses by 9.07 on spreads (old 9.25, close 8.90) and 13.38 on totals (close 13.00), 2024-27. No proven edge on the close.
 - History: CBB from 2003 in `data/cbb/hist_*`, NFL from 1999 in `data/nfl/` (lists: top of `models/*/history.py`). Use it for new tests.
 - `nfl-us-prices` job (daily): real Polymarket US prices for every market of each 2026 NFL game, props and halves included
-  (`data/nfl/us_prices/`). `backtest/nfl_thin.py` tests rules on them: 52 tried, 1 passed (first-half team totals, mostly weeks 1-2).
+  (`data/nfl/us_prices/`). `backtest/nfl_thin.py` tests rules on them: 52 tried, 1 passed (first-half team totals, mostly weeks 1-2). A first-half ratings model (`backtest/nfl_halves.py`) and injuries weighted by position were tested Dec 22: neither helps, nothing changed in the live model.
 - NFL weather, home/road and team-stat angles (65 rules, `backtest/nfl_angles.py`): none pass every check. Best leads: `nfl_weather_unders` (59.1% since 2017; on day-ahead forecasts 54.4% on 169, paper tracked as `nfl_weather`) and `nfl_special_teams` (56.8%).
 - NFL matchup, coach and QB spots (80 rules): none pass. Records by spot: `backtest/nfl_spots_people.csv`. Only lead: `nfl_fade_rush_mismatch`.
 

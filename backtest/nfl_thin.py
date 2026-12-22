@@ -89,7 +89,7 @@ def derivs(d, g):
                 if r.type.startswith("team") and "total" in r.type:
                     m = re.search(r"-tt(?:1h)?-([a-z]+)-", r.slug)
                     if not m: continue
-                    away = r.game_id.split("_")[2].lower(); imp = (T + (am if m[1][:2] == away[:2] and m[1] != r.game_id.split("_")[3].lower() else -am)) / 2
+                    away = r.game_id.split("_")[2].lower(); imp = (T + (am if m[1][:2] == away[:2] and m[1] != {"la": "lar"}.get(home := r.game_id.split("_")[3].lower(), home) else -am)) / 2
                     f = (team if "full" in r.type else teamh)(imp, r.line)
                 elif r.type == "game_first_half_total": f = tot1(T, r.line)
                 else: f = mar1(am, -r.line)
