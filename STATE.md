@@ -18,20 +18,20 @@ _Updated 2026-12-22. One page. Overwrite stale lines, don't append a log._
   Backtests: CBB **55.2%** on 310 (24h out, mid prices); NFL wind + returners + lookahead **55.1%** on 430 (2021-26), but 19 of 39 this season. Early CBB books are often 20c+ wide, so watch `cbb_early_bettable`.
 - `nfl-model` job (twice a day, plus Sunday morning): expected NFL spread and total per game, `state/nfl_preds.csv` and the Models tab. Reference only.
   Misses by 10.00 on spreads (close 9.72) and 10.57 on totals (close 10.32), 2020-26; no betting edge at any gap size.
-- `cbb-model` job (daily): expected CBB spread and total per game, `state/cbb_preds.csv` and the Models tab. v3 since Dec 21 (roster turnover + 3-point luck):
-  misses by 9.07 on spreads (old 9.25, close 8.90) and 13.38 on totals (close 13.00), 2024-27. No proven edge on the close.
+- `cbb-model` job (daily): expected CBB spread and total per game, `state/cbb_preds.csv` and the Models tab. v3 misses by 9.07 on spreads
+  (close 8.90) and about 13.3 on totals (close 13.00), 2024-27. Small schools are rated since Dec 22. It beats sportsbook openers (~55%),
+  but **not Polymarket US prices**.
+- `cbb-us-prices` job (daily): real Polymarket US prices for CBB spreads, totals, halves and team totals (`data/cbb/us_prices/`).
+  `backtest/cbb_us.py` tests picks on them: no edge in 1,935 games.
 - History: CBB from 2003 in `data/cbb/hist_*`, NFL from 1999 in `data/nfl/` (lists: top of `models/*/history.py`). Use it for new tests.
 - `nfl-us-prices` job (daily): real Polymarket US prices for every market of each 2026 NFL game, props and halves included
   (`data/nfl/us_prices/`). `backtest/nfl_thin.py` tests rules on them: 52 tried, 1 passed (first-half team totals, mostly weeks 1-2). A first-half ratings model (`backtest/nfl_halves.py`) and injuries weighted by position were tested Dec 22: neither helps, nothing changed in the live model.
 - NFL weather, home/road and team-stat angles (65 rules, `backtest/nfl_angles.py`): none pass every check. Best leads: `nfl_weather_unders` (59.1% since 2017; on day-ahead forecasts 54.4% on 169, paper tracked as `nfl_weather`) and `nfl_special_teams` (56.8%).
 - NFL matchup, coach and QB spots (80 rules): none pass. Records by spot: `backtest/nfl_spots_people.csv`. Only lead: `nfl_fade_rush_mismatch`.
 
-## Open
-- PR 38: college basketball model trust, paper only, no signal found.
-
 ## Next
 - Early February: review `state/model_summary.csv`, keep only rules still at about 52% or better, then decide on real money.
-- Same time: rerun `python backtest/nfl_thin.py` and `python backtest/nfl_streaks.py`; games from week 16 on are unseen. Keep first-half team totals and catch-rate-hot receptions unders (+12.3c on 100) only if they still pay.
+- Same time: rerun `python backtest/cbb_us.py`, `python backtest/nfl_thin.py` and `python backtest/nfl_streaks.py`; games from week 16 on are unseen. Keep first-half team totals and catch-rate-hot receptions unders (+12.3c on 100) only if they still pay.
 
 ## Known issues
 - Night NFL games: Polymarket US dates the event a day earlier, so `run.us_match` misses them (`model_bets.us_ask` handles it).
