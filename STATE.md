@@ -26,7 +26,6 @@ _Updated 2026-12-22. Where things stand now, not a log. Test numbers live in `id
 - NBA injury news: price moves inside a minute, so skip it without a feed that trades in seconds (`nba_news_fast`).
 - **Thin markets:** displayed Polymarket US prices can be 0.01-share orders. Treat any thin-market result from `us_prices` as unproven until `data/nfl/real_books.csv` (long_15 / short_15) confirms it.
 - **Unproven leads:** `nfl_weather_unders`, `nfl_special_teams`, `nfl_fade_rush_mismatch`, `nfl_us_1h_team_totals`, `nfl_us_hot_catch_rate_under`, `nfl_us_early_spreads_v2`, `nfl_us_half_full` (recheck on real books only), `sector_nba_ml_dog`.
-- **Repo layout (Dec 22):** bet following = `polytrader/` + `backtest/`, sports modeling = `models/`, code both use = `shared/`.
 
 ## Next
 - **Early February:** review `state/model_summary.csv`, keep only rules still at about 52% or better, then decide on real money.
