@@ -369,6 +369,11 @@ footer { margin-top: 32px; font-size: 12px; color: var(--text-muted); max-width:
       <div class="tablewrap"><table id="cbbLines" class="stack"></table></div>
     </div>
     <div class="card">
+      <h2>NBA expected lines</h2>
+      <p class="sub">Each available player's rating times expected minutes, plus team results and rest. A reference, not picks: since 2024-25 the closing line has been closer to the final score, by about 0.1 points on spreads and 0.4 on totals.</p>
+      <div class="tablewrap"><table id="nbaLines" class="stack"></table></div>
+    </div>
+    <div class="card">
       <h2>NFL expected lines</h2>
       <p class="sub">Spread and total from team ratings, quarterback, injuries, home field, dome and wind. A reference, not picks: since 2020 the closing line has been closer to the final score, by about 0.3 points on spreads and totals.</p>
       <div class="tablewrap"><table id="nflLines" class="stack"></table></div>
@@ -937,7 +942,8 @@ const MD_SEG = [["Main picks", b => !/ladder|longshot/.test(b.rule)], ["CBB", b 
 let mdSeg = 0, mdAll = false, mdSort = ["start", -1];
 const NFL = D.nfl || [];
 const CBB = D.cbb || [];
-let nflSort = ["start_utc", 1], cbbSort = ["start_utc", 1], cbbAll = false;
+const NBA = D.nba || [];
+let nflSort = ["start_utc", 1], nbaSort = ["start_utc", 1], cbbSort = ["start_utc", 1], cbbAll = false;
 const nflSpread = (r, v) => v === "" ? "–" : +v === 0 ? "Even" : `${esc(+v > 0 ? r.home : r.away)} −${Math.abs(+v)}`;   // v = expected home margin
 const lineCols = () => {
   const gap = (a, b) => b === "" ? null : Math.abs(a - b);
@@ -956,6 +962,11 @@ function renderNfl() {
   table($("nflLines"), [...lineCols(),
     { k: "home_qb", t: "Quarterbacks", f: r => `${esc(r.away_qb)} / ${esc(r.home_qb)}`, asc: true, cls: "wide" },
   ], NFL, nflSort, s => { nflSort = s; renderNfl(); });
+}
+function renderNba() {
+  table($("nbaLines"), [...lineCols(),
+    { k: "home_out", t: "Players out", f: r => `<span style="display:inline-block;white-space:normal;text-align:left;min-width:min(260px,100%)">${[[r.away, r.away_out], [r.home, r.home_out]].filter(x => x[1]).map(x => `${esc(x[0])}: ${esc(x[1])}`).join("; ") || "None"}</span>`, asc: true, cls: "wide" },
+  ], NBA, nbaSort, s => { nbaSort = s; renderNba(); });
 }
 function renderCbb() {
   table($("cbbLines"), lineCols(), CBB, cbbSort, s => { cbbSort = s; renderCbb(); });
@@ -1163,7 +1174,7 @@ document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { setTa
 window.addEventListener("hashchange", () => setTab(location.hash.slice(1)));
 setTab(location.hash.slice(1), true);
 renderSectors();
-renderModels(); renderNfl(); renderCbb();
+renderModels(); renderNfl(); renderCbb(); renderNba();
 render();
 })();
 </script>
