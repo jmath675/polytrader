@@ -5,11 +5,14 @@ Walk-forward: refit every `step` days using only games before that date; predict
 Output: data/cbb/preds_<season>.csv with predicted margin and total for every game."""
 import gzip, sys, numpy as np, pandas as pd
 D = "data/cbb"
-def load(season):
+def finals(season):
     g = pd.read_csv(f"{D}/espn_games_{season}.csv.gz", parse_dates=["date"])
     g = g[g.status == "STATUS_FINAL"].dropna(subset=["home_score", "away_score"]).copy()
     g["neutral"] = g.neutral.astype(str).eq("True")
     g["day"] = (g.date - pd.Timedelta(hours=10)).dt.floor("D")  # US local game day
+    return g
+def load(season):
+    g = finals(season)
     # keep D1 vs D1: non-D1 opponents show up only once or twice a season
     cnt = pd.concat([g.home_id, g.away_id]).value_counts()
     d1 = set(cnt[cnt >= min(10, max(3, cnt.max() // 3))].index)  # in-progress season: lower bar

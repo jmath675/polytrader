@@ -10,7 +10,7 @@ from math import erf
 sys.path.insert(0, "models/cbb")
 import ratings as R, pull, v3
 P = dict(lam=4.0, half_life=150.0); CARRY, SLOPE, SD, SEASON = 0.9, 0.936, 11.19, 2027
-T_SLOPE, T_INT, SD_TOTAL = 0.819, 25.58, 16.59
+T_SLOPE, T_INT, SD_TOTAL, SD_SMALL = 0.819, 25.58, 16.59, 16.3
 phi = lambda z: 0.5 * (1 + erf(z / 2 ** 0.5))
 
 def p_cover(pred_margin, home_line):
@@ -46,13 +46,13 @@ if __name__ == "__main__":
     for c in ("home_id", "away_id"): up[c] = up[c].astype(int)
     margin, total = R.predict(up, current_model())
     up["pred_margin_v2"] = calibrate(up, margin, total).pred_margin
-    failed = None
+    failed, up["small_school"] = None, False
     try:
-        m3, t3 = v3.upcoming(up, SEASON)
+        m3, t3, up["small_school"] = v3.upcoming(up, SEASON)
         up["pred_margin"], up["pred_total"] = np.round(m3, 2), np.round(t3, 1)
     except Exception as x:   # v3 also needs a download; without it the v2 track must still go on
         failed = x; up["pred_margin"] = up["pred_total"] = np.nan
-    up["p_home_win"] = [round(phi(m / SD), 3) for m in up.pred_margin]
+    up["p_home_win"] = [round(phi(m / (SD_SMALL if small else SD)), 3) for m, small in zip(up.pred_margin, up.small_school)]
     def home_spread(r):  # ESPN 'details' looks like "DUKE -5.5" (favorite and its line) or "EVEN"
         d = str(r.details or "")
         if d.upper() == "EVEN": return 0.0
@@ -65,7 +65,7 @@ if __name__ == "__main__":
     up["espn_home_spread"] = sp
     up["p_home_cover_espn"] = [round(p_cover(m, s), 3) if pd.notna(s) and pd.notna(m) else None for m, s in zip(up.pred_margin, sp)]
     cols = ["date", "event_id", "home", "away", "home_name", "away_name", "neutral", "pred_margin", "pred_total", "pred_margin_v2",
-            "p_home_win", "espn_home_spread", "p_home_cover_espn", "over_under"]
+            "p_home_win", "espn_home_spread", "p_home_cover_espn", "over_under", "small_school"]
     up[cols].sort_values("date").to_csv("state/cbb_preds.csv", index=False)
     print(len(up), "games ->", "state/cbb_preds.csv")
     if failed: raise failed

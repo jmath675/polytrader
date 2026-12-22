@@ -1,0 +1,28 @@
+name: cbb-us-prices
+# Saves Polymarket US prices for halves, team totals, spreads and totals of each finished college game (models/cbb/us_prices.py).
+on:
+  schedule:
+    - cron: "40 14 * * *"
+  push:
+    paths: ["models/cbb/us_prices.py"]
+  workflow_dispatch:
+concurrency: {group: "cbb-us-prices-${{ github.ref }}", cancel-in-progress: false}
+permissions: {contents: write}
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt pandas numpy
+      - run: python models/cbb/us_prices.py
+      - name: Commit
+        run: |
+          git config user.name "polytrader-bot"
+          git config user.email "polytrader-bot@users.noreply.github.com"
+          du -sh data/cbb/us_prices
+          git add data/cbb/us_prices
+          git diff --cached --quiet || git commit -qm "cbb us prices $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 10; done

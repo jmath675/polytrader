@@ -9,6 +9,20 @@ g = pd.DataFrame({"event_id": [1, 9], "home_id": [1, 1], "away_id": [2, 2], "hom
 out = v3.deluck(g, pd.DataFrame({"game_id": [1, 1], "team_id": [1, 2], "fg3m": [15, 5], "fg3a": [30, 30]}))
 assert out.home_score.round(6).tolist() == [74, 80] and out.away_score.round(6).tolist() == [76, 70], out
 
+# overtime: 88-80 after one overtime (45 minutes) counts as 40 minutes; a regulation game and a missing period don't change
+box = pd.DataFrame({"game_id": [0], "team_id": [0], "fg3m": [1], "fg3a": [3]})
+o = v3.deluck(pd.DataFrame({"event_id": [1, 2, 3], "home_id": 1, "away_id": 2, "home_score": 90., "away_score": 81., "period": [3, 2, None]}), box)
+assert o.home_score.round(6).tolist() == [80, 90, 90] and o.away_score.round(6).tolist() == [72, 81, 81], o
+
+# small schools: S lost its past D1 games by 50, W by 20; an unseen school sits between them, home or away
+day, cols = pd.Timestamp("2026-12-20", tz="UTC"), ["home_id", "away_id", "home_score", "away_score", "neutral", "day"]
+past = pd.DataFrame([(1, 8, 100., 50., False, day)] * 10 + [(2, 9, 85., 65., False, day)] * 10, columns=cols)
+v3.small_games = lambda s: ((past if s < 2027 else past.iloc[:0]).assign(season=s), {1, 2})
+up = pd.DataFrame([(1, 8), (1, 9), (1, 7), (7, 1)], columns=["home_id", "away_id"]).assign(neutral=True, season=2027)
+none = past.iloc[:0]
+m, t = v3.predict_small(up, none, {1: (0., 0.), 2: (0., 0.)}, day, first=2026)
+assert m[0] > m[2] > m[1] > 0 and abs(m[3] + m[2]) < 1e-9 and (t > 0).all(), (m, t)
+
 # roster: equal teams; A keeps everyone, B loses its star to C, D's roster isn't known yet
 S = ["fgm", "fga", "fg3m", "fg3a", "ftm", "fta", "oreb", "dreb", "ast", "stl", "blk", "tov", "pf"]
 row = lambda t, a, pts: {"team_id": t, "athlete_id": a, "games": 30, "minutes": 900, "points": pts, **{s: 0 for s in S}}
