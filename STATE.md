@@ -22,10 +22,11 @@ _Updated 2026-12-22. Where things stand now, not a log. Test numbers live in `id
 | NBA, 2024-26 | 10.82 (10.70) | 14.66 (14.29) | `models/nba/predict.py`, `state/nba_preds.csv` |
 
 - **Already covered, don't retest:** every input in the NFL and CBB models (`nfl_challenge`, `cbb_ablation`), all variables at once (`nfl_all_in`, `cbb_all_in`),
-  line-based inputs, other weather inputs, coach/QB/division/streak spots, other books' prices, Kalshi, first-half ratings, injuries by position.
+  line-based inputs, other weather inputs, coach/QB/division/streak spots, other books' prices, Kalshi, first-half ratings, injuries by position,
+  model confidence and strongest-pick rules (`model_confidence`, until new seasons or new data), 8 NBA indicators and 4 prop angles (`nba_*` rows, `backtest/nba_indicators.py`).
 - NBA injury news: price moves inside a minute, so skip it without a feed that trades in seconds (`nba_news_fast`).
 - **Thin markets:** displayed Polymarket US prices can be 0.01-share orders. Treat any thin-market result from `us_prices` as unproven until `data/nfl/real_books.csv` (long_15 / short_15) confirms it.
-- **Unproven leads:** `nfl_weather_unders`, `nfl_special_teams`, `nfl_fade_rush_mismatch`, `nfl_us_1h_team_totals`, `nfl_us_hot_catch_rate_under`, `nfl_us_early_spreads_v2`, `sector_nba_ml_dog`.
+- **Unproven leads:** `nfl_weather_unders`, `nfl_special_teams`, `nfl_fade_rush_mismatch`, `nfl_us_1h_team_totals`, `nfl_us_hot_catch_rate_under`, `nfl_us_early_spreads_v2`, `nfl_us_half_full` (recheck on real books only), `sector_nba_ml_dog`.
 
 ## Next
 - **Early February:** review `state/model_summary.csv`, keep only rules still at about 52% or better, then decide on real money.
