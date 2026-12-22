@@ -8,12 +8,13 @@ description: Subagent brief template and the for/against debate for real-money d
 `CLAUDE.md` says when to use one. Haiku for lookups and logs, Sonnet for code and arguments. You review and decide.
 
 ## Brief template
-Fill in every line and paste nothing else. The subagent has none of your context.
+Fill in every line and paste nothing else. The subagent gets `CLAUDE.md` but none of this thread, so paste the
+`STATE.md` lines and `ideas.csv` rows it needs instead of sending it to read them.
 
 ```
 Goal: <one sentence>
 Files: <exact paths, and line ranges if known>
-Already known: <facts it would otherwise re-derive, 3 lines at most>
+Already known: <facts and rejected ideas it would otherwise re-derive, 5 lines at most>
 Don't: read other files, download data, write docs, print more than 10 lines.
 Done when: <check that proves it>
 Reply: the answer first, then evidence as file:line or bets + ROI. 150 words at most. No process, no pasted output.

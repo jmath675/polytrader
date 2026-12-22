@@ -1,7 +1,7 @@
 # polytrader
 
-A **paper-trading sandbox** (plus a dry-run-by-default real-money path, see [GO_LIVE.md](GO_LIVE.md)) that copies the trades of consistently profitable Polymarket
-traders. It uses public data only and places no real order unless you switch it on.
+Copies the trades of consistently profitable Polymarket traders on Polymarket US, on paper and with real money
+([GO_LIVE.md](GO_LIVE.md)). **Current strategy and live settings: [STATE.md](STATE.md).** The trader rule and books below include older research books.
 
 ## How it works
 
@@ -28,7 +28,7 @@ supplying more than half their profit. Unredeemed losing bets on ended markets c
 - `consistent_limit`: the same traders, but places a **limit buy at the trader's own price** (maker: no fee, no slippage). It fills only if someone trades at or below that price within 30 minutes; otherwise it's logged as a SKIP.
 - `nonsports_limit`: up to 50 passing traders, but only **non-sports markets ending more than 7 days out**. Uses limit orders.
 - `homerunhazard`: $10 per bet, HomeRunHazard only, at market (for comparison).
-- `millionaires` (the main strategy): $10 per bet, 6 traders with $1M+ all-time profit, whose pre-game, one-sided entries beat copying costs out of sample (Dec 1 study). Skips in-game bets and markets where the trader already holds the other side.
+- `millionaires`: $10 per bet, 6 traders with $1M+ all-time profit, whose pre-game, one-sided entries beat copying costs out of sample (Dec 1 study). Skips in-game bets and markets where the trader already holds the other side.
 - `monthly_picks`: $10 per bet, 7 traders from the Dec 1 monthly-board scan (mostly politics/elections and college football), same filters as millionaires. A tryout pool before promoting anyone into millionaires.
 - `tryout`: $10 per bet, filled automatically by the weekly scout (`polytrader/scout.py`, `state/scout.json`): traders whose past 60-day copyable return on real prices is above 30%. After 30+ settled bets at +3% or better here, a trader is promoted into `millionaires`; at -10% or worse after 20 bets, dropped.
 - `millionaires_limit`, `tryout_limit`: same traders, but post a limit order at the trader's price (no taker fee; 30-min expiry). Fills are judged on the international trade tape, so they are optimistic.
@@ -62,6 +62,40 @@ price gate and the US API taker fee (`backtest/us_copies.csv.gz`, 13 months).
 `python -m backtest` re-runs the older ideas in `backtest/ideas.py` and writes `backtest/results.csv` and the chart
 `RESULTS.svg`. `python3 tools/test_backtest.py` checks the engine (fee, gate, no look-ahead). To rebuild the data from
 Nov 2025, run the **backtest-history** workflow. It takes hours, resumes by itself, and commits the data and results.
+
+## Diagram
+```mermaid
+flowchart LR
+  subgraph Actions["GitHub Actions (.github/workflows)"]
+    run[run.yml<br/>hourly loop]
+    pick[pick.yml<br/>Mon]
+    pod[podcast / favorites.yml]
+    hist[backtest-history.yml]
+    nightly[ideas.yml<br/>nightly]
+  end
+  subgraph Bot["polytrader/ (live bot)"]
+    runpy[run.py] --> live[live.py<br/>see trades ~1s]
+    runpy --> scout[scout.py<br/>find traders]
+    runpy --> fills[fills.py<br/>paper fills]
+    runpy --> lo[live_orders.py<br/>real money, see GO_LIVE.md]
+    runpy --> dash[dashboard.py]
+    fills --> conv[conviction / conflict / pauses]
+    api[api.py + us_prices.py]
+  end
+  subgraph Test["backtest/ (research)"]
+    q[queue/<br/>new ideas] --> night[nightly.py] --> led[(ideas.csv)]
+    night --> eng[engine.py]
+    ideas[ideas.py<br/>older ideas] --> eng --> res[results.csv + RESULTS.svg]
+    ph[pull_history.py] --> data[(us_copies.csv.gz)] --> eng
+  end
+  run --> runpy
+  pick --> pk[pick.py]
+  pod --> tools[tools/podcast.py] --> exp[experts.py]
+  hist --> ph
+  nightly --> night
+  mb[model-bets.yml<br/>hourly] --> mbp[model_bets.py<br/>CBB + NFL paper picks] --> state
+  runpy --> state[(state/)]
+```
 
 ## Files
 - `state/portfolio.json`: cash, open positions and realized P&L per book.
