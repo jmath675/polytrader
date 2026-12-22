@@ -3,11 +3,10 @@ _Updated 2026-12-22. Where things stand now, not a log. Test numbers live in `id
 
 ## Live now
 - **Real money is on**, Polymarket US, $2,000 bankroll, **$15 flat** a bet. Limits and kill switch: `GO_LIVE.md`.
-- **Who we copy:** top 5 traders by shrunk 60-day return, 50+ copies, > 10%. Re-picked weekly by the scouts.
+- **Who we copy:** top 5 traders by shrunk 60-day return, 50+ copies, > 10%. Re-picked weekly by the scouts (US scout skips wallets with 3,000+ entries in 60 days).
 - **Which bets:** trades they took themselves, pre-game, 15-85c, not in the last 15 min, US ask at or below their price.
 - **Off:** NBA moneyline favourites (`state/sectors.json`).
 - **Backtest of the live rule:** +5.5% a bet [+1.0, +10.4], 13 months, but +11.1% in the first half and only +0.7% in the second. No API rebate assumed.
-
 ## On paper
 - `slices_usgate` (top 10 trader x sport slices), `conviction_live` (stake sized by the trader's bet; 13-month replay: no real gain, `own_size_walkforward`), `experts` (podcast picks; Dec 13 episode missing).
 - Early cash-outs: logged to `state/cashout.csv`, nothing is sold.
@@ -36,5 +35,6 @@ _Updated 2026-12-22. Where things stand now, not a log. Test numbers live in `id
 
 ## Known issues
 - Night NFL games: Polymarket US dates the event a day earlier, so `run.us_match` misses them (`model_bets.us_ask` handles it).
+- Real bets do not mirror a trader's sells once that trader leaves the top 5 (they hold to settlement).
 - The 13-month backtest data has no closing line, so CLV rules can't be replayed.
 - Saved international CBB spread lines leak results (`cbb_volume_leak`), so don't trust `cbb_early_lines` 55.2%.
