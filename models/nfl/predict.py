@@ -1,7 +1,7 @@
 """Expected spread and total for every upcoming NFL game -> state/nfl_preds.csv, team ratings -> state/nfl_ratings.csv.
 Points = average + home field + offense - opponent defense + QB value + indoor + wind. Ridge fit on the last 3 seasons, recent games
 count more, last season's less still. A second fit on past closing lines gives the market's own ratings; the two are blended, and the spread
-moves for each side's missing non-QB starters and, in the last week, for teams whose playoff seed is locked (stakes.py). Settings and weights were picked on 2014-19 and scored on 2020+ (see `backtest`).
+moves for each side's missing non-QB starters and, in the last week, for teams whose playoff seed is locked (stakes.py). Rain or snow in the forecast lowers the total. Settings and weights were picked on 2014-19 and scored on 2020+ (see `backtest`).
 QB = the starter named in the schedule file, or the top name on the depth chart if that one is missing or listed Out/Doubtful. Spreads here are home margins (+ = home favored).
 Usage: python models/nfl/predict.py            (predict; runs in the nfl-model workflow)
        python models/nfl/predict.py backtest   (walk-forward 2014+, a few seconds)"""
@@ -21,6 +21,8 @@ MARKET = dict(lam=0.3, hl=60.0)   # fit settings for the market ratings: lines a
 M_W, OUT_PTS = (0.55, 0.37), -0.60   # spread = results ratings, market ratings, points per missing full-time non-QB starter
 LOCKED = -5.0   # points for a locked seed in the last week; fit on 2014-19 with the actual starting QB known, so it is not counted twice with a QB change
 T_W, T_INT = (0.32, 0.53), 6.59   # total; all weights fit to the closing line on 2014-19
+RAIN = -3.0   # points off the total when the forecast has 1+ mm of rain/snow in the kickoff hour and the next three; from 2003-19 scores
+FORECASTS = "data/nfl/forecast.csv.gz"   # outdoor games 2021 on: Open-Meteo's archived hours-ahead forecasts over the same 4 hours (mph, mm, cm, F)
 PREDS, RATINGS = "state/nfl_preds.csv", "state/nfl_ratings.csv"
 
 
@@ -131,6 +133,7 @@ def backtest():
     g["home_out"], g["away_out"] = load_missing(g, range(2013, int(g.season.max()) + 1))
     g["home_lock"], g["away_lock"] = locked(g)
     new = walk(g, 2020)
+    new["points"] += RAIN * (new.game_id.map(pd.read_csv(FORECASTS).set_index("game_id").precip) >= 1)
     for name, y, pred, line in (("spread", new.result, new.margin, new.spread_line), ("total", new.total, new.points, new.total_line)):
         gap, res = pred - line, (y - line) * np.sign(pred - line)
         hit = {k: f"{(res[(abs(gap) >= k) & (res != 0)] > 0).mean():.1%} of {((abs(gap) >= k) & (res != 0)).sum()}" for k in (1, 2, 3, 4)}
@@ -168,15 +171,19 @@ def upcoming(g, now, days=8):
     return g.assign(start=start)[(start > now) & (start < now + pd.Timedelta(days=days)) & g.result.isna()]
 
 
-def add_wind(up):
+def add_weather(up, now):
     sys.path.insert(0, ".")
-    from polytrader.model_bets import STADIUMS, wind_mph
-    up["forecast"] = np.nan
+    from polytrader.model_bets import STADIUMS, forecast
+    up["forecast"] = up["rain"] = np.nan
     for i, r in up[(up.indoor == 0) & (up.location == "Home") & up.home_team.isin(STADIUMS)].iterrows():
         try:
-            up.loc[i, "forecast"] = wind_mph(r.home_team, r.start)
+            f = forecast(r.home_team, r.start)
+            k = f["time"].index(r.start.strftime("%Y-%m-%dT%H:00"))
+            up.loc[i, "forecast"] = f["wind_speed_10m"][k]
+            if r.start - now <= pd.Timedelta(days=1):   # only tested on forecasts from hours ahead
+                up.loc[i, "rain"] = sum(f["precipitation"][k:k + 4])
         except Exception as x:
-            print("wind skipped:", type(x).__name__); break   # api.get already retried for 30s; don't repeat that per game
+            print("weather skipped:", type(x).__name__); break   # api.get already retried for 30s; don't repeat that per game
     up["mph"] = np.where(up.indoor == 1, 0.0, up.forecast.fillna(CALM))
     return up
 
@@ -210,13 +217,14 @@ def main():
         pick = [starter((i, n), chart.get(t, []), w, out) for i, n, t, w in zip(up[f"{s}_qb_id"], up[f"{s}_qb_name"], up[f"{s}_team"], up.week)]
         up[f"{s}_qb"], up[f"{s}_qb_name"] = [p[0] for p in pick], [p[1] for p in pick]
     up["home_qbv"], up["away_qbv"] = qb_values(up, qb, g)
-    up = add_wind(up)
+    up = add_weather(up, now)
     day = now.tz_localize(None).normalize() + pd.Timedelta(days=1)
     model = teams, b = fit(done, day, season)
     m, t = blend(points(up, model), points(up, fit(market(done), day, season, **MARKET)), up.home_out - up.away_out, up.home_lock - up.away_lock)
+    t = t + RAIN * (up.rain >= 1).values
     save_preds(pd.DataFrame({"game_id": up.game_id, "start_utc": up.start.dt.strftime("%Y-%m-%dT%H:%MZ"), "week": up.week, "away": up.away_team, "home": up.home_team,
         "pred_margin": m.round(1), "pred_total": t.round(1), "book_margin": up.spread_line, "book_total": up.total_line,
-        "away_qb": up.away_qb_name, "home_qb": up.home_qb_name, "wind": up.forecast,
+        "away_qb": up.away_qb_name, "home_qb": up.home_qb_name, "wind": up.forecast, "rain": up.rain,
         "away_out": up.away_out.round(2), "home_out": up.home_out.round(2)}), g)
     n = len(teams); r = pd.DataFrame({"team": teams, "offense": b[:n].round(1), "defense": b[n:2 * n].round(1)})
     r["overall"] = (r.offense + r.defense).round(1)

@@ -3,6 +3,7 @@
 - overtime: totals are scaled back to 40 minutes, for seasons whose games file has the number of periods
 - roster: preseason rating = last season's rating, plus player value kept, lost and transferred in, plus the conference average
 - market: a second set of ratings fit on past sportsbook closing lines (2024 on), blended in; weights fit on 2024-25, better on 2026-27
+- recent (totals only): how each team's last games landed against the closing total, and how far that line was from ours (line_indicators.py)
 Weights were fit on 2009-2023 and scored on 2024-27. Player value = Game Score per minute above a bench player x minutes per game.
 Usage: python models/cbb/v3.py  -> backtest (2024-27, about 1 minute)"""
 import numpy as np, pandas as pd
@@ -12,6 +13,7 @@ OFF = dict(own=.745, kept=.077, lost=-.136, tin=.123, conf=.201)
 DEF = dict(own=.733, kept=.080, lost=-.002, tin=.045, conf=.206)
 MARKET = dict(lam=0.3, half_life=30.0)        # lines are less noisy than scores, so newer ones count more
 M_W, T_W = (0.684, 0.413), (0.628, 0.331, 5.86)   # results ratings, market ratings (, constant), fit on 2024-25
+RECENT = (.617, .293, .243, .473, .052, .120, 13.81)   # totals(): both ratings, close minus ours over 1, 3 and 8 games, result minus close over 10, constant
 
 
 def deluck(g, box):
@@ -39,6 +41,22 @@ def market(g, season):
 def blend(own, mkt):
     """(margin, total) from the raw (margin, total) of both fits."""
     return M_W[0] * own[0] + M_W[1] * mkt[0], T_W[0] * own[1] + T_W[1] * mkt[1] + T_W[2]
+
+
+def form(d, v, n, sign=1):
+    """Average of each team's last n values of v on earlier days, shrunk to 0 (n/2 games of weight), home + away. No value = skipped.
+    sign -1 for margins: v is from the home team's view, and the result is home minus away."""
+    x = pd.concat([pd.DataFrame({"day": d.day.values, "t": d[s + "_id"].values, "v": k * v.to_numpy(float)}) for s, k in (("home", 1), ("away", sign))], ignore_index=True)
+    last = x.sort_values("day", kind="stable").groupby("t").v.transform(
+        lambda s: s.shift().rolling(n, min_periods=1).sum() / (s.shift().rolling(n, min_periods=1).count() + n / 2)).fillna(0).sort_index().to_numpy()
+    return pd.Series(last[:len(d)] + sign * last[len(d):], d.index)
+
+
+def totals(d):
+    """Final total for each game of one season. d: day, home_id, away_id, own and mkt (raw totals of the two fits), real and close (blank if not played)."""
+    base = T_W[0] * d.own + T_W[1] * d.mkt + T_W[2]
+    x = [d.own, d.mkt, *(form(d, d.close - base, n) for n in (1, 3, 8)), form(d, d.real - d.close, 10)]
+    return sum(w * v for w, v in zip(RECENT, x)) + RECENT[-1]
 
 
 def player_values(p):
@@ -93,7 +111,11 @@ def walk(first, last, tab, step=7):
             out[s] = R.run(s, prior, carry=1.0, g=g, step=step, **P)[0]
             if s >= 2024:   # first full season of saved lines
                 k = R.run(s, prior, carry=1.0, g=g, train=market(g, s), step=step, **MARKET)[0]
-                out[s]["pred_margin"], out[s]["pred_total"] = blend((out[s].pred_margin, out[s].pred_total), (k.pred_margin, k.pred_total))
+                o, real = out[s], R.load(s).set_index("event_id")
+                l = pd.read_csv(f"data/cbb/lines_{s}.csv.gz").drop_duplicates("event_id").set_index("event_id")
+                o["own"], o["mkt"], o["close"] = o.pred_total, k.pred_total, o.event_id.map(l.close_total)
+                o["real"] = o.event_id.map(real.home_score + real.away_score)
+                o["pred_margin"], o["pred_total"] = blend((o.pred_margin, 0), (k.pred_margin, 0))[0], totals(o)
         if s < last:   # the chain of season-end ratings the weights were fit on starts each season from CARRY x last season
             end = R.run(s, end, carry=CARRY, g=g, step=400, **P)[1]
     return out, g, prior
@@ -129,7 +151,10 @@ def upcoming(up, season):
     d[["day", "event_id", "home", "away", "neutral", "home_score", "away_score", "pred_margin", "pred_total"]].round({"pred_margin": 2, "pred_total": 1, "home_score": 0, "away_score": 0}).to_csv(
         f"data/cbb/preds_v3_{season}.csv.gz", index=False)
     asof, teams = pd.Timestamp.now(tz="UTC").floor("D"), set(g.home_id) | set(g.away_id)
-    margin, total = blend(R.predict(up, R.fit(g, asof, prior, **P)), R.predict(up, R.fit(market(g, season), asof, prior, **MARKET)))
+    own, mkt = R.predict(up, R.fit(g, asof, prior, **P)), R.predict(up, R.fit(market(g, season), asof, prior, **MARKET))
+    margin = blend(own, mkt)[0]
+    new = up[["home_id", "away_id"]].assign(day=(pd.to_datetime(up.date, utc=True) - pd.Timedelta(hours=10)).dt.floor("D"), own=own[1], mkt=mkt[1], real=np.nan, close=np.nan)
+    total = totals(pd.concat([d[new.columns], new], ignore_index=True)).to_numpy()[len(d):]
     n = up.home_id.isin(teams).values.astype(int) + up.away_id.isin(teams).values
     m2, t2 = predict_small(up.assign(season=season), g, prior, asof) if (n == 1).any() else (np.nan, np.nan)
     pick = lambda a, b: np.where(n == 2, a, np.where(n == 1, b, np.nan))
