@@ -75,3 +75,22 @@ import us_prices as U
 p = U.at_hours([{"timestamp": 0, "longPrice": 0.4, "shortPrice": 0.62}, {"timestamp": 3600, "longPrice": 0.5, "shortPrice": None}], 7200)
 assert (p["l_2"], p["l_1.5"], p["l_1"], p["l_0"], p["s_1.5"], p["s_1"], p["l_3"]) == (40, 40, 50, 50, 62, None, None)
 print("us prices ok")
+
+# playoff seeds from real results: every wild-card game since 2003 pairs seeds that add up to 9 (2-7, 3-6, 4-5), better seed at home
+import stakes as S
+old = pd.read_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "nfl", "games.csv.gz"), low_memory=False)
+old = old.replace({"home_team": N.MOVED, "away_team": N.MOVED})
+for s, d in old[old.season.between(2003, 2025)].groupby("season"):
+    r, wc = d[d.game_type == "REG"], d[d.game_type == "WC"]
+    order = S.seeds(*S.tables(r.home_team, r.away_team, r.result), np.random.default_rng(0))
+    want = {(S.TEAMS[c[i]], S.TEAMS[c[7 - i]]) for c in order for i in range(1 if s >= 2020 else 2, 4)}
+    assert want == set(zip(wc.home_team, wc.away_team)), s
+
+# locked seeds: last week only, and that week's results change nothing
+d = old[old.season == 2024].reset_index(drop=True); end = (d.week == 18) & (d.game_type == "REG")
+lock = S.locked(d); teams = set(d.home_team[lock[0] == 1]) | set(d.away_team[lock[1] == 1])
+assert teams == {"KC", "BUF", "HOU", "PHI"} and lock[:, ~end].sum() == 0
+assert (S.locked(d.assign(result=d.result.mask(end))) == lock).all()
+early = d.assign(result=d.result.mask(d.week >= 14)); assert S.locked(early).sum() == 0   # five weeks unplayed: nobody is locked
+assert N.blend((20, 20), (20, 20), lock=1)[0] == N.LOCKED
+print("nfl stakes ok")

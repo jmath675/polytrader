@@ -39,7 +39,7 @@ flowchart LR
 |---|---|
 | `polytrader/` | The bot: watch traders, paper/real copy, books, dashboard |
 | `backtest/` | Test suite: `queue/` for new ideas, `nightly.py`, `engine.py`, `ideas.py` (older ideas), side studies (`slices.py`, `nfl_trends.py`, `nfl_spots.py`, `nfl_angles.py`, `nfl_halves.py`, `trust_nfl.py`) |
-| `models/` | `odds.py` saves sportsbook line moves daily to `data/odds/`; `cbb/` and `nfl/` ratings models. `nfl/predict.py` writes expected spreads and totals to `state/nfl_preds.csv`; `nfl/us_prices.py` saves Polymarket US prices for every NFL market; `cbb/v3.py` is the daily CBB model; `cbb/us_prices.py` saves Polymarket US prices for CBB games; `*/history.py` build the old-season tables (NFL 1999+, CBB 2003+) in `data/` |
+| `models/` | `odds.py` saves sportsbook line moves daily to `data/odds/`; `cbb/` and `nfl/` ratings models. `nfl/predict.py` writes expected spreads and totals to `state/nfl_preds.csv`; `nfl/stakes.py` finds teams with a locked playoff seed; `nfl/us_prices.py` saves Polymarket US prices for every NFL market; `cbb/v3.py` is the daily CBB model; `cbb/us_prices.py` saves Polymarket US prices for CBB games; `*/history.py` build the old-season tables (NFL 1999+, CBB 2003+) in `data/` |
 | `tools/` | One-off research + podcast/LLM pipeline, and the `test_*.py` checks |
 | `state/` | Live bot state: fills, portfolio, scout picks (written by Actions) |
 | `.claude/skills/` | Task guides: `run-backtest`, `podcast-picks`, `opus-coordinator` (subagents). Rules for every task: `CLAUDE.md` |
