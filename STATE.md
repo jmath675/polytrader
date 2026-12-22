@@ -21,7 +21,7 @@ _Updated 2026-12-22. One page. Overwrite stale lines, don't append a log._
 - `cbb-model` job (daily): expected CBB spread and total per game, `state/cbb_preds.csv` and the Models tab. Since Dec 22 v3 also learns from past
   sportsbook closing lines: misses by 9.03 on spreads (was 9.07, close 8.90) and 13.35 on totals (close 13.00), 2024-27. Small schools are rated since Dec 22. It beats sportsbook openers (~55%),
   but **not Polymarket US prices**. The 24h-out spread lead (+5.2c on 174) is +1.5c on 298 (t 0.5) with the season's first two weeks included, so likely luck; still paper tracked as `cbb_early_v3`.
-  Totals also use recent form vs the line since Dec 22 (miss 13.61 in 2025-26, 13.46 this season). Line-based inputs: `backtest/line_indicators.py`, don't retest.
+  Totals since Dec 22 also use recent form vs the line, a faster points rating, and pace, fouls, free throws, 3-point tries, rebounds and turnovers: miss **13.55** in 2025-26 (was 13.60, close 13.38) and **13.38** this season (was 13.46, close 13.19). Tested and flat: season drift, schedule spots, late fouling. Line-based inputs: `backtest/line_indicators.py`, don't retest.
 - `cbb-us-prices` job (daily): real Polymarket US prices for CBB spreads, totals, halves and team totals (`data/cbb/us_prices/`).
   `backtest/cbb_us.py` tests picks on them: no edge in 1,935 games.
 - History: CBB from 2003 in `data/cbb/hist_*`, NFL from 1999 in `data/nfl/` (lists: top of `models/*/history.py`). Use it for new tests.
