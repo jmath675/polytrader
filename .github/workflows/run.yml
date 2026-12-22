@@ -74,6 +74,10 @@ jobs:
           curl -sf -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${{ github.repository }}/actions/workflows/run.yml/dispatches" \
             -d '{"ref":"main"}' && echo "next run requested"
+          # paper picks from the CBB and NFL models, about hourly (GitHub's cron for it is unreliable)
+          curl -sf -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/model-bets.yml/dispatches" \
+            -d '{"ref":"main"}' && echo "model bets requested"
           # weekly scout: start it if the pool is more than 6 days old (GitHub's cron for it is unreliable)
           git pull -q origin "$GITHUB_REF_NAME" || true
           last=$(python -c "import json;print(json.load(open('state/scout.json'))['updated_utc'][:10])" 2>/dev/null || echo 2000-01-01)
