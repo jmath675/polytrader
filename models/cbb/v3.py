@@ -1,19 +1,20 @@
 """CBB v3 = the v2 ratings plus the ideas that lowered the miss (ideas.csv, cbb_acc_*):
 - luck: ratings train on scores with 40% of each team's hot or cold 3-point shooting taken out
 - overtime: totals are scaled back to 40 minutes, for seasons whose games file has the number of periods
-- roster: preseason rating = last season's rating, plus player value kept, lost and transferred in, plus the conference average
-- market: a second set of ratings fit on past sportsbook closing lines (2024 on), blended in; weights fit on 2024-25, better on 2026-27
-- recent (totals only): how each team's last games landed against the closing total, and how far that line was from ours (line_indicators.py)
+- roster: preseason rating = last season's rating, plus player value lost and transferred in, plus the conference average
+- market (spreads only): a second set of ratings fit on past sportsbook closing lines (2024 on), blended in; weights fit on 2024-25, better on 2026-27
+- recent (totals only): how far the closing total was from ours in each team's last games (line_indicators.py)
+Cut 2026-12-22, no worse without them (ideas.csv, cbb_cut_inputs): players kept, a home edge relearned daily, closing-line ratings and result vs closing total on totals
 Weights were fit on 2009-2023 and scored on 2024-27. Player value = Game Score per minute above a bench player x minutes per game.
 Usage: python models/cbb/v3.py  -> backtest (2024-27, about 1 minute)"""
 import numpy as np, pandas as pd
 import history as H, ratings as R
-LUCK, CARRY, P = 0.4, 0.9, dict(lam=5.0, half_life=150.0)
-OFF = dict(own=.745, kept=.077, lost=-.136, tin=.123, conf=.201)
-DEF = dict(own=.733, kept=.080, lost=-.002, tin=.045, conf=.206)
-MARKET = dict(lam=0.3, half_life=30.0)        # lines are less noisy than scores, so newer ones count more
-M_W, T_W = (0.684, 0.413), (0.628, 0.331, 5.86)   # results ratings, market ratings (, constant), fit on 2024-25
-RECENT = (.617, .293, .243, .473, .052, .120, 13.81)   # totals(): both ratings, close minus ours over 1, 3 and 8 games, result minus close over 10, constant
+LUCK, CARRY, P = 0.4, 0.9, dict(lam=5.0, half_life=150.0, hca_pen=1e9)   # home edge fixed at 3.0
+OFF = dict(own=.822, lost=-.195, tin=.108, conf=.194)
+DEF = dict(own=.738, lost=-.034, tin=.031, conf=.239)
+MARKET = dict(lam=0.3, half_life=30.0, hca_pen=1e9)        # lines are less noisy than scores, so newer ones count more
+M_W, T_W = (0.700, 0.409), (0.933, 10.37)   # margin: results ratings, market ratings; total: results ratings, constant. Fit on 2024-25
+RECENT = (.905, .287, .351, .267, 15.35)   # totals(): results ratings, close minus ours over 1, 3 and 8 games, constant
 
 
 def deluck(g, box):
@@ -38,11 +39,6 @@ def market(g, season):
     return g.assign(home_score=(total + margin) / 2, away_score=(total - margin) / 2).dropna(subset=["home_score", "away_score"])
 
 
-def blend(own, mkt):
-    """(margin, total) from the raw (margin, total) of both fits."""
-    return M_W[0] * own[0] + M_W[1] * mkt[0], T_W[0] * own[1] + T_W[1] * mkt[1] + T_W[2]
-
-
 def form(d, v, n, sign=1):
     """Average of each team's last n values of v on earlier days, shrunk to 0 (n/2 games of weight), home + away. No value = skipped.
     sign -1 for margins: v is from the home team's view, and the result is home minus away."""
@@ -53,9 +49,9 @@ def form(d, v, n, sign=1):
 
 
 def totals(d):
-    """Final total for each game of one season. d: day, home_id, away_id, own and mkt (raw totals of the two fits), real and close (blank if not played)."""
-    base = T_W[0] * d.own + T_W[1] * d.mkt + T_W[2]
-    x = [d.own, d.mkt, *(form(d, d.close - base, n) for n in (1, 3, 8)), form(d, d.real - d.close, 10)]
+    """Final total for each game of one season. d: day, home_id, away_id, own (raw total), close (blank if not played)."""
+    base = T_W[0] * d.own + T_W[1]
+    x = [d.own, *(form(d, d.close - base, n) for n in (1, 3, 8))]
     return sum(w * v for w, v in zip(RECENT, x)) + RECENT[-1]
 
 
@@ -74,9 +70,9 @@ def preseason(end, last, now, conf):
     v["here"] = pd.MultiIndex.from_frame(v[["team_id", "athlete_id"]]).isin(pd.MultiIndex.from_frame(now[["team_id", "athlete_id"]]))
     m = now[["team_id", "athlete_id"]].merge(v.rename(columns={"team_id": "old"}), on="athlete_id")
     d = pd.DataFrame({"o": {t: end[t][0] for t in conf if t in end}, "d": {t: end[t][1] for t in conf if t in end}})
-    d["kept"], d["lost"] = v[v.here].groupby("team_id").val.sum(), v[~v.here].groupby("team_id").val.sum()
+    d["lost"] = v[~v.here].groupby("team_id").val.sum()
     d["tin"] = m[m.old != m.team_id].groupby("team_id").val.sum()
-    cols = ["kept", "lost", "tin"]
+    cols = ["lost", "tin"]
     seen = d.index.isin(now.team_id) & d.index.isin(last.team_id)   # no roster yet = treat as average turnover
     d.loc[seen, cols] = d.loc[seen, cols].fillna(0)
     d.loc[~seen, cols] = np.nan
@@ -111,11 +107,10 @@ def walk(first, last, tab, step=7):
             out[s] = R.run(s, prior, carry=1.0, g=g, step=step, **P)[0]
             if s >= 2024:   # first full season of saved lines
                 k = R.run(s, prior, carry=1.0, g=g, train=market(g, s), step=step, **MARKET)[0]
-                o, real = out[s], R.load(s).set_index("event_id")
+                o = out[s]
                 l = pd.read_csv(f"data/cbb/lines_{s}.csv.gz").drop_duplicates("event_id").set_index("event_id")
-                o["own"], o["mkt"], o["close"] = o.pred_total, k.pred_total, o.event_id.map(l.close_total)
-                o["real"] = o.event_id.map(real.home_score + real.away_score)
-                o["pred_margin"], o["pred_total"] = blend((o.pred_margin, 0), (k.pred_margin, 0))[0], totals(o)
+                o["own"], o["close"] = o.pred_total, o.event_id.map(l.close_total)
+                o["pred_margin"], o["pred_total"] = M_W[0] * o.pred_margin + M_W[1] * k.pred_margin, totals(o)
         if s < last:   # the chain of season-end ratings the weights were fit on starts each season from CARRY x last season
             end = R.run(s, end, carry=CARRY, g=g, step=400, **P)[1]
     return out, g, prior
@@ -152,8 +147,8 @@ def upcoming(up, season):
         f"data/cbb/preds_v3_{season}.csv.gz", index=False)
     asof, teams = pd.Timestamp.now(tz="UTC").floor("D"), set(g.home_id) | set(g.away_id)
     own, mkt = R.predict(up, R.fit(g, asof, prior, **P)), R.predict(up, R.fit(market(g, season), asof, prior, **MARKET))
-    margin = blend(own, mkt)[0]
-    new = up[["home_id", "away_id"]].assign(day=(pd.to_datetime(up.date, utc=True) - pd.Timedelta(hours=10)).dt.floor("D"), own=own[1], mkt=mkt[1], real=np.nan, close=np.nan)
+    margin = M_W[0] * own[0] + M_W[1] * mkt[0]
+    new = up[["home_id", "away_id"]].assign(day=(pd.to_datetime(up.date, utc=True) - pd.Timedelta(hours=10)).dt.floor("D"), own=own[1], close=np.nan)
     total = totals(pd.concat([d[new.columns], new], ignore_index=True)).to_numpy()[len(d):]
     n = up.home_id.isin(teams).values.astype(int) + up.away_id.isin(teams).values
     m2, t2 = predict_small(up.assign(season=season), g, prior, asof) if (n == 1).any() else (np.nan, np.nan)

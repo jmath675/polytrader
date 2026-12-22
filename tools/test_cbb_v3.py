@@ -14,6 +14,10 @@ box = pd.DataFrame({"game_id": [0], "team_id": [0], "fg3m": [1], "fg3a": [3]})
 o = v3.deluck(pd.DataFrame({"event_id": [1, 2, 3], "home_id": 1, "away_id": 2, "home_score": 90., "away_score": 81., "period": [3, 2, None]}), box)
 assert o.home_score.round(6).tolist() == [80, 90, 90] and o.away_score.round(6).tolist() == [72, 81, 81], o
 
+# home edge: stays 3.0 even after 200 home wins by 30
+w = pd.DataFrame({"home_id": [1, 2] * 100, "away_id": [2, 1] * 100, "home_score": 90., "away_score": 60., "neutral": False, "day": pd.Timestamp("2026-12-19", tz="UTC")})
+assert all(abs(v3.R.fit(w, pd.Timestamp("2026-12-20", tz="UTC"), {}, **k)[4] - 3) < 1e-3 for k in (v3.P, v3.MARKET))
+
 # small schools: S lost its past D1 games by 50, W by 20; an unseen school sits between them, home or away
 day, cols = pd.Timestamp("2026-12-20", tz="UTC"), ["home_id", "away_id", "home_score", "away_score", "neutral", "day"]
 past = pd.DataFrame([(1, 8, 100., 50., False, day)] * 10 + [(2, 9, 85., 65., False, day)] * 10, columns=cols)
@@ -50,7 +54,7 @@ f = pd.DataFrame({"day": D, "home_id": [1, 1, 2, 1], "away_id": [2, 3, 3, 2]})
 v = pd.Series([6., None, 3., 99.])
 assert v3.form(f, v, 1).round(6).tolist() == [0, 4, 4, 2], v3.form(f, v, 1)         # 6/1.5; team 1's last game had no line, team 2's was 3/1.5
 assert v3.form(f, v, 1, -1).round(6).tolist() == [0, 4, -4, -2], v3.form(f, v, 1, -1)
-f = f.assign(own=140., mkt=140., real=[150., 150., 150., None], close=[145., 145., 145., None])
+f = f.assign(own=140., close=[145., 145., 145., None])
 assert v3.totals(f.iloc[::-1]).sort_index().equals(v3.totals(f)) and v3.totals(f)[3] > v3.totals(f)[0]
-assert v3.totals(f.assign(real=[150., 150., None, None], close=[145., 145., None, None]))[2] == v3.totals(f)[2]
+assert v3.totals(f.assign(close=[145., 145., None, None]))[2] == v3.totals(f)[2]
 print("cbb_v3 ok")

@@ -18,7 +18,7 @@ def load(season):
     d1 = set(cnt[cnt >= min(10, max(3, cnt.max() // 3))].index)  # in-progress season: lower bar
     g = g[g.home_id.isin(d1) & g.away_id.isin(d1)]
     return g.sort_values("date").reset_index(drop=True)
-def fit(g, asof, prior, lam=4.0, half_life=40.0, hca0=3.0):
+def fit(g, asof, prior, lam=4.0, half_life=40.0, hca0=3.0, hca_pen=50.0):
     teams = pd.Index(sorted(set(g.home_id) | set(g.away_id) | set(prior)))
     n = len(teams); P = 2 * n + 2  # off, def, mu, hca
     hi, ai = teams.get_indexer(g.home_id), teams.get_indexer(g.away_id)
@@ -32,7 +32,7 @@ def fit(g, asof, prior, lam=4.0, half_life=40.0, hca0=3.0):
     pr = np.zeros(P); pen = np.full(P, float(lam))
     for t, (o, d) in prior.items():
         k = teams.get_loc(t); pr[k], pr[n + k] = o, d
-    pen[2 * n] = 1e-6; pr[2 * n] = 71.0; pr[2 * n + 1] = hca0; pen[2 * n + 1] = 50.0  # mu prior 71 pts matters only with no games yet
+    pen[2 * n] = 1e-6; pr[2 * n] = 71.0; pr[2 * n + 1] = hca0; pen[2 * n + 1] = hca_pen  # mu prior 71 pts matters only with no games yet
     A = X.T @ (X * W[:, None]) + np.diag(pen)
     b = X.T @ (W * y) + pen * pr
     beta = np.linalg.solve(A, b)
