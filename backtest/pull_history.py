@@ -68,7 +68,10 @@ def chunked(name, keys, fn, threads=16, chunk=1000, keep=lambda v: v):
 def step_events():
     path = os.path.join(A.work, "us_events.json")
     if not os.path.exists(path):
-        evs = S.us_events(SINCE, UNTIL)
+        evs = {}
+        for a in range(SINCE, UNTIL, 30 * 86400):  # a month at a time: a year is past us_events' offset limit
+            evs.update(S.us_events(a, min(a + 30 * 86400, UNTIL)))
+            log(f"events to {dt.datetime.fromtimestamp(a, dt.timezone.utc):%Y-%m-%d} + 30d: {len(evs)}")
         json.dump(evs, open(path, "w"))
     evs = json.load(open(path))
     slugs = sorted({i for s, cat in evs.items()  # early US slugs: "aec-" + game slug
@@ -107,6 +110,14 @@ def wide_pool(seen, top=3000, days=120):
     return sorted(out)
 
 
+def slim(es, us, days=120):
+    """The entries that could end up in the wide file, each with n120: all the wallet's entries in the `days` before it
+    (the live scout skips wallets over PAIR_MAX_ENTRIES)."""
+    t = sorted(e["timestamp"] for e in es)
+    return [{**e, "n120": bisect.bisect_right(t, e["timestamp"]) - bisect.bisect_left(t, e["timestamp"] - days * 86400)}
+            for e in es if e["event_slug"] in us and .15 <= e["price"] <= .85 and not e["other_side_held"]]
+
+
 def pickable(keep, n=50, days=120):
     """Only trader x sport pairs with n+ bets inside some `days` window can ever be picked, so only those need prices."""
     by = {}
@@ -132,8 +143,9 @@ def main():
     if A.wide: wallets = wide_pool(seen)
     log(f"{len(seen)} wallets bet $100+; {len(wallets)} kept ({S.US_MIN_EVENTS}+ US events)")
     us = set(slugs)
+    if A.wide: A.max_entries = 20_000  # the live cap is 6,000 per 120 days, applied later from n120
     ents = [e for es in chunked("wallet_entries", wallets, entries, threads=8, chunk=200,
-                                     keep=lambda es: [e for e in es if e["event_slug"] in us and .15 <= e["price"] <= .85 and not e["other_side_held"]]).values() for e in es]
+                                     keep=(lambda es: slim(es, us)) if A.wide else (lambda es: es)).values() for e in es]
     cs = sorted({e["condition_id"] for e in ents})
     mk = {}
     for v in chunked("markets", [",".join(cs[i:i + 40]) for i in range(0, len(cs), 40)], lambda b: S.markets(b.split(","))).values():
@@ -168,7 +180,8 @@ def main():
                         "title": f'{str(e["event_slug"]).split("-")[0]} {e["smt"]}', "price": e["price"], "payout": e["payout"],
                         "sector": sector_of(e["title"], outcome(e), e["event_slug"], e["price"]),
                         "clv_c": None, "hours_before": round((e["gs"] - e["timestamp"]) / 3600, 2),
-                        "us_ask30": asks[key(e)][0], "us_ask60": asks[key(e)][1]} for e in keep])
+                        "us_ask30": asks[key(e)][0], "us_ask60": asks[key(e)][1],
+                        **({"n120": e["n120"]} if A.wide else {})} for e in keep])
     if df.empty:
         raise SystemExit("no copies matched")
     df = df[df.us_ask30.notna()].copy()

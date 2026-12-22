@@ -36,5 +36,5 @@ _Updated 2026-12-22. Where things stand now, not a log. Test numbers live in `id
 ## Known issues
 - Copy rows in `ideas.csv` from before `audit_full_data` (Dec 22) miss a third of NBA and 41% of NHL games: rerun any you rely on. Nothing alerts when real bets stop.
 - Real bets do not mirror a trader's sells once that trader leaves the picks (they hold to settlement).
-- The 13-month backtest data has no closing line, so CLV rules can't be replayed. Copy rows in `ideas.csv` from before `fake_asks` (Dec 22) include fake cheap prices.
+- The 13-month backtest data has no closing line, so CLV rules can't be replayed. Copy rows in `ideas.csv` from before `fake_asks` (Dec 22) include fake cheap prices. Its traders were nearly all found from Nov to Jan events, so newer traders are missing (`backtest_trader_pool_bug`); `us_copies_wide.csv.gz` is being rebuilt.
 - Saved international CBB spread lines leak results (`cbb_volume_leak`), so don't trust `cbb_early_lines` 55.2%.

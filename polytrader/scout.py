@@ -166,7 +166,8 @@ def us_events(since_ts, until_ts):
         for p in pages:
             for e in (p or {}).get("events") or []:
                 if e.get("slug"): out[e["slug"]] = e.get("category")
-        if any(p is not None and len(p.get("events") or []) < 100 for p in pages) or off > 600_000: break
+        # stop on an empty page, not a short one: pages of 99 come mid-list and once ended discovery at 3,999 events
+        if any(p is not None and not p.get("events") for p in pages) or off > 600_000: break
         off += 4000
     US_CACHE.update({i: True for s in out for i in api.intl_slugs(s)})
     return out

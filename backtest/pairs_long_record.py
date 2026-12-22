@@ -2,6 +2,7 @@
 7 re-pick days, and how much it moves with what counts in the score. python -m backtest.pairs_long_record (~15s)"""
 import heapq,sys
 import numpy as np,pandas as pd
+from polytrader.scout import PAIR_MAX_ENTRIES
 from .engine import DATA,DAY,drop_postponed,gate,weeks_for,copy_roi
 def run(favs_in_score=True,postponed=True,skip_score=False,step0=None,order='pair first'):
     d=pd.read_csv(DATA)
@@ -40,7 +41,7 @@ def limits(b, stake=15, stop=150, day_usd=450, open_usd=900):
 
 def per_sport(path=DATA, stake=15):
     """Top N traders inside each sport (N fixed before looking) next to the live rule, on `path`. Same 120d, 50+, >5% bar,
-    flat stake after the real account limits. PAIR_MAX_ENTRIES is not applied: the file only holds gated copies."""
+    flat stake after the real account limits. A wide file (n120 column) also gets the live cap on entries per trader."""
     d = drop_postponed(pd.read_csv(path)); d = d.assign(ask=d.us_ask30); d = d[gate(d)].copy()
     d["roi"] = copy_roi(d.ask, d.payout)
     d["settled"] = d.ts + d.hours_before.clip(lower=0) * 3600 + 4 * 3600
@@ -51,7 +52,9 @@ def per_sport(path=DATA, stake=15):
     for o in range(7):
         for w in range(len(W)):
             t = int(W[0].timestamp()) + (o + 7 * w) * DAY
-            h = d[(d.settled < t) & (d.ts >= t - 120 * DAY)].groupby("pair").roi.agg(["size", "mean"])
+            h = d[(d.settled < t) & (d.ts >= t - 120 * DAY)]
+            if "n120" in h: h = h[h.trader.map(h.groupby("trader").n120.last()) <= PAIR_MAX_ENTRIES]
+            h = h.groupby("pair").roi.agg(["size", "mean"])
             h = h[(h["size"] >= 50) & (h["mean"] > .05)]
             picks[o, w] = t, (h["mean"] * h["size"] / (h["size"] + 100)).sort_values(ascending=False)
     out = []
