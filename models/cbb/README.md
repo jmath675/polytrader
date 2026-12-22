@@ -42,7 +42,7 @@ vs the opener: 55.0% (n 746) at edge 4+, 66.3% (n 193) at 6+, but the edge rides
 
 ## v3 (Dec 21, v3.py): the daily model now
 Roster turnover + conference average in the preseason rating, and 3-point luck taken out of the training scores. Weights fit on 2009-23.
-Held-out 2024-27, all games with a closing line (n 18,877): spread miss 9.07 vs v2 9.25, open 9.01, close 8.90. Reproduce: `python models/cbb/v3.py`.
+Held-out 2024-27, all games with a closing line (n 18,877): spread miss 9.03 (with ratings from past closing lines; 9.07 without) vs v2 9.25, open 9.01, close 8.90. Reproduce: `python models/cbb/v3.py`.
 A player counts as on the roster once he has appeared this season; before a team's first game it gets average turnover.
 v2 still runs as `pred_margin_v2`, so the `cbb_early` paper record stays comparable. What was tried and dropped: `cbb_acc_*` in ideas.csv.
 

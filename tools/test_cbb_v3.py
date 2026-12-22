@@ -36,4 +36,11 @@ assert abs(r["D"][0] - 5 * (v3.OFF["own"] + v3.OFF["conf"])) < 1e-9, r      # un
 later = now.assign(points=9999, minutes=1)
 assert v3.preseason(end, last, later, conf) == r                              # this season's stats are never used
 assert "E" not in v3.preseason(end, last, now, {**conf, "E": 1})             # new D1 team: no prior
+
+# market: a home favourite by 4 with a total of 150 counts as 77-73, whatever the real score; no line = left out
+real = v3.pd.read_csv
+v3.pd.read_csv = lambda f: pd.DataFrame({"event_id": [1], "close_spread": [-4.], "close_total": [150.]})
+k = v3.market(pd.DataFrame({"event_id": [1, 2], "home_score": [50., 60.], "away_score": [90., 61.]}), 2027)
+v3.pd.read_csv = real
+assert k[["event_id", "home_score", "away_score"]].values.tolist() == [[1, 77, 73]], k
 print("cbb_v3 ok")
