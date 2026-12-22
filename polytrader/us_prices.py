@@ -125,5 +125,5 @@ def real_copy_us(e, m, delay=None):
     if not us_slug: return None, None
     ask = us_ask(us_slug, side, int(e["timestamp"]) + (delay or S.COPY_DELAY_S))
     if ask is None: return None, None
-    if ask > e["price"] + 1e-9: return False, None
+    if not -1e-9 <= e["price"] - ask <= 0.05 + 1e-9: return False, None   # 5c+ under their price: an empty book, not a real ask (backtest gate)
     return True, e["payout"] / (ask + C.US_TAKER_FEE * ask * (1 - ask)) - 1

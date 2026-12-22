@@ -136,8 +136,8 @@ def trader_rule(wallet):
 
 def book_wallets(name, cfg):
     out = _book_wallets(name, cfg)
-    if cfg.get("live_only"):  # Dec 14: live books copy only traders who pass the automatic keep rule (config.LIVE_TRADERS)
-        out = {w: n for w, n in out.items() if n in C.LIVE_TRADERS}
+    if cfg.get("live_only"):  # Dec 14: live books copied only the top 5 traders (config.TOP5_TRADERS); on paper since Dec 22
+        out = {w: n for w, n in out.items() if n in C.TOP5_TRADERS}
     return out
 
 
@@ -158,8 +158,8 @@ def _book_wallets(name, cfg):
     scout = load(os.path.join(C.STATE, "scout.json"), {})
     if cfg.get("source") == "scout":
         return {w: v["name"] for w, v in scout.get("pool", {}).items()}
-    if cfg.get("source") == "scout_slices":
-        return {x["wallet"]: x["name"] for x in load(os.path.join(C.STATE, "scout_slices.json"), {}).get("slices", [])}
+    if cfg.get("source") in ("scout_slices", "scout_pairs"):
+        return {x["wallet"]: x["name"] for x in load(os.path.join(C.STATE, cfg["source"] + ".json"), {}).get("slices", [])}
     if cfg.get("source") == "scout_us":
         return {w: v["name"] for w, v in load(os.path.join(C.STATE, "scout_us.json"), {}).get("pool", {}).items()}
     if cfg.get("source") == "scout_elections":
@@ -167,11 +167,6 @@ def _book_wallets(name, cfg):
     if cfg.get("source") == "scout_clv":
         clv = load(os.path.join(C.STATE, "scout_clv.json"), {})
         out = {w: v["name"] for w, v in clv.get("pool", {}).items()}
-        if cfg.get("source") == "scout_slices":  # copy a trader only in the sports where the slice scout picked them
-            sport = str(tr.get("event_slug") or "").split("-")[0]
-            if sport not in {x["sport"] for x in load(os.path.join(C.STATE, "scout_slices.json"), {}).get("slices", [])
-                             if x["wallet"] == wallet}:
-                return
         if cfg.get("strong_slices_only"):
             out.update({w: n for w, (n, _) in C.CLV_PINNED.items() if w not in {k.lower() for k in out}})
         return out
@@ -389,9 +384,9 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                 log_fill({**base, "action": "SKIP", "category": mi["category"],
                           "note": f"skipped: trader loses to the closing line in {sl}"})
                 return
-        if cfg.get("source") == "scout_slices":  # copy a trader only in the sports where the slice scout picked them
+        if cfg.get("source") in ("scout_slices", "scout_pairs"):  # copy a trader only in the sports where the scout picked them
             sport = str(tr.get("event_slug") or "").split("-")[0]
-            if sport not in {x["sport"] for x in load(os.path.join(C.STATE, "scout_slices.json"), {}).get("slices", [])
+            if sport not in {x["sport"] for x in load(os.path.join(C.STATE, cfg["source"] + ".json"), {}).get("slices", [])
                              if x["wallet"] == wallet}:
                 return
         if cfg.get("strong_slices_only"):
@@ -581,7 +576,7 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                   "note": f"trader sold {frac:.0%} of position. {note}".strip()})
         if p["shares"] < 0.01:
             del bk["positions"][pid]
-        if bname in C.LIVE_BOOKS:
+        if bname in C.LIVE_BOOKS or bname in C.PAST_LIVE_BOOKS:  # real bets opened under the old rule still follow sells
             try:
                 live_orders.sell(_PF, pid, frac, tr["price"], tr.get("transaction_hash", ""), log_fill)
             except Exception as e:

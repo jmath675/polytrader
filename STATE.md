@@ -3,10 +3,10 @@ _Updated 2026-12-22. Where things stand now, not a log. Test numbers live in `id
 
 ## Live now
 - **Real money is on**, Polymarket US, $2,000 bankroll, **$15 flat** a bet. Limits and kill switch: `GO_LIVE.md`.
-- **Who we copy:** top 5 traders by shrunk 60-day return, 50+ copies, > 10%. Re-picked weekly by the scouts (US scout skips wallets with 3,000+ entries in 60 days).
+- **Who we copy:** top 5 trader x sport pairs by shrunk 120-day return, 50+ copies, > 5%, that trader in that sport only, one bet a game (`scout.py --pairs`, `state/scout_pairs.json`, Mondays). Since Dec 22; the old top 5 traders run on paper.
 - **Which bets:** trades they took themselves, pre-game, 15-85c, not in the last 15 min, US ask at or below their price.
 - **Off:** NBA moneyline favourites (`state/sectors.json`).
-- **Backtest of the live rule: about breakeven.** +0.3% a bet on the full 13 months, recent half -3.5% (`audit_full_data`). The old +5.7% left out a third of NBA games. Best replacement so far: top 5 trader x sport pairs on a 120-day record, +8.1%, recent half +5.0% (`pairs_long_record`). Josh chose to keep real bets on (Dec 22). No API rebate assumed.
+- **Backtest of the live rule:** +8.1% a bet, recent half +5.0% (`pairs_long_record`), +3.0% without its 10 best bets. The old top 5 rule was about breakeven once the missing games were added (`audit_full_data`). No API rebate assumed.
 ## On paper
 - `agree_dollars`: live traders only in their top-10 sports, stake follows their dollars (5x cap). Weaker on the full data (`dollar_sizing_full_data`): judge it on new bets only, at 100+ settled.
 - `slices_usgate` (top 10 trader x sport slices), `conviction_live` (stake sized by the trader's bet; 13-month replay: no real gain, `own_size_walkforward`), `experts` (podcast picks; Dec 13 episode missing). Early cash-outs are only logged (`state/cashout.csv`).
@@ -35,6 +35,6 @@ _Updated 2026-12-22. Where things stand now, not a log. Test numbers live in `id
 
 ## Known issues
 - Copy rows in `ideas.csv` from before `audit_full_data` (Dec 22) miss a third of NBA and 41% of NHL games: rerun any you rely on. Nothing alerts when real bets stop.
-- Real bets do not mirror a trader's sells once that trader leaves the top 5 (they hold to settlement).
+- Real bets do not mirror a trader's sells once that trader leaves the picks (they hold to settlement).
 - The 13-month backtest data has no closing line, so CLV rules can't be replayed. Copy rows in `ideas.csv` from before `fake_asks` (Dec 22) include fake cheap prices.
 - Saved international CBB spread lines leak results (`cbb_volume_leak`), so don't trust `cbb_early_lines` 55.2%.

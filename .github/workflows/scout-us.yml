@@ -11,6 +11,10 @@ permissions:
   contents: write
 jobs:
   scout:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [us, pairs]   # pairs = who real money copies (state/scout_pairs.json)
     runs-on: ubuntu-latest
     timeout-minutes: 340
     steps:
@@ -20,13 +24,13 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python -m polytrader.scout --us
+      - run: python -m polytrader.scout --${{ matrix.mode }}
       - name: Commit scout results
         run: |
           git config user.name "polytrader-bot"
           git config user.email "polytrader-bot@users.noreply.github.com"
-          git add state/scout_us.json state/scout_slices.json
-          git diff --cached --quiet || git commit -m "weekly US scout $(date -u +%Y-%m-%d)"
+          git add state/scout_${{ matrix.mode }}.json ${{ matrix.mode == 'us' && 'state/scout_slices.json' || '' }}
+          git diff --cached --quiet || git commit -m "weekly US scout (${{ matrix.mode }}) $(date -u +%Y-%m-%d)"
           git checkout -q -- .  # drop side files (e.g. scout_slices.json) that would block the rebase
           # name the branch: a bare pull fetches every branch (10+ min) and loses the race with the bot's commits
           for i in 1 2 3 4 5 6 7 8; do git pull --rebase -X theirs -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep 5; done

@@ -64,3 +64,23 @@ us._US_INDEX = {"nfl": {"2026-12-20": ["nfl-kc-cin-2026-12-20", "nfl-det-min-202
 assert us.us_event_for("nfl-det-min-2026-12-21") == "nfl-det-min-2026-12-20"
 assert us.us_event_for("nba-gsw-mil-2026-12-20") is None and us.us_event_for("nfl-min-det-2026-12-21") is None
 print("ok, live NFL dates")
+# real money follows the best trader + sport pairs, only in the picked sport, and never on an empty-book price
+from polytrader import config as C, run, scout as SC
+P5 = SC.pick_pairs({("0xa", "cbb"): [.2] * 100, ("0xb", "nba"): [.3] * 50, ("0xc", "nba"): [.9] * 49, ("0xd", "nfl"): [.05] * 200}, {"0xa": "A"})
+assert [(x["name"], x["sport"], x["copies"]) for x in P5] == [("A", "cbb", 100), ("0xb", "nba", 50)] or [(x["name"], x["sport"]) for x in P5] == [("0xb", "nba"), ("A", "cbb")]
+assert len(SC.pick_pairs({(f"0x{i}", "nba"): [.5] * 60 for i in range(9)}, {})) == 5
+b = C.BOOKS["pairs_usgate"]
+assert list(C.LIVE_BOOKS) == ["pairs_usgate"] and all(b[k] for k in ("us_price_gate", "taker_only", "pregame_only", "skip_if_other_side", "one_per_game")) and b["min_minutes_before"] == 15
+assert "live_only" not in b and all(C.BOOKS[p]["live_only"] for p in C.PAST_LIVE_BOOKS)
+bought, held = [], {"cash": 1e4, "fees": 0.0, "positions": {}, "pending": {}}
+run.load = lambda p, d=None: {"slices": [{"wallet": "0xa", "name": "A", "sport": "cbb"}]} if p.endswith("scout_pairs.json") else d
+run.market_info = lambda c, s=None: {"category": "Sports", "fee_rate": .0695, "game_start": "2030-01-01T00:00:00Z", "end_date": "", "slug": ""}
+run.us_match = lambda *a: (True, "m", "0.50"); run._us_pick.update({(s, s, "X"): ("us", True) for s in ("cbb-a-b-2030-01-01", "nba-a-b-2030-01-01")})
+run.api.is_taker_fill, run.api.holds_other_side, run.log_fill = (lambda *a: True), (lambda *a: False), (lambda *a: None)
+run.bench.record, run.pauses.record, run.live_orders.buy = (lambda *a: None), (lambda *a: None), (lambda *a, **k: bought.append(a[2]["event_slug"]))
+run._PF = {"books": {"pairs_usgate": held}}
+for i, (ev, px) in enumerate((("nba-a-b-2030-01-01", .5), ("cbb-a-b-2030-01-01", .49), ("cbb-a-b-2030-01-01", .5), ("cbb-a-b-2030-01-01", .5))):
+    run.handle(held, "pairs_usgate", b, "0xa", "A", {"side": "BUY", "token_id": str(i), "condition_id": f"c{i}", "price": px, "size": 10,
+               "timestamp": run.now_ts(), "title": "A vs. B", "outcome": "X", "event_slug": ev, "slug": ev, "transaction_hash": str(i)})
+assert bought == ["cbb-a-b-2030-01-01"], bought   # not the NBA bet, not above their price, and one bet a game
+print("ok, live pairs")
