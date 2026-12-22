@@ -19,7 +19,7 @@ MARKET = dict(lam=0.3, hl=60.0)   # fit settings for the market ratings: lines a
 M_W, OUT_PTS = (0.55, 0.37), -0.60   # spread = results ratings, market ratings, points per missing full-time non-QB starter
 T_W, T_INT = (0.32, 0.53), 6.59   # total; all weights fit to the closing line on 2014-19
 RAIN = -3.0   # points off the total when the forecast has 1+ mm of rain/snow in the kickoff hour and the next three; from 2003-19 scores
-FORECASTS = "data/nfl/forecast.csv.gz"   # forecasts from hours before outdoor games, 2021 on
+FORECASTS = "data/nfl/forecast.csv.gz"   # outdoor games 2021 on: Open-Meteo's archived hours-ahead forecasts over the same 4 hours (mph, mm, cm, F)
 PREDS, RATINGS = "state/nfl_preds.csv", "state/nfl_ratings.csv"
 
 
