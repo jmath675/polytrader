@@ -1,0 +1,25 @@
+name: nfl-real-books
+# Saves real order books of thin NFL markets 10-14 hours before kickoff (models/nfl/real_books.py), to see if displayed prices were for sale.
+on:
+  schedule:
+    - cron: "35 * * 12,1,2 *"
+  workflow_dispatch:
+concurrency: {group: "nfl-real-books-${{ github.ref }}", cancel-in-progress: false}
+permissions: {contents: write}
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt pandas numpy
+      - run: python models/nfl/real_books.py
+      - name: Commit
+        run: |
+          git config user.name "polytrader-bot"
+          git config user.email "polytrader-bot@users.noreply.github.com"
+          [ -f data/nfl/real_books.csv ] && git add data/nfl/real_books.csv
+          git diff --cached --quiet || git commit -qm "nfl real books $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 10; done
