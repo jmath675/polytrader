@@ -575,8 +575,9 @@ def main_us():
     """Dec 14 (user: find more US traders, judge on US prices): wider US-market discovery ($100+ buys, up to 3,000
     wallets) plus the boards, admitted only on real Polymarket US copy return (30+ gated copies, > 4%).
     Writes state/scout_us.json, which feeds the us_usgate live book."""
-    global RULE, US_MIN_BET, US_MAX_WALLETS, S1_MIN_RET
+    global RULE, US_MIN_BET, US_MAX_WALLETS, S1_MIN_RET, MAX_ENTRIES
     RULE, US_MIN_BET, US_MAX_WALLETS, S1_MIN_RET = "us", 100, 3000, 0.0
+    MAX_ENTRIES = 3000  # Dec 22: 1,000 dropped K00ldr4g0n (1,090 entries, +20% on 255 copies) from the live traders
     now = time.time()
     log = lambda *a: print(*a, flush=True)
     since = now - LOOKBACK_DAYS * 86400
@@ -588,6 +589,7 @@ def main_us():
     with ThreadPoolExecutor(8) as ex:
         for i, es in enumerate(ex.map(lambda w: entries_for(w, since), list(cands))):
             if len(es) <= MAX_ENTRIES: ents += es
+            else: log(f"skipped {es[0]['wallet']}: {len(es)} entries, over the {MAX_ENTRIES} cap")
             if i % 500 == 0: log(i, len(ents))
     mk = markets(sorted({e["condition_id"] for e in ents}))
     log(f"{len(ents)} entries, {len(mk)} markets")
