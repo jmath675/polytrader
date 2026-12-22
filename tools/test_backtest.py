@@ -10,6 +10,7 @@ rows = [  # trader, ts, price, ask30, payout, hours_before
     ("a", W - 10 * 86400, 0.50, 0.50, 1.0, 1),    # past win, settled before W
     ("a", W - 2 * H, 0.50, 0.50, 0.0, 1),          # past loss, settles at W + 3h: must NOT count at W
     ("a", W + H, 0.50, 0.55, 1.0, 1),              # ask above price: gated out
+    ("a", W + H, 0.60, 0.50, 1.0, 1),              # ask 10c under the price: empty-book quote, dropped
     ("a", W + 2 * H, 0.50, 0.49, 1.0, 0.1),        # placed 6 min before game
     ("a", W + 4 * H, 0.50, 0.49, 0.0, 2),     # placed after the W+3h loss settled
     ("b", W - 10 * 86400, 0.50, 0.50, 0.0, 1),
@@ -18,7 +19,7 @@ df = pd.DataFrame(rows, columns=["trader", "ts", "price", "us_ask30", "payout", 
 df["us_ask60"], df["clv_c"], df["title"], df["event"] = df.us_ask30, 0.0, "nba ml", 0
 df.to_csv("/tmp/bt_test.csv.gz", index=False)
 e = E.load(path="/tmp/bt_test.csv.gz")
-assert len(e) == 6                                                      # gate dropped one row
+assert len(e) == 6                                                      # gate dropped two rows
 p = e[(e.settled < W)]; s = E.trailing_stats(p)
 assert s.loc["a", "n"] == 1 and s.loc["a", "ret"] > 0                   # the unsettled loss is not visible yet
 parts = E.walk_forward(e, E.bar(1, 0.0), weeks=WK)
