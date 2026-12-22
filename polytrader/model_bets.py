@@ -1,4 +1,4 @@
-"""Paper-track the CBB model and the five NFL rules (Dec 21, user: "add paper tracking for both"). No real orders.
+"""Paper-track the CBB model and the six NFL rules (Dec 21, user: "add paper tracking for both"). No real orders.
 
 Hourly job (.github/workflows/model-bets.yml). One row per bet in state/model_bets.csv, totals in state/model_summary.csv.
 CBB  cbb_early (v2 model) and cbb_early_v3 (v3, since Dec 21): 18-27h before tip, spread rung nearest 50c, bet the side the model prices 8c+ above the mid. Same test as
@@ -6,6 +6,8 @@ CBB  cbb_early (v2 model) and cbb_early_v3 (v3, since Dec 21): 18-27h before tip
      bets where the model still had an edge after paying the real ask and the fee.
 NFL (3-7h before kickoff):
   nfl_wind       forecast 15+ mph at an outdoor stadium: under, total nearest 50c
+  nfl_weather    outdoor stadium, forecast wind averaging 10+ mph or 1+ mm of rain/snow from kickoff to 3 hours later: same under
+                 (since Dec 22; overlaps nfl_wind, so it stays out of nfl_three_spots)
   nfl_returners  more snap-weighted starters listed Questionable after two straight weeks Out: that team's spread
   nfl_lookahead  favorite of 7+ in a non-division game with a division game next: the dog's spread
   nfl_ladder     spread rungs 5c+ away from a curve fitted to the game's other rungs: the cheap side
@@ -158,6 +160,20 @@ def wind_mph(team, start):
     return j["wind_speed_10m"][j["time"].index(start.strftime("%Y-%m-%dT%H:00"))]
 
 
+def weather_under(hourly, start):
+    """Same test as the backtest: the kickoff hour and the next three."""
+    i = hourly["time"].index(start.strftime("%Y-%m-%dT%H:00"))
+    wind, rain = hourly["wind_speed_10m"][i:i + 4], hourly["precipitation"][i:i + 4]
+    return sum(wind) / 4 >= 10 or sum(rain) >= 1
+
+
+def forecast(team, start):
+    lat, lon = STADIUMS[team]
+    return api.get("https://api.open-meteo.com/v1/forecast", {"latitude": lat, "longitude": lon, "hourly": "wind_speed_10m,precipitation",
+                   "wind_speed_unit": "mph", "timezone": "UTC", "start_date": start.strftime("%Y-%m-%d"),
+                   "end_date": (start + pd.Timedelta(days=1)).strftime("%Y-%m-%d")})["hourly"]
+
+
 def nfl_picks(now):
     G = games("nfl", r"nfl-[a-z]+-[a-z]+-\d{4}-\d\d-\d\d$", now, 3, 7)
     if not G:
@@ -205,6 +221,11 @@ def nfl_picks(now):
                     out.append(("nfl_wind", e, t, h, total, 1, None))
             except Exception as x:
                 print("wind skipped:", type(x).__name__, x)
+            try:
+                if weather_under(forecast(home, t), t):
+                    out.append(("nfl_weather", e, t, h, total, 1, None))
+            except Exception as x:
+                print("weather skipped:", type(x).__name__, x)
     return out
 
 

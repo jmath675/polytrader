@@ -41,6 +41,15 @@ sn = pd.DataFrame([dict(game_type="REG", season=2026, week=w, pfr_player_id=p, o
 ids = pd.DataFrame({"gsis_id": ["a", "b"], "pfr_id": ["A", "B"]})
 assert abs(M.returners(2026, 10, inj, sn, ids)["KC"] - 0.8) < 1e-9
 
+# weather under: average wind 10+ mph or 1+ mm of rain over the kickoff hour and the next three, also past midnight UTC
+kick = pd.Timestamp("2026-12-28T22:20Z")
+def W(wind, rain):   # calm and dry except the four game hours; storms just outside them must not count
+    t = [x.strftime("%Y-%m-%dT%H:00") for x in pd.date_range("2026-12-28", periods=48, freq="h")]
+    return {"time": t, "wind_speed_10m": [40] * 22 + wind + [40] * 22, "precipitation": [9] * 22 + rain + [9] * 22}
+dry = [0] * 4
+assert M.weather_under(W([8, 12, 12, 8], dry), kick) and not M.weather_under(W([14, 9, 8, 8], dry), kick)
+assert M.weather_under(W([2] * 4, [0, .5, .5, 0]), kick) and not M.weather_under(W([2] * 4, [0, .4, .5, 0]), kick)
+
 # summary: win rate and cents per rule; the bettable row drops bets whose real ask ate the model's edge
 row = lambda price, st, pnl: dict(rule="cbb_early", status=st, event_slug=str(price), price=price, pnl=pnl, model_p="0.62", mid="0.5", last_mid="0.53")
 s = {r["rule"]: r for r in M.summarize([row("0.5", "won", "0.48"), row("0.7", "lost", "-0.71")])}

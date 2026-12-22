@@ -14,7 +14,7 @@ _Updated 2026-12-21. One page. Overwrite stale lines, don't append a log._
 - `conviction_live`: stake sized by how big the trader bet.
 - Early cash-outs: logged to `state/cashout.csv`, nothing is sold.
 - `experts`: podcast picks. Fixed and backfilled Dec 21, except the Dec 13 episode.
-- `model_bets` (hourly job): CBB model on early spreads (`cbb_early` = old model, `cbb_early_v3` = new, tracked side by side), and 5 NFL rules. Totals: `state/model_summary.csv` and the site's Models tab.
+- `model_bets` (hourly job): CBB model on early spreads (`cbb_early` = old model, `cbb_early_v3` = new, tracked side by side), and 6 NFL rules (`nfl_weather` since Dec 22). Totals: `state/model_summary.csv` and the site's Models tab.
   Backtests: CBB **55.2%** on 310 (24h out, mid prices); NFL wind + returners + lookahead **55.1%** on 430 (2021-26), but 19 of 39 this season. Early CBB books are often 20c+ wide, so watch `cbb_early_bettable`.
 - `nfl-model` job (twice a day, plus Sunday morning): expected NFL spread and total per game, `state/nfl_preds.csv` and the Models tab. Reference only.
   Misses by 10.00 on spreads (close 9.72) and 10.57 on totals (close 10.32), 2020-26; no betting edge at any gap size.
@@ -23,7 +23,7 @@ _Updated 2026-12-21. One page. Overwrite stale lines, don't append a log._
 - History: CBB from 2003 in `data/cbb/hist_*`, NFL from 1999 in `data/nfl/` (lists: top of `models/*/history.py`). Use it for new tests.
 - `nfl-us-prices` job (daily): real Polymarket US prices for every market of each 2026 NFL game, props and halves included
   (`data/nfl/us_prices/`). `backtest/nfl_thin.py` tests rules on them: 52 tried, 1 passed (first-half team totals, mostly weeks 1-2).
-- NFL weather, home/road and team-stat angles (65 rules, `backtest/nfl_angles.py`): none pass every check. Best leads: `nfl_weather_unders` (59.1% since 2017; on day-ahead forecasts 54.4% on 169, not yet paper tracked) and `nfl_special_teams` (56.8%).
+- NFL weather, home/road and team-stat angles (65 rules, `backtest/nfl_angles.py`): none pass every check. Best leads: `nfl_weather_unders` (59.1% since 2017; on day-ahead forecasts 54.4% on 169, paper tracked as `nfl_weather`) and `nfl_special_teams` (56.8%).
 - NFL matchup, coach and QB spots (80 rules): none pass. Records by spot: `backtest/nfl_spots_people.csv`. Only lead: `nfl_fade_rush_mismatch`.
 
 ## Open
