@@ -1,8 +1,6 @@
 name: copy-sizes
 # Trader bet sizes for the bet-size backtest. Reuses the backtest-history checkpoints from the Actions cache.
 on:
-  push:
-    paths: ["backtest/size_traders.txt", "backtest/pull_sizes.py", ".github/workflows/copy-sizes.yml"]
   workflow_dispatch:
 permissions: {contents: write}
 jobs:
