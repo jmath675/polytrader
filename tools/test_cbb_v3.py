@@ -41,6 +41,15 @@ later = now.assign(points=9999, minutes=1)
 assert v3.preseason(end, last, later, conf) == r                              # this season's stats are never used
 assert "E" not in v3.preseason(end, last, now, {**conf, "E": 1})             # new D1 team: no prior
 
+# listed rosters: only teams that haven't played are looked up, and a list that is too short to be real is ignored
+ps, asked = last.assign(season=2026), []
+ps = pd.concat([ps, ps[ps.team_id.eq("A")].assign(season=2027)])
+lists = {"B": ["C0"] + list("abcdefg"), "C": ["B0"], "D": []}
+n = v3.add_rosters(ps, 2027, "ABCD", lambda t: asked.append(t) or lists[t]); n = n[n.season == 2027]
+assert sorted(asked) == ["B", "C", "D"] and set(n.team_id) == {"A", "B"}, (asked, n)
+q = v3.preseason(end, last, n, conf)
+assert q["C"] == q["D"] == r["D"] and q["B"] != q["C"], q
+
 # market: a home favourite by 4 with a total of 150 counts as 77-73, whatever the real score; no line = left out
 real = v3.pd.read_csv
 v3.pd.read_csv = lambda f: pd.DataFrame({"event_id": [1], "close_spread": [-4.], "close_total": [150.]})

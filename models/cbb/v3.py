@@ -8,8 +8,10 @@
 Cut 2026-12-22, no worse without them (ideas.csv, cbb_cut_inputs): players kept, a home edge relearned daily, result vs closing total on totals
 Weights were fit on 2009-2023 and scored on 2024-27. Player value = Game Score per minute above a bench player x minutes per game.
 Usage: python models/cbb/v3.py  -> backtest (2024-27, about 1 minute)"""
+from concurrent.futures import ThreadPoolExecutor
+from urllib.error import HTTPError
 import numpy as np, pandas as pd
-import history as H, ratings as R
+import history as H, pull, ratings as R
 LUCK, CARRY, P = 0.4, 0.9, dict(lam=5.0, half_life=150.0, hca_pen=1e9)   # home edge fixed at 3.0
 OFF = dict(own=.822, lost=-.195, tin=.108, conf=.194)
 DEF = dict(own=.738, lost=-.034, tin=.031, conf=.239)
@@ -92,6 +94,7 @@ def box_counts(g, box):
 
 def total_inputs(g, season, tab, prior):
     """The inputs only totals use, one row per game: the faster points rating (quick) and BOX. Box ratings start from 0.6 x last season's."""
+    if g.empty: return pd.DataFrame(index=g.index, columns=["quick"] + BOX, dtype=float)   # before the season's first result
     box, last = tab["team_box"], R.load(season - 1)
     y = box_counts(last, box[box.season == season - 1]); mu = np.nanmean(y, axis=(0, 1))
     end = daily(last, y, {}, mu, **BOX_P)[1]
@@ -138,8 +141,26 @@ def tables(live=None):
     out = {}
     for name, f in (("games", H.games), ("team_box", H.team_box), ("player_seasons", H.players)):
         d = pd.read_csv(f"data/cbb/hist_{name}.csv.gz", low_memory=False)
-        out[name] = d if live is None else pd.concat([d[d.season != live], f(live)])
+        if live is not None:
+            try: d = pd.concat([d[d.season != live], f(live)])
+            except HTTPError as x:   # box score files don't exist until the first games are played
+                if x.code != 404 or name == "games": raise
+                d = d[d.season != live]
+        out[name] = d
     return out
+
+
+def espn_roster(team):
+    r = pull.get(f"https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/{team}/roster")
+    return [int(a["id"]) for a in r.json().get("athletes", [])] if r is not None else []
+
+
+def add_rosters(p, season, teams, fetch=espn_roster):
+    """Player-season rows plus ESPN's listed roster for teams that haven't played this season. Without it the model assumes average turnover,
+    which costs 0.3 points a game in week one. Under 8 names = not published yet, still average turnover."""
+    todo = sorted(set(teams) - set(p[p.season == season].team_id))
+    with ThreadPoolExecutor(6) as ex: got = dict(zip(todo, ex.map(fetch, todo)))
+    return pd.concat([p, pd.DataFrame([(season, t, a) for t, ids in got.items() if len(ids) >= 8 for a in ids], columns=["season", "team_id", "athlete_id"])])
 
 
 def walk(first, last, tab, step=7):
@@ -186,14 +207,15 @@ def predict_small(up, g, prior, asof, first=2020):
 
 def upcoming(up, season):
     """Predictions for the games in `up`, and which of them are against a small school. Also saves this season's walk-forward ones, with final scores, as the track record."""
-    tab = tables(live=season)
+    tab, old = tables(live=season), R.load(season - 1)
+    tab["player_seasons"] = add_rosters(tab["player_seasons"], season, set(old.home_id) | set(old.away_id))
     out, g, prior = walk(season, season, tab, step=1)
     d, real = out[season], R.load(season).set_index("event_id")
     for c in ("home_score", "away_score"):
         d[c] = d.event_id.map(real[c])   # training scores have shooting luck removed
     d[["day", "event_id", "home", "away", "neutral", "home_score", "away_score", "pred_margin", "pred_total"]].round({"pred_margin": 2, "pred_total": 1, "home_score": 0, "away_score": 0}).to_csv(
         f"data/cbb/preds_v3_{season}.csv.gz", index=False)
-    asof, teams = pd.Timestamp.now(tz="UTC").floor("D"), set(g.home_id) | set(g.away_id)
+    asof, teams = pd.Timestamp.now(tz="UTC").floor("D"), set(g.home_id) | set(g.away_id) | set(prior)
     own, mkt = R.predict(up, R.fit(g, asof, prior, **P)), R.predict(up, R.fit(market(g, season), asof, prior, **MARKET))
     margin = M_W[0] * own[0] + M_W[1] * mkt[0]
     new = up[["home_id", "away_id"]].assign(day=(pd.to_datetime(up.date, utc=True) - pd.Timedelta(hours=10)).dt.floor("D"), own=own[1], mkt=mkt[1], close=np.nan)
