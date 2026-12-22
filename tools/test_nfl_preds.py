@@ -37,6 +37,21 @@ gx = ln.assign(home_qbx=ln.home_qbv, away_qbx=ln.away_qbv); wk = max(gx.week)
 hid = gx.assign(**{c: np.where(gx.week == wk, 99.0, gx[c]) for c in ("spread_line", "total_line", "result", "home_score")})
 assert np.allclose(*[x[x.week == wk][["margin", "points"]] for x in (N.walk(gx, 2020), N.walk(hid, 2020))])   # a week's own lines can't leak in
 
+# starter: the schedule's name first, then the depth chart; blanks and Out/Doubtful QBs are skipped, for that week only
+chart, out = [("a", "A"), ("b", "B")], {(5, "s"), (5, "a")}
+assert [N.starter(l, chart, w, out)[0] for l, w in ((("s", "S"), 4), (("s", "S"), 5), ((np.nan, np.nan), 4), ((np.nan, np.nan), 5))] == ["s", "b", "a", "b"]
+assert N.starter((np.nan, np.nan), [], 4, out) == (None, "unknown")
+
+# weather: rain adds up over the kickoff hour and the next three, only for games within a day; domes get none
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from polytrader import model_bets as MB
+now = pd.Timestamp("2026-01-04T15:00Z")
+MB.forecast = lambda team, start: {"time": list(pd.date_range(start.floor("D"), periods=48, freq="h").strftime("%Y-%m-%dT%H:00")),
+                                   "wind_speed_10m": list(range(48)), "precipitation": [9.0] * 18 + [0.5] * 4 + [9.0] * 26}
+up = N.add_weather(pd.DataFrame({"home_team": ["BUF", "BUF", "DET"], "location": "Home", "indoor": [0.0, 0.0, 1.0],
+                                 "start": pd.to_datetime(["2026-01-04T18:00Z", "2026-01-06T18:00Z", "2026-01-04T18:00Z"])}), now)
+assert up.rain[0] == 2.0 and up.rain[1:].isna().all() and list(up.mph) == [18, 18, 0], up
+
 # QB value: only dropbacks before the game count, unknown QBs get replacement level
 gg = pd.DataFrame({"game_id": ["1", "2"], "gameday": pd.to_datetime(["2020-09-01", "2020-09-08"]), "home_qb": ["q", "q"], "away_qb": [None, "x"]})
 qb = pd.DataFrame({"game_id": ["1", "1"], "season": 2020, "id": ["q", "z"], "dropbacks": [150, 150], "epa": [30.0, -30.0]})
