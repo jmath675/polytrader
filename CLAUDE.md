@@ -2,14 +2,18 @@
 
 Copies profitable Polymarket traders on Polymarket US. **Real money is on.**
 
+**Subagents:** your brief is your context. Skip the start, end and reply steps below, and open only the files it names.
+
 ## Start of a thread
 1. Read `STATE.md` (one page: where things stand).
-2. Testing an idea? `grep -i <word> ideas.csv` first. If it's there, report that row and don't re-test.
-3. Open anything else only when the task needs it: `MAP.md` (what lives where), `README.md` (how the bot works),
+2. Testing an idea? `grep -i <word> ideas.csv` first. If it's there, report that row and don't re-test. Rows are long,
+   so list names with `cut -d: -f1 ideas.csv | grep -i <word>` when the word is broad (nfl, cbb).
+3. Open anything else only when the task needs it: `MAP.md` (task to file, saved data), `README.md` (how the bot works),
    `GO_LIVE.md` (before touching real money).
 
 ## End of a thread
-1. Edit `STATE.md` in your PR: change what moved, delete what's stale, keep it under 40 lines.
+1. Edit `STATE.md` in your PR: change what moved, delete what's stale, keep it under 40 short lines.
+   Test numbers go in `ideas.csv`, not here.
 2. Tested something outside the nightly queue? Add one row to `ideas.csv`.
 3. Next phase or new topic: tell Josh to start a fresh thread. `STATE.md` is the handoff, so don't write another doc.
 
@@ -32,8 +36,7 @@ Copies profitable Polymarket traders on Polymarket US. **Real money is on.**
 - `main` gets a commit every few minutes: fetch with `--depth 1`, and avoid long `git log` or `git fetch` history.
 
 ## Subagents
-- Do it yourself by default. Each subagent starts cold and re-reads everything.
-- Use them only for parallel, independent work, or to keep a big search out of this thread.
+- Do it yourself by default. Use them only for parallel, independent work, or to keep a big search out of this thread.
 - Always use the brief in `.claude/skills/opus-coordinator/SKILL.md` (150-word reply cap).
 
 ## Code
