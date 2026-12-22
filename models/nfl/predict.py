@@ -173,7 +173,7 @@ def upcoming(g, now, days=8):
 
 def add_weather(up, now):
     sys.path.insert(0, ".")
-    from polytrader.model_bets import STADIUMS, forecast
+    from models.model_bets import STADIUMS, forecast
     up["forecast"] = up["rain"] = np.nan
     for i, r in up[(up.indoor == 0) & (up.location == "Home") & up.home_team.isin(STADIUMS)].iterrows():
         try:

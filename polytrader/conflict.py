@@ -17,7 +17,8 @@ import csv
 import os
 from collections import defaultdict
 
-from . import api, config as C
+from shared import api
+from . import config as C
 
 _scores = None
 

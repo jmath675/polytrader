@@ -1,8 +1,8 @@
-"""Checks for polytrader/model_bets.py: sides, settlement, P&L and the rule definitions. No network."""
+"""Checks for models/model_bets.py: sides, settlement, P&L and the rule definitions. No network."""
 import json, os, sys
 import pandas as pd
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-from polytrader import model_bets as M
+from models import model_bets as M
 
 # cover probability: a 5-point model favorite is 50/50 at -5, better than that at -3
 assert abs(M.p_cover(5, -5) - 0.5) < 1e-9 and M.p_cover(5, -3) > 0.5 > M.p_cover(5, -7)

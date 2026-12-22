@@ -5,7 +5,8 @@ same line), read the US ask 30s after the trader's fill from the public minute p
 ask is at or below the trader's price (the live US price gate). Return is after the US API taker fee, no rebate.
 Ported from losing_markets/us_real/match.py + us_px.py (Dec 10 backtest)."""
 import bisect, json, re, threading
-from . import api, config as C
+from shared import api
+from . import config as C
 from . import scout as S
 
 US_PH = "https://gateway.polymarket.us/v1/price-history"

@@ -23,7 +23,8 @@ from concurrent.futures import ThreadPoolExecutor
 
 import requests
 
-from . import api, config as C
+from shared import api
+from . import config as C
 
 DATA = "https://data-api.polymarket.com/v2"
 GAMMA = "https://gamma-api.polymarket.com"

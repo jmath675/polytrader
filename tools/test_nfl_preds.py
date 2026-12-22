@@ -44,7 +44,7 @@ assert N.starter((np.nan, np.nan), [], 4, out) == (None, "unknown")
 
 # weather: rain adds up over the kickoff hour and the next three, only for games within a day; domes get none
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-from polytrader import model_bets as MB
+from models import model_bets as MB
 now = pd.Timestamp("2026-01-04T15:00Z")
 MB.forecast = lambda team, start: {"time": list(pd.date_range(start.floor("D"), periods=48, freq="h").strftime("%Y-%m-%dT%H:00")),
                                    "wind_speed_10m": list(range(48)), "precipitation": [9.0] * 18 + [0.5] * 4 + [9.0] * 26}

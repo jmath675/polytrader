@@ -1,5 +1,5 @@
 name: model-bets
-# Paper-tracks the CBB model and five NFL rules (polytrader/model_bets.py). Commits state/model_*.csv. No real orders.
+# Paper-tracks the CBB model and five NFL rules (models/model_bets.py). Commits state/model_*.csv. No real orders.
 on:
   schedule:
     - cron: "37 * * * *"
@@ -16,7 +16,7 @@ jobs:
         with: {python-version: "3.12", cache: pip}
       - run: pip install -r requirements.txt pandas numpy
       - run: python tools/test_model_bets.py
-      - run: python -m polytrader.model_bets
+      - run: python -m models.model_bets
       - name: Commit
         if: always()
         run: |

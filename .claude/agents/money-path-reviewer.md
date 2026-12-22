@@ -1,6 +1,6 @@
 ---
 name: money-path-reviewer
-description: Reviews any diff that touches real-money or P&L code (polytrader/live_orders.py, config.py REAL, conviction.py, trust.py, fills.py, backtest/engine.py) before it is merged. Use proactively after such edits.
+description: Reviews any diff that touches real-money or P&L code (polytrader/live_orders.py, shared/us.py, config.py REAL, conviction.py, trust.py, fills.py, backtest/engine.py) before it is merged. Use proactively after such edits.
 tools: Read, Grep, Glob, Bash
 model: sonnet
 ---
