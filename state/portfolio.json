@@ -356,7 +356,7 @@
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 9348.20176390054,
+   "cash": 9248.20176390054,
    "fees": 47.94952135687484,
    "pending": {
     "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1:485642799251379611248058740193477989682557067781430341682104323508174585857": {
@@ -395,6 +395,25 @@
      "trader": "Flexandr",
      "trader_price": 0.6099998565,
      "tx": "0x526d861dda3d3919ddc80afbafb1790fa9012803a471637d86fa01595195649f",
+     "wallet": "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1"
+    },
+    "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1:844886715731476159804040340860420651794744233319626492323604497950505435137": {
+     "bid": 0.21,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0x01de305e06b881f4c2a4a2bd5ebeec6477000000000000000000000000000000",
+     "event_slug": "nhl-car-las-2026-12-21",
+     "market_slug": "nhl-car-las-2026-12-21-total-3pt5",
+     "outcome": "Under",
+     "posted_ts": 1797916743,
+     "time_utc": "2026-12-22 05:18",
+     "title": "Carolina Hurricanes vs. Vegas Golden Knights: O/U 3.5",
+     "token_id": "844886715731476159804040340860420651794744233319626492323604497950505435137",
+     "trade_ts": 1797916689,
+     "trader": "Flexandr",
+     "trader_price": 0.21,
+     "tx": "0xd84eb79e8cfab39172a510ffa77faa5d8df65950ce27864fe8a260cd7c5bd3ef",
      "wallet": "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1"
     }
    },
@@ -644,10 +663,27 @@
    "start_cash": 10000.0
   },
   "conviction": {
-   "cash": 10005.173648651378,
-   "fees": 73.2710678694699,
+   "cash": 10000.173648651378,
+   "fees": 73.44222616372986,
    "pending": {},
-   "positions": {},
+   "positions": {
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:844795716236931819479191648809336186694740988994325127569271997213530128384": {
+     "category": "Sports",
+     "condition_id": "0x01de232eaadaff3fbb26ff3de97984b42a000000000000000000000000000000",
+     "cost": 4.828841705740045,
+     "event_slug": "cbb-tmrt-david-2026-12-22",
+     "fee": 0.1711582942599559,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-22 05:14",
+     "outcome": "Davidson Wildcats",
+     "shares": 9.854778991306214,
+     "title": "Spread: Davidson Wildcats (-9.5)",
+     "token_id": "844795716236931819479191648809336186694740988994325127569271997213530128384",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.49,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    }
+   },
    "realized_pnl": 5.173648651370053,
    "start_cash": 10000.0
   },
@@ -998,8 +1034,8 @@
    "start_cash": 10000.0
   },
   "homerunhazard": {
-   "cash": 5832.86801893609,
-   "fees": 2773.8583196143063,
+   "cash": 5812.86801893609,
+   "fees": 2774.4647710929657,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:474972469212935074320417794382566609857035911645907463369046448629849522176": {
@@ -1274,6 +1310,22 @@
      "trader_price": 0.47,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:730925120157645112115156260149854325490659920643038742763921528269855260673": {
+     "category": "Sports",
+     "condition_id": "0x019db05f8388d7a0f132ea74920ca5bd67000000000000000000000000000000",
+     "cost": 9.71637889991158,
+     "event_slug": "cbb-merc-tentch-2026-12-22",
+     "fee": 0.28362110008841906,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-22 05:17",
+     "outcome": "Mercer Bears",
+     "shares": 16.75237741364066,
+     "title": "Spread: Tennessee Tech Golden Eagles (-14.5)",
+     "token_id": "730925120157645112115156260149854325490659920643038742763921528269855260673",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.57,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:732682608673907751856017302906479014422662496113937521448235810250045784064": {
      "category": "Sports",
      "condition_id": "0x019eaf0462cd986b9c2b28cd60518838f6000000000000000000000000000000",
@@ -1450,6 +1502,22 @@
      "trader_price": 0.49,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:846601977087470651427733921311356850811063751680093689595891062306185936896": {
+     "category": "Sports",
+     "condition_id": "0x01df28e49b20d5cf6259b158a7af47586d000000000000000000000000000000",
+     "cost": 9.677169621429124,
+     "event_slug": "cbb-merc-tentch-2026-12-22",
+     "fee": 0.32283037857087565,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-22 05:17",
+     "outcome": "Tennessee Tech Golden Eagles",
+     "shares": 18.609941579671393,
+     "title": "Spread: Tennessee Tech Golden Eagles (-12.5)",
+     "token_id": "846601977087470651427733921311356850811063751680093689595891062306185936896",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.52,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:856133776774159732698290105871764047713108204727913020030017811091749339137": {
      "category": "Sports",
      "condition_id": "0x01e48df6b4cacfa13742de576471e17b81000000000000000000000000000000",
@@ -1583,8 +1651,8 @@
    "start_cash": 10000.0
   },
   "hrh_filtered": {
-   "cash": 8354.529513923993,
-   "fees": 1449.0017653777466,
+   "cash": 8334.529513923993,
+   "fees": 1449.6082168564058,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:474972469212935074320417794382566609857035911645907463369046448629849522176": {
@@ -1747,6 +1815,22 @@
      "trader_price": 0.47,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:730925120157645112115156260149854325490659920643038742763921528269855260673": {
+     "category": "Sports",
+     "condition_id": "0x019db05f8388d7a0f132ea74920ca5bd67000000000000000000000000000000",
+     "cost": 9.71637889991158,
+     "event_slug": "cbb-merc-tentch-2026-12-22",
+     "fee": 0.28362110008841906,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-22 05:17",
+     "outcome": "Mercer Bears",
+     "shares": 16.75237741364066,
+     "title": "Spread: Tennessee Tech Golden Eagles (-14.5)",
+     "token_id": "730925120157645112115156260149854325490659920643038742763921528269855260673",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.57,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:732682608673907751856017302906479014422662496113937521448235810250045784064": {
      "category": "Sports",
      "condition_id": "0x019eaf0462cd986b9c2b28cd60518838f6000000000000000000000000000000",
@@ -1875,6 +1959,22 @@
      "trader_price": 0.49,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:846601977087470651427733921311356850811063751680093689595891062306185936896": {
+     "category": "Sports",
+     "condition_id": "0x01df28e49b20d5cf6259b158a7af47586d000000000000000000000000000000",
+     "cost": 9.677169621429124,
+     "event_slug": "cbb-merc-tentch-2026-12-22",
+     "fee": 0.32283037857087565,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-22 05:17",
+     "outcome": "Tennessee Tech Golden Eagles",
+     "shares": 18.609941579671393,
+     "title": "Spread: Tennessee Tech Golden Eagles (-12.5)",
+     "token_id": "846601977087470651427733921311356850811063751680093689595891062306185936896",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.52,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:856133776774159732698290105871764047713108204727913020030017811091749339137": {
      "category": "Sports",
      "condition_id": "0x01e48df6b4cacfa13742de576471e17b81000000000000000000000000000000",
@@ -1960,8 +2060,8 @@
    "start_cash": 10000.0
   },
   "hrh_filtered_scaled": {
-   "cash": 7709.85258230622,
-   "fees": 1995.513716089661,
+   "cash": 7679.85258230622,
+   "fees": 1996.42339330765,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:474972469212935074320417794382566609857035911645907463369046448629849522176": {
@@ -2124,6 +2224,22 @@
      "trader_price": 0.47,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:730925120157645112115156260149854325490659920643038742763921528269855260673": {
+     "category": "Sports",
+     "condition_id": "0x019db05f8388d7a0f132ea74920ca5bd67000000000000000000000000000000",
+     "cost": 14.574568349867372,
+     "event_slug": "cbb-merc-tentch-2026-12-22",
+     "fee": 0.4254316501326287,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-22 05:17",
+     "outcome": "Mercer Bears",
+     "shares": 25.128566120460988,
+     "title": "Spread: Tennessee Tech Golden Eagles (-14.5)",
+     "token_id": "730925120157645112115156260149854325490659920643038742763921528269855260673",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.57,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:732682608673907751856017302906479014422662496113937521448235810250045784064": {
      "category": "Sports",
      "condition_id": "0x019eaf0462cd986b9c2b28cd60518838f6000000000000000000000000000000",
@@ -2252,6 +2368,22 @@
      "trader_price": 0.49,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:846601977087470651427733921311356850811063751680093689595891062306185936896": {
+     "category": "Sports",
+     "condition_id": "0x01df28e49b20d5cf6259b158a7af47586d000000000000000000000000000000",
+     "cost": 14.515754432143687,
+     "event_slug": "cbb-merc-tentch-2026-12-22",
+     "fee": 0.48424556785631345,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-22 05:17",
+     "outcome": "Tennessee Tech Golden Eagles",
+     "shares": 27.91491236950709,
+     "title": "Spread: Tennessee Tech Golden Eagles (-12.5)",
+     "token_id": "846601977087470651427733921311356850811063751680093689595891062306185936896",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.52,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:856133776774159732698290105871764047713108204727913020030017811091749339137": {
      "category": "Sports",
      "condition_id": "0x01e48df6b4cacfa13742de576471e17b81000000000000000000000000000000",
@@ -2337,10 +2469,27 @@
    "start_cash": 10000.0
   },
   "hrh_usgate": {
-   "cash": 10040.707155092949,
-   "fees": 85.51877745473392,
+   "cash": 10030.707155092949,
+   "fees": 85.86109404325383,
    "pending": {},
-   "positions": {},
+   "positions": {
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:844795716236931819479191648809336186694740988994325127569271997213530128384": {
+     "category": "Sports",
+     "condition_id": "0x01de232eaadaff3fbb26ff3de97984b42a000000000000000000000000000000",
+     "cost": 9.65768341148009,
+     "event_slug": "cbb-tmrt-david-2026-12-22",
+     "fee": 0.3423165885199118,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-22 05:14",
+     "outcome": "Davidson Wildcats",
+     "shares": 19.709557982612427,
+     "title": "Spread: Davidson Wildcats (-9.5)",
+     "token_id": "844795716236931819479191648809336186694740988994325127569271997213530128384",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.49,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    }
+   },
    "realized_pnl": 40.70715509295814,
    "start_cash": 10000.0
   },
@@ -8098,7 +8247,7 @@
    "positions": {
     "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:605339370500239112592855835428801055854749695565929158077331787530211688449": {
      "category": "Sports",
-     "co_checks": 151,
+     "co_checks": 152,
      "co_hit": {},
      "co_last": 0.48,
      "co_max": 0.5,
@@ -8122,7 +8271,7 @@
     },
     "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:674891823031714092896179502268392920002591189185564841724403557260146507777": {
      "category": "Sports",
-     "co_checks": 80,
+     "co_checks": 81,
      "co_hit": {},
      "co_last": 0.5,
      "co_max": 0.5,
@@ -8146,7 +8295,7 @@
     },
     "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:725353427970925818895106014150409227272479526742849484902415035705411502081": {
      "category": "Sports",
-     "co_checks": 68,
+     "co_checks": 69,
      "co_hit": {
       "0.15": [
        0.15,
@@ -8183,7 +8332,7 @@
     },
     "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:759465134975282297786556656806349157446992381180960180567519858201215369217": {
      "category": "Sports",
-     "co_checks": 57,
+     "co_checks": 58,
      "co_hit": {},
      "co_last": 0.49,
      "co_max": 0.49,
@@ -8307,10 +8456,27 @@
    "start_cash": 10000.0
   },
   "takentrades": {
-   "cash": 9954.445282609826,
-   "fees": 57.28363501370672,
+   "cash": 9944.445282609826,
+   "fees": 57.625951602226635,
    "pending": {},
-   "positions": {},
+   "positions": {
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:844795716236931819479191648809336186694740988994325127569271997213530128384": {
+     "category": "Sports",
+     "condition_id": "0x01de232eaadaff3fbb26ff3de97984b42a000000000000000000000000000000",
+     "cost": 9.65768341148009,
+     "event_slug": "cbb-tmrt-david-2026-12-22",
+     "fee": 0.3423165885199118,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-22 05:14",
+     "outcome": "Davidson Wildcats",
+     "shares": 19.709557982612427,
+     "title": "Spread: Davidson Wildcats (-9.5)",
+     "token_id": "844795716236931819479191648809336186694740988994325127569271997213530128384",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.49,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    }
+   },
    "realized_pnl": -45.55471739018394,
    "start_cash": 10000.0
   },
@@ -8517,7 +8683,7 @@
     },
     "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:605339370500239112592855835428801055854749695565929158077331787530211688449": {
      "category": "Sports",
-     "co_checks": 151,
+     "co_checks": 152,
      "co_hit": {},
      "co_last": 0.48,
      "co_max": 0.5,
@@ -8540,7 +8706,7 @@
     },
     "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:674891823031714092896179502268392920002591189185564841724403557260146507777": {
      "category": "Sports",
-     "co_checks": 80,
+     "co_checks": 81,
      "co_hit": {},
      "co_last": 0.5,
      "co_max": 0.5,
@@ -8563,7 +8729,7 @@
     },
     "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:725353427970925818895106014150409227272479526742849484902415035705411502081": {
      "category": "Sports",
-     "co_checks": 68,
+     "co_checks": 69,
      "co_hit": {
       "0.15": [
        0.15,
@@ -8599,7 +8765,7 @@
     },
     "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:759465134975282297786556656806349157446992381180960180567519858201215369217": {
      "category": "Sports",
-     "co_checks": 57,
+     "co_checks": 58,
      "co_hit": {},
      "co_last": 0.49,
      "co_max": 0.49,
@@ -8697,7 +8863,7 @@
   "consistent:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796616614,
   "consistent:0x054964a95e2cb3fc2105a62a1edf3da44979c052": 1797250428,
   "consistent:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796483447,
-  "consistent:0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1": 1797916347,
+  "consistent:0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1": 1797916689,
   "consistent:0x16c11e81ae63ae5e8f90c0008fe692e3c4fd2cb5": 1797819404,
   "consistent:0x1a5c09d9a082aaf2a543b1fc7bce36c41dd8a375": 1797169849,
   "consistent:0x252efee5f0622bdcdd48c11d3103fdf23bab89aa": 1797792338,
@@ -8763,7 +8929,7 @@
   "consistent_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796616614,
   "consistent_limit:0x054964a95e2cb3fc2105a62a1edf3da44979c052": 1797250428,
   "consistent_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796483447,
-  "consistent_limit:0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1": 1797916347,
+  "consistent_limit:0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1": 1797916689,
   "consistent_limit:0x16c11e81ae63ae5e8f90c0008fe692e3c4fd2cb5": 1797819404,
   "consistent_limit:0x1a5c09d9a082aaf2a543b1fc7bce36c41dd8a375": 1797169849,
   "consistent_limit:0x252efee5f0622bdcdd48c11d3103fdf23bab89aa": 1797792338,
@@ -8823,7 +8989,7 @@
   "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796616295,
   "consistent_limit:0xf7f0d598206bab7f3ebaaca96ad7e13dd8a6def5": 1797904328,
   "consistent_limit:0xfcbe3a79a2d0427f33e529c37413cff422c80c7a": 1797862892,
-  "conviction:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797916629,
+  "conviction:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797916641,
   "conviction:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1797890343,
   "conviction:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797916632,
   "conviction:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797791961,
@@ -8853,7 +9019,7 @@
   "edge_sized_usgate:0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": 1797890135,
   "edge_sized_usgate:0x44d96b8f1d8a5ed20f902b9f1f01efeeb0341bc7": 1797908055,
   "edge_sized_usgate:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796678228,
-  "edge_sized_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797916629,
+  "edge_sized_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797916641,
   "edge_sized_usgate:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796700494,
   "edge_sized_usgate:0x5559149a3cad2939ddadbbb7b52a4a48b0cb7c30": 1797913053,
   "edge_sized_usgate:0x56280cd4cf8f902b3971338ddb04038e9dbfabbc": 1797907449,
@@ -8877,10 +9043,10 @@
   "edge_sized_usgate:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1797866927,
   "edge_sized_usgate:0xeecca68c6ba447d104fe8945aa143344dd858392": 1797891975,
   "edge_sized_usgate:0xf64745161e46cbd2143f021edd92cf6bed850ccb": 1797913403,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797916629,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797916629,
-  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797916629,
-  "hrh_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797916629,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797916641,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797916641,
+  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797916641,
+  "hrh_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797916641,
   "millionaires:0x44c1dfe43260c94ed4f1d00de2e1f80fb113ebc1": 1796151890,
   "millionaires:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
@@ -8975,7 +9141,7 @@
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796427817,
   "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796483447,
   "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796643905,
-  "nonsports_limit:0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1": 1797916347,
+  "nonsports_limit:0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1": 1797916689,
   "nonsports_limit:0x16c11e81ae63ae5e8f90c0008fe692e3c4fd2cb5": 1797819404,
   "nonsports_limit:0x1a5c09d9a082aaf2a543b1fc7bce36c41dd8a375": 1797169849,
   "nonsports_limit:0x1d1ade627d0bb0205758580b20d808573e720df6": 1797914613,
@@ -9116,7 +9282,7 @@
   "slices_usgate:0xd0e583f76a339219339d3c17f019460ab7839105": 1797405379,
   "slices_usgate:0xd2655a6685532f307475a7387cb7324514905521": 1797909960,
   "slices_usgate:0xeecca68c6ba447d104fe8945aa143344dd858392": 1797891975,
-  "takentrades:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797916629,
+  "takentrades:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797916641,
   "takentrades:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1797890343,
   "takentrades:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797916632,
   "takentrades:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797791961,
@@ -9262,7 +9428,7 @@
   "us_usgate:0xedbb42bbfc9ad660396989a0aafebdb724f8c766": 1797280518,
   "us_usgate:0xfb88f6a86b877d2704328fc9f1ed63b41f8b0e4c": 1797307409
  },
- "last_run_utc": "2026-12-22 05:17",
+ "last_run_utc": "2026-12-22 05:19",
  "taker_wait": {
   "clv_usgate|0x3d63c19590696a17cb137fd184ec1a44b865919077d91101777700fd9554d561|1614966996620387701432394864791536852850385298297862546604616675898922369024": {
    "book": "clv_usgate",
@@ -9464,34 +9630,6 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
-  "conviction|0x43d853d5d78f9a0974d363bc756a1fb9daa6bb716953f73b6f1200b51f78ea32|545148008727864929806971831703682104955603623544827955818950458987316772864": {
-   "book": "conviction",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01348af778576c3f814699be8ed9f178bf000000000000000000000000000000",
-    "event_slug": "cbb-stbr-brown-2026-12-22",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Over",
-    "outcome_index": 0,
-    "price": 0.46,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 189.0,
-    "slug": "cbb-stbr-brown-2026-12-22-total-138pt5",
-    "timestamp": 1797916418,
-    "title": "Stony Brook Seawolves vs. Brown Bears: O/U 138.5",
-    "token_id": "545148008727864929806971831703682104955603623544827955818950458987316772864",
-    "transaction_hash": "0x43d853d5d78f9a0974d363bc756a1fb9daa6bb716953f73b6f1200b51f78ea32",
-    "type": "TRADE",
-    "usdc_size": 89.28738
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
   "conviction|0x5411af9eb9a5d0d84e094a8014df0416b3de4ba1f1779a8877f28e290523989a|829804425401577127015041772913473745809566864741853805397918084887880925184": {
    "book": "conviction",
    "tr": {
@@ -9555,26 +9693,26 @@
     "condition_id": "0x01df28e49b20d5cf6259b158a7af47586d000000000000000000000000000000",
     "event_slug": "cbb-merc-tentch-2026-12-22",
     "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "VeryLucky888",
+    "name": "HomeRunHazard",
     "outcome": "Tennessee Tech Golden Eagles",
     "outcome_index": 0,
     "price": 0.52,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image": "",
     "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
+    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+    "pseudonym": "Powerless-Savannah",
     "side": "BUY",
-    "size": 250.0,
+    "size": 765.25,
     "slug": "cbb-merc-tentch-2026-12-22-spread-home-12pt5",
     "timestamp": 1797916632,
     "title": "Spread: Tennessee Tech Golden Eagles (-12.5)",
     "token_id": "846601977087470651427733921311356850811063751680093689595891062306185936896",
     "transaction_hash": "0x714d5f5c4e4da2b18ec4eaa4d42a717c5ffa688a1c073c8e7f394a4c794a6158",
     "type": "TRADE",
-    "usdc_size": 130.0
+    "usdc_size": 397.93
    },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
   "conviction|0x876e4a9ecd979bdf05d634fd8c343f783ca940a77cd7b3479ead8bed4b2fff30|732682608673907751856017302906479014422662496113937521448235810250045784064": {
    "book": "conviction",
@@ -9600,34 +9738,6 @@
     "transaction_hash": "0x876e4a9ecd979bdf05d634fd8c343f783ca940a77cd7b3479ead8bed4b2fff30",
     "type": "TRADE",
     "usdc_size": 1.595455
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "conviction|0x8c4ea823c33767848830e11fc9a7a2df83c877c2f8a026271d5cf42af2924038|844795716236931819479191648809336186694740988994325127569271997213530128384": {
-   "book": "conviction",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01de232eaadaff3fbb26ff3de97984b42a000000000000000000000000000000",
-    "event_slug": "cbb-tmrt-david-2026-12-22",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Davidson Wildcats",
-    "outcome_index": 0,
-    "price": 0.49,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 5.0,
-    "slug": "cbb-tmrt-david-2026-12-22-spread-home-9pt5",
-    "timestamp": 1797916494,
-    "title": "Spread: Davidson Wildcats (-9.5)",
-    "token_id": "844795716236931819479191648809336186694740988994325127569271997213530128384",
-    "transaction_hash": "0x8c4ea823c33767848830e11fc9a7a2df83c877c2f8a026271d5cf42af2924038",
-    "type": "TRADE",
-    "usdc_size": 2.512475
    },
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
@@ -9688,6 +9798,34 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
+  "conviction|0x975df0de177d3c9bdd7694ca9016ff4e19de30708acf98cce0b27709cf091ee6|732682608673907751856017302906479014422662496113937521448235810250045784064": {
+   "book": "conviction",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x019eaf0462cd986b9c2b28cd60518838f6000000000000000000000000000000",
+    "event_slug": "cbb-tmrt-david-2026-12-22",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "HomeRunHazard",
+    "outcome": "Davidson Wildcats",
+    "outcome_index": 0,
+    "price": 0.4500000046,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+    "pseudonym": "Powerless-Savannah",
+    "side": "BUY",
+    "size": 10.909091,
+    "slug": "cbb-tmrt-david-2026-12-22-spread-home-10pt5",
+    "timestamp": 1797916632,
+    "title": "Spread: Davidson Wildcats (-10.5)",
+    "token_id": "732682608673907751856017302906479014422662496113937521448235810250045784064",
+    "transaction_hash": "0x975df0de177d3c9bdd7694ca9016ff4e19de30708acf98cce0b27709cf091ee6",
+    "type": "TRADE",
+    "usdc_size": 4.909091
+   },
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
   "conviction|0xc337981e04d8dff66e05c9bab4bcf6907f619d421a1e37547999e2a65091326a|732682608673907751856017302906479014422662496113937521448235810250045784064": {
    "book": "conviction",
    "tr": {
@@ -9712,34 +9850,6 @@
     "transaction_hash": "0xc337981e04d8dff66e05c9bab4bcf6907f619d421a1e37547999e2a65091326a",
     "type": "TRADE",
     "usdc_size": 8.181
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "conviction|0xd9b3839a321c5730fce7712868305f43a1361185624d666d61b0b5ebc371fe24|716717058535422271761999785019662107149673598135336109684618955157902721024": {
-   "book": "conviction",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x0195a5c137dd6319733ea07f7d91e58bb3000000000000000000000000000000",
-    "event_slug": "nfl-buf-den-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png",
-    "name": "HomeRunHazard",
-    "outcome": "Over",
-    "outcome_index": 0,
-    "price": 0.54,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 379.0,
-    "slug": "nfl-buf-den-2026-12-25-total-50pt5",
-    "timestamp": 1797916088,
-    "title": "Bills vs. Broncos: O/U 50.5",
-    "token_id": "716717058535422271761999785019662107149673598135336109684618955157902721024",
-    "transaction_hash": "0xd9b3839a321c5730fce7712868305f43a1361185624d666d61b0b5ebc371fe24",
-    "type": "TRADE",
-    "usdc_size": 204.66
    },
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
@@ -9856,34 +9966,6 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "conviction|0xff38e70ca6d1e4151d10d41d96179497afe32390ffee8953e6397bbea964246b|875036562958161118671203698363851770594212980063853624939390318720040566785": {
-   "book": "conviction",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01ef40ce039605f17bd4ad387ffbd7f012000000000000000000000000000000",
-    "event_slug": "cbb-merc-tentch-2026-12-22",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Mercer Bears",
-    "outcome_index": 1,
-    "price": 0.5,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 5.0,
-    "slug": "cbb-merc-tentch-2026-12-22-spread-home-13pt5",
-    "timestamp": 1797916629,
-    "title": "Spread: Tennessee Tech Golden Eagles (-13.5)",
-    "token_id": "875036562958161118671203698363851770594212980063853624939390318720040566785",
-    "transaction_hash": "0xff38e70ca6d1e4151d10d41d96179497afe32390ffee8953e6397bbea964246b",
-    "type": "TRADE",
-    "usdc_size": 2.5625
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
   "hrh_usgate|0x162a023648cf1f9af2104efc799956e1c1bee1cc9f13b0ca8b4063dfc1b0bc5a|732682608673907751856017302906479014422662496113937521448235810250045784064": {
    "book": "hrh_usgate",
    "tr": {
@@ -9968,34 +10050,6 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
-  "hrh_usgate|0x43d853d5d78f9a0974d363bc756a1fb9daa6bb716953f73b6f1200b51f78ea32|545148008727864929806971831703682104955603623544827955818950458987316772864": {
-   "book": "hrh_usgate",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01348af778576c3f814699be8ed9f178bf000000000000000000000000000000",
-    "event_slug": "cbb-stbr-brown-2026-12-22",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Over",
-    "outcome_index": 0,
-    "price": 0.46,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 189.0,
-    "slug": "cbb-stbr-brown-2026-12-22-total-138pt5",
-    "timestamp": 1797916418,
-    "title": "Stony Brook Seawolves vs. Brown Bears: O/U 138.5",
-    "token_id": "545148008727864929806971831703682104955603623544827955818950458987316772864",
-    "transaction_hash": "0x43d853d5d78f9a0974d363bc756a1fb9daa6bb716953f73b6f1200b51f78ea32",
-    "type": "TRADE",
-    "usdc_size": 89.28738
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
   "hrh_usgate|0x5411af9eb9a5d0d84e094a8014df0416b3de4ba1f1779a8877f28e290523989a|829804425401577127015041772913473745809566864741853805397918084887880925184": {
    "book": "hrh_usgate",
    "tr": {
@@ -10052,6 +10106,34 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
+  "hrh_usgate|0x714d5f5c4e4da2b18ec4eaa4d42a717c5ffa688a1c073c8e7f394a4c794a6158|846601977087470651427733921311356850811063751680093689595891062306185936896": {
+   "book": "hrh_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01df28e49b20d5cf6259b158a7af47586d000000000000000000000000000000",
+    "event_slug": "cbb-merc-tentch-2026-12-22",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "HomeRunHazard",
+    "outcome": "Tennessee Tech Golden Eagles",
+    "outcome_index": 0,
+    "price": 0.52,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+    "pseudonym": "Powerless-Savannah",
+    "side": "BUY",
+    "size": 765.25,
+    "slug": "cbb-merc-tentch-2026-12-22-spread-home-12pt5",
+    "timestamp": 1797916632,
+    "title": "Spread: Tennessee Tech Golden Eagles (-12.5)",
+    "token_id": "846601977087470651427733921311356850811063751680093689595891062306185936896",
+    "transaction_hash": "0x714d5f5c4e4da2b18ec4eaa4d42a717c5ffa688a1c073c8e7f394a4c794a6158",
+    "type": "TRADE",
+    "usdc_size": 397.93
+   },
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
   "hrh_usgate|0x876e4a9ecd979bdf05d634fd8c343f783ca940a77cd7b3479ead8bed4b2fff30|732682608673907751856017302906479014422662496113937521448235810250045784064": {
    "book": "hrh_usgate",
    "tr": {
@@ -10076,34 +10158,6 @@
     "transaction_hash": "0x876e4a9ecd979bdf05d634fd8c343f783ca940a77cd7b3479ead8bed4b2fff30",
     "type": "TRADE",
     "usdc_size": 1.595455
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "hrh_usgate|0x8c4ea823c33767848830e11fc9a7a2df83c877c2f8a026271d5cf42af2924038|844795716236931819479191648809336186694740988994325127569271997213530128384": {
-   "book": "hrh_usgate",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01de232eaadaff3fbb26ff3de97984b42a000000000000000000000000000000",
-    "event_slug": "cbb-tmrt-david-2026-12-22",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Davidson Wildcats",
-    "outcome_index": 0,
-    "price": 0.49,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 5.0,
-    "slug": "cbb-tmrt-david-2026-12-22-spread-home-9pt5",
-    "timestamp": 1797916494,
-    "title": "Spread: Davidson Wildcats (-9.5)",
-    "token_id": "844795716236931819479191648809336186694740988994325127569271997213530128384",
-    "transaction_hash": "0x8c4ea823c33767848830e11fc9a7a2df83c877c2f8a026271d5cf42af2924038",
-    "type": "TRADE",
-    "usdc_size": 2.512475
    },
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
@@ -10164,6 +10218,34 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
+  "hrh_usgate|0x975df0de177d3c9bdd7694ca9016ff4e19de30708acf98cce0b27709cf091ee6|732682608673907751856017302906479014422662496113937521448235810250045784064": {
+   "book": "hrh_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x019eaf0462cd986b9c2b28cd60518838f6000000000000000000000000000000",
+    "event_slug": "cbb-tmrt-david-2026-12-22",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "HomeRunHazard",
+    "outcome": "Davidson Wildcats",
+    "outcome_index": 0,
+    "price": 0.4500000046,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+    "pseudonym": "Powerless-Savannah",
+    "side": "BUY",
+    "size": 10.909091,
+    "slug": "cbb-tmrt-david-2026-12-22-spread-home-10pt5",
+    "timestamp": 1797916632,
+    "title": "Spread: Davidson Wildcats (-10.5)",
+    "token_id": "732682608673907751856017302906479014422662496113937521448235810250045784064",
+    "transaction_hash": "0x975df0de177d3c9bdd7694ca9016ff4e19de30708acf98cce0b27709cf091ee6",
+    "type": "TRADE",
+    "usdc_size": 4.909091
+   },
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
   "hrh_usgate|0xc337981e04d8dff66e05c9bab4bcf6907f619d421a1e37547999e2a65091326a|732682608673907751856017302906479014422662496113937521448235810250045784064": {
    "book": "hrh_usgate",
    "tr": {
@@ -10188,34 +10270,6 @@
     "transaction_hash": "0xc337981e04d8dff66e05c9bab4bcf6907f619d421a1e37547999e2a65091326a",
     "type": "TRADE",
     "usdc_size": 8.181
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "hrh_usgate|0xd9b3839a321c5730fce7712868305f43a1361185624d666d61b0b5ebc371fe24|716717058535422271761999785019662107149673598135336109684618955157902721024": {
-   "book": "hrh_usgate",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x0195a5c137dd6319733ea07f7d91e58bb3000000000000000000000000000000",
-    "event_slug": "nfl-buf-den-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png",
-    "name": "HomeRunHazard",
-    "outcome": "Over",
-    "outcome_index": 0,
-    "price": 0.54,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 379.0,
-    "slug": "nfl-buf-den-2026-12-25-total-50pt5",
-    "timestamp": 1797916088,
-    "title": "Bills vs. Broncos: O/U 50.5",
-    "token_id": "716717058535422271761999785019662107149673598135336109684618955157902721024",
-    "transaction_hash": "0xd9b3839a321c5730fce7712868305f43a1361185624d666d61b0b5ebc371fe24",
-    "type": "TRADE",
-    "usdc_size": 204.66
    },
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
@@ -10272,34 +10326,6 @@
     "transaction_hash": "0xf0de8a1c49a725027993ce93177e83552ce79d93817a2eabaa20d40d9262e9fd",
     "type": "TRADE",
     "usdc_size": 1.595455
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "hrh_usgate|0xff38e70ca6d1e4151d10d41d96179497afe32390ffee8953e6397bbea964246b|875036562958161118671203698363851770594212980063853624939390318720040566785": {
-   "book": "hrh_usgate",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01ef40ce039605f17bd4ad387ffbd7f012000000000000000000000000000000",
-    "event_slug": "cbb-merc-tentch-2026-12-22",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Mercer Bears",
-    "outcome_index": 1,
-    "price": 0.5,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 5.0,
-    "slug": "cbb-merc-tentch-2026-12-22-spread-home-13pt5",
-    "timestamp": 1797916629,
-    "title": "Spread: Tennessee Tech Golden Eagles (-13.5)",
-    "token_id": "875036562958161118671203698363851770594212980063853624939390318720040566785",
-    "transaction_hash": "0xff38e70ca6d1e4151d10d41d96179497afe32390ffee8953e6397bbea964246b",
-    "type": "TRADE",
-    "usdc_size": 2.5625
    },
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
@@ -10388,34 +10414,6 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
-  "takentrades|0x43d853d5d78f9a0974d363bc756a1fb9daa6bb716953f73b6f1200b51f78ea32|545148008727864929806971831703682104955603623544827955818950458987316772864": {
-   "book": "takentrades",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01348af778576c3f814699be8ed9f178bf000000000000000000000000000000",
-    "event_slug": "cbb-stbr-brown-2026-12-22",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Over",
-    "outcome_index": 0,
-    "price": 0.46,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 189.0,
-    "slug": "cbb-stbr-brown-2026-12-22-total-138pt5",
-    "timestamp": 1797916418,
-    "title": "Stony Brook Seawolves vs. Brown Bears: O/U 138.5",
-    "token_id": "545148008727864929806971831703682104955603623544827955818950458987316772864",
-    "transaction_hash": "0x43d853d5d78f9a0974d363bc756a1fb9daa6bb716953f73b6f1200b51f78ea32",
-    "type": "TRADE",
-    "usdc_size": 89.28738
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
   "takentrades|0x5411af9eb9a5d0d84e094a8014df0416b3de4ba1f1779a8877f28e290523989a|829804425401577127015041772913473745809566864741853805397918084887880925184": {
    "book": "takentrades",
    "tr": {
@@ -10479,26 +10477,26 @@
     "condition_id": "0x01df28e49b20d5cf6259b158a7af47586d000000000000000000000000000000",
     "event_slug": "cbb-merc-tentch-2026-12-22",
     "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "VeryLucky888",
+    "name": "HomeRunHazard",
     "outcome": "Tennessee Tech Golden Eagles",
     "outcome_index": 0,
     "price": 0.52,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image": "",
     "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
+    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+    "pseudonym": "Powerless-Savannah",
     "side": "BUY",
-    "size": 250.0,
+    "size": 765.25,
     "slug": "cbb-merc-tentch-2026-12-22-spread-home-12pt5",
     "timestamp": 1797916632,
     "title": "Spread: Tennessee Tech Golden Eagles (-12.5)",
     "token_id": "846601977087470651427733921311356850811063751680093689595891062306185936896",
     "transaction_hash": "0x714d5f5c4e4da2b18ec4eaa4d42a717c5ffa688a1c073c8e7f394a4c794a6158",
     "type": "TRADE",
-    "usdc_size": 130.0
+    "usdc_size": 397.93
    },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
   "takentrades|0x876e4a9ecd979bdf05d634fd8c343f783ca940a77cd7b3479ead8bed4b2fff30|732682608673907751856017302906479014422662496113937521448235810250045784064": {
    "book": "takentrades",
@@ -10524,34 +10522,6 @@
     "transaction_hash": "0x876e4a9ecd979bdf05d634fd8c343f783ca940a77cd7b3479ead8bed4b2fff30",
     "type": "TRADE",
     "usdc_size": 1.595455
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "takentrades|0x8c4ea823c33767848830e11fc9a7a2df83c877c2f8a026271d5cf42af2924038|844795716236931819479191648809336186694740988994325127569271997213530128384": {
-   "book": "takentrades",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01de232eaadaff3fbb26ff3de97984b42a000000000000000000000000000000",
-    "event_slug": "cbb-tmrt-david-2026-12-22",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Davidson Wildcats",
-    "outcome_index": 0,
-    "price": 0.49,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 5.0,
-    "slug": "cbb-tmrt-david-2026-12-22-spread-home-9pt5",
-    "timestamp": 1797916494,
-    "title": "Spread: Davidson Wildcats (-9.5)",
-    "token_id": "844795716236931819479191648809336186694740988994325127569271997213530128384",
-    "transaction_hash": "0x8c4ea823c33767848830e11fc9a7a2df83c877c2f8a026271d5cf42af2924038",
-    "type": "TRADE",
-    "usdc_size": 2.512475
    },
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
@@ -10612,6 +10582,34 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
+  "takentrades|0x975df0de177d3c9bdd7694ca9016ff4e19de30708acf98cce0b27709cf091ee6|732682608673907751856017302906479014422662496113937521448235810250045784064": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x019eaf0462cd986b9c2b28cd60518838f6000000000000000000000000000000",
+    "event_slug": "cbb-tmrt-david-2026-12-22",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "HomeRunHazard",
+    "outcome": "Davidson Wildcats",
+    "outcome_index": 0,
+    "price": 0.4500000046,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+    "pseudonym": "Powerless-Savannah",
+    "side": "BUY",
+    "size": 10.909091,
+    "slug": "cbb-tmrt-david-2026-12-22-spread-home-10pt5",
+    "timestamp": 1797916632,
+    "title": "Spread: Davidson Wildcats (-10.5)",
+    "token_id": "732682608673907751856017302906479014422662496113937521448235810250045784064",
+    "transaction_hash": "0x975df0de177d3c9bdd7694ca9016ff4e19de30708acf98cce0b27709cf091ee6",
+    "type": "TRADE",
+    "usdc_size": 4.909091
+   },
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
   "takentrades|0xc337981e04d8dff66e05c9bab4bcf6907f619d421a1e37547999e2a65091326a|732682608673907751856017302906479014422662496113937521448235810250045784064": {
    "book": "takentrades",
    "tr": {
@@ -10636,34 +10634,6 @@
     "transaction_hash": "0xc337981e04d8dff66e05c9bab4bcf6907f619d421a1e37547999e2a65091326a",
     "type": "TRADE",
     "usdc_size": 8.181
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "takentrades|0xd9b3839a321c5730fce7712868305f43a1361185624d666d61b0b5ebc371fe24|716717058535422271761999785019662107149673598135336109684618955157902721024": {
-   "book": "takentrades",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x0195a5c137dd6319733ea07f7d91e58bb3000000000000000000000000000000",
-    "event_slug": "nfl-buf-den-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png",
-    "name": "HomeRunHazard",
-    "outcome": "Over",
-    "outcome_index": 0,
-    "price": 0.54,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 379.0,
-    "slug": "nfl-buf-den-2026-12-25-total-50pt5",
-    "timestamp": 1797916088,
-    "title": "Bills vs. Broncos: O/U 50.5",
-    "token_id": "716717058535422271761999785019662107149673598135336109684618955157902721024",
-    "transaction_hash": "0xd9b3839a321c5730fce7712868305f43a1361185624d666d61b0b5ebc371fe24",
-    "type": "TRADE",
-    "usdc_size": 204.66
    },
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
@@ -10779,34 +10749,6 @@
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
-  "takentrades|0xff38e70ca6d1e4151d10d41d96179497afe32390ffee8953e6397bbea964246b|875036562958161118671203698363851770594212980063853624939390318720040566785": {
-   "book": "takentrades",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01ef40ce039605f17bd4ad387ffbd7f012000000000000000000000000000000",
-    "event_slug": "cbb-merc-tentch-2026-12-22",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Mercer Bears",
-    "outcome_index": 1,
-    "price": 0.5,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 5.0,
-    "slug": "cbb-merc-tentch-2026-12-22-spread-home-13pt5",
-    "timestamp": 1797916629,
-    "title": "Spread: Tennessee Tech Golden Eagles (-13.5)",
-    "token_id": "875036562958161118671203698363851770594212980063853624939390318720040566785",
-    "transaction_hash": "0xff38e70ca6d1e4151d10d41d96179497afe32390ffee8953e6397bbea964246b",
-    "type": "TRADE",
-    "usdc_size": 2.5625
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   }
  }
 }
