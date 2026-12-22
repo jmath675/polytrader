@@ -6,7 +6,7 @@ _Updated 2026-12-22. Where things stand now, not a log. Test numbers live in `id
 - **Who we copy:** top 5 traders by shrunk 60-day return, 50+ copies, > 10%. Re-picked weekly by the scouts (US scout skips wallets with 3,000+ entries in 60 days).
 - **Which bets:** trades they took themselves, pre-game, 15-85c, not in the last 15 min, US ask at or below their price.
 - **Off:** NBA moneyline favourites (`state/sectors.json`).
-- **Backtest of the live rule: about breakeven.** +0.3% a bet on the full 13 months, recent half -3.5% (`audit_full_data`). The old +5.7% left out a third of NBA games. No API rebate assumed.
+- **Backtest of the live rule: about breakeven.** +0.3% a bet on the full 13 months, recent half -3.5% (`audit_full_data`). The old +5.7% left out a third of NBA games. Best replacement so far: top 5 trader x sport pairs on a 120-day record, +8.1%, recent half +5.0% (`pairs_long_record`). Josh chose to keep real bets on (Dec 22). No API rebate assumed.
 ## On paper
 - `agree_dollars`: live traders only in their top-10 sports, stake follows their dollars (5x cap). Best lead, found after many looks: judge it on new bets only, at 100+ settled.
 - `slices_usgate` (top 10 trader x sport slices), `conviction_live` (stake sized by the trader's bet; 13-month replay: no real gain, `own_size_walkforward`), `experts` (podcast picks; Dec 13 episode missing). Early cash-outs are only logged (`state/cashout.csv`).
