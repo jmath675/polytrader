@@ -298,7 +298,7 @@ def build():
                                   key=lambda r: -r["basis"])}
     return {
         "sectors": sector_rows(sec_acc, rd), "repo": os.environ.get("GITHUB_REPOSITORY", "jmath675/polytrader"),
-        "spotlight": spot, "models": model_rows(), "nfl": nfl_rows(), "cbb": cbb_rows(),
+        "spotlight": spot, "models": model_rows(), "nfl": nfl_rows(), "cbb": cbb_rows(), "nba": nba_rows(),
         "form": trader_form(seqs), "hot": hot_weeks(),
         "strategy": {**cs, "live": {k: round(v, 4) for k, v in cur.items()},
                      "open_n": sum(1 for b in live_b for p in pf["books"].get(b, {}).get("positions", {}).values()
@@ -347,6 +347,18 @@ def cbb_rows():
         return [{"start_utc": r["date"], "home": r["home"], "away": r["away"], "pred_margin": f'{float(r["pred_margin"]):.1f}', "pred_total": r["pred_total"],
                  "book_margin": f'{-float(r["espn_home_spread"]):g}' if r["espn_home_spread"] else "", "book_total": r["over_under"]}
                 for r in csv.DictReader(fh) if r["date"] > now and r["pred_margin"]]
+
+
+def nba_rows():
+    """NBA expected spreads and totals (models/nba/predict.py), upcoming games only, in nfl_rows' column names."""
+    p = os.path.join(C.STATE, "nba_preds.csv")
+    if not os.path.exists(p):
+        return []
+    now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+    with open(p, newline="") as fh:
+        return [{"start_utc": r["tip"], "home": r["home"], "away": r["away"], "pred_margin": r["pred_margin"], "pred_total": r["pred_total"],
+                 "book_margin": f'{-float(r["book_spread"]):g}' if r["book_spread"] else "", "book_total": r["book_total"], "home_out": r["home_out"], "away_out": r["away_out"]}
+                for r in csv.DictReader(fh) if r["tip"] > now and r["pred_margin"]]
 
 
 def sector_rows(paper, rd):

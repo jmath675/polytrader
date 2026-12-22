@@ -1,5 +1,6 @@
 name: nba-data
-# NBA games, box scores, betting lines, official injury reports and Polymarket US prices (models/nba/pull.py). Order books hourly, the rest daily.
+# NBA games, box scores, betting lines, official injury reports and Polymarket US prices (models/nba/pull.py). Order books and
+# expected lines (models/nba/predict.py -> state/nba_preds.csv) hourly on game nights, the rest daily.
 on:
   schedule:
     - cron: "20 14 * * *"
@@ -25,11 +26,13 @@ jobs:
       - run: python models/nba/pull.py ${{ matrix.step }}
       - if: matrix.step == 'games'
         run: python models/nba/pull.py lines
+      - if: matrix.step == 'games' || matrix.step == 'books'
+        run: python tools/test_nba.py && python models/nba/predict.py
       - name: Commit
         if: always()
         run: |
           git config user.name "polytrader-bot"
           git config user.email "polytrader-bot@users.noreply.github.com"
-          [ -d data/nba ] && git add data/nba
+          git add data/nba state/nba_preds.csv
           git diff --cached --quiet || git commit -qm "nba ${{ matrix.step }} $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3 4 5; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 10; done
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 10; done

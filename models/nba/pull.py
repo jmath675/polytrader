@@ -2,8 +2,7 @@
 games     games.csv.gz + box_<season>.csv.gz: every game and player box score since 2014-15 (season = the year it ends)
 lines     lines_<season>.csv.gz: opening and closing spread and total from ESPN
 injuries  injury_changes.csv.gz: each time a player's status changed on the league's official report (published every 15 minutes), this season
-prices    us_prices/<date>.csv.gz: Polymarket US prices of each finished game, same columns as data/cbb/us_prices. paths.csv.gz: 5-minute prices of
-          each game's main spread, total and moneyline over the last 12 hours
+prices    us_prices/<date>.csv.gz: Polymarket US prices of each finished game, same columns as data/cbb/us_prices.
 books     books.csv: real order books in the last 7 hours before tip-off: what $15 and $50 really cost"""
 import datetime as dt, gzip, io, json, os, random, re, sys, time
 from concurrent.futures import ThreadPoolExecutor
@@ -107,7 +106,7 @@ def prices():
     for day in [d.date() for d in pd.date_range(dt.date(SEASON - 1, 10, 20), NOW.date() - dt.timedelta(1))]:
         path = f"{D}/us_prices/{day}.csv.gz"
         if os.path.exists(path): continue
-        rows, paths = [], []
+        rows = []
         ms = [(e, m) for e, x in events(day) for m in x]
         if sum(bool(m.get("closed")) for _, m in ms) < 0.9 * len(ms): print("not settled yet:", day); continue
         ms = [x for x in ms if x[1].get("closed")]
@@ -117,14 +116,7 @@ def prices():
             rows.append({"event": e["slug"], "tip": m["gameStartTime"], "team1": t[0], "team2": t[1], "slug": m["slug"], "type": m["sportsMarketType"].removeprefix("basketball_"),
                          "title": m.get("title"), "line": m.get("line"), "won": pd.to_numeric(m["outcomePrices"].strip("[]").split(",")[0].strip('" ')), **N.at_hours(h, start(m))})
         if not rows: continue
-        d = pd.DataFrame(rows); full = d[d.type.str.startswith("team_full_game")].dropna(subset=["l_6", "s_6"])   # main line = nearest 50c six hours out
-        main = full.assign(k=(full.l_6 - full.s_6).abs() + 100 * (full.l_6 + full.s_6 > 115)).sort_values("k").drop_duplicates(["event", "type"]).slug
-        for (e, m), h in zip(ms, hs):
-            if m["slug"] in set(main):
-                paths += [dict(event=e["slug"], slug=m["slug"], type=m["sportsMarketType"][25:], line=m.get("line"), min_to_tip=(start(m) - p["timestamp"]) // 60, long=p.get("longPrice"), short=p.get("shortPrice"))
-                          for p in h if p["timestamp"] > start(m) - 12 * 3600]
-        d.dropna(subset=["l_0", "s_0"], how="all").to_csv(path, index=False)
-        if paths: pd.concat([old(f"{D}/paths.csv.gz"), pd.DataFrame(paths)]).to_csv(f"{D}/paths.csv.gz", index=False)
+        d = pd.DataFrame(rows).dropna(subset=["l_0", "s_0"], how="all"); d.to_csv(path, index=False)
         print(day, d.event.nunique(), "games", len(d), "markets", flush=True)
 
 
