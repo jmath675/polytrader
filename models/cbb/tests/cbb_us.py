@@ -3,7 +3,7 @@ Fair value = the market's own number moved part of the way (k) to a second opini
   model: opinion from the v3 model.   main: opinion from the same game's full-game spread and total at that hour (no model).
 k is fit on games before SPLIT as the share of the gap the RESULT closes; bets are scored on games from SPLIT on.
 One bet per game, market type and hour: the rung nearest 50c. Prices don't show how many shares were for sale.
-Usage: python backtest/cbb_us.py [preds.csv]"""
+Usage: python models/cbb/tests/cbb_us.py [preds.csv]"""
 import glob, sys
 import numpy as np, pandas as pd
 from statistics import NormalDist

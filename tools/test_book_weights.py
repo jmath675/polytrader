@@ -1,8 +1,8 @@
-"""Checks for backtest/book_weights.py and models/odds.py on made-up data. No network."""
+"""Checks for models/cbb/tests/book_weights.py and models/odds.py on made-up data. No network."""
 import os, sys
 import numpy as np, pandas as pd
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-os.chdir(R); sys.path[:0] = ["backtest", "models"]
+os.chdir(R); sys.path[:0] = ["models/cbb/tests", "models"]
 import book_weights as W, odds
 
 # weights are learned from earlier weeks only: changing the last week's results must not change any fair value

@@ -2,10 +2,10 @@
 Model: the ratings in models/nfl/predict.py fit on first-half points instead of final scores. Settings and weights picked on 2014-19.
 Fair value = the main lines' implied points, moved by what the first-half ratings add beyond the full-game ones ("extra").
 Bar set before running: same as nfl_thin.py (+3c, t >= 2, both halves of the season up), and better than the main lines alone.
-Usage: python backtest/nfl_halves.py   (about 15 seconds)"""
+Usage: python models/nfl/tests/nfl_halves.py   (about 15 seconds)"""
 import re, sys
 import numpy as np, pandas as pd
-sys.path[:0] = ["backtest", "models/nfl"]
+sys.path[:0] = ["models/nfl/tests", "models/nfl"]
 import nfl_thin as T, predict as N
 LAM, HL = 12.0, 500.0   # best of 8 on 2014-19; all within 0.012 points
 ols = lambda X, y: np.linalg.lstsq(X, y, rcond=None)[0]

@@ -9,7 +9,7 @@ AND held to settlement the same bets make money. 4 main tests (2 sports x 2 lear
 Result Dec 22: NFL trees pass, but 698 of 826 bets are on books shown exactly 1.0c wide. Live, 22 of 24 such books had a best order of 0.01 shares,
 with a real $15 costing far more, so this is not a usable edge. Rerun on real books (models/nfl/real_books.py) once there are about 160 games.
 NFL weeks 16+ of 2026 are left out: they are the February check.
-Usage: python backtest/price_moves.py [nfl|cbb]   (needs scikit-learn)"""
+Usage: python models/tests/price_moves.py [nfl|cbb]   (needs scikit-learn)"""
 import glob, os, sys
 import numpy as np, pandas as pd
 from scipy.special import ndtr, ndtri

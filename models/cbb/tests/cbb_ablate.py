@@ -3,7 +3,7 @@ Daily refits like the live model. Blend weights are fit on three seasons and sco
 Preseason weights are refit on 2010-2023. Rosters are as known each day, like the live model (v3.py's own backtest uses full-season rosters, which flatters it).
 Bar, set before running: an input STICKS if taking it out raises the miss vs the result by 0.01+ points
 with t 2+ (days as clusters) and in 3 of 4 seasons. It is DEAD if t is under 1. Between the two = WEAK. Miss vs the closing line is shown as a second, less noisy view.
-Usage: python backtest/cbb_ablate.py [predictions.pkl]   (about 3 minutes)"""
+Usage: python models/cbb/tests/cbb_ablate.py [predictions.pkl]   (about 3 minutes)"""
 import os, sys
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 from concurrent.futures import ProcessPoolExecutor

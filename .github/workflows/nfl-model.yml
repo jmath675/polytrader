@@ -5,7 +5,7 @@ on:
     - cron: "10 15,21 * * *"   # morning, and after the afternoon injury reports
     - cron: "10 16 * * 0"      # Sunday, before the early games
   push:
-    paths: ["models/nfl/**", ".github/workflows/nfl-model.yml"]
+    paths: ["models/nfl/**", "!models/nfl/tests/**", ".github/workflows/nfl-model.yml"]
   workflow_dispatch:
 concurrency: {group: "nfl-model-${{ github.ref }}", cancel-in-progress: false}
 permissions: {contents: write}

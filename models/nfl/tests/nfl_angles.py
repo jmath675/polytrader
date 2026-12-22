@@ -2,7 +2,7 @@
 Each rule's direction comes from 1999-2016 only and is judged on 2017-now. Team stats use earlier games only.
 Worth having: 53%+ in the judged games (moneylines: +2c a contract), p < .05 / number of rules, and above break-even in all 3 eras.
 Weather is what was recorded at the game, not a forecast, so weather results are a best case.
-Usage: python backtest/nfl_angles.py   -> nfl_angles_results.csv  (rebuilding the two data files needs pyarrow, fsspec, aiohttp)"""
+Usage: python models/nfl/tests/nfl_angles.py   -> nfl_angles_results.csv  (rebuilding the two data files needs pyarrow, fsspec, aiohttp)"""
 import math, os
 import numpy as np, pandas as pd
 from nfl_spots import BE, DATA, HERE, PRIOR, SPLIT, load, p_above

@@ -6,7 +6,7 @@ Bar set before running: +3c, t >= 2, both halves of the season positive.
   2 derivs     team totals, first-half totals/spreads: fair value from the main lines + similar games since 2010; buy when 3c/6c+ too cheap
   3 early      our model against early main totals (and spreads)
   4 props      receivers' and backs' overs when a regular teammate is out
-Usage: python backtest/nfl_thin.py"""
+Usage: python models/nfl/tests/nfl_thin.py"""
 import glob, os, re, sys
 import numpy as np, pandas as pd
 sys.path.insert(0, "models/nfl")

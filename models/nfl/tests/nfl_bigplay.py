@@ -1,11 +1,11 @@
 """Do 25+ yard plays, air yards, completion %, yards after catch/contact, or how streaky a team is, help the NFL model or win bets?
 Team stats use the last 10 games only. Model add-ons are sized on past seasons and scored as change in average miss.
 Bets: direction and cut-off from seasons before 2017 (after contact: 2018-21), judged after. Worth having: 53%+ and p < .05 / rules.
-Usage: python backtest/nfl_bigplay.py   (rebuilding data/nfl/team_bigplay.csv.gz needs pyarrow, fsspec, aiohttp)"""
+Usage: python models/nfl/tests/nfl_bigplay.py   (rebuilding data/nfl/team_bigplay.csv.gz needs pyarrow, fsspec, aiohttp)"""
 import os, sys
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np, pandas as pd
-sys.path[:0] = ["models/nfl", "backtest"]
+sys.path[:0] = ["models/nfl", "models/nfl/tests"]
 import predict as N
 from nfl_spots import BE, p_above
 OUT = "data/nfl/team_bigplay.csv.gz"

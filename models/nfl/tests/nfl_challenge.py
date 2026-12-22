@@ -1,7 +1,7 @@
 """Take each input out of the NFL model (or change its setting), refit the blend weights to the closing line on 2014-19, and compare.
 + = the model gets worse without it. Miss = vs the final score; to close = distance from the closing line, a less noisy yardstick.
 Injury data starts in 2013, so 2003-13 is scored without it. Week 16 of 2026 on stays unseen.
-Usage: python backtest/nfl_challenge.py   (from another script: from nfl_challenge import games, run, compare)"""
+Usage: python models/nfl/tests/nfl_challenge.py   (from another script: from nfl_challenge import games, run, compare)"""
 import os, sys
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np, pandas as pd
