@@ -19,7 +19,7 @@ description: How the betting-podcast pipeline works (Sharp or Square, The Favori
 - `podcast.yml`: scheduled Thu (SHARP) and Sun (FINAL). Input `date` re-does one episode.
 - `podcast-backfill.yml`: every pick show since `since`, 15 in parallel. Input `show` = sharp or favorites.
 - `llm-extract.yml`: one job per model x episode.
-- `favorites.yml`: The Favorites show.
+- The Favorites is off (Josh, Dec 22). Its old transcripts and picks stay for grading; don't restart it.
 
 ## Rules
 - An episode already in `state/podcasts/` is skipped. Delete the file to redo it.
