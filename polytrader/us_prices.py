@@ -5,11 +5,11 @@ same line), read the US ask 30s after the trader's fill from the public minute p
 ask is at or below the trader's price (the live US price gate). Return is after the US API taker fee, no rebate.
 Ported from losing_markets/us_real/match.py + us_px.py (Dec 10 backtest)."""
 import bisect, json, re, threading
-from . import config as C
+from . import api, config as C
 from . import scout as S
 
 US_PH = "https://gateway.polymarket.us/v1/price-history"
-_EV, _L = {}, threading.Lock()
+_EV, _US, _L = {}, {}, threading.Lock()   # _US: international event slug -> its US slug when that differs
 norm = lambda s: re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
 
 
@@ -17,7 +17,7 @@ def us_event(slug):
     """[{slug, sides:[{description, long, team:[names]}]}] for a US event, or None if not listed."""
     with _L:
         if slug in _EV: return _EV[slug]
-    for us_slug in (slug, "aec-" + slug):  # Polymarket US events before ~spring 2026 carry an "aec-" prefix
+    for us_slug in (p + s for s in api.us_slugs(slug) for p in ("", "aec-")):  # events before ~spring 2026 carry an "aec-" prefix
         d = S.get(S.US_GW, {"slug": us_slug})
         x = (d or {}).get("events") or []
         if x and x[0].get("slug") == us_slug: break
@@ -29,6 +29,7 @@ def us_event(slug):
                     "team": [t.get(k) for k in ("name", "alias", "safeName", "abbreviation", "displayAbbreviation") if t.get(k)]}
         out = [{"slug": m.get("slug"), "sides": [side(s) for s in m.get("marketSides") or []]} for m in x[0].get("markets") or []]
     with _L:
+        if out is not None: _US[slug] = us_slug.removeprefix("aec-")
         _EV[slug] = out
     return out
 
@@ -57,6 +58,10 @@ def match(e, m):
         return None, "token"
     slug = m.get("slug") or ""
     rest = slug[len(ev):].lstrip("-") if slug.startswith(ev) else slug
+    if slug.startswith(ev):   # from here on, use the US site's event slug and team codes
+        ev = _US.get(ev, ev)
+        code = api.TEAM_ALIASES.get(ev.split("-")[0], {}).get(rest, rest)
+        slug = f"{ev}-{code}" if rest else ev
     bym = {x["slug"]: x for x in ms}
 
     def side_of(x, want=None):

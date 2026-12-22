@@ -24,7 +24,7 @@ ap.add_argument("--out", default=os.path.join(os.path.dirname(__file__), "us_cop
 A = ap.parse_args()
 os.makedirs(A.work, exist_ok=True)
 os.environ.setdefault("POLY_CACHE", os.path.join(A.work, "http.sqlite"))  # settled US prices are cached here
-from polytrader import scout as S, us_prices as U  # noqa: E402  (scout reads POLY_CACHE at import)
+from polytrader import api, scout as S, us_prices as U  # noqa: E402  (scout reads POLY_CACHE at import)
 from polytrader.sectors import sector_of  # noqa: E402
 
 T0, DEADLINE = time.time(), time.time() + A.hours * 3600
@@ -69,8 +69,8 @@ def step_events():
         evs = S.us_events(SINCE, UNTIL)
         json.dump(evs, open(path, "w"))
     evs = json.load(open(path))
-    slugs = sorted({s[4:] if s.startswith("aec-") else s for s, cat in evs.items()  # early US slugs: "aec-" + intl slug
-                    if cat != "crypto" and not S.US_SKIP.match(s.removeprefix("aec-"))})
+    slugs = sorted({i for s, cat in evs.items()  # early US slugs: "aec-" + game slug
+                    if cat != "crypto" and not S.US_SKIP.match(s.removeprefix("aec-")) for i in api.intl_slugs(s.removeprefix("aec-"))})
     log(f"{len(evs)} US events, {len(slugs)} after dropping crypto/table tennis/e-sims")
     return slugs
 

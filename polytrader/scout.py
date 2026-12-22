@@ -23,7 +23,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import requests
 
-from . import config as C
+from . import api, config as C
 
 DATA = "https://data-api.polymarket.com/v2"
 GAMMA = "https://gamma-api.polymarket.com"
@@ -167,7 +167,7 @@ def us_events(since_ts, until_ts):
                 if e.get("slug"): out[e["slug"]] = e.get("category")
         if any(p is not None and len(p.get("events") or []) < 100 for p in pages) or off > 600_000: break
         off += 4000
-    US_CACHE.update({s: True for s in out})
+    US_CACHE.update({i: True for s in out for i in api.intl_slugs(s)})
     return out
 
 
@@ -175,7 +175,7 @@ def us_market_candidates(since_ts, log=print, evs=None):
     """Wallets making $200+ buys in Polymarket US-listed markets ($20k+ volume) that ended since since_ts."""
     import collections
     evs = evs if evs is not None else us_events(since_ts, time.time())
-    slugs = sorted(s for s, cat in evs.items() if cat != "crypto" and not US_SKIP.match(s))
+    slugs = sorted({i for s, cat in evs.items() if cat != "crypto" and not US_SKIP.match(s) for i in api.intl_slugs(s)})
     log(f"{len(evs)} US events, {len(slugs)} after dropping crypto/table tennis/e-sims")
 
     def conds(s):
@@ -285,9 +285,11 @@ def us_listed(event_slug):
     """Is this event listed on Polymarket US? (event slugs are shared; closed events are returned too)"""
     if not event_slug: return False
     if event_slug not in US_CACHE:
-        d = get("https://gateway.polymarket.us/v1/events", {"slug": event_slug})
-        evs = (d or {}).get("events") or []
-        US_CACHE[event_slug] = bool(evs and evs[0].get("slug") == event_slug) if d is not None else None
+        for s in api.us_slugs(event_slug):
+            d = get("https://gateway.polymarket.us/v1/events", {"slug": s})
+            evs = (d or {}).get("events") or []
+            US_CACHE[event_slug] = bool(evs and evs[0].get("slug") == s) if d is not None else None
+            if US_CACHE[event_slug]: break
     return US_CACHE[event_slug]
 
 
