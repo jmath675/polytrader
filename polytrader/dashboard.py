@@ -81,6 +81,11 @@ def midpoints(tokens):
     return out
 
 
+def sport(r):
+    """nba, cbb, soccer... for a fill or a position; other for politics, crypto and the like."""
+    return "other" if r.get("category") in SEC.NONSPORTS else SEC.sport_of(r.get("event_slug"))
+
+
 def open_bets(pf):
     mc_path = os.path.join(C.STATE, "market_cache.json")
     mc = json.load(open(mc_path)) if os.path.exists(mc_path) else {}
@@ -92,7 +97,7 @@ def open_bets(pf):
             gs = (mc.get(p.get("condition_id")) or {}).get("game_start") or ""
             rows.append([name, p.get("trader", ""), p.get("title", ""), p.get("outcome", ""), p.get("opened_utc", ""),
                          gs[:16], round(p["cost"] / p["shares"], 4), round(p["cost"] + p.get("fee", 0), 2),
-                         round(p["shares"], 2), str(p.get("token_id", ""))])
+                         round(p["shares"], 2), str(p.get("token_id", "")), sport(p)])
     mids = midpoints(r[9] for r in rows)
     for r in rows:
         r[9] = mids.get(r[9])
@@ -169,6 +174,7 @@ def build():
     daily = defaultdict(lambda: [0, 0.0, 0, 0.0, 0.0, 0, 0.0, 0, 0, 0, 0.0, 0.0, 0.0])
     # per (book, trader, day): same fields as daily
     tdaily = defaultdict(lambda: [0, 0.0, 0, 0.0, 0.0, 0, 0.0, 0, 0, 0, 0.0, 0.0, 0.0])
+    by_sport = defaultdict(lambda: [0, 0.0, 0.0])   # (book, sport, day) -> closes, basis, pnl
     skips = defaultdict(lambda: defaultdict(int))   # (book) -> reason -> n
     first = last = None
     seqs = defaultdict(lambda: defaultdict(list))   # trader -> book -> [(time, pnl, basis)] for the streak view
@@ -250,6 +256,9 @@ def build():
                 p_ = num(f["pnl"]); b_ = num(f["usdc"]) - num(f["fee"]) - p_
                 a["closes"] += 1; a["pnl"] += p_; a["basis"] += b_; a["wins"] += p_ > 0
                 a["pp"] += p_ * p_; a["bb"] += b_ * b_; a["pb"] += p_ * b_
+            if act in ("SELL", "SETTLE"):
+                p_ = num(f["pnl"]); x = by_sport[(book, sport(f), day)]
+                x[0] += 1; x[1] += num(f["usdc"]) - num(f["fee"]) - p_; x[2] += p_
             if act == "SKIP":
                 skips[book][skip_reason(f.get("note"))] += 1
             elif act in ("SELL", "SETTLE"):
@@ -309,6 +318,7 @@ def build():
         "open": open_bets(pf), "books": books, "live_traders": sorted(real_t),
         "daily": [[b, d] + [r2(v) for v in vals] for (b, d), vals in sorted(daily.items())],
         "traders": [[b, t, d] + [r2(v) for v in vals] for (b, t, d), vals in sorted(tdaily.items())],
+        "sports": [[*k, n, r2(b), r2(p)] for k, (n, b, p) in sorted(by_sport.items())],
         "clv": [[t, d, n, r2(s), w] for (t, d), (n, s, w) in sorted(clv.items())],
     }
 
