@@ -43,4 +43,14 @@ v3.pd.read_csv = lambda f: pd.DataFrame({"event_id": [1], "close_spread": [-4.],
 k = v3.market(pd.DataFrame({"event_id": [1, 2], "home_score": [50., 60.], "away_score": [90., 61.]}), 2027)
 v3.pd.read_csv = real
 assert k[["event_id", "home_score", "away_score"]].values.tolist() == [[1, 77, 73]], k
+
+# recent form: only earlier days count, a game without a line is skipped, and later results never change an earlier prediction
+D = pd.to_datetime(["2026-12-01", "2026-12-03", "2026-12-05", "2026-12-07"], utc=True)
+f = pd.DataFrame({"day": D, "home_id": [1, 1, 2, 1], "away_id": [2, 3, 3, 2]})
+v = pd.Series([6., None, 3., 99.])
+assert v3.form(f, v, 1).round(6).tolist() == [0, 4, 4, 2], v3.form(f, v, 1)         # 6/1.5; team 1's last game had no line, team 2's was 3/1.5
+assert v3.form(f, v, 1, -1).round(6).tolist() == [0, 4, -4, -2], v3.form(f, v, 1, -1)
+f = f.assign(own=140., mkt=140., real=[150., 150., 150., None], close=[145., 145., 145., None])
+assert v3.totals(f.iloc[::-1]).sort_index().equals(v3.totals(f)) and v3.totals(f)[3] > v3.totals(f)[0]
+assert v3.totals(f.assign(real=[150., 150., None, None], close=[145., 145., None, None]))[2] == v3.totals(f)[2]
 print("cbb_v3 ok")
