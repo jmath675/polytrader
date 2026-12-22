@@ -123,10 +123,26 @@
    "start_cash": 10000.0
   },
   "consistent": {
-   "cash": 6291.52507608018,
-   "fees": 2196.5083852557905,
+   "cash": 6191.52507608018,
+   "fees": 2200.3831918038386,
    "pending": {},
    "positions": {
+    "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1:488447585967228179532596359616223254987625917022766328791155783117943341056": {
+     "category": "Sports",
+     "condition_id": "0x01147397e6cdfd6fe334ddadfb7c7de549000000000000000000000000000000",
+     "cost": 96.12519345195182,
+     "event_slug": "nba-mil-sas-2026-12-21",
+     "fee": 3.8748065480481784,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-22 03:13",
+     "outcome": "Over",
+     "shares": 228.8695082189329,
+     "title": "Bucks vs. Spurs: O/U 216.5",
+     "token_id": "488447585967228179532596359616223254987625917022766328791155783117943341056",
+     "trader": "Flexandr",
+     "trader_price": 0.4029639829,
+     "wallet": "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1"
+    },
     "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1:586276959466216520697642257564072372446954890698069025991809821739348656129": {
      "category": "Sports",
      "condition_id": "0x014bd22d0a63b84583cf7bbf059ac6a461000000000000000000000000000000",
@@ -564,9 +580,28 @@
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 9910.989018862674,
+   "cash": 9810.989018862674,
    "fees": 47.94952135687484,
    "pending": {
+    "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1:488447585967228179532596359616223254987625917022766328791155783117943341056": {
+     "bid": 0.4029639829,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0x01147397e6cdfd6fe334ddadfb7c7de549000000000000000000000000000000",
+     "event_slug": "nba-mil-sas-2026-12-21",
+     "market_slug": "nba-mil-sas-2026-12-21-total-216pt5",
+     "outcome": "Over",
+     "posted_ts": 1797909242,
+     "time_utc": "2026-12-22 03:13",
+     "title": "Bucks vs. Spurs: O/U 216.5",
+     "token_id": "488447585967228179532596359616223254987625917022766328791155783117943341056",
+     "trade_ts": 1797909200,
+     "trader": "Flexandr",
+     "trader_price": 0.4029639829,
+     "tx": "0xf023bc75a85fce7d0b6c1a4d5dd1a07a19d2585520cc213270a9b2c39121c0a5",
+     "wallet": "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1"
+    },
     "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1:561393307752787068525633150182325316843279332281813134374203232711222493184": {
      "bid": 0.3833865812,
      "book": "consistent_limit",
@@ -931,7 +966,7 @@
    "start_cash": 10000.0
   },
   "conviction_live": {
-   "cash": 10024.233357952384,
+   "cash": 10039.153244131556,
    "fees": 51.53729657540119,
    "pending": {},
    "positions": {
@@ -1110,25 +1145,9 @@
      "trader": "K00ldr4g0n",
      "trader_price": 0.49,
      "wallet": "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6"
-    },
-    "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:823818026241132061587939759724089652314030454292593135048480863525483315201": {
-     "category": "Sports",
-     "condition_id": "0x01d243b4e659cd939f87428c6f0c8c748e000000000000000000000000000000",
-     "cost": 4.774363577335142,
-     "event_slug": "cbb-narz-iowast-2026-12-21",
-     "fee": 0.22563642266485875,
-     "fee_rate": 0.0695,
-     "opened_utc": "2026-12-21 16:07",
-     "outcome": "Under",
-     "shares": 14.919886179172316,
-     "title": "Northern Arizona Lumberjacks vs. Iowa State Cyclones: O/U 129.5",
-     "token_id": "823818026241132061587939759724089652314030454292593135048480863525483315201",
-     "trader": "K00ldr4g0n",
-     "trader_price": 0.32,
-     "wallet": "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6"
     }
    },
-   "realized_pnl": 201.24497673670885,
+   "realized_pnl": 211.16486291588117,
    "start_cash": 10000.0
   },
   "early_birds": {
@@ -4073,7 +4092,7 @@
    "start_cash": 10000.0
   },
   "millionaires_limit": {
-   "cash": 9646.133853479094,
+   "cash": 9636.133853479094,
    "fees": 95.71328919380737,
    "pending": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1065837461615838619062571336532349901378433266517198050883962525074363252737": {
@@ -4112,6 +4131,25 @@
      "trader": "VeryLucky888",
      "trader_price": 0.43,
      "tx": "0x1779edc6098d0f5b2fffef4461e482f12d6407a9d17b7c527185789e21d280d4",
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:735083821122823488886214114594861100692307615051157824132380743960574820353": {
+     "bid": 0.46,
+     "book": "millionaires_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0x01a00aee4e48a3b85aa14787fb2153af8e000000000000000000000000000000",
+     "event_slug": "nba-den-lac-2026-12-21",
+     "market_slug": "nba-den-lac-2026-12-21-1h-total-111pt5",
+     "outcome": "Under",
+     "posted_ts": 1797909243,
+     "time_utc": "2026-12-22 03:13",
+     "title": "Nuggets vs. Clippers: 1H O/U 111.5",
+     "token_id": "735083821122823488886214114594861100692307615051157824132380743960574820353",
+     "trade_ts": 1797909212,
+     "trader": "VeryLucky888",
+     "trader_price": 0.46,
+     "tx": "0xa8f6f2fb2359a65d307f12cb484cccdf50d2af32391c0f25522c35272bf1610a",
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:879231371099872839338405961786916752438753348455779228097441913656307613697": {
@@ -8677,8 +8715,8 @@
    "start_cash": 10000.0
   },
   "millionaires_usgate2c": {
-   "cash": 6913.525270983083,
-   "fees": 1607.4164391695347,
+   "cash": 6903.525270983083,
+   "fees": 1607.7652337339757,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1065837461615838619062571336532349901378433266517198050883962525074363252737": {
@@ -10137,6 +10175,22 @@
      "trader_price": 0.54,
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:735083821122823488886214114594861100692307615051157824132380743960574820353": {
+     "category": "Sports",
+     "condition_id": "0x01a00aee4e48a3b85aa14787fb2153af8e000000000000000000000000000000",
+     "cost": 9.651205435558902,
+     "event_slug": "nba-den-lac-2026-12-21",
+     "fee": 0.34879456444109874,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-22 03:13",
+     "outcome": "Under",
+     "shares": 20.106677990747713,
+     "title": "Nuggets vs. Clippers: 1H O/U 111.5",
+     "token_id": "735083821122823488886214114594861100692307615051157824132380743960574820353",
+     "trader": "VeryLucky888",
+     "trader_price": 0.46,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:742328312914106887915498332075579684501120139839804017063598361423143501824": {
      "category": "Sports",
      "condition_id": "0x01a4249770df1957a0aaafd46381d0d5ea000000000000000000000000000000",
@@ -11478,7 +11532,7 @@
    "positions": {
     "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:518963229815130071371110905402328971040133684208155814920627774696181465089": {
      "category": "Sports",
-     "co_checks": 175,
+     "co_checks": 176,
      "co_hit": {},
      "co_last": 0.98,
      "co_max": 0.98,
@@ -11502,7 +11556,7 @@
     },
     "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:553634286934087417128435669652141992277457152351401400774452360716421693441": {
      "category": "Sports",
-     "co_checks": 175,
+     "co_checks": 176,
      "co_hit": {
       "0.10": [
        0.09,
@@ -11543,7 +11597,7 @@
     },
     "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:605339370500239112592855835428801055854749695565929158077331787530211688449": {
      "category": "Sports",
-     "co_checks": 73,
+     "co_checks": 74,
      "co_hit": {},
      "co_last": 0.47,
      "co_max": 0.5,
@@ -11567,7 +11621,7 @@
     },
     "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:628448973506402838845482693786729773870626013758772058136748697672250032129": {
      "category": "Sports",
-     "co_checks": 10,
+     "co_checks": 11,
      "co_hit": {},
      "co_last": 0.99,
      "co_max": 0.99,
@@ -11591,7 +11645,7 @@
     },
     "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:674891823031714092896179502268392920002591189185564841724403557260146507777": {
      "category": "Sports",
-     "co_checks": 2,
+     "co_checks": 3,
      "co_hit": {},
      "co_last": 0.5,
      "co_max": 0.5,
@@ -11664,7 +11718,7 @@
    "start_cash": 2000
   },
   "slices_usgate": {
-   "cash": 9898.48479013313,
+   "cash": 9928.324562491474,
    "fees": 26.71502352680283,
    "pending": {},
    "positions": {
@@ -11763,25 +11817,9 @@
      "trader": "K00ldr4g0n",
      "trader_price": 0.49,
      "wallet": "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6"
-    },
-    "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:823818026241132061587939759724089652314030454292593135048480863525483315201": {
-     "category": "Sports",
-     "condition_id": "0x01d243b4e659cd939f87428c6f0c8c748e000000000000000000000000000000",
-     "cost": 9.548727154670283,
-     "event_slug": "cbb-narz-iowast-2026-12-21",
-     "fee": 0.4512728453297175,
-     "fee_rate": 0.0695,
-     "opened_utc": "2026-12-21 16:07",
-     "outcome": "Under",
-     "shares": 29.839772358344632,
-     "title": "Northern Arizona Lumberjacks vs. Iowa State Cyclones: O/U 129.5",
-     "token_id": "823818026241132061587939759724089652314030454292593135048480863525483315201",
-     "trader": "K00ldr4g0n",
-     "trader_price": 0.32,
-     "wallet": "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6"
     }
    },
-   "realized_pnl": -31.515209866863053,
+   "realized_pnl": -11.67543750851842,
    "start_cash": 10000.0
   },
   "takentrades": {
@@ -12182,7 +12220,7 @@
    "start_cash": 10000.0
   },
   "us_usgate": {
-   "cash": 10040.444215185815,
+   "cash": 10070.283987544159,
    "fees": 42.610608547279746,
    "pending": {},
    "positions": {
@@ -12204,7 +12242,7 @@
     },
     "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:518963229815130071371110905402328971040133684208155814920627774696181465089": {
      "category": "Sports",
-     "co_checks": 175,
+     "co_checks": 176,
      "co_hit": {},
      "co_last": 0.98,
      "co_max": 0.98,
@@ -12259,7 +12297,7 @@
     },
     "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:553634286934087417128435669652141992277457152351401400774452360716421693441": {
      "category": "Sports",
-     "co_checks": 175,
+     "co_checks": 176,
      "co_hit": {
       "0.10": [
        0.09,
@@ -12315,7 +12353,7 @@
     },
     "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:605339370500239112592855835428801055854749695565929158077331787530211688449": {
      "category": "Sports",
-     "co_checks": 73,
+     "co_checks": 74,
      "co_hit": {},
      "co_last": 0.47,
      "co_max": 0.5,
@@ -12338,7 +12376,7 @@
     },
     "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:628448973506402838845482693786729773870626013758772058136748697672250032129": {
      "category": "Sports",
-     "co_checks": 10,
+     "co_checks": 11,
      "co_hit": {},
      "co_last": 0.99,
      "co_max": 0.99,
@@ -12361,7 +12399,7 @@
     },
     "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:674891823031714092896179502268392920002591189185564841724403557260146507777": {
      "category": "Sports",
-     "co_checks": 2,
+     "co_checks": 3,
      "co_hit": {},
      "co_last": 0.5,
      "co_max": 0.5,
@@ -12413,25 +12451,9 @@
      "trader": "K00ldr4g0n",
      "trader_price": 0.49,
      "wallet": "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6"
-    },
-    "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:823818026241132061587939759724089652314030454292593135048480863525483315201": {
-     "category": "Sports",
-     "condition_id": "0x01d243b4e659cd939f87428c6f0c8c748e000000000000000000000000000000",
-     "cost": 9.548727154670283,
-     "event_slug": "cbb-narz-iowast-2026-12-21",
-     "fee": 0.4512728453297175,
-     "fee_rate": 0.0695,
-     "opened_utc": "2026-12-21 16:07",
-     "outcome": "Under",
-     "shares": 29.839772358344632,
-     "title": "Northern Arizona Lumberjacks vs. Iowa State Cyclones: O/U 129.5",
-     "token_id": "823818026241132061587939759724089652314030454292593135048480863525483315201",
-     "trader": "K00ldr4g0n",
-     "trader_price": 0.32,
-     "wallet": "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6"
     }
    },
-   "realized_pnl": 160.44421518581726,
+   "realized_pnl": 180.2839875441619,
    "start_cash": 10000.0
   }
  },
@@ -12507,7 +12529,7 @@
   "consistent:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796616614,
   "consistent:0x054964a95e2cb3fc2105a62a1edf3da44979c052": 1797250428,
   "consistent:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796483447,
-  "consistent:0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1": 1797908534,
+  "consistent:0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1": 1797909200,
   "consistent:0x16c11e81ae63ae5e8f90c0008fe692e3c4fd2cb5": 1797819404,
   "consistent:0x1a5c09d9a082aaf2a543b1fc7bce36c41dd8a375": 1797169849,
   "consistent:0x252efee5f0622bdcdd48c11d3103fdf23bab89aa": 1797792338,
@@ -12573,7 +12595,7 @@
   "consistent_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796616614,
   "consistent_limit:0x054964a95e2cb3fc2105a62a1edf3da44979c052": 1797250428,
   "consistent_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796483447,
-  "consistent_limit:0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1": 1797908534,
+  "consistent_limit:0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1": 1797909200,
   "consistent_limit:0x16c11e81ae63ae5e8f90c0008fe692e3c4fd2cb5": 1797819404,
   "consistent_limit:0x1a5c09d9a082aaf2a543b1fc7bce36c41dd8a375": 1797169849,
   "consistent_limit:0x252efee5f0622bdcdd48c11d3103fdf23bab89aa": 1797792338,
@@ -12635,7 +12657,7 @@
   "consistent_limit:0xfcbe3a79a2d0427f33e529c37413cff422c80c7a": 1797862892,
   "conviction:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797769875,
   "conviction:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1797890343,
-  "conviction:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797909098,
+  "conviction:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797909212,
   "conviction:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797791961,
   "conviction:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797908825,
   "conviction_live:0x1d3a805284bc8029cd6acd06d5a2b8b2b1807b63": 1797777041,
@@ -12667,7 +12689,7 @@
   "edge_sized_usgate:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796700494,
   "edge_sized_usgate:0x5559149a3cad2939ddadbbb7b52a4a48b0cb7c30": 1797902631,
   "edge_sized_usgate:0x56280cd4cf8f902b3971338ddb04038e9dbfabbc": 1797907449,
-  "edge_sized_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797909098,
+  "edge_sized_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797909212,
   "edge_sized_usgate:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797274820,
   "edge_sized_usgate:0x96020c20842a5175e3e0aeef7843d1dbb7bc4d02": 1797902811,
   "edge_sized_usgate:0x970998da056e60c707d9b1fc55cfdf3d68c252ab": 1797900881,
@@ -12695,7 +12717,7 @@
   "millionaires:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797909098,
+  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797909212,
   "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
@@ -12711,7 +12733,7 @@
   "millionaires:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_limit:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797909098,
+  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797909212,
   "millionaires_limit:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_limit:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_limit:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
@@ -12722,28 +12744,28 @@
   "millionaires_limit:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797197330,
   "millionaires_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_mid:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796601189,
-  "millionaires_mid:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797909098,
+  "millionaires_mid:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797909212,
   "millionaires_mid:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796601189,
   "millionaires_mid:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796601189,
   "millionaires_mid:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797908825,
   "millionaires_mid:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797197071,
   "millionaires_mid:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797197330,
   "millionaires_rules:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796678228,
-  "millionaires_rules:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797909098,
+  "millionaires_rules:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797909212,
   "millionaires_rules:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796678228,
   "millionaires_rules:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796678228,
   "millionaires_rules:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797908825,
   "millionaires_rules:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797197071,
   "millionaires_rules:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797197330,
   "millionaires_usgate1c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
-  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797909098,
+  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797909212,
   "millionaires_usgate1c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate1c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate1c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797908825,
   "millionaires_usgate1c:0xda3a9b7afff7b44ad4fd75308723194e0a11381f": 1797197071,
   "millionaires_usgate1c:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797197330,
   "millionaires_usgate2c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
-  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797909098,
+  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797909212,
   "millionaires_usgate2c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate2c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate2c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797908825,
@@ -12785,7 +12807,7 @@
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796427817,
   "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796483447,
   "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796643905,
-  "nonsports_limit:0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1": 1797908534,
+  "nonsports_limit:0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1": 1797909200,
   "nonsports_limit:0x16c11e81ae63ae5e8f90c0008fe692e3c4fd2cb5": 1797819404,
   "nonsports_limit:0x1a5c09d9a082aaf2a543b1fc7bce36c41dd8a375": 1797169849,
   "nonsports_limit:0x1d1ade627d0bb0205758580b20d808573e720df6": 1797908244,
@@ -12928,7 +12950,7 @@
   "slices_usgate:0xeecca68c6ba447d104fe8945aa143344dd858392": 1797891975,
   "takentrades:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797769875,
   "takentrades:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1797890343,
-  "takentrades:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797909098,
+  "takentrades:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797909212,
   "takentrades:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797791961,
   "takentrades:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797908825,
   "tryout:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
@@ -13072,7 +13094,7 @@
   "us_usgate:0xedbb42bbfc9ad660396989a0aafebdb724f8c766": 1797280518,
   "us_usgate:0xfb88f6a86b877d2704328fc9f1ed63b41f8b0e4c": 1797307409
  },
- "last_run_utc": "2026-12-22 03:12",
+ "last_run_utc": "2026-12-22 03:14",
  "taker_wait": {
   "clv_usgate|0x3d63c19590696a17cb137fd184ec1a44b865919077d91101777700fd9554d561|1614966996620387701432394864791536852850385298297862546604616675898922369024": {
    "book": "clv_usgate",
@@ -13190,34 +13212,6 @@
    "trader": "0x4278F7E5CB5f2d68d204d7403270c79CB07e0E92-1762724768941",
    "wallet": "0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92"
   },
-  "conviction|0x1b32fa4e7edf22a01587f3d135cbf561db92c52610d8569c1fcc901f04350f27|719458194117204145589551709099771201582942684989737148347023854040558600192": {
-   "book": "conviction",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x019732eb967b5ed6a1983b1a0157908407000000000000000000000000000000",
-    "event_slug": "idn1-pje-pej-2026-12-22-more-markets",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/soccer ball-bba4025f77.png",
-    "name": "VeryLucky888",
-    "outcome": "Over",
-    "outcome_index": 0,
-    "price": 0.2400000154,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 2.592104,
-    "slug": "idn1-pje-pej-2026-12-22-total-4pt5",
-    "timestamp": 1797908594,
-    "title": "Persijap Jepara vs. Persija Jakarta: O/U 4.5",
-    "token_id": "719458194117204145589551709099771201582942684989737148347023854040558600192",
-    "transaction_hash": "0x1b32fa4e7edf22a01587f3d135cbf561db92c52610d8569c1fcc901f04350f27",
-    "type": "TRADE",
-    "usdc_size": 0.622105
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
   "conviction|0x1f33d561892161abd5c3c0e3a9477b069a4e05bfba25f6958b40495195f1a1a5|480037963020277812786048836838364703811215170992661811275539122929610522625": {
    "book": "conviction",
    "tr": {
@@ -13274,62 +13268,6 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "conviction|0x39edbebce2425fb4141c5d2025d0797922fed4847df17e4f8d6ba39c57f9ad6e|719458194117204145589551709099771201582942684989737148347023854040558600192": {
-   "book": "conviction",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x019732eb967b5ed6a1983b1a0157908407000000000000000000000000000000",
-    "event_slug": "idn1-pje-pej-2026-12-22-more-markets",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/soccer ball-bba4025f77.png",
-    "name": "VeryLucky888",
-    "outcome": "Over",
-    "outcome_index": 0,
-    "price": 0.2400000154,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 2.592104,
-    "slug": "idn1-pje-pej-2026-12-22-total-4pt5",
-    "timestamp": 1797908594,
-    "title": "Persijap Jepara vs. Persija Jakarta: O/U 4.5",
-    "token_id": "719458194117204145589551709099771201582942684989737148347023854040558600192",
-    "transaction_hash": "0x39edbebce2425fb4141c5d2025d0797922fed4847df17e4f8d6ba39c57f9ad6e",
-    "type": "TRADE",
-    "usdc_size": 0.622105
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
-  "conviction|0x3da463a2b29948a1a6dbbe0379cee9d8721fc04786b284802890426f20eaf43a|719458194117204145589551709099771201582942684989737148347023854040558600192": {
-   "book": "conviction",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x019732eb967b5ed6a1983b1a0157908407000000000000000000000000000000",
-    "event_slug": "idn1-pje-pej-2026-12-22-more-markets",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/soccer ball-bba4025f77.png",
-    "name": "VeryLucky888",
-    "outcome": "Over",
-    "outcome_index": 0,
-    "price": 0.2400000154,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 2.592104,
-    "slug": "idn1-pje-pej-2026-12-22-total-4pt5",
-    "timestamp": 1797908594,
-    "title": "Persijap Jepara vs. Persija Jakarta: O/U 4.5",
-    "token_id": "719458194117204145589551709099771201582942684989737148347023854040558600192",
-    "transaction_hash": "0x3da463a2b29948a1a6dbbe0379cee9d8721fc04786b284802890426f20eaf43a",
-    "type": "TRADE",
-    "usdc_size": 0.622105
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
   "conviction|0x43fa56535f07cadadc2b9a4072163e6541bd35f176c42bdd426592b55faf1115|719458194117204145589551709099771201582942684989737148347023854040558600192": {
    "book": "conviction",
    "tr": {
@@ -13358,30 +13296,30 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "conviction|0xbc7f592da60702e675c43f2e3fbdad8630e838de90c1f1d1daed2c7c0daa50fe|719458194117204145589551709099771201582942684989737148347023854040558600192": {
+  "conviction|0xa8f6f2fb2359a65d307f12cb484cccdf50d2af32391c0f25522c35272bf1610a|735083821122823488886214114594861100692307615051157824132380743960574820353": {
    "book": "conviction",
    "tr": {
     "bio": "",
-    "condition_id": "0x019732eb967b5ed6a1983b1a0157908407000000000000000000000000000000",
-    "event_slug": "idn1-pje-pej-2026-12-22-more-markets",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/soccer ball-bba4025f77.png",
+    "condition_id": "0x01a00aee4e48a3b85aa14787fb2153af8e000000000000000000000000000000",
+    "event_slug": "nba-den-lac-2026-12-21",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
     "name": "VeryLucky888",
-    "outcome": "Over",
-    "outcome_index": 0,
-    "price": 0.2400000154,
+    "outcome": "Under",
+    "outcome_index": 1,
+    "price": 0.4600000005,
     "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
     "profile_image_optimized": "",
     "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
     "pseudonym": "Scornful-West",
     "side": "BUY",
-    "size": 2.592104,
-    "slug": "idn1-pje-pej-2026-12-22-total-4pt5",
-    "timestamp": 1797908594,
-    "title": "Persijap Jepara vs. Persija Jakarta: O/U 4.5",
-    "token_id": "719458194117204145589551709099771201582942684989737148347023854040558600192",
-    "transaction_hash": "0xbc7f592da60702e675c43f2e3fbdad8630e838de90c1f1d1daed2c7c0daa50fe",
+    "size": 698.618334,
+    "slug": "nba-den-lac-2026-12-21-1h-total-111pt5",
+    "timestamp": 1797909212,
+    "title": "Nuggets vs. Clippers: 1H O/U 111.5",
+    "token_id": "735083821122823488886214114594861100692307615051157824132380743960574820353",
+    "transaction_hash": "0xa8f6f2fb2359a65d307f12cb484cccdf50d2af32391c0f25522c35272bf1610a",
     "type": "TRADE",
-    "usdc_size": 0.622105
+    "usdc_size": 321.364434
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -13410,62 +13348,6 @@
     "transaction_hash": "0xda8b67efab13dd3f6f3b86b687dea604c02994b2a0841ce3792dabb9eb01526a",
     "type": "TRADE",
     "usdc_size": 3.307797
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
-  "conviction|0xf76ea93618e276b5938de6ec144ef9eb07c24f3fc2cab13ccb4c8bedeb6ab93c|719458194117204145589551709099771201582942684989737148347023854040558600192": {
-   "book": "conviction",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x019732eb967b5ed6a1983b1a0157908407000000000000000000000000000000",
-    "event_slug": "idn1-pje-pej-2026-12-22-more-markets",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/soccer ball-bba4025f77.png",
-    "name": "VeryLucky888",
-    "outcome": "Over",
-    "outcome_index": 0,
-    "price": 0.2400000154,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 2.592104,
-    "slug": "idn1-pje-pej-2026-12-22-total-4pt5",
-    "timestamp": 1797908594,
-    "title": "Persijap Jepara vs. Persija Jakarta: O/U 4.5",
-    "token_id": "719458194117204145589551709099771201582942684989737148347023854040558600192",
-    "transaction_hash": "0xf76ea93618e276b5938de6ec144ef9eb07c24f3fc2cab13ccb4c8bedeb6ab93c",
-    "type": "TRADE",
-    "usdc_size": 0.622105
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
-  "takentrades|0x1b32fa4e7edf22a01587f3d135cbf561db92c52610d8569c1fcc901f04350f27|719458194117204145589551709099771201582942684989737148347023854040558600192": {
-   "book": "takentrades",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x019732eb967b5ed6a1983b1a0157908407000000000000000000000000000000",
-    "event_slug": "idn1-pje-pej-2026-12-22-more-markets",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/soccer ball-bba4025f77.png",
-    "name": "VeryLucky888",
-    "outcome": "Over",
-    "outcome_index": 0,
-    "price": 0.2400000154,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 2.592104,
-    "slug": "idn1-pje-pej-2026-12-22-total-4pt5",
-    "timestamp": 1797908594,
-    "title": "Persijap Jepara vs. Persija Jakarta: O/U 4.5",
-    "token_id": "719458194117204145589551709099771201582942684989737148347023854040558600192",
-    "transaction_hash": "0x1b32fa4e7edf22a01587f3d135cbf561db92c52610d8569c1fcc901f04350f27",
-    "type": "TRADE",
-    "usdc_size": 0.622105
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -13526,62 +13408,6 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "takentrades|0x39edbebce2425fb4141c5d2025d0797922fed4847df17e4f8d6ba39c57f9ad6e|719458194117204145589551709099771201582942684989737148347023854040558600192": {
-   "book": "takentrades",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x019732eb967b5ed6a1983b1a0157908407000000000000000000000000000000",
-    "event_slug": "idn1-pje-pej-2026-12-22-more-markets",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/soccer ball-bba4025f77.png",
-    "name": "VeryLucky888",
-    "outcome": "Over",
-    "outcome_index": 0,
-    "price": 0.2400000154,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 2.592104,
-    "slug": "idn1-pje-pej-2026-12-22-total-4pt5",
-    "timestamp": 1797908594,
-    "title": "Persijap Jepara vs. Persija Jakarta: O/U 4.5",
-    "token_id": "719458194117204145589551709099771201582942684989737148347023854040558600192",
-    "transaction_hash": "0x39edbebce2425fb4141c5d2025d0797922fed4847df17e4f8d6ba39c57f9ad6e",
-    "type": "TRADE",
-    "usdc_size": 0.622105
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
-  "takentrades|0x3da463a2b29948a1a6dbbe0379cee9d8721fc04786b284802890426f20eaf43a|719458194117204145589551709099771201582942684989737148347023854040558600192": {
-   "book": "takentrades",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x019732eb967b5ed6a1983b1a0157908407000000000000000000000000000000",
-    "event_slug": "idn1-pje-pej-2026-12-22-more-markets",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/soccer ball-bba4025f77.png",
-    "name": "VeryLucky888",
-    "outcome": "Over",
-    "outcome_index": 0,
-    "price": 0.2400000154,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 2.592104,
-    "slug": "idn1-pje-pej-2026-12-22-total-4pt5",
-    "timestamp": 1797908594,
-    "title": "Persijap Jepara vs. Persija Jakarta: O/U 4.5",
-    "token_id": "719458194117204145589551709099771201582942684989737148347023854040558600192",
-    "transaction_hash": "0x3da463a2b29948a1a6dbbe0379cee9d8721fc04786b284802890426f20eaf43a",
-    "type": "TRADE",
-    "usdc_size": 0.622105
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
   "takentrades|0x43fa56535f07cadadc2b9a4072163e6541bd35f176c42bdd426592b55faf1115|719458194117204145589551709099771201582942684989737148347023854040558600192": {
    "book": "takentrades",
    "tr": {
@@ -13610,30 +13436,30 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "takentrades|0xbc7f592da60702e675c43f2e3fbdad8630e838de90c1f1d1daed2c7c0daa50fe|719458194117204145589551709099771201582942684989737148347023854040558600192": {
+  "takentrades|0xa8f6f2fb2359a65d307f12cb484cccdf50d2af32391c0f25522c35272bf1610a|735083821122823488886214114594861100692307615051157824132380743960574820353": {
    "book": "takentrades",
    "tr": {
     "bio": "",
-    "condition_id": "0x019732eb967b5ed6a1983b1a0157908407000000000000000000000000000000",
-    "event_slug": "idn1-pje-pej-2026-12-22-more-markets",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/soccer ball-bba4025f77.png",
+    "condition_id": "0x01a00aee4e48a3b85aa14787fb2153af8e000000000000000000000000000000",
+    "event_slug": "nba-den-lac-2026-12-21",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
     "name": "VeryLucky888",
-    "outcome": "Over",
-    "outcome_index": 0,
-    "price": 0.2400000154,
+    "outcome": "Under",
+    "outcome_index": 1,
+    "price": 0.4600000005,
     "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
     "profile_image_optimized": "",
     "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
     "pseudonym": "Scornful-West",
     "side": "BUY",
-    "size": 2.592104,
-    "slug": "idn1-pje-pej-2026-12-22-total-4pt5",
-    "timestamp": 1797908594,
-    "title": "Persijap Jepara vs. Persija Jakarta: O/U 4.5",
-    "token_id": "719458194117204145589551709099771201582942684989737148347023854040558600192",
-    "transaction_hash": "0xbc7f592da60702e675c43f2e3fbdad8630e838de90c1f1d1daed2c7c0daa50fe",
+    "size": 698.618334,
+    "slug": "nba-den-lac-2026-12-21-1h-total-111pt5",
+    "timestamp": 1797909212,
+    "title": "Nuggets vs. Clippers: 1H O/U 111.5",
+    "token_id": "735083821122823488886214114594861100692307615051157824132380743960574820353",
+    "transaction_hash": "0xa8f6f2fb2359a65d307f12cb484cccdf50d2af32391c0f25522c35272bf1610a",
     "type": "TRADE",
-    "usdc_size": 0.622105
+    "usdc_size": 321.364434
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -13662,34 +13488,6 @@
     "transaction_hash": "0xda8b67efab13dd3f6f3b86b687dea604c02994b2a0841ce3792dabb9eb01526a",
     "type": "TRADE",
     "usdc_size": 3.307797
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
-  "takentrades|0xf76ea93618e276b5938de6ec144ef9eb07c24f3fc2cab13ccb4c8bedeb6ab93c|719458194117204145589551709099771201582942684989737148347023854040558600192": {
-   "book": "takentrades",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x019732eb967b5ed6a1983b1a0157908407000000000000000000000000000000",
-    "event_slug": "idn1-pje-pej-2026-12-22-more-markets",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/soccer ball-bba4025f77.png",
-    "name": "VeryLucky888",
-    "outcome": "Over",
-    "outcome_index": 0,
-    "price": 0.2400000154,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 2.592104,
-    "slug": "idn1-pje-pej-2026-12-22-total-4pt5",
-    "timestamp": 1797908594,
-    "title": "Persijap Jepara vs. Persija Jakarta: O/U 4.5",
-    "token_id": "719458194117204145589551709099771201582942684989737148347023854040558600192",
-    "transaction_hash": "0xf76ea93618e276b5938de6ec144ef9eb07c24f3fc2cab13ccb4c8bedeb6ab93c",
-    "type": "TRADE",
-    "usdc_size": 0.622105
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
