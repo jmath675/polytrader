@@ -1,0 +1,28 @@
+name: book-odds
+# Saves each sportsbook's timestamped CBB and NFL line moves (models/odds.py). The source drops them after about 3 days.
+on:
+  schedule:
+    - cron: "20 11 * * *"
+  push:
+    paths: ["models/odds.py"]
+  workflow_dispatch:
+concurrency: {group: "book-odds-${{ github.ref }}", cancel-in-progress: false}
+permissions: {contents: write}
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt pandas numpy
+      - run: python models/odds.py
+      - name: Commit
+        run: |
+          git config user.name "polytrader-bot"
+          git config user.email "polytrader-bot@users.noreply.github.com"
+          du -sh data/odds
+          git add data/odds
+          git diff --cached --quiet || git commit -qm "book odds $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 10; done
