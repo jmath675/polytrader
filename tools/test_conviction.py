@@ -11,4 +11,9 @@ fs = V.first_stakes(rows)
 assert fs == {"a": (100, 15.0), "b": (50, 1.0)}, fs
 assert V.multiplier(15, 10) == 1.5 and V.multiplier(100, 10) == 2.0 and V.multiplier(1, 10) == 0.5
 assert V.multiplier(0, 10) == 1.0 and V.multiplier(15, None) == 1.0
+assert V.dollar_multiplier(300, [100, 200, None]) == 2.0 and V.dollar_multiplier(9999, [100]) == 5.0
+assert V.dollar_multiplier(0, [100]) == 1.0 and V.dollar_multiplier(50, [None]) == 1.0
+from polytrader import config as C
+b = C.BOOKS["agree_dollars"]
+assert b["live_only"] and b["dollar_sized"] and "agree_dollars" not in C.LIVE_BOOKS and "live_only" not in C.BOOKS["slices_usgate"]
 print("ok")

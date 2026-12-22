@@ -227,6 +227,9 @@ for _b in LIVE_BOOKS:
 BOOKS["conviction_live"] = {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "us_price_gate": True, "taker_only": True,
                             "sports_only": True, "skip_in_game": True, "min_minutes_before": 15, "conviction_sized": True,
                             "wallets_from_books": list(LIVE_BOOKS)}
+# Dec 22 (paper): live traders, only in sports where they are also a top-10 slice; $10 scaled by their dollars, up to 5x.
+# Sizes are close to the backtest, not equal: 30-day plain average here, 60-day weighted by bets there. The fill note keeps the multiplier, so flat stakes can be scored from the same bets. Backtest: ideas.csv agree_dollars.
+BOOKS["agree_dollars"] = {**BOOKS["slices_usgate"], "live_only": True, "dollar_sized": True, "one_per_game": True}
 # Dec 15: real-money copies of the live books on Polymarket US (polytrader/live_orders.py). Dry run unless the
 # workflow sets POLYMARKET_LIVE_TRADING=1. Bankroll is the user's Dec 4 plan; the caps are hard limits checked per order.
 REAL = {
@@ -317,6 +320,7 @@ OUT_REASONS = {
     "early_birds": "Too new: no settled bets yet.",
     "clv_strong": "Research (Dec 10): CLV pool plus 13 pinned scan traders, only each trader's strong markets (CLV > 2c on 20+).",
     "conviction": "Research (Dec 14): takentrades with the stake scaled 0.5-2x by the trader's bet size vs their usual. Too new to judge.",
+    "agree_dollars": "Research (Dec 22): live traders in their proven sports only, stake follows their dollars (5x cap). Paper only.",
     "slices_usgate": "Research (Dec 15): top 10 trader x sport slices on US copy return. Backtest +7.3%; paper only.",
     "takentrades": "Research (Dec 10): copies only trades the kept traders took themselves. Too new to judge.", "elections": "Too new: no settled bets yet.",
 }
