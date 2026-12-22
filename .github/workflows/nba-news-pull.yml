@@ -1,0 +1,24 @@
+name: nba-news-pull
+# One-off data pull for backtest/nba_news_speed.py: Bluesky posts and official injury report upload times.
+on:
+  push:
+    paths: ["backtest/nba_news_pull.py"]
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q requests pandas
+      - run: ls data/nba/box_2027.csv.gz || (git fetch -q --depth 1 origin claude/project-thread-ua8eop && git restore --source=FETCH_HEAD data/nba/box_2027.csv.gz data/nba/injury_changes.csv.gz)
+      - run: python backtest/nba_news_pull.py
+      - run: |
+          git config user.name "polytrader-bot"
+          git config user.email "polytrader-bot@users.noreply.github.com"
+          git add backtest/nba_news_posts.csv.gz backtest/nba_report_times.csv
+          git diff --cached --quiet || git commit -qm "nba news pull"
+          git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"
