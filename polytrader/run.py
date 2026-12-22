@@ -130,17 +130,6 @@ def _tokens(s):
     return set(t for t in re.split(r"[^a-z0-9]+", (s or "").lower()) if t)
 
 
-# Dec 14: Polymarket US uses different team codes than the international site for some teams, so the shared-slug
-# lookup missed every game with them (e.g. intl nba-lac-sas = US nba-lac-sa). Map intl code -> US code per league.
-TEAM_ALIASES = {
-    "nba": {"gsw": "gs", "nop": "no", "nyk": "ny", "phx": "pho", "sas": "sa"},
-    "nhl": {"cal": "cgy", "lak": "la", "las": "veg", "nsh": "nas", "utah": "uta", "wsh": "was"},
-    "nfl": {"la": "lar"},
-    "epl": {"bou": "bor", "bri": "bha", "che": "cfc", "mac": "mnc", "mun": "mnu"},
-    "lal": {"bar": "fcb", "bil": "ath", "mad": "atm", "mala": "mal", "rea": "rma"},
-    "bun": {"b04": "lev", "bay": "fcb", "dor": "bvb", "ein": "fra", "fre": "scf", "lei": "rbl", "moe": "bmg",
-            "uni": "unb", "wer": "bre"},
-}
 _GAME = re.compile(r"^([a-z0-9]+)-([a-z0-9]+)-([a-z0-9]+)-(\d{4}-\d\d-\d\d)$")
 _US_INDEX = None
 
@@ -180,7 +169,7 @@ def _us_index():
 
 
 def _same_team(lg, intl, us):
-    return intl == us or TEAM_ALIASES.get(lg, {}).get(intl) == us or \
+    return intl == us or api.TEAM_ALIASES.get(lg, {}).get(intl) == us or \
         (min(len(intl), len(us)) >= 2 and (intl.startswith(us) or us.startswith(intl)))
 
 
@@ -193,10 +182,11 @@ def us_event_for(event_slug):
     if not m:
         return None
     lg, a, b, day = m[1], m[2], m[3], m[4]
-    for us_slug in _us_index().get(lg, {}).get(day, []):
-        u = _GAME.match(us_slug)
-        if _same_team(lg, a, u[2]) and _same_team(lg, b, u[3]):
-            return api.us_event(us_slug)
+    for d in api.us_days(lg, day):
+        for us_slug in _us_index().get(lg, {}).get(d, []):
+            u = _GAME.match(us_slug)
+            if _same_team(lg, a, u[2]) and _same_team(lg, b, u[3]):
+                return api.us_event(us_slug)
     return None
 
 

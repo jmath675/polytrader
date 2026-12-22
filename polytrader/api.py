@@ -1,5 +1,8 @@
 """Thin wrappers around the public Polymarket endpoints we use (no keys needed)."""
+import datetime as dt
+import itertools
 import json
+import re
 import time
 
 import requests
@@ -161,3 +164,42 @@ def us_event(event_slug):
         return None
     evs = d.get("events") or []
     return evs[0] if evs and evs[0].get("slug") == event_slug else None
+
+
+# ---- game slugs: international <-> Polymarket US ------------------------------------------------------------------
+# Dec 14: Polymarket US uses different team codes than the international site for some teams, so the shared-slug
+# lookup missed every game with them (e.g. intl nba-lac-sas = US nba-lac-sa). Map intl code -> US code per league.
+TEAM_ALIASES = {
+    "nba": {"gsw": "gs", "nop": "no", "nyk": "ny", "phx": "pho", "sas": "sa"},
+    "nhl": {"cal": "cgy", "lak": "la", "las": "veg", "nsh": "nas", "utah": "uta", "wsh": "was"},
+    "nfl": {"la": "lar"},
+    "epl": {"bou": "bor", "bri": "bha", "che": "cfc", "mac": "mnc", "mun": "mnu"},
+    "lal": {"bar": "fcb", "bil": "ath", "mad": "atm", "mala": "mal", "rea": "rma"},
+    "bun": {"b04": "lev", "bay": "fcb", "dor": "bvb", "ein": "fra", "fre": "scf", "lei": "rbl", "moe": "bmg",
+            "uni": "unb", "wer": "bre"},
+}
+_GAME = re.compile(r"^([a-z0-9]+)-([a-z0-9]+)-([a-z0-9]+)-(\d{4}-\d\d-\d\d)$")
+
+
+def us_days(lg, day, step=-1):
+    """Dates to try on the other site: Polymarket US dates night NFL games a day earlier (step=1 goes US -> international)."""
+    return [day] + ([(dt.date.fromisoformat(day) + dt.timedelta(days=step)).isoformat()] if lg == "nfl" else [])
+
+
+def _other_slugs(slug, codes, step):
+    m = _GAME.match(slug or "")
+    if not m:
+        return [slug]
+    lg, a, b, day = m.groups()
+    names = [dict.fromkeys((t, codes(lg).get(t, t))) for t in (a, b)]   # own code first, then the other site's
+    return [f"{lg}-{x}-{y}-{d}" for d in us_days(lg, day, step) for x, y in itertools.product(*names)]
+
+
+def us_slugs(slug):
+    """Polymarket US event slugs an international game slug can have, the same slug first."""
+    return _other_slugs(slug, lambda lg: TEAM_ALIASES.get(lg, {}), -1)
+
+
+def intl_slugs(slug):
+    """The reverse: international slugs a Polymarket US game slug can have."""
+    return _other_slugs(slug, lambda lg: {u: i for i, u in TEAM_ALIASES.get(lg, {}).items()}, 1)

@@ -42,3 +42,17 @@ sz.to_csv("/tmp/bt_sizes.csv.gz", index=False); P.SIZES = "/tmp/bt_sizes.csv.gz"
 got = P.with_sizes(pd.DataFrame({"trader": "a", "ts": [W + 20 * H, W + 5 * H], "price": .5}))
 assert got.usd[0] == 500 and got.med[0] == got.avg[0] == 10 and got.usd.isna()[1]   # under 20 earlier bets: unknown
 print("ok")
+# team codes and dates that differ on Polymarket US (Dec 22 audit: the scouts and this data missed a third of NBA games)
+from polytrader import api, us_prices as U
+assert api.us_slugs("nba-gsw-mil-2026-12-20") == ["nba-gsw-mil-2026-12-20", "nba-gs-mil-2026-12-20"]
+assert "nfl-lar-sf-2026-12-13" in api.us_slugs("nfl-la-sf-2026-12-14") and api.us_slugs("cbb-a-b-2026-12-20") == ["cbb-a-b-2026-12-20"]
+assert "nba-gsw-mil-2026-12-20" in api.intl_slugs("nba-gs-mil-2026-12-20") and "nfl-la-sf-2026-12-14" in api.intl_slugs("nfl-lar-sf-2026-12-13")
+mk = lambda s, names: {"slug": s, "sides": [{"description": n, "long": i == 0, "team": []} for i, n in enumerate(names)]}
+U.S.get = lambda url, p: {"events": [{"slug": p["slug"], "markets": [
+    {"slug": m["slug"], "marketSides": m["sides"]} for m in (mk("aec-nba-gs-mil-2026-12-20", ("Warriors", "Bucks")),
+                                                             mk("tsc-nba-gs-mil-2026-12-20-227pt5", ("Over", "Under")))]}]} \
+    if p["slug"] == "nba-gs-mil-2026-12-20" else {"events": []}
+bet = lambda rest, outs, o: U.match({"event_slug": "nba-gsw-mil-2026-12-20", "token_id": o},
+                                    {"slug": "nba-gsw-mil-2026-12-20" + rest, "outcomes": outs, "clob_token_ids": '["0", "1"]'})
+assert bet("", '["Warriors", "Bucks"]', "1") == ("aec-nba-gs-mil-2026-12-20", "short")
+assert bet("-total-227pt5", '["Over", "Under"]', "1") == ("tsc-nba-gs-mil-2026-12-20-227pt5", "short")
