@@ -7,6 +7,7 @@ _Updated 2026-12-22. Where things stand now, not a log. Test numbers live in `id
 - **Which bets:** trades they took themselves, pre-game, 15-85c, not in the last 15 min, US ask at or below their price.
 - **Off:** NBA moneyline favourites (`state/sectors.json`).
 - **Backtest of the live rule:** +5.7% a bet at one bet a game, 13 months, but only +2.4% without its 10 best bets, mostly NBA longshots last winter. Halves +8.4% / +2.6%. No API rebate assumed.
+  Moving the re-pick day averages +3.8% (+0.4% to +6.3%), so plan on about +4% (`audit_repick_day`). Steadier: top 5 trader x sport pairs, +6.1% on any day.
 ## On paper
 - `agree_dollars`: live traders only in their top-10 sports, stake follows their dollars (5x cap). Best lead, found after many looks: judge it on new bets only, at 100+ settled.
 - `slices_usgate` (top 10 trader x sport slices), `conviction_live` (stake sized by the trader's bet; 13-month replay: no real gain, `own_size_walkforward`), `experts` (podcast picks; Dec 13 episode missing). Early cash-outs are only logged (`state/cashout.csv`).
@@ -34,7 +35,8 @@ _Updated 2026-12-22. Where things stand now, not a log. Test numbers live in `id
 - **October 2027:** change season 2027 to 2028 in `models/cbb/` and `cbb-model.yml`, then check the ESPN roster pages show the new teams.
 
 ## Known issues
-- Night NFL games: Polymarket US dates the event a day earlier, so `run.us_match` misses them (`model_bets.us_ask` handles it).
+- Backtest data and trader scores before the Dec 22 rebuild miss a third of NBA games and 41% of NHL (`audit_missing_games`). Re-check the live rule and `agree_dollars` after it.
+- Nothing alerts when real bets stop (Dec 21-22: a day with none went unnoticed).
 - Real bets do not mirror a trader's sells once that trader leaves the top 5 (they hold to settlement).
 - The 13-month backtest data has no closing line, so CLV rules can't be replayed. Copy rows in `ideas.csv` from before `fake_asks` (Dec 22) include fake cheap prices.
 - Saved international CBB spread lines leak results (`cbb_volume_leak`), so don't trust `cbb_early_lines` 55.2%.

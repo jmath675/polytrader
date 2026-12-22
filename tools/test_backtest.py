@@ -56,3 +56,10 @@ bet = lambda rest, outs, o: U.match({"event_slug": "nba-gsw-mil-2026-12-20", "to
                                     {"slug": "nba-gsw-mil-2026-12-20" + rest, "outcomes": outs, "clob_token_ids": '["0", "1"]'})
 assert bet("", '["Warriors", "Bucks"]', "1") == ("aec-nba-gs-mil-2026-12-20", "short")
 assert bet("-total-227pt5", '["Over", "Under"]', "1") == ("tsc-nba-gs-mil-2026-12-20-227pt5", "short")
+# live bot: a night NFL game listed a day earlier on the US site is found; other leagues never borrow the day before
+from polytrader import run
+run.api.us_event = lambda s: s if s in ("nfl-det-min-2026-12-20", "nba-gs-mil-2026-12-19") else None
+run._US_INDEX = {"nfl": {"2026-12-20": ["nfl-kc-cin-2026-12-20", "nfl-det-min-2026-12-20"]}, "nba": {"2026-12-19": ["nba-gs-mil-2026-12-19"]}}
+assert run.us_event_for("nfl-det-min-2026-12-21") == "nfl-det-min-2026-12-20"
+assert run.us_event_for("nba-gsw-mil-2026-12-20") is None and run.us_event_for("nfl-min-det-2026-12-21") is None
+print("ok, live NFL dates")
