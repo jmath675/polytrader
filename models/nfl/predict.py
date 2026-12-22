@@ -2,7 +2,7 @@
 Points = average + home field + offense - opponent defense + QB value + indoor + wind. Ridge fit on the last 3 seasons, recent games
 count more, last season's less still. A second fit on past closing lines gives the market's own ratings; the two are blended, and the spread
 moves for each side's missing non-QB starters and, in the last week, for teams whose playoff seed is locked (stakes.py). Rain or snow in the forecast lowers the total. Settings and weights were picked on 2014-19 and scored on 2020+ (see `backtest`).
-QB = top healthy name on the depth chart (not listed Out/Doubtful this week). Spreads here are home margins (+ = home favored).
+QB = the starter named in the schedule file, or the top name on the depth chart if that one is missing or listed Out/Doubtful. Spreads here are home margins (+ = home favored).
 Usage: python models/nfl/predict.py            (predict; runs in the nfl-model workflow)
        python models/nfl/predict.py backtest   (walk-forward 2014+, a few seconds)"""
 import os, sys
@@ -161,6 +161,11 @@ def starters(season):
     return ({t: list(zip(d.gsis_id, d.player_name)) for t, d in dc.groupby("team")}, set(zip(inj.week, inj.gsis_id)))
 
 
+def starter(listed, chart, week, out):
+    """(id, name): the schedule's starter, then the depth chart in order, skipping blanks and Out/Doubtful."""
+    return next((q for q in [listed, *chart] if pd.notna(q[0]) and (week, q[0]) not in out), (None, "unknown"))
+
+
 def upcoming(g, now, days=8):
     start = pd.to_datetime(g.gameday.dt.strftime("%Y-%m-%d ") + g.gametime.fillna("13:00")).dt.tz_localize("America/New_York").dt.tz_convert("UTC")
     return g.assign(start=start)[(start > now) & (start < now + pd.Timedelta(days=days)) & g.result.isna()]
@@ -209,7 +214,7 @@ def main():
     done["home_qbv"], done["away_qbv"] = qb_values(done.assign(home_qb=done.home_qb_id, away_qb=done.away_qb_id), qb, g)
     chart, out = starters(season)
     for s in ("home", "away"):
-        pick = [next((q for q in chart.get(t, []) if (w, q[0]) not in out), (None, "unknown")) for t, w in zip(up[f"{s}_team"], up.week)]
+        pick = [starter((i, n), chart.get(t, []), w, out) for i, n, t, w in zip(up[f"{s}_qb_id"], up[f"{s}_qb_name"], up[f"{s}_team"], up.week)]
         up[f"{s}_qb"], up[f"{s}_qb_name"] = [p[0] for p in pick], [p[1] for p in pick]
     up["home_qbv"], up["away_qbv"] = qb_values(up, qb, g)
     up = add_weather(up, now)

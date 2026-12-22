@@ -37,6 +37,11 @@ gx = ln.assign(home_qbx=ln.home_qbv, away_qbx=ln.away_qbv); wk = max(gx.week)
 hid = gx.assign(**{c: np.where(gx.week == wk, 99.0, gx[c]) for c in ("spread_line", "total_line", "result", "home_score")})
 assert np.allclose(*[x[x.week == wk][["margin", "points"]] for x in (N.walk(gx, 2020), N.walk(hid, 2020))])   # a week's own lines can't leak in
 
+# starter: the schedule's name first, then the depth chart; blanks and Out/Doubtful QBs are skipped, for that week only
+chart, out = [("a", "A"), ("b", "B")], {(5, "s"), (5, "a")}
+assert [N.starter(l, chart, w, out)[0] for l, w in ((("s", "S"), 4), (("s", "S"), 5), ((np.nan, np.nan), 4), ((np.nan, np.nan), 5))] == ["s", "b", "a", "b"]
+assert N.starter((np.nan, np.nan), [], 4, out) == (None, "unknown")
+
 # weather: rain adds up over the kickoff hour and the next three, only for games within a day; domes get none
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from polytrader import model_bets as MB
