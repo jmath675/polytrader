@@ -26,6 +26,17 @@ assert line(home_qbv=0.1) == (12.6, 56.6), line(home_qbv=0.1)
 late = g.copy(); late.loc[late.gameday >= asof, ["home_score", "away_score"]] = 99
 assert np.allclose(N.fit(late, asof, 2020, lam=0.01)[1], model[1])                      # later games can't leak in
 
+# market ratings: past lines become each team's implied points, games without a line are dropped; both fits agree -> weights apply
+mk = N.market(pd.DataFrame({"spread_line": [3.0, np.nan], "total_line": [45.0, 44.0], "home_score": [0, 1], "away_score": [50, 2]}))
+assert mk[["home_score", "away_score"]].values.tolist() == [[24.0, 21.0]], mk
+ln = g.assign(spread_line=g.home_score - g.away_score, total_line=g.home_score + g.away_score)
+assert np.allclose(N.fit(N.market(ln), asof, 2020, lam=0.01)[1], model[1])
+m, t = N.blend((24.0, 20.0), (23.0, 21.0), 2)
+assert abs(m - (N.M_W[0] * 4 + N.M_W[1] * 2 + N.OUT_PTS * 2)) < 1e-9 and abs(t - (sum(N.T_W) * 44 + N.T_INT)) < 1e-9
+gx = ln.assign(home_qbx=ln.home_qbv, away_qbx=ln.away_qbv); wk = max(gx.week)
+hid = gx.assign(**{c: np.where(gx.week == wk, 99.0, gx[c]) for c in ("spread_line", "total_line", "result", "home_score")})
+assert np.allclose(*[x[x.week == wk][["margin", "points"]] for x in (N.walk(gx, 2020), N.walk(hid, 2020))])   # a week's own lines can't leak in
+
 # QB value: only dropbacks before the game count, unknown QBs get replacement level
 gg = pd.DataFrame({"game_id": ["1", "2"], "gameday": pd.to_datetime(["2020-09-01", "2020-09-08"]), "home_qb": ["q", "q"], "away_qb": [None, "x"]})
 qb = pd.DataFrame({"game_id": ["1", "1"], "season": 2020, "id": ["q", "z"], "dropbacks": [150, 150], "epa": [30.0, -30.0]})
