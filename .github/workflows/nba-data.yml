@@ -1,0 +1,35 @@
+name: nba-data
+# NBA games, box scores, betting lines, official injury reports and Polymarket US prices (models/nba/pull.py). Order books hourly, the rest daily.
+on:
+  schedule:
+    - cron: "20 14 * * *"
+    - cron: "50 17-23,0-3 * 10-12,1-6 *"
+  push:
+    paths: ["models/nba/pull.py"]
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        step: ${{ fromJSON(github.event.schedule == '50 17-23,0-3 * 10-12,1-6 *' && '["books"]' || '["games", "injuries", "prices"]') }}
+    concurrency: {group: "nba-${{ matrix.step }}-${{ github.ref }}", cancel-in-progress: false}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt pandas numpy pypdf
+      - run: python models/nba/pull.py ${{ matrix.step }}
+      - if: matrix.step == 'games'
+        run: python models/nba/pull.py lines
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "polytrader-bot"
+          git config user.email "polytrader-bot@users.noreply.github.com"
+          [ -d data/nba ] && git add data/nba
+          git diff --cached --quiet || git commit -qm "nba ${{ matrix.step }} $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4 5; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 10; done
