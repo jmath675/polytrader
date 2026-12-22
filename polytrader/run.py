@@ -412,8 +412,8 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                 start = None  # no game start time (most non-sports markets)
             if start is None and cfg.get("pregame_only"):
                 return  # can't tell pre-game from in-game
-            if start is not None and tr["timestamp"] >= start:
-                return
+            if start is not None and (tr["timestamp"] >= start or now_ts() >= start):
+                return  # in-game when they traded, or by the time we saw it
             if cfg.get("min_minutes_before") and start is not None and start - tr["timestamp"] < 60 * cfg["min_minutes_before"]:
                 return  # Dec 14: last-minute bets lose on US prices (research/us_wf: -4.6% vs -1.1%; kept traders -5.9% vs +5.0%)
             if cfg.get("min_hours_before") and (start is None or start - tr["timestamp"] < 3600 * cfg["min_hours_before"]):
@@ -505,6 +505,9 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                 usp = float(usp)
             except (TypeError, ValueError):
                 log_fill({**base, "action": "SKIP", "category": mi["category"], "note": "no US price for this outcome"})
+                return
+            if tr["price"] - usp > cfg.get("max_under", 1):
+                log_fill({**base, "action": "SKIP", "category": mi["category"], "note": f"US price {usp:.3f} too far under trader's {tr['price']:.3f}: likely an empty book"})
                 return
             tol = cfg.get("us_price_tolerance", 0.0)  # Dec 4: allow paying up to this much more than the trader
             if not (0 < usp <= tr["price"] + tol + 1e-9):

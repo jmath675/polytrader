@@ -233,7 +233,8 @@ BOOKS["conviction_live"] = {"start_cash": 10_000.0, "stake": 10.0, "mode": "take
 BOOKS["agree_dollars"] = {**BOOKS["slices_usgate"], "live_only": True, "dollar_sized": True, "one_per_game": True}
 # Dec 22 (user chose "Switch real bets"): real money copies the 5 best trader + sport pairs over 120 days (scout.py --pairs),
 # not the top 5 traders. Full 13 months: +8.1% [+1.2, +15.5] vs +1.9%, recent half +5.0% vs -1.0% (ideas.csv pairs_long_record).
-BOOKS["pairs_usgate"] = {**BOOKS["slices_usgate"], "source": "scout_pairs", "pregame_only": True, "sports_only": True, "one_per_game": True}
+BOOKS["pairs_usgate"] = {**BOOKS["slices_usgate"], "source": "scout_pairs", "pregame_only": True, "sports_only": True, "one_per_game": True,
+                         "max_under": 0.05 + 1e-9}   # the backtest dropped asks 5c+ under the trader's price
 LIVE_BOOKS = {"pairs_usgate": "Top 5 trader + sport pairs on a 120-day record. Backtest +8.1% a bet, recent half +5.0%."}
 # Dec 15: real-money copies of the live books on Polymarket US (polytrader/live_orders.py). Dry run unless the
 # workflow sets POLYMARKET_LIVE_TRADING=1. Bankroll is the user's Dec 4 plan; the caps are hard limits checked per order.

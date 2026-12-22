@@ -350,9 +350,9 @@ def sell(pf, pid, frac, trader_px, tx, log_fill):
     """Mirror a trader's sell of frac of their position, if we hold a real copy. Once per trader sell (tx)."""
     bk = pf["books"].get(book_name()) or {}
     p = (bk.get("positions") or {}).get(pid)
-    if not p or p.get("last_sell_tx") == tx:
+    if not p or tx in p.setdefault("sell_txs", []):   # every paper book holding it replays the same sells
         return
-    p["last_sell_tx"] = tx
+    p["sell_txs"].append(tx)
     row = {"trader": p["trader"], "title": p["title"][:80], "us_slug": p["us_slug"], "trader_px": trader_px}
     if stopped():
         return log_order({**row, "status": "SKIP", "note": "sell: STOP file present"})

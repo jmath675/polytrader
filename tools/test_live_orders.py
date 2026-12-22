@@ -86,6 +86,13 @@ L.sell(pf, "w:tok", 1.0, 0.54, "tx1", fills.append)
 assert sent[-1]["quantity"] == 7.0 and sent[-1]["intent"] == "ORDER_INTENT_SELL_LONG"
 L.sell(pf, "w:tok", 1.0, 0.54, "tx1", fills.append)                 # same trader sell seen from a 2nd book: once only
 assert len(sent) == 1
+import copy
+p0 = {"trader": "a", "title": "t", "outcome": "o", "category": "c", "us_slug": "s", "shares": 8.0, "cost": 4.0, "fee": 0.1, "long": True,
+      "condition_id": "c", "token_id": "tok", "event_slug": "e"}
+pf["books"][L.book_name()]["positions"]["w:tok"] = copy.deepcopy(p0)
+for tx in ("txA", "txB", "txA", "txB"):   # two paper books replay the same two half sells
+    L.sell(pf, "w:tok", 0.5, 0.54, tx, fills.append)
+assert len(sent) == 3 and [s["quantity"] for s in sent[1:]] == [4.0, 2.0], sent[1:]
 
 # account split: manual trades = account P&L minus the bot's P&L; deposits paged, only completed ones count
 acts = [{"activities": [{"type": "ACTIVITY_TYPE_ACCOUNT_DEPOSIT", "accountBalanceChange": {"status": "ACCOUNT_BALANCE_CHANGE_STATUS_COMPLETED", "amount": {"value": "2000"}}},

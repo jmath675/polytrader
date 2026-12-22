@@ -79,8 +79,8 @@ run.us_match = lambda *a: (True, "m", "0.50"); run._us_pick.update({(s, s, "X"):
 run.api.is_taker_fill, run.api.holds_other_side, run.log_fill = (lambda *a: True), (lambda *a: False), (lambda *a: None)
 run.bench.record, run.pauses.record, run.live_orders.buy = (lambda *a: None), (lambda *a: None), (lambda *a, **k: bought.append(a[2]["event_slug"]))
 run._PF = {"books": {"pairs_usgate": held}}
-for i, (ev, px) in enumerate((("nba-a-b-2030-01-01", .5), ("cbb-a-b-2030-01-01", .49), ("cbb-a-b-2030-01-01", .5), ("cbb-a-b-2030-01-01", .5))):
+for i, (ev, px) in enumerate((("nba-a-b-2030-01-01", .5), ("cbb-a-b-2030-01-01", .49), ("cbb-a-b-2030-01-01", .6), ("cbb-a-b-2030-01-01", .5), ("cbb-a-b-2030-01-01", .5))):
     run.handle(held, "pairs_usgate", b, "0xa", "A", {"side": "BUY", "token_id": str(i), "condition_id": f"c{i}", "price": px, "size": 10,
                "timestamp": run.now_ts(), "title": "A vs. B", "outcome": "X", "event_slug": ev, "slug": ev, "transaction_hash": str(i)})
-assert bought == ["cbb-a-b-2030-01-01"], bought   # not the NBA bet, not above their price, and one bet a game
+assert bought == ["cbb-a-b-2030-01-01"], bought   # not the NBA bet, not above their price or 5c+ under it, and one bet a game
 print("ok, live pairs")
