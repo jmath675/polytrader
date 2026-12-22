@@ -1,5 +1,6 @@
 """CBB v3 = the v2 ratings plus the two ideas that lowered the miss (ideas.csv, cbb_acc_*):
 - luck: ratings train on scores with 40% of each team's hot or cold 3-point shooting taken out
+- overtime: totals are scaled back to 40 minutes, for seasons whose games file has the number of periods
 - roster: preseason rating = last season's rating, plus player value kept, lost and transferred in, plus the conference average
 Weights were fit on 2009-2023 and scored on 2024-27. Player value = Game Score per minute above a bench player x minutes per game.
 Usage: python models/cbb/v3.py  -> backtest (2020-27, about 1 minute)"""
@@ -20,6 +21,9 @@ def deluck(g, box):
     for side in ("home", "away"):
         x = pd.Series([extra.get(k, 0.0) for k in zip(g.event_id, g[side + "_id"])], index=g.index).fillna(0.0)
         g[side + "_score"] = g[side + "_score"] - x
+    if "period" in g:
+        reg = 40 / (40 + 5 * (g.period.fillna(2) - 2).clip(lower=0))
+        g["home_score"], g["away_score"] = g.home_score * reg, g.away_score * reg
     return g
 
 
@@ -64,7 +68,7 @@ def tables(live=None):
     return out
 
 
-def walk(first, last, tab):
+def walk(first, last, tab, step=7):
     """Walk-forward predictions per season, and what is needed to predict the next games: (games, prior) of the last season."""
     at = lambda name, s: tab[name][tab[name].season == s]
     end, out = None, {}
@@ -72,10 +76,31 @@ def walk(first, last, tab):
         g = deluck(R.load(s), at("team_box", s))
         prior = preseason(end, at("player_seasons", s - 1), at("player_seasons", s), conferences(at("games", s))) if end else None
         if s >= first:
-            out[s] = R.run(s, prior, carry=1.0, g=g, **P)[0]
+            out[s] = R.run(s, prior, carry=1.0, g=g, step=step, **P)[0]
         if s < last:   # the chain of season-end ratings the weights were fit on starts each season from CARRY x last season
             end = R.run(s, end, carry=CARRY, g=g, step=400, **P)[1]
     return out, g, prior
+
+
+def small_games(s):
+    """Finished games between a rated team and a small school (non-D1), which R.load leaves out, and the rated teams."""
+    d1 = set((k := R.load(s)).home_id) | set(k.away_id)
+    g = R.finals(s)
+    return g[g.home_id.isin(d1) ^ g.away_id.isin(d1)].assign(season=s), d1
+
+
+def predict_small(up, g, prior, asof, first=2020):
+    """Games against small schools. A small school starts from its average score against D1 teams since `first`, pulled toward all small
+    schools' average (weight 4 games), then this season's games move it. Misses by 13.1 points (2024-27); one shared rating missed by 14.4."""
+    past = [small_games(s) for s in range(first, int(up.season.iloc[0]) + 1)]
+    rows = [z.loc[~z[a + "_id"].isin(d1), [a + "_id", a + "_score", b + "_score"]].set_axis(["t", "pf", "pa"], axis=1)
+            for z, d1 in past for a, b in (("home", "away"), ("away", "home"))]
+    old, now = pd.concat(rows[:-2]), past[-1][0]
+    avg, q = old[["pf", "pa"]].mean(), old.groupby("t")[["pf", "pa"]].agg("sum")
+    q = q.add(4 * avg).div(old.groupby("t").size() + 4, axis=0)
+    ids = (set(up.home_id) | set(up.away_id) | set(now.home_id) | set(now.away_id)) - past[-1][1]
+    pr = {t: (q.pf.get(t, avg.pf) - 71, 71 - q.pa.get(t, avg.pa)) for t in ids}
+    return R.predict(up, R.fit(pd.concat([g, now]), asof, {**prior, **pr}, **P))
 
 
 def calibrate(margin, total):
@@ -83,17 +108,20 @@ def calibrate(margin, total):
 
 
 def upcoming(up, season):
-    """Predictions for the games in `up`. Also saves this season's walk-forward ones, with final scores, as the track record."""
-    out, g, prior = walk(season, season, tables(live=season))
+    """Predictions for the games in `up`, and which of them are against a small school. Also saves this season's walk-forward ones, with final scores, as the track record."""
+    out, g, prior = walk(season, season, tables(live=season), step=1)
     d, real = out[season], R.load(season).set_index("event_id")
     d["pred_margin"], d["pred_total"] = calibrate(d.pred_margin, d.pred_total)
     for c in ("home_score", "away_score"):
         d[c] = d.event_id.map(real[c])   # training scores have shooting luck removed
     d[["day", "event_id", "home", "away", "neutral", "home_score", "away_score", "pred_margin", "pred_total"]].round({"pred_margin": 2, "pred_total": 1, "home_score": 0, "away_score": 0}).to_csv(
         f"data/cbb/preds_v3_{season}.csv.gz", index=False)
-    margin, total = calibrate(*R.predict(up, R.fit(g, pd.Timestamp.now(tz="UTC").floor("D"), prior, **P)))
-    rated = up.home_id.isin(teams := set(g.home_id) | set(g.away_id)) & up.away_id.isin(teams)   # non-D1 opponents have no rating
-    return np.where(rated, margin, np.nan), np.where(rated, total, np.nan)
+    asof, teams = pd.Timestamp.now(tz="UTC").floor("D"), set(g.home_id) | set(g.away_id)
+    margin, total = calibrate(*R.predict(up, R.fit(g, asof, prior, **P)))
+    n = up.home_id.isin(teams).values.astype(int) + up.away_id.isin(teams).values
+    m2, t2 = predict_small(up.assign(season=season), g, prior, asof) if (n == 1).any() else (np.nan, np.nan)
+    pick = lambda a, b: np.where(n == 2, a, np.where(n == 1, b, np.nan))
+    return pick(margin, m2), pick(total, t2), n == 1
 
 
 if __name__ == "__main__":

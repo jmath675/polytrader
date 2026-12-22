@@ -95,8 +95,9 @@ def cbb_picks(now):
     preds = pd.read_csv("state/cbb_preds.csv", dtype={"event_id": str})
     m = pm_cbb.match(pd.DataFrame([{"team": r["outs"][0], "other": r["outs"][1], "tip": t} for _, t, _, r in G]), preds)
     preds = preds.drop_duplicates("event_id").set_index("event_id")
+    v3 = preds.pred_margin.mask(preds.small_school) if "small_school" in preds else preds.pred_margin   # not part of the test
     out = []
-    for rule, margin in (("cbb_early", preds.pred_margin_v2), ("cbb_early_v3", preds.pred_margin)):
+    for rule, margin in (("cbb_early", preds.pred_margin_v2), ("cbb_early_v3", v3)):
         for (e, t, h, r), eid, home in zip(G, m.event_id, m.team_is_home):
             if eid is None or pd.isna(eid) or pd.isna(margin[eid]):
                 continue
