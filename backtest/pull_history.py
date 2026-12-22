@@ -9,7 +9,7 @@
 
 python -m backtest.pull_history [--since 2025-11-01] [--until YYYY-MM-DD] [--max-wallets 3000] [--hours 5.5]
 """
-import argparse, datetime as dt, gzip, json, os, time
+import argparse, bisect, datetime as dt, gzip, json, os, re, time
 from concurrent.futures import ThreadPoolExecutor
 import pandas as pd
 
@@ -19,6 +19,7 @@ ap.add_argument("--until", default=None)
 ap.add_argument("--max-wallets", type=int, default=2000)
 ap.add_argument("--max-entries", type=int, default=8000, help="drop wallets with more entries (bots)")
 ap.add_argument("--hours", type=float, default=5.5, help="stop cleanly after this long; re-run to resume")
+ap.add_argument("--wide", action="store_true", help="the live scout's pool: each week's 3,000 most active wallets over 120 days")
 ap.add_argument("--work", default=os.environ.get("BT_WORK", "bt_work"))
 ap.add_argument("--out", default=os.path.join(os.path.dirname(__file__), "us_copies.csv.gz"))
 A = ap.parse_args()
@@ -39,14 +40,14 @@ class OutOfTime(Exception):
     pass
 
 
-def chunked(name, keys, fn, threads=16, chunk=1000):
+def chunked(name, keys, fn, threads=16, chunk=1000, keep=lambda v: v):
     """{key: fn(key)} with results appended to WORK/name.jsonl.gz, so finished keys are skipped on a re-run."""
     path, done = os.path.join(A.work, name + ".jsonl.gz"), {}
     if os.path.exists(path):
         with gzip.open(path, "rt") as f:
             for line in f:
                 try:
-                    k, v = json.loads(line); done[k] = v
+                    k, v = json.loads(line); done[k] = keep(v)
                 except ValueError:
                     pass  # a line cut off by a timeout
     todo = [k for k in dict.fromkeys(keys) if k not in done]
@@ -59,7 +60,7 @@ def chunked(name, keys, fn, threads=16, chunk=1000):
             res = list(ex.map(fn, part))
             with gzip.open(path, "at") as f:
                 for k, v in zip(part, res):
-                    f.write(json.dumps([k, v]) + "\n"); done[k] = v
+                    f.write(json.dumps([k, v]) + "\n"); done[k] = keep(v)
             log(f"{name}: {min(i + chunk, len(todo))}/{len(todo)}")
     return done
 
@@ -93,6 +94,31 @@ def entries(w):
     return es if len(es) <= A.max_entries else []
 
 
+def wide_pool(seen, top=3000, days=120):
+    """Wallets the live scout would have looked at in some week: per Monday, the `top` wallets by US events in the last `days`,
+    8+ events. Uses only the past of each week. seen: wallet -> {event slug ending in its date}."""
+    day = {s: dt.date.fromisoformat(s[-10:]).toordinal() for ws in seen.values() for s in ws if re.fullmatch(r".*\d{4}-\d\d-\d\d", s)}
+    past = {w: sorted(day[s] for s in ws if s in day) for w, ws in seen.items()}
+    past, out = {w: d for w, d in past.items() if len(d) >= S.US_MIN_EVENTS}, set()
+    a, b = (dt.datetime.fromtimestamp(t, dt.timezone.utc).date().toordinal() for t in (SINCE, UNTIL))
+    for t in range(a + 30, b + 7, 7):
+        n = {w: bisect.bisect_left(d, t) - bisect.bisect_left(d, t - days) for w, d in past.items()}
+        out |= set(sorted((w for w in n if n[w] >= S.US_MIN_EVENTS), key=lambda w: -n[w])[:top])
+    return sorted(out)
+
+
+def pickable(keep, n=50, days=120):
+    """Only trader x sport pairs with n+ bets inside some `days` window can ever be picked, so only those need prices."""
+    by = {}
+    for e in keep:
+        by.setdefault((e["wallet"], e["event_slug"].split("-")[0]), []).append(e)
+    out = []
+    for es in by.values():
+        t = sorted(e["timestamp"] for e in es)
+        if any(t[i + n - 1] - t[i] <= days * 86400 for i in range(len(t) - n + 1)): out += es
+    return out
+
+
 def main():
     slugs = step_events()
     ev_conds = chunked("event_markets", slugs, conds)
@@ -103,8 +129,11 @@ def main():
         for w in ws:
             seen.setdefault(w, set()).add(cond_ev[c])
     wallets = sorted((w for w in seen if len(seen[w]) >= S.US_MIN_EVENTS), key=lambda w: -len(seen[w]))[:A.max_wallets]
+    if A.wide: wallets = wide_pool(seen)
     log(f"{len(seen)} wallets bet $100+; {len(wallets)} kept ({S.US_MIN_EVENTS}+ US events)")
-    ents = [e for es in chunked("wallet_entries", wallets, entries, threads=8, chunk=200).values() for e in es]
+    us = set(slugs)
+    ents = [e for es in chunked("wallet_entries", wallets, entries, threads=8, chunk=200,
+                                     keep=lambda es: [e for e in es if e["event_slug"] in us and .15 <= e["price"] <= .85 and not e["other_side_held"]]).values() for e in es]
     cs = sorted({e["condition_id"] for e in ents})
     mk = {}
     for v in chunked("markets", [",".join(cs[i:i + 40]) for i in range(0, len(cs), 40)], lambda b: S.markets(b.split(","))).values():
@@ -123,6 +152,7 @@ def main():
         if slug:
             keep.append({**e, "payout": p, "gs": gs, "us_slug": slug, "us_side": side,
                          "smt": "total" if "O/U" in str(e["title"]) else "spread" if str(e["title"]).lower().startswith("spread") else "ml"})
+    if A.wide: keep = pickable(keep)
     log(f"{len(keep)} resolved pre-game entries matched to a US market")
     def outcome(e):  # outcome name from the cached market (entries don't store it)
         m = mk.get(e["condition_id"]) or {}
