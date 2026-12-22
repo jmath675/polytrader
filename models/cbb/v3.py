@@ -1,15 +1,17 @@
-"""CBB v3 = the v2 ratings plus the two ideas that lowered the miss (ideas.csv, cbb_acc_*):
+"""CBB v3 = the v2 ratings plus the ideas that lowered the miss (ideas.csv, cbb_acc_*):
 - luck: ratings train on scores with 40% of each team's hot or cold 3-point shooting taken out
 - overtime: totals are scaled back to 40 minutes, for seasons whose games file has the number of periods
 - roster: preseason rating = last season's rating, plus player value kept, lost and transferred in, plus the conference average
+- market: a second set of ratings fit on past sportsbook closing lines (2024 on), blended in; weights fit on 2024-25, better on 2026-27
 Weights were fit on 2009-2023 and scored on 2024-27. Player value = Game Score per minute above a bench player x minutes per game.
-Usage: python models/cbb/v3.py  -> backtest (2020-27, about 1 minute)"""
+Usage: python models/cbb/v3.py  -> backtest (2024-27, about 1 minute)"""
 import numpy as np, pandas as pd
 import history as H, ratings as R
 LUCK, CARRY, P = 0.4, 0.9, dict(lam=5.0, half_life=150.0)
 OFF = dict(own=.745, kept=.077, lost=-.136, tin=.123, conf=.201)
 DEF = dict(own=.733, kept=.080, lost=-.002, tin=.045, conf=.206)
-SLOPE, T_SLOPE, T_INT = 1.097, 0.912, 11.99   # calibration, 2020-23
+MARKET = dict(lam=0.3, half_life=30.0)        # lines are less noisy than scores, so newer ones count more
+M_W, T_W = (0.684, 0.413), (0.628, 0.331, 5.86)   # results ratings, market ratings (, constant), fit on 2024-25
 
 
 def deluck(g, box):
@@ -25,6 +27,18 @@ def deluck(g, box):
         reg = 40 / (40 + 5 * (g.period.fillna(2) - 2).clip(lower=0))
         g["home_score"], g["away_score"] = g.home_score * reg, g.away_score * reg
     return g
+
+
+def market(g, season):
+    """Finished games scored by their closing line instead of the result: each team's points as the line implied them."""
+    l = pd.read_csv(f"data/cbb/lines_{season}.csv.gz").drop_duplicates("event_id").set_index("event_id")
+    margin, total = -g.event_id.map(l.close_spread), g.event_id.map(l.close_total)
+    return g.assign(home_score=(total + margin) / 2, away_score=(total - margin) / 2).dropna(subset=["home_score", "away_score"])
+
+
+def blend(own, mkt):
+    """(margin, total) from the raw (margin, total) of both fits."""
+    return M_W[0] * own[0] + M_W[1] * mkt[0], T_W[0] * own[1] + T_W[1] * mkt[1] + T_W[2]
 
 
 def player_values(p):
@@ -69,7 +83,7 @@ def tables(live=None):
 
 
 def walk(first, last, tab, step=7):
-    """Walk-forward predictions per season, and what is needed to predict the next games: (games, prior) of the last season."""
+    """Walk-forward predictions per season (blended and calibrated from 2024 on, raw before), and what is needed to predict the next games: (games, prior) of the last season."""
     at = lambda name, s: tab[name][tab[name].season == s]
     end, out = None, {}
     for s in range(2019, last + 1):
@@ -77,6 +91,9 @@ def walk(first, last, tab, step=7):
         prior = preseason(end, at("player_seasons", s - 1), at("player_seasons", s), conferences(at("games", s))) if end else None
         if s >= first:
             out[s] = R.run(s, prior, carry=1.0, g=g, step=step, **P)[0]
+            if s >= 2024:   # first full season of saved lines
+                k = R.run(s, prior, carry=1.0, g=g, train=market(g, s), step=step, **MARKET)[0]
+                out[s]["pred_margin"], out[s]["pred_total"] = blend((out[s].pred_margin, out[s].pred_total), (k.pred_margin, k.pred_total))
         if s < last:   # the chain of season-end ratings the weights were fit on starts each season from CARRY x last season
             end = R.run(s, end, carry=CARRY, g=g, step=400, **P)[1]
     return out, g, prior
@@ -103,21 +120,16 @@ def predict_small(up, g, prior, asof, first=2020):
     return R.predict(up, R.fit(pd.concat([g, now]), asof, {**prior, **pr}, **P))
 
 
-def calibrate(margin, total):
-    return SLOPE * margin, T_SLOPE * total + T_INT
-
-
 def upcoming(up, season):
     """Predictions for the games in `up`, and which of them are against a small school. Also saves this season's walk-forward ones, with final scores, as the track record."""
     out, g, prior = walk(season, season, tables(live=season), step=1)
     d, real = out[season], R.load(season).set_index("event_id")
-    d["pred_margin"], d["pred_total"] = calibrate(d.pred_margin, d.pred_total)
     for c in ("home_score", "away_score"):
         d[c] = d.event_id.map(real[c])   # training scores have shooting luck removed
     d[["day", "event_id", "home", "away", "neutral", "home_score", "away_score", "pred_margin", "pred_total"]].round({"pred_margin": 2, "pred_total": 1, "home_score": 0, "away_score": 0}).to_csv(
         f"data/cbb/preds_v3_{season}.csv.gz", index=False)
     asof, teams = pd.Timestamp.now(tz="UTC").floor("D"), set(g.home_id) | set(g.away_id)
-    margin, total = calibrate(*R.predict(up, R.fit(g, asof, prior, **P)))
+    margin, total = blend(R.predict(up, R.fit(g, asof, prior, **P)), R.predict(up, R.fit(market(g, season), asof, prior, **MARKET)))
     n = up.home_id.isin(teams).values.astype(int) + up.away_id.isin(teams).values
     m2, t2 = predict_small(up.assign(season=season), g, prior, asof) if (n == 1).any() else (np.nan, np.nan)
     pick = lambda a, b: np.where(n == 2, a, np.where(n == 1, b, np.nan))
@@ -125,15 +137,14 @@ def upcoming(up, season):
 
 
 if __name__ == "__main__":
-    out = walk(2020, 2027, tables())[0]
+    out = walk(2024, 2027, tables())[0]
     d = pd.concat([x.assign(season=s) for s, x in out.items()]).dropna(subset=["pred_margin"])
     real = pd.concat([R.load(s) for s in out]).set_index("event_id")
     d["margin"] = d.event_id.map(real.home_score - real.away_score); d["total"] = d.event_id.map(real.home_score + real.away_score)
-    t = d[d.season <= 2023]
-    sl = (t.pred_margin * t.margin).sum() / (t.pred_margin ** 2).sum(); ts, ti = np.polyfit(t.pred_total, t.total, 1)
-    print(f"calibration 2020-23: margin x {sl:.3f}, total x {ts:.3f} + {ti:.2f}")
     x = d.merge(pd.concat([pd.read_csv(f"data/cbb/lines_{s}.csv.gz") for s in range(2024, 2028)]), on="event_id")
     x["v2"] = x.event_id.map(pd.read_csv("data/cbb/preds_v2_all.csv.gz").set_index("event_id").cal_margin)
     x = x.dropna(subset=["close_spread", "v2"]); mae = lambda e: e.abs().mean()
-    print(f"2024-27, n {len(x)}: margin miss v3 {mae(x.margin - sl * x.pred_margin):.3f}, v2 {mae(x.margin - x.v2):.3f}, open {mae(x.margin + x.open_spread):.3f}, "
-          f"close {mae(x.margin + x.close_spread):.3f}; total v3 {mae(x.total - ts * x.pred_total - ti):.3f}, close {mae(x.total - x.close_total):.3f}")
+    for s, y in x.groupby("season"):
+        print(s, len(y), f"margin miss {mae(y.margin - y.pred_margin):.3f}, total {mae(y.total - y.pred_total):.3f}")
+    print(f"2024-27, n {len(x)}: margin miss v3 {mae(x.margin - x.pred_margin):.3f}, v2 {mae(x.margin - x.v2):.3f}, open {mae(x.margin + x.open_spread):.3f}, "
+          f"close {mae(x.margin + x.close_spread):.3f}; total v3 {mae(x.total - x.pred_total):.3f}, close {mae(x.total - x.close_total):.3f}")

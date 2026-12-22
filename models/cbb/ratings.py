@@ -44,21 +44,23 @@ def predict(g, model):
     oa = np.where(ai >= 0, off[ai], 0); da = np.where(ai >= 0, de[ai], 0)
     ph = mu + hca * (~g.neutral.values) + oh - da; pa = mu + oa - dh
     return ph - pa, ph + pa
-def run(season, prior=None, carry=0.6, step=7, g=None, **kw):
-    g = load(season) if g is None else g; prior = {t: (o * carry, d * carry) for t, (o, d) in (prior or {}).items()}
+def run(season, prior=None, carry=0.6, step=7, g=None, train=None, **kw):
+    """train = games to fit on, if not the ones being predicted (v3 fits on closing lines)."""
+    g = load(season) if g is None else g; src = g if train is None else train
+    prior = {t: (o * carry, d * carry) for t, (o, d) in (prior or {}).items()}
     days = pd.date_range(g.day.min() + pd.Timedelta(days=step), g.day.max() + pd.Timedelta(days=step), freq=f"{step}D")
     out = []
     first = g[g.day < days[0]].copy(); first["pred_margin"], first["pred_total"] = predict(first, fit(g.iloc[:0], days[0], prior, **kw)) if prior else (np.nan, np.nan)
     out.append(first)
     for a, b in zip(days[:-1], days[1:]):
-        train, test = g[g.day < a], g[(g.day >= a) & (g.day < b)].copy()
+        past, test = src[src.day < a], g[(g.day >= a) & (g.day < b)].copy()
         if test.empty: continue
-        mdl = fit(train, a, prior, **kw)
+        mdl = fit(past, a, prior, **kw)
         test["pred_margin"], test["pred_total"] = predict(test, mdl)
         test["hca"] = mdl[4]
         out.append(test)
     res = pd.concat(out)
-    final = fit(g, g.day.max() + pd.Timedelta(days=1), prior, **kw)
+    final = fit(src, g.day.max() + pd.Timedelta(days=1), prior, **kw)
     end = {t: (o, d) for t, o, d in zip(final[0], final[1], final[2])}
     return res, end
 if __name__ == "__main__":
