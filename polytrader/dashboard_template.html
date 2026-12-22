@@ -52,11 +52,6 @@ header p { margin: 0; color: var(--text-secondary); font-size: 13px; }
 select { font: inherit; padding: 7px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); max-width: 100%; }
 .chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: var(--accent-bg); font-size: 13px; }
 .chip button { border: 0; background: none; color: var(--text-secondary); cursor: pointer; font-size: 15px; padding: 0 2px; }
-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
-.tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; }
-.tile .k { font-size: 12px; color: var(--text-secondary); }
-.tile .v { font-size: 22px; font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums; }
-.tile .s { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 .verdict .vtop { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
 .verdict .big { font-size: 44px; line-height: 1.1; font-weight: 500; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
 .verdict .big.good { color: var(--pos); } .verdict .big.bad { color: var(--neg); }
@@ -78,7 +73,6 @@ select { font: inherit; padding: 7px 10px; border-radius: 10px; border: 1px soli
 .track .few { background: var(--text-muted); } .val.few { color: var(--text-secondary); }
 .track .good, .val.good { background: var(--pos); } .track .bad { background: var(--neg); } .track .unsure { background: var(--unsure); }
 .val.good { background: none; color: var(--pos); } .val.bad { color: var(--neg); } .val.unsure { color: var(--text-secondary); }
-.fsec { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin: 12px 0 4px; }
 .faxis { display: grid; grid-template-columns: minmax(96px, 1.1fr) 2fr 96px; gap: 12px; font-size: 11px; color: var(--text-muted); margin-top: 4px; }
 .faxis .ax { position: relative; height: 14px; } .faxis .ax span { position: absolute; transform: translateX(-50%); }
 .pstep { display: flex; align-items: center; gap: 4px; }
@@ -100,9 +94,8 @@ header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-conten
 .tabs button[aria-selected="true"] { color: var(--text-primary); border-bottom-color: var(--line); }
 .tabs .count { font-weight: 500; color: var(--text-muted); }
 .tab[hidden] { display: none; }
-.tops { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 28px; }
-@media (max-width: 820px) { .tops { grid-template-columns: 1fr; } }
-.tops .fsec { margin-top: 4px; }
+.rules { font-size: 13px; color: var(--text-secondary); margin: 16px 0 0; padding: 8px 12px; border-left: 3px solid var(--line); border-radius: 4px; background: var(--accent-bg); }
+.rules b { color: var(--text-primary); }
 .bkblk { border: 1px solid var(--grid); border-radius: 10px; padding: 4px 12px 6px; margin-top: 10px; }
 .bkblk > .fr:first-child { border-bottom: 1px solid var(--border); }
 .bkblk > .fr:first-child .nm { font-size: 14px; cursor: pointer; }
@@ -127,18 +120,13 @@ header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-conten
 .sq { display: inline-flex; gap: 3px; vertical-align: middle; } .sq i { width: 11px; height: 11px; border-radius: 2px; background: var(--text-muted); opacity: .5; }
 .sq i.w { background: var(--pos); opacity: 1; } .sq i.l { background: var(--neg); opacity: 1; }
 .fgrp { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin: 16px 0 0; }
-.gauge { position: relative; height: 34px; margin: 26px 0 22px; display: flex; }
-.gauge .z { height: 100%; } .gauge .z.cold { background: var(--k1); opacity: .18; border-radius: 6px 0 0 6px; } .gauge .z.ok { background: var(--grid); } .gauge .z.hot { background: var(--neg); opacity: .22; border-radius: 0 6px 6px 0; }
-.gauge .mk { position: absolute; top: -6px; bottom: -6px; width: 4px; margin-left: -2px; background: var(--text-primary); border-radius: 2px; }
-.gauge .mk span { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); white-space: nowrap; font-weight: 600; font-size: 13px; margin-bottom: 2px; }
-.gauge .tl { position: absolute; top: 100%; transform: translateX(-50%); font-size: 11px; color: var(--text-muted); margin-top: 4px; white-space: nowrap; }
-.hotrow .state { font-size: 14px; margin-top: 4px; }
 .cardhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .cardhead h2 { margin: 0; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
 @media (max-width: 820px) { .grid2 { grid-template-columns: 1fr; } }
 .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px; padding: 20px 24px; margin-bottom: 16px; min-width: 0; }
 .card h2 { font-size: 15px; margin: 0 0 4px; font-weight: 600; }
+.card summary { font-size: 15px; font-weight: 600; cursor: pointer; min-height: 24px; } .card[open] summary { margin-bottom: 8px; }
 .card h3 { font-size: 13px; margin: 16px 0 6px; font-weight: 600; }
 .card .sub { font-size: 13px; color: var(--text-secondary); margin: 0 0 12px; max-width: 760px; }
 .chart { position: relative; }
@@ -160,6 +148,7 @@ header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-conten
 .secbar button:disabled { opacity: .4; cursor: default; }
 .secbar input { font: inherit; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); min-width: 220px; }
 table.sec tr.grp td { background: var(--grid); font-weight: 600; }
+table.sec tr.grp .morebtn { margin-left: 12px; font-weight: 400; }
 table.sec tr.off td:not(:first-child) { opacity: .45; }
 table.sec input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--text-primary); cursor: pointer; vertical-align: middle; }
 table.sec .h { color: var(--text-muted); font-size: 12px; }
@@ -182,16 +171,9 @@ tbody tr.out td { color: var(--text-muted); }
 .pill.unsure { background: var(--unsure-bg); color: var(--text-secondary); }
 tr.out .pill { opacity: .7; }
 
-.tile.good .v { color: var(--pos); }
-.tile.bad .v { color: var(--neg); }
-
-.tile .badge { font-size: 11px; font-weight: 600; margin-left: 6px; padding: 1px 6px; border-radius: 999px; vertical-align: 3px; }
-.tile .badge { color: var(--text-muted); font-weight: 400; padding: 0; }
 
 
-.keylegend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 12px; color: var(--text-secondary); margin: 2px 0 8px; }
-.keylegend span { display: inline-flex; align-items: center; gap: 6px; }
-.keylegend .sw { width: 22px; height: 12px; border-radius: 4px; }
+
 .price.up { color: var(--pos-ink); font-weight: 600; } .price.down { color: var(--neg-ink); font-weight: 600; }
 .when { font-size: 12px; padding: 1px 7px; border-radius: 999px; background: var(--accent-bg); white-space: nowrap; }
 .when.live { background: var(--warn-bg); color: var(--warn-ink); font-weight: 600; }
@@ -204,8 +186,6 @@ table.stack tr.more td::before { content: none; }
 .chart, .chart * { -webkit-tap-highlight-color: transparent; }
 html { overflow-anchor: none; }
 .chart svg { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
-.readout { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--text-secondary); margin-top: 6px; font-variant-numeric: tabular-nums; }
-.readout b { color: var(--text-primary); font-weight: 600; }
 .tiphint { margin-top: 6px; font-size: 11px; color: var(--text-muted); }
 .tapdetail { display: flex; align-items: flex-start; gap: 10px; margin-top: 8px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-1); font-size: 13px; font-variant-numeric: tabular-nums; }
 .tapdetail .tapbody { flex: 1; min-width: 0; }
@@ -221,7 +201,6 @@ html { overflow-anchor: none; }
   header h1 { font-size: 20px; }
   .controls { gap: 8px; } .controls select { flex: 1 1 100%; } .theme { margin-left: 0; }
   .seg button { padding: 6px 8px; }
-  .tiles { grid-template-columns: 1fr 1fr; gap: 8px; } .tile .v { font-size: 19px; }
   .tablewrap { overflow: visible; }
   table.stack thead { display: none; }
   table.stack tr { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; padding: 10px 4px; border-bottom: 1px solid var(--border); }
@@ -229,7 +208,7 @@ html { overflow-anchor: none; }
   table.stack td::before { content: attr(data-l); color: var(--text-muted); font-size: 11px; }
   table.stack td:first-child { grid-column: 1 / -1; font-weight: 600; font-size: 14px; }
   table.stack td:first-child::before { content: none; }
-  table.stack td.wide { grid-column: 1 / -1; }
+  table.stack td.wide { grid-column: 1 / -1; } table.stack td.nil { display: none; }
   .why, .bettitle { max-width: none; white-space: normal; }
 }
 #booksTable td:last-child, #booksTable th:last-child { text-align: left; }
@@ -271,10 +250,6 @@ tr.inactive td:first-child::after { content: " (retired)"; color: var(--text-mut
 .note { font-size: 13px; color: var(--text-secondary); margin: 4px 0 0; }
 .kv { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; margin-top: 8px; }
 .kv span b { font-weight: 600; }
-.rs tbody tr { cursor: default; } .rs tbody tr:hover { background: none; }
-.rs .up { color: var(--pos-ink); } .rs .dn { color: var(--neg-ink); } .rs .hl td { font-weight: 600; }
-.rs ul { margin: 0 0 12px; padding-left: 18px; max-width: 760px; } .rs li { margin: 4px 0; }
-.rs .src { font-size: 12px; color: var(--text-muted); margin: 8px 0 0; }
 footer { margin-top: 32px; font-size: 12px; color: var(--text-muted); max-width: 760px; }
 .theme { margin-left: auto; }
 </style>
@@ -302,8 +277,7 @@ footer { margin-top: 32px; font-size: 12px; color: var(--text-muted); max-width:
     <div class="seg" id="gran" role="group" aria-label="Period">
       <button data-g="day" aria-pressed="false">Day</button>
       <button data-g="week" aria-pressed="false">Week</button>
-      <button data-g="month" aria-pressed="false">Month</button>
-      <button data-g="cur" aria-pressed="true">Current rules</button>
+      <button data-g="month" aria-pressed="true">Month</button>
       <button data-g="all" aria-pressed="false">All time</button>
     </div>
     <div class="pstep" id="pstep"></div>
@@ -316,15 +290,13 @@ footer { margin-top: 32px; font-size: 12px; color: var(--text-muted); max-width:
     <button role="tab" data-tab="streaks">Streaks</button>
     <button role="tab" data-tab="sectors">Sectors</button>
     <button role="tab" data-tab="models">Models</button>
-    <button role="tab" data-tab="research">Research</button>
   </nav>
 
   <section class="tab" data-tab="summary">
     <section class="card verdict" id="verdict" aria-label="Is it working"></section>
-    <section class="card verdict" id="spotlight" aria-label="Research spotlight"></section>
     <div class="card">
       <h2 id="cumTitle">Running P&amp;L</h2>
-      <p class="sub">Realized profit after fees, from the first bet in this view.</p>
+      <p class="sub">Realized profit after fees.</p>
       <div class="chart" id="cumChart"></div>
       <h3 id="wlTitle">Wins and losses</h3>
       <div class="legend"><span><i style="background:var(--pos)"></i>Won</span><span><i style="background:var(--neg)"></i>Lost or pushed</span></div>
@@ -343,46 +315,21 @@ footer { margin-top: 32px; font-size: 12px; color: var(--text-muted); max-width:
       </div>
     </div>
     <section class="card verdict" id="strategy" aria-label="Current strategy"></section>
-    <div class="card">
-      <h2>Top performers</h2>
-      <p class="sub">Ranked by the low end of the ROI range, so a few lucky bets can't top the list. Needs 30+ closed bets.</p>
-      <div class="tops" id="tops"></div>
-    </div>
-    <div class="card">
-      <h2 id="periodTitle">By day</h2>
-      <p class="sub">Newest first. Tap a row to switch the whole page to that period.</p>
-      <div class="tablewrap"><table id="periodTable" class="stack"></table></div>
-    </div>
   </section>
 
   <section class="tab" data-tab="books">
     <div class="card">
       <h2 id="bkTitle">Books and their traders</h2>
-      <p class="sub">Each book with the ROI of every trader it copies, with the 95% range against 0: right of 0 and clear of it is a real edge, a line crossing 0 needs more bets, grey means under 10 closed bets. Tap a book's name to focus the page on it.</p>
+      <p class="sub">Dot = ROI, line = 95% range. A line that crosses 0 needs more bets.</p>
       <div id="bookTree"></div>
     </div>
     <div class="card" id="bookInfo"></div>
-    <div class="card">
-      <h2 id="booksTitle">All books</h2>
-      <p class="sub">Tap a column to sort, a row to focus that book. ROI shows a 95% range: <span class="pill good">green</span> clearly positive, <span class="pill bad">red</span> clearly negative, <span class="pill unsure">grey</span> too few bets to tell.</p>
-      <div class="tablewrap"><table id="booksTable" class="stack"></table></div>
-    </div>
-    <div class="card">
-      <h2 id="tradersTitle">All traders</h2>
-      <p class="sub">Copies we made per trader. CLV comes from all their logged pre-game signals in the period, copied or not.</p>
-      <div class="tablewrap"><table id="tradersTable" class="stack"></table></div>
-    </div>
   </section>
 
   <section class="tab" data-tab="streaks">
-    <div class="card" id="hotCard">
-      <h2>Hot-week pause</h2>
-      <p class="sub">Live rule: we stop copying HomeRunHazard while his own profit over the last 7 days is above $210k (his best 20% of weeks), because his bets after a hot week lose when copied (Nov 30 study). Below $0 is a down week.</p>
-      <div id="hot"></div>
-    </div>
     <div class="card">
       <h2 id="formTitle">Who's on the bubble</h2>
-      <p class="sub">Each trader's ROI over their last 50 copied bets. The Dec 4 backtest's best streak rule (not live yet) pauses a trader while this is below 0%. The hollow dot is the same number 25 bets earlier, so the grey bar shows which way they're heading. The squares are their last 12 results, newest on the right.</p>
+      <p class="sub">ROI over each trader's last 50 copied bets. Hollow dot = 25 bets earlier. Squares = last 12 results, newest on the right. For reference: it does not pause anyone.</p>
       <div class="legend"><span><i style="background:var(--pos)"></i>Clear of the line</span><span><i style="background:var(--warn)"></i>On the bubble (within 5 pts of 0)</span><span><i style="background:var(--neg)"></i>Would be paused</span></div>
       <div id="form"></div>
     </div>
@@ -391,7 +338,7 @@ footer { margin-top: 32px; font-size: 12px; color: var(--text-muted); max-width:
   <section class="tab" data-tab="open">
     <div class="card">
       <h2 id="openTitle">Open bets</h2>
-      <p class="sub" id="openSub">What we hold right now, with the price we paid and the current midpoint on Polymarket. Sorted by game time.</p>
+      <p class="sub" id="openSub">Price we paid against the price now, by game time.</p>
       <div class="summary" id="openSummary"></div>
       <div class="tablewrap"><table id="openTable" class="stack"></table></div>
     </div>
@@ -401,8 +348,7 @@ footer { margin-top: 32px; font-size: 12px; color: var(--text-muted); max-width:
   <section class="tab" data-tab="sectors">
     <div class="card">
       <h2>Sectors</h2>
-      <p class="sub">Sport, bet type and side. Uncheck a sector to stop copying new bets there (every book, real money included); open bets are kept.
-        <b>Paper</b> is our own copies across all books. <b>Backtest</b> is 13 months of US-gated copies: the whole trader pool, then the best research pick (top 10 trader-sport slices), with first-half / second-half ROI. A sector only looks real when both halves agree. Grey backtest numbers cover over+under or fav+dog together until the history is rebuilt.</p>
+      <p class="sub">Uncheck a sector to stop new bets there, real money included. Open bets are kept. Backtest shows ROI, bets, then first half / second half.</p>
       <div class="secbar" id="secBar"></div>
       <div class="tablewrap"><table id="secTable" class="stack sec"></table></div>
     </div>
@@ -414,21 +360,21 @@ footer { margin-top: 32px; font-size: 12px; color: var(--text-muted); max-width:
       <p class="sub">Team ratings against Polymarket spreads, 18 to 27 hours before tip. Paper only. A bet needs the model and the price to differ by 8¢ or more.</p>
       <div class="tablewrap"><table id="mdCbb" class="stack"></table></div>
     </div>
-    <div class="card">
-      <h2>College expected lines</h2>
+    <details class="card">
+      <summary>College expected lines</summary>
       <p class="sub">Spread and total from team ratings, roster changes and home court. A reference, not picks: since 2024 the closing line has been closer to the final score, by about 0.2 points on spreads and 0.4 on totals.</p>
       <div class="tablewrap"><table id="cbbLines" class="stack"></table></div>
-    </div>
-    <div class="card">
-      <h2>NBA expected lines</h2>
+    </details>
+    <details class="card">
+      <summary>NBA expected lines</summary>
       <p class="sub">Each available player's rating times expected minutes, plus team results and rest. A reference, not picks: since 2024-25 the closing line has been closer to the final score, by about 0.1 points on spreads and 0.4 on totals.</p>
       <div class="tablewrap"><table id="nbaLines" class="stack"></table></div>
-    </div>
-    <div class="card">
-      <h2>NFL expected lines</h2>
+    </details>
+    <details class="card">
+      <summary>NFL expected lines</summary>
       <p class="sub">Spread and total from team ratings, quarterback, injuries, home field, dome and wind. A reference, not picks: since 2020 the closing line has been closer to the final score, by about 0.3 points on spreads and totals.</p>
       <div class="tablewrap"><table id="nflLines" class="stack"></table></div>
-    </div>
+    </details>
     <div class="card">
       <h2>NFL rules</h2>
       <p class="sub">Five rules, checked 3 to 7 hours before kickoff. Paper only. Judge the two price rules by profit, because their bets aren't near 50¢.</p>
@@ -441,54 +387,6 @@ footer { margin-top: 32px; font-size: 12px; color: var(--text-muted); max-width:
     </div>
   </section>
 
-  <section class="tab rs" data-tab="research">
-    <div class="tiles">
-      <div class="tile good"><div class="k">Copy backtest, live set</div><div class="v">+5.2%</div><div class="s">top 5 by shrunk return, 13 months</div></div>
-      <div class="tile"><div class="k">NFL rules tested</div><div class="v">215</div><div class="s">none proven, 2 worth watching</div></div>
-      <div class="tile"><div class="k">NFL break-even</div><div class="v">51.7%</div><div class="s">50c plus Polymarket US fee</div></div>
-      <div class="tile"><div class="k">Bet-timing cutoff</div><div class="v">None</div><div class="s">far-out losses were postponed games</div></div>
-    </div>
-
-    <div class="card">
-      <h2>13-month copy backtest</h2>
-      <p class="sub">Weekly walk-forward, Dec 2025 to Dec 2026. Real Polymarket US asks 30 seconds after the trader, US taker fee, $10 a bet. Each Monday we pick from traders with 50+ copies and over 10% return in the last 60 days. Shrunk return pulls small samples toward 0, so a few lucky bets can't win the pick.</p>
-      <h3>How many traders to follow (ranked by shrunk return)</h3>
-      <div class="tablewrap"><table class="stack"><thead><tr><th>Follow</th><th>Bets</th><th>ROI</th><th>90% range</th><th>$ at $10</th><th>Green weeks</th></tr></thead><tbody><tr><td>Top 3</td><td data-l="Bets">1,442</td><td data-l="ROI" class="up">+6.3%</td><td data-l="90% range">+0.3 to +12.9</td><td data-l="$ at $10">$902</td><td data-l="Green weeks">28/52</td></tr><tr class=hl><td>Top 5 (live)</td><td data-l="Bets">2,192</td><td data-l="ROI" class="up">+5.2%</td><td data-l="90% range">+0.4 to +9.9</td><td data-l="$ at $10">$1,139</td><td data-l="Green weeks">32/52</td></tr><tr><td>Top 8</td><td data-l="Bets">3,016</td><td data-l="ROI" class="up">+3.1%</td><td data-l="90% range">-1.3 to +7.3</td><td data-l="$ at $10">$945</td><td data-l="Green weeks">24/52</td></tr><tr><td>Top 12</td><td data-l="Bets">3,748</td><td data-l="ROI" class="up">+0.8%</td><td data-l="90% range">-3.4 to +4.7</td><td data-l="$ at $10">$284</td><td data-l="Green weeks">21/52</td></tr><tr><td>Everyone passing the bar</td><td data-l="Bets">5,301</td><td data-l="ROI" class="dn">-1.0%</td><td data-l="90% range">-4.7 to +2.7</td><td data-l="$ at $10">-$509</td><td data-l="Green weeks">22/52</td></tr></tbody></table></div>
-      <h3>By month: top 5 by shrunk return vs top 12 by return</h3>
-      <p class="sub">Top 5 by shrunk return made <b>+5.2%</b> ($1,139); the old top 12 by return made <b>+1.1%</b> ($401). Both lost Feb-Mar and Aug-Oct. Months go by the Monday the pick was made.</p>
-      <div class="tablewrap"><table class="stack"><thead><tr><th>Month</th><th>Top 5 bets</th><th>Top 5 ROI</th><th>Top 5 $</th><th>Top 12 bets</th><th>Top 12 ROI</th><th>Top 12 $</th></tr></thead><tbody><tr><td>Dec 2025</td><td data-l="Top 5 bets">196</td><td data-l="Top 5 ROI" class="up">+23.6%</td><td data-l="Top 5 $">$463</td><td data-l="Top 12 bets">373</td><td data-l="Top 12 ROI" class="up">+14.4%</td><td data-l="Top 12 $">$538</td></tr><tr><td>Jan</td><td data-l="Top 5 bets">267</td><td data-l="Top 5 ROI" class="up">+21.6%</td><td data-l="Top 5 $">$578</td><td data-l="Top 12 bets">536</td><td data-l="Top 12 ROI" class="up">+12.4%</td><td data-l="Top 12 $">$662</td></tr><tr><td>Feb</td><td data-l="Top 5 bets">114</td><td data-l="Top 5 ROI" class="dn">-15.4%</td><td data-l="Top 5 $">-$175</td><td data-l="Top 12 bets">248</td><td data-l="Top 12 ROI" class="dn">-18.8%</td><td data-l="Top 12 $">-$465</td></tr><tr><td>Mar</td><td data-l="Top 5 bets">169</td><td data-l="Top 5 ROI" class="dn">-5.5%</td><td data-l="Top 5 $">-$93</td><td data-l="Top 12 bets">409</td><td data-l="Top 12 ROI" class="dn">-6.3%</td><td data-l="Top 12 $">-$256</td></tr><tr><td>Apr</td><td data-l="Top 5 bets">97</td><td data-l="Top 5 ROI" class="up">+19.7%</td><td data-l="Top 5 $">$191</td><td data-l="Top 12 bets">281</td><td data-l="Top 12 ROI" class="dn">-3.9%</td><td data-l="Top 12 $">-$109</td></tr><tr><td>May</td><td data-l="Top 5 bets">171</td><td data-l="Top 5 ROI" class="up">+14.0%</td><td data-l="Top 5 $">$240</td><td data-l="Top 12 bets">339</td><td data-l="Top 12 ROI" class="up">+2.7%</td><td data-l="Top 12 $">$92</td></tr><tr><td>Jun</td><td data-l="Top 5 bets">336</td><td data-l="Top 5 ROI" class="dn">-4.2%</td><td data-l="Top 5 $">-$139</td><td data-l="Top 12 bets">435</td><td data-l="Top 12 ROI" class="dn">-3.4%</td><td data-l="Top 12 $">-$146</td></tr><tr><td>Jul</td><td data-l="Top 5 bets">73</td><td data-l="Top 5 ROI" class="up">+7.0%</td><td data-l="Top 5 $">$51</td><td data-l="Top 12 bets">73</td><td data-l="Top 12 ROI" class="up">+7.0%</td><td data-l="Top 12 $">$51</td></tr><tr><td>Aug</td><td data-l="Top 5 bets">75</td><td data-l="Top 5 ROI" class="dn">-14.5%</td><td data-l="Top 5 $">-$109</td><td data-l="Top 12 bets">79</td><td data-l="Top 12 ROI" class="dn">-18.8%</td><td data-l="Top 12 $">-$149</td></tr><tr><td>Sep</td><td data-l="Top 5 bets">119</td><td data-l="Top 5 ROI" class="dn">-6.1%</td><td data-l="Top 5 $">-$72</td><td data-l="Top 12 bets">157</td><td data-l="Top 12 ROI" class="dn">-1.3%</td><td data-l="Top 12 $">-$20</td></tr><tr><td>Oct</td><td data-l="Top 5 bets">147</td><td data-l="Top 5 ROI" class="dn">-1.5%</td><td data-l="Top 5 $">-$21</td><td data-l="Top 12 bets">190</td><td data-l="Top 12 ROI" class="dn">-4.8%</td><td data-l="Top 12 $">-$92</td></tr><tr><td>Nov 2026</td><td data-l="Top 5 bets">428</td><td data-l="Top 5 ROI" class="up">+5.3%</td><td data-l="Top 5 $">$225</td><td data-l="Top 12 bets">497</td><td data-l="Top 12 ROI" class="up">+5.9%</td><td data-l="Top 12 $">$294</td></tr></tbody></table></div>
-      <p class="src">Source: backtest/results.csv (PR 24).</p>
-    </div>
-
-    <div class="card">
-      <h2>Bet timing: no cutoff</h2>
-      <p class="sub">Does copying a bet placed days before the game lose money? It looked that way at first (-7% on 2+ days out), but the 30+ day bets were postponed games whose listed start moved to the makeup date. After dropping those 571 rows, nothing far out loses reliably.</p>
-      <ul>
-        <li>Whole pool, 2+ days out: <b>+2.4%</b> vs +0.4% under 48 hours.</li>
-        <li>Live top 5: no cap <b>+5.1%</b> ($1,113), 2-day cap +5.8% ($1,233). About $120 over 13 months, too small to act on.</li>
-        <li>The only big loss left is 7+ days out, on 44 bets.</li>
-      </ul>
-      <div class="tablewrap"><table class="stack"><thead><tr><th>Placed before the game (whole pool)</th><th>ROI</th></tr></thead><tbody><tr><td>15m-3h</td><td data-l="ROI" class="up">+0.2%</td></tr><tr><td>3-24h</td><td data-l="ROI" class="up">+0.4%</td></tr><tr><td>1-2d</td><td data-l="ROI" class="up">+1.4%</td></tr><tr><td>2-4d</td><td data-l="ROI" class="up">+7.1%</td></tr><tr><td>4-7d</td><td data-l="ROI" class="dn">-4.2%</td></tr><tr><td>7d+ (44 bets)</td><td data-l="ROI" class="dn">-21.0%</td></tr></tbody></table></div>
-      <p class="src">Source: timing/REPORT.md.</p>
-    </div>
-
-    <div class="card">
-      <h2>NFL spread lab: 215 rules, none proven</h2>
-      <p class="sub">Rules were found on 2014-2020 and checked on 2021-2026, with 2012-13 kept as a never-used holdout. With 215 tries, about 10 would look this good by luck: the best p-values (0.027 and 0.037) are far from the corrected bar of 0.0002. Break-even is <b>51.7%</b> on Polymarket US.</p>
-      <div class="tablewrap"><table class="stack"><thead><tr><th>Area</th><th>Rules</th><th>Passed</th><th>Best</th></tr></thead><tbody><tr><td>Player availability</td><td data-l="Rules">85</td><td data-l="Passed">2</td><td data-l="Best">Returning starters 54.9% / 53.4%</td></tr><tr><td>Coaching</td><td data-l="Rules">14</td><td data-l="Passed">0</td><td data-l="Best">Coach records flip between periods</td></tr><tr><td>Team matchups, home/away</td><td data-l="Rules">18</td><td data-l="Passed">0</td><td data-l="Best">About 51-52%</td></tr><tr><td>Market structure, rest, weather</td><td data-l="Rules">98</td><td data-l="Passed">0</td><td data-l="Best">Wind 15+ under 52.3% / 61.3%</td></tr></tbody></table></div>
-      <h3>The five best, re-checked (win rate, bets)</h3>
-      <p class="sub">Worth watching live: <b>wind 15+ unders</b> and <b>returning starters</b>.</p>
-      <div class="tablewrap"><table class="stack"><thead><tr><th>Rule</th><th>2012-13</th><th>2014-20</th><th>2021-26</th><th>Seasons over 50%</th><th>Polymarket 2026</th></tr></thead><tbody><tr class=hl><td>Wind 15+ mph outdoors: under</td><td data-l="2012-13">60.0% (45)</td><td data-l="2014-20">52.3% (153)</td><td data-l="2021-26">61.3% (93)</td><td data-l="Seasons over 50%">8 of 12</td><td data-l="Polymarket 2026">no data</td></tr><tr class=hl><td>Returning starters: team with more back</td><td data-l="2012-13">no data</td><td data-l="2014-20">54.9% (288)</td><td data-l="2021-26">53.4% (234)</td><td data-l="Seasons over 50%">9 of 13</td><td data-l="Polymarket 2026">54.8% (73)</td></tr><tr><td>Away team with 3+ more rest days</td><td data-l="2012-13">47.1% (70)</td><td data-l="2014-20">52.3% (222)</td><td data-l="2021-26">54.0% (174)</td><td data-l="Seasons over 50%">8 of 13</td><td data-l="Polymarket 2026">52.5% (59)</td></tr><tr><td>Healthier secondary (DB injuries)</td><td data-l="2012-13">50.0% (20)</td><td data-l="2014-20">53.2% (173)</td><td data-l="2021-26">53.4% (163)</td><td data-l="Seasons over 50%">8 of 13</td><td data-l="Polymarket 2026">47.7% (44)</td></tr><tr><td>West Coast visitor at 1pm ET</td><td data-l="2012-13">31.0% (42)</td><td data-l="2014-20">50.0% (120)</td><td data-l="2021-26">42.9% (98)</td><td data-l="Seasons over 50%">5 of 13</td><td data-l="Polymarket 2026">53.3% (30)</td></tr></tbody></table></div>
-      <p class="src">Didn't work: key numbers 3 and 7, following or fading line moves, coach records, head-to-head, ATS streaks, travel, dome teams in the cold. Source: models/nfl/lab/REPORT_2026-12-15.md.</p>
-    </div>
-
-    <div class="card">
-      <h2>NFL betting trends</h2>
-      <p class="sub">31 well-known situational trends on closing lines. Found on 1999-2016, tested on 2017-2026. <b>5 held weakly, 5 only showed up later, 21 are dead.</b> None clears p &lt; 0.05 out of sample. Green is above the 51.7% break-even.</p>
-      <div class="tablewrap"><table class="stack"><thead><tr><th>Trend</th><th>1999-2016</th><th>2017-2026</th><th>Verdict</th></tr></thead><tbody><tr><td>Wind 15+ mph unders</td><td data-l="1999-2016">56.8% (495)</td><td class="up" data-l="2017-2026">57.5% (179)</td><td data-l="Verdict">held (weak)</td></tr><tr><td>Home dogs +7 or more</td><td data-l="1999-2016">55.3% (300)</td><td class="up" data-l="2017-2026">56.1% (221)</td><td data-l="Verdict">held (weak)</td></tr><tr><td>Playoff underdogs</td><td data-l="1999-2016">51.8% (191)</td><td class="up" data-l="2017-2026">59.5% (111)</td><td data-l="Verdict">held (weak)</td></tr><tr><td>Off blowout loss as dog</td><td data-l="1999-2016">52.6% (567)</td><td class="up" data-l="2017-2026">54.8% (321)</td><td data-l="Verdict">held (weak)</td></tr><tr><td>Off blowout loss (20+)</td><td data-l="1999-2016">52.0% (866)</td><td class="up" data-l="2017-2026">52.9% (454)</td><td data-l="Verdict">held (weak)</td></tr><tr><td>Primetime unders (7pm+)</td><td data-l="1999-2016">50.5% (640)</td><td class="up" data-l="2017-2026">54.9% (561)</td><td data-l="Verdict">OOS only</td></tr><tr><td>Winning team as dog vs losing fav</td><td data-l="1999-2016">49.7% (177)</td><td class="up" data-l="2017-2026">56.3% (87)</td><td data-l="Verdict">OOS only</td></tr></tbody></table></div>
-      <p class="src">Source: backtest/nfl_trends_results.csv (PR 25, not merged yet).</p>
-    </div>
-  </section>
   <footer id="foot"></footer>
 </main>
 <div class="tip" id="tip"></div>
@@ -498,8 +396,8 @@ footer { margin-top: 32px; font-size: 12px; color: var(--text-muted); max-width:
 (function () {
 "use strict";
 // ---------- state ----------
-const CS = D.strategy || null, CUR_DAY = CS ? utcDay(CS.since_utc) : null;
-const S = { mode: "live", gran: "day", book: "__all", period: null, cur: !!CS, bookSort: ["roi", -1], trSort: ["pnl", -1], openSort: ["start", 1] };
+const CS = D.strategy || null;
+const S = { mode: "live", gran: "month", book: "__all", period: null, openSort: ["start", 1] };
 const BOOKS = Object.fromEntries(D.books.map(b => [b.name, b]));
 const LIVE_T = new Set(D.live_traders || []);
 const MODE_NAME = { live: "Live (real money)", testing: "Testing", all: "All books" };
@@ -565,22 +463,12 @@ function roiPill(a) {
 }
 function inScope(b, t) { return S.mode === "all" || (S.mode === "live") === !!isLiveRow(b, t); }
 function inBook(b, t) { return inScope(b, t) && (S.book === "__all" || b === S.book); }
-function inPeriod(day) { return S.period ? bucket(day, S.gran) === S.period : !S.cur || day >= CUR_DAY; }
-// first full Pacific day under the current rules (a start late in the evening counts from the next day)
-function utcDay(u) { return new Date(Date.parse(u.replace(" ", "T") + ":00Z") + 6 * 36e5).toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" }); }
-const periodName = () => S.period ? label(S.period, S.gran, true) : S.cur ? "Current rules (since " + label(CUR_DAY, "day") + ")" : "All time";
+function inPeriod(day) { return S.period ? bucket(day, S.gran) === S.period : true; }
+const periodName = () => S.period ? label(S.period, S.gran, true) : "All time";
 function series() {
-  const keys = allBuckets(S.gran); const m = Object.fromEntries(keys.map(k => [k, blank()]));
-  for (const r of D.traders) if (inBook(r[0], r[1])) addDaily(m[bucket(r[2], S.gran)], r, 3);
+  const keys = allBuckets("day"); const m = Object.fromEntries(keys.map(k => [k, blank()]));
+  for (const r of D.traders) if (inBook(r[0], r[1])) addDaily(m[r[2]], r, 3);
   return keys.map(k => ({ key: k, ...m[k] }));
-}
-function clvSeries(traderSet) {
-  const keys = allBuckets(S.gran); const m = Object.fromEntries(keys.map(k => [k, { n: 0, sum: 0, beat: 0 }]));
-  for (const [t, d, n, sum, w] of D.clv) {
-    if (traderSet && !traderSet.has(t)) continue;
-    const k = bucket(d, S.gran); if (!m[k]) continue; m[k].n += n; m[k].sum += sum; m[k].beat += w;
-  }
-  return keys.map(k => ({ key: k, ...m[k], avg: m[k].n ? m[k].sum / m[k].n : null }));
 }
 function bookTraders(book) {
   const s = new Set(); for (const r of D.traders) if (inScope(r[0], r[1]) && (book === "__all" || r[0] === book)) s.add(r[1]); return s;
@@ -648,7 +536,7 @@ function lineChart(host, items, { fmt, aria }) {
     el("text", { x: M.l - 6, y: y(t) + 4, "text-anchor": "end" }, svg).textContent = fmt(t, true);
   }
   const every = labelEvery(items.length, iw);
-  items.forEach((d, i) => { if (i % every === 0) el("text", { x: x(i), y: H - 8, "text-anchor": "middle" }, svg).textContent = label(d.key, S.gran); });
+  items.forEach((d, i) => { if (i % every === 0) el("text", { x: x(i), y: H - 8, "text-anchor": "middle" }, svg).textContent = label(d.key, "day"); });
   if (!items.length) return;
   const pts = items.map((d, i) => x(i) + "," + y(d.value)), z = y(0), bot = M.t + ih;
   for (const [id, col, top, h] of [["up", "var(--pos)", 0, z], ["dn", "var(--neg)", z, H - z]]) {
@@ -696,7 +584,7 @@ function stackChart(host, items) {
       if (u >= 4) for (let k = 0; k < n; k++) el("rect", { x: cx - w / 2, y: dir < 0 ? z - (k + 1) * u : z + k * u + 2, width: w, height: u - 2, rx: 2, fill: col }, svg);
       else if (n) el("rect", { x: cx - w / 2, y: dir < 0 ? z - n * u - 1 : z + 1, width: w, height: n * u, rx: Math.min(2, w / 3), fill: col }, svg);
     }
-    if (i % every === 0) el("text", { x: cx, y: H - 6, "text-anchor": "middle" }, svg).textContent = label(d.key, S.gran);
+    if (i % every === 0) el("text", { x: cx, y: H - 6, "text-anchor": "middle" }, svg).textContent = label(d.key, "day");
     const hit = el("rect", { x: cx - step / 2, y: M.t, width: step, height: ih, fill: "transparent" }, svg);
     hit.addEventListener("pointermove", ev => { if (!isTouch(ev)) showTip(d.tip, ev, host); });
     hit.addEventListener("pointerdown", ev => { showTip(d.tip, ev, host); if (isTouch(ev)) tipKey = "wl"; });
@@ -747,13 +635,14 @@ function renderCalendar() {
   const closed = days.filter(d => m[d] && m[d].closes), max = Math.max(1, ...closed.map(d => Math.abs(m[d].pnl))), sum = closed.reduce((a, d) => a + m[d].pnl, 0);
   const short = v => (v > 0 ? "+" : v < 0 ? "−" : "") + (Math.abs(v) >= 1000 ? (Math.abs(v) / 1000).toFixed(1) + "k" : Math.round(Math.abs(v)));
   $("calTitle").innerHTML = `${first.toLocaleString("en-US", { month: "long", year: "numeric", timeZone: "UTC" })} <span class="${sum > 0 ? "posv" : sum < 0 ? "negv" : ""}">${smoney(sum)}</span>`;
-  $("calNav").innerHTML = months.length < 2 ? "" : `<button aria-label="Previous month" data-d="-1" ${i ? "" : "disabled"}>‹</button><button aria-label="Next month" data-d="1" ${i < months.length - 1 ? "" : "disabled"}>›</button>`;
+  $("calNav").innerHTML = S.period || months.length < 2 ? "" : `<button aria-label="Previous month" data-d="-1" ${i ? "" : "disabled"}>‹</button><button aria-label="Next month" data-d="1" ${i < months.length - 1 ? "" : "disabled"}>›</button>`;
   $("calNav").querySelectorAll("button").forEach(b => b.onclick = () => { calMonth = months[i + +b.dataset.d]; renderCalendar(); });
   $("cal").innerHTML = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map(d => `<span>${d}</span>`).join("") + days.map((d, n) => {
     const a = m[d], on = a && a.closes, bg = on && a.pnl ? `background:color-mix(in srgb, var(${a.pnl > 0 ? "--pos" : "--neg"}) ${Math.round(14 + 40 * Math.sqrt(Math.abs(a.pnl) / max))}%, var(--surface-1));` : "";
     return `<button data-day="${d}" style="${bg}${n ? "" : `grid-column-start:${first.getUTCDay() + 1}`}" ${a ? "" : "disabled"} aria-pressed="${S.gran === "day" && S.period === d}" aria-label="${label(d, "day", true)}: ${on ? smoney(a.pnl, 2) + ", " + a.closes + " closed" : "nothing closed"}">${n + 1}${on ? `<b>${short(a.pnl)}</b>` : ""}</button>`;
   }).join("");
-  $("cal").querySelectorAll("button").forEach(b => b.onclick = () => { S.period = S.gran === "day" && S.period === b.dataset.day ? null : b.dataset.day; S.gran = "day"; render(); });
+  $("cal").querySelectorAll("button").forEach(b => b.onclick = () => { const off = S.gran === "day" && S.period === b.dataset.day;
+    S.gran = off ? "month" : "day"; S.period = bucket(b.dataset.day, S.gran); render(); });
 }
 
 // open bets
@@ -821,11 +710,19 @@ function table(tbl, cols, rows, sortState, onSort, rowAttrs, group) {
     return (typeof va === "string" ? va.localeCompare(vb) : va - vb) * sd;
   });
   tbl.innerHTML = "<thead><tr>" + cols.map(c => `<th data-k="${c.k}"${c.k === sk ? ` aria-sort="${sd > 0 ? "ascending" : "descending"}"` : ""}>${c.t}${c.k === sk ? (sd > 0 ? " ▲" : " ▼") : ""}</th>`).join("") + "</tr></thead>"
-    + "<tbody>" + (rows.length ? rows.map(r => { const a = rowAttrs ? rowAttrs(r) : {}; return `<tr data-id="${esc(a.id || "")}" class="${a.cls || ""}">` + cols.map(c => `<td data-l="${esc(c.t)}"${c.cls ? ` class="${c.cls}"` : ""}>${c.f(r)}</td>`).join("") + "</tr>"; }).join("")
+    + "<tbody>" + (rows.length ? rows.map(r => { const a = rowAttrs ? rowAttrs(r) : {}; return `<tr data-id="${esc(a.id || "")}" class="${a.cls || ""}">` + cols.map(c => { const v = c.f(r); return `<td data-l="${esc(c.t)}" class="${c.cls || ""}${v === "–" ? " nil" : ""}">${v}</td>`; }).join("") + "</tr>"; }).join("")
       : `<tr><td colspan="${cols.length}" class="muted">Nothing in this period.</td></tr>`) + "</tbody>";
   tbl.querySelectorAll("th").forEach(th => th.addEventListener("click", () => {
     const k = th.dataset.k; onSort(k === sk ? [k, -sd] : [k, (cols.find(c => c.k === k).asc ? 1 : -1)]);
   }));
+}
+
+// real bets placed since the current rules started, closed in the chosen period
+function rulesLine() {
+  if (!CS || S.mode !== "live") return "";
+  const a = blank(); let n = 0;
+  for (const [day, closes, basis, pnl, wins] of D.rules_days) if (inPeriod(day)) { n += closes; a.basis += basis; a.pnl += pnl; a.wins += wins; }
+  return `<p class="rules"><b>Current rules</b>, bets placed since ${utcToPacific(CS.since_utc)}: ` + (n ? `<b class="${a.pnl > 0 ? "posv" : a.pnl < 0 ? "negv" : ""}">${smoney(a.pnl)}</b>, ${pct(a.pnl / a.basis)} ROI, ${a.wins} of ${n} won` : "none closed in this period") + `</p>`;
 }
 
 // ---------- verdict: am I making money, and is the edge real yet ----------
@@ -841,7 +738,7 @@ function renderVerdict(tot, scope, openN, openC, clv) {
     + fact("Closed bets", tot.closes.toLocaleString(), `${money(tot.basis)} at cost`)
     + fact("Fees", money(tot.fees), tot.basis ? `${upct(tot.fees / tot.basis, 1)} of cost` : "–")
     + fact("Open now", openN.toLocaleString(), `${money(openC)} tied up`)
-    + `</div>`;
+    + `</div>` + rulesLine();
 }
 const verdictScale = a => { const R = a.pnl / a.basis, h = roiHalf(a) || 0; const m = Math.min(0.6, Math.max(0.1, Math.abs(R) + h) * 1.15); return [-m, m]; };
 
@@ -864,27 +761,13 @@ function rangeScale(list) {
 }
 const lowEnd = a => a.pnl / a.basis - (roiHalf(a) ?? 1);
 function aggByBookTrader() {
-  const bm = {}, tm = {}, bt = {};
+  const bm = {}, bt = {};
   for (const r of D.traders) {
     if (!inScope(r[0], r[1]) || !inPeriod(r[2])) continue;
     addDaily(bm[r[0]] || (bm[r[0]] = blank()), r, 3);
-    if (S.book === "__all" || r[0] === S.book) addDaily(tm[r[1]] || (tm[r[1]] = blank()), r, 3);
     const k = r[0] + "\u0000" + r[1]; addDaily(bt[k] || (bt[k] = blank()), r, 3);
   }
-  return { bm, tm, bt };
-}
-// summary: the best 2 books and 2 traders
-function renderTops(agg) {
-  const MIN = 30;
-  const pickTop = (m, isBook) => Object.entries(m).filter(([n, a]) => a.closes >= MIN && a.basis && (!isBook || S.book === "__all" || n === S.book))
-    .sort((x, y) => lowEnd(y[1]) - lowEnd(x[1])).slice(0, 2)
-    .map(([n, a]) => ({ name: n, id: isBook ? n : null, a, sub: `${a.closes.toLocaleString()} closed · ${smoney(a.pnl)}` }));
-  const books = pickTop(agg.bm, true), trs = pickTop(agg.tm, false);
-  if (!books.length && !trs.length) { $("tops").innerHTML = `<p class="sub">Nothing has ${MIN} closed bets in this view yet.</p>`; return; }
-  const sc = rangeScale(books.concat(trs).map(r => r.a));
-  const col = (t, rows, isBook) => `<div><div class="fsec">${t}</div>${rows.length ? rows.map(r => forestRow(r, sc, isBook ? "click" : "")).join("") : `<p class="sub">None with ${MIN}+ closed bets.</p>`}${axisRow(sc)}</div>`;
-  $("tops").innerHTML = col("Top books", books, true) + col("Top traders", trs, false);
-  $("tops").querySelectorAll(".fr[data-id]").forEach(e => e.onclick = () => focusBook(e.dataset.id, "books"));
+  return { bm, bt };
 }
 // books tab: each book with its traders' ROI
 function renderBookTree(agg) {
@@ -899,7 +782,7 @@ function renderBookTree(agg) {
     });
   if (!blocks.length) { $("bookTree").innerHTML = `<p class="sub">No closed bets in this view yet.</p>`; return; }
   const sc = rangeScale(blocks.flatMap(b => [b.a, ...b.trs.map(t => t.a)]).filter(a => a.closes >= 10));
-  $("bkTitle").textContent = `Books and their traders · ${periodName().toLowerCase()}`;
+  $("bkTitle").textContent = `Books and their traders · ${periodName()}`;
   $("bookTree").innerHTML = blocks.map(b => {
     const bk = BOOKS[b.n], tag = S.mode === "all" ? (bk && bk.live ? "live · " : "testing · ") : "";
     const head = forestRow({ name: b.n, id: b.n, a: b.a, sub: `${tag}${b.a.closes.toLocaleString()} closed · ${smoney(b.a.pnl)}` }, sc, b.n === S.book ? "sel" : "");
@@ -908,32 +791,14 @@ function renderBookTree(agg) {
   }).join("") + axisRow(sc);
   $("bookTree").querySelectorAll(".bkblk > .fr[data-id]").forEach(e => e.onclick = () => focusBook(e.dataset.id));
 }
-function focusBook(name, tab) {
+function focusBook(name) {
   S.book = S.book === name ? "__all" : name;
   if (S.book !== "__all" && S.mode === "live" && !(BOOKS[S.book] && BOOKS[S.book].live)) S.mode = "all";
-  buildSelect(); $("book").value = S.book; if (tab) setTab(tab, true); render();
+  buildSelect(); $("book").value = S.book; render();
 }
 
-// ---------- streaks tab: hot-week pause and who's near the last-50 pause line ----------
+// ---------- streaks tab: who's near the last-50 pause line ----------
 function renderStreaks() {
-  const dollars = v => (v < 0 ? "−$" : "$") + Math.abs(Math.round(v)).toLocaleString();
-  const kd = v => (v < 0 ? "−$" : "$") + Math.round(Math.abs(v) / 1000) + "k";
-  // hot-week gauge
-  const hot = (D.hot || []).filter(h => S.mode === "all" || (S.mode === "live") === LIVE_T.has(h.trader));
-  $("hotCard").style.display = hot.length ? "" : "none";
-  $("hot").innerHTML = hot.map(h => {
-    if (h.pnl == null) return `<div class="hotrow"><b>${esc(h.trader)}</b><div class="state muted">Not measured yet. The bot records his 7-day profit the next time he places a bet we'd copy.</div></div>`;
-    const lo = Math.min(-150000, h.pnl * 1.15), hi = Math.max(h.threshold * 1.45, h.pnl * 1.15), X = v => (v - lo) / (hi - lo) * 100;
-    const st = h.pnl > h.threshold ? ["bad", "Paused: hot week"] : h.pnl < 0 ? ["", "Down week, copying"] : h.pnl > h.threshold * 0.8 ? ["unsure", "Close to the pause line"] : ["good", "Copying normally"];
-    const gap = h.threshold - h.pnl;
-    return `<div class="hotrow"><b>${esc(h.trader)}</b> <span class="pill ${st[0]}">${st[1]}</span>`
-      + `<div class="state">7-day profit <b>${dollars(h.pnl)}</b> · ${gap > 0 ? dollars(gap) + " below the pause line" : dollars(-gap) + " over the pause line"} <span class="muted">(as of ${utcToPacific(h.as_of)})</span></div>`
-      + `<div class="gauge"><div class="z cold" style="width:${X(0)}%"></div><div class="z ok" style="width:${X(h.threshold) - X(0)}%"></div><div class="z hot" style="width:${100 - X(h.threshold)}%"></div>`
-      + `<div class="mk" style="left:${X(h.pnl)}%"><span>${kd(h.pnl)}</span></div>`
-      + `<span class="tl" style="left:${X(0)}%">$0</span><span class="tl" style="left:${X(h.threshold)}%">pause ${kd(h.threshold)}</span></div>`
-      + `<div class="muted" style="font-size:12px">Applies in ${h.books.map(esc).join(", ")}.</div></div>`;
-  }).join("");
-
   // last-50 form vs the pause line
   const rows = (D.form || []).filter(f => (S.mode === "all" || (S.mode === "live") === LIVE_T.has(f.trader)) && f.roi != null);
   $("formTitle").textContent = `Who's on the bubble · ${MODE_NAME[S.mode]}`;
@@ -960,39 +825,6 @@ function renderStreaks() {
   const by = z => rows.filter(f => zone(f) === z).sort((a, b) => Math.abs(a.roi) - Math.abs(b.roi));
   $("form").innerHTML = grp("On the bubble", by("unsure")) + grp("Would be paused", by("bad")) + grp("Clear of the line", by("good"))
     + `<div class="faxis" style="grid-template-columns:1fr"><div class="ax"><span style="left:4%">${pct(lo, 0)}</span><span style="left:50%">0 = pause line</span><span style="left:96%">${pct(hi, 0)}</span></div></div>`;
-}
-
-// ---------- research spotlight: one research book vs its flat-stake twin, plus its own breakdown ----------
-function renderSpotlight() {
-  const box = $("spotlight"), SP = D.spotlight;
-  const show = SP && S.mode !== "live" && (S.book === "__all" || S.book === SP.book || S.book === SP.vs);
-  box.style.display = show ? "" : "none"; if (!show) return;
-  const bt = SP.backtest, M = SP.main, F = SP.flat;
-  const R = a => a.basis ? a.pnl / a.basis : null;
-  const ext = Math.min(0.6, Math.max(0.12, bt.hi, -bt.lo, ...[M, F].map(a => R(a) == null ? 0 : Math.abs(R(a)) + (roiHalf(a) || 0))) * 1.1);
-  const X = v => (Math.max(-ext, Math.min(ext, v)) + ext) / (2 * ext) * 100;
-  const bar = (r, lo, hi, cls) => `<div class="track"><div class="zero" style="left:${X(0)}%"></div>${lo == null ? "" : `<div class="rng ${cls}" style="left:${X(lo)}%;width:${X(hi) - X(lo)}%"></div>`}${r == null ? "" : `<div class="dot ${cls}" style="left:${X(r)}%"></div>`}</div>`;
-  const liveRow = (name, a) => { const r = R(a), h = a.closes >= 10 ? roiHalf(a) : null, st = a.closes < 10 ? "few" : roiState(a) || "unsure";
-    return `<div class="fr"><div class="nm">${name}<small>${a.closes.toLocaleString()} closed of ${a.buys.toLocaleString()} · ${smoney(a.pnl)}</small></div>${bar(r, h == null ? null : r - h, h == null ? null : r + h, st)}<div class="val ${st}">${r == null ? "–" : pct(r)}<small>${r == null ? "nothing closed yet" : h == null ? "too few to tell" : "95% ±" + (h * 100).toFixed(0) + " pts"}</small></div></div>`; };
-  const stB = bt.lo > 0 ? "good" : bt.hi < 0 ? "bad" : "unsure";
-  const fact = (k, v, s2) => `<div><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s2}</div></div>`;
-  const avg = a => a.buys ? a.buy_usd / a.buys : null;
-  const rows = (list, head) => `<div class="tablewrap"><table class="stack"><thead><tr><th>${head}</th><th>Closed</th><th>P&amp;L</th><th>ROI (95% range)</th><th>Won</th></tr></thead><tbody>`
-    + list.map(a => `<tr><td data-l="${head}"><b>${esc(a.name)}</b></td><td data-l="Closed">${a.closes.toLocaleString()}</td>`
-      + `<td data-l="P&amp;L" class="${a.pnl > 0 ? "posv" : a.pnl < 0 ? "negv" : ""}">${a.closes ? smoney(a.pnl) : "–"}</td><td data-l="ROI">${roiPill(a)}</td>`
-      + `<td data-l="Won">${upct(a.closes ? a.wins / a.closes : null)}</td></tr>`).join("") + "</tbody></table></div>";
-  box.innerHTML = `<h2>Spotlight: ${esc(SP.title)}</h2><p class="sub">${esc(SP.rules)}. Compared with <b>${esc(SP.vs)}</b> on the same bets at a flat $10. Started ${utcToPacific(SP.since_utc)}.</p>`
-    + `<div class="fr"><div class="nm">Backtest, sized<small>${bt.bets.toLocaleString()} bets · ${esc(bt.span)} · ${smoney(bt.pnl)}</small></div>${bar(bt.roi, bt.lo, bt.hi, stB)}<div class="val ${stB}">${pct(bt.roi)}<small>${bt.ci} ${pct(bt.lo)} to ${pct(bt.hi)}</small></div></div>`
-    + `<div class="fr"><div class="nm">Backtest, flat $10<small>same bets · ${smoney(bt.flat_pnl)}</small></div>${bar(bt.flat_roi, null, null, "unsure")}<div class="val">${pct(bt.flat_roi)}<small>&nbsp;</small></div></div>`
-    + liveRow("Live, sized (" + esc(SP.book) + ")", M) + liveRow("Live, flat (" + esc(SP.vs) + ")", F)
-    + axisRow([-ext, ext])
-    + `<div class="facts" style="margin-top:10px">`
-    + fact("Sized minus flat", M.closes || F.closes ? smoney(M.pnl - F.pnl) : "–", "live P&amp;L difference")
-    + fact("Average stake", avg(M) == null ? "–" : money(avg(M), 2), "flat book: " + (avg(F) == null ? "–" : money(avg(F), 2)))
-    + fact("Copies", M.buys.toLocaleString(), `flat book: ${F.buys.toLocaleString()}`)
-    + `</div>`
-    + `<h3>By the trader's bet size vs their usual</h3>` + rows(SP.buckets, "Trader's bet")
-    + (SP.traders.length ? `<h3>By trader</h3>` + rows(SP.traders, "Trader") : "");
 }
 
 // ---------- current strategy: backtest vs live since the rules took effect ----------
@@ -1031,6 +863,7 @@ function btCell(b, k, coarse) {
   const h = [b[k + "_h1"], b[k + "_h2"]].map(x => x == null ? "–" : (x > 0 ? "+" : "") + x.toFixed(0)).join(" / ");
   return `<span class="${coarse ? "coarse" : cls}">${v > 0 ? "+" : ""}${v.toFixed(1)}%</span> <span class="h">${Math.round(b[k + "_bets"]).toLocaleString()} · ${h}</span>`;
 }
+const secOpen = new Set();
 function renderSectors() {
   const off = SEC.filter(r => !SEC_ON[r.sector]).map(r => r.sector), changed = SEC.filter(r => SEC_ON[r.sector] !== r.on).length;
   const tok = localStorage.getItem("ghTok") || "";
@@ -1044,12 +877,14 @@ function renderSectors() {
     || groups[b].reduce((n, r) => n + (r.paper ? r.paper.buys : 0), 0) - groups[a].reduce((n, r) => n + (r.paper ? r.paper.buys : 0), 0));
   $("secTable").innerHTML = `<thead><tr><th>Sector</th><th>Paper ROI</th><th>Paper bets</th><th>Backtest, all traders</th><th>Backtest, top picks</th></tr></thead><tbody>`
     + order.map(g => { const rs = groups[g], allOn = rs.every(r => SEC_ON[r.sector]);
-      return `<tr class="grp"><td data-l="Sport"><label><input type="checkbox" data-g="${esc(g)}" ${allOn ? "checked" : ""}> ${sportIcon(g)} ${esc(g.toUpperCase())}</label></td><td colspan="4"></td></tr>`
-        + rs.map(r => { const co = r.bt_level && r.bt_level !== r.sector, p = r.paper;
+      return `<tr class="grp"><td data-l="Sport"><label><input type="checkbox" data-g="${esc(g)}" ${allOn ? "checked" : ""}> ${sportIcon(g)} ${esc(g.toUpperCase())}</label><button class="morebtn" data-open="${esc(g)}" aria-expanded="${secOpen.has(g)}">${secOpen.has(g) ? "Hide" : `${rs.filter(r => SEC_ON[r.sector]).length} of ${rs.length} on`}</button></td><td colspan="4"></td></tr>`
+        + (secOpen.has(g) ? rs : []).map(r => { const co = r.bt_level && r.bt_level !== r.sector, p = r.paper;
           return `<tr class="${SEC_ON[r.sector] ? "" : "off"}"><td data-l="Sector"><label><input type="checkbox" data-s="${esc(r.sector)}" ${SEC_ON[r.sector] ? "checked" : ""}> ${esc(r.sector)}</label></td>`
             + `<td data-l="Paper ROI">${p ? roiPill(p) : "–"}</td><td data-l="Paper bets">${p ? p.buys.toLocaleString() : "–"}</td>`
             + `<td data-l="Backtest, all">${btCell(r.bt, "all", co)}</td><td data-l="Backtest, picks">${btCell(r.bt, "top10", co)}</td></tr>`; }).join(""); }).join("") + "</tbody>";
+  $("secTable").querySelectorAll("button[data-open]").forEach(b => b.onclick = () => { const g = b.dataset.open; secOpen.delete(g) || secOpen.add(g); renderSectors(); });
   $("secTable").querySelectorAll("input[data-s]").forEach(c => c.onchange = () => { SEC_ON[c.dataset.s] = c.checked; renderSectors(); });
+  $("secTable").querySelectorAll("input[data-g]").forEach(c => c.indeterminate = !c.checked && groups[c.dataset.g].some(r => SEC_ON[r.sector]));
   $("secTable").querySelectorAll("input[data-g]").forEach(c => c.onchange = () => { groups[c.dataset.g].forEach(r => SEC_ON[r.sector] = c.checked); renderSectors(); });
   const ti = $("secTok"); if (ti) ti.onchange = () => { localStorage.setItem("ghTok", ti.value.trim()); renderSectors(); };
   const tc = $("secTokClear"); if (tc) tc.onclick = () => { localStorage.removeItem("ghTok"); renderSectors(); };
@@ -1129,7 +964,7 @@ function renderModels() {
   const rows = pre => MD_RULES.filter(r => r[0].startsWith(pre)).map(([k, name, bt]) => {
     const r = sum[k] || {}, done = n(r.settled) || 0;
     const v = [name, bt, upct(n(r.win_rate), 1), upct(n(r.break_even), 1), done ? `<span class="pill ${tone(n(r.cents))}">${cents(n(r.cents))}</span>` : "–", done, n(r.open) || 0, cents(n(r.move_cents))];
-    return "<tr>" + v.map((x, i) => `<td data-l="${head[i]}"${i === 1 ? ' class="wide"' : ""}>${x}</td>`).join("") + "</tr>"; }).join("");
+    return "<tr>" + v.map((x, i) => `<td data-l="${head[i]}" class="${i === 1 ? "wide" : ""}${x === "–" ? " nil" : ""}">${x}</td>`).join("") + "</tr>"; }).join("");
   const thead = `<thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead>`;
   $("mdCbb").innerHTML = thead + `<tbody>${rows("cbb")}</tbody>`; $("mdNfl").innerHTML = thead + `<tbody>${rows("nfl")}</tbody>`;
   $("mdSeg").innerHTML = MD_SEG.map(([t, f], i) => `<button aria-pressed="${i === mdSeg}">${t} (${MD.bets.filter(f).length})</button>`).join("");
@@ -1153,28 +988,13 @@ function renderModels() {
 }
 
 function setTab(t, quiet) {
-  S.tab = ["summary", "books", "open", "streaks", "sectors", "models", "research"].includes(t) ? t : "summary";
-  document.querySelector(".controls").style.display = ["research", "sectors", "models"].includes(S.tab) ? "none" : "";   // filters don't apply to these
+  S.tab = ["summary", "books", "open", "streaks", "sectors", "models"].includes(t) ? t : "summary";
+  document.querySelector(".controls").style.display = ["sectors", "models"].includes(S.tab) ? "none" : "";   // filters don't apply to these
   document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === S.tab)));
   const bar = $("tabs"), on = bar.querySelector('[aria-selected="true"]'); bar.scrollLeft = on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2;   // seven tabs scroll on a phone
   document.querySelectorAll("section.tab").forEach(sec => sec.hidden = sec.dataset.tab !== S.tab);
   if (location.hash !== "#" + S.tab) history.replaceState(null, "", "#" + S.tab);
   if (!quiet) render();   // charts need a visible host to size themselves
-}
-
-// ---------- by-period table ----------
-function renderPeriods(ser, tset, unit) {
-  const cs = Object.fromEntries(clvSeries(tset).map(c => [c.key, c]));
-  $("periodTitle").textContent = "By " + unit;
-  const rows = ser.filter(s2 => s2.buys || s2.closes).reverse();
-  $("periodTable").innerHTML = `<thead><tr><th>${unit[0].toUpperCase() + unit.slice(1)}</th><th>P&amp;L</th><th>ROI (95% range)</th><th>Closed</th><th>Won</th><th>Beat the close</th><th>Copies</th></tr></thead><tbody>`
-    + rows.map(s2 => { const c = cs[s2.key];
-      return `<tr data-k="${s2.key}" class="${S.period === s2.key ? "sel" : ""}"><td data-l="${unit}"><b>${esc(label(s2.key, S.gran, true))}</b></td>`
-        + `<td data-l="P&amp;L" class="${s2.pnl > 0 ? "posv" : s2.pnl < 0 ? "negv" : ""}">${s2.closes ? smoney(s2.pnl) : "–"}</td>`
-        + `<td data-l="ROI">${roiPill(s2)}</td><td data-l="Closed">${s2.closes.toLocaleString()}</td>`
-        + `<td data-l="Won">${upct(s2.closes ? s2.wins / s2.closes : null)}</td><td data-l="Beat the close">${c && c.avg != null ? cents(c.avg) : "–"}</td>`
-        + `<td data-l="Copies">${s2.buys.toLocaleString()}</td></tr>`; }).join("") + "</tbody>";
-  $("periodTable").querySelectorAll("tr[data-k]").forEach(tr => tr.onclick = () => { S.period = S.period === tr.dataset.k ? null : tr.dataset.k; render(); });
 }
 
 // ---------- render ----------
@@ -1187,9 +1007,10 @@ function render() {
   if (before != null) { const d = anchor.getBoundingClientRect().top - before; if (Math.abs(d) > 0.5) window.scrollBy(0, d); }
 }
 function renderAll() {
-  document.querySelectorAll("#gran button").forEach(b => b.setAttribute("aria-pressed", String(S.period ? b.dataset.g === S.gran : b.dataset.g === (S.cur ? "cur" : "all"))));
+  document.querySelectorAll("#gran button").forEach(b => b.setAttribute("aria-pressed", String(S.period ? b.dataset.g === S.gran : b.dataset.g === "all")));
   document.querySelectorAll("#mode button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.m === S.mode)));
   document.body.dataset.mode = S.mode;
+  if (S.period) calMonth = S.period.slice(0, 7);   // the calendar follows the period; its own arrows show only for All time
   const bk = S.book === "__all" ? null : BOOKS[S.book];
   const modeName = MODE_NAME[S.mode];
   const bookName = bk ? bk.name + (S.mode === "all" ? "" : ` (${modeName.toLowerCase()})`) : modeName;
@@ -1209,54 +1030,31 @@ function renderAll() {
   const clvTot = { n: 0, sum: 0, beat: 0 }; for (const [t, d, n, sum, w] of D.clv) if ((!tset || tset.has(t)) && inPeriod(d)) { clvTot.n += n; clvTot.sum += sum; clvTot.beat += w; }
   renderVerdict(tot, periodName() + " · " + bookName, openN, openC, clvTot);
 
-  const unit = { day: "day", week: "week", month: "month" }[S.gran];
-  $("cumTitle").textContent = `Running P&L · ${bookName}`;
-  const from = Math.max(0, ser.findIndex(d => d.buys || d.closes) - 1), shown = ser.slice(from);   // skip the flat stretch before the first bet
+  const wide = S.period && S.gran !== "day";   // a week or month draws its own days; one day alone would be a single dot, so it shows them all
+  $("cumTitle").textContent = `Running P&L · ${bookName} · ${wide ? periodName() : "all days"}`;
+  // start one flat day before the first bet in view, so the line leaves from $0
+  const view = ser.map((d, i) => ({ d, i })).filter(x => !wide || inPeriod(x.d.key)), hit = view.find(x => x.d.buys || x.d.closes) || view[0];
+  const shown = !hit ? [] : [...(hit.i ? [{ ...blank(), key: ser[hit.i - 1].key }] : []), ...view.filter(x => x.i >= hit.i).map(x => x.d)];
   let run = 0;
-  lineChart($("cumChart"), shown.map(s2 => { run += s2.pnl; return { key: s2.key, value: run, tip: `<b>${esc(label(s2.key, S.gran, true))}</b>` + trow("Running total", smoney(run, 2)) + trow("This " + unit, smoney(s2.pnl, 2)) }; }),
+  lineChart($("cumChart"), shown.map(s2 => { run += s2.pnl; return { key: s2.key, value: run, tip: `<b>${esc(label(s2.key, "day", true))}</b>` + trow("Running total", smoney(run, 2)) + trow("This day", smoney(s2.pnl, 2)) }; }),
     { fmt: v => smoney(v), aria: "Running realized P&L" });
-  $("wlTitle").textContent = "Wins and losses by " + unit;
-  stackChart($("wlChart"), shown.map(d => ({ key: d.key, won: d.wins, lost: d.closes - d.wins, tip: `<b>${esc(label(d.key, S.gran, true))}</b>` + trow("Won", d.wins.toLocaleString()) + trow("Lost or pushed", (d.closes - d.wins).toLocaleString()) + trow("P&L", smoney(d.pnl, 2)) })));
+  $("wlTitle").textContent = "Wins and losses by day";
+  stackChart($("wlChart"), shown.map(d => ({ key: d.key, won: d.wins, lost: d.closes - d.wins, tip: `<b>${esc(label(d.key, "day", true))}</b>` + trow("Won", d.wins.toLocaleString()) + trow("Lost or pushed", (d.closes - d.wins).toLocaleString()) + trow("P&L", smoney(d.pnl, 2)) })));
   renderCalendar(); renderSports();
-  renderStrategy(); renderSpotlight();
-  const agg = aggByBookTrader(); renderTops(agg); renderBookTree(agg); renderStreaks();
-  renderPeriods(ser, tset, unit);
+  renderStrategy();
+  const agg = aggByBookTrader(); renderBookTree(agg); renderStreaks();
   renderOpen(bookName);
 
-  // books table
-  const per = {}; for (const b of D.books) per[b.name] = blank();
-  for (const r of D.traders) if (per[r[0]] && inScope(r[0], r[1]) && inPeriod(r[2])) addDaily(per[r[0]], r, 3);
-  const brows = D.books.map(b => { const a = per[b.name]; return { name: b.name, active: b.active, mode: b.mode, stake: b.stake, ...a,
-    roi: a.basis ? a.pnl / a.basis : null, win: a.closes ? a.wins / a.closes : null, fill: a.limR ? a.limF / a.limR : null, open: b.open_n, live: b.live, why: b.why }; })
-    .filter(r => r.buys || r.closes || r.skips || (r.open && (S.mode === "all" || (S.mode === "live") === !!r.live)));
-  $("booksTitle").textContent = `Books · ${modeName} · ${periodName().toLowerCase()}`;
-  table($("booksTable"), [
-    { k: "name", t: "Book", f: r => esc(r.name), asc: true },
-    { k: "live", t: "Status", f: r => r.live ? (S.mode === "testing" ? "Kept book, other traders" : "✓ Real money") : "Testing", sort: r => r.live ? 1 : 0 },
-    { k: "mode", t: "Mode", f: r => esc(r.mode) + (r.stake ? ` · $${r.stake}` : ""), asc: true },
-    { k: "buys", t: "Copies", f: r => r.buys.toLocaleString() },
-    { k: "closes", t: "Closed", f: r => r.closes.toLocaleString() },
-    { k: "pnl", t: "P&L", f: r => smoney(r.pnl) },
-    { k: "roi", t: "ROI (95% range)", f: r => roiPill(r) },
-    { k: "win", t: "Win rate", f: r => upct(r.win) },
-    { k: "fees", t: "Fees", f: r => money(r.fees) },
-    { k: "fill", t: "Limit fill", f: r => upct(r.fill) },
-    { k: "skips", t: "Skipped", f: r => r.skips.toLocaleString() },
-    { k: "open", t: "Open now", f: r => r.open.toLocaleString() },
-    { k: "why", t: "Why", f: r => `<span class="why" title="${esc(r.why)}">${esc(r.why)}</span>`, asc: true, cls: "wide" },
-  ], brows, S.bookSort, s => { S.bookSort = s; render(); }, r => ({ id: r.name, cls: (r.name === S.book ? "sel " : "") + (r.active ? "" : "inactive ") + (r.live ? "" : "out") }), r => r.live ? 0 : 1);
-  $("booksTable").querySelectorAll("tbody tr[data-id]").forEach(tr => tr.addEventListener("click", () => {
-    if (!tr.dataset.id) return; S.book = S.book === tr.dataset.id ? "__all" : tr.dataset.id; $("book").value = S.book; render();
-  }));
-
   // book info
-  if (bk) {
-    const eq = bk.cash + bk.open_cost;
+  const lives = D.books.filter(b => b.live), info = bk || (S.mode === "live" && lives.length === 1 ? lives[0] : null);
+  $("book").style.display = S.mode === "live" && lives.length < 2 ? "none" : "";   // one real book: nothing to pick
+  if (info) {
+    const bk = info, eq = bk.cash + bk.open_cost;
     $("bookInfo").style.display = "";
     $("bookInfo").innerHTML = `<h2>${esc(bk.name)}${bk.active ? "" : " <span class='muted'>(retired)</span>"}</h2>`
       + `<p class="note"><b>${bk.live ? "✓ Real money" : "Testing"}:</b> ${esc(bk.why)}</p>`
-      + `<p class="note">${esc(bk.note || "No description in config.py.")}</p>`
-      + `<div class="kv"><span>Mode <b>${esc(bk.mode)}</b></span><span>Stake <b>${bk.stake ? "$" + bk.stake : "–"}</b></span><span>Trader source <b>${esc(bk.source)}</b></span>`
+      + (bk.note ? `<p class="note">${esc(bk.note)}</p>` : "")
+      + `<div class="kv">` + (bk.mode === "?" ? "" : `<span>Mode <b>${esc(bk.mode)}</b></span><span>Stake <b>${bk.stake ? "$" + bk.stake : "–"}</b></span><span>Trader source <b>${esc(bk.source)}</b></span>`)
       + `<span>Cash <b>${money(bk.cash, 2)}</b></span><span>Equity at cost <b>${money(eq, 2)}</b> (${pct(eq / bk.start_cash - 1, 2)})</span>`
       + `<span>Realized all time <b>${smoney(bk.realized, 2)}</b></span><span>Resting limits <b>${bk.pending}</b></span></div>`
       + (bk.account ? `<div class="kv"><span>Whole account <b>${smoney(bk.account.pnl, 2)}</b></span><span>Bot copies <b>${smoney(bk.account.bot_pnl, 2)}</b></span>`
@@ -1265,28 +1063,6 @@ function renderAll() {
       + (bk.skips.length ? `<p class="note" style="margin-top:10px">Top skip reasons (all time): ${bk.skips.map(([k, n]) => `${n.toLocaleString()}× ${esc(k)}`).join(" · ")}</p>` : "");
   } else $("bookInfo").style.display = "none";
 
-  // traders table
-  const tm = {};
-  for (const r of D.traders) {
-    if (!inBook(r[0], r[1]) || !inPeriod(r[2]) || !(r[3] || r[5])) continue;
-    const t = tm[r[1]] || (tm[r[1]] = { name: r[1], books: new Set(), ...blank() });
-    t.books.add(r[0]); addDaily(t, r, 3);
-  }
-  const cm = {}; for (const [t, d, n, sum, w] of D.clv) if (tm[t] && inPeriod(d)) { const c = cm[t] || (cm[t] = { n: 0, sum: 0 }); c.n += n; c.sum += sum; }
-  const trows = Object.values(tm).map(t => ({ ...t, keep: LIVE_T.has(t.name), nb: t.books.size, roi: t.basis ? t.pnl / t.basis : null, win: t.closes ? t.wins / t.closes : null,
-    clv: cm[t.name] ? cm[t.name].sum / cm[t.name].n : null, clvN: cm[t.name] ? cm[t.name].n : 0 }));
-  $("tradersTitle").textContent = `Traders · ${bookName} · ${periodName().toLowerCase()}`;
-  table($("tradersTable"), [
-    { k: "name", t: "Trader", f: r => esc(r.name.length > 24 ? r.name.slice(0, 10) + "…" : r.name), asc: true },
-    { k: "keep", t: "Status", f: r => r.keep ? (S.mode === "testing" ? "Kept elsewhere" : "✓ Keep") : "Out", sort: r => r.keep ? 1 : 0 },
-    ...(bk ? [] : [{ k: "nb", t: "Books", f: r => r.nb }]),
-    { k: "buys", t: "Copies", f: r => r.buys.toLocaleString() },
-    { k: "closes", t: "Closed", f: r => r.closes.toLocaleString() },
-    { k: "pnl", t: "P&L", f: r => smoney(r.pnl) },
-    { k: "roi", t: "ROI (95% range)", f: r => roiPill(r) },
-    { k: "win", t: "Win rate", f: r => upct(r.win) },
-    { k: "clv", t: "Avg CLV", f: r => r.clvN ? `${cents(r.clv)} <span class="muted">(${r.clvN})</span>` : "–" },
-  ], trows, S.trSort, s => { S.trSort = s; render(); }, r => ({ cls: r.keep ? "" : "out" }), r => r.keep ? 0 : 1);
 }
 
 // ---------- boot ----------
@@ -1303,11 +1079,12 @@ function buildSelect() {
   if (![...sel.options].some(o => o.value === S.book)) S.book = "__all";
   sel.value = S.book;
 }
+S.period = allBuckets("month").pop() || null;
 buildSelect();
 sel.onchange = () => { S.book = sel.value; render(); };
 document.querySelectorAll("#mode button").forEach(b => b.onclick = () => { S.mode = b.dataset.m; buildSelect(); render(); });
 document.querySelectorAll("#gran button").forEach(b => b.onclick = () => {
-  if (b.dataset.g === "all" || b.dataset.g === "cur") { S.period = null; S.cur = b.dataset.g === "cur"; }
+  if (b.dataset.g === "all") S.period = null;
   else { S.gran = b.dataset.g; const ks = allBuckets(S.gran); S.period = ks[ks.length - 1] || null; }
   render();
 });
@@ -1317,8 +1094,7 @@ document.querySelectorAll(".theme button").forEach(b => b.onclick = () => {
   if (next) document.documentElement.setAttribute("data-theme", next); else document.documentElement.removeAttribute("data-theme");
   document.querySelectorAll(".theme button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.t === next)));
 });
-$("foot").textContent = "Built from state/fills.csv, state/portfolio.json and state/clv_signals.csv by polytrader/dashboard.py. "
-  + "P&L is realized only (open positions are not marked to market here). Combined view sums books that copy the same bets, so treat it as activity, not one bankroll.";
+$("foot").textContent = "Profit counts closed bets only.";
 let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(render, 120); });
 document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { setTab(b.dataset.tab); window.scrollTo(0, 0); });
 window.addEventListener("hashchange", () => setTab(location.hash.slice(1)));
