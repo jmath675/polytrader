@@ -13,13 +13,13 @@ import ratings as R, v3 as V
 SEASONS = (2024, 2025, 2026, 2027)
 
 
-def daily(g, src, prior, lam, half_life):
+def daily(g, src, prior, lam, half_life, hca_pen=50.0):
     """Same answer as R.run(step=1), much faster: yesterday's sums are decayed instead of rebuilt. Returns (margin, total) for g."""
     teams = pd.Index(sorted(set(g.home_id) | set(g.away_id) | set(prior))); n = len(teams); P = 2 * n + 2
     pen, pr = np.full(P, float(lam)), np.zeros(P)
     for t, (o, d) in prior.items():
         k = teams.get_loc(t); pr[k], pr[n + k] = o, d
-    pen[2 * n], pr[2 * n], pen[2 * n + 1], pr[2 * n + 1] = 1e-6, 71.0, 50.0, 3.0
+    pen[2 * n], pr[2 * n], pen[2 * n + 1], pr[2 * n + 1] = 1e-6, 71.0, hca_pen, 3.0
 
     def rows(x):
         hi, ai, m = teams.get_indexer(x.home_id), teams.get_indexer(x.away_id), len(x)
