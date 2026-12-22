@@ -7,7 +7,9 @@ Runs in the nfl-history workflow (about 1 GB of downloads).
   qb_depth       2001-2024  weekly depth-chart order of QBs (later seasons are daily files; predict.py reads those live)
   injuries       2009+  final report status (blank statuses dropped)
   snaps          2013+  offense/defense snap share per player and game
-  win_totals     2003-2020  preseason win totals"""
+  win_totals     2003-2020  preseason win totals
+Not rebuilt here: forecast (2021+), hours-ahead Open-Meteo forecasts for outdoor games (historical-forecast-api), over the kickoff hour and
+the next three: average wind (mph), precip (mm), snow (cm), temp (F)."""
 from concurrent.futures import ProcessPoolExecutor
 import pandas as pd
 from predict import NV, SCHEDULE
