@@ -69,7 +69,7 @@ flowchart LR
   subgraph Actions["GitHub Actions (.github/workflows)"]
     run[run.yml<br/>hourly loop]
     pick[pick.yml<br/>Mon]
-    pod[podcast / favorites.yml]
+    pod[podcast.yml]
     hist[backtest-history.yml]
     nightly[ideas.yml<br/>nightly]
   end
