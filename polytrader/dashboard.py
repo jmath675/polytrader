@@ -133,36 +133,6 @@ def trader_form(seqs):
     return out
 
 
-def hot_weeks():
-    """Books that pause a trader after a hot week: threshold, and the trader's latest trailing 7-day P&L (from run.py)."""
-    seen = load_json(os.path.join(C.STATE, "trailing_pnl.json"), {})
-    out = {}
-    for name, cfg in C.BOOKS.items():
-        if not cfg.get("hot_7d_pnl"):
-            continue
-        for w, t in (cfg.get("wallets") or {}).items():
-            x = out.setdefault(t, {"trader": t, "threshold": cfg["hot_7d_pnl"], "books": [], "pnl": None, "as_of": None})
-            x["books"].append(name)
-            if seen.get(w.lower()):
-                x["pnl"], x["as_of"] = seen[w.lower()]["pnl"], seen[w.lower()]["utc"]
-    return list(out.values())
-
-
-CONV_BUCKETS = ["Smaller than usual (0.5-0.8x)", "About usual (0.8-1.25x)", "Bigger (1.25-2x)", "Much bigger (2x, capped)"]
-
-
-def conv_bucket(k):
-    return CONV_BUCKETS[0 if k < 0.8 else 1 if k < 1.25 else 2 if k < 1.999 else 3]
-
-
-def load_json(path, default):
-    try:
-        with open(path) as fh:
-            return json.load(fh)
-    except (OSError, ValueError):
-        return default
-
-
 REAL_WHY = {"real": "Real-money orders on Polymarket US, copied from the live books.",
             "real_dry": "Dry run of the real-money path: what we would have bought on the live US order book. No money."}
 
@@ -174,6 +144,7 @@ def build():
     daily = defaultdict(lambda: [0, 0.0, 0, 0.0, 0.0, 0, 0.0, 0, 0, 0, 0.0, 0.0, 0.0])
     # per (book, trader, day): same fields as daily
     tdaily = defaultdict(lambda: [0, 0.0, 0, 0.0, 0.0, 0, 0.0, 0, 0, 0, 0.0, 0.0, 0.0])
+    rules_tok, rules_days = set(), defaultdict(lambda: [0, 0.0, 0.0, 0])   # real bets placed under the current rules: day -> closes, basis, pnl, wins
     by_sport = defaultdict(lambda: [0, 0.0, 0.0])   # (book, sport, day) -> closes, basis, pnl
     skips = defaultdict(lambda: defaultdict(int))   # (book) -> reason -> n
     first = last = None
@@ -184,9 +155,6 @@ def build():
     live_b, live_t = set(getattr(C, "LIVE_BOOKS", {})), set(getattr(C, "LIVE_TRADERS", ()))
     cur_keys, real_t = set(), set()
     cur = {"buys": 0, "skips": 0, "closes": 0, "pnl": 0.0, "basis": 0.0, "wins": 0, "pp": 0.0, "bb": 0.0, "pb": 0.0}
-    sp = getattr(C, "SPOTLIGHT", None)
-    sp_acc = defaultdict(lambda: {"buys": 0, "buy_usd": 0.0, "closes": 0, "pnl": 0.0, "basis": 0.0, "wins": 0, "pp": 0.0, "bb": 0.0, "pb": 0.0})
-    sp_mult, sp_vsbuy = {}, {}   # token -> conviction multiplier of our buy; token -> flat twin's buy USDC
     sec_of, sec_acc = {}, defaultdict(lambda: {"buys": 0, "closes": 0, "pnl": 0.0, "basis": 0.0, "wins": 0, "pp": 0.0, "bb": 0.0, "pb": 0.0})
     from . import fills as F
     if True:
@@ -227,26 +195,6 @@ def build():
                     p = num(f["pnl"]); b = num(f["usdc"]) - num(f["fee"]) - p
                     cur["closes"] += 1; cur["pnl"] += p; cur["basis"] += b; cur["wins"] += p > 0
                     cur["pp"] += p * p; cur["bb"] += b * b; cur["pb"] += p * b
-            if sp and book in (sp["book"], sp["vs"]) and ts >= sp["since_utc"] and act != "SKIP":
-                tok = f.get("token_id")
-                if act == "BUY" and book == sp["vs"]:
-                    sp_vsbuy[tok] = num(f["usdc"]); keys = []   # counted at the end, only for bets both books made
-                elif act == "BUY":
-                    m = re.search(r"conviction ([\d.]+)x", f.get("note") or "")
-                    sp_mult[tok] = float(m.group(1)) if m else 1.0
-                    keys = [book]
-                elif book == sp["vs"]:
-                    keys = [book] if tok in sp_mult else []
-                else:
-                    keys = [book] + ([("bucket", conv_bucket(sp_mult[tok])), ("trader", f["trader"])] if book == sp["book"] and tok in sp_mult else [])
-                for k in keys:
-                    a = sp_acc[k]
-                    if act == "BUY":
-                        a["buys"] += 1; a["buy_usd"] += num(f["usdc"])
-                    elif act in ("SELL", "SETTLE"):
-                        p_ = num(f["pnl"]); b_ = num(f["usdc"]) - num(f["fee"]) - p_
-                        a["closes"] += 1; a["pnl"] += p_; a["basis"] += b_; a["wins"] += p_ > 0
-                        a["pp"] += p_ * p_; a["bb"] += b_ * b_; a["pb"] += p_ * b_
             if act == "BUY":   # Dec 20: sector of each copy, from its buy (fav/dog needs the entry price)
                 sec_of[(book, f.get("token_id"))] = SEC.sector_of(f["title"], f["outcome"], f["event_slug"],
                                                                   f["trader_price"], f["category"])
@@ -258,7 +206,13 @@ def build():
                 a["pp"] += p_ * p_; a["bb"] += b_ * b_; a["pb"] += p_ * b_
             if act in ("SELL", "SETTLE"):
                 p_ = num(f["pnl"]); x = by_sport[(book, sport(f), day)]
-                x[0] += 1; x[1] += num(f["usdc"]) - num(f["fee"]) - p_; x[2] += p_
+                b_ = num(f["usdc"]) - num(f["fee"]) - p_
+                x[0] += 1; x[1] += b_; x[2] += p_
+                if book == "real" and f.get("token_id") in rules_tok:
+                    x = rules_days[day]
+                    x[0] += 1; x[1] += b_; x[2] += p_; x[3] += p_ > 0
+            elif act == "BUY" and book == "real" and ts >= since:
+                rules_tok.add(f.get("token_id"))
             if act == "SKIP":
                 skips[book][skip_reason(f.get("note"))] += 1
             elif act in ("SELL", "SETTLE"):
@@ -283,7 +237,7 @@ def build():
         cfg = C.BOOKS.get(name, {})
         pos = bk.get("positions", {})
         books.append({
-            "name": name, "active": name in C.BOOKS, "live": name == "real",
+            "name": name, "active": name in C.BOOKS or name == "real", "live": name == "real",
             "why": REAL_WHY.get(name) or getattr(C, "LIVE_BOOKS", {}).get(name) or getattr(C, "OUT_REASONS", {}).get(name, "Not reviewed."), "mode": cfg.get("mode", "?"), "stake": cfg.get("stake"),
             "source": cfg.get("source") or ("fixed wallets" if cfg.get("wallets") else "?"),
             "note": notes.get(name, ""), "start_cash": bk["start_cash"], "cash": round(bk["cash"], 2),
@@ -296,19 +250,10 @@ def build():
         })
     r2 = lambda v: round(v, 4)
     rd = lambda a: {k: r2(v) for k, v in a.items()}
-    spot = None
-    if sp:
-        fl = sp_acc[sp["vs"]]
-        for tok, u in sp_vsbuy.items():
-            if tok in sp_mult: fl["buys"] += 1; fl["buy_usd"] += u
-        spot = {**sp, "main": rd(sp_acc[sp["book"]]), "flat": rd(sp_acc[sp["vs"]]),
-                "buckets": [{"name": n, **rd(sp_acc[("bucket", n)])} for n in CONV_BUCKETS],
-                "traders": sorted(({"name": k[1], **rd(v)} for k, v in sp_acc.items() if isinstance(k, tuple) and k[0] == "trader"),
-                                  key=lambda r: -r["basis"])}
     return {
         "sectors": sector_rows(sec_acc, rd), "repo": os.environ.get("GITHUB_REPOSITORY", "jmath675/polytrader"),
-        "spotlight": spot, "models": model_rows(), "nfl": nfl_rows(), "cbb": cbb_rows(), "nba": nba_rows(),
-        "form": trader_form(seqs), "hot": hot_weeks(),
+        "models": model_rows(), "nfl": nfl_rows(), "cbb": cbb_rows(), "nba": nba_rows(),
+        "form": trader_form(seqs),
         "strategy": {**cs, "live": {k: round(v, 4) for k, v in cur.items()},
                      "open_n": sum(1 for b in live_b for p in pf["books"].get(b, {}).get("positions", {}).values()
                                    if (p.get("opened_utc") or p.get("time_utc") or "") >= since and p.get("trader") in live_t)} if cs else None,
@@ -318,6 +263,7 @@ def build():
         "open": open_bets(pf), "books": books, "live_traders": sorted(real_t),
         "daily": [[b, d] + [r2(v) for v in vals] for (b, d), vals in sorted(daily.items())],
         "traders": [[b, t, d] + [r2(v) for v in vals] for (b, t, d), vals in sorted(tdaily.items())],
+        "rules_days": [[d, n, r2(b), r2(p), w] for d, (n, b, p, w) in sorted(rules_days.items())],
         "sports": [[*k, n, r2(b), r2(p)] for k, (n, b, p) in sorted(by_sport.items())],
         "clv": [[t, d, n, r2(s), w] for (t, d), (n, s, w) in sorted(clv.items())],
     }
