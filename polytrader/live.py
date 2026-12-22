@@ -24,7 +24,7 @@ def watched():
     if time.time() - _watch_t > 60:
         try:
             from . import run
-            _watch = {w.lower() for b, cfg in C.BOOKS.items() for w in run.book_wallets(b, cfg)}
+            _watch = {w.lower() for b, cfg in C.BOOKS.items() for w in run.book_wallets(b, cfg)} | run.real_wallets()
         except Exception as e:
             print("watch list error:", e, flush=True)
         _watch_t = time.time()

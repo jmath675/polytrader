@@ -12,6 +12,7 @@ Safety (Polymarket US bot checklist, docs.polymarket.us/.well-known/agent-skills
 - keys are read from POLYMARKET_KEY_ID / POLYMARKET_SECRET_KEY only and never logged."""
 import base64, csv, datetime as dt, json, math, os, time, uuid
 import requests
+from shared import api
 from . import config as C
 
 API, GW = "https://api.polymarket.us", "https://gateway.polymarket.us"
@@ -233,7 +234,9 @@ def account_split(bk):
 
 def held(slug):
     """Signed contracts held in slug (NO is negative), from the account."""
-    p = _api("GET", "/v1/portfolio/positions").json().get("positions", {}).get(slug)
+    r = _api("GET", "/v1/portfolio/positions")
+    r.raise_for_status()   # an error must not read as "nothing held"
+    p = r.json().get("positions", {}).get(slug)
     return float(p["netPositionDecimal"]) if p else 0.0
 
 
@@ -346,16 +349,74 @@ def buy(pf, pid, base, us_slug, long, paper_px, log_fill, stake=None):
                   "us_price": paper_px, "note": f"{status} {oid}".strip()})
 
 
+def follow_sells(pf, log_fill, queued=None):
+    """Mirror the sells of whoever each open real bet was copied from, even after they leave the live picks (Dec 22).
+    Target = the share of their position they have kept since we copied them. Positions data can lag a sale, which only makes
+    us sell too little; the next cycle sells the rest. queued = live-feed trades [(wallet, trade)]: then only those wallets."""
+    rows = {}
+    for pid, p in list((pf["books"].get(book_name()) or {}).get("positions", {}).items()):
+        w = p["wallet"]
+        if queued is not None and w.lower() not in {q for q, _ in queued}:
+            continue
+        try:
+            if w not in rows:
+                since = min(_opened(x) for x in pf["books"][book_name()]["positions"].values() if x["wallet"] == w)
+                rows[w] = api.activity_since(w, since - 1)
+                have = {t.get("transaction_hash") for t in rows[w]}
+                rows[w] += [t for q, t in queued or [] if q == w.lower() and t.get("transaction_hash") not in have]
+            mine = [t for t in rows[w] if str(t["token_id"]) == str(p["token_id"]) and t["timestamp"] >= _opened(p)]
+            sells = [t for t in mine[next((i for i, t in enumerate(mine) if t["side"] == "BUY"), len(mine)):] if t["side"] == "SELL"]
+            if not sells:
+                continue
+            if any(t["side"] == "BUY" and t["timestamp"] > sells[0]["timestamp"] and time.time() - t["timestamp"] < 300 for t in mine):
+                continue   # bought back in the last 5 min: their size may not include it yet, and we would sell too much
+            size = api.position_size(w, p["condition_id"], p["token_id"])
+            if size < 1 and not p.get("gone"):   # an empty answer looks the same as a full exit: believe it when seen twice
+                p["gone"] = True
+                continue
+            p["gone"] = size < 1
+            keep = kept(mine, size)
+            if keep is None:
+                print(f"sell of {p['title']}: their trades and position disagree, checked again next cycle")
+                continue
+            frac = 1 - p.setdefault("shares0", p["shares"]) * keep / p["shares"]
+            if frac > 1e-6:
+                sell(pf, pid, frac, float(sells[-1]["price"]), f"{sells[-1].get('transaction_hash', '')}:{keep:.2f}", log_fill)
+        except Exception as e:
+            print(f"real sell error on {p['title']}, retried next cycle: {type(e).__name__} {e}")
+
+
+def _opened(p):
+    return dt.datetime.strptime(p["opened_utc"][:16], "%Y-%m-%d %H:%M").replace(tzinfo=dt.timezone.utc).timestamp()
+
+
+def kept(trades, now_size):
+    """Share of their position a trader kept through the sells after their first buy in `trades` (oldest first), given what
+    they hold now. Walks back from now, so later buys never count as sells. None when the size can't be right (data still
+    catching up, or an empty answer): a small sale must never look like a full exit."""
+    first = next((i for i, t in enumerate(trades) if t["side"] == "BUY"), len(trades))
+    after, keep = now_size, 1.0
+    for t in reversed(trades[first:]):
+        n = float(t["size"])
+        if t["side"] == "BUY":
+            if n > after * 1.02 + 1:   # they bought more than the size leaves room for
+                return None
+            after = max(0.0, after - n)
+        else:
+            keep *= after / (after + n) if after >= 1 else 0.0   # under 1 share left counts as all sold
+            after += n
+    return keep
+
+
 def sell(pf, pid, frac, trader_px, tx, log_fill):
-    """Mirror a trader's sell of frac of their position, if we hold a real copy. Once per trader sell (tx)."""
+    """Sell frac of our real copy after the trader sold. Once per tx key; a failed read before the order is tried again."""
     bk = pf["books"].get(book_name()) or {}
     p = (bk.get("positions") or {}).get(pid)
-    if not p or p.get("last_sell_tx") == tx:
+    if not p or tx in p.setdefault("sell_txs", []):
         return
-    p["last_sell_tx"] = tx
     row = {"trader": p["trader"], "title": p["title"][:80], "us_slug": p["us_slug"], "trader_px": trader_px}
-    if stopped():
-        return log_order({**row, "status": "SKIP", "note": "sell: STOP file present"})
+    if stopped():   # not marked as done: it goes out, at the same limit, once STOP is removed
+        return
     m, bbo = market(p["us_slug"])
     mq = float(m["minimumTradeQty"])
     qty = p["shares"] if frac >= 0.999 else math.floor(p["shares"] * frac / mq + 1e-9) * mq
@@ -363,8 +424,12 @@ def sell(pf, pid, frac, trader_px, tx, log_fill):
         try:
             h = held(p["us_slug"])
         except (requests.RequestException, ValueError, KeyError) as e:
-            return log_order({**row, "status": "SKIP", "note": f"sell: position read failed ({type(e).__name__})"})
-        qty = min(qty, h if p["long"] else -h)  # never sell more than we hold, never open the other side
+            return print(f"sell: position read failed ({type(e).__name__}), retried next cycle")
+        h = h if p["long"] else -h
+        # never sell more than we hold, never open the other side, never go below the share we mean to keep (a crash after an
+        # order but before the portfolio was saved would otherwise sell twice)
+        qty = min(qty, math.floor((h - p["shares"] * (1 - frac)) / mq + 1e-9) * mq if frac < 0.999 else h)
+    p["sell_txs"].append(tx)   # before the order goes out, so it is never sent twice
     if qty <= 0:
         return log_order({**row, "status": "SKIP", "note": "sell: nothing held"})
     order = build_sell(p["us_slug"], p["long"], trader_px - C.FALLBACK_EXIT_SLIPPAGE, float(m["orderPriceMinTickSize"]), qty)
