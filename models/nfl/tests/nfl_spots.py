@@ -1,12 +1,12 @@
 """NFL matchup edges (rush/pass offense vs defense) and coach/QB records against the closing spread, overall and by spot.
 Matchup rules: direction and cut-offs come from 1999-2016, judged on 2017-now. Coach/QB rules: each bet uses only earlier games.
 Worth having: 53%+ in the judged games and p < .05 / number of rules. Break-even 51.74%. Spreads and totals are closing lines.
-Usage: python backtest/nfl_spots.py            -> nfl_spots_results.csv (rules), nfl_spots_people.csv (records of current coaches/QBs)"""
+Usage: python models/nfl/tests/nfl_spots.py            -> nfl_spots_results.csv (rules), nfl_spots_people.csv (records of current coaches/QBs)"""
 import math, os
 import numpy as np, pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.join(HERE, "../data/nfl/")
+DATA = os.path.join(HERE, "../../../data/nfl/")
 YARDS = DATA + "team_yards.csv.gz"
 SPLIT, BE, FIRST, LAST = 2017, 0.5 + 0.0695 * 0.25, 1999, 2026
 RAW = ["attempts", "passing_yards", "passing_epa", "sacks_suffered", "sack_yards_lost", "passing_interceptions", "passing_20",

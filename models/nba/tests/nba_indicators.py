@@ -1,4 +1,4 @@
-"""NBA indicators argued for by two subagents and cut by a third (Dec 22, 2026). Usage: python backtest/nba_indicators.py [lines|us]
+"""NBA indicators argued for by two subagents and cut by a third (Dec 22, 2026). Usage: python models/nba/tests/nba_indicators.py [lines|us]
 Set before looking at any result. Bet the strongest 20% of each indicator (cut-off from the tuning part only), one line per market, at the ask plus fee.
 Tuning part: seasons 2023-24 and 2024-25 for game lines, tip-off before Nov 25 2026 for Polymarket US markets. Held back: everything later.
 Pass = 100+ bets in each part, +2% ROI or better in both, t (by game) 2.7 or better on all bets (13 tests), and props still positive paying 2c more.

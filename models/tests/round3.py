@@ -1,10 +1,10 @@
 """Round 3 of the overnight indicator search (Dec 22, 2026): four ideas left after two subagents argued for ten and a third cut six.
 Set before looking at results: fair value must beat ask plus fee by 3c, one hour before the game, no other setting tried. Pass = 100+ bets, +2% ROI or better in both
 parts (NFL weeks 1-8 / 9-15, CBB Nov / Dec), t by game 2.8 or better (19 tests tonight), and still positive paying 2c more. NFL week 16 on is left out.
-Shown prices can be tiny orders, so a pass would still need real books. Usage: python backtest/round3.py [nfl|cbb]"""
+Shown prices can be tiny orders, so a pass would still need real books. Usage: python models/tests/round3.py [nfl|cbb]"""
 import glob, os, sys
 import numpy as np, pandas as pd
-sys.path[:0] = ["backtest", "models/cbb"]
+sys.path[:0] = ["models/nba/tests", "models/cbb"]
 from nba_indicators import FEE, roi
 import pm_cbb
 

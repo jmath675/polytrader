@@ -50,7 +50,7 @@ if __name__ == "__main__":
         b = pd.read_csv(sys.argv[1], usecols=["user_name", "wallet", "event_slug", "title", "outcome", "avg_price", "first_entry"])
         b = b[b.event_slug.astype(str).str.match(r"^nfl-\w+-\w+-\d{4}-\d\d-\d\d$")].assign(who=lambda x: x.user_name.fillna(x.wallet))
         d = score(b, "title", "outcome", "event_slug", "avg_price", "first_entry")
-        d.to_csv("backtest/trust_nfl_bets.csv.gz", index=False)
+        d.to_csv("models/nfl/tests/trust_nfl_bets.csv.gz", index=False)
         parts.append(report(d, "Top traders, Aug 27-Nov 29 (bets.csv, avg entry price)"))
         mid = d.game_id.str[5:7].astype(int) >= 9
         parts.append(report(d[~mid], "  first half: weeks 1-8"))

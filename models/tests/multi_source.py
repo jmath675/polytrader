@@ -2,10 +2,10 @@
   intl  CBB: buy on Polymarket US when it is off the international Polymarket price at the same minute (spreads and moneylines)
   nfl   NFL games before week 16 (later weeks are held back): Polymarket US number + our model (trained on 1999+ results and closing
         lines), weights relearned weekly; at kickoff also the sportsbook close
-Usage: python backtest/multi_source.py"""
+Usage: python models/tests/multi_source.py"""
 import sys
 import numpy as np, pandas as pd
-sys.path[:0] = ["backtest", "models/cbb", "models/nfl"]
+sys.path[:0] = ["models/nfl/tests", "models/cbb/tests", "models/cbb", "models/nfl"]
 import cbb_us as C, book_weights as W, pm_cbb
 FEE = C.FEE
 

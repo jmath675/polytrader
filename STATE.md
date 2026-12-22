@@ -23,14 +23,14 @@ _Updated 2026-12-22. Where things stand now, not a log. Test numbers live in `id
 
 - **Already covered, don't retest:** every input in the NFL and CBB models (`nfl_challenge`, `cbb_ablation`), all variables at once (`nfl_all_in`, `cbb_all_in`),
   line-based inputs, other weather inputs, coach/QB/division/streak spots, other books' prices, Kalshi, first-half ratings, injuries by position,
-  model confidence and strongest-pick rules (`model_confidence`, until new seasons or new data), 8 NBA indicators, 4 of them on props (`nba_*` rows, `backtest/nba_indicators.py`).
+  model confidence and strongest-pick rules (`model_confidence`, until new seasons or new data), 8 NBA indicators, 4 of them on props (`nba_*` rows, `models/nba/tests/nba_indicators.py`).
 - NBA injury news: price moves inside a minute, so skip it without a feed that trades in seconds (`nba_news_fast`).
 - **Thin markets:** displayed Polymarket US prices can be 0.01-share orders. Treat any thin-market result from `us_prices` as unproven until `data/nfl/real_books.csv` (long_15 / short_15) confirms it.
 - **Unproven leads:** `nfl_weather_unders`, `nfl_special_teams`, `nfl_fade_rush_mismatch`, `nfl_us_1h_team_totals`, `nfl_us_hot_catch_rate_under`, `nfl_us_early_spreads_v2`, `nfl_us_half_full` (recheck on real books only), `sector_nba_ml_dog`.
 
 ## Next
 - **Early February:** review `state/model_summary.csv`, keep only rules still at about 52% or better, then decide on real money.
-- **Same time**, rerun `backtest/book_weights.py` (lag test had 118 games), `cbb_us.py`, `nfl_thin.py`, `nfl_streaks.py`. **2026 NFL games from week 16 on are reserved as unseen: don't fit or pick rules on them.**
+- **Same time**, rerun `models/cbb/tests/book_weights.py` (lag test had 118 games), `cbb_us.py` (same folder), `nfl_thin.py`, `nfl_streaks.py` (`models/nfl/tests/`). **2026 NFL games from week 16 on are reserved as unseen: don't fit or pick rules on them.**
   Keep first-half team totals, catch-rate-hot receptions unders (+12.3c on 100) and model spreads 3+ points off 5 days out (+7.7c on 44) only if they still pay. Retrain `price_moves.py` at about 160 games of real books.
 - **October 2027:** change season 2027 to 2028 in `models/cbb/` and `cbb-model.yml`, then check the ESPN roster pages show the new teams.
 

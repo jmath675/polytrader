@@ -1,6 +1,6 @@
 """Streak features must use earlier games only: changing a game's own stats or later ones can't move its form."""
 import sys
-sys.path.insert(0, "backtest")
+sys.path.insert(0, "models/nfl/tests")
 import numpy as np, pandas as pd
 import nfl_streaks as S
 

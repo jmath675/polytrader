@@ -4,7 +4,7 @@ Market -> ESPN game: data/cbb/pm_markets_2027.csv (slug, event_id, team_is_home)
 first BUY/SKIP per trader x market x side, pre-game, full-game ML / spread / O-U only."""
 import sys, re, math, pandas as pd
 from polytrader import fills
-from backtest.trust_nfl import report
+from models.nfl.tests.trust_nfl import report
 
 PREDS = sys.argv[1] if len(sys.argv) > 1 else "data/cbb/preds_v2_2027.csv.gz"
 PM = sys.argv[2] if len(sys.argv) > 2 else "data/cbb/pm_markets_2027.csv"
@@ -51,6 +51,6 @@ if __name__ == "__main__":
     d["edge"] = d.trust - d.price
     d["roi"] = d.won / d.price - 1
     d["roi_fee"] = d.won / (d.price + 0.0695 * d.price * (1 - d.price)) - 1
-    d.to_csv("backtest/trust_cbb_bets.csv.gz", index=False)
+    d.to_csv("models/cbb/tests/trust_cbb_bets.csv.gz", index=False)
     out = "# CBB model trust vs followed traders' picks (backtest)\n\n" + f"(picks with no matched ESPN game: {miss})\n\n" + report(d, "Followed traders, sandbox fills since Nov 30")
-    open("backtest/TRUST_CBB.md", "w").write(out); print(out)
+    open("models/cbb/tests/TRUST_CBB.md", "w").write(out); print(out)

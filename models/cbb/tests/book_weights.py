@@ -4,10 +4,10 @@ A. weights: fair value = Polymarket's number + a weight on each source's gap to 
 B. lag: at the same minute, bet Polymarket US when it is off the average sportsbook line (data/odds/cbb, saved since Dec 2026).
 One bet per game, market and hour: the rung nearest 50c, at the price to BUY plus the fee, when expected profit is EDGE or more.
 Pass bar, set before testing: +2c a bet or better, t of 2 or more, 100+ bets, and positive in both halves.
-Usage: python backtest/book_weights.py"""
+Usage: python models/cbb/tests/book_weights.py"""
 import glob, sys
 import numpy as np, pandas as pd
-sys.path[:0] = ["backtest", "models/cbb"]
+sys.path[:0] = ["models/cbb/tests", "models/cbb"]
 import cbb_us as C, pm_cbb
 
 KINDS, START = ["full_game_spread", "full_game_total"], "2026-11-16"   # first two weeks only train the weights

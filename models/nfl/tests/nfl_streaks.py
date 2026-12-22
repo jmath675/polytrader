@@ -4,10 +4,10 @@ For each unit (team offense, team defense, QB, receiver) and game, using only ea
   heat   last-3-game average minus base; hot = top 20% of heat for that unit type (cut set on 2007-19)
 Sign is flipped for defenses, so up is always good. Bars set before running: spreads/totals 54%+ with z >= 2 and both eras above 52.4%;
 props +3c, t >= 2, both halves of 2026 positive (nfl_thin.report).
-Usage: python backtest/nfl_streaks.py [folder with cached nflverse files]"""
+Usage: python models/nfl/tests/nfl_streaks.py [folder with cached nflverse files]"""
 import os, re, sys
 import numpy as np, pandas as pd
-sys.path.insert(0, "backtest"); sys.path.insert(0, "models/nfl")
+sys.path.insert(0, "models/nfl/tests"); sys.path.insert(0, "models/nfl")
 import nfl_thin as T
 NV = "https://github.com/nflverse/nflverse-data/releases/download"
 SRC = sys.argv[1] if len(sys.argv) > 1 else None

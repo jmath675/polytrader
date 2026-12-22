@@ -7,13 +7,13 @@ Learned on earlier seasons only, scored on the next one. Ridge strength is picke
 Targets: result and closing line (added to the live model), and result minus closing line (can it beat the close?).
 Bars set before running. Accuracy: miss 0.02+ lower, t <= -2, better in every block. Sportsbook close: 51.7%+ and p < .05 / tests on the
 fifth of games it likes most. Polymarket US: +2c a bet after ask and fee, t >= 2, 100+ bets, both halves positive.
-Usage: python backtest/all_in.py nfl|cbb   (needs scikit-learn)"""
+Usage: python models/tests/all_in.py nfl|cbb   (needs scikit-learn)"""
 import os, sys, tempfile
 for v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS"): os.environ.setdefault(v, "1")   # one core per job, four jobs at once
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np, pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor as Trees
-sys.path[:0] = ["backtest", "models/nfl", "models/cbb"]
+sys.path[:0] = ["models/nfl/tests", "models/cbb/tests", "models/nfl", "models/cbb"]
 KINDS, ALPHAS = ["linear", "clash", "cross", "trees", "all"], [.03, .1, .3, 1, 3, 10, 100]
 
 
