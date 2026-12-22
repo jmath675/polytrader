@@ -1,6 +1,7 @@
 """Expected spread and total for every upcoming NFL game -> state/nfl_preds.csv, team ratings -> state/nfl_ratings.csv.
 Points = average + home field + offense - opponent defense + QB value + indoor + wind. Ridge fit on the last 3 seasons, recent games
-count more, last season's less still. The spread then moves for each side's missing non-QB starters. Settings and calibration were picked on 2014-19 and scored on 2020+ (see `backtest`).
+count more, last season's less still. A second fit on past closing lines gives the market's own ratings; the two are blended, and the spread
+moves for each side's missing non-QB starters. Settings and weights were picked on 2014-19 and scored on 2020+ (see `backtest`).
 QB = top healthy name on the depth chart (not listed Out/Doubtful this week). Spreads here are home margins (+ = home favored).
 Usage: python models/nfl/predict.py            (predict; runs in the nfl-model workflow)
        python models/nfl/predict.py backtest   (walk-forward 2014+, a few seconds)"""
@@ -14,8 +15,9 @@ DB_PER_GAME, K_SHRINK, REPLACEMENT, QB_HL = 36.0, 150.0, -0.15, 365.0
 OFFSEASON = 0.8   # extra discount on each earlier season: rosters turn over
 MOVED = {"OAK": "LV", "SD": "LAC", "STL": "LA"}   # the schedule uses the old names
 CALM = 7.0   # mph used when there is no reading or forecast; about the outdoor average
-M_SLOPE, T_SLOPE, T_INT = 0.860, 0.610, 17.52   # fit on 2014-19: raw ratings overstate gaps between teams
-OUT_PTS = -0.79   # points per missing full-time non-QB starter, fit on 2014-19
+MARKET = dict(lam=0.3, hl=60.0)   # fit settings for the market ratings: lines are less noisy than scores, so newer ones count more
+M_W, OUT_PTS = (0.55, 0.37), -0.60   # spread = results ratings, market ratings, points per missing full-time non-QB starter
+T_W, T_INT = (0.32, 0.53), 6.59   # total; all weights fit to the closing line on 2014-19
 PREDS, RATINGS = "state/nfl_preds.csv", "state/nfl_ratings.csv"
 
 
@@ -70,6 +72,18 @@ def points(g, model):
     return p[:len(g)], p[len(g):]
 
 
+def market(g):
+    """Past games scored by their closing line instead of the result: each team's points as the line implied them."""
+    g = g.dropna(subset=["spread_line", "total_line"])
+    return g.assign(home_score=(g.total_line + g.spread_line) / 2, away_score=(g.total_line - g.spread_line) / 2)
+
+
+def blend(own, mkt, out=0):
+    """(home margin, total) from the (home, away) points of both fits; out = home minus away missing starters."""
+    (h, a), (mh, ma) = own, mkt
+    return M_W[0] * (h - a) + M_W[1] * (mh - ma) + OUT_PTS * out, T_W[0] * (h + a) + T_W[1] * (mh + ma) + T_INT
+
+
 def missing(g, inj, snaps, ids):
     """(home, away) full-time non-QB starters out per game: Out/Doubtful players' snap share summed over the team's last
     8 games / 8, so someone gone for months counts little (the ratings already show it). g = the whole schedule."""
@@ -95,11 +109,14 @@ def load_missing(g, seasons):
 
 
 def walk(g, start=2014):
-    """Predict each past week from earlier games only, with the QB expected to start."""
+    """Predict each past week from earlier games only, with the QB expected to start. m, t = results ratings alone; margin, points = the model."""
     done, out = g[g.result.notna()], []
+    lines = market(done)
     for (season, _), te in done[done.season >= start].groupby(["season", "week"]):
-        h, a = points(te.assign(home_qbv=te.home_qbx, away_qbv=te.away_qbx), fit(done, te.gameday.min(), season))
-        out.append(te.assign(m=h - a, t=h + a))
+        x, day = te.assign(home_qbv=te.home_qbx, away_qbv=te.away_qbx), te.gameday.min()
+        h, a = own = points(x, fit(done, day, season))
+        margin, total = blend(own, points(x, fit(lines, day, season, **MARKET)), te.home_out - te.away_out if "home_out" in te else 0)
+        out.append(te.assign(m=h - a, t=h + a, margin=margin, points=total))
     return pd.concat(out)
 
 
@@ -109,9 +126,8 @@ def backtest():
     g["home_qbv"], g["away_qbv"] = qb_values(g.assign(home_qb=g.home_qb_id, away_qb=g.away_qb_id), qb, g)
     g["home_qbx"], g["away_qbx"] = qb_values(g.assign(home_qb=g.home_qb_exp, away_qb=g.away_qb_exp), qb, g)
     g["home_out"], g["away_out"] = load_missing(g, range(2013, int(g.season.max()) + 1))
-    d = walk(g); d["out"] = d.home_out - d.away_out; old, new = d[d.season <= 2019], d[d.season >= 2020]
-    print("calibration on 2014-19: M_SLOPE, OUT_PTS %.3f %.2f" % tuple(np.linalg.lstsq(old[["m", "out"]].astype(float), old.result, rcond=None)[0]), "T_SLOPE, T_INT %.3f %.2f" % tuple(np.polyfit(old.t, old.total, 1)))
-    for name, y, pred, line in (("spread", new.result, M_SLOPE * new.m + OUT_PTS * new.out, new.spread_line), ("total", new.total, T_SLOPE * new.t + T_INT, new.total_line)):
+    new = walk(g, 2020)
+    for name, y, pred, line in (("spread", new.result, new.margin, new.spread_line), ("total", new.total, new.points, new.total_line)):
         gap, res = pred - line, (y - line) * np.sign(pred - line)
         hit = {k: f"{(res[(abs(gap) >= k) & (res != 0)] > 0).mean():.1%} of {((abs(gap) >= k) & (res != 0)).sum()}" for k in (1, 2, 3, 4)}
         print(f"{name} 2020+ ({len(new)} games): avg miss model {abs(y - pred).mean():.2f}, closing line {abs(y - line).mean():.2f}, "
@@ -184,9 +200,9 @@ def main():
         up[f"{s}_qb"], up[f"{s}_qb_name"] = [p[0] for p in pick], [p[1] for p in pick]
     up["home_qbv"], up["away_qbv"] = qb_values(up, qb, g)
     up = add_wind(up)
-    model = teams, b = fit(done, now.tz_localize(None).normalize() + pd.Timedelta(days=1), season)
-    h, a = points(up, model)
-    m, t = M_SLOPE * (h - a) + OUT_PTS * (up.home_out - up.away_out), T_SLOPE * (h + a) + T_INT
+    day = now.tz_localize(None).normalize() + pd.Timedelta(days=1)
+    model = teams, b = fit(done, day, season)
+    m, t = blend(points(up, model), points(up, fit(market(done), day, season, **MARKET)), up.home_out - up.away_out)
     save_preds(pd.DataFrame({"game_id": up.game_id, "start_utc": up.start.dt.strftime("%Y-%m-%dT%H:%MZ"), "week": up.week, "away": up.away_team, "home": up.home_team,
         "pred_margin": m.round(1), "pred_total": t.round(1), "book_margin": up.spread_line, "book_total": up.total_line,
         "away_qb": up.away_qb_name, "home_qb": up.home_qb_name, "wind": up.forecast,

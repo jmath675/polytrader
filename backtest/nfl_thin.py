@@ -178,7 +178,10 @@ def model(d, g):
     for s in ("home", "away"): x[f"{s}_qb_exp"] = x.game_id.map(lg[lg.side == s].set_index("game_id")["last"])
     x["home_qbv"], x["away_qbv"] = N.qb_values(x.assign(home_qb=x.home_qb_id, away_qb=x.away_qb_id), qb, x)
     x["home_qbx"], x["away_qbx"] = N.qb_values(x.assign(home_qb=x.home_qb_exp, away_qb=x.away_qb_exp), qb, x)
-    w = N.walk(x, 2026); m, t = dict(zip(w.game_id, N.M_SLOPE * w.m)), dict(zip(w.game_id, N.T_SLOPE * w.t + N.T_INT))
+    w = N.walk(x, 2026); m, t = dict(zip(w.game_id, w.margin)), dict(zip(w.game_id, w.points))
+    # fixed Dec 22 2026, before week 16: back the model on spreads 3+ points off the Polymarket US line 5 days out
+    line = {k: main_line(v, "120") for k, v in d[(d.type == "team_full_game_spread") & d.game_id.isin(m)].groupby("game_id")}
+    report("3 model 3+ points off the spread, 120h", side_bets(d, {k: v > m[k] for k, v in line.items() if abs(v - m[k]) >= 3}, "120"))
     from math import erf
     phi = lambda z: 0.5 * (1 + erf(z / 2 ** 0.5))
     for kind, P, sd in (("team_full_game_total", t, SD_T), ("team_full_game_spread", m, SD_M)):

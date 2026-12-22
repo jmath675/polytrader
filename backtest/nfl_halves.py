@@ -20,7 +20,7 @@ def ratings():
     g = g.merge(pd.read_csv("data/nfl/half_scores.csv.gz").drop(columns="season"), on="game_id")
     full = N.walk(g)
     fit = N.fit
-    N.fit = lambda done, asof, season: fit(done, asof, season, lam=LAM, hl=HL)
+    N.fit = lambda done, asof, season, **_: fit(done, asof, season, lam=LAM, hl=HL)
     half = N.walk(g.assign(home_score=g.home_h1, away_score=g.away_h1)).set_index("game_id")
     N.fit = fit
     out = []
