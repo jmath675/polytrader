@@ -1,8 +1,114 @@
 {
- "updated_utc": "2026-12-15 11:51",
+ "updated_utc": "2026-12-22 20:06",
  "rule": "CLV > 2.0c on 10+ pre-game entries, positive real copy return",
  "lookback_days": 60,
  "pool": {
+  "0x45185b026c729f2caf1b01f6230db5d22e81db24": {
+   "name": "VirIntrepidus",
+   "boards": [
+    "month",
+    "week"
+   ],
+   "copies": 16,
+   "fill": 0.73,
+   "ret": 0.6616,
+   "t": 3.63,
+   "per_day": 0.27,
+   "ret_per_30d": 55.8328,
+   "exp_profit_per_day_at_10": 1.76,
+   "flat_ret": 0.3196,
+   "skip_slices": [],
+   "strong_slices": [],
+   "clv_c": 2.13,
+   "clv_n": 23,
+   "admitted_by": "closing line",
+   "first_scouted": "2026-12-22"
+  },
+  "0x43d17102162cf77bc8b352760cd697a9a7ad49ae": {
+   "name": "000000000000000000012",
+   "boards": [
+    "us_markets"
+   ],
+   "copies": 34,
+   "fill": 0.27,
+   "ret": 0.2144,
+   "t": 1.2,
+   "per_day": 0.57,
+   "ret_per_30d": 18.4622,
+   "exp_profit_per_day_at_10": 1.22,
+   "flat_ret": 0.1043,
+   "skip_slices": [],
+   "strong_slices": [
+    "nba moneyline",
+    "nba spread"
+   ],
+   "clv_c": 2.49,
+   "clv_n": 126,
+   "admitted_by": "closing line",
+   "first_scouted": "2026-12-22"
+  },
+  "0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a": {
+   "name": "0xf483653F527A9EE5730EAF28709C2856Ab5Fa89c-1765271749237",
+   "boards": [
+    "week"
+   ],
+   "copies": 5,
+   "fill": 0.28,
+   "ret": 0.8473,
+   "t": 4.39,
+   "per_day": 0.08,
+   "ret_per_30d": 22.5021,
+   "exp_profit_per_day_at_10": 0.71,
+   "flat_ret": 0.053,
+   "skip_slices": [],
+   "strong_slices": [
+    "cs2 moneyline"
+   ],
+   "clv_c": 5.21,
+   "clv_n": 27,
+   "admitted_by": "closing line",
+   "first_scouted": "2026-12-14"
+  },
+  "0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": {
+   "name": "lukibazdonauki754",
+   "boards": [
+    "month"
+   ],
+   "copies": 9,
+   "fill": 0.6,
+   "ret": 0.468,
+   "t": 0.96,
+   "per_day": 0.15,
+   "ret_per_30d": 4.7157,
+   "exp_profit_per_day_at_10": 0.7,
+   "flat_ret": 0.0916,
+   "skip_slices": [],
+   "strong_slices": [],
+   "clv_c": 4.96,
+   "clv_n": 17,
+   "admitted_by": "closing line",
+   "first_scouted": "2026-12-03"
+  },
+  "0x5559149a3cad2939ddadbbb7b52a4a48b0cb7c30": {
+   "name": "fumao",
+   "boards": [
+    "us_markets"
+   ],
+   "copies": 10,
+   "fill": 0.29,
+   "ret": 0.0431,
+   "t": 0.14,
+   "per_day": 0.17,
+   "ret_per_30d": 2.5906,
+   "exp_profit_per_day_at_10": 0.07,
+   "flat_ret": 0.1478,
+   "skip_slices": [],
+   "strong_slices": [],
+   "clv_c": 5.53,
+   "clv_n": 38,
+   "admitted_by": "closing line",
+   "first_scouted": "2026-12-14"
+  },
   "0xddc38b82423310f5bbf2e2dc58745661a624029c": {
    "name": "JohnLKellyJr",
    "boards": [
@@ -22,93 +128,11 @@
    ],
    "clv_c": 2.08,
    "clv_n": 52,
-   "admitted_by": "closing line",
-   "first_scouted": "2026-12-08"
-  },
-  "0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": {
-   "name": "0x4278F7E5CB5f2d68d204d7403270c79CB07e0E92-1762724768941",
-   "boards": [
-    "us_markets"
-   ],
-   "copies": 47,
-   "fill": 0.73,
-   "ret": 0.1598,
-   "t": 1.24,
-   "per_day": 0.78,
-   "ret_per_30d": 4.1403,
-   "exp_profit_per_day_at_10": 1.25,
-   "flat_ret": 0.1031,
-   "skip_slices": [],
-   "strong_slices": [
-    "nba moneyline"
-   ],
-   "clv_c": 2.55,
-   "clv_n": 64,
-   "admitted_by": "closing line",
-   "first_scouted": "2026-12-03"
-  },
-  "0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a": {
-   "name": "0xf483653F527A9EE5730EAF28709C2856Ab5Fa89c-1765271749237",
-   "boards": [
-    "us_markets"
-   ],
-   "copies": 4,
-   "fill": 0.25,
-   "ret": 0.737,
-   "t": 3.6,
-   "per_day": 0.07,
-   "ret_per_30d": 17.4307,
-   "exp_profit_per_day_at_10": 0.49,
-   "flat_ret": 0.1673,
-   "skip_slices": [],
-   "strong_slices": [],
-   "clv_c": 3.06,
-   "clv_n": 24,
-   "admitted_by": "closing line",
-   "first_scouted": "2026-12-14"
-  },
-  "0x5559149a3cad2939ddadbbb7b52a4a48b0cb7c30": {
-   "name": "fumao",
-   "boards": [
-    "us_markets"
-   ],
-   "copies": 8,
-   "fill": 0.31,
-   "ret": 0.0177,
-   "t": 0.05,
-   "per_day": 0.13,
-   "ret_per_30d": 0.9691,
-   "exp_profit_per_day_at_10": 0.02,
-   "flat_ret": 0.1054,
-   "skip_slices": [],
-   "strong_slices": [],
-   "clv_c": 6.87,
-   "clv_n": 30,
-   "admitted_by": "closing line",
-   "first_scouted": "2026-12-14"
-  },
-  "0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": {
-   "name": "lukibazdonauki754",
-   "boards": [
-    "month",
-    "week"
-   ],
-   "copies": 11,
-   "fill": 0.42,
-   "ret": 0.4191,
-   "t": 1.36,
-   "per_day": 0.18,
-   "ret_per_30d": 3.138,
-   "exp_profit_per_day_at_10": 0.77,
-   "flat_ret": 0.1002,
-   "skip_slices": [],
-   "clv_c": 4.59,
-   "clv_n": 23,
    "admitted_by": "kept (120-day record holds)",
-   "first_scouted": "2026-12-03",
-   "long_copies": 22,
-   "long_ret": 0.2052,
-   "long_clv_c": 15.0
+   "first_scouted": "2026-12-08",
+   "long_copies": 24,
+   "long_ret": 0.4366,
+   "long_clv_c": 0.87
   },
   "0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": {
    "name": "JabJabich",
@@ -155,7 +179,12 @@
    "settled": 0
   },
   "0xf483653F527A9EE5730EAF28709C2856Ab5Fa89c-1765271749237": {
-   "cost": 9.77,
+   "cost": 178.82999999999998,
+   "pnl": -77.57,
+   "settled": 18
+  },
+  "fumao": {
+   "cost": 0.0,
    "pnl": 0.0,
    "settled": 0
   }
