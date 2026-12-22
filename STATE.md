@@ -8,7 +8,7 @@ _Updated 2026-12-22. Where things stand now, not a log. Test numbers live in `id
 - **Off:** NBA moneyline favourites (`state/sectors.json`).
 - **Backtest of the live rule: about breakeven.** +0.3% a bet on the full 13 months, recent half -3.5% (`audit_full_data`). The old +5.7% left out a third of NBA games. Best replacement so far: top 5 trader x sport pairs on a 120-day record, +8.1%, recent half +5.0% (`pairs_long_record`). Josh chose to keep real bets on (Dec 22). No API rebate assumed.
 ## On paper
-- `agree_dollars`: live traders only in their top-10 sports, stake follows their dollars (5x cap). Best lead, found after many looks: judge it on new bets only, at 100+ settled.
+- `agree_dollars`: live traders only in their top-10 sports, stake follows their dollars (5x cap). Weaker on the full data (`dollar_sizing_full_data`): judge it on new bets only, at 100+ settled.
 - `slices_usgate` (top 10 trader x sport slices), `conviction_live` (stake sized by the trader's bet; 13-month replay: no real gain, `own_size_walkforward`), `experts` (podcast picks; Dec 13 episode missing). Early cash-outs are only logged (`state/cashout.csv`).
 - `model_bets` (hourly): 6 NFL rules plus old and new CBB model on early spreads (`cbb_early`, `cbb_early_v3`). Totals: `state/model_summary.csv`.
   Early CBB books are often 20c+ wide, so judge by the `_bettable` rows. NFL wind + returners + lookahead: 55.1% on 430 (2021-26), but 19 of 39 this season.
