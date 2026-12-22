@@ -1,4 +1,4 @@
-"""Takes one input at a time out of the CBB model (models/cbb/v3.py plus the two totals inputs of PR 65), refits every weight, and scores what is lost.
+"""Takes one input at a time out of the CBB model (models/cbb/v3.py), refits every weight, and scores what is lost.
 Daily refits like the live model. Blend weights are fit on three seasons and scored on the fourth, so all of 2024-27 is scored held out.
 Preseason weights are refit on 2010-2023. Rosters are as known each day, like the live model (v3.py's own backtest uses full-season rosters, which flatters it).
 Bar, set before running: an input STICKS if taking it out raises the miss vs the result by 0.01+ points
@@ -11,16 +11,15 @@ import numpy as np, pandas as pd
 sys.path.insert(0, "models/cbb")
 import ratings as R, v3 as V
 V.LUCK0 = V.LUCK    # games() changes V.LUCK
-SEASONS, ROSTER = (2024, 2025, 2026, 2027), ["own", "kept", "lost", "tin", "conf"]
-FULL = dict(luck=V.LUCK, ot=True, feats=ROSTER, home="fit", hl=V.P["half_life"], mhl=V.MARKET["half_life"])
+SEASONS, ROSTER = (2024, 2025, 2026, 2027), ["own", "lost", "tin", "conf"]
+FULL = dict(luck=V.LUCK, ot=True, feats=ROSTER, home=3.0, hl=V.P["half_life"], mhl=V.MARKET["half_life"])
 # variant -> what changes in the ratings; variants missing here only change the blend (see BLEND)
-FITS = {"full": {}, "3pt luck": dict(luck=0), "overtime": dict(ot=False), "home edge": dict(home=0), "home edge learned (fixed 3.0)": dict(home=3.0),
+FITS = {"full": {}, "3pt luck": dict(luck=0), "overtime": dict(ot=False), "home edge": dict(home=0), "fixed home edge (learned daily)": dict(home="fit"),
         "game age, results": dict(hl=1e5), "game age, lines": dict(mhl=1e5), "last season's rating": dict(feats=ROSTER[1:]),
-        "players kept": dict(feats=["own", "lost", "tin", "conf"]), "players lost": dict(feats=["own", "kept", "tin", "conf"]), "players kept and lost": dict(feats=["own", "tin", "conf"]),
-        "transfers in": dict(feats=["own", "kept", "lost", "conf"]), "all roster inputs": dict(feats=["own", "conf"]),
-        "conference average": dict(feats=ROSTER[:4]), "whole preseason rating": dict(feats=[])}
-BLEND = {"results ratings": "own", "closing-line ratings": "mkt", "recent result vs closing total": "ats", "recent line vs our number": "sur", "both recent totals inputs": "ats sur"}
-SAME = {"recent result vs closing total", "recent line vs our number", "both recent totals inputs"}    # totals only
+        "players lost": dict(feats=["own", "tin", "conf"]), "transfers in": dict(feats=["own", "lost", "conf"]), "all roster inputs": dict(feats=["own", "conf"]),
+        "conference average": dict(feats=ROSTER[:3]), "whole preseason rating": dict(feats=[])}
+BLEND = {"results ratings": "own", "closing-line ratings": "mkt", "recent line vs our number": "sur"}
+SKIP = {"": {"recent line vs our number"}, "_t": {"results ratings", "closing-line ratings"}}    # not in that model, or nothing left without it
 
 
 def daily(g, src, prior, lam, half_life, home="fit"):
@@ -134,7 +133,7 @@ def all_ratings():
 
 
 def form(d, v, n):
-    """Each team's average of v over its last n games on earlier days, pulled to 0 with n/2 games of weight, home + away (totals only). As in PR 65."""
+    """Each team's average of v over its last n games on earlier days, pulled to 0 with n/2 games of weight, home + away (totals only). Same as v3.form."""
     x = pd.concat([pd.DataFrame({"s": d.season.values, "day": d.day.values, "t": d[c].values, "v": v.to_numpy(float)}) for c in ("home_id", "away_id")], ignore_index=True)
     p = x.sort_values("day", kind="stable").groupby(["s", "t"]).v.transform(lambda y: y.shift().rolling(n, min_periods=1).sum() / (y.shift().rolling(n, min_periods=1).count() + n / 2)).fillna(0).sort_index().to_numpy()
     return pd.Series(p[:len(d)] + p[len(d):], d.index)
@@ -162,11 +161,10 @@ def predict(d, r, drop=""):
     """Held-out (margin, total) for ratings r, with the blend inputs named in drop left out."""
     drop = drop.split(); r = r.set_index("event_id").reindex(d.event_id).reset_index(drop=True)
     m = fit_predict(d, r[[c for c in ("own", "mkt") if c not in drop]], d.res)
-    T = r[[c + "_t" for c in ("own", "mkt") if c not in drop]].assign(one=1.0)
+    T = r[["own_t"]].assign(one=1.0)
     base = pd.Series(fit_predict(d, T, d.res_t), d.index)
     if "sur" not in drop:
         for n in (1, 3, 8): T[f"sur{n}"] = form(d, d.close_t - base, n)
-    if "ats" not in drop: T["ats"] = form(d, d.res_t - d.close_t, 10)
     return m, fit_predict(d, T, d.res_t)
 
 
@@ -189,7 +187,7 @@ if __name__ == "__main__":
     for i, (u, name) in enumerate((("", "SPREAD"), ("_t", "TOTAL"))):
         k = d["close" + u].notna(); f = lambda p: (d["res" + u] - p)[k].abs().mean()
         print(f"{name} n {k.sum()} miss: model {f(P['full'][i]):.3f}, open {f(d['open' + u]):.3f}, close {f(d['close' + u]):.3f}")
-        r = pd.DataFrame({n: score(d, P["full"][i], p[i], "res" + u, "close" + u) for n, p in P.items() if n != "full" and (u or n not in SAME)}).T
+        r = pd.DataFrame({n: score(d, P["full"][i], p[i], "res" + u, "close" + u) for n, p in P.items() if n != "full" and n not in SKIP[u]}).T
         print(r.to_string(float_format=lambda v: f"{v:.3f}"))
         o, c, y = d["open" + u], d["close" + u], d["res" + u]; e = P["full"][i] - o
         for lab, q in (("all", c.notna()), ("without lines that moved 6+", (c - o).abs() < 6)):
