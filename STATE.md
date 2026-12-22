@@ -23,7 +23,7 @@ _Updated 2026-12-21. One page. Overwrite stale lines, don't append a log._
 - History: CBB from 2003 in `data/cbb/hist_*`, NFL from 1999 in `data/nfl/` (lists: top of `models/*/history.py`). Use it for new tests.
 - `nfl-us-prices` job (daily): real Polymarket US prices for every market of each 2026 NFL game, props and halves included
   (`data/nfl/us_prices/`). `backtest/nfl_thin.py` tests rules on them: 52 tried, 1 passed (first-half team totals, mostly weeks 1-2).
-- NFL weather, home/road and team-stat angles (65 rules, `backtest/nfl_angles.py`): none pass every check. Best leads: `nfl_weather_unders` (59.1% since 2017, but on game-time weather; needs a forecast check) and `nfl_special_teams` (56.8%).
+- NFL weather, home/road and team-stat angles (65 rules, `backtest/nfl_angles.py`): none pass every check. Best leads: `nfl_weather_unders` (59.1% since 2017; on day-ahead forecasts 54.4% on 169, not yet paper tracked) and `nfl_special_teams` (56.8%).
 - NFL matchup, coach and QB spots (80 rules): none pass. Records by spot: `backtest/nfl_spots_people.csv`. Only lead: `nfl_fade_rush_mismatch`.
 
 ## Open
