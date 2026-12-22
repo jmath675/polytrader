@@ -39,10 +39,17 @@ def drop_postponed(e, min_bets=5, gap_days=3):
     return e[~bad].sort_index()
 
 
+def gate(e):
+    """Live price gate, minus asks more than 5c under the trader's price: 75% of those are exactly 50c (empty book) and most of
+    the rest look like the other side's price, so nobody could buy them (Dec 22: 1,118 rows, +49% to +134% as copies)."""
+    gap = e.price - e.ask
+    return (gap >= -1e-9) & (gap <= 0.05 + 1e-9)   # False when the ask is missing
+
+
 def load(delay=30, path=DATA):
     e = drop_postponed(pd.read_csv(path))
     e["ask"] = e[f"us_ask{delay}"]
-    e = e[e.ask.notna() & (e.ask <= e.price + 1e-9)].copy()        # live price gate
+    e = e[gate(e)].copy()
     e["roi"] = copy_roi(e.ask, e.payout)
     e["settled"] = e.ts + e.hours_before.clip(lower=0) * 3600 + 4 * 3600   # result known ~4h after kickoff
     e["sport"], e["mt"] = e.title.str.split().str[0], e.title.str.split().str[1]

@@ -32,14 +32,25 @@ def median_for(wallet):
     """Trader's median first-30s stake over the last 30 days; refreshed once a day."""
     w, m = wallet.lower(), _medians()
     hit = m.get(w)
-    if hit and time.time() - hit.get("ts", 0) < 86400: return hit["median"]
+    if hit and "mean" in hit and time.time() - hit.get("ts", 0) < 86400: return hit["median"]
     cut = time.time() - LOOKBACK_D * 86400
     rows = api.paged("trades", {"user": wallet, "limit": 1000}, stop=lambda r: r["timestamp"] < cut, max_rows=60000)
     st = [u for _, u in first_stakes(rows).values() if u > 0]
     med = statistics.median(st) if len(st) >= 20 else None
-    m[w] = {"median": med, "n": len(st), "ts": time.time(), "utc": time.strftime("%Y-%m-%d %H:%M", time.gmtime())}
+    m[w] = {"median": med, "mean": statistics.mean(st) if med else None, "n": len(st), "ts": time.time(), "utc": time.strftime("%Y-%m-%d %H:%M", time.gmtime())}
     with open(PATH, "w") as fh: json.dump(m, fh, indent=1)
     return med
+
+
+def dollar_multiplier(stake_usd, means, cap=5.0):
+    """Dec 22: the trader's own dollars over the average first stake of everyone the book follows, capped."""
+    means = [a for a in means if a]
+    return min(cap, stake_usd / statistics.mean(means)) if stake_usd and means else 1.0
+
+
+def mean_for(wallet):
+    median_for(wallet)   # refreshes the saved row when it is a day old
+    return _medians()[wallet.lower()]["mean"]
 
 
 def size(wallet, token, trade_ts):

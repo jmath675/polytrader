@@ -6,11 +6,11 @@ _Updated 2026-12-22. Where things stand now, not a log. Test numbers live in `id
 - **Who we copy:** top 5 traders by shrunk 60-day return, 50+ copies, > 10%. Re-picked weekly by the scouts.
 - **Which bets:** trades they took themselves, pre-game, 15-85c, not in the last 15 min, US ask at or below their price.
 - **Off:** NBA moneyline favourites (`state/sectors.json`).
-- **Backtest of the live rule:** +5.5% a bet [+1.0, +10.4], 13 months, but +11.1% in the first half and only +0.7% in the second. No API rebate assumed.
+- **Backtest of the live rule:** +5.7% a bet at one bet a game, 13 months, but only +2.4% without its 10 best bets, mostly NBA longshots last winter. Halves +8.4% / +2.6%. No API rebate assumed.
 
 ## On paper
-- `slices_usgate` (top 10 trader x sport slices), `conviction_live` (stake sized by the trader's bet; 13-month replay: no real gain, `own_size_walkforward`), `experts` (podcast picks; Dec 13 episode missing).
-- Early cash-outs: logged to `state/cashout.csv`, nothing is sold.
+- `agree_dollars`: live traders only in their top-10 sports, stake follows their dollars (5x cap). Best lead, found after many looks: judge it on new bets only, at 100+ settled.
+- `slices_usgate` (top 10 trader x sport slices), `conviction_live` (stake sized by the trader's bet; 13-month replay: no real gain, `own_size_walkforward`), `experts` (podcast picks; Dec 13 episode missing). Early cash-outs are only logged (`state/cashout.csv`).
 - `model_bets` (hourly): 6 NFL rules plus old and new CBB model on early spreads (`cbb_early`, `cbb_early_v3`). Totals: `state/model_summary.csv`.
   Early CBB books are often 20c+ wide, so judge by the `_bettable` rows. NFL wind + returners + lookahead: 55.1% on 430 (2021-26), but 19 of 39 this season.
 
@@ -36,5 +36,5 @@ _Updated 2026-12-22. Where things stand now, not a log. Test numbers live in `id
 
 ## Known issues
 - Night NFL games: Polymarket US dates the event a day earlier, so `run.us_match` misses them (`model_bets.us_ask` handles it).
-- The 13-month backtest data has no closing line, so CLV rules can't be replayed.
+- The 13-month backtest data has no closing line, so CLV rules can't be replayed. Copy rows in `ideas.csv` from before `fake_asks` (Dec 22) include fake cheap prices.
 - Saved international CBB spread lines leak results (`cbb_volume_leak`), so don't trust `cbb_early_lines` 55.2%.

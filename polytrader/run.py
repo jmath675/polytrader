@@ -613,6 +613,8 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                 return
         if cfg.get("skip_if_other_side") and api.holds_other_side(wallet, cond, token):
             return
+        if cfg.get("one_per_game") and any(p.get("event_slug") == base["event_slug"] for p in bk["positions"].values()):
+            return
         if cfg.get("hot_7d_pnl") and trailing_pnl(wallet) > cfg["hot_7d_pnl"]:
             log_fill({**base, "action": "SKIP", "category": mi["category"], "note": "paused: trader on a hot week"})
             return
@@ -645,6 +647,12 @@ def handle(bk, bname, cfg, wallet, trader, tr):
             k, usd, med = conviction.size(wallet, token, tr["timestamp"])
             stake *= k
             conv_note = f"conviction {k:.2f}x (${usd:,.0f} vs usual ${med:,.0f})" if med else f"conviction {k:.2f}x (no usual size yet)"
+        if cfg.get("dollar_sized"):  # Dec 22: stake follows the trader's dollars (paper only)
+            from . import conviction
+            usd = conviction.size(wallet, token, tr["timestamp"])[1]
+            k = conviction.dollar_multiplier(usd, [conviction.mean_for(w) for w in book_wallets(bname, cfg)])
+            stake *= k
+            conv_note = f"dollar sized {k:.2f}x (${usd:,.0f})"
         stake = min(stake, bk["cash"])
         if stake < 1:
             log_fill({**base, "action": "SKIP", "category": mi["category"], "note": "out of paper cash"})

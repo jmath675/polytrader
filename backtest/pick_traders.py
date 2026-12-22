@@ -7,13 +7,15 @@ both halves of the year positive, and still ahead of live without its best trade
 2. Trader + sport pairs: slices_top5 was the best of a big sweep, so also (a) choose the settings each week from past weeks only,
    (b) compare with 5 random pairs that clear the same bar, (c) compare with the same traders' other sports.
 3. Bet size: scale by the trader's own stake, using only medians and averages known before the bet (needs copy_sizes.csv.gz).
+4. Agree (added after 1-3, so not set beforehand): bets where the trader is a live pick and that sport is one of the top pairs.
+   One bet per game, like the live bot.
 
-python -m backtest.pick_traders [skill|pairs|size]
+python -m backtest.pick_traders [skill|pairs|size|agree]
 """
 import os, sys
 import numpy as np
 import pandas as pd
-from .engine import DATA, DAY, copy_roi, drop_postponed, weeks_for
+from .engine import DATA, DAY, copy_roi, drop_postponed, gate, weeks_for
 
 SIZES = os.path.join(os.path.dirname(__file__), "copy_sizes.csv.gz")
 Z = 1.645
@@ -129,6 +131,12 @@ def with_sizes(b):
     return b.assign(key=b.price.round(6)).reset_index(drop=True).merge(z[["trader", "ts", "key", "usd", "med", "avg"]], how="left", on=["trader", "ts", "key"])
 
 
+def sized(name, b, base, nw):
+    b = with_sizes(b).query("usd.notna() and med > 0").sort_values("ts", kind="stable")
+    pool = b.groupby("week").avg.transform(lambda a: a.expanding().mean())
+    compare(f"{name}, 5x cap", b, base, nw, (b.usd / pool).clip(upper=5))
+
+
 def size(books, nw):
     for name, b in books.items():
         b = with_sizes(b); has = b.usd.notna() & (b.med > 0)
@@ -142,11 +150,25 @@ def size(books, nw):
         compare(f"{name}, % of their dollars, no cap", b, b, nw, b.usd / pool)
 
 
+def agree(e, weeks, live0):
+    nw, key = len(weeks), ["trader", "ts", "event", "title", "price", "payout"]
+    first = lambda b: b.sort_values("ts", kind="stable").drop_duplicates("event")
+    live = first(live0); compare("live, 1 bet a game", live, live, nw)
+    for k in (5, 10, 15):
+        p = walk(e, weeks, lambda p, t0: top(stats(p, ["trader", "sport"]), 30, .10, k), ("trader", "sport"))
+        compare(f"top {k} pairs, 1 bet a game", first(p), live, nw)
+        m = live0.merge(p[key].drop_duplicates(), on=key, how="left", indicator=True)
+        yes, no = first(m[m._merge == "both"]), first(m[m._merge != "both"])
+        compare(f"live and top {k} pairs agree", yes, live, nw)
+        sized(f"live and top {k} pairs agree", yes, live, nw)
+        compare(f"live only ('vs live' = vs agree)", no, yes, nw)
+
+
 def main(what):
     raw = drop_postponed(pd.read_csv(DATA))
     raw["settled"] = raw.ts + raw.hours_before.clip(lower=0) * 3600 + 4 * 3600
     raw["sport"], raw["ask"] = raw.title.str.split().str[0], raw.us_ask30
-    e = raw[raw.ask.notna() & (raw.ask <= raw.price + 1e-9)].copy()
+    e = raw[gate(raw)].copy()
     e["roi"] = copy_roi(e.ask, e.payout)
     e = e.reset_index(drop=True)
     weeks = weeks_for(e); nw = len(weeks)
@@ -156,6 +178,8 @@ def main(what):
         skill(e, raw, weeks, live)
     if what in ("pairs", "all"):
         pairs(e, weeks, live)
+    if what in ("agree", "all"):
+        agree(e, weeks, live)
     if what in ("size", "all"):
         size({"live": live, "pairs": walk(e, weeks, lambda p, t0: top(stats(p, ["trader", "sport"]), 30, .10, 5), ("trader", "sport"))}, nw)
 
