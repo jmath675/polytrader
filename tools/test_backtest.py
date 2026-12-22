@@ -32,4 +32,12 @@ D = 86400
 pp = pd.DataFrame({"event": [1] * 7 + [2], "ts": [W + i * H for i in range(5)] + [W + 60 * D - H, W + 60 * D - 2 * H, W],
                    "hours_before": [(W + 61 * D - (W + i * H)) / H for i in range(5)] + [1, 2, 120]})
 assert sorted(E.drop_postponed(pp).ts) == sorted(pp.ts[5:])             # only the 5 postponed bets are dropped
+# pick_traders: bets on one game flip together, and stake averages never see the bet itself
+from backtest import pick_traders as P
+z = P.flip_z(pd.Series([.5, .5, .5, .5]), pd.Series(["a", "a", "b", "b"]), pd.Series([1, 1, 1, 2]))
+assert abs(z["a"] - 1) < 1e-9 and abs(z["b"] - 2 ** .5) < 1e-9
+sz = pd.DataFrame({"trader": "a", "ts": [W + i * H for i in range(21)], "price": .5, "usd": [10.0] * 20 + [500.0]})
+sz.to_csv("/tmp/bt_sizes.csv.gz", index=False); P.SIZES = "/tmp/bt_sizes.csv.gz"
+got = P.with_sizes(pd.DataFrame({"trader": "a", "ts": [W + 20 * H, W + 5 * H], "price": .5}))
+assert got.usd[0] == 500 and got.med[0] == got.avg[0] == 10 and got.usd.isna()[1]   # under 20 earlier bets: unknown
 print("ok")
