@@ -133,9 +133,11 @@ def size(books, nw):
     for name, b in books.items():
         b = with_sizes(b); has = b.usd.notna() & (b.med > 0)
         print(f"{name}: size known for {has.mean():.0%} of bets")
-        b = b[has]
+        b = b[has].sort_values("ts", kind="stable")
         compare(f"{name}, 0.5-2x their median", b, b, nw, (b.usd / b.med).clip(.5, 2))
-        pool = b.groupby("week").avg.transform("mean")   # average stake of the week's picks, from before each bet
+        pool = b.groupby("week").avg.transform(lambda a: a.expanding().mean())   # the week's picks so far, this bet's trader included
+        k = b.usd / pool
+        print(f"{name}: biggest uncapped bet {k.max():.0f}x flat, top 1% of bets hold {k.nlargest(len(k) // 100).sum() / k.sum():.0%} of the money")
         compare(f"{name}, % of their dollars, 5x cap", b, b, nw, (b.usd / pool).clip(upper=5))
         compare(f"{name}, % of their dollars, no cap", b, b, nw, b.usd / pool)
 
