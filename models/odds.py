@@ -17,7 +17,7 @@ def get(path, **params):
     for i in range(4):
         try:
             r = S.get(f"{API}/{path}", params=params, timeout=30)
-            if r.status_code != 429 and r.status_code < 500:
+            if r.ok or r.status_code == 404:   # anything else (e.g. blocked) must fail the job, not look like a day with no games
                 return r.json() if r.ok else {}
         except (requests.RequestException, ValueError):
             pass
@@ -36,14 +36,14 @@ def rows(game, hist):
 
 def pull(lg, day):
     path, extra = LEAGUES[lg]
-    games = [g for g in get(f"scoreboard/{path}", bookIds=BOOKS, date=f"{day:%Y%m%d}", **extra).get("games", []) if g["markets"]]
+    games = [g for g in get(f"scoreboard/{path}", bookIds=BOOKS, date=f"{day:%Y%m%d}", **extra)["games"] if g["markets"]]
     # the NFL board lists the whole week: keep the games played on this US date
     games = [g for g in games if (pd.Timestamp(g["start_time"]) - pd.Timedelta(hours=8)).date() == day]
     with ThreadPoolExecutor(4) as ex:
         out = [r for g, h in zip(games, ex.map(lambda g: get(f"markets/event/{g['id']}/history", bookIds=BOOKS), games)) for r in rows(g, h)]
     if out:
         pd.DataFrame(out).to_csv(f"{OUT}/{lg}/{day}.csv.gz", index=False)
-    print(lg, day, len(games), "games", len(out), "line moves", flush=True)
+    print(lg, day, len(games), "games played,", len(out), "line moves", flush=True)
 
 
 if __name__ == "__main__":
