@@ -18,7 +18,7 @@ _Updated 2026-12-22. One page. Overwrite stale lines, don't append a log._
 - `nfl-model` job (twice a day, plus Sunday morning): expected NFL spread and total per game, `state/nfl_preds.csv` and the Models tab. Reference only.
   Since Dec 22 it also uses ratings from past closing lines: misses by **9.94** on spreads (was 10.00, close 9.72) and **10.48** on totals (was 10.56, close 10.32), 2020-26. Still no betting edge on the close. In the last week it also takes 5 points off teams whose playoff seed is locked (first used in week 18, January).
 - `cbb-model` job (daily): expected CBB spread and total per game, `state/cbb_preds.csv` and the Models tab. Since Dec 22 v3 also learns from past
-  sportsbook closing lines: misses by 9.03 on spreads (was 9.07, close 8.90) and 13.35 on totals (close 13.00), 2024-27. Small schools are rated since Dec 22. It beats sportsbook openers (~55%),
+  sportsbook closing lines: misses by 9.03 on spreads (was 9.07, close 8.90) and 13.35 on totals (close 13.00), 2024-27. Small schools are rated since Dec 22. Teams that haven't played yet get ESPN's listed roster, and it now runs from opening night (week-one miss 10.16 -> 9.85 in the backtest). It beats sportsbook openers (~55%),
   but **not Polymarket US prices**. Only lead: spreads 24h out (+5.2c on 174, t 1.4), paper tracked as `cbb_early_v3`.
 - `cbb-us-prices` job (daily): real Polymarket US prices for CBB spreads, totals, halves and team totals (`data/cbb/us_prices/`).
   `backtest/cbb_us.py` tests picks on them: no edge in 1,935 games.
@@ -33,6 +33,7 @@ _Updated 2026-12-22. One page. Overwrite stale lines, don't append a log._
 ## Next
 - Early February: review `state/model_summary.csv`, keep only rules still at about 52% or better, then decide on real money.
 - Same time: rerun `python backtest/book_weights.py` (its lag test had only 118 games), `python backtest/cbb_us.py`, `python backtest/nfl_thin.py` and `python backtest/nfl_streaks.py`; games from week 16 on are unseen. Keep first-half team totals and catch-rate-hot receptions unders (+12.3c on 100) only if they still pay. Same for the model's spreads 3+ points off 5 days out (+7.7c on 44).
+- October 2027: change season 2027 to 2028 in `models/cbb/` and `cbb-model.yml`, then check the ESPN roster pages show the new teams.
 
 ## Known issues
 - Night NFL games: Polymarket US dates the event a day earlier, so `run.us_match` misses them (`model_bets.us_ask` handles it).

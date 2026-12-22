@@ -15,7 +15,8 @@ def load(season):
     g = finals(season)
     # keep D1 vs D1: non-D1 opponents show up only once or twice a season
     cnt = pd.concat([g.home_id, g.away_id]).value_counts()
-    d1 = set(cnt[cnt >= min(10, max(3, cnt.max() // 3))].index)  # in-progress season: lower bar
+    if cnt.max() >= 10: d1 = set(cnt[cnt >= min(10, max(3, cnt.max() // 3))].index)  # in-progress season: lower bar
+    else: d1 = set((k := load(season - 1)).home_id) | set(k.away_id)  # first weeks: too few games to tell, so last season's teams
     g = g[g.home_id.isin(d1) & g.away_id.isin(d1)]
     return g.sort_values("date").reset_index(drop=True)
 def fit(g, asof, prior, lam=4.0, half_life=40.0, hca0=3.0):
@@ -48,6 +49,7 @@ def run(season, prior=None, carry=0.6, step=7, g=None, train=None, **kw):
     """train = games to fit on, if not the ones being predicted (v3 fits on closing lines)."""
     g = load(season) if g is None else g; src = g if train is None else train
     prior = {t: (o * carry, d * carry) for t, (o, d) in (prior or {}).items()}
+    if g.empty: return g.assign(pred_margin=np.nan, pred_total=np.nan), prior  # before the season's first result
     days = pd.date_range(g.day.min() + pd.Timedelta(days=step), g.day.max() + pd.Timedelta(days=step), freq=f"{step}D")
     out = []
     first = g[g.day < days[0]].copy(); first["pred_margin"], first["pred_total"] = predict(first, fit(g.iloc[:0], days[0], prior, **kw)) if prior else (np.nan, np.nan)
