@@ -2,7 +2,7 @@
 Weights fit on 2024-25, scored on 2026 and 2027 (season = end year). Two scores: miss vs the result, and miss vs the closing line. The closing
 line is far less noisy, and 24h before tip most sportsbooks have not opened, so knowing where the line will land is the edge there.
 Pass bar, set before testing: result miss down 0.02+ points with t -3 or better on 2026+2027 together, and lower in each season.
-Usage: python backtest/line_indicators.py   (about 1 minute)"""
+Usage: python models/cbb/tests/line_indicators.py   (about 1 minute)"""
 import os, sys
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 from concurrent.futures import ProcessPoolExecutor

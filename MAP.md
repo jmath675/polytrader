@@ -8,7 +8,9 @@ Find the row for your task and open only those files. Past tests: `ideas.csv`. C
 | Which traders and books | `polytrader/scout.py`, `pick.py`, `config.py` (`BOOKS`, `LIVE_BOOKS`), `trust.py`, `conviction.py`, `sectors.py` |
 | Dashboard | `polytrader/dashboard.py` |
 | Copy-rule backtests | `backtest/queue/` (new ideas), `nightly.py`, `engine.py`, `ideas.py` (older ideas), data `us_copies.csv.gz` |
-| Side studies | `backtest/<name>.py`: `nfl_*`, `cbb_*`, `price_moves`, `book_weights`, `multi_source`, `line_indicators`, `all_in`, `slices` |
+| Model tests, one sport | `models/{nfl,cbb,nba}/tests/<name>.py`, run from the repo root |
+| Model tests, several sports | `models/tests/`: `all_in`, `confidence`, `multi_source`, `price_moves`, `round3` |
+| Copy-trading side studies | `backtest/<name>.py`: `slices`, `sectors`, `cashout`, `trader_scope` |
 | Model paper bets | `polytrader/model_bets.py` (hourly, `model-bets.yml`) |
 | NFL model | `models/nfl/predict.py`, `stakes.py` (locked playoff seeds) |
 | CBB model | `models/cbb/v3.py` (daily model), `README.md` |

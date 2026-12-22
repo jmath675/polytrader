@@ -26,4 +26,4 @@ description: How the betting-podcast pipeline works (Sharp or Square, The Favori
 - Picks seen after kickoff are graded for the record only, no bet.
 - To add a show: add a line to `SHOWS` in `tools/podcast.py` (feed, title regex, out dir) and a parser in `polytrader/experts.py`.
 - Parser changes: test on 2-3 saved transcripts first.
-- Results go in `ideas.csv` as one row. Graded history: `backtest/fav5_graded_2026.csv`, `backtest/sos_key_picks_2026.csv`, `backtest/trust_nfl.py`.
+- Results go in `ideas.csv` as one row. Graded history: `backtest/fav5_graded_2026.csv`, `backtest/sos_key_picks_2026.csv`, `models/nfl/tests/trust_nfl.py`.

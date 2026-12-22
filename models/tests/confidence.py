@@ -6,7 +6,7 @@ Forecasts and inputs come from all_in.py's builders. NFL stops at week 15 of 202
   4 prices   the same picks at real Polymarket US prices (buy price + fee)
 Bars, set before running. Inputs: miss 0.02+ lower, t <= -2. Picks: PASS = p < .05 / tests against break-even; LEAD = 53%+, p < .05 and above
 break-even in both halves. Polymarket US: +2c a bet, t >= 2, 100+ bets, both halves up.
-Usage: python backtest/confidence.py nfl|cbb [cache.pkl]   (needs scikit-learn; a few minutes, under a minute from the cache)"""
+Usage: python models/tests/confidence.py nfl|cbb [cache.pkl]   (needs scikit-learn; a few minutes, under a minute from the cache)"""
 import os, pickle, sys
 import all_in as A    # before numpy: it holds numpy to one core per job, without that this is 20 times slower
 import numpy as np, pandas as pd
