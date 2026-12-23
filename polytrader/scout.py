@@ -637,7 +637,7 @@ def pick_pairs(copies, names):
 
 
 def main_pairs():
-    """Who the pairs, sports and both paper books copy: trader + sport pairs over 120 days, scored like backtest/ (ideas.csv
+    """Who real money (pairs) and the sports and both paper books copy: trader + sport pairs over 120 days, scored like backtest/ (ideas.csv
     wide_pool_rules, sport_gate). Writes state/scout_pairs.json, scout_sports.json and scout_both.json."""
     global US_MIN_BET, US_MAX_WALLETS, FILL_CAP
     from .us_prices import real_copy_us

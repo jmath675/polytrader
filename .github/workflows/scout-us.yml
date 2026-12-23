@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "us (picks the live traders), pairs (paper books only), or empty for both"
+        description: "us (paper books), pairs (who real money copies), or empty for both"
         default: ""
 concurrency:
   group: weekly-scout-us
@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: ${{ fromJSON(inputs.mode && format('["{0}"]', inputs.mode) || '["us","pairs"]') }}   # pairs = the paper books pairs, sports and both
+        mode: ${{ fromJSON(inputs.mode && format('["{0}"]', inputs.mode) || '["us","pairs"]') }}   # pairs = who real money copies, plus the sports and both paper books
     runs-on: ubuntu-latest
     timeout-minutes: 340
     steps:
