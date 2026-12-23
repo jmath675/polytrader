@@ -35,5 +35,6 @@ _Updated 2026-12-22. Where things stand now, not a log. Test numbers live in `id
 
 ## Known issues
 - Backtest data and trader scores before the Dec 22 rebuild miss a third of NBA games and 41% of NHL (`audit_missing_games`). Re-check the live rule and `agree_dollars` after it. Nothing alerts when real bets stop (Dec 21-22: a day with none went unnoticed).
+- Scout scores from before `scout_fake_asks` (Dec 22) count fake cheap asks: primm is live on +14.8% but really +5.7%. Re-run `weekly-scout` after the fix merges.
 - The 13-month backtest data has no closing line, so CLV rules can't be replayed. Copy rows in `ideas.csv` from before `fake_asks` (Dec 22) include fake cheap prices.
 - Saved international CBB spread lines leak results (`cbb_volume_leak`), so don't trust `cbb_early_lines` 55.2%.

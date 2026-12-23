@@ -64,3 +64,9 @@ us._US_INDEX = {"nfl": {"2026-12-20": ["nfl-kc-cin-2026-12-20", "nfl-det-min-202
 assert us.us_event_for("nfl-det-min-2026-12-21") == "nfl-det-min-2026-12-20"
 assert us.us_event_for("nba-gsw-mil-2026-12-20") is None and us.us_event_for("nfl-min-det-2026-12-21") is None
 print("ok, live NFL dates")
+# live scout score: copies at or up to 5c under the trader's price count, a far cheaper (fake) ask never does
+U.match, _ask = (lambda e, m: ("x", "long")), {}
+U.us_ask = lambda *a: _ask["v"]
+def scored(ask): _ask["v"] = ask; return U.real_copy_us({"price": 0.42, "timestamp": 0, "payout": 1.0}, {})[0]
+assert [scored(a) for a in (0.43, 0.42, 0.37, 0.035)] == [False, True, True, False]
+print("ok, scout fake asks")
