@@ -189,6 +189,12 @@ def pickable(keep, n=50, days=120, lean_n=0):
     return out
 
 
+def clv(ask, close, close_other):
+    """Cents the closing mid is above our ask; None without a usable close."""
+    if None in (ask, close, close_other) or close + close_other >= 1.06: return None
+    return round(((close + 1 - close_other) / 2 - ask) * 100, 2)
+
+
 def main():
     slugs = step_events()
     ev_conds = chunked("event_markets", slugs, conds_leans if A.leans else conds)
@@ -245,10 +251,15 @@ def main():
     key = lambda e: f'{e["us_slug"]}|{e["us_side"]}|{e["timestamp"]}'
     asks = chunked("us_asks", [key(e) for e in keep],
                    lambda k: [U.us_ask(k.split("|")[0], k.split("|")[1], int(k.split("|")[2]) + d) for d in (30, 60)])
+    # closing mid of our side 2 min before the start, minus our ask 30s after the trader. Books wider than 6c are left out
+    ck = lambda e: f'{e["us_slug"]}|{e["us_side"]}|{int(e["gs"]) - 120}'
+    opp = {"long": "short", "short": "long"}
+    closes = chunked("us_closes", [ck(e) for e in keep],
+                     lambda k: [U.us_ask(k.split("|")[0], s, int(k.split("|")[2])) for s in (k.split("|")[1], opp[k.split("|")[1]])])
     df = pd.DataFrame([{"trader": e["wallet"][:10], "ts": e["timestamp"], "event": e["event_slug"],
                         "title": f'{str(e["event_slug"]).split("-")[0]} {e["smt"]}', "price": e["price"], "payout": e["payout"],
                         "sector": e["sector"],
-                        "clv_c": None, "hours_before": round((e["gs"] - e["timestamp"]) / 3600, 2),
+                        "clv_c": clv(asks[key(e)][0], *closes[ck(e)]), "hours_before": round((e["gs"] - e["timestamp"]) / 3600, 2),
                         "us_ask30": asks[key(e)][0], "us_ask60": asks[key(e)][1],
                         **({"n120": e["n120"]} if A.wide else {})} for e in keep])
     if df.empty:
@@ -257,7 +268,7 @@ def main():
     df["event"] = pd.factorize(df.event)[0]
     if A.leans:   # only rows a backtest can use, to keep the file small
         df = drop_postponed(df)
-        df = df[gate(df.assign(ask=df.us_ask30))].drop(columns=["clv_c", "us_ask60"])
+        df = df[gate(df.assign(ask=df.us_ask30))].drop(columns=["us_ask60"])
     df.sort_values("ts").to_csv(A.out, index=False, compression="gzip")
     log(f"wrote {A.out}: {len(df)} copies, {df.trader.nunique()} traders, "
         f"{pd.Timestamp(df.ts.min(), unit='s'):%Y-%m-%d} to {pd.Timestamp(df.ts.max(), unit='s'):%Y-%m-%d}")

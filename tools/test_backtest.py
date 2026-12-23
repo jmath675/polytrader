@@ -104,6 +104,7 @@ print("ok, event discovery")
 # pull_history --leans: specialists per sport and bet type, using only each week's past
 sys.argv = ["x", "--since", "2025-11-01", "--until", "2026-03-01", "--leans", "--work", "/tmp/bt_test"]
 from backtest import pull_history as H
+assert H.clv(.40, .45, .57) == 4.0 and H.clv(.40, .45, .62) is None and H.clv(.40, None, .5) is None   # closing mid minus our ask; 6c+ books left out
 nights = [f"nba-a-b-2025-12-{d:02d}" for d in range(1, 13)]
 pre = {"under_fan": {(s, "total") for s in nights}, "casual": {(s, "total") for s in nights[:5]}, "ml_fan": {(s, "ml") for s in nights[:9]}}
 assert H.lean_pool(pre) == {"under_fan", "ml_fan"}            # 8+ in one bet type

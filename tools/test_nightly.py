@@ -10,6 +10,8 @@ assert N.verdict(r(300, 0.1, 9), r(150, 0, 0)) == "promising"
 assert N.verdict(r(300, 0.1, 9), r(150, 0, 0, roi=-1.0)) == "unclear"    # recent half lost
 assert N.verdict(r(300, 0.1, 9), r(0, None, None, roi=None)) == "unclear"
 assert N.verdict(r(300, -1, 9), r(150, 0, 0)) == "unclear"
+assert N.verdict({**r(300, 0.1, 9), "fair": -2.8}, r(150, 0, 0)) == "unclear"   # won, but did not beat the closing price
+assert N.verdict({**r(300, 0.1, 9), "fair": 0.5}, r(150, 0, 0)) == "promising"
 assert N.verdict(r(300, -9, -1), r(150, 0, 0)) == "rejected"
 
 D, T0 = 86400, int(pd.Timestamp("2026-08-03", tz="UTC").timestamp())
