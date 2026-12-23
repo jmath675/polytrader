@@ -68,5 +68,5 @@ print("ok, live NFL dates")
 U.match, _ask = (lambda e, m: ("x", "long")), {}
 U.us_ask = lambda *a: _ask["v"]
 def scored(ask): _ask["v"] = ask; return U.real_copy_us({"price": 0.42, "timestamp": 0, "payout": 1.0}, {})[0]
-assert [scored(a) for a in (0.43, 0.42, 0.37, 0.035)] == [False, True, True, False]
+assert [scored(a) for a in (0.43, 0.42, 0.37, 0.36)] == [False, True, True, False]
 print("ok, scout fake asks")
