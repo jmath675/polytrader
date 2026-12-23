@@ -6,7 +6,7 @@ _Updated 2026-12-22. Where things stand now, not a log. Test numbers live in `id
 - **Who we copy:** top 5 trader x sport pairs by shrunk 120-day return, 50+ copies, > 5%, that trader in that sport only, one bet a game (`scout.py --pairs`, `state/scout_pairs.json`, Mondays). Since Dec 22; the old top 5 traders run on paper.
 - **Which bets:** trades they took themselves, pre-game, 15-85c, not in the last 15 min, US ask at or below their price.
 - **Off:** NBA moneyline favourites (`state/sectors.json`).
-- **Backtest of the live rule:** +8.1% a bet, recent half +5.0% (`pairs_long_record`), but +3.8% if NBA favourites are left out of the traders' records (`pairs_score_favs`): plan on +4% to +8%. The old top 5 rule was about breakeven once the missing games were added (`audit_full_data`). No API rebate assumed.
+- **Fair backtest (Dec 23, `wide_pool_rules`, the traders the live scout really sees):** 5 pairs +5.0% [-1.2, +11.4], recent half +1.0%. Current live rule +2.4%, recent half -0.4%. Top N per sport loses. No rule has a proven edge; older results used mostly pre-February traders.
 ## On paper
 - `agree_dollars`: live traders only in their top-10 sports, stake follows their dollars (5x cap). Weaker on the full data (`dollar_sizing_full_data`): judge it on new bets only, at 100+ settled.
 - `slices_usgate` (top 10 trader x sport slices), `conviction_live` (stake sized by the trader's bet; 13-month replay: no real gain, `own_size_walkforward`), `experts` (podcast picks; Dec 13 episode missing). Early cash-outs are only logged (`state/cashout.csv`).
@@ -36,5 +36,5 @@ _Updated 2026-12-22. Where things stand now, not a log. Test numbers live in `id
 ## Known issues
 - Copy rows in `ideas.csv` from before `audit_full_data` (Dec 22) miss a third of NBA and 41% of NHL games: rerun any you rely on. Nothing alerts when real bets stop.
 - Real bets do not mirror a trader's sells once that trader leaves the picks (they hold to settlement).
-- The 13-month backtest data has no closing line, so CLV rules can't be replayed. Copy rows in `ideas.csv` from before `fake_asks` (Dec 22) include fake cheap prices. Its traders were nearly all found from Nov to Jan events, so newer traders are missing (`backtest_trader_pool_bug`); `us_copies_wide.csv.gz` is being rebuilt.
+- The 13-month backtest data has no closing line, so CLV rules can't be replayed. Copy rows in `ideas.csv` from before `fake_asks` (Dec 22) include fake cheap prices. Use `us_copies_wide.csv.gz` for trader rules: `us_copies.csv.gz` misses newer traders (`backtest_trader_pool_bug`).
 - Saved international CBB spread lines leak results (`cbb_volume_leak`), so don't trust `cbb_early_lines` 55.2%.
