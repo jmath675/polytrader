@@ -136,8 +136,8 @@ def trader_rule(wallet):
 
 def book_wallets(name, cfg):
     out = _book_wallets(name, cfg)
-    if cfg.get("live_only"):  # Dec 14: live books copy only traders who pass the automatic keep rule (config.LIVE_TRADERS)
-        out = {w: n for w, n in out.items() if n in C.LIVE_TRADERS}
+    if cfg.get("live_only"):  # Dec 14: books that copy only the top 5 traders (config.TOP5_TRADERS); all on paper since Dec 23
+        out = {w: n for w, n in out.items() if n in C.TOP5_TRADERS}
     return out
 
 

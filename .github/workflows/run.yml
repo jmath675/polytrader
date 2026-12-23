@@ -103,7 +103,7 @@ jobs:
               "https://api.github.com/repos/${{ github.repository }}/actions/workflows/scout-clv.yml/dispatches" \
               -d '{"ref":"main"}' && echo "closing-line scout requested"
           fi
-          # trader + sport pairs for the paper books: same weekly check on state/scout_pairs.json
+          # trader + sport pairs, real money and paper: same weekly check on state/scout_pairs.json
           last=$(python -c "import json;print(json.load(open('state/scout_pairs.json'))['updated_utc'][:10])" 2>/dev/null || echo 2000-01-01)
           busy=0
           for st in in_progress queued; do

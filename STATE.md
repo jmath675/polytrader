@@ -3,13 +3,13 @@ _Updated 2026-12-23. Where things stand now, not a log. Test numbers live in `id
 
 ## Live now
 - **Real money is on**, Polymarket US, $2,000 bankroll, **$15 flat** a bet. Limits and kill switch: `GO_LIVE.md`.
-- **Who we copy:** top 5 traders by shrunk 60-day return, 50+ copies, > 10%. Re-picked weekly by the scouts (US scout skips wallets with 3,000+ entries in 60 days).
+- **Who we copy (since Dec 23):** `pairs_usgate`, the 5 best trader + sport pairs over 120 days (50+ copies, > 5%, shrunk return), only in that sport, one bet a game. Re-picked weekly into `state/scout_pairs.json`; no file, no real bets. The old rule (top 5 traders, 60 days) runs on paper.
 - **Which bets:** trades they took themselves, pre-game, 15-85c, not in the last 15 min, US ask at or below their price.
 - **Off:** NBA moneyline favourites (`state/sectors.json`).
-- **Backtest of the live rule:** +2.4% a bet, recent half -0.4%, on the traders the live scout really sees (`wide_pool_rules`). Older, higher numbers missed newer traders or included lucky bets.
+- **Backtest of the live rule:** +5.0% a bet [-1.2, +11.4], recent half +1.0%, worst drop $527 at $15 (`wide_pool_rules`). Not a proven edge. The old rule: +2.4%, recent half -0.4%.
 ## On paper
-- `pairs_usgate`, `sports_usgate`, `both_usgate` (Dec 23): 5 best trader + sport pairs over 120 days, top 5 per sport skipping weak sports, and both with no double bets. Fair backtest +5.0%, +3.5%, +4.7%, all with a thin recent half (`wide_pool_rules`, `sport_gate`, `both_rules`).
-- `agree_dollars`: live traders only in their top-10 sports, stake follows their dollars (5x cap). Best lead, found after many looks: judge it on new bets only, at 100+ settled.
+- `sports_usgate`, `both_usgate` (Dec 23): top 5 per sport skipping weak sports, and that plus the 5 pairs with no double bets. Fair backtest +3.5%, +4.7%, thin recent half (`sport_gate`, `both_rules`).
+- `agree_dollars`: the old live top 5 only in their top-10 sports, stake follows their dollars (5x cap). Best lead, found after many looks: judge it on new bets only, at 100+ settled.
 - `slices_usgate` (top 10 trader x sport slices), `conviction_live` (stake sized by the trader's bet; 13-month replay: no real gain, `own_size_walkforward`), `experts` (podcast picks; Dec 13 episode missing). Early cash-outs are only logged (`state/cashout.csv`).
 - `model_bets` (hourly): 6 NFL rules plus old and new CBB model on early spreads (`cbb_early`, `cbb_early_v3`). Totals: `state/model_summary.csv`.
   Early CBB books are often 20c+ wide, so judge by the `_bettable` rows. NFL wind + returners + lookahead: 55.1% on 430 (2021-26), but 19 of 39 this season.

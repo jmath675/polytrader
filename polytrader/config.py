@@ -209,14 +209,14 @@ for _b in BOOKS.values():
 # Dec 9 keep list (user review "what would you keep if we went live today?"). Only these would run with real
 # money; every other book keeps running as research and shows as "out of consideration" on the dashboard.
 # Evidence is live paper results since Nov 30 (US-only since Dec 3) plus the walk-forward studies.
-LIVE_BOOKS = {
+PAST_LIVE_BOOKS = {   # real money until Dec 23, now paper
     "millionaires_usgate": "+5.8% on 871 closed bets; matches the +5% out-of-sample study. Mostly VeryLucky888.",
     "us_usgate": "New Dec 14: traders from the wider US-market scout, picked on real US copy return (50+ copies, > 10%).",
     "clv_usgate": "Small live sample, but the CLV > 2c pick rule has the best walk-forward result (+9% on 551 bets).",
 }
 # Dec 10 (user approved): the live books copy only trades the trader took themselves, skipping fills where someone hit
 # their resting order (takentrades research; real-US-price rerun: all fills -2.5%, taken trades only +4.2%).
-for _b in LIVE_BOOKS:
+for _b in PAST_LIVE_BOOKS:
     BOOKS[_b]["taker_only"] = True
     BOOKS[_b]["live_only"] = True
     BOOKS[_b]["min_minutes_before"] = 15  # Dec 14: skip bets placed in the last 15 min before the game
@@ -227,17 +227,20 @@ for _b in LIVE_BOOKS:
 # the trader's bet vs their 30-day median. Backtest on the top 12: flat +4.2% vs conviction +2.7%. Research only.
 BOOKS["conviction_live"] = {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "us_price_gate": True, "taker_only": True,
                             "sports_only": True, "skip_in_game": True, "min_minutes_before": 15, "conviction_sized": True,
-                            "wallets_from_books": list(LIVE_BOOKS)}
+                            "wallets_from_books": list(PAST_LIVE_BOOKS)}
 # Dec 22 (paper): live traders, only in sports where they are also a top-10 slice; $10 scaled by their dollars, up to 5x.
 # Sizes are close to the backtest, not equal: 30-day plain average here, 60-day weighted by bets there. The fill note keeps the multiplier, so flat stakes can be scored from the same bets. Backtest: ideas.csv agree_dollars.
 BOOKS["agree_dollars"] = {**BOOKS["slices_usgate"], "live_only": True, "dollar_sized": True, "one_per_game": True}
-# Dec 23 (paper, user asked to track both): the 5 best trader + sport pairs over 120 days, the top 5 per sport skipping sports
+# Dec 23 (user asked to track both): the 5 best trader + sport pairs over 120 days, the top 5 per sport skipping sports
 # where nobody scores 10%+, and both together. One bet a game, so the combined book never bets a duplicate (scout.py --pairs).
 # Backtest on the wide pool: +5.0%, +3.5%, combined +4.7% (ideas.csv wide_pool_rules, sport_gate, both_rules).
 SLICE_SOURCES = ("scout_slices", "scout_pairs", "scout_sports", "scout_both")
 for _s in ("pairs", "sports", "both"):   # max_under: the backtest dropped asks 5c+ under the trader's price
     BOOKS[f"{_s}_usgate"] = {**BOOKS["slices_usgate"], "source": f"scout_{_s}", "pregame_only": True, "sports_only": True,
                              "one_per_game": True, "max_under": 0.05 + 1e-9}
+# Dec 23 (user chose "Switch to the 5 pairs at $15"): real money copies the pairs book instead of the top 5 traders on 60 days.
+# Wide pool, 13 months: +5.0% [-1.2, +11.4] vs +2.4%, worst drop $527 vs $772. Not a proven edge (ideas.csv wide_pool_rules).
+LIVE_BOOKS = {"pairs_usgate": "Top 5 trader + sport pairs on a 120-day record. Backtest +5.0% a bet, last six months +1.0%."}
 # Dec 15: real-money copies of the live books on Polymarket US (polytrader/live_orders.py). Dry run unless the
 # workflow sets POLYMARKET_LIVE_TRADING=1. Bankroll is the user's Dec 4 plan; the caps are hard limits checked per order.
 REAL = {
@@ -257,10 +260,10 @@ BOOKS["hrh_usgate"]["taker_only"] = True
 # What "the current strategy" means on the dashboard: the live books under today's rules, compared with the backtest
 # that justified them (RESEARCH_LOG Dec 10, takentrades on real US prices, conflict rule on).
 CURRENT_STRATEGY = {
-    "since_utc": "2026-12-10 07:09",   # taker-only went live (PR 6); conflict rule since 05:36
-    "rules": "Live books, live traders, trades they took themselves only, conflict rule",
-    "backtest": {"roi": 0.042, "lo": -0.004, "hi": 0.090, "ci": "90%", "bets": 1931, "pnl": 807,
-                 "span": "Sep 26 to Dec 9 (75 days)", "how": "real Polymarket US prices, $10 bets"},
+    "since_utc": "2026-12-23 19:30",   # the 120-day pairs went live
+    "rules": "Top 5 trader + sport pairs on a 120-day record, trades they took themselves, one bet a game",
+    "backtest": {"roi": 0.050, "lo": -0.012, "hi": 0.114, "ci": "90%", "bets": 717, "pnl": 535,
+                 "span": "Dec 2025 to Dec 2026 (53 weeks)", "how": "real Polymarket US prices, $15 bets"},
 }
 # Dec 14: the research page's spotlight card compares this book with its flat-stake twin.
 SPOTLIGHT = {"book": "conviction", "vs": "takentrades", "since_utc": "2026-12-14 09:00",
@@ -297,7 +300,19 @@ def _auto_live():
     return {n: out[n] for n in top}
 
 
-LIVE_SCORES = _auto_live()
+TOP5_TRADERS = set(_auto_live())   # the old live rule: still picks for the past live books and agree_dollars, on paper
+
+
+def _pair_scores():
+    import json
+    try:
+        with open(os.path.join(STATE, "scout_pairs.json")) as f:
+            return {x["name"]: x["ret"] for x in json.load(f)["slices"]}
+    except (OSError, ValueError, KeyError):
+        return {}   # no picks, no real bets
+
+
+LIVE_SCORES = _pair_scores()
 LIVE_TRADERS = set(LIVE_SCORES)
 # Dec 10 (user chose "3-pt gap, 25% loss cap"): never hold both sides of a game across the live books.
 # On a conflict, follow the kept trader with the better copy ROI in that sport and market type (polytrader/conflict.py).
@@ -313,7 +328,8 @@ CONFLICT_RULE = {
 _PAYS_UP = "Pays above the trader's price; every such book loses."
 _LIMIT = "Limit fills are judged on the international tape, not Polymarket US: unconfirmed."
 OUT_REASONS = {
-    "conviction_live": "Research (Dec 15): the live traders with conviction sizing ($5-20). Backtest on the top 12: +2.7% vs flat +4.2%.",
+    **{b: "Real money until Dec 23: the top 5 traders on a 60-day record. Backtest +2.4%, last six months -0.4%." for b in PAST_LIVE_BOOKS},
+    "conviction_live": "Research (Dec 15): the old live traders with conviction sizing ($5-20). Backtest on the top 12: +2.7% vs flat +4.2%.",
     "hrh_usgate": "Removed from live Dec 14: HomeRunHazard copies -0.5% on 1,429 backtest bets after API fees. Kept running as research.",
     "millionaires": _PAYS_UP, "millionaires_usgate1c": _PAYS_UP, "millionaires_usgate2c": _PAYS_UP,
     "clv_usgate2c": _PAYS_UP, "millionaires_mid": _PAYS_UP, "clv_mid": _PAYS_UP + " Too few bets.",
@@ -328,7 +344,7 @@ OUT_REASONS = {
     "early_birds": "Too new: no settled bets yet.",
     "clv_strong": "Research (Dec 10): CLV pool plus 13 pinned scan traders, only each trader's strong markets (CLV > 2c on 20+).",
     "conviction": "Research (Dec 14): takentrades with the stake scaled 0.5-2x by the trader's bet size vs their usual. Too new to judge.",
-    "agree_dollars": "Research (Dec 22): live traders in their proven sports only, stake follows their dollars (5x cap). Paper only.",
+    "agree_dollars": "Research (Dec 22): the old live traders in their proven sports only, stake follows their dollars (5x cap). Paper only.",
     "slices_usgate": "Research (Dec 15): top 10 trader x sport slices on US copy return. Backtest +7.3%; paper only.",
     "takentrades": "Research (Dec 10): copies only trades the kept traders took themselves. Too new to judge.", "elections": "Too new: no settled bets yet.",
 }
