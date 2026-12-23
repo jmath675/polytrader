@@ -12,7 +12,7 @@ _Updated 2026-12-23. Where things stand now, not a log. Test numbers live in `id
 - `agree_dollars`: the old live top 5 only in their top-10 sports, stake follows their dollars (5x cap). Best lead, found after many looks: judge it on new bets only, at 100+ settled.
 - `slices_usgate` (top 10 trader x sport slices), `conviction_live` (stake sized by the trader's bet; 13-month replay: no real gain, `own_size_walkforward`), `experts` (podcast picks; Dec 13 episode missing). Early cash-outs are only logged (`state/cashout.csv`).
 - `model_bets` (hourly): 6 NFL rules plus old and new CBB model on early spreads (`cbb_early`, `cbb_early_v3`). Totals: `state/model_summary.csv`.
-  Early CBB books are often 20c+ wide, so judge by the `_bettable` rows. NFL wind + returners + lookahead: 55.1% on 430 (2021-26), but 19 of 39 this season.
+  Early CBB books are often 20c+ wide, so judge by the `_bettable` rows. NFL wind + returners + lookahead: 55.1% on 430 (2021-26), but 24 of 52 in 2026 through week 15 (`nfl_2026_replay`).
 - **Tested, don't retry:** sector leans (NBA unders and so on) and a bigger trader pool both made copies worse (`sector_leans_big_pool`). Top 5 per bet type is unclear.
 
 ## Models (reference only: none has a proven edge on the closing line or Polymarket US prices)
