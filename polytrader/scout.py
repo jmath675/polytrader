@@ -623,8 +623,9 @@ SPORT_MIN_SCORE = 0.10   # shrunk return a trader needs in a sport; a sport wher
 
 
 def pick_pairs(copies, names):
-    """copies: {(wallet, sport): [return per copy]} -> three pick lists, best first by return shrunk toward 0 by 100 breakeven
-    copies: "pairs" (top 5 overall), "sports" (top 5 in each sport with a score of 10%+), "both" (either, once each)."""
+    """copies: {(wallet, sport): [return per copy, oldest game first]} -> three pick lists, best first by return shrunk toward 0 by 100 breakeven
+    copies: "pairs" (top 5 overall), "sports" (top 5 in each sport with a score of 10%+), "both" (either, once each).
+    last50 = average of the latest 50 copies: recorded only, to score a cold-streak pause later (ideas.csv loss_limits_pause)."""
     rows = [(w, sp, len(r), sum(r) / len(r)) for (w, sp), r in copies.items() if len(r) >= PAIR_MIN_COPIES]
     score = lambda x: x[3] * x[2] / (x[2] + SLICE_SHRINK)
     rows = sorted((x for x in rows if x[3] > PAIR_MIN_RET), key=lambda x: -score(x))
@@ -632,7 +633,8 @@ def pick_pairs(copies, names):
     for x in good:
         if sum(y[1] == x[1] for y in sports) < PAIR_TOP: sports.append(x)
     pairs = rows[:PAIR_TOP]
-    fmt = lambda xs: [{"wallet": w, "name": names.get(w, w[:10]), "sport": sp, "copies": n, "ret": round(m, 4)} for w, sp, n, m in xs]
+    fmt = lambda xs: [{"wallet": w, "name": names.get(w, w[:10]), "sport": sp, "copies": n, "ret": round(m, 4),
+                       "last50": round(sum(copies[w, sp][-50:]) / 50, 4)} for w, sp, n, m in xs]
     return {"pairs": fmt(pairs), "sports": fmt(sports), "both": fmt([x for x in rows if x in pairs or x in sports])}
 
 
@@ -658,6 +660,7 @@ def main_pairs():
         p = payout(e, m, now)
         if p is not None: by.setdefault((e["wallet"], sp), []).append({**e, "payout": p})
     jobs = [(k, e) for k, es in by.items() if len(es) >= PAIR_MIN_COPIES for e in es]
+    jobs.sort(key=lambda j: ts_of(mk[j[1]["condition_id"]]["game_start"]))   # oldest game first, for last50
     log(f"{len(ents)} entries, {len(jobs)} to price on Polymarket US")
     copies = {}
     with ThreadPoolExecutor(8) as ex:
