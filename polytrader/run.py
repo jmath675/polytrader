@@ -183,6 +183,12 @@ def _book_wallets(name, cfg):
     return wallets
 
 
+def real_wallets():
+    """Whoever our open real bets were copied from: watched until those bets close, picked or not."""
+    bk = load(PORTFOLIO, {"books": {}})["books"].get(live_orders.book_name(), {})
+    return {p["wallet"].lower() for p in bk.get("positions", {}).values()}
+
+
 def drain_queue():
     """Trades the live websocket listener (live.py) queued since the last cycle: [(wallet, trade), ...]."""
     q = os.path.join(C.STATE, "live_queue.jsonl")
@@ -229,7 +235,8 @@ def main(fast=False):
     t0 = now_ts()
 
     # 0: trades seen on the live feed (about 1s after they happen), handled right away
-    for wallet, tr in drain_queue():
+    queued = drain_queue()
+    for wallet, tr in queued:
         for bname, cfg in C.BOOKS.items():
             names = {w.lower(): (w, n) for w, n in book_wallets(bname, cfg).items()}
             if wallet not in names: continue
@@ -251,6 +258,7 @@ def main(fast=False):
         except Exception as e:
             print(f"[{v['book']}] {v['trader']}: taker re-check error: {e}")
             pf.setdefault("taker_wait", {})[k] = v
+    live_orders.follow_sells(pf, log_fill, queued if fast else None)   # real bets follow their trader's sells
     if fast:
         save(PORTFOLIO, pf)
         if _cache is not None:
@@ -581,11 +589,6 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                   "note": f"trader sold {frac:.0%} of position. {note}".strip()})
         if p["shares"] < 0.01:
             del bk["positions"][pid]
-        if bname in C.LIVE_BOOKS:
-            try:
-                live_orders.sell(_PF, pid, frac, tr["price"], tr.get("transaction_hash", ""), log_fill)
-            except Exception as e:
-                print(f"real sell error on {base['title']}: {e}")
 
 
 _pnl_cache = {}
