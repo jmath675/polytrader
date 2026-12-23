@@ -1,26 +1,26 @@
 id,date,what,status,source,prior,traders_wk,bets,roi,lo90,hi90,pnl10,green
-live_50_10,2026-12-14,"LIVE: 50+ copies in 60d, return > 10%",live,"PR 18, research/us_wf","+1.5% [-1.8, +4.7], 5/8 green (no 15-min skip)",13.2,5468.0,-0.25,-4.1,3.4,-137.0,23/53
-everyone,2026-12-14,Copy every trader in the US pool,baseline,research/us_wf,-1.0%,845.1,78239.0,-0.17,-2.0,1.9,-1324.0,20/53
-bar_30_4,2026-12-14,"30+ copies, return > 4% (auto-keep card)",rejected,"research/auto_keep, us_wf",-1.9%,49.9,15342.0,-0.68,-3.0,2.0,-1044.0,25/53
-bar_50_4,2026-12-14,"50+ copies, return > 4%",rejected,research/us_wf,-0.6%,23.9,10457.0,-1.1,-4.2,2.1,-1146.0,26/53
-bar_50_0,2026-12-14,"50+ copies, return > 0%",rejected,research/us_wf,-1.4%,32.8,14978.0,-1.48,-4.0,1.0,-2220.0,22/53
-bar_30_10,2026-12-14,"30+ copies, return > 10%",rejected,research/us_wf,0.0%,31.8,9072.0,0.74,-1.9,3.7,668.0,27/53
-bar_50_20,2026-12-15,"50+ copies, return > 20% (stricter live bar)",research,this suite,,5.0,1987.0,-0.61,-8.7,7.0,-121.0,22/53
-ret_30,2026-12-02,Old scout: return > 30% (10+ copies),retired,RESEARCH_LOG item 13,+16.6% intl; -4.6% in wide US pool,37.5,5063.0,7.17,0.6,13.6,3632.0,28/53
+live_50_10,2026-12-14,"LIVE: 50+ copies in 60d, return > 10%",live,"PR 18, research/us_wf","+1.5% [-1.8, +4.7], 5/8 green (no 15-min skip)",16.5,7053.0,-2.36,-5.6,1.1,-1664.0,25/53
+everyone,2026-12-14,Copy every trader in the US pool,baseline,research/us_wf,-1.0%,930.7,103738.0,-1.27,-3.0,0.7,-13205.0,17/53
+bar_30_4,2026-12-14,"30+ copies, return > 4% (auto-keep card)",rejected,"research/auto_keep, us_wf",-1.9%,63.2,20959.0,-1.03,-3.3,1.6,-2149.0,20/53
+bar_50_4,2026-12-14,"50+ copies, return > 4%",rejected,research/us_wf,-0.6%,30.4,14487.0,-1.73,-4.0,0.7,-2502.0,18/53
+bar_50_0,2026-12-14,"50+ copies, return > 0%",rejected,research/us_wf,-1.4%,43.8,21020.0,-2.84,-4.7,-0.6,-5962.0,20/53
+bar_30_10,2026-12-14,"30+ copies, return > 10%",rejected,research/us_wf,0.0%,40.0,11801.0,-0.55,-3.6,2.9,-646.0,24/53
+bar_50_20,2026-12-15,"50+ copies, return > 20% (stricter live bar)",research,this suite,,5.4,2363.0,1.43,-5.8,8.0,338.0,27/53
+ret_30,2026-12-02,Old scout: return > 30% (10+ copies),retired,RESEARCH_LOG item 13,+16.6% intl; -4.6% in wide US pool,36.9,5726.0,3.59,-1.5,9.2,2056.0,27/53
 clv_2c,2026-12-03,CLV scout: avg CLV > 2c on 10+ copies,live (clv_usgate pool),RESEARCH_LOG item 16,+9.0% intl walk-forward; -2.3% on US prices,0.0,0.0,,,,0.0,0/53
 bar_30_4_clv0,2026-12-14,"30+ copies, > 4%, CLV >= 0",rejected,research/us_wf,+0.8%,0.0,0.0,,,,0.0,0/53
 millionaires_like,2026-12-04,"Millionaires scout minus the $250k all-time filter: 30+, > 3%, CLV >= 0",live (millionaires_usgate pool),RESEARCH_LOG item 17,not walk-forward tested,0.0,0.0,,,,0.0,0/53
 net_clv_1c,2026-12-14,Net CLV (CLV - fee - delay) > 1c and return > 0 (10+ copies),not built,research/min_edge,"+5.1% [-1.0, +11.9] intl",0.0,0.0,,,,0.0,0/53
-live_look30,2026-12-14,Live bar on a 30-day lookback,research,research/us_wf,30/4 on 30d: -0.3%,5.3,4185.0,2.16,-2.0,6.2,904.0,26/53
-live_look90,2026-12-14,Live bar on a 90-day lookback,research,research/us_wf,30/4 on 90d: -1.6%,21.4,6536.0,-1.25,-4.9,2.5,-816.0,26/53
-slices_top10,2026-12-15,"Trader x sport slices: 30+ copies in that sport, > 10%, top 10 by shrunk return",research,this suite (hot-market test),,9.3,2958.0,7.78,2.5,13.5,2302.0,36/53
-slices_top5,2026-12-15,"Trader x sport slices, top 5 by shrunk return",research,this suite,,4.9,1818.0,10.5,4.3,17.4,1909.0,34/53
-live_no_skip15,2026-12-14,"Live traders, without the 15-min pre-game skip",rejected,research/us_wf bet_filters,last 15 min -4.6% vs -1.1%,13.2,5885.0,-0.81,-4.5,2.6,-475.0,24/53
-live_skip60,2026-12-15,"Live traders, skip the last 60 min before the game",research,this suite,,13.2,4658.0,0.2,-4.2,4.5,91.0,27/53
-live_50_65c,2026-12-08,"Live traders, only 50-65c entries",research book,config.py 50-65c books,"50-65c -0.5% vs <50c -8%, 65c+ -12% (intl)",13.2,1996.0,-3.81,-7.5,0.2,-760.0,21/53
-live_pause50_0,2026-12-04,Live + pause a trader while last 50 copies < 0%,shadow-logged,PAUSE_RULES.md,"+6.83% vs +4.95% never-pause (180d, look-ahead pool)",13.2,4566.0,-0.01,-4.4,4.0,-5.0,26/53
-live_pause50_m5,2026-12-04,Live + pause while last 50 copies < -5%,shadow-logged,PAUSE_RULES.md,+6.36%,13.2,5019.0,-0.62,-4.6,3.2,-310.0,24/53
-live_delay60,2026-12-14,"Live, copying 60s after the trader instead of 30s",check,research/us_wf delay.py,no difference at 1s vs 30-120s,13.8,5548.0,-0.27,-4.7,4.1,-150.0,27/53
+live_look30,2026-12-14,Live bar on a 30-day lookback,research,research/us_wf,30/4 on 30d: -0.3%,7.0,5478.0,-0.82,-4.7,3.2,-450.0,23/53
+live_look90,2026-12-14,Live bar on a 90-day lookback,research,research/us_wf,30/4 on 90d: -1.6%,25.7,7681.0,-0.91,-4.0,2.4,-698.0,29/53
+slices_top10,2026-12-15,"Trader x sport slices: 30+ copies in that sport, > 10%, top 10 by shrunk return",research,this suite (hot-market test),,9.5,3195.0,3.15,-2.3,9.4,1007.0,30/53
+slices_top5,2026-12-15,"Trader x sport slices, top 5 by shrunk return",research,this suite,,4.9,1843.0,4.04,-2.6,11.7,745.0,26/53
+live_no_skip15,2026-12-14,"Live traders, without the 15-min pre-game skip",rejected,research/us_wf bet_filters,last 15 min -4.6% vs -1.1%,16.5,7575.0,-2.71,-6.0,0.7,-2050.0,21/53
+live_skip60,2026-12-15,"Live traders, skip the last 60 min before the game",research,this suite,,16.5,6210.0,-1.58,-5.2,2.5,-984.0,24/53
+live_50_65c,2026-12-08,"Live traders, only 50-65c entries",research book,config.py 50-65c books,"50-65c -0.5% vs <50c -8%, 65c+ -12% (intl)",16.5,2458.0,-5.55,-8.9,-2.5,-1364.0,23/53
+live_pause50_0,2026-12-04,Live + pause a trader while last 50 copies < 0%,shadow-logged,PAUSE_RULES.md,"+6.83% vs +4.95% never-pause (180d, look-ahead pool)",16.5,6018.0,-0.57,-3.8,2.7,-342.0,26/53
+live_pause50_m5,2026-12-04,Live + pause while last 50 copies < -5%,shadow-logged,PAUSE_RULES.md,+6.36%,16.5,6367.0,-1.46,-4.8,2.0,-929.0,26/53
+live_delay60,2026-12-14,"Live, copying 60s after the trader instead of 30s",check,research/us_wf delay.py,no difference at 1s vs 30-120s,16.1,6924.0,-1.75,-5.3,1.9,-1210.0,27/53
 taker_only,2026-12-10,Copy only trades the trader took (not resting-order fills),live,RESEARCH_LOG Dec 10,"taken +4.2% vs all fills -2.5% (75d, real US prices); built into this dataset",,,,,,,
 conflict_rule,2026-12-10,Never hold both sides; follow the better trader in that sport/market,live,STRATEGY_SUMMARY 4,fired once live; no measurable effect yet,,,,,,,
 us_gate_tolerance,2026-12-04,Buy when US ask <= trader price + 1c/2c,rejected,audits/rule_audit,extra bets lost -12% to -15%,,,,,,,
@@ -49,25 +49,25 @@ time_cap_48h,2026-12-15,Skip bets placed 48h+ before the game,rejected,timing/RE
 slices_mtype,2026-12-16,Trader x market-type slices (ml/spread/total),rejected,backtest/slices.py,"top 10 +1.6%, second half -5.6%; sport slices do better",,,,,,,
 top5_strong_sports,2026-12-16,"Top 5 traders, only their strong sports",rejected,backtest/slices.py,"+7.7% all, second half -2.1%",,,,,,,
 agreement_bets,2026-12-16,Bet more when another tracked trader is on the same side,research,backtest/slices.py,+20.8% agreed vs +3.1% solo (250); -2.0% without the 10 best bets,,,,,,,
-live_top_all,2026-12-15,"Live bar, follow everyone who passes",follow-count,this suite,,13.2,5468.0,-0.25,-4.1,3.4,-137.0,23/53
-live_top3_ret,2026-12-15,"Live bar, top 3 by 60d return",follow-count,this suite,,2.8,1108.0,3.7,-3.8,12.1,410.0,27/53
-live_top5_ret,2026-12-15,"Live bar, top 5 by 60d return",follow-count,this suite,,4.6,1913.0,4.57,-0.7,10.2,874.0,30/53
-live_top8_ret,2026-12-15,"Live bar, top 8 by 60d return",follow-count,this suite,,6.8,2975.0,3.59,-0.4,8.0,1069.0,28/53
-live_top10_ret,2026-12-15,"Live bar, top 10 by 60d return",follow-count,this suite,,7.9,3450.0,2.54,-1.4,6.6,875.0,26/53
-live_top12_ret,2026-12-15,"Live bar, top 12 by 60d return",follow-count,this suite,,8.8,3792.0,1.83,-1.9,5.9,693.0,23/53
-live_top15_ret,2026-12-15,"Live bar, top 15 by 60d return",follow-count,this suite,,9.8,4205.0,0.91,-2.7,4.6,382.0,24/53
-live_top20_ret,2026-12-15,"Live bar, top 20 by 60d return",follow-count,this suite,,11.0,4657.0,0.03,-3.6,3.7,13.0,23/53
-live_top3_shrunk,2026-12-15,"Live bar, top 3 by shrunk 60d return",follow-count,this suite,,2.8,1465.0,6.44,-0.2,12.9,943.0,30/53
-live_top5_shrunk,2026-12-15,"Live bar, top 5 by shrunk 60d return",follow-count,this suite,,4.6,2331.0,5.51,1.0,10.4,1285.0,33/53
-live_top8_shrunk,2026-12-15,"Live bar, top 8 by shrunk 60d return",follow-count,this suite,,6.8,3185.0,3.9,-0.4,8.0,1243.0,25/53
-live_top10_shrunk,2026-12-15,"Live bar, top 10 by shrunk 60d return",follow-count,this suite,,7.9,3567.0,1.65,-2.6,5.9,587.0,24/53
-live_top12_shrunk,2026-12-15,"Live bar, top 12 by shrunk 60d return",follow-count,this suite,,8.8,3923.0,1.47,-2.6,5.5,576.0,22/53
-live_top15_shrunk,2026-12-15,"Live bar, top 15 by shrunk 60d return",follow-count,this suite,,9.8,4289.0,0.09,-3.7,3.9,38.0,22/53
-live_top20_shrunk,2026-12-15,"Live bar, top 20 by shrunk 60d return",follow-count,this suite,,11.0,4719.0,-0.3,-4.0,3.4,-140.0,22/53
-live_top3_n,2026-12-15,"Live bar, top 3 by most copies",follow-count,this suite,,2.9,1967.0,1.81,-2.2,5.7,356.0,23/53
-live_top5_n,2026-12-15,"Live bar, top 5 by most copies",follow-count,this suite,,4.6,2817.0,1.41,-2.4,5.3,397.0,24/53
-live_top8_n,2026-12-15,"Live bar, top 8 by most copies",follow-count,this suite,,6.8,3592.0,2.11,-1.7,6.1,757.0,23/53
-live_top10_n,2026-12-15,"Live bar, top 10 by most copies",follow-count,this suite,,7.9,3910.0,1.22,-2.4,5.1,478.0,25/53
-live_top12_n,2026-12-15,"Live bar, top 12 by most copies",follow-count,this suite,,8.8,4177.0,0.35,-3.5,4.3,147.0,25/53
-live_top15_n,2026-12-15,"Live bar, top 15 by most copies",follow-count,this suite,,9.8,4512.0,0.34,-3.3,4.1,155.0,25/53
-live_top20_n,2026-12-15,"Live bar, top 20 by most copies",follow-count,this suite,,11.0,4808.0,-0.03,-4.0,3.7,-15.0,23/53
+live_top_all,2026-12-15,"Live bar, follow everyone who passes",follow-count,this suite,,16.5,7053.0,-2.36,-5.6,1.1,-1664.0,25/53
+live_top3_ret,2026-12-15,"Live bar, top 3 by 60d return",follow-count,this suite,,3.0,1160.0,8.35,1.5,16.5,969.0,32/53
+live_top5_ret,2026-12-15,"Live bar, top 5 by 60d return",follow-count,this suite,,4.8,1888.0,1.2,-4.7,8.0,226.0,26/53
+live_top8_ret,2026-12-15,"Live bar, top 8 by 60d return",follow-count,this suite,,6.7,2895.0,1.86,-2.7,6.7,539.0,27/53
+live_top10_ret,2026-12-15,"Live bar, top 10 by 60d return",follow-count,this suite,,7.8,3326.0,1.42,-2.8,5.4,471.0,26/53
+live_top12_ret,2026-12-15,"Live bar, top 12 by 60d return",follow-count,this suite,,8.7,3789.0,0.64,-3.4,4.3,241.0,25/53
+live_top15_ret,2026-12-15,"Live bar, top 15 by 60d return",follow-count,this suite,,10.0,4310.0,-0.05,-3.5,3.6,-22.0,25/53
+live_top20_ret,2026-12-15,"Live bar, top 20 by 60d return",follow-count,this suite,,11.6,4976.0,0.05,-3.1,3.3,27.0,25/53
+live_top3_shrunk,2026-12-15,"Live bar, top 3 by shrunk 60d return",follow-count,this suite,,3.0,1507.0,3.42,-3.5,11.2,515.0,30/53
+live_top5_shrunk,2026-12-15,"Live bar, top 5 by shrunk 60d return",follow-count,this suite,,4.8,2463.0,-2.06,-7.5,3.5,-507.0,23/53
+live_top8_shrunk,2026-12-15,"Live bar, top 8 by shrunk 60d return",follow-count,this suite,,6.7,3277.0,0.36,-4.1,5.1,117.0,23/53
+live_top10_shrunk,2026-12-15,"Live bar, top 10 by shrunk 60d return",follow-count,this suite,,7.8,3770.0,0.71,-3.5,5.0,267.0,26/53
+live_top12_shrunk,2026-12-15,"Live bar, top 12 by shrunk 60d return",follow-count,this suite,,8.7,4212.0,1.11,-3.1,5.3,467.0,29/53
+live_top15_shrunk,2026-12-15,"Live bar, top 15 by shrunk 60d return",follow-count,this suite,,10.0,4658.0,0.11,-3.6,4.0,50.0,27/53
+live_top20_shrunk,2026-12-15,"Live bar, top 20 by shrunk 60d return",follow-count,this suite,,11.6,5329.0,-0.84,-4.8,2.9,-449.0,26/53
+live_top3_n,2026-12-15,"Live bar, top 3 by most copies",follow-count,this suite,,3.0,2125.0,-0.25,-4.9,4.4,-53.0,24/53
+live_top5_n,2026-12-15,"Live bar, top 5 by most copies",follow-count,this suite,,4.8,2980.0,-0.67,-5.0,3.4,-199.0,23/53
+live_top8_n,2026-12-15,"Live bar, top 8 by most copies",follow-count,this suite,,6.7,3826.0,-1.19,-5.3,3.0,-454.0,23/53
+live_top10_n,2026-12-15,"Live bar, top 10 by most copies",follow-count,this suite,,7.8,4303.0,-1.45,-5.4,2.5,-624.0,25/53
+live_top12_n,2026-12-15,"Live bar, top 12 by most copies",follow-count,this suite,,8.7,4664.0,-2.17,-6.2,1.9,-1014.0,23/53
+live_top15_n,2026-12-15,"Live bar, top 15 by most copies",follow-count,this suite,,10.0,5080.0,-1.68,-5.5,2.0,-854.0,24/53
+live_top20_n,2026-12-15,"Live bar, top 20 by most copies",follow-count,this suite,,11.6,5806.0,-1.62,-5.6,2.4,-941.0,25/53

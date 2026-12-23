@@ -64,6 +64,30 @@ us._US_INDEX = {"nfl": {"2026-12-20": ["nfl-kc-cin-2026-12-20", "nfl-det-min-202
 assert us.us_event_for("nfl-det-min-2026-12-21") == "nfl-det-min-2026-12-20"
 assert us.us_event_for("nba-gsw-mil-2026-12-20") is None and us.us_event_for("nfl-min-det-2026-12-21") is None
 print("ok, live NFL dates")
+# paper books on trader + sport pairs: right picks, only the picked sport, never an empty-book price, no duplicates, no real money
+from polytrader import config as C, run, scout as SC
+P5 = SC.pick_pairs({("0xa", "cbb"): [.2] * 100, ("0xb", "nba"): [.3] * 60, ("0xc", "nba"): [.9] * 49, ("0xd", "nfl"): [.06] * 200}, {"0xa": "A"})
+pk = lambda k, p=P5: [(x["wallet"], x["sport"]) for x in p[k]]
+assert pk("pairs") == [("0xb", "nba"), ("0xa", "cbb"), ("0xd", "nfl")] and pk("sports") == [("0xb", "nba"), ("0xa", "cbb")] and pk("both") == pk("pairs")
+P9 = SC.pick_pairs({(f"0x{i}", s): [.5 + i / 100] * 60 for i in range(9) for s in ("nba", "nhl")}, {})
+assert len(P9["pairs"]) == 5 and len(P9["sports"]) == 10 == len(P9["both"]) and not {"0x0", "0x3"} & {w for w, _ in pk("sports", P9)}
+new = ("pairs_usgate", "sports_usgate", "both_usgate")
+assert not set(new) & set(C.LIVE_BOOKS) and all(C.BOOKS[n]["source"] in C.SLICE_SOURCES for n in new)
+b = C.BOOKS["pairs_usgate"]
+assert all(b[k] for k in ("us_price_gate", "taker_only", "pregame_only", "skip_if_other_side", "one_per_game")) and b["min_minutes_before"] == 15
+bought, held = [], {"cash": 1e4, "fees": 0.0, "positions": {}, "pending": {}}
+run.load = lambda p, d=None: {"slices": [{"wallet": "0xa", "name": "A", "sport": "cbb"}]} if p.endswith("scout_pairs.json") else d
+run.market_info = lambda c, s=None: {"category": "Sports", "fee_rate": .0695, "game_start": "2030-01-01T00:00:00Z", "end_date": "", "slug": ""}
+run.us_match = lambda *a: (True, "m", "0.50"); run._us_pick.update({(s, s, "X"): ("us", True) for s in ("cbb-a-b-2030-01-01", "nba-a-b-2030-01-01")})
+run.api.is_taker_fill, run.api.holds_other_side, run.log_fill = (lambda *a: True), (lambda *a: False), (lambda *a: None)
+run.bench.record, run.pauses.record, run.live_orders.buy = (lambda *a: None), (lambda *a: None), (lambda *a, **k: bought.append("REAL"))
+run._PF = {"books": {"pairs_usgate": held}}
+for i, (ev, px) in enumerate((("nba-a-b-2030-01-01", .5), ("cbb-a-b-2030-01-01", .49), ("cbb-a-b-2030-01-01", .6), ("cbb-a-b-2030-01-01", .5), ("cbb-a-b-2030-01-01", .5))):
+    run.handle(held, "pairs_usgate", b, "0xa", "A", {"side": "BUY", "token_id": str(i), "condition_id": f"c{i}", "price": px, "size": 10,
+               "timestamp": run.now_ts(), "title": "A vs. B", "outcome": "X", "event_slug": ev, "slug": ev, "transaction_hash": str(i)})
+held_n = [p.get("event_slug") for p in held["positions"].values()]
+assert len(held_n) == 1 and not bought, (held_n, bought)   # not the NBA bet, not above their price or 5c+ under it, and one bet a game
+print("ok, paper pairs")
 # live scout score: copies at or up to 5c under the trader's price count, a far cheaper (fake) ask never does
 U.match, _ask = (lambda e, m: ("x", "long")), {}
 U.us_ask = lambda *a: _ask["v"]

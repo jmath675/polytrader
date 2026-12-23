@@ -231,6 +231,13 @@ BOOKS["conviction_live"] = {"start_cash": 10_000.0, "stake": 10.0, "mode": "take
 # Dec 22 (paper): live traders, only in sports where they are also a top-10 slice; $10 scaled by their dollars, up to 5x.
 # Sizes are close to the backtest, not equal: 30-day plain average here, 60-day weighted by bets there. The fill note keeps the multiplier, so flat stakes can be scored from the same bets. Backtest: ideas.csv agree_dollars.
 BOOKS["agree_dollars"] = {**BOOKS["slices_usgate"], "live_only": True, "dollar_sized": True, "one_per_game": True}
+# Dec 23 (paper, user asked to track both): the 5 best trader + sport pairs over 120 days, the top 5 per sport skipping sports
+# where nobody scores 10%+, and both together. One bet a game, so the combined book never bets a duplicate (scout.py --pairs).
+# Backtest on the wide pool: +5.0%, +3.5%, combined +4.7% (ideas.csv wide_pool_rules, sport_gate, both_rules).
+SLICE_SOURCES = ("scout_slices", "scout_pairs", "scout_sports", "scout_both")
+for _s in ("pairs", "sports", "both"):   # max_under: the backtest dropped asks 5c+ under the trader's price
+    BOOKS[f"{_s}_usgate"] = {**BOOKS["slices_usgate"], "source": f"scout_{_s}", "pregame_only": True, "sports_only": True,
+                             "one_per_game": True, "max_under": 0.05 + 1e-9}
 # Dec 15: real-money copies of the live books on Polymarket US (polytrader/live_orders.py). Dry run unless the
 # workflow sets POLYMARKET_LIVE_TRADING=1. Bankroll is the user's Dec 4 plan; the caps are hard limits checked per order.
 REAL = {

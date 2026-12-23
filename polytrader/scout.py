@@ -155,8 +155,10 @@ US_SKIP = re.compile(r"^(setka|itf|ebf|ebb|utr|czechligapro|wtt|gold|silver|wti|
 US_MIN_VOL, US_MIN_BET, US_MIN_EVENTS, US_MAX_WALLETS, MAX_ENTRIES = 20_000, 200, 8, 1500, 1000
 
 
-def us_events(since_ts, until_ts):
-    """All Polymarket US events ending in the window (slug, category). Also fills US_CACHE."""
+def us_events(since_ts, until_ts, full=False):
+    """All Polymarket US events ending in the window (slug, category). Also fills US_CACHE.
+    full: stop on an empty page, not a short one. Pages of 99 come mid-list and once ended discovery at 3,999 events. The live
+    scout (--us) still stops on a short page until the user OKs the change, since it can change who real money copies."""
     a = dt.datetime.fromtimestamp(since_ts, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     b = dt.datetime.fromtimestamp(until_ts, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     out, off = {}, 0
@@ -166,7 +168,7 @@ def us_events(since_ts, until_ts):
         for p in pages:
             for e in (p or {}).get("events") or []:
                 if e.get("slug"): out[e["slug"]] = e.get("category")
-        if any(p is not None and len(p.get("events") or []) < 100 for p in pages) or off > 600_000: break
+        if any(p is not None and len(p.get("events") or []) < (1 if full else 100) for p in pages) or off > 600_000: break
         off += 4000
     US_CACHE.update({i: True for s in out for i in api.intl_slugs(s)})
     return out
@@ -617,6 +619,62 @@ def main_us():
         log(f"  {s['name'][:20]:20} copies {s['copies']:4}  ret {s['ret']:+.1%}  clv {s.get('clv_c')}c  $/day@10 {s['exp_profit_per_day_at_10']:.2f}")
 
 
+PAIR_DAYS, PAIR_MIN_COPIES, PAIR_MIN_RET, PAIR_TOP, PAIR_MAX_ENTRIES = 120, 50, 0.05, 5, 6000
+SPORT_MIN_SCORE = 0.10   # shrunk return a trader needs in a sport; a sport where nobody has it is skipped
+
+
+def pick_pairs(copies, names):
+    """copies: {(wallet, sport): [return per copy]} -> three pick lists, best first by return shrunk toward 0 by 100 breakeven
+    copies: "pairs" (top 5 overall), "sports" (top 5 in each sport with a score of 10%+), "both" (either, once each)."""
+    rows = [(w, sp, len(r), sum(r) / len(r)) for (w, sp), r in copies.items() if len(r) >= PAIR_MIN_COPIES]
+    score = lambda x: x[3] * x[2] / (x[2] + SLICE_SHRINK)
+    rows = sorted((x for x in rows if x[3] > PAIR_MIN_RET), key=lambda x: -score(x))
+    good, sports = [x for x in rows if score(x) >= SPORT_MIN_SCORE], []
+    for x in good:
+        if sum(y[1] == x[1] for y in sports) < PAIR_TOP: sports.append(x)
+    pairs = rows[:PAIR_TOP]
+    fmt = lambda xs: [{"wallet": w, "name": names.get(w, w[:10]), "sport": sp, "copies": n, "ret": round(m, 4)} for w, sp, n, m in xs]
+    return {"pairs": fmt(pairs), "sports": fmt(sports), "both": fmt([x for x in rows if x in pairs or x in sports])}
+
+
+def main_pairs():
+    """Who the pairs, sports and both paper books copy: trader + sport pairs over 120 days, scored like backtest/ (ideas.csv
+    wide_pool_rules, sport_gate). Writes state/scout_pairs.json, scout_sports.json and scout_both.json."""
+    global US_MIN_BET, US_MAX_WALLETS, FILL_CAP
+    from .us_prices import real_copy_us
+    US_MIN_BET, US_MAX_WALLETS, FILL_CAP = 100, 3000, 50_000
+    now = time.time()
+    since = now - PAIR_DAYS * 86400
+    log = lambda *a: print(*a, flush=True)
+    names = {c["wallet"]: c["name"] for c in candidates() + us_market_candidates(since, log=log, evs=us_events(since, now, full=True))}
+    ents = []
+    with ThreadPoolExecutor(8) as ex:
+        for es in ex.map(lambda w: entries_for(w, since), list(names)):
+            if len(es) <= PAIR_MAX_ENTRIES: ents += es
+            else: log(f"skipped {es[0]['wallet']}: {len(es)} entries, over the {PAIR_MAX_ENTRIES} cap")
+    mk, by = markets(sorted({e["condition_id"] for e in ents})), {}
+    for e in ents:
+        m, sp = mk.get(e["condition_id"]), str(e.get("event_slug") or "").split("-")[0]
+        if not sp or is_election(e) or not copyable(e, m) or ts_of((m or {}).get("game_start")) is None: continue
+        p = payout(e, m, now)
+        if p is not None: by.setdefault((e["wallet"], sp), []).append({**e, "payout": p})
+    jobs = [(k, e) for k, es in by.items() if len(es) >= PAIR_MIN_COPIES for e in es]
+    log(f"{len(ents)} entries, {len(jobs)} to price on Polymarket US")
+    copies = {}
+    with ThreadPoolExecutor(8) as ex:
+        for (k, _), (ok, ret) in zip(jobs, ex.map(lambda j: real_copy_us(j[1], mk[j[1]["condition_id"]]), jobs)):
+            if ok: copies.setdefault(k, []).append(ret)
+    picks = pick_pairs(copies, names)
+    if not picks["pairs"]: raise SystemExit("no pair passes: keeping the old picks")
+    rule = f"trader x sport: {PAIR_MIN_COPIES}+ gated US copies in {PAIR_DAYS}d, by shrunk return: "
+    for k, what in (("pairs", f"top {PAIR_TOP} over {PAIR_MIN_RET:.0%}"), ("sports", f"top {PAIR_TOP} per sport, score {SPORT_MIN_SCORE:.0%}+"),
+                    ("both", "pairs or sports, once each")):
+        log(f"{k}: " + ", ".join(f"{x['name'][:16]} {x['sport']} {x['ret']:+.0%} on {x['copies']}" for x in picks[k]))
+        with open(os.path.join(C.STATE, f"scout_{k}.json"), "w") as f:
+            json.dump({"updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"), "lookback_days": PAIR_DAYS,
+                       "rule": rule + what, "slices": picks[k]}, f, indent=1)
+
+
 def main_millionaires():
     """All-time $1M+ traders re-picked weekly on US-listed bets. Writes state/scout_millionaires.json (millionaires books)."""
     global RULE
@@ -698,4 +756,4 @@ def main_elections():
 
 if __name__ == "__main__":
     import sys
-    main_elections() if "--elections" in sys.argv else main_us() if "--us" in sys.argv else main_clv() if "--clv" in sys.argv else main_millionaires() if "--millionaires" in sys.argv else main()
+    main_elections() if "--elections" in sys.argv else main_pairs() if "--pairs" in sys.argv else main_us() if "--us" in sys.argv else main_clv() if "--clv" in sys.argv else main_millionaires() if "--millionaires" in sys.argv else main()

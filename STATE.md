@@ -6,8 +6,9 @@ _Updated 2026-12-22. Where things stand now, not a log. Test numbers live in `id
 - **Who we copy:** top 5 traders by shrunk 60-day return, 50+ copies, > 10%. Re-picked weekly by the scouts (US scout skips wallets with 3,000+ entries in 60 days).
 - **Which bets:** trades they took themselves, pre-game, 15-85c, not in the last 15 min, US ask at or below their price.
 - **Off:** NBA moneyline favourites (`state/sectors.json`).
-- **Backtest of the live rule:** +5.7% a bet at one bet a game, 13 months, but only +2.4% without its 10 best bets, mostly NBA longshots last winter. Halves +8.4% / +2.6%. No API rebate assumed. Moving the re-pick day averages +3.8% (+0.4% to +6.3%): plan on about +4% (`audit_repick_day`). Steadier: top 5 trader x sport pairs, +6.1% on any day.
+- **Backtest of the live rule:** +2.4% a bet, recent half -0.4%, on the traders the live scout really sees (`wide_pool_rules`). Older, higher numbers missed newer traders or included lucky bets.
 ## On paper
+- `pairs_usgate`, `sports_usgate`, `both_usgate` (Dec 23): 5 best trader + sport pairs over 120 days, top 5 per sport skipping weak sports, and both with no double bets. Fair backtest +5.0%, +3.5%, +4.7%, all with a thin recent half (`wide_pool_rules`, `sport_gate`, `both_rules`).
 - `agree_dollars`: live traders only in their top-10 sports, stake follows their dollars (5x cap). Best lead, found after many looks: judge it on new bets only, at 100+ settled.
 - `slices_usgate` (top 10 trader x sport slices), `conviction_live` (stake sized by the trader's bet; 13-month replay: no real gain, `own_size_walkforward`), `experts` (podcast picks; Dec 13 episode missing). Early cash-outs are only logged (`state/cashout.csv`).
 - `model_bets` (hourly): 6 NFL rules plus old and new CBB model on early spreads (`cbb_early`, `cbb_early_v3`). Totals: `state/model_summary.csv`.
@@ -36,5 +37,5 @@ _Updated 2026-12-22. Where things stand now, not a log. Test numbers live in `id
 ## Known issues
 - Backtest data and trader scores before the Dec 22 rebuild miss a third of NBA games and 41% of NHL (`audit_missing_games`). Re-check the live rule and `agree_dollars` after it. Nothing alerts when real bets stop (Dec 21-22: a day with none went unnoticed).
 - `scout_us.json` was scored before `scout_fake_asks` (Dec 22), so its returns still count a few fake cheap asks until its Monday run. Top 5 rescored without them: no change except primm out, ch27er in (Dec 23).
-- The 13-month backtest data has no closing line, so CLV rules can't be replayed. Copy rows in `ideas.csv` from before `fake_asks` (Dec 22) include fake cheap prices.
+- The 13-month backtest data has no closing line, so CLV rules can't be replayed. Copy rows in `ideas.csv` from before `fake_asks` (Dec 22) include fake cheap prices. Use `us_copies_wide.csv.gz` for trader rules: `us_copies.csv.gz` misses newer traders (`backtest_trader_pool_bug`).
 - Saved international CBB spread lines leak results (`cbb_volume_leak`), so don't trust `cbb_early_lines` 55.2%.

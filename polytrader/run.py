@@ -158,8 +158,8 @@ def _book_wallets(name, cfg):
     scout = load(os.path.join(C.STATE, "scout.json"), {})
     if cfg.get("source") == "scout":
         return {w: v["name"] for w, v in scout.get("pool", {}).items()}
-    if cfg.get("source") == "scout_slices":
-        return {x["wallet"]: x["name"] for x in load(os.path.join(C.STATE, "scout_slices.json"), {}).get("slices", [])}
+    if cfg.get("source") in C.SLICE_SOURCES:
+        return {x["wallet"]: x["name"] for x in load(os.path.join(C.STATE, cfg["source"] + ".json"), {}).get("slices", [])}
     if cfg.get("source") == "scout_us":
         return {w: v["name"] for w, v in load(os.path.join(C.STATE, "scout_us.json"), {}).get("pool", {}).items()}
     if cfg.get("source") == "scout_elections":
@@ -167,11 +167,6 @@ def _book_wallets(name, cfg):
     if cfg.get("source") == "scout_clv":
         clv = load(os.path.join(C.STATE, "scout_clv.json"), {})
         out = {w: v["name"] for w, v in clv.get("pool", {}).items()}
-        if cfg.get("source") == "scout_slices":  # copy a trader only in the sports where the slice scout picked them
-            sport = str(tr.get("event_slug") or "").split("-")[0]
-            if sport not in {x["sport"] for x in load(os.path.join(C.STATE, "scout_slices.json"), {}).get("slices", [])
-                             if x["wallet"] == wallet}:
-                return
         if cfg.get("strong_slices_only"):
             out.update({w: n for w, (n, _) in C.CLV_PINNED.items() if w not in {k.lower() for k in out}})
         return out
@@ -397,9 +392,9 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                 log_fill({**base, "action": "SKIP", "category": mi["category"],
                           "note": f"skipped: trader loses to the closing line in {sl}"})
                 return
-        if cfg.get("source") == "scout_slices":  # copy a trader only in the sports where the slice scout picked them
+        if cfg.get("source") in C.SLICE_SOURCES:  # copy a trader only in the sports where the scout picked them
             sport = str(tr.get("event_slug") or "").split("-")[0]
-            if sport not in {x["sport"] for x in load(os.path.join(C.STATE, "scout_slices.json"), {}).get("slices", [])
+            if sport not in {x["sport"] for x in load(os.path.join(C.STATE, cfg["source"] + ".json"), {}).get("slices", [])
                              if x["wallet"] == wallet}:
                 return
         if cfg.get("strong_slices_only"):
@@ -425,8 +420,8 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                 start = None  # no game start time (most non-sports markets)
             if start is None and cfg.get("pregame_only"):
                 return  # can't tell pre-game from in-game
-            if start is not None and tr["timestamp"] >= start:
-                return
+            if start is not None and (tr["timestamp"] >= start or (cfg.get("max_under") and now_ts() >= start)):
+                return  # in-game when they traded, or by the time we saw it
             if cfg.get("min_minutes_before") and start is not None and start - tr["timestamp"] < 60 * cfg["min_minutes_before"]:
                 return  # Dec 14: last-minute bets lose on US prices (research/us_wf: -4.6% vs -1.1%; kept traders -5.9% vs +5.0%)
             if cfg.get("min_hours_before") and (start is None or start - tr["timestamp"] < 3600 * cfg["min_hours_before"]):
@@ -518,6 +513,9 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                 usp = float(usp)
             except (TypeError, ValueError):
                 log_fill({**base, "action": "SKIP", "category": mi["category"], "note": "no US price for this outcome"})
+                return
+            if tr["price"] - usp > cfg.get("max_under", 1):
+                log_fill({**base, "action": "SKIP", "category": mi["category"], "note": f"US price {usp:.3f} too far under trader's {tr['price']:.3f}: likely an empty book"})
                 return
             tol = cfg.get("us_price_tolerance", 0.0)  # Dec 4: allow paying up to this much more than the trader
             if not (0 < usp <= tr["price"] + tol + 1e-9):

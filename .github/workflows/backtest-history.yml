@@ -8,6 +8,12 @@ on:
       since:
         description: "Start date (YYYY-MM-DD)"
         default: "2025-11-01"
+      wide:
+        description: "1 = the live scout's wider pool, saved to backtest/us_copies_wide.csv.gz"
+        default: ""
+      chain:
+        description: "Leave empty for fresh data. Set by the job when it resumes itself"
+        default: ""
 concurrency:
   group: backtest-history
   cancel-in-progress: false
@@ -30,13 +36,13 @@ jobs:
       - uses: actions/cache/restore@v4
         with:
           path: bt_work
-          key: bt-work-${{ inputs.since }}-${{ github.run_id }}
-          restore-keys: bt-work-${{ inputs.since }}-
+          key: bt-work-${{ inputs.since }}-${{ inputs.chain || github.run_id }}-${{ github.run_id }}
+          restore-keys: bt-work-${{ inputs.since }}-${{ inputs.chain || github.run_id }}-
       - name: Pull history (resumes from the cache)
         id: pull
         run: |
           set +e
-          python -m backtest.pull_history --since "${{ inputs.since }}" --hours 5.2
+          python -m backtest.pull_history --since "${{ inputs.since }}" --hours 5.2 ${{ inputs.wide && '--wide --out backtest/us_copies_wide.csv.gz' || '' }}
           code=$?
           echo "code=$code" >> "$GITHUB_OUTPUT"
           [ $code -eq 0 ] || [ $code -eq 3 ]
@@ -44,20 +50,20 @@ jobs:
         if: always()
         with:
           path: bt_work
-          key: bt-work-${{ inputs.since }}-${{ github.run_id }}
+          key: bt-work-${{ inputs.since }}-${{ inputs.chain || github.run_id }}-${{ github.run_id }}
       - name: Not finished, start the next run
         if: steps.pull.outputs.code == '3'
         run: |
           curl -sf -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${{ github.repository }}/actions/workflows/backtest-history.yml/dispatches" \
-            -d '{"ref":"${{ github.ref_name }}","inputs":{"since":"${{ inputs.since }}"}}' && echo "next run requested"
+            -d '{"ref":"${{ github.ref_name }}","inputs":{"since":"${{ inputs.since }}","wide":"${{ inputs.wide }}","chain":"${{ inputs.chain || github.run_id }}"}}' && echo "next run requested"
       - name: Re-run the suite and commit
         if: steps.pull.outputs.code == '0'
         run: |
-          python -m backtest
-          python -m backtest.sectors
+          if [ -z "${{ inputs.wide }}" ]; then python -m backtest; python -m backtest.sectors; fi
           git config user.name "polytrader-bot"
           git config user.email "polytrader-bot@users.noreply.github.com"
+          [ -z "${{ inputs.wide }}" ] || git add backtest/us_copies_wide.csv.gz
           git add backtest/us_copies.csv.gz backtest/results.csv backtest/RESULTS.svg backtest/sectors_results.csv
           git diff --cached --quiet || git commit -m "backtest data since ${{ inputs.since }} $(date -u +%Y-%m-%d)"
           for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 10; done
