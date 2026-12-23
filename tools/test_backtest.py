@@ -94,6 +94,10 @@ U.us_ask = lambda *a: _ask["v"]
 def scored(ask): _ask["v"] = ask; return U.real_copy_us({"price": 0.42, "timestamp": 0, "payout": 1.0}, {})[0]
 assert [scored(a) for a in (0.43, 0.42, 0.37, 0.36)] == [False, True, True, False]
 print("ok, scout fake asks")
+# event discovery keeps going past a page that comes back one short
+_get, SC.get = SC.get, lambda u, q: {"events": [{"slug": f"e{q['offset'] + i}"} for i in range(99 if q["offset"] == 0 else 100 if q["offset"] < 8000 else 0)]}
+assert len(SC.us_events(0, 1)) == 7999; SC.get = _get
+print("ok, event discovery")
 
 # pull_history --leans: specialists per sport and bet type, using only each week's past
 sys.argv = ["x", "--since", "2025-11-01", "--until", "2026-03-01", "--leans", "--work", "/tmp/bt_test"]

@@ -73,7 +73,7 @@ def step_events():
     if not os.path.exists(path):
         evs = {}
         for a in range(SINCE, UNTIL, 30 * 86400):  # a month at a time: a year is past us_events' offset limit
-            evs.update(S.us_events(a, min(a + 30 * 86400, UNTIL), full=True))
+            evs.update(S.us_events(a, min(a + 30 * 86400, UNTIL)))
             log(f"events to {dt.datetime.fromtimestamp(a, dt.timezone.utc):%Y-%m-%d} + 30d: {len(evs)}")
         json.dump(evs, open(path, "w"))
     evs = json.load(open(path))
