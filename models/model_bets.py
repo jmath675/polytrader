@@ -1,4 +1,4 @@
-"""Paper-track the CBB model and the six NFL rules (Dec 21, user: "add paper tracking for both"). No real orders.
+"""Paper-track the CBB model and the seven NFL rules (Dec 21, user: "add paper tracking for both"). No real orders.
 
 Hourly job (.github/workflows/model-bets.yml). One row per bet in state/model_bets.csv, totals in state/model_summary.csv.
 CBB  cbb_early (v2 model) and cbb_early_v3 (v3, since Dec 21): 18-27h before tip, spread rung nearest 50c, bet the side the model prices 8c+ above the mid. Same test as
@@ -10,6 +10,7 @@ NFL (3-7h before kickoff):
                  (since Dec 22; overlaps nfl_wind, so it stays out of nfl_three_spots)
   nfl_returners  more snap-weighted starters listed Questionable after two straight weeks Out: that team's spread
   nfl_lookahead  favorite of 7+ in a non-division game with a division game next: the dog's spread
+  nfl_special    top-10% special teams EPA edge, season to date through last week: that team's spread (since week 16 of 2026, `nfl_special_teams`)
   nfl_ladder     spread rungs 5c+ away from a curve fitted to the game's other rungs: the cheap side
   nfl_longshot   spread rungs priced 3-20c: the other side
 Price paid = Polymarket US ask when that line is listed there, else the international ask, plus the US taker fee.
@@ -23,6 +24,7 @@ BETS, SUMMARY = "state/model_bets.csv", "state/model_summary.csv"
 FIELDS = ["placed_utc", "sport", "rule", "event_slug", "start_utc", "hours_out", "market_id", "pick", "side", "model_p",
           "mid", "book_spread", "ask", "ask_shares", "us_ask", "venue", "price", "last_mid", "status", "payout", "pnl"]
 CBB_SD, CBB_EDGE = 11.19, 0.08                    # SD from models/cbb/predict.py
+SPECIAL_EDGE = 0.813                              # top 10% of edges in 1999-2016
 MAX_SPREAD, CBB_MAX_SPREAD = 0.10, 0.25           # wider books have no usable mid
 NFLVERSE = "https://github.com/nflverse/nflverse-data/releases/download"
 SCHEDULE = "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv"
@@ -133,6 +135,30 @@ def lookahead(g, sched):
     return dog if len(nxt) and nxt.sort_values("gameday").iloc[0].div_game == 1 else None
 
 
+def special_edges(st, sched, season, week):
+    """{team: special teams edge over this week's opponent}. st = special teams EPA per game_id and posteam.
+    Same definition as the backtest (models/nfl/tests/nfl_angles.py): this season so far plus last season as 4 games,
+    ranked within the week, own offense + what the opponent allows, minus the reverse."""
+    x = st[(st.season == season - 1) | ((st.season == season) & (st.week < week))]
+    both = x.merge(x[["game_id", "posteam", "st_epa"]], on="game_id", suffixes=("", "_vs")).query("posteam != posteam_vs")
+    now, last = both[both.season == season].groupby("posteam"), both[both.season < season].groupby("posteam")
+    cols = ["st_epa", "st_epa_vs"]
+    g = sched[(sched.season == season) & (sched.week == week)]
+    playing = [t for t in [*g.home_team, *g.away_team] if now.size().get(t, 0) >= 3]
+    rate = (now[cols].sum() + 4 * last[cols].mean()).div(now.size() + 4, axis=0).reindex(playing).rank(pct=True)
+    net = rate.st_epa - rate.st_epa_vs
+    return {t: net[t] - net[o] for h, a in zip(g.home_team, g.away_team) if h in net and a in net for t, o in ((h, a), (a, h))}
+
+
+def special_teams(season):
+    """st table for special_edges: last season from the repo, this season from play-by-play."""
+    cols = ["game_id", "season", "week", "posteam"]
+    p = pd.read_csv(f"{NFLVERSE}/pbp/play_by_play_{season}.csv.gz", usecols=cols + ["special", "epa"], low_memory=False)
+    this = p.assign(st_epa=p.epa.where(p.special == 1)).groupby(cols).st_epa.sum().reset_index()
+    old = pd.read_csv("data/nfl/team_extra.csv.gz", usecols=cols + ["st_epa"])
+    return pd.concat([old[old.season == season - 1], this])
+
+
 def ladder(rs):
     """[(rung, side)] for spread rungs 5c+ from a logistic curve fitted to the game's other rungs (10-90c only)."""
     pts = []
@@ -180,7 +206,7 @@ def nfl_picks(now):
     if not G:
         return []
     sched = pd.read_csv(SCHEDULE)
-    ret, out = {}, []
+    ret, edges, out = {}, {}, []
     for e, t, h in G:
         rs = rungs(e)
         away, home = e["slug"].upper().split("-")[1:3]
@@ -202,6 +228,15 @@ def nfl_picks(now):
         dog = lookahead(g, sched)
         if dog:
             bet_team("nfl_lookahead", dog)
+        try:
+            key = (g.season, g.week)
+            if key not in edges:
+                edges[key] = special_edges(special_teams(g.season), sched, *key)
+            for where, team in (("home", home), ("away", away)):
+                if edges[key].get(team, 0) >= SPECIAL_EDGE:
+                    bet_team("nfl_special", where)
+        except Exception as x:
+            print("special teams skipped:", type(x).__name__, x)
         if g.game_type == "REG":
             try:
                 key = (g.season, g.week)

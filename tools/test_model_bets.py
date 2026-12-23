@@ -41,6 +41,21 @@ sn = pd.DataFrame([dict(game_type="REG", season=2026, week=w, pfr_player_id=p, o
 ids = pd.DataFrame({"gsis_id": ["a", "b"], "pfr_id": ["A", "B"]})
 assert abs(M.returners(2026, 10, inj, sn, ids)["KC"] - 0.8) < 1e-9
 
+# special teams: ranks come from earlier weeks only, the better unit gets the positive edge, no rating before 3 games
+teams, sched, st = list("ABCD"), [], []
+for wk, pairs in ((1, ("AB", "CD")), (2, ("AC", "BD")), (3, ("AD", "BC")), (4, ("AD", "BC"))):
+    for season in (2025, 2026):
+        for h, a in pairs:
+            gid = f"{season}_{wk}_{h}{a}"
+            sched.append(dict(game_id=gid, season=season, week=wk, home_team=h, away_team=a))
+            st += [dict(game_id=gid, season=season, week=wk, posteam=t, st_epa=3.0 - teams.index(t)) for t in (h, a)]
+sched, st = pd.DataFrame(sched), pd.DataFrame(st)
+e = M.special_edges(st, sched, 2026, 4)
+assert e["A"] == -e["D"] > 0 and e["B"] == -e["C"] > 0 and e["A"] > e["B"], e
+late = (st.season == 2026) & (st.week == 4)
+assert M.special_edges(st.assign(st_epa=st.st_epa.mask(late, -99)), sched, 2026, 4) == e, "this week's games must not count"
+assert M.special_edges(st, sched, 2026, 3) == {}
+
 # weather under: average wind 10+ mph or 1+ mm of rain over the kickoff hour and the next three, also past midnight UTC
 kick = pd.Timestamp("2026-12-28T22:20Z")
 def W(wind, rain):   # calm and dry except the four game hours; storms just outside them must not count
