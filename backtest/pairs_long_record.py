@@ -54,30 +54,34 @@ def per_sport(path=DATA, stake=15):
             t = int(W[0].timestamp()) + (o + 7 * w) * DAY
             h = d[(d.settled < t) & (d.ts >= t - 120 * DAY)]
             if "n120" in h: h = h[h.trader.map(h.groupby("trader").n120.last()) <= PAIR_MAX_ENTRIES]
-            h = h.groupby("pair").roi.agg(["size", "mean"])
-            h = h[(h["size"] >= 50) & (h["mean"] > .05)]
-            picks[o, w] = t, (h["mean"] * h["size"] / (h["size"] + 100)).sort_values(ascending=False)
+            def score(h, col, bar):
+                h = h.groupby(col).roi.agg(["size", "mean"]); h = h[(h["size"] >= 50) & (h["mean"] > bar)]
+                return (h["mean"] * h["size"] / (h["size"] + 100)).sort_values(ascending=False)
+            picks[o, w] = t, score(h, "pair", .05), score(h[h.ts >= t - 60 * DAY], "trader", .1)
     out = []
-    for name, n in [("top 5 overall", None)] + [(f"top {k} per sport", k) for k in (1, 2, 3, 5, 10)]:
-        rs, wk = [], np.zeros((7, len(W), 2))
+    for name, n in [("old live rule", "trader"), ("top 5 overall", None)] + [(f"top {k} per sport", k) for k in (1, 2, 3, 5, 10)]:
+        rs, wk, cheap = [], np.zeros((7, len(W), 2)), []
         for o in range(7):
             got, last, swaps, held = [], None, 0, 0
             for w in range(len(W)):
-                t, s = picks[o, w]
-                p = set(s.index[:5] if n is None else s.groupby(s.index.str.split("|").str[1]).head(n).index)
+                t, s, live = picks[o, w]
+                p = set(live.index[:5] if n == "trader" else s.index[:5] if n is None else s.groupby(s.index.str.split("|").str[1]).head(n).index)
                 if last is not None: swaps += len(p - last)
                 last = p; held += len(p)
                 b = bets.iloc[np.searchsorted(at, t):np.searchsorted(at, t + 7 * DAY)]
-                got.append(b[b.pair.isin(p)].assign(w=w))
+                got.append(b[(b.trader if n == "trader" else b.pair).isin(p)].assign(w=w))
             b = pd.concat(got).drop_duplicates("event"); keep, peak = limits(b, stake); b = b[keep]
+            cheap.append(b[["ask", "roi"]])
             for i, g in b.groupby("w"): wk[o, i] = g.roi.sum(), len(g)
             c = (b.sort_values("settled").roi * stake).cumsum()
             rs.append((c.iloc[-1], (c - c.cummax().clip(lower=0)).min(), 1 - keep.mean(), swaps / len(W), held / len(W), peak * stake))
         tot = wk.sum(0); m = len(W) // 2; ix = np.random.default_rng(0).integers(0, len(W), (2000, len(W)))
         bs = tot[ix].sum(1); lo, hi = np.percentile(bs[:, 0] / bs[:, 1], [5, 95]) * 100; r = np.array(rs).mean(0)
+        a = pd.concat(cheap); lowp = a.ask < .30  # split asked for before the wide data was seen
         roi = lambda x: x[:, 0].sum() / x[:, 1].sum() * 100
         out.append(f"{name:16s} {roi(tot):+.1f}% [{lo:+.1f},{hi:+.1f}] halves {roi(tot[:m]):+.1f}/{roi(tot[m:]):+.1f} bets {tot[:, 1].sum() / 7:.0f} "
-                   f"pnl ${r[0]:+.0f} drop ${r[1]:.0f} blocked {r[2]:.1%} pairs {r[4]:.1f} new/wk {r[3]:.1f} peak open ${r[5]:.0f}")
+                   f"pnl ${r[0]:+.0f} drop ${r[1]:.0f} blocked {r[2]:.1%} pairs {r[4]:.1f} new/wk {r[3]:.1f} peak open ${r[5]:.0f}"
+                   f" | under 30c {a.roi[lowp].mean() * 100:+.1f}% on {lowp.sum() / 7:.0f}, 30c+ {a.roi[~lowp].mean() * 100:+.1f}%")
     return out
 
 
