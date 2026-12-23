@@ -1,5 +1,5 @@
 name: model-bets
-# Paper-tracks the CBB model and five NFL rules (models/model_bets.py). Commits state/model_*.csv. No real orders.
+# Paper-tracks the CBB model and seven NFL rules (models/model_bets.py). Commits state/model_*.csv. No real orders.
 on:
   schedule:
     - cron: "37 * * * *"
