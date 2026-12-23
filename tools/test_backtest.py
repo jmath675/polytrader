@@ -71,6 +71,8 @@ pk = lambda k, p=P5: [(x["wallet"], x["sport"]) for x in p[k]]
 assert pk("pairs") == [("0xb", "nba"), ("0xa", "cbb"), ("0xd", "nfl")] and pk("sports") == [("0xb", "nba"), ("0xa", "cbb")] and pk("both") == pk("pairs")
 P9 = SC.pick_pairs({(f"0x{i}", s): [.5 + i / 100] * 60 for i in range(9) for s in ("nba", "nhl")}, {})
 assert len(P9["pairs"]) == 5 and len(P9["sports"]) == 10 == len(P9["both"]) and not {"0x0", "0x3"} & {w for w, _ in pk("sports", P9)}
+cold = SC.pick_pairs({("0xc", "cbb"): [.5] * 70 + [-.1] * 50, ("0xd", "nba"): [-.1] * 50 + [.5] * 70}, {})["pairs"]
+assert {x["wallet"]: x["last50"] for x in cold} == {"0xc": -.1, "0xd": .5}   # the latest 50 only
 new = ("pairs_usgate", "sports_usgate", "both_usgate")
 assert list(C.LIVE_BOOKS) == ["pairs_usgate"] and all("live_only" in C.BOOKS[p] for p in C.PAST_LIVE_BOOKS) and all(C.BOOKS[n]["source"] in C.SLICE_SOURCES for n in new)
 b = C.BOOKS["pairs_usgate"]
