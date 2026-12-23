@@ -262,8 +262,8 @@
    "start_cash": 10000.0
   },
   "consistent": {
-   "cash": 5047.448417475767,
-   "fees": 2486.503311710851,
+   "cash": 4947.448417475767,
+   "fees": 2489.8616108169153,
    "pending": {},
    "positions": {
     "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1:460038358699926099404716693872806615579078016512948705434168138812463513601": {
@@ -682,6 +682,22 @@
      "trader_price": 0.19,
      "wallet": "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1"
     },
+    "0x48713ebe39923939aeb7de85b225092808b1950b:790853173241049847669820786867712014250786385782668815914936081222593413120": {
+     "category": "Sports",
+     "condition_id": "0x01bf9b668b75a1bee7fbd8f253d087a66b000000000000000000000000000000",
+     "cost": 96.64170089393573,
+     "event_slug": "nba-dal-gsw-2026-12-22",
+     "fee": 3.3582991060642673,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-23 03:30",
+     "outcome": "Mavericks",
+     "shares": 193.28340178787147,
+     "title": "Spread: Mavericks (-3.5)",
+     "token_id": "790853173241049847669820786867712014250786385782668815914936081222593413120",
+     "trader": "flimsydragon5514",
+     "trader_price": 0.4899999996,
+     "wallet": "0x48713ebe39923939aeb7de85b225092808b1950b"
+    },
     "0x6b707305c410f4c2ae4e2c1c08406abb40b34828:855246081978965684324860790099390064380943812089487179130141961895054147584": {
      "category": "Sports",
      "condition_id": "0x01e40d5846ba16977b75c50edab9f67783000000000000000000000000000000",
@@ -815,7 +831,7 @@
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 9161.399114463262,
+   "cash": 9061.399114463262,
    "fees": 55.45445499886607,
    "pending": {
     "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1:769672773903670369129117452697940878340194132086879847163024377212588523521": {
@@ -836,6 +852,25 @@
      "trader_price": 0.58,
      "tx": "0x2b7c86d877edac8c71d5604143c8e710668ee880389e1f018eeafdea92e08d0b",
      "wallet": "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1"
+    },
+    "0x48713ebe39923939aeb7de85b225092808b1950b:790853173241049847669820786867712014250786385782668815914936081222593413120": {
+     "bid": 0.4899999996,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0x01bf9b668b75a1bee7fbd8f253d087a66b000000000000000000000000000000",
+     "event_slug": "nba-dal-gsw-2026-12-22",
+     "market_slug": "nba-dal-gsw-2026-12-22-spread-away-3pt5",
+     "outcome": "Mavericks",
+     "posted_ts": 1797996728,
+     "time_utc": "2026-12-23 03:30",
+     "title": "Spread: Mavericks (-3.5)",
+     "token_id": "790853173241049847669820786867712014250786385782668815914936081222593413120",
+     "trade_ts": 1797996656,
+     "trader": "flimsydragon5514",
+     "trader_price": 0.4899999996,
+     "tx": "0x7070d52bf3660f3f0b1bfc0f5ae04c1196562414cc56162b04b0ca84e7ee8210",
+     "wallet": "0x48713ebe39923939aeb7de85b225092808b1950b"
     }
    },
    "positions": {
@@ -41346,7 +41381,7 @@
    "positions": {
     "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:460552328559075482137439889333627421540820461052327073108402845409005797376": {
      "category": "Sports",
-     "co_checks": 271,
+     "co_checks": 272,
      "co_hit": {
       "0.05": [
        0.03,
@@ -41391,7 +41426,7 @@
     },
     "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:605339370500239112592855835428801055854749695565929158077331787530211688449": {
      "category": "Sports",
-     "co_checks": 830,
+     "co_checks": 831,
      "co_hit": {},
      "co_last": 0.41000000000000003,
      "co_max": 0.53,
@@ -41415,7 +41450,7 @@
     },
     "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:759465134975282297786556656806349157446992381180960180567519858201215369217": {
      "category": "Sports",
-     "co_checks": 736,
+     "co_checks": 737,
      "co_hit": {
       "0.05": [
        0.03,
@@ -42058,7 +42093,7 @@
    "positions": {
     "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:460552328559075482137439889333627421540820461052327073108402845409005797376": {
      "category": "Sports",
-     "co_checks": 271,
+     "co_checks": 272,
      "co_hit": {
       "0.05": [
        0.03,
@@ -42102,7 +42137,7 @@
     },
     "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:605339370500239112592855835428801055854749695565929158077331787530211688449": {
      "category": "Sports",
-     "co_checks": 830,
+     "co_checks": 831,
      "co_hit": {},
      "co_last": 0.41000000000000003,
      "co_max": 0.53,
@@ -42125,7 +42160,7 @@
     },
     "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:759465134975282297786556656806349157446992381180960180567519858201215369217": {
      "category": "Sports",
-     "co_checks": 736,
+     "co_checks": 737,
      "co_hit": {
       "0.05": [
        0.03,
@@ -42278,7 +42313,7 @@
   "consistent:0x40c5a949d84bbe1eecef2fb74a6d53c9a05f1c18": 1796077486,
   "consistent:0x44b637282c62c62eb96f79ab8952b9bb0c63672a": 1796590477,
   "consistent:0x48185887c8dc95de60ee89722f1d0ee7894cbf0b": 1797207789,
-  "consistent:0x48713ebe39923939aeb7de85b225092808b1950b": 1797987098,
+  "consistent:0x48713ebe39923939aeb7de85b225092808b1950b": 1797996709,
   "consistent:0x4892c821a5b14fff5972f7e509d2db2f752f5661": 1797250428,
   "consistent:0x4f0eaecdea458c5ec4a248ce6a8443975bae0200": 1797177964,
   "consistent:0x5091f69b787e121e036d865cd1c4d55ad61e215c": 1797986792,
@@ -42344,7 +42379,7 @@
   "consistent_limit:0x40c5a949d84bbe1eecef2fb74a6d53c9a05f1c18": 1796077486,
   "consistent_limit:0x44b637282c62c62eb96f79ab8952b9bb0c63672a": 1796590477,
   "consistent_limit:0x48185887c8dc95de60ee89722f1d0ee7894cbf0b": 1797207789,
-  "consistent_limit:0x48713ebe39923939aeb7de85b225092808b1950b": 1797987098,
+  "consistent_limit:0x48713ebe39923939aeb7de85b225092808b1950b": 1797996709,
   "consistent_limit:0x4892c821a5b14fff5972f7e509d2db2f752f5661": 1797250428,
   "consistent_limit:0x4f0eaecdea458c5ec4a248ce6a8443975bae0200": 1797177964,
   "consistent_limit:0x5091f69b787e121e036d865cd1c4d55ad61e215c": 1797986792,
@@ -42389,9 +42424,9 @@
   "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796616295,
   "consistent_limit:0xf7f0d598206bab7f3ebaaca96ad7e13dd8a6def5": 1797992201,
   "consistent_limit:0xfcbe3a79a2d0427f33e529c37413cff422c80c7a": 1797996556,
-  "conviction:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797996632,
+  "conviction:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797996677,
   "conviction:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1797993356,
-  "conviction:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797996572,
+  "conviction:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797996674,
   "conviction:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797927437,
   "conviction:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797996404,
   "conviction_live:0x1800565111f3d3028f93fb0fe46bb802c75f2faa": 1797983554,
@@ -42428,12 +42463,12 @@
   "edge_sized_usgate:0x45185b026c729f2caf1b01f6230db5d22e81db24": 1797996601,
   "edge_sized_usgate:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796678228,
   "edge_sized_usgate:0x4f1d5ae26fc31472966e951af3183308736d8de2": 1797996272,
-  "edge_sized_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797996632,
+  "edge_sized_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797996677,
   "edge_sized_usgate:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796700494,
   "edge_sized_usgate:0x54ce7dd357766fc3255645e55ef41edd51cc9f80": 1797992438,
   "edge_sized_usgate:0x5559149a3cad2939ddadbbb7b52a4a48b0cb7c30": 1797993413,
   "edge_sized_usgate:0x56280cd4cf8f902b3971338ddb04038e9dbfabbc": 1797994057,
-  "edge_sized_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797996572,
+  "edge_sized_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797996674,
   "edge_sized_usgate:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797274820,
   "edge_sized_usgate:0x96020c20842a5175e3e0aeef7843d1dbb7bc4d02": 1797971807,
   "edge_sized_usgate:0x970998da056e60c707d9b1fc55cfdf3d68c252ab": 1797991408,
@@ -42456,16 +42491,16 @@
   "edge_sized_usgate:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1797994178,
   "edge_sized_usgate:0xeecca68c6ba447d104fe8945aa143344dd858392": 1797990709,
   "edge_sized_usgate:0xf64745161e46cbd2143f021edd92cf6bed850ccb": 1797991571,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797996632,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797996632,
-  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797996632,
-  "hrh_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797996632,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797996677,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797996677,
+  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797996677,
+  "hrh_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797996677,
   "millionaires:0x44c1dfe43260c94ed4f1d00de2e1f80fb113ebc1": 1796151890,
   "millionaires:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
   "millionaires:0x54ce7dd357766fc3255645e55ef41edd51cc9f80": 1797992438,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797996572,
+  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797996674,
   "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
@@ -42483,7 +42518,7 @@
   "millionaires_limit:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires_limit:0x54ce7dd357766fc3255645e55ef41edd51cc9f80": 1797992438,
   "millionaires_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797996572,
+  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797996674,
   "millionaires_limit:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_limit:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_limit:0x9f2fe025f84839ca81dd8e0338892605702d2ca8": 1797989587,
@@ -42496,7 +42531,7 @@
   "millionaires_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_mid:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796601189,
   "millionaires_mid:0x54ce7dd357766fc3255645e55ef41edd51cc9f80": 1797992438,
-  "millionaires_mid:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797996572,
+  "millionaires_mid:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797996674,
   "millionaires_mid:0x9f2fe025f84839ca81dd8e0338892605702d2ca8": 1797989587,
   "millionaires_mid:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796601189,
   "millionaires_mid:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796601189,
@@ -42505,7 +42540,7 @@
   "millionaires_mid:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797197330,
   "millionaires_rules:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796678228,
   "millionaires_rules:0x54ce7dd357766fc3255645e55ef41edd51cc9f80": 1797992438,
-  "millionaires_rules:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797996572,
+  "millionaires_rules:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797996674,
   "millionaires_rules:0x9f2fe025f84839ca81dd8e0338892605702d2ca8": 1797989587,
   "millionaires_rules:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796678228,
   "millionaires_rules:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796678228,
@@ -42514,7 +42549,7 @@
   "millionaires_rules:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797197330,
   "millionaires_usgate1c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires_usgate1c:0x54ce7dd357766fc3255645e55ef41edd51cc9f80": 1797992438,
-  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797996572,
+  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797996674,
   "millionaires_usgate1c:0x9f2fe025f84839ca81dd8e0338892605702d2ca8": 1797989587,
   "millionaires_usgate1c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate1c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
@@ -42523,7 +42558,7 @@
   "millionaires_usgate1c:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797197330,
   "millionaires_usgate2c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires_usgate2c:0x54ce7dd357766fc3255645e55ef41edd51cc9f80": 1797992438,
-  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797996572,
+  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797996674,
   "millionaires_usgate2c:0x9f2fe025f84839ca81dd8e0338892605702d2ca8": 1797989587,
   "millionaires_usgate2c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate2c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
@@ -42596,7 +42631,7 @@
   "nonsports_limit:0x45185b026c729f2caf1b01f6230db5d22e81db24": 1797996601,
   "nonsports_limit:0x478e6032636bb01439dc8390381a49a7955e0c83": 1797995731,
   "nonsports_limit:0x48185887c8dc95de60ee89722f1d0ee7894cbf0b": 1797207789,
-  "nonsports_limit:0x48713ebe39923939aeb7de85b225092808b1950b": 1797987098,
+  "nonsports_limit:0x48713ebe39923939aeb7de85b225092808b1950b": 1797996709,
   "nonsports_limit:0x4892c821a5b14fff5972f7e509d2db2f752f5661": 1797250428,
   "nonsports_limit:0x492442eab586f242b53bda933fd5de859c8a3782": 1797978800,
   "nonsports_limit:0x4f0eaecdea458c5ec4a248ce6a8443975bae0200": 1797177964,
@@ -42708,12 +42743,12 @@
   "slices_usgate:0xd0e583f76a339219339d3c17f019460ab7839105": 1797405379,
   "slices_usgate:0xd2655a6685532f307475a7387cb7324514905521": 1797937841,
   "slices_usgate:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1797972988,
-  "slices_usgate:0xec31979eb472b4dbf924a150af38c835b3ee845a": 1797996632,
+  "slices_usgate:0xec31979eb472b4dbf924a150af38c835b3ee845a": 1797996650,
   "slices_usgate:0xeecca68c6ba447d104fe8945aa143344dd858392": 1797962223,
   "slices_usgate:0xf3a6ac44c5c90ff2b4afa4459f71acc2e57971bd": 1797987068,
-  "takentrades:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797996632,
+  "takentrades:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1797996677,
   "takentrades:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1797993356,
-  "takentrades:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797996572,
+  "takentrades:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1797996674,
   "takentrades:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797927437,
   "takentrades:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1797996404,
   "tryout:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
@@ -42893,7 +42928,7 @@
   "us_usgate:0xedbb42bbfc9ad660396989a0aafebdb724f8c766": 1797280518,
   "us_usgate:0xfb88f6a86b877d2704328fc9f1ed63b41f8b0e4c": 1797307409
  },
- "last_run_utc": "2026-12-23 03:30",
+ "last_run_utc": "2026-12-23 03:32",
  "taker_wait": {
   "clv_usgate|0x3d63c19590696a17cb137fd184ec1a44b865919077d91101777700fd9554d561|1614966996620387701432394864791536852850385298297862546604616675898922369024": {
    "book": "clv_usgate",
@@ -43287,34 +43322,6 @@
     "transaction_hash": "0x87dde3a703d539f675b2d6ef1516eb122d8ea3fee501915012972d5a3c5351dd",
     "type": "TRADE",
     "usdc_size": 9.2304
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
-  "conviction|0x940b86cc7155e317ccc4d0b2f6362782007f17964851f3e5ad176a16652847d1|754296268541469754522399795183723856629303504193456765236708495132532408320": {
-   "book": "conviction",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01aaeaa3964f31ad3af8317ddcece17094000000000000000000000000000000",
-    "event_slug": "nba-dal-gsw-2026-12-22",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "VeryLucky888",
-    "outcome": "Mavericks",
-    "outcome_index": 0,
-    "price": 0.47,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 1500.0,
-    "slug": "nba-dal-gsw-2026-12-22-1q-spread-away-0pt5",
-    "timestamp": 1797996056,
-    "title": "1Q Spread: Mavericks (-0.5)",
-    "token_id": "754296268541469754522399795183723856629303504193456765236708495132532408320",
-    "transaction_hash": "0x940b86cc7155e317ccc4d0b2f6362782007f17964851f3e5ad176a16652847d1",
-    "type": "TRADE",
-    "usdc_size": 705.0
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -43766,34 +43773,6 @@
    },
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "conviction|0xef63f2e44dc3bfd96a56d6e4102c553ef58fcb948d7f860143cc27066ca2e874|609749598037443775921113011649682735751979041233593798129478106797251231745": {
-   "book": "conviction",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01591b25981d4643b8b26d1deebbcd40cb000000000000000000000000000000",
-    "event_slug": "nba-dal-gsw-2026-12-22",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "VeryLucky888",
-    "outcome": "No",
-    "outcome_index": 1,
-    "price": 0.5100000176,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 20.408164,
-    "slug": "nba-dal-gsw-2026-12-22-points-yaxel-lendeborg-20pt5",
-    "timestamp": 1797996091,
-    "title": "Yaxel Lendeborg: Points O/U 20.5",
-    "token_id": "609749598037443775921113011649682735751979041233593798129478106797251231745",
-    "transaction_hash": "0xef63f2e44dc3bfd96a56d6e4102c553ef58fcb948d7f860143cc27066ca2e874",
-    "type": "TRADE",
-    "usdc_size": 10.408164
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
   "conviction|0xfb4e96d06879c8af6c8bc38fdd373098cb21984c36b28363c43ab73306095bfc|493973196029987645328005429364702195617123613493058099064930929722779500544": {
    "book": "conviction",
@@ -44579,34 +44558,6 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "takentrades|0x940b86cc7155e317ccc4d0b2f6362782007f17964851f3e5ad176a16652847d1|754296268541469754522399795183723856629303504193456765236708495132532408320": {
-   "book": "takentrades",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01aaeaa3964f31ad3af8317ddcece17094000000000000000000000000000000",
-    "event_slug": "nba-dal-gsw-2026-12-22",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "VeryLucky888",
-    "outcome": "Mavericks",
-    "outcome_index": 0,
-    "price": 0.47,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 1500.0,
-    "slug": "nba-dal-gsw-2026-12-22-1q-spread-away-0pt5",
-    "timestamp": 1797996056,
-    "title": "1Q Spread: Mavericks (-0.5)",
-    "token_id": "754296268541469754522399795183723856629303504193456765236708495132532408320",
-    "transaction_hash": "0x940b86cc7155e317ccc4d0b2f6362782007f17964851f3e5ad176a16652847d1",
-    "type": "TRADE",
-    "usdc_size": 705.0
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
   "takentrades|0x9b3c711898e0ce8140489ef8745872a483d5f8f3006c37df9fb3b39cfc9413b5|665001969073714642725922682025767955683540714509939834069457566846083399680": {
    "book": "takentrades",
    "tr": {
@@ -45054,34 +45005,6 @@
    },
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "takentrades|0xef63f2e44dc3bfd96a56d6e4102c553ef58fcb948d7f860143cc27066ca2e874|609749598037443775921113011649682735751979041233593798129478106797251231745": {
-   "book": "takentrades",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01591b25981d4643b8b26d1deebbcd40cb000000000000000000000000000000",
-    "event_slug": "nba-dal-gsw-2026-12-22",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "VeryLucky888",
-    "outcome": "No",
-    "outcome_index": 1,
-    "price": 0.5100000176,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 20.408164,
-    "slug": "nba-dal-gsw-2026-12-22-points-yaxel-lendeborg-20pt5",
-    "timestamp": 1797996091,
-    "title": "Yaxel Lendeborg: Points O/U 20.5",
-    "token_id": "609749598037443775921113011649682735751979041233593798129478106797251231745",
-    "transaction_hash": "0xef63f2e44dc3bfd96a56d6e4102c553ef58fcb948d7f860143cc27066ca2e874",
-    "type": "TRADE",
-    "usdc_size": 10.408164
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
   "takentrades|0xfb4e96d06879c8af6c8bc38fdd373098cb21984c36b28363c43ab73306095bfc|493973196029987645328005429364702195617123613493058099064930929722779500544": {
    "book": "takentrades",
