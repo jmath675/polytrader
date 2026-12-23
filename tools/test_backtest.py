@@ -94,3 +94,24 @@ U.us_ask = lambda *a: _ask["v"]
 def scored(ask): _ask["v"] = ask; return U.real_copy_us({"price": 0.42, "timestamp": 0, "payout": 1.0}, {})[0]
 assert [scored(a) for a in (0.43, 0.42, 0.37, 0.36)] == [False, True, True, False]
 print("ok, scout fake asks")
+
+# pull_history --leans: specialists per sport and bet type, using only each week's past
+sys.argv = ["x", "--since", "2025-11-01", "--until", "2026-03-01", "--leans", "--work", "/tmp/bt_test"]
+from backtest import pull_history as H
+nights = [f"nba-a-b-2025-12-{d:02d}" for d in range(1, 13)]
+pre = {"under_fan": {(s, "total") for s in nights}, "casual": {(s, "total") for s in nights[:5]}, "ml_fan": {(s, "ml") for s in nights[:9]}}
+assert H.lean_pool(pre) == {"under_fan", "ml_fan"}            # 8+ in one bet type
+assert H.lean_pool(pre, top=0) == set()
+bets = lambda w, k, sector: [{"wallet": w, "event_slug": "nba-a-b", "timestamp": i * 86400, "sector": sector} for i in range(k)]
+some = bets("w1", 30, "nba under") + bets("w2", 29, "nba under") + bets("w3", 50, "nba ml dog")
+assert {e["wallet"] for e in H.pickable(some)} == {"w3"}
+assert {e["wallet"] for e in H.pickable(some, lean_n=30)} == {"w1", "w3"}
+
+# leans: score uses the trader's own sport record as the prior in "blend", and small samples are left out
+from backtest import leans as L
+h = pd.DataFrame({"trader": "a", "sport": "nba", "lean": ["nba under"] * 30 + ["nba over"] * 20, "roi": [.5] * 30 + [0.] * 20})
+g = L.score(h, "lean")
+assert list(g.sector) == ["nba under"] and abs(g.score.iloc[0] - 15 / 130) < 1e-9
+prior = h.groupby(["trader", "sport"]).roi.agg(lambda r: .2)
+assert abs(L.score(h, "lean", prior=prior).score.iloc[0] - 35 / 130) < 1e-9
+print("lean pool and lean scores ok")
