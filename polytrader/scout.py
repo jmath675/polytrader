@@ -201,11 +201,11 @@ def us_market_candidates(since_ts, log=print, evs=None):
     return [{"wallet": w, "name": names[w] or w[:10], "boards": ["us_markets"]} for w in top]
 
 
-def entries_for(wallet, since_ts):
-    """First BUY of each outcome token since since_ts, with the other-side-held flag."""
+def entries_for(wallet, since_ts, until_ts=None):
+    """First BUY of each outcome token since since_ts (up to until_ts), with the other-side-held flag."""
     fills, cur = [], None
     while True:
-        p = {"user": wallet, "limit": 1000}
+        p = {"user": wallet, "limit": 1000, **({"start": int(since_ts), "end": int(until_ts)} if until_ts else {})}
         if cur: p["cursor"] = cur
         d = get(f"{DATA}/trades", p) or {}
         rows = d.get("data", [])

@@ -21,10 +21,11 @@ ap.add_argument("--max-entries", type=int, default=8000, help="drop wallets with
 ap.add_argument("--hours", type=float, default=5.5, help="stop cleanly after this long; re-run to resume")
 ap.add_argument("--wide", action="store_true", help="the live scout's pool: each week's 3,000 most active wallets over 120 days")
 ap.add_argument("--leans", action="store_true", help="--wide plus each week's 300 most active pre-game bettors per sport and bet type")
+ap.add_argument("--intl", action="store_true", help="--wide before Polymarket US existed: international sports events, copied at the trader's own price")
 ap.add_argument("--work", default=os.environ.get("BT_WORK", "bt_work"))
 ap.add_argument("--out", default=os.path.join(os.path.dirname(__file__), "us_copies.csv.gz"))
 A = ap.parse_args()
-A.wide |= A.leans
+A.wide |= A.leans or A.intl
 os.makedirs(A.work, exist_ok=True)
 os.environ.setdefault("POLY_CACHE", os.path.join(A.work, "http.sqlite"))  # settled US prices are cached here
 from shared import api  # noqa: E402
@@ -69,6 +70,17 @@ def chunked(name, keys, fn, threads=16, chunk=1000):
 
 
 def step_events():
+    if A.intl:
+        def day(a):
+            out, off = [], 0
+            while True:
+                q = S._get(f"{S.GAMMA}/events", {"tag_slug": "sports", "closed": "true", "limit": 500, "offset": off,
+                                                 "end_date_min": f"{dt.datetime.fromtimestamp(a, dt.timezone.utc):%Y-%m-%dT%H:%M:%SZ}",
+                                                 "end_date_max": f"{dt.datetime.fromtimestamp(a + 86400, dt.timezone.utc):%Y-%m-%dT%H:%M:%SZ}"}) or []
+                out += [e["slug"] for e in q if re.search(r"-\d{4}-\d\d-\d\d$", e["slug"]) and not S.US_SKIP.match(e["slug"])]
+                if not q: return out
+                off += len(q)
+        return sorted({s for ss in chunked("intl_events", list(range(SINCE, UNTIL, 86400)), day).values() for s in ss})
     path = os.path.join(A.work, "us_events.json")
     if not os.path.exists(path):
         evs = {}
@@ -128,7 +140,7 @@ def buyers(c):
 
 def entries(w):
     S.FILL_CAP = 50_000
-    es = S.entries_for(w, SINCE)
+    es = S.entries_for(w, SINCE, UNTIL if A.intl else None)
     return es if len(es) <= A.max_entries else []
 
 
@@ -234,7 +246,7 @@ def main():
         gs = S.ts_of(m.get("game_start"))
         if p is None or gs is None:   # pre-game sports bets with a listed start only
             continue
-        slug, side = U.match(e, m)
+        slug, side = (e["condition_id"], str(e["token_id"])) if A.intl else U.match(e, m)
         if slug:
             keep.append({**e, "payout": p, "gs": gs, "us_slug": slug, "us_side": side,
                          "smt": smt(e["title"])})
@@ -249,12 +261,12 @@ def main():
     if A.wide: keep = pickable(keep, lean_n=30 if A.leans else 0)
     log(f"{len(keep)} resolved pre-game entries matched to a US market")
     key = lambda e: f'{e["us_slug"]}|{e["us_side"]}|{e["timestamp"]}'
-    asks = chunked("us_asks", [key(e) for e in keep],
+    asks = {key(e): [e["price"]] * 2 for e in keep} if A.intl else chunked("us_asks", [key(e) for e in keep],
                    lambda k: [U.us_ask(k.split("|")[0], k.split("|")[1], int(k.split("|")[2]) + d) for d in (30, 60)])
     # closing mid of our side 2 min before the start, minus our ask 30s after the trader. Books wider than 6c are left out
     ck = lambda e: f'{e["us_slug"]}|{e["us_side"]}|{int(e["gs"]) - 120}'
     opp = {"long": "short", "short": "long"}
-    closes = chunked("us_closes", [ck(e) for e in keep],
+    closes = {ck(e): [None, None] for e in keep} if A.intl else chunked("us_closes", [ck(e) for e in keep],
                      lambda k: [U.us_ask(k.split("|")[0], s, int(k.split("|")[2])) for s in (k.split("|")[1], opp[k.split("|")[1]])])
     df = pd.DataFrame([{"trader": e["wallet"][:10], "ts": e["timestamp"], "event": e["event_slug"],
                         "title": f'{str(e["event_slug"]).split("-")[0]} {e["smt"]}', "price": e["price"], "payout": e["payout"],

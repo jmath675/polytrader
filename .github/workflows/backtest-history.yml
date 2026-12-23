@@ -9,13 +9,13 @@ on:
         description: "Start date (YYYY-MM-DD)"
         default: "2025-11-01"
       wide:
-        description: "1 = the live scout's wider pool (us_copies_wide.csv.gz), leans = plus specialists per sport and bet type (us_copies_leans.csv.gz)"
+        description: "1 = the live scout's wider pool (us_copies_wide.csv.gz), leans = plus specialists per sport and bet type (us_copies_leans.csv.gz), intl = international bets before Nov 2025 (us_copies_intl.csv.gz)"
         default: ""
       chain:
         description: "Leave empty for fresh data. Set by the job when it resumes itself"
         default: ""
 concurrency:
-  group: backtest-history
+  group: backtest-history-${{ inputs.wide }}
   cancel-in-progress: false
 permissions:
   contents: write
@@ -42,7 +42,7 @@ jobs:
         id: pull
         run: |
           set +e
-          python -m backtest.pull_history --since "${{ inputs.since }}" --hours 5.2 ${{ inputs.wide == 'leans' && '--leans --out backtest/us_copies_leans.csv.gz' || inputs.wide && '--wide --out backtest/us_copies_wide.csv.gz' || '' }}
+          python -m backtest.pull_history --since "${{ inputs.since }}" --hours 5.2 ${{ inputs.wide == 'intl' && '--intl --until 2025-11-01 --out backtest/us_copies_intl.csv.gz' || inputs.wide == 'leans' && '--leans --out backtest/us_copies_leans.csv.gz' || inputs.wide && '--wide --out backtest/us_copies_wide.csv.gz' || '' }}
           code=$?
           echo "code=$code" >> "$GITHUB_OUTPUT"
           [ $code -eq 0 ] || [ $code -eq 3 ]
