@@ -155,10 +155,9 @@ US_SKIP = re.compile(r"^(setka|itf|ebf|ebb|utr|czechligapro|wtt|gold|silver|wti|
 US_MIN_VOL, US_MIN_BET, US_MIN_EVENTS, US_MAX_WALLETS, MAX_ENTRIES = 20_000, 200, 8, 1500, 1000
 
 
-def us_events(since_ts, until_ts, full=False):
+def us_events(since_ts, until_ts):
     """All Polymarket US events ending in the window (slug, category). Also fills US_CACHE.
-    full: stop on an empty page, not a short one. Pages of 99 come mid-list and once ended discovery at 3,999 events. The live
-    scout (--us) still stops on a short page until the user OKs the change, since it can change who real money copies."""
+    Stops on an empty page, not a short one: pages of 99 come mid-list and once ended discovery at 3,999 events."""
     a = dt.datetime.fromtimestamp(since_ts, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     b = dt.datetime.fromtimestamp(until_ts, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     out, off = {}, 0
@@ -168,7 +167,7 @@ def us_events(since_ts, until_ts, full=False):
         for p in pages:
             for e in (p or {}).get("events") or []:
                 if e.get("slug"): out[e["slug"]] = e.get("category")
-        if any(p is not None and len(p.get("events") or []) < (1 if full else 100) for p in pages) or off > 600_000: break
+        if any(p is not None and not p.get("events") for p in pages) or off > 600_000: break
         off += 4000
     US_CACHE.update({i: True for s in out for i in api.intl_slugs(s)})
     return out
@@ -646,7 +645,7 @@ def main_pairs():
     now = time.time()
     since = now - PAIR_DAYS * 86400
     log = lambda *a: print(*a, flush=True)
-    names = {c["wallet"]: c["name"] for c in candidates() + us_market_candidates(since, log=log, evs=us_events(since, now, full=True))}
+    names = {c["wallet"]: c["name"] for c in candidates() + us_market_candidates(since, log=log, evs=us_events(since, now))}
     ents = []
     with ThreadPoolExecutor(8) as ex:
         for es in ex.map(lambda w: entries_for(w, since), list(names)):
