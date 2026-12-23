@@ -67,4 +67,4 @@ jobs:
           if [ "${{ inputs.wide }}" = leans ]; then python -m backtest.leans backtest/us_copies_leans.csv.gz > backtest/leans_results.txt 2>&1 || true; git add backtest/leans_results.txt; fi
           git add backtest/us_copies.csv.gz backtest/results.csv backtest/RESULTS.svg backtest/sectors_results.csv
           git diff --cached --quiet || git commit -m "backtest data since ${{ inputs.since }} $(date -u +%Y-%m-%d)"
-          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 10; done
+          for i in 1 2 3 4; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q && break; sleep 10; done
