@@ -7,7 +7,7 @@ _Updated 2026-12-23. Where things stand now, not a log. Test numbers live in `id
 - **Which bets:** trades they took themselves, pre-game, 15-85c, not in the last 15 min, US ask at or below their price.
 - **Off:** NBA moneyline favourites (`state/sectors.json`).
 - **Dec 23 audit: the maths is right, the edge is not there.** The +5.0% rebuilds exactly, but no-skill luck gets that close 1 time in 8 (`no_skill_check`), and the picks gain 0.3c on the closing price against a 1.5c fee, about -3% a bet (`live_rule_vs_close`).
-- **Judge every copy rule by the closing price from now on**, not by profit: it settles in weeks, profit needs years. Asked Josh whether to pause real bets.
+- **Judge every copy rule by the closing price from now on**, not by profit: it settles in weeks, profit needs years. Josh chose to keep $15 real bets on (Dec 23).
 ## On paper
 - `sports_usgate`, `both_usgate` (Dec 23): top 5 per sport skipping weak sports, and that plus the 5 pairs with no double bets. Fair backtest +3.5%, +4.7%, thin recent half (`sport_gate`, `both_rules`).
 - `agree_dollars`: the old live top 5 only in their top-10 sports, stake follows their dollars (5x cap). Best lead, found after many looks: judge it on new bets only, at 100+ settled.
