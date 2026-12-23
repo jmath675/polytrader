@@ -136,8 +136,8 @@ def trader_rule(wallet):
 
 def book_wallets(name, cfg):
     out = _book_wallets(name, cfg)
-    if cfg.get("live_only"):  # Dec 14: live books copied only the top 5 traders (config.TOP5_TRADERS); on paper since Dec 22
-        out = {w: n for w, n in out.items() if n in C.TOP5_TRADERS}
+    if cfg.get("live_only"):  # Dec 14: live books copy only traders who pass the automatic keep rule (config.LIVE_TRADERS)
+        out = {w: n for w, n in out.items() if n in C.LIVE_TRADERS}
     return out
 
 
@@ -158,7 +158,7 @@ def _book_wallets(name, cfg):
     scout = load(os.path.join(C.STATE, "scout.json"), {})
     if cfg.get("source") == "scout":
         return {w: v["name"] for w, v in scout.get("pool", {}).items()}
-    if cfg.get("source") in ("scout_slices", "scout_pairs"):
+    if cfg.get("source") in C.SLICE_SOURCES:
         return {x["wallet"]: x["name"] for x in load(os.path.join(C.STATE, cfg["source"] + ".json"), {}).get("slices", [])}
     if cfg.get("source") == "scout_us":
         return {w: v["name"] for w, v in load(os.path.join(C.STATE, "scout_us.json"), {}).get("pool", {}).items()}
@@ -176,6 +176,12 @@ def _book_wallets(name, cfg):
     if cfg.get("include_promoted"):
         wallets.update({w: v["name"] for w, v in scout.get("promoted", {}).items()})
     return wallets
+
+
+def real_wallets():
+    """Whoever our open real bets were copied from: watched until those bets close, picked or not."""
+    bk = load(PORTFOLIO, {"books": {}})["books"].get(live_orders.book_name(), {})
+    return {p["wallet"].lower() for p in bk.get("positions", {}).values()}
 
 
 def drain_queue():
@@ -224,7 +230,8 @@ def main(fast=False):
     t0 = now_ts()
 
     # 0: trades seen on the live feed (about 1s after they happen), handled right away
-    for wallet, tr in drain_queue():
+    queued = drain_queue()
+    for wallet, tr in queued:
         for bname, cfg in C.BOOKS.items():
             names = {w.lower(): (w, n) for w, n in book_wallets(bname, cfg).items()}
             if wallet not in names: continue
@@ -246,6 +253,7 @@ def main(fast=False):
         except Exception as e:
             print(f"[{v['book']}] {v['trader']}: taker re-check error: {e}")
             pf.setdefault("taker_wait", {})[k] = v
+    live_orders.follow_sells(pf, log_fill, queued if fast else None)   # real bets follow their trader's sells
     if fast:
         save(PORTFOLIO, pf)
         if _cache is not None:
@@ -384,7 +392,7 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                 log_fill({**base, "action": "SKIP", "category": mi["category"],
                           "note": f"skipped: trader loses to the closing line in {sl}"})
                 return
-        if cfg.get("source") in ("scout_slices", "scout_pairs"):  # copy a trader only in the sports where the scout picked them
+        if cfg.get("source") in C.SLICE_SOURCES:  # copy a trader only in the sports where the scout picked them
             sport = str(tr.get("event_slug") or "").split("-")[0]
             if sport not in {x["sport"] for x in load(os.path.join(C.STATE, cfg["source"] + ".json"), {}).get("slices", [])
                              if x["wallet"] == wallet}:
@@ -412,7 +420,7 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                 start = None  # no game start time (most non-sports markets)
             if start is None and cfg.get("pregame_only"):
                 return  # can't tell pre-game from in-game
-            if start is not None and (tr["timestamp"] >= start or now_ts() >= start):
+            if start is not None and (tr["timestamp"] >= start or (cfg.get("max_under") and now_ts() >= start)):
                 return  # in-game when they traded, or by the time we saw it
             if cfg.get("min_minutes_before") and start is not None and start - tr["timestamp"] < 60 * cfg["min_minutes_before"]:
                 return  # Dec 14: last-minute bets lose on US prices (research/us_wf: -4.6% vs -1.1%; kept traders -5.9% vs +5.0%)
@@ -579,11 +587,6 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                   "note": f"trader sold {frac:.0%} of position. {note}".strip()})
         if p["shares"] < 0.01:
             del bk["positions"][pid]
-        if bname in C.LIVE_BOOKS or bname in C.PAST_LIVE_BOOKS:  # real bets opened under the old rule still follow sells
-            try:
-                live_orders.sell(_PF, pid, frac, tr["price"], tr.get("transaction_hash", ""), log_fill)
-            except Exception as e:
-                print(f"real sell error on {base['title']}: {e}")
 
 
 _pnl_cache = {}

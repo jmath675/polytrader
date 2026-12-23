@@ -6,7 +6,8 @@ you do steps 1-6 yourself. Claude never sets the live switch or handles your key
 
 ## What it does (`polytrader/live_orders.py`)
 - Copies only the live books' BUYs that pass the US price gate: one **limit, immediate-or-cancel** order at the
-  trader's price or better. Nothing ever rests on the book. Trader sells are mirrored the same way.
+  trader's price or better. Nothing ever rests on the book. Trader sells are mirrored the same way,
+  until our bet closes, even if that trader is no longer picked.
 - One real position per game (never both sides, never the same bet twice).
 - Every live order is previewed first, sent once with an `Idempotency-Key`, and **never retried**.
 - Logs every decision to `state/live/orders.csv` with the paper US price next to the real fill (`slip_c`).

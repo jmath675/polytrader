@@ -619,18 +619,26 @@ def main_us():
 
 
 PAIR_DAYS, PAIR_MIN_COPIES, PAIR_MIN_RET, PAIR_TOP, PAIR_MAX_ENTRIES = 120, 50, 0.05, 5, 6000
+SPORT_MIN_SCORE = 0.10   # shrunk return a trader needs in a sport; a sport where nobody has it is skipped
 
 
 def pick_pairs(copies, names):
-    """copies: {(wallet, sport): [return per copy]} -> the best pairs by return shrunk toward 0 by 100 breakeven copies."""
+    """copies: {(wallet, sport): [return per copy]} -> three pick lists, best first by return shrunk toward 0 by 100 breakeven
+    copies: "pairs" (top 5 overall), "sports" (top 5 in each sport with a score of 10%+), "both" (either, once each)."""
     rows = [(w, sp, len(r), sum(r) / len(r)) for (w, sp), r in copies.items() if len(r) >= PAIR_MIN_COPIES]
-    rows = sorted((x for x in rows if x[3] > PAIR_MIN_RET), key=lambda x: -x[3] * x[2] / (x[2] + SLICE_SHRINK))
-    return [{"wallet": w, "name": names.get(w, w[:10]), "sport": sp, "copies": n, "ret": round(m, 4)} for w, sp, n, m in rows[:PAIR_TOP]]
+    score = lambda x: x[3] * x[2] / (x[2] + SLICE_SHRINK)
+    rows = sorted((x for x in rows if x[3] > PAIR_MIN_RET), key=lambda x: -score(x))
+    good, sports = [x for x in rows if score(x) >= SPORT_MIN_SCORE], []
+    for x in good:
+        if sum(y[1] == x[1] for y in sports) < PAIR_TOP: sports.append(x)
+    pairs = rows[:PAIR_TOP]
+    fmt = lambda xs: [{"wallet": w, "name": names.get(w, w[:10]), "sport": sp, "copies": n, "ret": round(m, 4)} for w, sp, n, m in xs]
+    return {"pairs": fmt(pairs), "sports": fmt(sports), "both": fmt([x for x in rows if x in pairs or x in sports])}
 
 
 def main_pairs():
-    """Who real money copies (Dec 22): the 5 best trader + sport pairs over 120 days, scored like backtest/ (ideas.csv
-    pairs_long_record). Writes state/scout_pairs.json."""
+    """Who the pairs, sports and both paper books copy: trader + sport pairs over 120 days, scored like backtest/ (ideas.csv
+    wide_pool_rules, sport_gate). Writes state/scout_pairs.json, scout_sports.json and scout_both.json."""
     global US_MIN_BET, US_MAX_WALLETS, FILL_CAP
     from .us_prices import real_copy_us
     US_MIN_BET, US_MAX_WALLETS, FILL_CAP = 100, 3000, 50_000
@@ -655,13 +663,15 @@ def main_pairs():
     with ThreadPoolExecutor(8) as ex:
         for (k, _), (ok, ret) in zip(jobs, ex.map(lambda j: real_copy_us(j[1], mk[j[1]["condition_id"]]), jobs)):
             if ok: copies.setdefault(k, []).append(ret)
-    pairs = pick_pairs(copies, names)
-    log("pairs: " + ", ".join(f"{x['name'][:16]} {x['sport']} {x['ret']:+.0%} on {x['copies']}" for x in pairs))
-    if not pairs: raise SystemExit("no pair passes: keeping the old picks")
-    with open(os.path.join(C.STATE, "scout_pairs.json"), "w") as f:
-        json.dump({"updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"), "lookback_days": PAIR_DAYS,
-                   "rule": f"trader x sport: {PAIR_MIN_COPIES}+ gated US copies in {PAIR_DAYS}d, return > {PAIR_MIN_RET:.0%}, "
-                   f"top {PAIR_TOP} by shrunk return", "slices": pairs}, f, indent=1)
+    picks = pick_pairs(copies, names)
+    if not picks["pairs"]: raise SystemExit("no pair passes: keeping the old picks")
+    rule = f"trader x sport: {PAIR_MIN_COPIES}+ gated US copies in {PAIR_DAYS}d, by shrunk return: "
+    for k, what in (("pairs", f"top {PAIR_TOP} over {PAIR_MIN_RET:.0%}"), ("sports", f"top {PAIR_TOP} per sport, score {SPORT_MIN_SCORE:.0%}+"),
+                    ("both", "pairs or sports, once each")):
+        log(f"{k}: " + ", ".join(f"{x['name'][:16]} {x['sport']} {x['ret']:+.0%} on {x['copies']}" for x in picks[k]))
+        with open(os.path.join(C.STATE, f"scout_{k}.json"), "w") as f:
+            json.dump({"updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"), "lookback_days": PAIR_DAYS,
+                       "rule": rule + what, "slices": picks[k]}, f, indent=1)
 
 
 def main_millionaires():

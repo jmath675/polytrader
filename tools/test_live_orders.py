@@ -90,6 +90,7 @@ import copy
 p0 = {"trader": "a", "title": "t", "outcome": "o", "category": "c", "us_slug": "s", "shares": 8.0, "cost": 4.0, "fee": 0.1, "long": True,
       "condition_id": "c", "token_id": "tok", "event_slug": "e"}
 pf["books"][L.book_name()]["positions"]["w:tok"] = copy.deepcopy(p0)
+L.held = lambda slug: 1000.0
 for tx in ("txA", "txB", "txA", "txB"):   # two paper books replay the same two half sells
     L.sell(pf, "w:tok", 0.5, 0.54, tx, fills.append)
 assert len(sent) == 3 and [s["quantity"] for s in sent[1:]] == [4.0, 2.0], sent[1:]
@@ -111,4 +112,55 @@ sp = L.account_split({"cash": 1990.0, "start_cash": 2000, "positions": {}})
 assert sp == {"value": 1980.0, "deposits": 1900.0, "pnl": 80.0, "bot_pnl": 10.0, "manual_pnl": 70.0}, sp
 os.environ.pop("POLYMARKET_LIVE_TRADING")
 assert L.account_split({}) is None                                   # dry run: no account
-print("ok")
+
+# --- real bets follow their trader's sells, whoever is a live pick now ---
+T = lambda side, size, ts, tx, px=0.5, tok="tok": {"side": side, "size": str(size), "timestamp": ts, "transaction_hash": tx, "price": px, "token_id": tok}
+assert L.kept([T("BUY", 100, 1, "a")], 100) == 1
+assert L.kept([T("BUY", 100, 1, "a"), T("SELL", 25, 2, "b"), T("SELL", 25, 3, "c")], 50) == 0.5      # two steps, half left
+assert L.kept([T("BUY", 100, 1, "a"), T("SELL", 50, 2, "b"), T("BUY", 200, 3, "c")], 250) == 0.5     # adding later is not selling
+assert L.kept([T("SELL", 40, 1, "z"), T("BUY", 100, 1, "a")], 100) == 1                              # sold before our copy
+assert L.kept([T("BUY", 100, 1, "a"), T("SELL", 99.5, 2, "b")], 0.5) == 0                            # dust left = all sold
+assert L.kept([T("BUY", 100, 1, "a"), T("SELL", 5, 2, "b"), T("BUY", 200, 3, "c")], 95) is None         # last buy not in the size yet
+assert L.kept([T("BUY", 100, 1, "a"), T("SELL", 25, 2, "b")], 0) is None                             # empty answer: not a full exit
+op = "2026-12-15 00:00"; t0 = int(L._opened({"opened_utc": op}))
+trades, now_size, polls = [T("BUY", 100, t0 + 5, "b1")], [100.0], []
+class FakeApi:
+    @staticmethod
+    def activity_since(w, since): polls.append(w); assert since < t0; return list(trades)
+    @staticmethod
+    def position_size(w, c, t): return now_size[0]
+L.api = FakeApi
+L.held = lambda slug: 1000.0
+pos = lambda: {**copy.deepcopy(p0), "wallet": "0xDropped", "opened_utc": op, "shares": 20.0}
+bk = pf["books"][L.book_name()]; bk["positions"] = {"0xDropped:tok": pos()}
+os.environ["POLYMARKET_LIVE_TRADING"] = "1"
+bk = pf["books"]["real"]; bk["positions"] = {"0xDropped:tok": pos()}
+sent.clear()
+L.follow_sells(pf, fills.append); assert not sent                                                     # no sells yet
+trades.append(T("SELL", 50, t0 + 60, "s1")); now_size[0] = 100.0                                      # position data still lags the sale
+L.follow_sells(pf, fills.append); q1 = sent[-1]["quantity"]; assert 0 < q1 < 10                       # sells too little, never too much
+now_size[0] = 50.0
+L.follow_sells(pf, fills.append); assert sum(s["quantity"] for s in sent) == 10                       # next cycle makes it half
+L.follow_sells(pf, fills.append); assert sum(s["quantity"] for s in sent) == 10                       # nothing new: no order
+open(L.STOP, "w").close(); trades.append(T("SELL", 50, t0 + 90, "s2")); now_size[0] = 0.0
+L.follow_sells(pf, fills.append); assert sum(s["quantity"] for s in sent) == 10                       # STOP holds it back
+os.remove(L.STOP)
+good, L.held = L.held, lambda slug: (_ for _ in ()).throw(requests.Timeout())
+L.follow_sells(pf, fills.append); assert bk["positions"]["0xDropped:tok"]["gone"]                    # size 0 seen once: wait
+L.follow_sells(pf, fills.append); assert "0xDropped:tok" in bk["positions"]                           # account read failed: retried
+L.held = good
+L.follow_sells(pf, fills.append); assert sum(s["quantity"] for s in sent) == 20 and not bk["positions"]
+bk["positions"] = {"0xDropped:tok": pos()}; sent.clear(); L.held = lambda slug: 10.0                  # crash: half already sold, not saved
+L.sell(pf, "0xDropped:tok", 0.5, 0.54, "again", fills.append); assert not sent
+L.held = good
+bk["positions"] = {"0xDropped:tok": pos()}; trades[:] = trades[:1]; polls.clear(); sent.clear(); now_size[0] = 0.0
+L.follow_sells(pf, fills.append, [("0xother", T("SELL", 1, t0 + 9, "q0"))]); assert not polls and not sent   # live feed: only that wallet
+feed = [("0xdropped", T("SELL", 100, t0 + 9, "q1"))]
+L.follow_sells(pf, fills.append, feed); assert not sent
+L.follow_sells(pf, fills.append, feed); assert sent[-1]["quantity"] == 20                             # seen on the feed first
+import time as _t
+bk["positions"] = {"0xDropped:tok": pos()}; sent.clear(); now_size[0] = 950.0                         # held before us, sold 50, just bought 900
+trades[:] = [T("BUY", 100, t0 + 5, "b1"), T("SELL", 50, t0 + 60, "s1"), T("BUY", 900, int(_t.time()) - 30, "b2")]
+L.follow_sells(pf, fills.append); assert not sent                                                     # waits for the size to catch up
+os.environ.pop("POLYMARKET_LIVE_TRADING")
+print("follow sells ok")
