@@ -6,7 +6,7 @@ _Updated 2026-12-23. Where things stand now, not a log. Test numbers live in `id
 - **Who we copy (since Dec 23):** `pairs_usgate`, the 5 best trader + sport pairs over 120 days (50+ copies, > 5%, shrunk return), only in that sport, one bet a game. Re-picked weekly into `state/scout_pairs.json`; no file, no real bets. The old rule (top 5 traders, 60 days) runs on paper.
 - **Which bets:** trades they took themselves, pre-game, 15-85c, not in the last 15 min, US ask at or below their price.
 - **Off:** NBA moneyline favourites (`state/sectors.json`).
-- **Dec 23 audit: the maths is right, the edge is not there.** The +5.0% rebuilds exactly, but no-skill luck gets that close 1 time in 8 (`no_skill_check`), and the picks gain 0.3c on the closing price against a 1.5c fee, about -3% a bet (`live_rule_vs_close`).
+- **Dec 23 audit: the maths is right, the edge is not there.** The +5.0% rebuilds exactly, but no-skill luck gets that close 1 time in 8 (`no_skill_check`), and the picks gain 0.3c on the closing price against a 1.5c fee, about -3% a bet (`live_rule_vs_close`). Bigger stakes, the trader's bet size and year-one winners add nothing after the fee (`unit_size`, `trader_size_groups`, `year_one_winners`).
 - **Judge every copy rule by the closing price from now on**, not by profit: it settles in weeks, profit needs years. Josh chose to keep $15 real bets on (Dec 23).
 ## On paper
 - `sports_usgate`, `both_usgate` (Dec 23): top 5 per sport skipping weak sports, and that plus the 5 pairs with no double bets. Fair backtest +3.5%, +4.7%, thin recent half (`sport_gate`, `both_rules`).
