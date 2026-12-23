@@ -23,10 +23,10 @@ def load_wide(delay):
 
 def verdict(full, late):
     """promising = the 90% range is above zero, the most recent half also made money, and the bets beat the closing price by
-    more than the fee (when the data has closing prices). Not proof, only worth a closer look."""
+    more than the fee (no closing prices = not promising). Not proof, only worth a closer look."""
     if full["bets"] < MIN_BETS:
         return "too few bets"
-    if full["lo90"] > 0 and (late["roi"] or 0) > 0 and (full.get("fair") is None or full["fair"] > 0):
+    if full["lo90"] > 0 and (late["roi"] or 0) > 0 and (full.get("fair") or 0) > 0:
         return "promising"
     return "rejected" if full["hi90"] < 0 else "unclear"
 

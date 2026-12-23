@@ -51,7 +51,7 @@ def load(delay=30, path=DATA):
     e["ask"] = e[f"us_ask{delay}"]
     e = e[gate(e)].copy()
     e["roi"] = copy_roi(e.ask, e.payout)
-    e["fair"] = copy_roi(e.ask, e.us_ask30 + e.clv_c.astype(float) / 100)   # return if the closing price is right: far less luck than roi
+    e["fair"] = copy_roi(e.ask, e.us_ask30 + e.clv_c.astype(float) / 100) if "clv_c" in e else np.nan   # return if the closing price is right: far less luck than roi
     e["settled"] = e.ts + e.hours_before.clip(lower=0) * 3600 + 4 * 3600   # result known ~4h after kickoff
     e["sport"], e["mt"] = e.title.str.split().str[0], e.title.str.split().str[1]
     global WEEKS
