@@ -36,7 +36,7 @@ All in `backtest/`, committed to git, so nothing here expires. One row = a trade
 
 | File (`.csv.gz`) | Covers | Known problems | Already used by |
 |---|---|---|---|
-| `us_copies_wide` | **Main set.** Nov 1 2025 - Dec 21 2026, 602k copies, 2,477 traders, Polymarket US asks 30s and 60s later | `clv_c` = closing mid minus our ask, in cents, on 99% of rows. No bet sizes. Keep `n120` <= 6000 | Nearly every copy rule: **not unseen** |
+| `us_copies_wide` | **Main set.** Nov 1 2025 - Dec 21 2026, 602k copies, 2,477 traders, Polymarket US asks 30s and 60s later. `us_opp30` = the other side's ask at 30s, `us_before` / `us_5m` = our side 60s before and 5 min after | `clv_c` = closing mid minus our ask, in cents, on 99% of rows. No bet sizes. Keep `n120` <= 6000 | Nearly every copy rule: **not unseen** |
 | `us_copies_intl` | Sep 30 2024 - Oct 31 2025, 218k copies, 914 traders | Trader's own price, not a US ask. No closing prices or bet sizes | `unseen_data_check`, `unit_size`, `trader_size_groups`, `year_one_winners`, `fade_losers`: **seen by those rules and close variants** |
 | `us_copies` | Main set's dates, 264k copies | Misses newer traders. Older tests only | Tests before Dec 23 |
 | `us_copies_leans` | Main set plus specialists, 354k copies, already gated | No closing prices | `sector_leans_big_pool` |
@@ -44,7 +44,7 @@ All in `backtest/`, committed to git, so nothing here expires. One row = a trade
 | `us_copies_named` | 25k bets of HomeRunHazard and 13 other hand-picked traders, main set dates | Picked after seeing results. `hot` = HomeRunHazard was up $210k+ in 7 days | `retest.py` |
 | `copy_wallets` | 10-character trader id to full wallet, for new API pulls |  | |
 
-- **Has a strategy been retested, and its ROI:** `strategies.csv`. `python -m backtest.retest` (2 minutes) reruns every copy strategy on both sets and fills its rows; `wide=add` does it too. Model rows are filled by hand.
+- **Has a strategy been retested, and its ROI:** `strategies.csv`. `python -m backtest.retest` (2 minutes) reruns every copy strategy on both sets and fills its rows; `wide=add` does it too. Model rows are filled by hand. `fade_*` columns = betting the other side of the same bets; `lean_*` rows = every bet on one lean.
 - **Add new bets:** run `backtest-history.yml` with `wide=add`. It re-reads the last 4 months of trader lists but only prices bets not saved yet, then commits.
 - **Unseen data:** main-set bets after Dec 21 2026. Write the rule and pass mark down first, then test it there once and add its id to "Already used by".
 - **Test on the main set:** put a rule in `backtest/queue/` (skill `run-backtest`).
