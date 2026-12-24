@@ -13,6 +13,7 @@ Find the row for your task and open only those files. Past tests: `ideas.csv`. C
 | Copy-rule backtests | `backtest/queue/` (new ideas), `nightly.py`, `engine.py`, `ideas.py` (older ideas), data: see "Copy-trading test data" below |
 | Model tests, one sport | `models/{nfl,cbb,nba}/tests/<name>.py`, run from the repo root |
 | Model tests, several sports | `models/tests/`: `all_in`, `confidence`, `multi_source`, `price_moves`, `round3` |
+| Sector pause, paper track | `backtest/sector_pause.py` (weekly, `backtest-history.yml`), `state/sector_pause*.csv` |
 | Copy-trading side studies | `backtest/<name>.py`: `slices`, `sectors`, `cashout`, `trader_scope`, `fade_losers` |
 | Model paper bets | `models/model_bets.py` (hourly, `model-bets.yml`) |
 | NFL model | `models/nfl/predict.py`, `stakes.py` (locked playoff seeds) |
