@@ -51,6 +51,7 @@ def load(delay=30, path=DATA):
     e["ask"] = e[f"us_ask{delay}"]
     e = e[gate(e)].copy()
     e["roi"] = copy_roi(e.ask, e.payout)
+    e["fair"] = copy_roi(e.ask, e.us_ask30 + e.clv_c.astype(float) / 100) if "clv_c" in e else np.nan   # return if the closing price is right: far less luck than roi
     e["settled"] = e.ts + e.hours_before.clip(lower=0) * 3600 + 4 * 3600   # result known ~4h after kickoff
     e["sport"], e["mt"] = e.title.str.split().str[0], e.title.str.split().str[1]
     global WEEKS
@@ -86,12 +87,14 @@ def summarize(parts, seed=1):
     b = pd.concat(parts)
     wk = b.groupby("week").roi.agg(["sum", "size"]).reindex([p.week.iloc[0] for p in parts if len(p)])
     out = dict(traders_wk=round(np.mean([p.npick.iloc[0] if len(p) else 0 for p in parts]), 1), bets=len(b),
-               roi=None, lo90=None, hi90=None, pnl10=round(b.roi.sum() * 10), green=f"{(wk['sum'] > 0).sum()}/{len(parts)}")
+               roi=None, lo90=None, hi90=None, fair=None, pnl10=round(b.roi.sum() * 10), green=f"{(wk['sum'] > 0).sum()}/{len(parts)}")
     if len(b):
         rng = np.random.default_rng(seed)
         boot = [wk.iloc[i]["sum"].sum() / wk.iloc[i]["size"].sum() for i in rng.integers(0, len(wk), (1000, len(wk)))]
         out.update(roi=round(b.roi.mean() * 100, 2), lo90=round(np.percentile(boot, 5) * 100, 1),
                    hi90=round(np.percentile(boot, 95) * 100, 1))
+        if "fair" in b and b.fair.notna().any():
+            out["fair"] = round(b.fair.mean() * 100, 2)
     return out
 
 
@@ -102,8 +105,8 @@ def bar(n=0, ret=-9, clv=None, net_clv=None, top=None, rank="ret"):
         k = s[(s.n >= n) & (s.ret > ret)]
         if clv is not None:
             k = k[k.clv > clv]
-        if net_clv is not None:   # CLV minus fee minus ~1.3c for the 30s delay (research/min_edge)
-            k = k[k.clv - k.fee_c - 1.3 > net_clv]
+        if net_clv is not None:   # clv_c is measured from our own ask, so the copy delay is already in it
+            k = k[k.clv - k.fee_c > net_clv]
         if top:
             k = k.sort_values(rank, ascending=False).head(top)
         return k.index

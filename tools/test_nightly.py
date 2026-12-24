@@ -4,17 +4,19 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import pandas as pd
 from backtest import nightly as N
 
-r = lambda bets, lo, hi, roi=1.0: dict(bets=bets, lo90=lo, hi90=hi, roi=roi)
+r = lambda bets, lo, hi, roi=1.0: dict(bets=bets, lo90=lo, hi90=hi, roi=roi, fair=0.5)
 assert N.verdict(r(299, 5, 9), r(150, 0, 0)) == "too few bets"
 assert N.verdict(r(300, 0.1, 9), r(150, 0, 0)) == "promising"
 assert N.verdict(r(300, 0.1, 9), r(150, 0, 0, roi=-1.0)) == "unclear"    # recent half lost
 assert N.verdict(r(300, 0.1, 9), r(0, None, None, roi=None)) == "unclear"
 assert N.verdict(r(300, -1, 9), r(150, 0, 0)) == "unclear"
+assert N.verdict({**r(300, 0.1, 9), "fair": None}, r(150, 0, 0)) == "unclear"   # no closing prices
+assert N.verdict({**r(300, 0.1, 9), "fair": -2.8}, r(150, 0, 0)) == "unclear"   # won, but did not beat the closing price
 assert N.verdict(r(300, -9, -1), r(150, 0, 0)) == "rejected"
 
 D, T0 = 86400, int(pd.Timestamp("2026-08-03", tz="UTC").timestamp())
 rows = pd.DataFrame({"ts": [T0 + i * D // 8 for i in range(8 * 90)]})
-rows = rows.assign(trader="a", price=0.5, ask=0.5, roi=0.9, clv_c=0.0, hours_before=1.0, settled=rows.ts + 5 * 3600)
+rows = rows.assign(trader="a", price=0.5, ask=0.5, roi=0.9, fair=0.1, clv_c=0.0, hours_before=1.0, settled=rows.ts + 5 * 3600)
 loads = []
 def fake_load(delay):
     loads.append(delay)

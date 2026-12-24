@@ -8,6 +8,7 @@
    and read the US ask 30s and 60s later from the US minute price history.
 
 python -m backtest.pull_history [--since 2025-11-01] [--until YYYY-MM-DD] [--max-wallets 3000] [--hours 5.5]
+--wide --add --out <file> tops up a saved file. Data list: MAP.md, "Copy-trading test data".
 """
 import argparse, bisect, collections, datetime as dt, gzip, json, os, re, time
 from concurrent.futures import ThreadPoolExecutor
@@ -21,10 +22,13 @@ ap.add_argument("--max-entries", type=int, default=8000, help="drop wallets with
 ap.add_argument("--hours", type=float, default=5.5, help="stop cleanly after this long; re-run to resume")
 ap.add_argument("--wide", action="store_true", help="the live scout's pool: each week's 3,000 most active wallets over 120 days")
 ap.add_argument("--leans", action="store_true", help="--wide plus each week's 300 most active pre-game bettors per sport and bet type")
+ap.add_argument("--intl", action="store_true", help="--wide before Polymarket US existed: international sports events, copied at the trader's own price")
+ap.add_argument("--add", action="store_true", help="with --wide: price only the bets missing from --out and append them (re-reads 4 months of trader lists)")
 ap.add_argument("--work", default=os.environ.get("BT_WORK", "bt_work"))
 ap.add_argument("--out", default=os.path.join(os.path.dirname(__file__), "us_copies.csv.gz"))
 A = ap.parse_args()
-A.wide |= A.leans
+A.wide |= A.leans or A.intl or A.add
+assert not (A.add and (A.leans or A.intl)), "--add only works on the --wide file"
 os.makedirs(A.work, exist_ok=True)
 os.environ.setdefault("POLY_CACHE", os.path.join(A.work, "http.sqlite"))  # settled US prices are cached here
 from shared import api  # noqa: E402
@@ -35,6 +39,8 @@ from polytrader.sectors import sector_of, sport_of  # noqa: E402
 T0, DEADLINE = time.time(), time.time() + A.hours * 3600
 ts = lambda d: int(dt.datetime.fromisoformat(d).replace(tzinfo=dt.timezone.utc).timestamp())
 SINCE, UNTIL = ts(A.since), ts(A.until) if A.until else int(time.time()) - 2 * 86400
+OLD = pd.read_csv(A.out) if A.add else None
+if A.add: SINCE = int(OLD.ts.max()) - 120 * 86400   # the live rule scores 120 days, so a newly pickable pair needs that much
 log = lambda *a: print(f"[{(time.time() - T0) / 60:5.1f}m]", *a, flush=True)
 S._cache_db()
 
@@ -69,6 +75,17 @@ def chunked(name, keys, fn, threads=16, chunk=1000):
 
 
 def step_events():
+    if A.intl:
+        def day(a):
+            out, off = [], 0
+            while True:
+                q = S._get(f"{S.GAMMA}/events", {"tag_slug": "sports", "closed": "true", "limit": 500, "offset": off,
+                                                 "end_date_min": f"{dt.datetime.fromtimestamp(a, dt.timezone.utc):%Y-%m-%dT%H:%M:%SZ}",
+                                                 "end_date_max": f"{dt.datetime.fromtimestamp(a + 86400, dt.timezone.utc):%Y-%m-%dT%H:%M:%SZ}"}) or []
+                out += [e["slug"] for e in q if re.search(r"-\d{4}-\d\d-\d\d$", e["slug"]) and not S.US_SKIP.match(e["slug"])]
+                if not q: return out
+                off += len(q)
+        return sorted({s for ss in chunked("intl_events", list(range(SINCE, UNTIL, 86400)), day).values() for s in ss})
     path = os.path.join(A.work, "us_events.json")
     if not os.path.exists(path):
         evs = {}
@@ -128,7 +145,7 @@ def buyers(c):
 
 def entries(w):
     S.FILL_CAP = 50_000
-    es = S.entries_for(w, SINCE)
+    es = S.entries_for(w, SINCE - 120 * 86400 * A.add, UNTIL if A.intl else None)   # --add: n120 needs the 120 days before
     return es if len(es) <= A.max_entries else []
 
 
@@ -139,7 +156,7 @@ def wide_pool(seen, top=3000, days=120):
     past = {w: sorted(day[s] for s in ws if s in day) for w, ws in seen.items()}
     past, out = {w: d for w, d in past.items() if len(d) >= S.US_MIN_EVENTS}, set()
     a, b = (dt.datetime.fromtimestamp(t, dt.timezone.utc).date().toordinal() for t in (SINCE, UNTIL))
-    for t in range(a + 30, b + 7, 7):
+    for t in range(a + (days if A.add else 30), b + 7, 7):
         n = {w: bisect.bisect_left(d, t) - bisect.bisect_left(d, t - days) for w, d in past.items()}
         out |= set(sorted((w for w in n if n[w] >= S.US_MIN_EVENTS), key=lambda w: -n[w])[:top])
     return sorted(out)
@@ -169,7 +186,7 @@ def slim(es, us, days=120):
     ok = [e for e in es if e["event_slug"] in us and .15 <= e["price"] <= .85 and not e["other_side_held"]]
     n = collections.Counter(sport_of(e["event_slug"]) for e in ok)   # under 30 in a sport can never be picked (see pickable)
     return [{**e, "n120": bisect.bisect_right(t, e["timestamp"]) - bisect.bisect_left(t, e["timestamp"] - days * 86400)}
-            for e in ok if n[sport_of(e["event_slug"])] >= 30]
+            for e in ok if A.add or n[sport_of(e["event_slug"])] >= 30]
 
 
 def pickable(keep, n=50, days=120, lean_n=0):
@@ -189,6 +206,40 @@ def pickable(keep, n=50, days=120, lean_n=0):
     return out
 
 
+clv = U.clv   # the live scout scores closing prices the same way
+
+
+def row_key(e):
+    """(trader, ts, price, sport + bet type), the columns a saved row and a fresh entry share."""
+    return e["wallet"][:10], int(e["timestamp"]), round(float(e["price"]), 6), f'{str(e["event_slug"]).split("-")[0]} {e["smt"]}'
+
+
+def saved_rows(old):
+    """{row_key: the game numbers it has} of a saved file."""
+    saved = {}
+    for t, s, p, k, ev in zip(old.trader, old.ts, old.price, old.title, old.event):
+        saved.setdefault((t, int(s), round(float(p), 6), k), set()).add(int(ev))
+    return saved
+
+
+def split_new(keep, picked, old):
+    """[entries to add, {event slug: its number in old}]. Adds the picked pairs' bets and new bets of pairs already in old."""
+    saved = saved_rows(old)
+    pairs = set(zip(old.trader, old.title.str.split().str[0])) | {(e["wallet"][:10], e["event_slug"].split("-")[0]) for e in picked}
+    count = collections.Counter(map(row_key, keep))
+    ids = {e["event_slug"]: next(iter(saved[row_key(e)])) for e in keep   # keys shared by two games can't tell which is which
+           if count[row_key(e)] == 1 and len(saved.get(row_key(e), ())) == 1}
+    return [e for e in keep if row_key(e) not in saved and (e["wallet"][:10], e["event_slug"].split("-")[0]) in pairs], ids
+
+
+def number_events(slugs, ids, start):
+    """Event numbers for slugs: the saved game's number, else a new one from start."""
+    ids = dict(ids)
+    for s in slugs:
+        if s not in ids: ids[s] = start; start += 1
+    return [ids[s] for s in slugs]
+
+
 def main():
     slugs = step_events()
     ev_conds = chunked("event_markets", slugs, conds_leans if A.leans else conds)
@@ -205,6 +256,9 @@ def main():
                 seen.setdefault(w, set()).add(cond_ev[c])
     wallets = sorted((w for w in seen if len(seen[w]) >= S.US_MIN_EVENTS), key=lambda w: -len(seen[w]))[:A.max_wallets]
     if A.wide: wallets = wide_pool(seen)
+    if A.add:
+        old = set(OLD.trader)
+        wallets = sorted(set(wallets) | {w for w in seen if w[:10] in old})
     if A.leans:
         extra = lean_pool(pre) - set(wallets)
         log(f"{len(wallets)} wallets as in --wide, {len(extra)} more specialists")
@@ -220,6 +274,10 @@ def main():
         mk.update(v)
     log(f"{len(ents)} entries, {len(mk)} markets")
     keep = []
+    saved = saved_rows(OLD) if A.add else {}   # already matched and priced
+    if not A.intl:   # fetch the US events side by side; match() below then reads them from memory
+        with ThreadPoolExecutor(16) as ex:
+            list(ex.map(U.us_event, {e["event_slug"] for e in ents if row_key({**e, "smt": smt(e["title"])}) not in saved}))
     for e in ents:
         m = mk.get(e["condition_id"])
         if not m or not S.copyable(e, m) or S.is_election(e) or e["timestamp"] > UNTIL:
@@ -228,7 +286,8 @@ def main():
         gs = S.ts_of(m.get("game_start"))
         if p is None or gs is None:   # pre-game sports bets with a listed start only
             continue
-        slug, side = U.match(e, m)
+        done = row_key({**e, "smt": smt(e["title"])}) in saved
+        slug, side = (e["condition_id"], str(e["token_id"])) if A.intl or done else U.match(e, m)
         if slug:
             keep.append({**e, "payout": p, "gs": gs, "us_slug": slug, "us_side": side,
                          "smt": smt(e["title"])})
@@ -240,25 +299,39 @@ def main():
         except (KeyError, TypeError, ValueError, IndexError):
             return ""
     for e in keep: e["sector"] = sector_of(e["title"], outcome(e), e["event_slug"], e["price"])
-    if A.wide: keep = pickable(keep, lean_n=30 if A.leans else 0)
+    if A.add: keep, ids = split_new(keep, pickable(keep), OLD)
+    elif A.wide: keep = pickable(keep, lean_n=30 if A.leans else 0)
     log(f"{len(keep)} resolved pre-game entries matched to a US market")
     key = lambda e: f'{e["us_slug"]}|{e["us_side"]}|{e["timestamp"]}'
-    asks = chunked("us_asks", [key(e) for e in keep],
+    asks = {key(e): [e["price"]] * 2 for e in keep} if A.intl else chunked("us_asks", [key(e) for e in keep],
                    lambda k: [U.us_ask(k.split("|")[0], k.split("|")[1], int(k.split("|")[2]) + d) for d in (30, 60)])
+    # closing mid of our side 2 min before the start, minus our ask 30s after the trader. Books wider than 6c are left out
+    ck = lambda e: f'{e["us_slug"]}|{e["us_side"]}|{int(e["gs"]) - 120}'
+    opp = {"long": "short", "short": "long"}
+    closes = {ck(e): [None, None] for e in keep} if A.intl else chunked("us_closes", [ck(e) for e in keep],
+                     lambda k: [U.us_ask(k.split("|")[0], s, int(k.split("|")[2])) for s in (k.split("|")[1], opp[k.split("|")[1]])])
     df = pd.DataFrame([{"trader": e["wallet"][:10], "ts": e["timestamp"], "event": e["event_slug"],
                         "title": f'{str(e["event_slug"]).split("-")[0]} {e["smt"]}', "price": e["price"], "payout": e["payout"],
                         "sector": e["sector"],
-                        "clv_c": None, "hours_before": round((e["gs"] - e["timestamp"]) / 3600, 2),
+                        "clv_c": clv(asks[key(e)][0], *closes[ck(e)]), "hours_before": round((e["gs"] - e["timestamp"]) / 3600, 2),
                         "us_ask30": asks[key(e)][0], "us_ask60": asks[key(e)][1],
                         **({"n120": e["n120"]} if A.wide else {})} for e in keep])
     if df.empty:
+        if A.add: return log("nothing new")
         raise SystemExit("no copies matched")
     df = df[df.us_ask30.notna()].copy()
-    df["event"] = pd.factorize(df.event)[0]
+    df["event"] = number_events(list(df.event), ids, int(OLD.event.max()) + 1) if A.add else pd.factorize(df.event)[0]
+    if A.add:
+        log(f"{len(df)} new copies")
+        df = pd.concat([OLD, df[[c for c in df if c in OLD or c == "clv_c"]]])
     if A.leans:   # only rows a backtest can use, to keep the file small
         df = drop_postponed(df)
-        df = df[gate(df.assign(ask=df.us_ask30))].drop(columns=["clv_c", "us_ask60"])
+        df = df[gate(df.assign(ask=df.us_ask30))].drop(columns=["us_ask60"])
     df.sort_values("ts").to_csv(A.out, index=False, compression="gzip")
+    path = os.path.join(os.path.dirname(A.out), "copy_wallets.csv.gz")   # files hold 10-character trader ids; the API needs full wallets
+    full = pd.DataFrame(sorted({(e["wallet"][:10], e["wallet"]) for e in keep}), columns=["trader", "wallet"])
+    if os.path.exists(path): full = pd.concat([pd.read_csv(path), full]).drop_duplicates().sort_values("wallet")
+    full.to_csv(path, index=False)
     log(f"wrote {A.out}: {len(df)} copies, {df.trader.nunique()} traders, "
         f"{pd.Timestamp(df.ts.min(), unit='s'):%Y-%m-%d} to {pd.Timestamp(df.ts.max(), unit='s'):%Y-%m-%d}")
 

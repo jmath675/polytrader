@@ -19,7 +19,7 @@ STAKE, LEVELS, TOPS = 15, ("sport", "type", "lean", "blend"), (2, 3, 5)
 
 def load(path):
     d = pd.read_csv(path)
-    if "clv_c" in d: d = drop_postponed(d)   # pull_history --leans has already dropped them
+    if "us_ask60" in d: d = drop_postponed(d)   # pull_history --leans has already dropped them
     d["ask"] = d.us_ask30
     d = d[gate(d)].copy()
     d["roi"] = copy_roi(d.ask, d.payout)
