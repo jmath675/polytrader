@@ -9,13 +9,13 @@ on:
         description: "Start date (YYYY-MM-DD)"
         default: "2025-11-01"
       wide:
-        description: "1 = the live scout's wider pool (us_copies_wide.csv.gz), leans = plus specialists per sport and bet type (us_copies_leans.csv.gz), intl = international bets before Nov 2025 (us_copies_intl.csv.gz)"
+        description: "add = top up us_copies_wide.csv.gz with new bets only (since is ignored), 1 = the live scout's wider pool (us_copies_wide.csv.gz), leans = plus specialists per sport and bet type (us_copies_leans.csv.gz), intl = international bets before Nov 2025 (us_copies_intl.csv.gz)"
         default: ""
       chain:
         description: "Leave empty for fresh data. Set by the job when it resumes itself"
         default: ""
 concurrency:
-  group: backtest-history-${{ inputs.wide }}
+  group: backtest-history-${{ inputs.wide == 'add' && '1' || inputs.wide }}
   cancel-in-progress: false
 permissions:
   contents: write
@@ -42,7 +42,7 @@ jobs:
         id: pull
         run: |
           set +e
-          python -m backtest.pull_history --since "${{ inputs.since }}" --hours 5.2 ${{ inputs.wide == 'intl' && '--intl --until 2025-11-01 --out backtest/us_copies_intl.csv.gz' || inputs.wide == 'leans' && '--leans --out backtest/us_copies_leans.csv.gz' || inputs.wide && '--wide --out backtest/us_copies_wide.csv.gz' || '' }}
+          python -m backtest.pull_history --since "${{ inputs.since }}" --hours 5.2 ${{ inputs.wide == 'intl' && '--intl --until 2025-11-01 --out backtest/us_copies_intl.csv.gz' || inputs.wide == 'leans' && '--leans --out backtest/us_copies_leans.csv.gz' || inputs.wide == 'add' && '--wide --add --out backtest/us_copies_wide.csv.gz' || inputs.wide && '--wide --out backtest/us_copies_wide.csv.gz' || '' }}
           code=$?
           echo "code=$code" >> "$GITHUB_OUTPUT"
           [ $code -eq 0 ] || [ $code -eq 3 ]
@@ -63,7 +63,7 @@ jobs:
           if [ -z "${{ inputs.wide }}" ]; then python -m backtest; python -m backtest.sectors; fi
           git config user.name "polytrader-bot"
           git config user.email "polytrader-bot@users.noreply.github.com"
-          [ -z "${{ inputs.wide }}" ] || git add backtest/us_copies_*.csv.gz
+          [ -z "${{ inputs.wide }}" ] || git add backtest/us_copies_*.csv.gz backtest/copy_wallets.csv.gz
           if [ "${{ inputs.wide }}" = leans ]; then python -m backtest.leans backtest/us_copies_leans.csv.gz > backtest/leans_results.txt 2>&1 || true; git add backtest/leans_results.txt; fi
           git add backtest/us_copies.csv.gz backtest/results.csv backtest/RESULTS.svg backtest/sectors_results.csv
           git diff --cached --quiet || git commit -m "backtest data since ${{ inputs.since }} $(date -u +%Y-%m-%d)"

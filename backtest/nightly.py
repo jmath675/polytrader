@@ -11,7 +11,7 @@ from .engine import DATA, load, summarize, walk_forward
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 QUEUE, LEDGER = os.path.join(HERE, "queue"), os.path.join(os.path.dirname(HERE), "ideas.csv")
-WIDE, MAX_ENTRIES = DATA.replace("us_copies", "us_copies_wide"), 6000   # the live scout's pool and its cap (scout.PAIR_MAX_ENTRIES)
+WIDE, MAX_ENTRIES = os.environ.get("BT_DATA") or DATA.replace("us_copies", "us_copies_wide"), 6000   # the live scout's pool and its cap (scout.PAIR_MAX_ENTRIES)
 MIN_BETS = 300   # fewer than this can't tell a 5% edge from luck
 
 
@@ -53,6 +53,7 @@ def main(queue=QUEUE, ledger=LEDGER, load=load_wide):
             if i["delay"] not in data:
                 data[i["delay"]] = load(i["delay"])
             result, v = test(i, data[i["delay"]])
+            if os.environ.get("BT_DATA"): result += f" (data: {os.path.basename(WIDE)})"
         except Exception as e:
             result, v = f"{type(e).__name__}: {e}"[:200], "error"
         with open(ledger, "a", newline="") as out:

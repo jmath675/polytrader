@@ -113,6 +113,13 @@ bets = lambda w, k, sector: [{"wallet": w, "event_slug": "nba-a-b", "timestamp":
 some = bets("w1", 30, "nba under") + bets("w2", 29, "nba under") + bets("w3", 50, "nba ml dog")
 assert {e["wallet"] for e in H.pickable(some)} == {"w3"}
 assert {e["wallet"] for e in H.pickable(some, lean_n=30)} == {"w1", "w3"}
+# --add: only missing bets, for newly picked pairs and pairs already saved; a saved game keeps its number, a new one gets the next
+E_ = lambda w, t, ev: {"wallet": w, "timestamp": t, "price": .5, "event_slug": ev, "smt": "ml"}
+old = pd.DataFrame({"trader": ["a", "a"], "ts": [1, 2], "price": .5, "title": "nba ml", "event": [7, 9]})
+keep = [E_("a", 1, "nba-x"), E_("a", 5, "nba-x"), E_("a", 6, "nba-y"), E_("b", 5, "nba-z"), E_("c", 5, "nba-x"), E_("a", 2, "nba-p"), E_("a", 2, "nba-q")]
+new, ids = H.split_new(keep, [keep[4]], old)
+assert [(e["wallet"], e["timestamp"]) for e in new] == [("a", 5), ("a", 6), ("c", 5)] and ids == {"nba-x": 7}   # p and q share a key: no number
+assert H.number_events(["nba-x", "nba-y", "nba-x", "nba-y"], ids, 10) == [7, 10, 7, 10]
 
 # leans: score uses the trader's own sport record as the prior in "blend", and small samples are left out
 from backtest import leans as L
