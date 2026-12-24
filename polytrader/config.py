@@ -241,6 +241,9 @@ for _s in ("pairs", "sports", "both"):   # max_under: the backtest dropped asks 
 # Dec 23 (user chose "Switch to the 5 pairs at $15"): real money copies the pairs book instead of the top 5 traders on 60 days.
 # Wide pool, 13 months: +5.0% [-1.2, +11.4] vs +2.4%, worst drop $527 vs $772. Not a proven edge (ideas.csv wide_pool_rules).
 LIVE_BOOKS = {"pairs_usgate": "Top 5 trader + sport pairs on a 120-day record. Backtest +5.0% a bet, last six months +1.0%."}
+# Dec 24 (user chose "Stop real copying, paper only"): False = no new real or dry-run buys. Open real bets still follow their
+# trader's sells and settle. 0 of 89 copy strategies held up on both data sets (strategies.csv).
+NEW_REAL_BUYS = False
 # Dec 15: real-money copies of the live books on Polymarket US (polytrader/live_orders.py). Dry run unless the
 # workflow sets POLYMARKET_LIVE_TRADING=1. Bankroll is the user's Dec 4 plan; the caps are hard limits checked per order.
 REAL = {

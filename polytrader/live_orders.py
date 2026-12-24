@@ -281,6 +281,8 @@ def _book(pf):
 def buy(pf, pid, base, us_slug, long, paper_px, log_fill, stake=None):
     """Copy one live-book BUY with real money (or a dry run). base = run.handle's fill row base.
     stake defaults to config.REAL["stake"]; run.handle passes the conviction-sized stake."""
+    if not C.NEW_REAL_BUYS:
+        return
     stake = C.REAL["stake"] if stake is None else stake
     row = {"trader": base["trader"], "title": base["title"][:80], "us_slug": us_slug, "paper_px": paper_px,
            "trader_px": base["trader_price"]}

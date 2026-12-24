@@ -1,7 +1,7 @@
 # polytrader
 
 Two halves: **bet following** (`polytrader/`, `backtest/`) and **sports modeling** (`models/`), with shared code in `shared/`.
-Bet following copies profitable Polymarket traders on Polymarket US. **Real money is on.**
+Bet following copies profitable Polymarket traders on Polymarket US. **Real copying is off since Dec 24 (paper only); open real bets still run.**
 
 **Subagents:** your brief is your context. Skip the start, end and reply steps below, and open only the files it names.
 
