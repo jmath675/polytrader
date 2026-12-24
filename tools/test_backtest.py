@@ -100,7 +100,7 @@ def scored(ask): _ask["v"] = ask; return U.real_copy_us({"price": 0.42, "timesta
 assert [scored(a) for a in (0.43, 0.42, 0.37, 0.36)] == [False, True, True, False]
 U.us_ask = lambda s, side, t: .40 if t == 30 else {"long": .46, "short": .56}[side] if t == 880 else None   # bought at 30s, start at 1000
 _ts, SC.ts_of = SC.ts_of, int
-g5 = U.close_gain({"timestamp": 0}, {"game_start": 1000}); SC.ts_of = _ts
+g5 = U.close_gain({"timestamp": 0}, {"game_start": 1000}); assert U.close_gain({"timestamp": 99, "price": .5}, {"game_start": 1000})[0] is None; SC.ts_of = _ts
 assert g5[0] == 5.0 and abs(g5[1] - 6.95 * .24) < 1e-9, g5   # closing mid 45c on a 40c ask
 print("ok, scout fake asks")
 # event discovery keeps going past a page that comes back one short
