@@ -129,3 +129,14 @@ assert list(g.sector) == ["nba under"] and abs(g.score.iloc[0] - 15 / 130) < 1e-
 prior = h.groupby(["trader", "sport"]).roi.agg(lambda r: .2)
 assert abs(L.score(h, "lean", prior=prior).score.iloc[0] - 35 / 130) < 1e-9
 print("lean pool and lean scores ok")
+
+# retest: one bet a game keeps the first bet, stakes weight the ROI, and a pause only counts copies settled before the bet
+import numpy as np
+from backtest import retest as T
+b = pd.DataFrame({"ts": [2, 1, 3], "event": [1, 1, 2], "payout": [1., 0., 1.], "need": .5, "roi": [1., -1., 1.], "fair": [.1, .1, .1], "week": [0, 0, 1], "stake": [1., 1., 3.]})
+assert T.score(b, 2, once=True)["bets"] == 2 and abs(T.score(b, 2, once=True)["roi"] - 50) < 1e-9   # -1 at 1x, +1 at 3x
+e = pd.DataFrame({"trader": "a", "ts": [0, 1, 2, 10, 30], "settled": [5, 6, 20, 25, 40], "roi": [1., 1., -9., 1., 1.], "hours_before": 1., "sector": "x"})
+w = T.Week(e, e.iloc[:0], 10)
+assert list(T.last_k(w, np.ones(len(w.b), bool), "roi", 2, 0.)) == [True, False]   # the -9 settled at 20: unknown at 10, known at 30
+assert not T.ok(dict(bets=299, lo=1, won=60, needed=50)) and not T.ok(dict(bets=300, lo=-.1, won=60, needed=50))
+print("retest scoring ok")

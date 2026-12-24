@@ -1,5 +1,5 @@
 # State
-_Updated 2026-12-23. Where things stand now, not a log. Test numbers live in `ideas.csv`: point to the row name, don't copy it here._
+_Updated 2026-12-24. Where things stand now, not a log. Test numbers live in `ideas.csv`: point to the row name, don't copy it here._
 
 ## Live now
 - **Real money is on**, Polymarket US, $2,000 bankroll, **$15 flat** a bet. Limits and kill switch: `GO_LIVE.md`.
@@ -40,5 +40,6 @@ _Updated 2026-12-23. Where things stand now, not a log. Test numbers live in `id
 - Backtest data and trader scores before the Dec 22 rebuild miss a third of NBA games and 41% of NHL (`audit_missing_games`). Re-check the live rule and `agree_dollars` after it. Nothing alerts when real bets stop (Dec 21-22: a day with none went unnoticed).
 - `scout_us.json` was scored before `scout_fake_asks` (Dec 22), so its returns still count a few fake cheap asks until its Monday run. Top 5 rescored without them: no change except primm out, ch27er in (Dec 23).
 - **Unseen-data check failed (Dec 23):** the 5 pairs, top 10 pairs and per-sport rules all broke even on 13 earlier months (`unseen_data_check`). Asked Josh to stop real copying. A new copy rule must pass there (`us_copies_intl.csv.gz`) and on the wide file.
+- **Every strategy retested (Dec 24):** `strategies.csv` marks each one retested or not, with its ROI. 0 of 89 copy strategies pass, HomeRunHazard at US prices included. 26 model tests rerun, none pass at a price we can bet.
 - **Closing-price picks (Dec 24):** they keep beating the close (about 1% a bet after the fee), but real results are break-even, so they fail the bar (`clv_vs_profit_picks`). The live rule loses 3% a bet by the close. Next: paper only, judged on bets after Dec 20 2026. Copy rows in `ideas.csv` from before `fake_asks` (Dec 22) include fake cheap prices. Test data, its problems and what has used it: `MAP.md`, "Copy-trading test data".
 - Saved international CBB spread lines leak results (`cbb_volume_leak`), so don't trust `cbb_early_lines` 55.2%.

@@ -15,7 +15,7 @@ Bet following copies profitable Polymarket traders on Polymarket US. **Real mone
 ## End of a thread
 1. Edit `STATE.md` in your PR: change what moved, delete what's stale, keep it under 40 short lines.
    Test numbers go in `ideas.csv`, not here.
-2. Tested something outside the nightly queue? Add one row to `ideas.csv`.
+2. Tested something outside the nightly queue? Add one row to `ideas.csv`. Retested a strategy? Update its row in `strategies.csv` too.
 3. Next phase or new topic: tell Josh to start a fresh thread. `STATE.md` is the handoff, so don't write another doc.
 
 ## Output

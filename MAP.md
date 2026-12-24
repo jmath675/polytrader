@@ -40,8 +40,10 @@ All in `backtest/`, committed to git, so nothing here expires. One row = a trade
 | `us_copies` | Main set's dates, 264k copies | Misses newer traders. Older tests only | Tests before Dec 23 |
 | `us_copies_leans` | Main set plus specialists, 354k copies, already gated | No closing prices | `sector_leans_big_pool` |
 | `copy_sizes`, `copy_sizes_picked` | First-30s stake: 191 traders since Sep 2025; the 129 traders the live-style rules picked, Aug 2024 - Dec 2026 | Join on trader, ts, price; drop repeated keys | `own_size_walkforward`; `trader_size_groups` |
+| `us_copies_named` | 25k bets of HomeRunHazard and 13 other hand-picked traders, main set dates | Picked after seeing results. `hot` = HomeRunHazard was up $210k+ in 7 days | `retest.py` |
 | `copy_wallets` | 10-character trader id to full wallet, for new API pulls |  | |
 
+- **Has a strategy been retested, and its ROI:** `strategies.csv`. `python -m backtest.retest` (2 minutes) reruns every copy strategy on both sets and fills its rows; `wide=add` does it too. Model rows are filled by hand.
 - **Add new bets:** run `backtest-history.yml` with `wide=add`. It re-reads the last 4 months of trader lists but only prices bets not saved yet, then commits.
 - **Unseen data:** main-set bets after Dec 21 2026. Write the rule and pass mark down first, then test it there once and add its id to "Already used by".
 - **Test on the main set:** put a rule in `backtest/queue/` (skill `run-backtest`).
