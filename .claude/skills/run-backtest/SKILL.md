@@ -22,11 +22,12 @@ Need it today? Start the job by hand:
 ## Other routes
 - **Re-check a known idea:** `python -m backtest --only <id>,live_top5_shrunk` (~30s). Ids are in `backtest/ideas.py`.
 - **Engine change:** `python3 tools/test_backtest.py` (fee, gate, no look-ahead).
-- **Rebuild the data:** `backtest-history.yml` (input `since`). Takes hours and resumes by itself.
+- **Refresh the data:** `backtest-history.yml` with `wide=add` (new bets only). A full rebuild (`wide=1`) takes hours and resumes by itself.
 - **Can't be replayed** (models, sizing, other data): write a script, copy the `backtest-history.yml` pattern if it's
   heavy, and add the `ideas.csv` row yourself.
 
-Data: `backtest/us_copies.csv.gz`, real US asks 30s after the trader, US taker fee `0.0695·p·(1-p)`. It has no closing line.
+Data: `backtest/us_copies_wide.csv.gz`, real US asks 30s after the trader, US taker fee `0.0695·p·(1-p)`. Every data file, its problems and
+which tests already used it: `MAP.md`, "Copy-trading test data".
 
 ## Reading results
 - Out of sample only, and no threshold sweeps.

@@ -1,21 +1,22 @@
 # State
-_Updated 2026-12-23. Where things stand now, not a log. Test numbers live in `ideas.csv`: point to the row name, don't copy it here._
+_Updated 2026-12-24. Where things stand now, not a log. Test numbers live in `ideas.csv`: point to the row name, don't copy it here._
 
 ## Live now
-- **Real money is on**, Polymarket US, $2,000 bankroll, **$15 flat** a bet. Limits and kill switch: `GO_LIVE.md`.
-- **Who we copy (since Dec 23):** `pairs_usgate`, the 5 best trader + sport pairs over 120 days (50+ copies, > 5%, shrunk return), only in that sport, one bet a game. Re-picked weekly into `state/scout_pairs.json`; no file, no real bets. The old rule (top 5 traders, 60 days) runs on paper.
+- **Real copying is off (Dec 24, Josh): paper only.** `NEW_REAL_BUYS` in `config.py`. Open real bets still follow sells and settle. Polymarket US account limits and kill switch: `GO_LIVE.md`.
+- **The old live rule, now on paper:** `pairs_usgate`, the 5 best trader + sport pairs over 120 days (50+ copies, > 5%, shrunk return), one bet a game, re-picked weekly into `state/scout_pairs.json`.
 - **Which bets:** trades they took themselves, pre-game, 15-85c, not in the last 15 min, US ask at or below their price.
 - **Off:** NBA moneyline favourites (`state/sectors.json`).
-- **Backtest of the live rule:** +5.0% a bet [-1.2, +11.4], recent half +1.0%, worst drop $527 at $15 (`wide_pool_rules`). Not a proven edge. The old rule: +2.4%, recent half -0.4%.
+- **Dec 23 audit: the maths is right, the edge is not there.** The +5.0% rebuilds exactly, but no-skill luck gets that close 1 time in 8 (`no_skill_check`), and the picks gain 0.3c on the closing price against a 1.5c fee, about -3% a bet (`live_rule_vs_close`). Bigger stakes, the trader's bet size and year-one winners add nothing after the fee (`unit_size`, `trader_size_groups`, `year_one_winners`).
+- **Judge every copy rule by the closing price from now on**, not by profit: it settles in weeks, profit needs years.
 ## On paper
 - `sports_usgate`, `both_usgate` (Dec 23): top 5 per sport skipping weak sports, and that plus the 5 pairs with no double bets. Fair backtest +3.5%, +4.7%, thin recent half (`sport_gate`, `both_rules`).
+- `close_usgate` (Dec 24, Josh): the 5 pairs that beat the closing price by most, more than the fee on 50+ copies, picks in `state/scout_close.json`. Backtest: gains by the close, loses in real results (`clv_vs_profit_picks`). **Judge it and `sports_usgate` on bets after Dec 21 only.**
 - `agree_dollars`: the old live top 5 only in their top-10 sports, stake follows their dollars (5x cap). Best lead, found after many looks: judge it on new bets only, at 100+ settled.
 - `slices_usgate` (top 10 trader x sport slices), `conviction_live` (stake sized by the trader's bet; 13-month replay: no real gain, `own_size_walkforward`), `experts` (podcast picks; Dec 13 episode missing). Early cash-outs are only logged (`state/cashout.csv`).
 - `model_bets` (hourly): 7 NFL rules (`nfl_special`, special teams, added for week 16) plus old and new CBB model on early spreads (`cbb_early`, `cbb_early_v3`). Totals: `state/model_summary.csv`.
   Early CBB books are often 20c+ wide, so judge by the `_bettable` rows. NFL wind + returners + lookahead: 55.1% on 430 (2021-26), but 24 of 52 in 2026 through week 15 (`nfl_2026_replay`).
-- **Tested, don't retry:** sector leans (NBA unders and so on) and a bigger trader pool both made copies worse (`sector_leans_big_pool`). Top 5 per bet type is unclear.
-
-- **Dashboard (Dec 24):** Traders tab = every bet of the top 20 (5 live pairs, then scout return). Extended tab = ROI by sport, price, closing edge and month; its closing-price charts need `clv_c` in `us_copies_wide` (PR 99).
+- **Tested, don't retry:** sector leans (NBA unders and so on) and a bigger trader pool both made copies worse (`sector_leans_big_pool`). Fading steady losers loses about 5%: their losing doesn't last (`fade_losers`). Top 5 per bet type is unclear. Splitting every profitable trader by sector fails too, as one pool or as a list per sector (`sector_pairs_all`). Pausing a cold sector only gets it to about breakeven (`sector_pause`), and season phase doesn't explain the drop (`season_phase`).
+- **Dashboard (Dec 24):** Traders tab = every bet of the top 20 (the 5 `pairs_usgate` pairs, then scout return). Extended tab = ROI by sport, price, closing edge and month.
 
 ## Models (reference only: none has a proven edge on the closing line or Polymarket US prices)
 | Model | Spread miss (close) | Total miss (close) | Code, output |
@@ -40,5 +41,7 @@ _Updated 2026-12-23. Where things stand now, not a log. Test numbers live in `id
 ## Known issues
 - Backtest data and trader scores before the Dec 22 rebuild miss a third of NBA games and 41% of NHL (`audit_missing_games`). Re-check the live rule and `agree_dollars` after it. Nothing alerts when real bets stop (Dec 21-22: a day with none went unnoticed).
 - `scout_us.json` was scored before `scout_fake_asks` (Dec 22), so its returns still count a few fake cheap asks until its Monday run. Top 5 rescored without them: no change except primm out, ch27er in (Dec 23).
-- The 13-month backtest data has no closing line, so CLV rules can't be replayed. Copy rows in `ideas.csv` from before `fake_asks` (Dec 22) include fake cheap prices. Use `us_copies_wide.csv.gz` (or `us_copies_leans.csv.gz`, 617 more traders, already gated) for trader rules: `us_copies.csv.gz` misses newer traders (`backtest_trader_pool_bug`).
+- **Unseen-data check failed (Dec 23):** the 5 pairs, top 10 pairs and per-sport rules all broke even on 13 earlier months (`unseen_data_check`). A new copy rule must pass there (`us_copies_intl.csv.gz`) and on the wide file.
+- **Every strategy retested (Dec 24):** `strategies.csv` marks each one retested or not, with its ROI. 0 of 89 copy strategies pass, HomeRunHazard at US prices included. 26 model tests rerun, none pass at a price we can bet.
+- **Closing-price picks (Dec 24):** they keep beating the close (about 1% a bet after the fee), but real results are break-even, so they fail the bar (`clv_vs_profit_picks`). The live rule loses 3% a bet by the close. Now on paper as `close_usgate`.
 - Saved international CBB spread lines leak results (`cbb_volume_leak`), so don't trust `cbb_early_lines` 55.2%.

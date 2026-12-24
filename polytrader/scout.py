@@ -201,11 +201,11 @@ def us_market_candidates(since_ts, log=print, evs=None):
     return [{"wallet": w, "name": names[w] or w[:10], "boards": ["us_markets"]} for w in top]
 
 
-def entries_for(wallet, since_ts):
-    """First BUY of each outcome token since since_ts, with the other-side-held flag."""
+def entries_for(wallet, since_ts, until_ts=None):
+    """First BUY of each outcome token since since_ts (up to until_ts), with the other-side-held flag."""
     fills, cur = [], None
     while True:
-        p = {"user": wallet, "limit": 1000}
+        p = {"user": wallet, "limit": 1000, **({"start": int(since_ts), "end": int(until_ts)} if until_ts else {})}
         if cur: p["cursor"] = cur
         d = get(f"{DATA}/trades", p) or {}
         rows = d.get("data", [])
@@ -638,11 +638,22 @@ def pick_pairs(copies, names):
     return {"pairs": fmt(pairs), "sports": fmt(sports), "both": fmt([x for x in rows if x in pairs or x in sports])}
 
 
+def pick_close(gains, names):
+    """gains: {(wallet, sport): [(cents the close beat our ask or None, fee in cents)]} -> the 5 pairs that beat the closing price by most,
+    with 50+ copies and more than the fee on average (backtest/queue/done/clv_pairs_top5.py)."""
+    rows = []
+    for (w, sp), g in gains.items():
+        c = [x for x, _ in g if x is not None]
+        if len(g) >= PAIR_MIN_COPIES and c and sum(c) / len(c) > sum(f for _, f in g) / len(g):
+            rows.append({"wallet": w, "name": names.get(w, w[:10]), "sport": sp, "copies": len(g), "clv_c": round(sum(c) / len(c), 2)})
+    return sorted(rows, key=lambda x: -x["clv_c"])[:PAIR_TOP]
+
+
 def main_pairs():
-    """Who real money (pairs) and the sports and both paper books copy: trader + sport pairs over 120 days, scored like backtest/ (ideas.csv
-    wide_pool_rules, sport_gate). Writes state/scout_pairs.json, scout_sports.json and scout_both.json."""
+    """Who the pairs, sports, both and close paper books copy: trader + sport pairs over 120 days, scored like backtest/ (ideas.csv
+    wide_pool_rules, sport_gate, clv_vs_profit_picks). Writes state/scout_{pairs,sports,both,close}.json."""
     global US_MIN_BET, US_MAX_WALLETS, FILL_CAP
-    from .us_prices import real_copy_us
+    from .us_prices import close_gain, real_copy_us
     US_MIN_BET, US_MAX_WALLETS, FILL_CAP = 100, 3000, 50_000
     now = time.time()
     since = now - PAIR_DAYS * 86400
@@ -662,19 +673,22 @@ def main_pairs():
     jobs = [(k, e) for k, es in by.items() if len(es) >= PAIR_MIN_COPIES for e in es]
     jobs.sort(key=lambda j: ts_of(mk[j[1]["condition_id"]]["game_start"]))   # oldest game first, for last50
     log(f"{len(ents)} entries, {len(jobs)} to price on Polymarket US")
-    copies = {}
+    copies, filled, gains = {}, [], {}
     with ThreadPoolExecutor(8) as ex:
-        for (k, _), (ok, ret) in zip(jobs, ex.map(lambda j: real_copy_us(j[1], mk[j[1]["condition_id"]]), jobs)):
-            if ok: copies.setdefault(k, []).append(ret)
-    picks = pick_pairs(copies, names)
+        for (k, e), (ok, ret) in zip(jobs, ex.map(lambda j: real_copy_us(j[1], mk[j[1]["condition_id"]]), jobs)):
+            if ok: copies.setdefault(k, []).append(ret); filled.append((k, e))
+        filled = [j for j in filled if len(copies[j[0]]) >= PAIR_MIN_COPIES]
+        for (k, _), g in zip(filled, ex.map(lambda j: close_gain(j[1], mk[j[1]["condition_id"]]), filled)): gains.setdefault(k, []).append(g)
+    picks = pick_pairs(copies, names) | {"close": pick_close(gains, names)}
     if not picks["pairs"]: raise SystemExit("no pair passes: keeping the old picks")
     rule = f"trader x sport: {PAIR_MIN_COPIES}+ gated US copies in {PAIR_DAYS}d, by shrunk return: "
     for k, what in (("pairs", f"top {PAIR_TOP} over {PAIR_MIN_RET:.0%}"), ("sports", f"top {PAIR_TOP} per sport, score {SPORT_MIN_SCORE:.0%}+"),
-                    ("both", "pairs or sports, once each")):
-        log(f"{k}: " + ", ".join(f"{x['name'][:16]} {x['sport']} {x['ret']:+.0%} on {x['copies']}" for x in picks[k]))
+                    ("both", "pairs or sports, once each"),
+                    ("close", f"top {PAIR_TOP} by cents gained on the closing price, more than the fee")):
+        log(f"{k}: " + ", ".join(f"{x['name'][:16]} {x['sport']} " + (f"{x['clv_c']:+.1f}c" if k == "close" else f"{x['ret']:+.0%}") + f" on {x['copies']}" for x in picks[k]))
         with open(os.path.join(C.STATE, f"scout_{k}.json"), "w") as f:
             json.dump({"updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"), "lookback_days": PAIR_DAYS,
-                       "rule": rule + what, "slices": picks[k]}, f, indent=1)
+                       "rule": (rule.replace(", by shrunk return", "") if k == "close" else rule) + what, "slices": picks[k]}, f, indent=1)
 
 
 def main_millionaires():

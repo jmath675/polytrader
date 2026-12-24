@@ -1,6 +1,6 @@
 """Every bet the top 20 traders placed, for the dashboard's Traders tab (Dec 24, user).
 
-Top 20 = the pairs we copy with real money, then the best copy returns in the weekly scout pool (state/scout_us.json).
+Top 20 = the pairs our main copy rule picks (state/scout_pairs.json), then the best copy returns in the weekly scout pool (state/scout_us.json).
 One row per outcome bought: average price, dollars, size against their usual bet, result and how close it was.
 trader-bets.yml runs this daily and publishes the file on the trader-bets branch; run.yml copies it next to the page.
 
@@ -26,7 +26,7 @@ SCORED = {"moneyline", "spreads", "totals"}   # full-game markets: the only ones
 
 
 def top_traders():
-    """[(wallet, name, live sports or None, scout return or None)]"""
+    """[(wallet, name, sports it is picked for or None, scout return or None)]"""
     pool = json.load(open(os.path.join(C.STATE, "scout_us.json")))["pool"]
     live = defaultdict(list)
     names = {w: v["name"] for w, v in pool.items()}

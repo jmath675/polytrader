@@ -891,7 +891,7 @@ function loadTraders(j) {
     else { TS.gran = b.dataset.g; TS.period = allBuckets(TS.gran, TS.days).pop(); }
     TS.cap = 25; renderTraders();
   });
-  $("ttSub").textContent = `The traders we copy with real money first, then the best copy returns in our weekly scout. ROI is on their own dollars, as if every bet was held to the end, before fees. Squares are the last 24 results, newest on the right. Updated ${utcToPacific(j.updated_utc)}.`;
+  $("ttSub").textContent = `The 5 trader and sport pairs our main copy rule picks first, then the best copy returns in our weekly scout. ROI is on their own dollars, as if every bet was held to the end, before fees. Squares are the last 24 results, newest on the right. Updated ${utcToPacific(j.updated_utc)}.`;
   $("ttCtl").hidden = false; renderTraders();
 }
 function betName(b) {
@@ -933,7 +933,7 @@ function renderTraders() {
   $("ttList").innerHTML = rows.map(r => {
     const id = r.t.wallet, open = TS.open.has(id), st = r.roi == null ? "unsure" : r.done.length < 10 ? "few" : r.roi > 0 ? "good" : "bad", scale = Math.max(1, ...r.path.map(Math.abs));
     return `<div class="fm tt"><button class="tthead" data-id="${esc(id)}" aria-expanded="${open}" ${r.bets.length ? "" : "disabled"}>`
-      + `<span class="top"><span class="nm">${r.t.rank}. ${esc(shortName(r.t.name))}${r.t.live ? ` <span class="pill good">Copying ${esc(r.t.live.join(", ").toUpperCase())}</span>` : ""}<small>${r.bets.length ? `${r.won} won, ${r.lost} lost${r.bets.length > r.done.length ? `, ${r.bets.length - r.done.length} open` : ""}` : "no bets"}</small></span>`
+      + `<span class="top"><span class="nm">${r.t.rank}. ${esc(shortName(r.t.name))}${r.t.live ? ` <span class="pill good">Picked for ${esc(r.t.live.join(", ").toUpperCase())}</span>` : ""}<small>${r.bets.length ? `${r.won} won, ${r.lost} lost${r.bets.length > r.done.length ? `, ${r.bets.length - r.done.length} open` : ""}` : "no bets"}</small></span>`
       + `<span class="val ${st}">${r.roi == null ? "–" : pct(r.roi)}${r.roi == null ? "" : `<small>${smoney(r.pnl)}</small>`}</span></span>`
       + (r.done.length ? `<span class="track"><span class="pline" style="left:50%"></span><span class="dot ${st}" style="left:${X(r.roi)}%"></span></span>`
         + `<span class="bot"><span class="sq">${r.w.slice(-24).map(x => `<i class="${x > 0 ? "w" : x < 0 ? "l" : ""}"></i>`).join("")}</span>${spark(r.path.map(x => x / scale), "Running profit in this period")}<span>${runTxt(r.run)}</span></span>` : "")
