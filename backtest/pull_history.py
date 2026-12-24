@@ -8,7 +8,7 @@
    and read the US ask 30s and 60s later from the US minute price history.
 
 python -m backtest.pull_history [--since 2025-11-01] [--until YYYY-MM-DD] [--max-wallets 3000] [--hours 5.5]
---wide --add --out <file> tops up a saved file. Data list: MAP.md, "Copy-trading test data".
+--wide --add --out <file> tops up a saved file. --sides --out <file> adds the other side's price to its rows. Data list: MAP.md, "Copy-trading test data".
 """
 import argparse, bisect, collections, datetime as dt, gzip, json, os, re, time
 from concurrent.futures import ThreadPoolExecutor
@@ -24,10 +24,12 @@ ap.add_argument("--wide", action="store_true", help="the live scout's pool: each
 ap.add_argument("--leans", action="store_true", help="--wide plus each week's 300 most active pre-game bettors per sport and bet type")
 ap.add_argument("--intl", action="store_true", help="--wide before Polymarket US existed: international sports events, copied at the trader's own price")
 ap.add_argument("--add", action="store_true", help="with --wide: price only the bets missing from --out and append them (re-reads 4 months of trader lists)")
+ap.add_argument("--sides", action="store_true", help="fill the SIDE_COLS prices of the rows already in --out, nothing else changes")
 ap.add_argument("--work", default=os.environ.get("BT_WORK", "bt_work"))
 ap.add_argument("--out", default=os.path.join(os.path.dirname(__file__), "us_copies.csv.gz"))
 A = ap.parse_args()
-A.wide |= A.leans or A.intl or A.add
+A.wide |= A.leans or A.intl or A.add or A.sides
+SIDE_COLS = {"us_opp30": ("other", 30), "us_before": ("own", -60), "us_5m": ("own", 300)}   # the other side's ask 30s after the trader; our side's ask 60s before and 5 min after
 assert not (A.add and (A.leans or A.intl)), "--add only works on the --wide file"
 os.makedirs(A.work, exist_ok=True)
 os.environ.setdefault("POLY_CACHE", os.path.join(A.work, "http.sqlite"))  # settled US prices are cached here
@@ -39,7 +41,7 @@ from polytrader.sectors import sector_of, sport_of  # noqa: E402
 T0, DEADLINE = time.time(), time.time() + A.hours * 3600
 ts = lambda d: int(dt.datetime.fromisoformat(d).replace(tzinfo=dt.timezone.utc).timestamp())
 SINCE, UNTIL = ts(A.since), ts(A.until) if A.until else int(time.time()) - 2 * 86400
-OLD = pd.read_csv(A.out) if A.add else None
+OLD = pd.read_csv(A.out) if A.add or A.sides else None
 if A.add: SINCE = int(OLD.ts.max()) - 120 * 86400   # the live rule scores 120 days, so a newly pickable pair needs that much
 log = lambda *a: print(f"[{(time.time() - T0) / 60:5.1f}m]", *a, flush=True)
 S._cache_db()
@@ -240,7 +242,49 @@ def number_events(slugs, ids, start):
     return [ids[s] for s in slugs]
 
 
+def side_prices(keep):
+    """{key: [the SIDE_COLS prices]}. One window holds both sides of the market, so after us_asks these come from the cache."""
+    opp = {"long": "short", "short": "long"}
+    key = lambda e: f'{e["us_slug"]}|{e["us_side"]}|{e["timestamp"]}'
+    def get(k):
+        slug, side, t = k.split("|")
+        return [U.us_ask(slug, side if who == "own" else opp[side], int(t) + d) for who, d in SIDE_COLS.values()]
+    return chunked("us_sides", [key(e) for e in keep], get, threads=32)
+
+
+def fill_sides(old, keep, sides):
+    """old plus SIDE_COLS. Rows whose key fits two bets stay empty."""
+    new = pd.DataFrame([[*row_key(e), *sides[f'{e["us_slug"]}|{e["us_side"]}|{e["timestamp"]}']] for e in keep], columns=["trader", "ts", "price", "title", *SIDE_COLS])
+    new = new.drop_duplicates(["trader", "ts", "price", "title"], keep=False)
+    k = old.assign(price=old.price.round(6))[["trader", "ts", "price", "title"]]
+    got = k.merge(new, how="left", on=["trader", "ts", "price", "title"], validate="m:1")
+    dup = k.duplicated(keep=False).values
+    return old.assign(**{c: got[c].astype(float).mask(dup).values for c in SIDE_COLS})
+
+
+def main_sides():
+    want = saved_rows(OLD)
+    w = pd.read_csv(os.path.join(os.path.dirname(A.out), "copy_wallets.csv.gz"))
+    wallets = sorted(w[w.trader.isin(set(OLD.trader))].wallet)
+    A.max_entries = 20_000
+    mine = lambda w: [e for e in entries(w) if row_key({**e, "smt": smt(e["title"])}) in want]
+    ents = [e for es in chunked("wallet_entries", wallets, mine, chunk=200).values() for e in es]
+    cs = sorted({e["condition_id"] for e in ents})
+    mk = {}
+    for v in chunked("markets", [",".join(cs[i:i + 40]) for i in range(0, len(cs), 40)], lambda b: S.markets(b.split(","))).values(): mk.update(v)
+    log(f"{len(ents)} of {len(OLD)} saved rows found again")
+    with ThreadPoolExecutor(16) as ex: list(ex.map(U.us_event, {e["event_slug"] for e in ents}))
+    keep = []
+    for e in ents:
+        slug, side = U.match(e, mk.get(e["condition_id"]))
+        if slug: keep.append({**e, "us_slug": slug, "us_side": side, "smt": smt(e["title"])})
+    df = fill_sides(OLD, keep, side_prices(keep))
+    df.to_csv(A.out, index=False, compression="gzip")
+    log(f"wrote {A.out}: other side's price on {df.us_opp30.notna().mean():.1%} of {len(df)} rows")
+
+
 def main():
+    if A.sides: return main_sides()
     slugs = step_events()
     ev_conds = chunked("event_markets", slugs, conds_leans if A.leans else conds)
     seen, pre = {}, {}
@@ -310,12 +354,13 @@ def main():
     opp = {"long": "short", "short": "long"}
     closes = {ck(e): [None, None] for e in keep} if A.intl else chunked("us_closes", [ck(e) for e in keep],
                      lambda k: [U.us_ask(k.split("|")[0], s, int(k.split("|")[2])) for s in (k.split("|")[1], opp[k.split("|")[1]])])
+    sides = {} if A.intl else side_prices(keep)
     df = pd.DataFrame([{"trader": e["wallet"][:10], "ts": e["timestamp"], "event": e["event_slug"],
                         "title": f'{str(e["event_slug"]).split("-")[0]} {e["smt"]}', "price": e["price"], "payout": e["payout"],
                         "sector": e["sector"],
                         "clv_c": clv(asks[key(e)][0], *closes[ck(e)]), "hours_before": round((e["gs"] - e["timestamp"]) / 3600, 2),
                         "us_ask30": asks[key(e)][0], "us_ask60": asks[key(e)][1],
-                        **({"n120": e["n120"]} if A.wide else {})} for e in keep])
+                        **({"n120": e["n120"]} if A.wide else {}), **dict(zip(SIDE_COLS, sides.get(key(e), [])))} for e in keep])
     if df.empty:
         if A.add: return log("nothing new")
         raise SystemExit("no copies matched")

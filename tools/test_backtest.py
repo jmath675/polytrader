@@ -146,4 +146,9 @@ e = pd.DataFrame({"trader": "a", "ts": [0, 1, 2, 10, 30], "settled": [5, 6, 20, 
 w = T.Week(e, e.iloc[:0], 10)
 assert list(T.last_k(w, np.ones(len(w.b), bool), "roi", 2, 0.)) == [True, False]   # the -9 settled at 20: unknown at 10, known at 30
 assert not T.ok(dict(bets=299, lo=1, won=60, needed=50)) and not T.ok(dict(bets=300, lo=-.1, won=60, needed=50))
+# pull_history --sides: prices land on their own row; a key that fits two bets stays empty
+old = pd.DataFrame({"trader": ["0xaaaaaaaa"] * 3, "ts": [1, 2, 2], "price": [.5, .4, .4], "title": ["nba ml"] * 3})
+bet = {"wallet": "0xaaaaaaaabb", "timestamp": 1, "price": .5, "event_slug": "nba-a-b", "smt": "ml", "us_slug": "m", "us_side": "long"}
+got = H.fill_sides(old, [bet, {**bet, "timestamp": 2, "price": .4}], {"m|long|1": [.52, .49, .5], "m|long|2": [.6, .6, .6]})
+assert got.us_opp30[0] == .52 and got.us_before[0] == .49 and got.us_opp30[1:].isna().all() and len(got) == 3
 print("retest scoring ok")
