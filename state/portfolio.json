@@ -480,8 +480,8 @@
    "start_cash": 10000.0
   },
   "consistent": {
-   "cash": 207.08974294409222,
-   "fees": 2769.5994844229745,
+   "cash": 107.08974294409222,
+   "fees": 2773.2167292255344,
    "pending": {},
    "positions": {
     "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1:459401901270014440740753034577169250016421054112962967948681279206651330561": {
@@ -690,6 +690,22 @@
      "token_id": "674189736771830568291494177753467837722719636549654009693813756644024123393",
      "trader": "Flexandr",
      "trader_price": 0.46,
+     "wallet": "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1"
+    },
+    "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1:687588184848861762704611827482930701426020655458427478592847485433079136257": {
+     "category": "Sports",
+     "condition_id": "0x0185293f3e6a97c13f0f84156bca3d2d78000000000000000000000000000000",
+     "cost": 96.38275519744008,
+     "event_slug": "nba-min-mil-2026-12-23",
+     "fee": 3.617244802559927,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-24 02:28",
+     "outcome": "Under",
+     "shares": 209.52772869008712,
+     "title": "Timberwolves vs. Bucks: O/U 201.5",
+     "token_id": "687588184848861762704611827482930701426020655458427478592847485433079136257",
+     "trader": "Flexandr",
+     "trader_price": 0.442,
      "wallet": "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1"
     },
     "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1:693472206901308688672186450970822951335139979879690318770869715392748584961": {
@@ -1545,7 +1561,7 @@
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 6729.375733235168,
+   "cash": 6666.975733235168,
    "fees": 55.45445499886607,
    "pending": {
     "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1:506302358928982539281430672726771424425316968147194296447058934708370931713": {
@@ -1603,6 +1619,25 @@
      "trader": "Flexandr",
      "trader_price": 0.28,
      "tx": "0x713f7666d1856d1a4d6b5948471a6ba482d0f2bdd6055fdbed410bbb8ba8378e",
+     "wallet": "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1"
+    },
+    "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1:687588184848861762704611827482930701426020655458427478592847485433079136257": {
+     "bid": 0.442,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0x0185293f3e6a97c13f0f84156bca3d2d78000000000000000000000000000000",
+     "event_slug": "nba-min-mil-2026-12-23",
+     "market_slug": "nba-min-mil-2026-12-23-total-201pt5",
+     "outcome": "Under",
+     "posted_ts": 1798079420,
+     "time_utc": "2026-12-24 02:28",
+     "title": "Timberwolves vs. Bucks: O/U 201.5",
+     "token_id": "687588184848861762704611827482930701426020655458427478592847485433079136257",
+     "trade_ts": 1798079328,
+     "trader": "Flexandr",
+     "trader_price": 0.442,
+     "tx": "0xb368f3ba9d03b7425af93ab1d4e3e3cddb26e33225dcde55802ea8c4d6c00836",
      "wallet": "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1"
     },
     "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1:705376941094215363519517078683088350708811581999364040304431021335284547584": {
@@ -1793,25 +1828,6 @@
      "trader": "0xb14d2301f9efb07805f82c7348c1f38721395b38",
      "trader_price": 0.4799999963,
      "tx": "0x21c1c2e10f7e281564452aec78b0be354e163bd20f7d43282bd76f8e59d3d8e2",
-     "wallet": "0xb14d2301f9efb07805f82c7348c1f38721395b38"
-    },
-    "0xb14d2301f9efb07805f82c7348c1f38721395b38:898740612963376989767213277348666244082283218406767944118165604413147709440": {
-     "bid": 0.6,
-     "book": "consistent_limit",
-     "budget": 100.0,
-     "category": "Sports",
-     "condition_id": "0x01fcab4e18426a3a3a8c231bfa22a18f51000000000000000000000000000000",
-     "event_slug": "nba-min-mil-2026-12-23",
-     "market_slug": "nba-min-mil-2026-12-23-total-211pt5",
-     "outcome": "Over",
-     "posted_ts": 1798078333,
-     "time_utc": "2026-12-24 02:10",
-     "title": "Timberwolves vs. Bucks: O/U 211.5",
-     "token_id": "898740612963376989767213277348666244082283218406767944118165604413147709440",
-     "trade_ts": 1798078237,
-     "trader": "0xb14d2301f9efb07805f82c7348c1f38721395b38",
-     "trader_price": 0.6,
-     "tx": "0x0f60ad628b00b1f9a95da597316088785f8aa3c4bbe500e202290f5d902de7d0",
      "wallet": "0xb14d2301f9efb07805f82c7348c1f38721395b38"
     }
    },
@@ -2406,6 +2422,22 @@
      "token_id": "820658053609441579778464227871427547341091552172699352172645945484599361536",
      "trader": "0xb14d2301f9efb07805f82c7348c1f38721395b38",
      "trader_price": 0.42,
+     "wallet": "0xb14d2301f9efb07805f82c7348c1f38721395b38"
+    },
+    "0xb14d2301f9efb07805f82c7348c1f38721395b38:898740612963376989767213277348666244082283218406767944118165604413147709440": {
+     "category": "Sports",
+     "condition_id": "0x01fcab4e18426a3a3a8c231bfa22a18f51000000000000000000000000000000",
+     "cost": 62.4,
+     "event_slug": "nba-min-mil-2026-12-23",
+     "fee": 0.0,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-24 02:27",
+     "outcome": "Over",
+     "shares": 104.0,
+     "title": "Timberwolves vs. Bucks: O/U 211.5",
+     "token_id": "898740612963376989767213277348666244082283218406767944118165604413147709440",
+     "trader": "0xb14d2301f9efb07805f82c7348c1f38721395b38",
+     "trader_price": 0.6,
      "wallet": "0xb14d2301f9efb07805f82c7348c1f38721395b38"
     },
     "0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5:603908915413663464512652887756058153472592671728801230542485807149604667393": {
@@ -18493,9 +18525,28 @@
    "start_cash": 10000.0
   },
   "millionaires_limit": {
-   "cash": 9371.831077894301,
+   "cash": 9381.831077894301,
    "fees": 109.6588257636848,
    "pending": {
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1065837461615838619062571336532349901378433266517198050883962525074363252737": {
+     "bid": 0.6200000076,
+     "book": "millionaires_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0x025b3e1caebdea313970436d47647c2dc2000300000000000000000000000000",
+     "event_slug": "epl-tot-bri-2026-12-29",
+     "market_slug": "epl-tot-bri-2026-12-29-tot",
+     "outcome": "No",
+     "posted_ts": 1798079421,
+     "time_utc": "2026-12-24 02:30",
+     "title": "Will Tottenham Hotspur FC win on 2026-12-29?",
+     "token_id": "1065837461615838619062571336532349901378433266517198050883962525074363252737",
+     "trade_ts": 1798079403,
+     "trader": "VeryLucky888",
+     "trader_price": 0.6200000076,
+     "tx": "0xebed83675d5324febf5978e4d6a493aa40092d6085032d7fed13dce22a6b48b7",
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1102015065735551348579300139346973817710409995842778884700898918575120581121": {
      "bid": 0.8100000038,
      "book": "millionaires_limit",
@@ -18513,25 +18564,6 @@
      "trader": "VeryLucky888",
      "trader_price": 0.8100000038,
      "tx": "0x6569db5f757d6e8d6eee89e0d9f5c0cd8dd4d9c5b5e58348c7f4fe8a076997a4",
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:476133737700173482715975269628349299282851789746289474942881426227079413761": {
-     "bid": 0.5800000034,
-     "book": "millionaires_limit",
-     "budget": 10.0,
-     "category": "Sports",
-     "condition_id": "0x010d7b6de25fb2e7a24efddb17f7bdedb5000000000000000000000000000000",
-     "event_slug": "nba-ind-phx-2026-12-23",
-     "market_slug": "nba-ind-phx-2026-12-23-1q-spread-home-2pt5",
-     "outcome": "Pacers",
-     "posted_ts": 1798077617,
-     "time_utc": "2026-12-24 01:59",
-     "title": "1Q Spread: Suns (-2.5)",
-     "token_id": "476133737700173482715975269628349299282851789746289474942881426227079413761",
-     "trade_ts": 1798077588,
-     "trader": "VeryLucky888",
-     "trader_price": 0.5800000034,
-     "tx": "0xbd49013e2d7cab104e5dca812ea9dac6fcb0cd792daddf0856ea99f246772781",
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:574070605471807787590610636143170302835045542507813123792837709056851312640": {
@@ -18570,25 +18602,6 @@
      "trader": "VeryLucky888",
      "trader_price": 0.48,
      "tx": "0x64dcd35d81c14bc60e45627d688153a8bc1eb74e3894a0777f64e76aabb5cabc",
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:734333060924984513903156531533782680868239075463769359892641711658887020545": {
-     "bid": 0.55,
-     "book": "millionaires_limit",
-     "budget": 10.0,
-     "category": "Sports",
-     "condition_id": "0x019f9e270ff6df854aa97e03946ffa9d34000000000000000000000000000000",
-     "event_slug": "nba-ind-phx-2026-12-23",
-     "market_slug": "nba-ind-phx-2026-12-23-1h-total-110pt5",
-     "outcome": "Under",
-     "posted_ts": 1798077617,
-     "time_utc": "2026-12-24 01:59",
-     "title": "Pacers vs. Suns: 1H O/U 110.5",
-     "token_id": "734333060924984513903156531533782680868239075463769359892641711658887020545",
-     "trade_ts": 1798077550,
-     "trader": "VeryLucky888",
-     "trader_price": 0.55,
-     "tx": "0x6e3e203701ad99551d967943f840569067a171b84a88e710296b36090616af12",
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:944405155182060949681279000597890134140622917235147813768276458069014085889": {
@@ -23651,10 +23664,26 @@
    "start_cash": 10000.0
   },
   "millionaires_usgate1c": {
-   "cash": 6726.02591194123,
-   "fees": 1576.9328647670757,
+   "cash": 6716.02591194123,
+   "fees": 1577.1835679351097,
    "pending": {},
    "positions": {
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1065837461615838619062571336532349901378433266517198050883962525074363252737": {
+     "category": "Sports",
+     "condition_id": "0x025b3e1caebdea313970436d47647c2dc2000300000000000000000000000000",
+     "cost": 9.749296831965994,
+     "event_slug": "epl-tot-bri-2026-12-29",
+     "fee": 0.25070316803400555,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-24 02:30",
+     "outcome": "No",
+     "shares": 15.47507433645396,
+     "title": "Will Tottenham Hotspur FC win on 2026-12-29?",
+     "token_id": "1065837461615838619062571336532349901378433266517198050883962525074363252737",
+     "trader": "VeryLucky888",
+     "trader_price": 0.6200000076,
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1065837461615838619062571336532349901378433266517198050883962525074363252993": {
      "category": "Sports",
      "condition_id": "0x025b3e1caebdea313970436d47647c2dc2000300000000000000000000000100",
@@ -30181,7 +30210,7 @@
    "positions": {
     "0x1800565111f3d3028f93fb0fe46bb802c75f2faa:461795755909424380723512326048764126718635567066254067694522119810935947264": {
      "category": "Sports",
-     "co_checks": 357,
+     "co_checks": 358,
      "co_hit": {
       "0.05": [
        0.05,
@@ -30226,7 +30255,7 @@
     },
     "0x1800565111f3d3028f93fb0fe46bb802c75f2faa:700148651517614230156477752311964515049927419158621056266461177885342302208": {
      "category": "Sports",
-     "co_checks": 357,
+     "co_checks": 358,
      "co_hit": {},
      "co_last": 0.99,
      "co_max": 0.99,
@@ -30250,7 +30279,7 @@
     },
     "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:605339370500239112592855835428801055854749695565929158077331787530211688449": {
      "category": "Sports",
-     "co_checks": 1571,
+     "co_checks": 1572,
      "co_hit": {},
      "co_last": 0.4,
      "co_max": 0.53,
@@ -31491,7 +31520,7 @@
   "consistent:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796616614,
   "consistent:0x054964a95e2cb3fc2105a62a1edf3da44979c052": 1797250428,
   "consistent:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796483447,
-  "consistent:0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1": 1798079268,
+  "consistent:0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1": 1798079341,
   "consistent:0x16c11e81ae63ae5e8f90c0008fe692e3c4fd2cb5": 1797819404,
   "consistent:0x1a5c09d9a082aaf2a543b1fc7bce36c41dd8a375": 1797169849,
   "consistent:0x252efee5f0622bdcdd48c11d3103fdf23bab89aa": 1797792338,
@@ -31557,7 +31586,7 @@
   "consistent_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796616614,
   "consistent_limit:0x054964a95e2cb3fc2105a62a1edf3da44979c052": 1797250428,
   "consistent_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796483447,
-  "consistent_limit:0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1": 1798079268,
+  "consistent_limit:0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1": 1798079341,
   "consistent_limit:0x16c11e81ae63ae5e8f90c0008fe692e3c4fd2cb5": 1797819404,
   "consistent_limit:0x1a5c09d9a082aaf2a543b1fc7bce36c41dd8a375": 1797169849,
   "consistent_limit:0x252efee5f0622bdcdd48c11d3103fdf23bab89aa": 1797792338,
@@ -31617,9 +31646,9 @@
   "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796616295,
   "consistent_limit:0xf7f0d598206bab7f3ebaaca96ad7e13dd8a6def5": 1797992201,
   "consistent_limit:0xfcbe3a79a2d0427f33e529c37413cff422c80c7a": 1798002504,
-  "conviction:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1798079296,
+  "conviction:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1798079305,
   "conviction:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1798065279,
-  "conviction:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798079271,
+  "conviction:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798079403,
   "conviction:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797927437,
   "conviction:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1798079182,
   "conviction_live:0x1800565111f3d3028f93fb0fe46bb802c75f2faa": 1798072747,
@@ -31632,7 +31661,7 @@
   "conviction_live:0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6": 1797971083,
   "conviction_live:0x4ff6d9b319f89d049ff30b3a1c58dbfd4ab8128d": 1797970357,
   "conviction_live:0x612f885bd3d0236ea53ebfd501fae971c59c05d8": 1797378840,
-  "conviction_live:0x61a3f1ef9c9618f532eb49f0cb260486c168e508": 1798071027,
+  "conviction_live:0x61a3f1ef9c9618f532eb49f0cb260486c168e508": 1798079380,
   "conviction_live:0xa3566f3411369de654e2c83e9fa10392b83bcb94": 1797822000,
   "conviction_live:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1798070506,
   "conviction_live:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1798000086,
@@ -31656,12 +31685,12 @@
   "edge_sized_usgate:0x45185b026c729f2caf1b01f6230db5d22e81db24": 1798070628,
   "edge_sized_usgate:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796678228,
   "edge_sized_usgate:0x4f1d5ae26fc31472966e951af3183308736d8de2": 1798079071,
-  "edge_sized_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1798079296,
+  "edge_sized_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1798079305,
   "edge_sized_usgate:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796700494,
   "edge_sized_usgate:0x54ce7dd357766fc3255645e55ef41edd51cc9f80": 1798076569,
   "edge_sized_usgate:0x5559149a3cad2939ddadbbb7b52a4a48b0cb7c30": 1798077645,
   "edge_sized_usgate:0x56280cd4cf8f902b3971338ddb04038e9dbfabbc": 1798079037,
-  "edge_sized_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798079271,
+  "edge_sized_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798079403,
   "edge_sized_usgate:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797274820,
   "edge_sized_usgate:0x96020c20842a5175e3e0aeef7843d1dbb7bc4d02": 1797971807,
   "edge_sized_usgate:0x970998da056e60c707d9b1fc55cfdf3d68c252ab": 1798078756,
@@ -31684,16 +31713,16 @@
   "edge_sized_usgate:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1798042576,
   "edge_sized_usgate:0xeecca68c6ba447d104fe8945aa143344dd858392": 1798070113,
   "edge_sized_usgate:0xf64745161e46cbd2143f021edd92cf6bed850ccb": 1798078284,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1798079296,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1798079296,
-  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1798079296,
-  "hrh_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1798079296,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1798079305,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1798079305,
+  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1798079305,
+  "hrh_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1798079305,
   "millionaires:0x44c1dfe43260c94ed4f1d00de2e1f80fb113ebc1": 1796151890,
   "millionaires:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
   "millionaires:0x54ce7dd357766fc3255645e55ef41edd51cc9f80": 1798076569,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798079271,
+  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798079403,
   "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
@@ -31711,7 +31740,7 @@
   "millionaires_limit:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires_limit:0x54ce7dd357766fc3255645e55ef41edd51cc9f80": 1798076569,
   "millionaires_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798079271,
+  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798079403,
   "millionaires_limit:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_limit:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
   "millionaires_limit:0x9f2fe025f84839ca81dd8e0338892605702d2ca8": 1798066494,
@@ -31724,7 +31753,7 @@
   "millionaires_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_mid:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796601189,
   "millionaires_mid:0x54ce7dd357766fc3255645e55ef41edd51cc9f80": 1798076569,
-  "millionaires_mid:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798079271,
+  "millionaires_mid:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798079403,
   "millionaires_mid:0x9f2fe025f84839ca81dd8e0338892605702d2ca8": 1798066494,
   "millionaires_mid:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796601189,
   "millionaires_mid:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796601189,
@@ -31733,7 +31762,7 @@
   "millionaires_mid:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797197330,
   "millionaires_rules:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796678228,
   "millionaires_rules:0x54ce7dd357766fc3255645e55ef41edd51cc9f80": 1798076569,
-  "millionaires_rules:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798079271,
+  "millionaires_rules:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798079403,
   "millionaires_rules:0x9f2fe025f84839ca81dd8e0338892605702d2ca8": 1798066494,
   "millionaires_rules:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796678228,
   "millionaires_rules:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796678228,
@@ -31742,7 +31771,7 @@
   "millionaires_rules:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797197330,
   "millionaires_usgate1c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires_usgate1c:0x54ce7dd357766fc3255645e55ef41edd51cc9f80": 1798076569,
-  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798079271,
+  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798079403,
   "millionaires_usgate1c:0x9f2fe025f84839ca81dd8e0338892605702d2ca8": 1798066494,
   "millionaires_usgate1c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate1c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
@@ -31751,7 +31780,7 @@
   "millionaires_usgate1c:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797197330,
   "millionaires_usgate2c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires_usgate2c:0x54ce7dd357766fc3255645e55ef41edd51cc9f80": 1798076569,
-  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798079271,
+  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798079403,
   "millionaires_usgate2c:0x9f2fe025f84839ca81dd8e0338892605702d2ca8": 1798066494,
   "millionaires_usgate2c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate2c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
@@ -31794,7 +31823,7 @@
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796427817,
   "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796483447,
   "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796643905,
-  "nonsports_limit:0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1": 1798079268,
+  "nonsports_limit:0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1": 1798079341,
   "nonsports_limit:0x16c11e81ae63ae5e8f90c0008fe692e3c4fd2cb5": 1797819404,
   "nonsports_limit:0x1a5c09d9a082aaf2a543b1fc7bce36c41dd8a375": 1797169849,
   "nonsports_limit:0x1d1ade627d0bb0205758580b20d808573e720df6": 1798076332,
@@ -31909,7 +31938,7 @@
   "nonsports_limit:0xec8f31976d2a3260a42944cd5498c577162f8df8": 1798072372,
   "nonsports_limit:0xeda67a7fbbc9153b1163cce738eea503ec9c84c5": 1797766692,
   "nonsports_limit:0xeecca68c6ba447d104fe8945aa143344dd858392": 1797803847,
-  "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1798065192,
+  "nonsports_limit:0xef2a8c7c03ab8aba3e1fc6904aa6e67e079c25c5": 1798079407,
   "nonsports_limit:0xf0e9c339e5006231de664d025eee0ec172221a15": 1798074261,
   "nonsports_limit:0xf2f66c6ed29409218707967fbc50bca2c7437697": 1798078161,
   "nonsports_limit:0xf3ce7f04dde4f8c5aed19a20e5ecd8520e5ca57a": 1797247920,
@@ -31958,9 +31987,9 @@
   "sports_usgate:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1798075911,
   "sports_usgate:0xeb4efd30fe320d938e511a1298c751fe10c7c3c3": 1798019957,
   "sports_usgate:0xec31979eb472b4dbf924a150af38c835b3ee845a": 1798075887,
-  "takentrades:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1798079296,
+  "takentrades:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1798079305,
   "takentrades:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1798065279,
-  "takentrades:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798079271,
+  "takentrades:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798079403,
   "takentrades:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797927437,
   "takentrades:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1798079182,
   "tryout:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
@@ -32131,7 +32160,7 @@
   "us_usgate:0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6": 1797971083,
   "us_usgate:0x4ff6d9b319f89d049ff30b3a1c58dbfd4ab8128d": 1797970357,
   "us_usgate:0x612f885bd3d0236ea53ebfd501fae971c59c05d8": 1797378840,
-  "us_usgate:0x61a3f1ef9c9618f532eb49f0cb260486c168e508": 1798071027,
+  "us_usgate:0x61a3f1ef9c9618f532eb49f0cb260486c168e508": 1798079380,
   "us_usgate:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797303453,
   "us_usgate:0xa3566f3411369de654e2c83e9fa10392b83bcb94": 1797822000,
   "us_usgate:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1798070506,
@@ -32140,7 +32169,7 @@
   "us_usgate:0xedbb42bbfc9ad660396989a0aafebdb724f8c766": 1797280518,
   "us_usgate:0xfb88f6a86b877d2704328fc9f1ed63b41f8b0e4c": 1797307409
  },
- "last_run_utc": "2026-12-24 02:28",
+ "last_run_utc": "2026-12-24 02:30",
  "taker_wait": {
   "clv_usgate|0x3d63c19590696a17cb137fd184ec1a44b865919077d91101777700fd9554d561|1614966996620387701432394864791536852850385298297862546604616675898922369024": {
    "book": "clv_usgate",
@@ -32257,6 +32286,35 @@
    },
    "trader": "0x4278F7E5CB5f2d68d204d7403270c79CB07e0E92-1762724768941",
    "wallet": "0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92"
+  },
+  "conviction_live|0xda7509b3033b115236ad2f8e3427deb08e76e2ce986bf058a59b542c3699c46e|1411863539634138928525081612504925765707525007426017412003373624733764419584": {
+   "book": "conviction_live",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x031f1621405d3b9cb7599cd703d71464110000000000000000000000000000",
+    "event_slug": "",
+    "icon": "",
+    "is_combo": true,
+    "name": "ch27er",
+    "outcome": "Yes",
+    "outcome_index": 0,
+    "price": 0.2292701721,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x61a3f1ef9c9618f532eb49f0cb260486c168e508",
+    "pseudonym": "Slimy-Raft-Achiever",
+    "side": "BUY",
+    "size": 21356.08494,
+    "slug": "",
+    "timestamp": 1798079380,
+    "title": "Nuggets vs. Lakers AND Trail Blazers vs. Celtics AND Timberwolves vs. Bucks AND Pacers vs. Suns AND Thunder vs. Pelicans AND Mavericks vs. Kings",
+    "token_id": "1411863539634138928525081612504925765707525007426017412003373624733764419584",
+    "transaction_hash": "0xda7509b3033b115236ad2f8e3427deb08e76e2ce986bf058a59b542c3699c46e",
+    "type": "TRADE",
+    "usdc_size": 5085.0
+   },
+   "trader": "ch27er",
+   "wallet": "0x61a3f1ef9c9618f532eb49f0cb260486c168e508"
   },
   "conviction|0x16c7166103e185af113cecc7c3fb25f15bb1b27de6a5618e052b47b9b1edd74f|605339370500239112592855835428801055854749695565929158077331787530211688449": {
    "book": "conviction",
@@ -32398,6 +32456,34 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "conviction|0x32bea18a3a7b5f7cd6b5ae88269a8ae03b8b17bc421a28d0007f451dfb35492b|685739995359319218154104728498947208476615330219378688454187062009792561153": {
+   "book": "conviction",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01841d7615e95330dfd3db5fadd6c73730000000000000000000000000000000",
+    "event_slug": "epl-cry-ars-2026-12-27-more-markets",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/Repetitive-markets/premier+league.jpg",
+    "name": "VeryLucky888",
+    "outcome": "Under",
+    "outcome_index": 1,
+    "price": 0.39,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 33.23,
+    "slug": "epl-cry-ars-2026-12-27-total-2pt5",
+    "timestamp": 1798079349,
+    "title": "Crystal Palace FC vs. Arsenal FC: O/U 2.5",
+    "token_id": "685739995359319218154104728498947208476615330219378688454187062009792561153",
+    "transaction_hash": "0x32bea18a3a7b5f7cd6b5ae88269a8ae03b8b17bc421a28d0007f451dfb35492b",
+    "type": "TRADE",
+    "usdc_size": 12.9597
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "conviction|0x50037ff7d42e48787736dca0d0a48a7d5aa4d87a9c45756d51708cc550f7f04b|773279439319624152101567361077638995690845496062519348260446975183936290817": {
    "book": "conviction",
    "tr": {
@@ -32450,6 +32536,34 @@
     "transaction_hash": "0x64dcd35d81c14bc60e45627d688153a8bc1eb74e3894a0777f64e76aabb5cabc",
     "type": "TRADE",
     "usdc_size": 76.9392
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "conviction|0x7c73541d48f03e268c9b5520a06edf167fb4f5051db95925b75b3c2dc7ddaa2b|796098010015759757409298032672368244281031186821742624357537542557870850049": {
+   "book": "conviction",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01c293545a5e84849f0c5b0cea2cc9f51a000000000000000000000000000000",
+    "event_slug": "nba-dal-sac-2026-12-23",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "Kings",
+    "outcome_index": 1,
+    "price": 0.2800000013,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 180.694442,
+    "slug": "nba-dal-sac-2026-12-23",
+    "timestamp": 1798079362,
+    "title": "Mavericks vs. Kings",
+    "token_id": "796098010015759757409298032672368244281031186821742624357537542557870850049",
+    "transaction_hash": "0x7c73541d48f03e268c9b5520a06edf167fb4f5051db95925b75b3c2dc7ddaa2b",
+    "type": "TRADE",
+    "usdc_size": 50.594444
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -32566,34 +32680,6 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
-  "conviction|0xaecbcaa829a9f527e8fff3097d514bec9383c85bc5414ab0e2ccd9aff1b2a128|1111307164614290040793870950136910544279371128983467248334815577603603169281": {
-   "book": "conviction",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x0274fa41b3f1775e57c35ca75f459c638d000300000000000000000000000000",
-    "event_slug": "epl-hul-liv-2026-12-26",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/Repetitive-markets/premier+league.jpg",
-    "name": "VeryLucky888",
-    "outcome": "No",
-    "outcome_index": 1,
-    "price": 0.84,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 31.25,
-    "slug": "epl-hul-liv-2026-12-26-hul",
-    "timestamp": 1798078708,
-    "title": "Will Hull City AFC win on 2026-12-26?",
-    "token_id": "1111307164614290040793870950136910544279371128983467248334815577603603169281",
-    "transaction_hash": "0xaecbcaa829a9f527e8fff3097d514bec9383c85bc5414ab0e2ccd9aff1b2a128",
-    "type": "TRADE",
-    "usdc_size": 26.25
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
   "conviction|0xb1cba277aa42df0cfbe6deeb7909ff1d5c816e657aa4876ef53b8ff112d4f277|518634116550047897809961529243158680987659148038747509690003806582091022337": {
    "book": "conviction",
    "tr": {
@@ -32621,6 +32707,34 @@
    },
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
+  "conviction|0xb843f3a8a9ddfd6e20e7426b85bd4bf3c685f338671ba37ceeddc826edd47448|796098010015759757409298032672368244281031186821742624357537542557870850049": {
+   "book": "conviction",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01c293545a5e84849f0c5b0cea2cc9f51a000000000000000000000000000000",
+    "event_slug": "nba-dal-sac-2026-12-23",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "Kings",
+    "outcome_index": 1,
+    "price": 0.2800000002,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 713.833321,
+    "slug": "nba-dal-sac-2026-12-23",
+    "timestamp": 1798079379,
+    "title": "Mavericks vs. Kings",
+    "token_id": "796098010015759757409298032672368244281031186821742624357537542557870850049",
+    "transaction_hash": "0xb843f3a8a9ddfd6e20e7426b85bd4bf3c685f338671ba37ceeddc826edd47448",
+    "type": "TRADE",
+    "usdc_size": 199.87333
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
   "conviction|0xbd30439091fc97094064c23c0b03b899365c7b50d86eca653b741693a1223d56|518634116550047897809961529243158680987659148038747509690003806582091022337": {
    "book": "conviction",
@@ -32674,34 +32788,6 @@
     "transaction_hash": "0xcac45acad83ea8dd1ca38c793344994d6d617e3f4d8c4c75b266c5cc1801cdf0",
     "type": "TRADE",
     "usdc_size": 55.206667
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
-  "conviction|0xd2ec1ed8ee748ab4444c0e2d8890182b48d48abb5e5a5ca4871c600923f6a868|796098010015759757409298032672368244281031186821742624357537542557870850049": {
-   "book": "conviction",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01c293545a5e84849f0c5b0cea2cc9f51a000000000000000000000000000000",
-    "event_slug": "nba-dal-sac-2026-12-23",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "VeryLucky888",
-    "outcome": "Kings",
-    "outcome_index": 1,
-    "price": 0.2800000346,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 6.944442,
-    "slug": "nba-dal-sac-2026-12-23",
-    "timestamp": 1798078780,
-    "title": "Mavericks vs. Kings",
-    "token_id": "796098010015759757409298032672368244281031186821742624357537542557870850049",
-    "transaction_hash": "0xd2ec1ed8ee748ab4444c0e2d8890182b48d48abb5e5a5ca4871c600923f6a868",
-    "type": "TRADE",
-    "usdc_size": 1.944444
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -32786,6 +32872,62 @@
     "transaction_hash": "0xeab7ae2e3670096d813e4a3831903390f6cc8e588ad01217224759aa3037e49f",
     "type": "TRADE",
     "usdc_size": 0.777778
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "conviction|0xeb087dc22ff98018bb9d4c55185fb0f0093f7249f050443906a3297e598afe59|770414495099119586495842228981790248242214057765128523014657065369909329920": {
+   "book": "conviction",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01b40a05d6876de30f5cfa2ac344301229000000000000000000000000000000",
+    "event_slug": "nba-den-lal-2026-12-23",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "HomeRunHazard",
+    "outcome": "Over",
+    "outcome_index": 0,
+    "price": 0.4300000003,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+    "pseudonym": "Powerless-Savannah",
+    "side": "BUY",
+    "size": 715.421053,
+    "slug": "nba-den-lal-2026-12-23-total-235pt5",
+    "timestamp": 1798079305,
+    "title": "Nuggets vs. Lakers: O/U 235.5",
+    "token_id": "770414495099119586495842228981790248242214057765128523014657065369909329920",
+    "transaction_hash": "0xeb087dc22ff98018bb9d4c55185fb0f0093f7249f050443906a3297e598afe59",
+    "type": "TRADE",
+    "usdc_size": 307.631053
+   },
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
+  "conviction|0xebed83675d5324febf5978e4d6a493aa40092d6085032d7fed13dce22a6b48b7|1065837461615838619062571336532349901378433266517198050883962525074363252737": {
+   "book": "conviction",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x025b3e1caebdea313970436d47647c2dc2000300000000000000000000000000",
+    "event_slug": "epl-tot-bri-2026-12-29",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/Repetitive-markets/premier+league.jpg",
+    "name": "VeryLucky888",
+    "outcome": "No",
+    "outcome_index": 1,
+    "price": 0.6200000076,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 13.157895,
+    "slug": "epl-tot-bri-2026-12-29-tot",
+    "timestamp": 1798079403,
+    "title": "Will Tottenham Hotspur FC win on 2026-12-29?",
+    "token_id": "1065837461615838619062571336532349901378433266517198050883962525074363252737",
+    "transaction_hash": "0xebed83675d5324febf5978e4d6a493aa40092d6085032d7fed13dce22a6b48b7",
+    "type": "TRADE",
+    "usdc_size": 8.157895
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -33042,6 +33184,34 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
+  "hrh_usgate|0xeb087dc22ff98018bb9d4c55185fb0f0093f7249f050443906a3297e598afe59|770414495099119586495842228981790248242214057765128523014657065369909329920": {
+   "book": "hrh_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01b40a05d6876de30f5cfa2ac344301229000000000000000000000000000000",
+    "event_slug": "nba-den-lal-2026-12-23",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "HomeRunHazard",
+    "outcome": "Over",
+    "outcome_index": 0,
+    "price": 0.4300000003,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+    "pseudonym": "Powerless-Savannah",
+    "side": "BUY",
+    "size": 715.421053,
+    "slug": "nba-den-lal-2026-12-23-total-235pt5",
+    "timestamp": 1798079305,
+    "title": "Nuggets vs. Lakers: O/U 235.5",
+    "token_id": "770414495099119586495842228981790248242214057765128523014657065369909329920",
+    "transaction_hash": "0xeb087dc22ff98018bb9d4c55185fb0f0093f7249f050443906a3297e598afe59",
+    "type": "TRADE",
+    "usdc_size": 307.631053
+   },
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
   "hrh_usgate|0xfeb5da3f4b17399a0d542e27147e10750d9e1cc0d387a10c3a64fb2bdb9323ed|684821038328642652795978990901701634819459144130584699292509723588112154625": {
    "book": "hrh_usgate",
    "tr": {
@@ -33210,6 +33380,34 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "takentrades|0x32bea18a3a7b5f7cd6b5ae88269a8ae03b8b17bc421a28d0007f451dfb35492b|685739995359319218154104728498947208476615330219378688454187062009792561153": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01841d7615e95330dfd3db5fadd6c73730000000000000000000000000000000",
+    "event_slug": "epl-cry-ars-2026-12-27-more-markets",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/Repetitive-markets/premier+league.jpg",
+    "name": "VeryLucky888",
+    "outcome": "Under",
+    "outcome_index": 1,
+    "price": 0.39,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 33.23,
+    "slug": "epl-cry-ars-2026-12-27-total-2pt5",
+    "timestamp": 1798079349,
+    "title": "Crystal Palace FC vs. Arsenal FC: O/U 2.5",
+    "token_id": "685739995359319218154104728498947208476615330219378688454187062009792561153",
+    "transaction_hash": "0x32bea18a3a7b5f7cd6b5ae88269a8ae03b8b17bc421a28d0007f451dfb35492b",
+    "type": "TRADE",
+    "usdc_size": 12.9597
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "takentrades|0x50037ff7d42e48787736dca0d0a48a7d5aa4d87a9c45756d51708cc550f7f04b|773279439319624152101567361077638995690845496062519348260446975183936290817": {
    "book": "takentrades",
    "tr": {
@@ -33262,6 +33460,34 @@
     "transaction_hash": "0x64dcd35d81c14bc60e45627d688153a8bc1eb74e3894a0777f64e76aabb5cabc",
     "type": "TRADE",
     "usdc_size": 76.9392
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "takentrades|0x7c73541d48f03e268c9b5520a06edf167fb4f5051db95925b75b3c2dc7ddaa2b|796098010015759757409298032672368244281031186821742624357537542557870850049": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01c293545a5e84849f0c5b0cea2cc9f51a000000000000000000000000000000",
+    "event_slug": "nba-dal-sac-2026-12-23",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "Kings",
+    "outcome_index": 1,
+    "price": 0.2800000013,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 180.694442,
+    "slug": "nba-dal-sac-2026-12-23",
+    "timestamp": 1798079362,
+    "title": "Mavericks vs. Kings",
+    "token_id": "796098010015759757409298032672368244281031186821742624357537542557870850049",
+    "transaction_hash": "0x7c73541d48f03e268c9b5520a06edf167fb4f5051db95925b75b3c2dc7ddaa2b",
+    "type": "TRADE",
+    "usdc_size": 50.594444
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -33378,34 +33604,6 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
-  "takentrades|0xaecbcaa829a9f527e8fff3097d514bec9383c85bc5414ab0e2ccd9aff1b2a128|1111307164614290040793870950136910544279371128983467248334815577603603169281": {
-   "book": "takentrades",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x0274fa41b3f1775e57c35ca75f459c638d000300000000000000000000000000",
-    "event_slug": "epl-hul-liv-2026-12-26",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/Repetitive-markets/premier+league.jpg",
-    "name": "VeryLucky888",
-    "outcome": "No",
-    "outcome_index": 1,
-    "price": 0.84,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 31.25,
-    "slug": "epl-hul-liv-2026-12-26-hul",
-    "timestamp": 1798078708,
-    "title": "Will Hull City AFC win on 2026-12-26?",
-    "token_id": "1111307164614290040793870950136910544279371128983467248334815577603603169281",
-    "transaction_hash": "0xaecbcaa829a9f527e8fff3097d514bec9383c85bc5414ab0e2ccd9aff1b2a128",
-    "type": "TRADE",
-    "usdc_size": 26.25
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
   "takentrades|0xb1cba277aa42df0cfbe6deeb7909ff1d5c816e657aa4876ef53b8ff112d4f277|518634116550047897809961529243158680987659148038747509690003806582091022337": {
    "book": "takentrades",
    "tr": {
@@ -33433,6 +33631,34 @@
    },
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
+  "takentrades|0xb843f3a8a9ddfd6e20e7426b85bd4bf3c685f338671ba37ceeddc826edd47448|796098010015759757409298032672368244281031186821742624357537542557870850049": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01c293545a5e84849f0c5b0cea2cc9f51a000000000000000000000000000000",
+    "event_slug": "nba-dal-sac-2026-12-23",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "Kings",
+    "outcome_index": 1,
+    "price": 0.2800000002,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 713.833321,
+    "slug": "nba-dal-sac-2026-12-23",
+    "timestamp": 1798079379,
+    "title": "Mavericks vs. Kings",
+    "token_id": "796098010015759757409298032672368244281031186821742624357537542557870850049",
+    "transaction_hash": "0xb843f3a8a9ddfd6e20e7426b85bd4bf3c685f338671ba37ceeddc826edd47448",
+    "type": "TRADE",
+    "usdc_size": 199.87333
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
   "takentrades|0xbd30439091fc97094064c23c0b03b899365c7b50d86eca653b741693a1223d56|518634116550047897809961529243158680987659148038747509690003806582091022337": {
    "book": "takentrades",
@@ -33486,34 +33712,6 @@
     "transaction_hash": "0xcac45acad83ea8dd1ca38c793344994d6d617e3f4d8c4c75b266c5cc1801cdf0",
     "type": "TRADE",
     "usdc_size": 55.206667
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
-  "takentrades|0xd2ec1ed8ee748ab4444c0e2d8890182b48d48abb5e5a5ca4871c600923f6a868|796098010015759757409298032672368244281031186821742624357537542557870850049": {
-   "book": "takentrades",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01c293545a5e84849f0c5b0cea2cc9f51a000000000000000000000000000000",
-    "event_slug": "nba-dal-sac-2026-12-23",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "VeryLucky888",
-    "outcome": "Kings",
-    "outcome_index": 1,
-    "price": 0.2800000346,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 6.944442,
-    "slug": "nba-dal-sac-2026-12-23",
-    "timestamp": 1798078780,
-    "title": "Mavericks vs. Kings",
-    "token_id": "796098010015759757409298032672368244281031186821742624357537542557870850049",
-    "transaction_hash": "0xd2ec1ed8ee748ab4444c0e2d8890182b48d48abb5e5a5ca4871c600923f6a868",
-    "type": "TRADE",
-    "usdc_size": 1.944444
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -33602,6 +33800,62 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "takentrades|0xeb087dc22ff98018bb9d4c55185fb0f0093f7249f050443906a3297e598afe59|770414495099119586495842228981790248242214057765128523014657065369909329920": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01b40a05d6876de30f5cfa2ac344301229000000000000000000000000000000",
+    "event_slug": "nba-den-lal-2026-12-23",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "HomeRunHazard",
+    "outcome": "Over",
+    "outcome_index": 0,
+    "price": 0.4300000003,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+    "pseudonym": "Powerless-Savannah",
+    "side": "BUY",
+    "size": 715.421053,
+    "slug": "nba-den-lal-2026-12-23-total-235pt5",
+    "timestamp": 1798079305,
+    "title": "Nuggets vs. Lakers: O/U 235.5",
+    "token_id": "770414495099119586495842228981790248242214057765128523014657065369909329920",
+    "transaction_hash": "0xeb087dc22ff98018bb9d4c55185fb0f0093f7249f050443906a3297e598afe59",
+    "type": "TRADE",
+    "usdc_size": 307.631053
+   },
+   "trader": "HomeRunHazard",
+   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+  },
+  "takentrades|0xebed83675d5324febf5978e4d6a493aa40092d6085032d7fed13dce22a6b48b7|1065837461615838619062571336532349901378433266517198050883962525074363252737": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x025b3e1caebdea313970436d47647c2dc2000300000000000000000000000000",
+    "event_slug": "epl-tot-bri-2026-12-29",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/Repetitive-markets/premier+league.jpg",
+    "name": "VeryLucky888",
+    "outcome": "No",
+    "outcome_index": 1,
+    "price": 0.6200000076,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 13.157895,
+    "slug": "epl-tot-bri-2026-12-29-tot",
+    "timestamp": 1798079403,
+    "title": "Will Tottenham Hotspur FC win on 2026-12-29?",
+    "token_id": "1065837461615838619062571336532349901378433266517198050883962525074363252737",
+    "transaction_hash": "0xebed83675d5324febf5978e4d6a493aa40092d6085032d7fed13dce22a6b48b7",
+    "type": "TRADE",
+    "usdc_size": 8.157895
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "takentrades|0xfeb5da3f4b17399a0d542e27147e10750d9e1cc0d387a10c3a64fb2bdb9323ed|684821038328642652795978990901701634819459144130584699292509723588112154625": {
    "book": "takentrades",
    "tr": {
@@ -33655,6 +33909,35 @@
     "transaction_hash": "0x443bfcedbb0b44401727fb0fa9e632da91d400284b197e857c107675bbe92b7e",
     "type": "TRADE",
     "usdc_size": 5000.0
+   },
+   "trader": "ch27er",
+   "wallet": "0x61a3f1ef9c9618f532eb49f0cb260486c168e508"
+  },
+  "us_usgate|0xda7509b3033b115236ad2f8e3427deb08e76e2ce986bf058a59b542c3699c46e|1411863539634138928525081612504925765707525007426017412003373624733764419584": {
+   "book": "us_usgate",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x031f1621405d3b9cb7599cd703d71464110000000000000000000000000000",
+    "event_slug": "",
+    "icon": "",
+    "is_combo": true,
+    "name": "ch27er",
+    "outcome": "Yes",
+    "outcome_index": 0,
+    "price": 0.2292701721,
+    "profile_image": "",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x61a3f1ef9c9618f532eb49f0cb260486c168e508",
+    "pseudonym": "Slimy-Raft-Achiever",
+    "side": "BUY",
+    "size": 21356.08494,
+    "slug": "",
+    "timestamp": 1798079380,
+    "title": "Nuggets vs. Lakers AND Trail Blazers vs. Celtics AND Timberwolves vs. Bucks AND Pacers vs. Suns AND Thunder vs. Pelicans AND Mavericks vs. Kings",
+    "token_id": "1411863539634138928525081612504925765707525007426017412003373624733764419584",
+    "transaction_hash": "0xda7509b3033b115236ad2f8e3427deb08e76e2ce986bf058a59b542c3699c46e",
+    "type": "TRADE",
+    "usdc_size": 5085.0
    },
    "trader": "ch27er",
    "wallet": "0x61a3f1ef9c9618f532eb49f0cb260486c168e508"
