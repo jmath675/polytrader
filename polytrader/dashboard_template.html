@@ -119,6 +119,21 @@ header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-conten
 .fm .bot { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; color: var(--text-secondary); flex-wrap: wrap; }
 .sq { display: inline-flex; gap: 3px; vertical-align: middle; } .sq i { width: 11px; height: 11px; border-radius: 2px; background: var(--text-muted); opacity: .5; }
 .sq i.w { background: var(--pos); opacity: 1; } .sq i.l { background: var(--neg); opacity: 1; }
+.tthead { display: block; width: 100%; font: inherit; color: inherit; text-align: left; border: 0; background: none; padding: 0; cursor: pointer; }
+.tthead:disabled { cursor: default; opacity: .55; } .tthead:focus-visible, .heat button:focus-visible { outline: 2px solid var(--line); outline-offset: 2px; }
+.tthead .track { display: block; } .tthead .nm::before { content: "▸"; display: inline-block; width: 16px; color: var(--text-muted); } .tthead[aria-expanded="true"] .nm::before { content: "▾"; }
+.tthead .nm .pill { font-size: 12px; } .fm .val.few { color: var(--text-secondary); }
+#ttCtl { margin: 0 0 8px; } #ttCtl[hidden], #xLegend[hidden] { display: none; }
+.ttbets { margin-top: 8px; } .ttbets tbody tr { cursor: default; } .ttbets td:first-child { white-space: normal; min-width: 220px; } .ttbets small { display: block; font-weight: 400; font-size: 12px; color: var(--text-muted); }
+.heat { border-collapse: separate; border-spacing: 2px; } .heat th { cursor: default; padding: 4px 8px; } .heat th[scope] { text-align: left; white-space: nowrap; color: var(--text-primary); position: sticky; left: 0; z-index: 1; }
+.heat td { padding: 0; border: 0; min-width: 76px; } .heat tbody tr:hover { background: none; }
+.heat button { font: inherit; font-size: 11px; width: 100%; min-height: 44px; border: 0; border-radius: 6px; padding: 4px; cursor: pointer; color: var(--text-primary); background: color-mix(in srgb, var(--c) var(--a), var(--surface-1)); font-variant-numeric: tabular-nums; }
+.heat button b { display: block; font-size: 13px; font-weight: 600; } .heat button.clear { box-shadow: inset 0 0 0 2px var(--c); } .heat button[aria-pressed="true"] { outline: 2px solid var(--line); outline-offset: 1px; }
+#xLegend .up { background: color-mix(in srgb, var(--pos) 45%, var(--surface-1)); } #xLegend .dn { background: color-mix(in srgb, var(--neg) 45%, var(--surface-1)); } #xLegend .ring { background: none; box-shadow: inset 0 0 0 2px var(--text-secondary); }
+.xsel { margin: 16px 0; font-size: 14px; } .xsel .morebtn { margin-left: 8px; } .xgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; align-items: start; }
+.track .gross { position: absolute; top: 6px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; border: 2px solid var(--text-muted); }
+@media (max-width: 800px) { .xgrid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .heat { display: block; overflow-x: auto; } .ttbets td:first-child { display: block !important; } }
 .fgrp { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin: 16px 0 0; }
 .cardhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .cardhead h2 { margin: 0; }
@@ -287,7 +302,8 @@ footer { margin-top: 32px; font-size: 12px; color: var(--text-muted); max-width:
     <button role="tab" data-tab="summary">Summary</button>
     <button role="tab" data-tab="books">Books</button>
     <button role="tab" data-tab="open">Open<span class="long"> bets</span> <span class="count" id="openCount"></span></button>
-    <button role="tab" data-tab="streaks">Streaks</button>
+    <button role="tab" data-tab="streaks">Traders</button>
+    <button role="tab" data-tab="extended">Extended</button>
     <button role="tab" data-tab="sectors">Sectors</button>
     <button role="tab" data-tab="models">Models</button>
   </nav>
@@ -328,10 +344,42 @@ footer { margin-top: 32px; font-size: 12px; color: var(--text-muted); max-width:
 
   <section class="tab" data-tab="streaks">
     <div class="card">
-      <h2 id="formTitle">Who's on the bubble</h2>
-      <p class="sub">ROI over each trader's last 50 copied bets. Hollow dot = 25 bets earlier. Squares = last 12 results, newest on the right. For reference: it does not pause anyone.</p>
+      <h2>Top 20 traders</h2>
+      <p class="sub" id="ttSub">Loading their bets…</p>
+      <div class="controls" id="ttCtl" role="group" aria-label="Trader filters" hidden>
+        <div class="seg" id="ttGran" role="group" aria-label="Period">
+          <button data-g="week">Week</button><button data-g="month">Month</button><button data-g="all">All time</button>
+        </div>
+        <div class="pstep" id="ttStep"></div>
+        <select id="ttSport" aria-label="Sport"></select>
+        <select id="ttType" aria-label="Bet type"></select>
+      </div>
+      <div id="ttList"></div>
+    </div>
+    <details class="card">
+      <summary>Our copies of each trader: who's on the bubble</summary>
+      <p class="sub">All books, real and paper. ROI over each trader's last 50 copied bets. Hollow dot = 25 bets earlier. Squares = last 12 results, newest on the right. For reference: it does not pause anyone.</p>
       <div class="legend"><span><i style="background:var(--pos)"></i>Clear of the line</span><span><i style="background:var(--warn)"></i>On the bubble (within 5 pts of 0)</span><span><i style="background:var(--neg)"></i>Would be paused</span></div>
       <div id="form"></div>
+    </details>
+  </section>
+
+  <section class="tab" data-tab="extended">
+    <div class="card">
+      <h2>Where the money is</h2>
+      <p class="sub" id="xSub">Loading…</p>
+      <div class="tablewrap"><table class="heat" id="xHeat"></table></div>
+      <div class="legend" id="xLegend" hidden><span><i class="up"></i>Made money after the fee</span><span><i class="dn"></i>Lost money</span><span><i class="ring"></i>Clear of luck (95% range stays on one side of 0)</span></div>
+    </div>
+    <div id="xBody" hidden>
+      <p class="xsel" id="xSel"></p>
+      <div class="xgrid">
+        <div class="card"><h2>Month by month</h2><p class="sub">Dot = ROI after the fee. Hollow dot = before it.</p><div id="xMonth"></div></div>
+        <div class="card"><h2>By price paid</h2><p class="sub">How often the bets won against how often they had to, fee included.</p><div id="xPrice"></div></div>
+        <div class="card"><h2>Did beating the close pay?</h2><p class="sub">Our price against the last price before the game. Known only after the game starts, so it judges a trader, not a bet.</p><div id="xClv"></div></div>
+        <div class="card"><h2>What carries over to next month</h2><p class="sub">Each month, traders are sorted into fifths by their last 120 days, then copied for the next month. All sports.</p><div id="xCarry"></div></div>
+      </div>
+      <div class="card"><h2>Which traders held up</h2><p class="sub" id="xHalfSub"></p><div class="chart" id="xHalf"></div></div>
     </div>
   </section>
 
@@ -425,8 +473,8 @@ function label(key, g, long) {
   if (g === "week") return long ? "Week of " + s : "Wk " + s;
   return long ? ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][dt.getUTCDay()] + " " + s : s;
 }
-function allBuckets(g) {
-  const days = D.daily.map(r => r[1]).sort();
+function allBuckets(g, days = D.daily.map(r => r[1])) {
+  days = [...days].sort();
   if (!days.length) return [];
   const out = []; const end = parseDay(days[days.length - 1]);
   for (let dt = parseDay(days[0]); dt <= end; dt.setUTCDate(dt.getUTCDate() + 1)) {
@@ -700,7 +748,7 @@ function renderOpen(bookName) {
 }
 
 // ---------- tables ----------
-function table(tbl, cols, rows, sortState, onSort, rowAttrs, group) {
+function table(tbl, cols, rows, sortState, onSort, rowAttrs, group, cap = Infinity) {
   const [sk, sd] = sortState;
   const col = cols.find(c => c.k === sk) || cols[0];
   rows.sort((a, b) => {
@@ -710,7 +758,7 @@ function table(tbl, cols, rows, sortState, onSort, rowAttrs, group) {
     return (typeof va === "string" ? va.localeCompare(vb) : va - vb) * sd;
   });
   tbl.innerHTML = "<thead><tr>" + cols.map(c => `<th data-k="${c.k}"${c.k === sk ? ` aria-sort="${sd > 0 ? "ascending" : "descending"}"` : ""}>${c.t}${c.k === sk ? (sd > 0 ? " ▲" : " ▼") : ""}</th>`).join("") + "</tr></thead>"
-    + "<tbody>" + (rows.length ? rows.map(r => { const a = rowAttrs ? rowAttrs(r) : {}; return `<tr data-id="${esc(a.id || "")}" class="${a.cls || ""}">` + cols.map(c => { const v = c.f(r); return `<td data-l="${esc(c.t)}" class="${c.cls || ""}${v === "–" ? " nil" : ""}">${v}</td>`; }).join("") + "</tr>"; }).join("")
+    + "<tbody>" + (rows.length ? rows.slice(0, cap).map(r => { const a = rowAttrs ? rowAttrs(r) : {}; return `<tr data-id="${esc(a.id || "")}" class="${a.cls || ""}">` + cols.map(c => { const v = c.f(r); return `<td data-l="${esc(c.t)}" class="${c.cls || ""}${v === "–" ? " nil" : ""}">${v}</td>`; }).join("") + "</tr>"; }).join("")
       : `<tr><td colspan="${cols.length}" class="muted">Nothing in this period.</td></tr>`) + "</tbody>";
   tbl.querySelectorAll("th").forEach(th => th.addEventListener("click", () => {
     const k = th.dataset.k; onSort(k === sk ? [k, -sd] : [k, (cols.find(c => c.k === k).asc ? 1 : -1)]);
@@ -797,17 +845,191 @@ function focusBook(name) {
   buildSelect(); $("book").value = S.book; render();
 }
 
-// ---------- streaks tab: who's near the last-50 pause line ----------
+// ---------- traders tab ----------
+const runTxt = r => !r ? "" : Math.abs(r) === 1 ? `last bet ${r > 0 ? "won" : "lost"}` : `${Math.abs(r)} ${r > 0 ? "wins" : "losses"} in a row`;
+function spark(v, what = `Rolling ROI over the last ${v.length} closed bets`) {
+  const a = Math.max(0.05, ...v.map(Math.abs)), X = i => i / Math.max(1, v.length - 1) * 88, Y = x => 11 - x / a * 10, z = v[v.length - 1];
+  return `<svg class="spark" viewBox="0 0 88 22" role="img" aria-label="${what}"><path d="M0 11H88" stroke="var(--zero)"/>`
+    + `<path d="M${v.map((x, i) => X(i).toFixed(1) + " " + Y(x).toFixed(1)).join("L")}" fill="none" stroke="var(--line)" stroke-width="2" stroke-linejoin="round"/><circle cx="88" cy="${Y(z)}" r="3" fill="var(--line)"/></svg>`;
+}
+const shortName = n => /^0x[0-9a-f]{20,}/i.test(n) ? n.slice(0, 10) + "…" : n;
+// traders.json and extended.json sit next to the page (trader-bets.yml) and load when their tab opens
+const loads = {};
+function lazy(file, done, sub) {
+  loads[file] ||= fetch(file).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(done)
+    .catch(e => { console.error(file, e); delete loads[file]; $(sub).textContent = `Couldn't load ${file}. It is rebuilt once a day; reopen this tab to try again.`; });
+}
+let TT = null;
+const TS = { gran: "week", period: null, sport: "", type: "", open: new Set(), cap: 25, sort: ["i", -1] };
+const TYPE_NAME = { ml: "Moneyline", "ml fav": "Moneyline favorites", "ml dog": "Moneyline underdogs", spread: "Spread", "spread fav": "Spread favorites", "spread dog": "Spread underdogs",
+  total: "Total", over: "Overs", under: "Unders", "1h": "Halves and quarters", prop: "Player props", draw: "Draws", parlay: "Parlays", futures: "Futures and other" };
+const MARGIN_UNIT = { nba: "pt", wnba: "pt", cbb: "pt", nfl: "pt", cfb: "pt", nhl: "goal", soccer: "goal", mlb: "run", esports: "map" };
+const inType = (t, f) => !f || t === f || t.startsWith(f + " ") || (f === "total" && (t === "over" || t === "under"));
+function loadTraders(j) {
+  // bet: day, sport, type, title, outcome, price, usd, units, result, margin, ingame
+  const count = {}; for (const t of j.traders) for (const b of t.bets) count[b[1]] = (count[b[1]] || 0) + 1;
+  TT = j.traders.map((t, rank) => {
+    const wk = {};
+    const bets = t.bets.map((b, i) => {
+      const o = { i, day: b[0], sport: count[b[1]] >= 100 ? b[1] : "other", type: b[2], title: b[3], outcome: b[4], price: b[5], usd: b[6], units: b[7], res: b[8], margin: MARGIN_UNIT[b[1]] ? b[9] : null, unit: MARGIN_UNIT[b[1]], live: b[10], week: bucket(b[0], "week") };
+      o.pnl = o.res == null ? null : o.usd * (o.res / o.price - 1);
+      wk[o.week] = (wk[o.week] || 0) + o.usd; return o;
+    });
+    for (const o of bets) o.share = o.usd / wk[o.week];
+    return { ...t, rank: rank + 1, bets };
+  });
+  TS.days = TT.flatMap(t => t.bets.length ? [t.bets[0].day, t.bets[t.bets.length - 1].day] : []);
+  TS.period = allBuckets("week", TS.days).pop();
+  const sports = {}; TT.forEach(t => t.bets.forEach(b => sports[b.sport] = (sports[b.sport] || 0) + 1));
+  $("ttSport").innerHTML = `<option value="">All sports</option>` + Object.keys(sports).sort((a, b) => (a === "other") - (b === "other") || sports[b] - sports[a])
+    .map(s => `<option value="${esc(s)}">${esc(s === "other" ? "Other and non-sports" : SPORTS[s] ? SPORTS[s][0] : s.toUpperCase())}</option>`).join("");
+  $("ttType").innerHTML = `<option value="">All bet types</option>` + Object.keys(TYPE_NAME).map(k => `<option value="${k}">${/ |over|under/.test(k) ? "\u2003" : ""}${TYPE_NAME[k]}</option>`).join("");
+  $("ttSport").onchange = e => { TS.sport = e.target.value; TS.cap = 25; renderTraders(); };
+  $("ttType").onchange = e => { TS.type = e.target.value; TS.cap = 25; renderTraders(); };
+  document.querySelectorAll("#ttGran button").forEach(b => b.onclick = () => {
+    if (b.dataset.g === "all") TS.period = null;
+    else { TS.gran = b.dataset.g; TS.period = allBuckets(TS.gran, TS.days).pop(); }
+    TS.cap = 25; renderTraders();
+  });
+  $("ttSub").textContent = `The traders we copy with real money first, then the best copy returns in our weekly scout. ROI is on their own dollars, as if every bet was held to the end, before fees. Squares are the last 24 results, newest on the right. Updated ${utcToPacific(j.updated_utc)}.`;
+  $("ttCtl").hidden = false; renderTraders();
+}
+function betName(b) {
+  const m = /^Spread: (.+) \(([+-]?[\d.]+)\)/.exec(b.title), t = /^(.*): O\/U ([\d.]+)$/.exec(b.title);
+  if (m) { const l = b.outcome === m[1] ? +m[2] : -m[2]; return [`${b.outcome} ${l > 0 ? "+" : "−"}${Math.abs(l)}`, b.outcome === m[1] ? "" : `against ${m[1]}`]; }
+  if (t) return [`${b.outcome} ${t[2]}`, t[1]];
+  return [b.outcome || "Combo", b.title];
+}
+function howClose(b) {
+  if (b.margin == null) return "–";
+  const v = Math.abs(b.margin), won = b.res === 1;
+  return v === 0 ? (won ? "Draw, won" : "Draw, lost") : `${won ? "Won" : "Lost"} by ${v} ${b.unit}${v === 1 ? "" : "s"}`;
+}
+const TCOLS = [
+  { k: "i", t: "Bet", sort: b => b.i, f: b => { const [a, c] = betName(b); return `${sportIcon(b.sport)} ${esc(a)}${b.live ? ' <span class="when live">in-game</span>' : ""}<small>${esc(c)}${c ? " · " : ""}${label(b.day, "day", true)}</small>`; } },
+  { k: "res", t: "Result", f: b => b.res == null ? "Open" : b.res === 1 ? '<span class="posv">Won</span>' : b.res === 0 ? '<span class="negv">Lost</span>' : "Refund" },
+  { k: "margin", t: "How close", f: howClose },
+  { k: "price", t: "Price paid", f: b => (b.price * 100).toFixed(0) + "¢" },
+  { k: "usd", t: "Amount", f: b => money(b.usd) },
+  { k: "units", t: "Unit size", f: b => b.units == null ? "–" : b.units.toFixed(b.units < 10 ? 1 : 0) + "×" },
+  { k: "share", t: "Share of week", f: b => b.share < 0.001 ? "<0.1%" : (b.share * 100).toFixed(1) + "%" },
+  { k: "pnl", t: "Profit", f: b => b.pnl == null ? "–" : `<span class="${b.pnl > 0 ? "posv" : b.pnl < 0 ? "negv" : ""}">${smoney(b.pnl)}</span>` },
+];
+function renderTraders() {
+  const ks = allBuckets(TS.gran, TS.days), at = ks.indexOf(TS.period);
+  document.querySelectorAll("#ttGran button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.g === (TS.period ? TS.gran : "all"))));
+  const name = TS.period && label(TS.period, TS.gran, true) + (TS.gran === "week" && TS.period.slice(0, 4) !== ks[ks.length - 1].slice(0, 4) ? " " + TS.period.slice(0, 4) : "");
+  $("ttStep").innerHTML = TS.period ? `<button aria-label="Previous ${TS.gran}" ${at <= 0 ? "disabled" : ""} data-d="-1">‹</button><span>${name}</span><button aria-label="Next ${TS.gran}" ${at >= ks.length - 1 ? "disabled" : ""} data-d="1">›</button>` : "";
+  $("ttStep").querySelectorAll("button").forEach(b => b.onclick = () => { TS.period = ks[at + +b.dataset.d]; TS.cap = 25; renderTraders(); });
+  const rows = TT.map(t => {
+    const bets = t.bets.filter(b => (!TS.period || (TS.gran === "week" ? b.week : b.day.slice(0, 7)) === TS.period) && (!TS.sport || b.sport === TS.sport) && inType(b.type, TS.type));
+    const done = bets.filter(b => b.res != null), usd = done.reduce((a, b) => a + b.usd, 0), pnl = done.reduce((a, b) => a + b.pnl, 0);
+    let run = 0, sum = 0; const w = done.map(b => Math.sign(b.pnl));
+    for (const r of [...w].reverse()) { if (r === 0 || (run && (r > 0) !== (run > 0))) break; run += r; }
+    const path = [0, ...done.map(b => sum += b.pnl)], step = Math.ceil(path.length / 80);
+    return { t, bets, done, pnl, roi: usd ? pnl / usd : null, won: w.filter(x => x > 0).length, lost: w.filter(x => x < 0).length, w, run, path: path.filter((x, i) => i % step === 0 || i === path.length - 1) };
+  });
+  const ext = Math.min(1, Math.max(0.2, ...rows.map(r => Math.abs(r.roi || 0)))), X = v => (Math.max(-ext, Math.min(ext, v)) + ext) / (2 * ext) * 100;
+  $("ttList").innerHTML = rows.map(r => {
+    const id = r.t.wallet, open = TS.open.has(id), st = r.roi == null ? "unsure" : r.done.length < 10 ? "few" : r.roi > 0 ? "good" : "bad", scale = Math.max(1, ...r.path.map(Math.abs));
+    return `<div class="fm tt"><button class="tthead" data-id="${esc(id)}" aria-expanded="${open}" ${r.bets.length ? "" : "disabled"}>`
+      + `<span class="top"><span class="nm">${r.t.rank}. ${esc(shortName(r.t.name))}${r.t.live ? ` <span class="pill good">Copying ${esc(r.t.live.join(", ").toUpperCase())}</span>` : ""}<small>${r.bets.length ? `${r.won} won, ${r.lost} lost${r.bets.length > r.done.length ? `, ${r.bets.length - r.done.length} open` : ""}` : "no bets"}</small></span>`
+      + `<span class="val ${st}">${r.roi == null ? "–" : pct(r.roi)}${r.roi == null ? "" : `<small>${smoney(r.pnl)}</small>`}</span></span>`
+      + (r.done.length ? `<span class="track"><span class="pline" style="left:50%"></span><span class="dot ${st}" style="left:${X(r.roi)}%"></span></span>`
+        + `<span class="bot"><span class="sq">${r.w.slice(-24).map(x => `<i class="${x > 0 ? "w" : x < 0 ? "l" : ""}"></i>`).join("")}</span>${spark(r.path.map(x => x / scale), "Running profit in this period")}<span>${runTxt(r.run)}</span></span>` : "")
+      + `</button>${open && r.bets.length ? `<div class="tablewrap"><table class="stack ttbets" data-id="${esc(id)}"></table></div>` : ""}</div>`;
+  }).join("") + `<div class="faxis" style="grid-template-columns:1fr"><div class="ax"><span style="left:4%">${pct(-ext, 0)}</span><span style="left:50%">0</span><span style="left:96%">${pct(ext, 0)}</span></div></div>`;
+  $("ttList").querySelectorAll(".tthead").forEach(b => b.onclick = () => {
+    TS.open.delete(b.dataset.id) || TS.open.add(b.dataset.id); renderTraders();
+    [...document.querySelectorAll(".tthead")].find(x => x.dataset.id === b.dataset.id).focus({ preventScroll: true });
+  });
+  $("ttList").querySelectorAll(".ttbets").forEach(tb => {
+    const bets = rows.find(r => r.t.wallet === tb.dataset.id).bets;
+    table(tb, TCOLS, bets, TS.sort, s => { TS.sort = s; renderTraders(); }, null, null, TS.cap);
+    if (bets.length > TS.cap) {
+      tb.tBodies[0].insertAdjacentHTML("beforeend", `<tr class="more"><td colspan="${TCOLS.length}"><button class="morebtn">Show 100 more of ${bets.length.toLocaleString()}</button></td></tr>`);
+      tb.querySelector(".morebtn").onclick = () => { TS.cap += 100; renderTraders(); };
+    }
+  });
+}
+
+// ---------- extended tab: backtest/extended.py ----------
+let XD = null, xSel = "";
+const X_TYPES = ["ml fav", "ml dog", "spread fav", "spread dog", "over", "under", "draw", "1h"];
+// stat: [copies, ROI after fee, 95% half-width, ROI before fee]
+const xClear = s => s[2] != null && Math.abs(s[1]) > s[2];
+const xState = s => s[0] < 50 ? "few" : !xClear(s) ? "unsure" : s[1] > 0 ? "good" : "bad";
+const xTip = s => trow("Copies", s[0].toLocaleString()) + trow("After fee", `${pct(s[1])} ±${s[2] == null ? "–" : (s[2] * 100).toFixed(1)}`) + trow("Before fee", pct(s[3]));
+function xRows(host, rows, sub) {   // rows: [name, stat, extra]
+  if (!rows.length) { $(host).innerHTML = `<p class="note">Not enough copies here to say.</p>`; return; }
+  const e = Math.min(0.6, Math.max(0.1, ...rows.map(r => Math.abs(r[1][1]) + (r[1][0] < 50 ? 0 : r[1][2] || 0))) * 1.05), X = v => (Math.max(-e, Math.min(e, v)) + e) / (2 * e) * 100;
+  $(host).innerHTML = rows.map(([name, s, x]) => { const st = xState(s), h = s[2] || 0;
+    return `<div class="fr"><div class="nm">${esc(name)}<small>${sub ? sub(s, x) : s[0].toLocaleString() + " copies"}</small></div><div class="track"><div class="zero" style="left:50%"></div>`
+      + `<div class="rng ${st}" style="left:${X(s[1] - h)}%;width:${Math.max(0.5, X(s[1] + h) - X(s[1] - h))}%"></div><div class="gross" style="left:${X(s[3])}%"></div><div class="dot ${st}" style="left:${X(s[1])}%"></div></div>`
+      + `<div class="val ${st}">${pct(s[1])}<small>±${(h * 100).toFixed(h < 0.1 ? 1 : 0)} pts</small></div></div>`; }).join("") + axisRow([-e, e]);
+}
+const xName = k => { if (!k) return "All sports"; const [sp, ...t] = k.split(" "); return (SPORTS[sp] ? SPORTS[sp][0] : sp.toUpperCase()) + (t.length ? " · " + (TYPE_NAME[t.join(" ")] || t.join(" ")).toLowerCase() : ""); };
+function renderExtended() {
+  const V = XD.views, v = V[xSel], sports = Object.keys(V).filter(k => k && !k.includes(" ")).sort((a, b) => V[b].all[0] - V[a].all[0]);
+  const cell = k => { const s = V[k] && V[k].all; if (!s) return "<td></td>";
+    return `<td><button data-k="${esc(k)}" aria-pressed="${k === xSel}" class="${xClear(s) ? "clear" : ""}" style="--c:var(${s[1] > 0 ? "--pos" : "--neg"});--a:${Math.round(Math.min(1, Math.abs(s[1]) / 0.12) * 55)}%" aria-label="${esc(xName(k))}: ${pct(s[1])} on ${s[0]} copies"><b>${pct(s[1])}</b>${s[0].toLocaleString()}</button></td>`; };
+  $("xHeat").innerHTML = `<thead><tr><th>Sport</th><th>All</th>${X_TYPES.map(t => `<th>${{ "ml fav": "ML fav", "ml dog": "ML dog", "spread fav": "Spread fav", "spread dog": "Spread dog", over: "Over", under: "Under", draw: "Draw", "1h": "1st half" }[t]}</th>`).join("")}</tr></thead><tbody>`
+    + `<tr><th scope="row">All</th>${cell("")}${X_TYPES.map(() => "<td></td>").join("")}</tr>`
+    + sports.map(s => `<tr><th scope="row">${sportIcon(s)} ${esc(xName(s))}</th>${cell(s)}${X_TYPES.map(t => cell(s + " " + t)).join("")}</tr>`).join("") + "</tbody>";
+  $("xHeat").querySelectorAll("button").forEach(b => {
+    b.onclick = () => { xSel = b.dataset.k === xSel ? "" : b.dataset.k; hideTip(); renderExtended(); };
+    if (!TOUCH_UI) { b.onmousemove = ev => showTip(`<b>${esc(xName(b.dataset.k))}</b>` + xTip(V[b.dataset.k].all), ev, b); b.onmouseleave = hideTip; }
+  });
+  $("xSel").innerHTML = `Showing <b>${esc(xName(xSel))}</b>: ${v.all[0].toLocaleString()} copies, ${pct(v.all[1])} after the fee, ${pct(v.all[3])} before.` + (xSel ? ` <button class="morebtn" id="xClearBtn">Back to all</button>` : "");
+  if (xSel) $("xClearBtn").onclick = () => { xSel = ""; renderExtended(); };
+  xRows("xMonth", v.month.map(([m, ...s]) => [label(m, "month", true), s]));
+  xRows("xPrice", v.price.map(([k, ...s]) => [`${k}–${k + 10}¢`, s, s.slice(4)]), (s, [won, , need]) => `won ${upct(won, 1)}, needed ${upct(need, 1)}`);
+  xRows("xClv", v.clv.map(([k, ...s]) => [k, s]));
+  const FIFTH = ["Worst fifth", "2nd", "Middle", "4th", "Best fifth"];
+  $("xCarry").innerHTML = Object.keys(XD.carry).map(k => `<div class="fgrp">Sorted by past ${k === "roi" ? "profit" : "closing-price edge"}</div><div id="xc_${k}"></div>`).join("");
+  for (const k in XD.carry) xRows("xc_" + k, XD.carry[k].map(([q, ...s]) => [FIFTH[q - 1], s]));
+  renderHalves();
+}
+function renderHalves() {
+  const { split, rows } = XD.halves, up = rows.filter(r => r[2] > 0 && r[4] > 0), d = label(split, "day");
+  $("xHalfSub").textContent = `ROI after the fee before and after ${d}, for ${rows.length} traders with 100+ copies in each half. ${up.length} made money in both; luck alone would leave about ${Math.round(rows.filter(r => r[2] > 0).length * rows.filter(r => r[4] > 0).length / rows.length)}.`;
+  const { svg, W, H } = frame($("xHalf"), 340), L = 44, B = 40, T = 12, R = 12, e = Math.min(0.4, Math.max(0.1, ...rows.flatMap(r => [Math.abs(r[2]), Math.abs(r[4])])));
+  const c = v => Math.max(-e, Math.min(e, v)), X = v => L + (c(v) + e) / (2 * e) * (W - L - R), Y = v => H - B - (c(v) + e) / (2 * e) * (H - B - T);
+  svg.setAttribute("aria-label", "Trader ROI in the first half against the second half");
+  el("rect", { x: X(0), y: T, width: W - R - X(0), height: Y(0) - T, fill: "var(--pos-bg)" }, svg);
+  const txt = (x, y, s, a = {}) => { el("text", { x, y, fill: "var(--text-muted)", "font-size": 11, "text-anchor": "middle", ...a }, svg).textContent = s; };
+  for (const v of [-e, -e / 2, 0, e / 2, e]) {
+    el("line", { x1: X(v), x2: X(v), y1: T, y2: H - B, stroke: v ? "var(--grid)" : "var(--zero)" }, svg); el("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: v ? "var(--grid)" : "var(--zero)" }, svg);
+    txt(X(v), H - B + 16, pct(v, 0), v === e ? { "text-anchor": "end" } : {}); txt(L - 6, Y(v) + 4, pct(v, 0), { "text-anchor": "end" });
+  }
+  txt((L + W - R) / 2, H - 6, `Before ${d}`); txt(W - R - 6, T + 16, "Made money in both", { "text-anchor": "end", fill: "var(--pos-ink)" }); txt(L + 6, T + 16, `Only after ${d}`, { "text-anchor": "start" });
+  const tipOf = r => `<b>${esc(shortName(r[0]))}</b>` + trow(`Before ${d}`, `${pct(r[2])} on ${r[1].toLocaleString()}`) + trow("After", `${pct(r[4])} on ${r[3].toLocaleString()}`);
+  for (const r of rows) {
+    const good = r[2] > 0 && r[4] > 0, g = el("circle", { cx: X(r[2]), cy: Y(r[4]), r: 5, fill: good ? "var(--pos)" : "var(--unsure)", stroke: "var(--surface-1)", "stroke-width": 1.5 }, svg);
+    if (good) svg.appendChild(g);
+  }
+  const near = ev => { const b = svg.getBoundingClientRect(), x = (ev.clientX - b.left) * W / b.width, y = (ev.clientY - b.top) * H / b.height;
+    let best = null, bd = 900; for (const r of rows) { const q = (X(r[2]) - x) ** 2 + (Y(r[4]) - y) ** 2; if (q < bd) { bd = q; best = r; } } return best; };
+  svg.addEventListener("pointermove", ev => { if (isTouch(ev)) return; const r = near(ev); r ? showTip(tipOf(r), ev, $("xHalf")) : hideTip(); });
+  svg.addEventListener("pointerleave", ev => { if (!isTouch(ev)) hideTip(); });
+  svg.addEventListener("click", ev => { const r = near(ev); if (r) showTip(tipOf(r), ev, $("xHalf")); });
+}
+function loadExtended(j) {
+  XD = j; $("xLegend").hidden = $("xBody").hidden = false;
+  $("xSub").textContent = `Every copy the bot could have made at a real Polymarket US price: ${j.views[""].all[0].toLocaleString()} from ${j.traders.toLocaleString()} traders, ${label(j.from, "day")} ${j.from.slice(0, 4)} to ${label(j.to, "day")} ${j.to.slice(0, 4)}, same stake each. Small number = copies. Tap a cell and the charts below follow it.`;
+  $("xClv").closest(".card").hidden = !j.views[""].clv.length;
+  renderExtended();
+}
+
+// ---------- traders tab: who's near the last-50 pause line ----------
 function renderStreaks() {
   // last-50 form vs the pause line
-  const rows = (D.form || []).filter(f => (S.mode === "all" || (S.mode === "live") === LIVE_T.has(f.trader)) && f.roi != null);
-  $("formTitle").textContent = `Who's on the bubble · ${MODE_NAME[S.mode]}`;
-  if (!rows.length) { $("form").innerHTML = `<p class="sub">No trader has 20 closed copies in this view yet.</p>`; return; }
+  const rows = (D.form || []).filter(f => f.roi != null);
+  if (!rows.length) { $("form").innerHTML = `<p class="sub">No trader has 20 closed copies yet.</p>`; return; }
   const BUB = 0.05;
   const ext = Math.min(0.4, Math.max(0.15, ...rows.flatMap(f => [Math.abs(f.roi), Math.abs(f.roi_before ?? 0)])) * 1.1), lo = -ext, hi = ext;
   const X = v => (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * 100;
   const zone = f => f.roi < -BUB ? "bad" : f.roi <= BUB ? "unsure" : "good";
-  const runTxt = r => !r ? "" : Math.abs(r) === 1 ? `last bet ${r > 0 ? "won" : "lost"}` : `${Math.abs(r)} ${r > 0 ? "wins" : "losses"} in a row`;
   const row = f => {
     const z = zone(f), d = f.roi_before == null ? null : f.roi - f.roi_before;
     const move = f.roi_before == null ? "" : `<div class="move" style="left:${Math.min(X(f.roi), X(f.roi_before))}%;width:${Math.abs(X(f.roi) - X(f.roi_before))}%"></div><div class="ghost" style="left:${X(f.roi_before)}%"></div>`;
@@ -816,11 +1038,6 @@ function renderStreaks() {
       + `<div class="track"><div class="bub" style="left:${X(-BUB)}%;width:${X(BUB) - X(-BUB)}%"></div><div class="pline" style="left:${X(0)}%"></div>${move}<div class="dot ${z}" style="left:${X(f.roi)}%"></div></div>`
       + `<div class="bot"><span class="sq">${f.last.map(r => `<i class="${r > 0 ? "w" : r < 0 ? "l" : ""}"></i>`).join("")}</span>${spark(f.spark)}<span>${runTxt(f.run)}${f.run ? " · " : ""}all-time ${pct(f.roi_all)}</span></div></div>`;
   };
-  function spark(v) {
-    const a = Math.max(0.05, ...v.map(Math.abs)), X = i => i / Math.max(1, v.length - 1) * 88, Y = x => 11 - x / a * 10, z = v[v.length - 1];
-    return `<svg class="spark" viewBox="0 0 88 22" role="img" aria-label="Rolling ROI over the last ${v.length} closed bets"><path d="M0 11H88" stroke="var(--zero)"/>`
-      + `<path d="M${v.map((x, i) => X(i).toFixed(1) + " " + Y(x).toFixed(1)).join("L")}" fill="none" stroke="var(--line)" stroke-width="2" stroke-linejoin="round"/><circle cx="88" cy="${Y(z)}" r="3" fill="var(--line)"/></svg>`;
-  }
   const grp = (t, list) => list.length ? `<div class="fgrp">${t} (${list.length})</div>` + list.map(row).join("") : "";
   const by = z => rows.filter(f => zone(f) === z).sort((a, b) => Math.abs(a.roi) - Math.abs(b.roi));
   $("form").innerHTML = grp("On the bubble", by("unsure")) + grp("Would be paused", by("bad")) + grp("Clear of the line", by("good"))
@@ -989,12 +1206,14 @@ function renderModels() {
 }
 
 function setTab(t, quiet) {
-  S.tab = ["summary", "books", "open", "streaks", "sectors", "models"].includes(t) ? t : "summary";
-  document.querySelector(".controls").style.display = ["sectors", "models"].includes(S.tab) ? "none" : "";   // filters don't apply to these
+  S.tab = ["summary", "books", "open", "streaks", "extended", "sectors", "models"].includes(t) ? t : "summary";
+  document.querySelector(".controls").style.display = ["streaks", "extended", "sectors", "models"].includes(S.tab) ? "none" : "";   // filters don't apply to these
   document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === S.tab)));
   const bar = $("tabs"), on = bar.querySelector('[aria-selected="true"]'); bar.scrollLeft = on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2;   // seven tabs scroll on a phone
   document.querySelectorAll("section.tab").forEach(sec => sec.hidden = sec.dataset.tab !== S.tab);
   if (location.hash !== "#" + S.tab) history.replaceState(null, "", "#" + S.tab);
+  if (S.tab === "streaks") lazy("traders.json", loadTraders, "ttSub");
+  if (S.tab === "extended") lazy("extended.json", loadExtended, "xSub");
   if (!quiet) render();   // charts need a visible host to size themselves
 }
 
@@ -1045,6 +1264,7 @@ function renderAll() {
   renderStrategy();
   const agg = aggByBookTrader(); renderBookTree(agg); renderStreaks();
   renderOpen(bookName);
+  if (XD && S.tab === "extended") renderHalves();
 
   // book info
   const lives = D.books.filter(b => b.live), info = bk || (S.mode === "live" && lives.length === 1 ? lives[0] : null);

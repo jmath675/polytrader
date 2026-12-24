@@ -15,6 +15,8 @@ _Updated 2026-12-23. Where things stand now, not a log. Test numbers live in `id
   Early CBB books are often 20c+ wide, so judge by the `_bettable` rows. NFL wind + returners + lookahead: 55.1% on 430 (2021-26), but 24 of 52 in 2026 through week 15 (`nfl_2026_replay`).
 - **Tested, don't retry:** sector leans (NBA unders and so on) and a bigger trader pool both made copies worse (`sector_leans_big_pool`). Top 5 per bet type is unclear.
 
+- **Dashboard (Dec 24):** Traders tab = every bet of the top 20 (5 live pairs, then scout return). Extended tab = ROI by sport, price, closing edge and month; its closing-price charts need `clv_c` in `us_copies_wide` (PR 99).
+
 ## Models (reference only: none has a proven edge on the closing line or Polymarket US prices)
 | Model | Spread miss (close) | Total miss (close) | Code, output |
 |---|---|---|---|
