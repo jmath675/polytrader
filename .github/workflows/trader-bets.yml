@@ -1,0 +1,29 @@
+name: trader-bets
+# Daily: every bet of the top 20 traders (Traders tab) and the copy-data charts (Extended tab). Publishes both files as a
+# one-commit trader-bets branch, so main doesn't grow; run.yml copies them next to the dashboard.
+on:
+  schedule:
+    - cron: "40 11 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [polytrader/trader_bets.py, backtest/extended.py, backtest/us_copies_wide.csv.gz]
+permissions: {contents: write}
+concurrency: trader-bets
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt pandas numpy
+      - run: python -m polytrader.trader_bets /tmp/traders.json
+      - run: python -m backtest.extended /tmp/extended.json
+      - run: |
+          git config user.name "polytrader-bot"
+          git config user.email "polytrader-bot@users.noreply.github.com"
+          t=$(git hash-object -w /tmp/traders.json); x=$(git hash-object -w /tmp/extended.json)
+          tree=$(printf "100644 blob %s\ttraders.json\n100644 blob %s\textended.json\n" "$t" "$x" | git mktree)
+          git push -f -q origin "$(git commit-tree "$tree" -m "trader bets $(date -u +%Y-%m-%d)")":refs/heads/trader-bets

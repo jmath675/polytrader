@@ -9,7 +9,7 @@ Find the row for your task and open only those files. Past tests: `ideas.csv`. C
 | Shared: Polymarket calls, US market matching, fee | `shared/api.py`, `us.py`, `__init__.py` |
 | Real orders and limits | `polytrader/live_orders.py`, `config.py` (`REAL`), spec in `GO_LIVE.md` |
 | Which traders and books | `polytrader/scout.py`, `pick.py`, `config.py` (`BOOKS`, `LIVE_BOOKS`), `trust.py`, `conviction.py`, `sectors.py` |
-| Dashboard | `polytrader/dashboard.py` |
+| Dashboard | `polytrader/dashboard.py`, `dashboard_template.html`. Traders tab: `polytrader/trader_bets.py`; Extended tab: `backtest/extended.py`. `trader-bets.yml` runs both daily into the `trader-bets` branch |
 | Copy-rule backtests | `backtest/queue/` (new ideas), `nightly.py`, `engine.py`, `ideas.py` (older ideas), data: see "Copy-trading test data" below |
 | Model tests, one sport | `models/{nfl,cbb,nba}/tests/<name>.py`, run from the repo root |
 | Model tests, several sports | `models/tests/`: `all_in`, `confidence`, `multi_source`, `price_moves`, `round3` |
