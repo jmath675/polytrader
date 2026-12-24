@@ -35,15 +35,15 @@ All in `backtest/`, committed to git, so nothing here expires. One row = a trade
 
 | File (`.csv.gz`) | Covers | Known problems | Already used by |
 |---|---|---|---|
-| `us_copies_wide` | **Main set.** Nov 1 2025 - Dec 20 2026, 609k copies, 2,468 traders, Polymarket US asks 30s and 60s later | Closing prices (`clv_c`) being added Dec 23-24. No bet sizes. Keep `n120` <= 6000 | Nearly every copy rule: **not unseen** |
+| `us_copies_wide` | **Main set.** Nov 1 2025 - Dec 21 2026, 602k copies, 2,477 traders, Polymarket US asks 30s and 60s later | `clv_c` = closing mid minus our ask, in cents, on 99% of rows. No bet sizes. Keep `n120` <= 6000 | Nearly every copy rule: **not unseen** |
 | `us_copies_intl` | Sep 30 2024 - Oct 31 2025, 218k copies, 914 traders | Trader's own price, not a US ask. No closing prices or bet sizes | `unseen_data_check`, `unit_size`, `trader_size_groups`, `year_one_winners`: **seen by those rules and close variants** |
 | `us_copies` | Main set's dates, 264k copies | Misses newer traders. Older tests only | Tests before Dec 23 |
 | `us_copies_leans` | Main set plus specialists, 354k copies, already gated | No closing prices | `sector_leans_big_pool` |
 | `copy_sizes`, `copy_sizes_picked` | First-30s stake: 191 traders since Sep 2025; the 129 traders the live-style rules picked, Aug 2024 - Dec 2026 | Join on trader, ts, price; drop repeated keys | `own_size_walkforward`; `trader_size_groups` |
-| `copy_wallets` | 10-character trader id to full wallet, for new API pulls | Main-set traders are partly missing until the next refresh | |
+| `copy_wallets` | 10-character trader id to full wallet, for new API pulls |  | |
 
 - **Add new bets:** run `backtest-history.yml` with `wide=add`. It re-reads the last 4 months of trader lists but only prices bets not saved yet, then commits.
-- **Unseen data:** main-set bets after Dec 20 2026. Write the rule and pass mark down first, then test it there once and add its id to "Already used by".
+- **Unseen data:** main-set bets after Dec 21 2026. Write the rule and pass mark down first, then test it there once and add its id to "Already used by".
 - **Test on the main set:** put a rule in `backtest/queue/` (skill `run-backtest`).
 - **Test on the older set:** `BT_DATA=backtest/us_copies_intl.csv.gz python -m backtest.nightly` runs the whole queue and moves files to `done/`; copy a file back to `queue/` to run it on the main set too. A rule using `clv_c` can't run there.
 
