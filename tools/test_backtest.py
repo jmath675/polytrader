@@ -104,6 +104,7 @@ print("ok, event discovery")
 # pull_history --leans: specialists per sport and bet type, using only each week's past
 sys.argv = ["x", "--since", "2025-11-01", "--until", "2026-03-01", "--leans", "--work", "/tmp/bt_test"]
 from backtest import pull_history as H
+assert H.clv(.40, .45, .57) == 4.0 and H.clv(.40, .45, .62) is None and H.clv(.40, None, .5) is None   # closing mid minus our ask; 6c+ books left out
 nights = [f"nba-a-b-2025-12-{d:02d}" for d in range(1, 13)]
 pre = {"under_fan": {(s, "total") for s in nights}, "casual": {(s, "total") for s in nights[:5]}, "ml_fan": {(s, "ml") for s in nights[:9]}}
 assert H.lean_pool(pre) == {"under_fan", "ml_fan"}            # 8+ in one bet type
@@ -112,6 +113,13 @@ bets = lambda w, k, sector: [{"wallet": w, "event_slug": "nba-a-b", "timestamp":
 some = bets("w1", 30, "nba under") + bets("w2", 29, "nba under") + bets("w3", 50, "nba ml dog")
 assert {e["wallet"] for e in H.pickable(some)} == {"w3"}
 assert {e["wallet"] for e in H.pickable(some, lean_n=30)} == {"w1", "w3"}
+# --add: only missing bets, for newly picked pairs and pairs already saved; a saved game keeps its number, a new one gets the next
+E_ = lambda w, t, ev: {"wallet": w, "timestamp": t, "price": .5, "event_slug": ev, "smt": "ml"}
+old = pd.DataFrame({"trader": ["a", "a"], "ts": [1, 2], "price": .5, "title": "nba ml", "event": [7, 9]})
+keep = [E_("a", 1, "nba-x"), E_("a", 5, "nba-x"), E_("a", 6, "nba-y"), E_("b", 5, "nba-z"), E_("c", 5, "nba-x"), E_("a", 2, "nba-p"), E_("a", 2, "nba-q")]
+new, ids = H.split_new(keep, [keep[4]], old)
+assert [(e["wallet"], e["timestamp"]) for e in new] == [("a", 5), ("a", 6), ("c", 5)] and ids == {"nba-x": 7}   # p and q share a key: no number
+assert H.number_events(["nba-x", "nba-y", "nba-x", "nba-y"], ids, 10) == [7, 10, 7, 10]
 
 # leans: score uses the trader's own sport record as the prior in "blend", and small samples are left out
 from backtest import leans as L
@@ -121,3 +129,14 @@ assert list(g.sector) == ["nba under"] and abs(g.score.iloc[0] - 15 / 130) < 1e-
 prior = h.groupby(["trader", "sport"]).roi.agg(lambda r: .2)
 assert abs(L.score(h, "lean", prior=prior).score.iloc[0] - 35 / 130) < 1e-9
 print("lean pool and lean scores ok")
+
+# retest: one bet a game keeps the first bet, stakes weight the ROI, and a pause only counts copies settled before the bet
+import numpy as np
+from backtest import retest as T
+b = pd.DataFrame({"ts": [2, 1, 3], "event": [1, 1, 2], "payout": [1., 0., 1.], "need": .5, "roi": [1., -1., 1.], "fair": [.1, .1, .1], "week": [0, 0, 1], "stake": [1., 1., 3.]})
+assert T.score(b, 2, once=True)["bets"] == 2 and abs(T.score(b, 2, once=True)["roi"] - 50) < 1e-9   # -1 at 1x, +1 at 3x
+e = pd.DataFrame({"trader": "a", "ts": [0, 1, 2, 10, 30], "settled": [5, 6, 20, 25, 40], "roi": [1., 1., -9., 1., 1.], "hours_before": 1., "sector": "x"})
+w = T.Week(e, e.iloc[:0], 10)
+assert list(T.last_k(w, np.ones(len(w.b), bool), "roi", 2, 0.)) == [True, False]   # the -9 settled at 20: unknown at 10, known at 30
+assert not T.ok(dict(bets=299, lo=1, won=60, needed=50)) and not T.ok(dict(bets=300, lo=-.1, won=60, needed=50))
+print("retest scoring ok")

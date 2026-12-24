@@ -113,7 +113,9 @@ def us_ask(us_slug, side, t):
     h = (d or {}).get("history") or []
     if not h: return None
     ts = [p["timestamp"] for p in h]
-    p = h[max(bisect.bisect_right(ts, t) - 1, 0)]
+    i = bisect.bisect_right(ts, t) - 1
+    if i < 0: return None   # only later quotes: using one would peek ahead
+    p = h[i]
     v = p.get("longPrice" if side == "long" else "shortPrice")
     return float(v) if v is not None and 0.01 < float(v) < 0.99 else None
 

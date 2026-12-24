@@ -55,6 +55,10 @@ base = lambda ev: {"trader": "t", "title": "A vs B", "outcome": "A", "trader_pri
 
 os.environ.pop("POLYMARKET_LIVE_TRADING", None)                     # dry run: no API calls at all
 pf = {"books": {}}
+assert C.NEW_REAL_BUYS is False   # Dec 24: Josh stopped real copying. Turning it back on needs their OK
+L.buy(pf, "w:tok", base("g1"), "aec-g1", True, 0.55, fills.append)
+assert not fills and not os.path.exists(L.ORDERS), "no order, not even a logged one"
+C.NEW_REAL_BUYS = True   # the rest checks the order code itself
 L.buy(pf, "w:tok", base("g1"), "aec-g1", True, 0.55, fills.append)
 assert calls == [] and "w:tok" in pf["books"]["real_dry"]["positions"] and fills[-1]["book"] == "real_dry"
 assert pf["books"]["real_dry"]["positions"]["w:tok"]["shares"] == 25   # $15 stake at 0.55 + fee

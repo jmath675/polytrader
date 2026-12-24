@@ -1,7 +1,7 @@
 # polytrader
 
 Two halves: **bet following** (`polytrader/`, `backtest/`) and **sports modeling** (`models/`), with shared code in `shared/`.
-Bet following copies profitable Polymarket traders on Polymarket US. **Real money is on.**
+Bet following copies profitable Polymarket traders on Polymarket US. **Real copying is off since Dec 24 (paper only); open real bets still run.**
 
 **Subagents:** your brief is your context. Skip the start, end and reply steps below, and open only the files it names.
 
@@ -15,7 +15,7 @@ Bet following copies profitable Polymarket traders on Polymarket US. **Real mone
 ## End of a thread
 1. Edit `STATE.md` in your PR: change what moved, delete what's stale, keep it under 40 short lines.
    Test numbers go in `ideas.csv`, not here.
-2. Tested something outside the nightly queue? Add one row to `ideas.csv`.
+2. Tested something outside the nightly queue? Add one row to `ideas.csv`. Retested a strategy? Update its row in `strategies.csv` too.
 3. Next phase or new topic: tell Josh to start a fresh thread. `STATE.md` is the handoff, so don't write another doc.
 
 ## Output
