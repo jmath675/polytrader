@@ -73,7 +73,10 @@ P9 = SC.pick_pairs({(f"0x{i}", s): [.5 + i / 100] * 60 for i in range(9) for s i
 assert len(P9["pairs"]) == 5 and len(P9["sports"]) == 10 == len(P9["both"]) and not {"0x0", "0x3"} & {w for w, _ in pk("sports", P9)}
 cold = SC.pick_pairs({("0xc", "cbb"): [.5] * 70 + [-.1] * 50, ("0xd", "nba"): [-.1] * 50 + [.5] * 70}, {})["pairs"]
 assert {x["wallet"]: x["last50"] for x in cold} == {"0xc": -.1, "0xd": .5}   # the latest 50 only
-new = ("pairs_usgate", "sports_usgate", "both_usgate")
+new = ("pairs_usgate", "sports_usgate", "both_usgate", "close_usgate")
+# closing-price picks: 50+ copies, average gain above the average fee, most gain first; a copy without a close still counts as a copy
+G5 = SC.pick_close({("0xa", "nba"): [(2.0, 1.6)] * 60, ("0xb", "nba"): [(3.0, 1.6)] * 49, ("0xc", "nfl"): [(1.5, 1.6)] * 90, ("0xd", "cbb"): [(4.0, 1.6)] * 30 + [(None, 1.6)] * 20, ("0xe", "nhl"): [(None, 1.6)] * 80}, {"0xa": "A"})
+assert [(x["wallet"], x["clv_c"]) for x in G5] == [("0xd", 4.0), ("0xa", 2.0)]
 assert list(C.LIVE_BOOKS) == ["pairs_usgate"] and all("live_only" in C.BOOKS[p] for p in C.PAST_LIVE_BOOKS) and all(C.BOOKS[n]["source"] in C.SLICE_SOURCES for n in new)
 b = C.BOOKS["pairs_usgate"]
 assert all(b[k] for k in ("us_price_gate", "taker_only", "pregame_only", "skip_if_other_side", "one_per_game")) and b["min_minutes_before"] == 15
@@ -95,6 +98,10 @@ U.match, _ask = (lambda e, m: ("x", "long")), {}
 U.us_ask = lambda *a: _ask["v"]
 def scored(ask): _ask["v"] = ask; return U.real_copy_us({"price": 0.42, "timestamp": 0, "payout": 1.0}, {})[0]
 assert [scored(a) for a in (0.43, 0.42, 0.37, 0.36)] == [False, True, True, False]
+U.us_ask = lambda s, side, t: .40 if t == 30 else {"long": .46, "short": .56}[side] if t == 880 else None   # bought at 30s, start at 1000
+_ts, SC.ts_of = SC.ts_of, int
+g5 = U.close_gain({"timestamp": 0}, {"game_start": 1000}); SC.ts_of = _ts
+assert g5[0] == 5.0 and abs(g5[1] - 6.95 * .24) < 1e-9, g5   # closing mid 45c on a 40c ask
 print("ok, scout fake asks")
 # event discovery keeps going past a page that comes back one short
 _get, SC.get = SC.get, lambda u, q: {"events": [{"slug": f"e{q['offset'] + i}"} for i in range(99 if q["offset"] == 0 else 100 if q["offset"] < 8000 else 0)]}
