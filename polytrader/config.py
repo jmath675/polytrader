@@ -234,13 +234,14 @@ BOOKS["agree_dollars"] = {**BOOKS["slices_usgate"], "live_only": True, "dollar_s
 # Dec 23 (user asked to track both): the 5 best trader + sport pairs over 120 days, the top 5 per sport skipping sports
 # where nobody scores 10%+, and both together. One bet a game, so the combined book never bets a duplicate (scout.py --pairs).
 # Backtest on the wide pool: +5.0%, +3.5%, combined +4.7% (ideas.csv wide_pool_rules, sport_gate, both_rules).
-SLICE_SOURCES = ("scout_slices", "scout_pairs", "scout_sports", "scout_both")
-for _s in ("pairs", "sports", "both"):   # max_under: the backtest dropped asks 5c+ under the trader's price
+SLICE_SOURCES = ("scout_slices", "scout_pairs", "scout_sports", "scout_both", "scout_close")
+# close (Dec 24, user chose it): the 5 pairs that beat the closing price by most. Paper only (ideas.csv clv_vs_profit_picks).
+for _s in ("pairs", "sports", "both", "close"):   # max_under: the backtest dropped asks 5c+ under the trader's price
     BOOKS[f"{_s}_usgate"] = {**BOOKS["slices_usgate"], "source": f"scout_{_s}", "pregame_only": True, "sports_only": True,
                              "one_per_game": True, "max_under": 0.05 + 1e-9}
 # Dec 23 (user chose "Switch to the 5 pairs at $15"): real money copies the pairs book instead of the top 5 traders on 60 days.
 # Wide pool, 13 months: +5.0% [-1.2, +11.4] vs +2.4%, worst drop $527 vs $772. Not a proven edge (ideas.csv wide_pool_rules).
-LIVE_BOOKS = {"pairs_usgate": "Top 5 trader + sport pairs on a 120-day record. Backtest +5.0% a bet, last six months +1.0%."}
+LIVE_BOOKS = {"pairs_usgate": "Top 5 trader + sport pairs on a 120-day record. Backtest +5.0% a bet, last six months +1.0%. Paper only since Dec 24."}
 # Dec 24 (user chose "Stop real copying, paper only"): False = no new real or dry-run buys. Open real bets still follow their
 # trader's sells and settle. 0 of 89 copy strategies held up on both data sets (strategies.csv).
 NEW_REAL_BUYS = False
@@ -329,8 +330,10 @@ CONFLICT_RULE = {
                     "SimpleTony": "clv_tryout", "lukibazdonauki754": "clv_tryout"},
 }
 _PAYS_UP = "Pays above the trader's price; every such book loses."
+_CLOSE = "Paper (Dec 24): the 5 trader + sport pairs that beat the closing price by most. Backtest: +1.5% a bet if the close is right, -2.7% in real results."
 _LIMIT = "Limit fills are judged on the international tape, not Polymarket US: unconfirmed."
 OUT_REASONS = {
+    "close_usgate": _CLOSE,
     **{b: "Real money until Dec 23: the top 5 traders on a 60-day record. Backtest +2.4%, last six months -0.4%." for b in PAST_LIVE_BOOKS},
     "conviction_live": "Research (Dec 15): the old live traders with conviction sizing ($5-20). Backtest on the top 12: +2.7% vs flat +4.2%.",
     "hrh_usgate": "Removed from live Dec 14: HomeRunHazard copies -0.5% on 1,429 backtest bets after API fees. Kept running as research.",

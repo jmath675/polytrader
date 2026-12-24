@@ -10,6 +10,7 @@ _Updated 2026-12-24. Where things stand now, not a log. Test numbers live in `id
 - **Judge every copy rule by the closing price from now on**, not by profit: it settles in weeks, profit needs years.
 ## On paper
 - `sports_usgate`, `both_usgate` (Dec 23): top 5 per sport skipping weak sports, and that plus the 5 pairs with no double bets. Fair backtest +3.5%, +4.7%, thin recent half (`sport_gate`, `both_rules`).
+- `close_usgate` (Dec 24, Josh): the 5 pairs that beat the closing price by most, more than the fee on 50+ copies, picks in `state/scout_close.json`. Backtest: gains by the close, loses in real results (`clv_vs_profit_picks`). **Judge it and `sports_usgate` on bets after Dec 21 only.**
 - `agree_dollars`: the old live top 5 only in their top-10 sports, stake follows their dollars (5x cap). Best lead, found after many looks: judge it on new bets only, at 100+ settled.
 - `slices_usgate` (top 10 trader x sport slices), `conviction_live` (stake sized by the trader's bet; 13-month replay: no real gain, `own_size_walkforward`), `experts` (podcast picks; Dec 13 episode missing). Early cash-outs are only logged (`state/cashout.csv`).
 - `model_bets` (hourly): 7 NFL rules (`nfl_special`, special teams, added for week 16) plus old and new CBB model on early spreads (`cbb_early`, `cbb_early_v3`). Totals: `state/model_summary.csv`.
@@ -41,5 +42,5 @@ _Updated 2026-12-24. Where things stand now, not a log. Test numbers live in `id
 - `scout_us.json` was scored before `scout_fake_asks` (Dec 22), so its returns still count a few fake cheap asks until its Monday run. Top 5 rescored without them: no change except primm out, ch27er in (Dec 23).
 - **Unseen-data check failed (Dec 23):** the 5 pairs, top 10 pairs and per-sport rules all broke even on 13 earlier months (`unseen_data_check`). A new copy rule must pass there (`us_copies_intl.csv.gz`) and on the wide file.
 - **Every strategy retested (Dec 24):** `strategies.csv` marks each one retested or not, with its ROI. 0 of 89 copy strategies pass, HomeRunHazard at US prices included. 26 model tests rerun, none pass at a price we can bet.
-- **Closing-price picks (Dec 24):** they keep beating the close (about 1% a bet after the fee), but real results are break-even, so they fail the bar (`clv_vs_profit_picks`). The live rule loses 3% a bet by the close. Next: paper only, judged on bets after Dec 20 2026. Copy rows in `ideas.csv` from before `fake_asks` (Dec 22) include fake cheap prices. Test data, its problems and what has used it: `MAP.md`, "Copy-trading test data".
+- **Closing-price picks (Dec 24):** they keep beating the close (about 1% a bet after the fee), but real results are break-even, so they fail the bar (`clv_vs_profit_picks`). The live rule loses 3% a bet by the close. Now on paper as `close_usgate`.
 - Saved international CBB spread lines leak results (`cbb_volume_leak`), so don't trust `cbb_early_lines` 55.2%.

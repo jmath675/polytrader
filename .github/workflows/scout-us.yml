@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "us (paper books), pairs (who real money copies), or empty for both"
+        description: "us (paper books), pairs (trader + sport paper books), or empty for both"
         default: ""
 concurrency:
   group: weekly-scout-us
@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: ${{ fromJSON(inputs.mode && format('["{0}"]', inputs.mode) || '["us","pairs"]') }}   # pairs = who real money copies, plus the sports and both paper books
+        mode: ${{ fromJSON(inputs.mode && format('["{0}"]', inputs.mode) || '["us","pairs"]') }}   # pairs = the pairs, sports, both and close paper books
     runs-on: ubuntu-latest
     timeout-minutes: 340
     steps:
@@ -33,7 +33,7 @@ jobs:
         run: |
           git config user.name "polytrader-bot"
           git config user.email "polytrader-bot@users.noreply.github.com"
-          git add ${{ matrix.mode == 'us' && 'state/scout_us.json state/scout_slices.json' || 'state/scout_pairs.json state/scout_sports.json state/scout_both.json' }}
+          git add ${{ matrix.mode == 'us' && 'state/scout_us.json state/scout_slices.json' || 'state/scout_pairs.json state/scout_sports.json state/scout_both.json state/scout_close.json' }}
           git diff --cached --quiet || git commit -m "weekly US scout (${{ matrix.mode }}) $(date -u +%Y-%m-%d)"
           git checkout -q -- .  # drop side files (e.g. scout_slices.json) that would block the rebase
           # name the branch: a bare pull fetches every branch (10+ min) and loses the race with the bot's commits

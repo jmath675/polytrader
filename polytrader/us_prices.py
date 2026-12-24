@@ -129,3 +129,18 @@ def real_copy_us(e, m, delay=None):
     if ask is None: return None, None
     if not -1e-9 <= e["price"] - ask <= 0.05 + 1e-9: return False, None   # 5c+ under their price: an empty book, not a real ask (backtest gate)
     return True, e["payout"] / (ask + C.US_TAKER_FEE * ask * (1 - ask)) - 1
+
+
+def clv(ask, close, close_other):
+    """Cents the closing mid is above our ask; None without a usable close (books 6c+ wide are left out)."""
+    if None in (ask, close, close_other) or close + close_other >= 1.06: return None
+    return round(((close + 1 - close_other) / 2 - ask) * 100, 2)
+
+
+def close_gain(e, m, delay=None):
+    """(clv or None, fee) in cents for an entry real_copy_us copied: our ask against the mid 2 min before the start."""
+    us_slug, side = match(e, m)
+    ask, t = us_ask(us_slug, side, int(e["timestamp"]) + (delay or S.COPY_DELAY_S)), int(S.ts_of(m["game_start"])) - 120
+    if ask is None: return None, C.US_TAKER_FEE * e["price"] * (1 - e["price"]) * 100   # price fetch failed the second time
+    other = "short" if side == "long" else "long"
+    return clv(ask, us_ask(us_slug, side, t), us_ask(us_slug, other, t)), C.US_TAKER_FEE * ask * (1 - ask) * 100

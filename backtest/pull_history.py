@@ -206,10 +206,7 @@ def pickable(keep, n=50, days=120, lean_n=0):
     return out
 
 
-def clv(ask, close, close_other):
-    """Cents the closing mid is above our ask; None without a usable close."""
-    if None in (ask, close, close_other) or close + close_other >= 1.06: return None
-    return round(((close + 1 - close_other) / 2 - ask) * 100, 2)
+clv = U.clv   # the live scout scores closing prices the same way
 
 
 def row_key(e):
