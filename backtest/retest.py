@@ -4,6 +4,10 @@ Main set: Nov 2025 on, Polymarket US ask 30s after the trader, plus the closing 
 trader's own price, no closing price, so rules about US prices, delay or closing price can only run on the main set.
 PASS, set Dec 24 before any result was seen: 300+ bets, the 90% ROI range (weeks resampled) above zero and won > needed, on
 BOTH sets, and a positive return at the closing price on the main set. One set only can never be more than "main set only".
+
+FADE (Dec 24): the other side of the same bets, flat stakes, one bet a game, same pass mark. The main set has the other side's real
+ask (us_opp30), books over 6c wide skipped. The older set has no US price, so it pays 1 - the trader's price + the main set's average
+gap for that sport and bet type. lean_* rows bet every game where any trader took that lean, first bet of the game only.
 """
 import os
 import sys
@@ -17,17 +21,54 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SETS = {"main": "us_copies_wide.csv.gz", "older": "us_copies_intl.csv.gz"}
 NAMED = os.path.join(HERE, "us_copies_named.csv.gz")   # hand-picked traders; hot = HomeRunHazard was up $210k+ over the 7 days before
 OUT = os.path.join(os.path.dirname(HERE), "strategies.csv")   # every strategy: retested or not, and its ROI
-COLS = "id strategy type retested retested_on result roi roi_low roi_high bets won needed roi_by_closing_price roi_older_data bets_older_data note".split()
+COLS = "id strategy type retested retested_on result roi roi_low roi_high bets won needed roi_by_closing_price roi_older_data bets_older_data note fade fade_roi fade_low fade_high fade_bets fade_by_closing_price fade_roi_older fade_low_older fade_note".split()
 PAIR, SM = ["trader", "sport"], ["trader", "sm"]
 
 
 def data(which):
+    return prices(raw(which))
+
+
+def raw(which):
     d = E.drop_postponed(pd.read_csv(os.path.join(HERE, SETS[which])))
-    return prices(d[d.n120 <= 6000].copy())
+    return d[d.n120 <= 6000].copy()
+
+
+def gaps():
+    """Average ask + other side's ask - 1 per sport and bet type on the main set, books up to 6c wide."""
+    d = raw("main")
+    g = d.us_ask30 + d.us_opp30 - 1
+    ok = g.between(-.01, .06)
+    return g[ok].groupby(d.title[ok]).mean().to_dict() | {"all": g[ok].mean()}
+
+
+def fade_prices(d):
+    """Adds what the other side costs and returns; NaN when its book is missing or over 6c wide."""
+    if "us_opp30" in d: opp = d.us_opp30.where((d.us_ask30 + d.us_opp30 - 1).between(-.01, .06))
+    else: opp = 1 - d.us_ask30 + d.title.map(GAP).fillna(GAP["all"])
+    d["f_need"] = opp + FEE * opp * (1 - opp)
+    d["f_roi"], d["f_fair"] = (1 - d.payout) / d.f_need - 1, (1 - d.us_ask30 - d.clv_c.astype(float) / 100) / d.f_need - 1
+    return d
+
+
+def faded(b):
+    """The same bets from the other side."""
+    return b[b.f_need.notna()].assign(roi=lambda x: x.f_roi, need=lambda x: x.f_need, fair=lambda x: x.f_fair, payout=lambda x: 1 - x.payout, stake=1.)
+
+
+def leans(which):
+    """{lean: every bet on it that isn't a fake quote}, week = weeks since the data starts."""
+    d = fade_prices(raw(which))
+    d = d[((d.price - d.us_ask30).abs() <= .05 + 1e-9) & (d.hours_before >= .25)].copy()
+    d["need"] = d.us_ask30 + FEE * d.us_ask30 * (1 - d.us_ask30)
+    d["roi"], d["fair"] = d.payout / d.need - 1, (d.us_ask30 + d.clv_c.astype(float) / 100) / d.need - 1
+    d["week"], d["stake"] = (d.ts - d.ts.min()) // (7 * DAY), 1.
+    return {k: b for k, b in d.groupby("sector")}
 
 
 def prices(d):
     """(bets that pass the US price gate, bets up to 2c over the trader's price)."""
+    d = fade_prices(d)
     d["ask"], d["clv_c"] = d.us_ask30, d.clv_c.astype(float)
     d["sport"], d["mt"] = d.title.str.split().str[0], d.title.str.split().str[1]
     d["sm"] = d.sport + " " + d.mt
@@ -250,7 +291,7 @@ def named():
     return {k: (w, b.assign(week=pd.factorize(b.ts // (7 * DAY), sort=True)[0], stake=1.)) for k, (w, b) in out.items()}
 
 
-KEEP = ["ts", "event", "trader", "sport", "payout", "need", "roi", "fair"]
+KEEP = ["ts", "event", "trader", "sport", "payout", "need", "roi", "fair", "f_need", "f_roi", "f_fair"]
 
 
 def one_week(a):
@@ -289,6 +330,13 @@ def score(b, nw, once=False):
                 second_half=half(wk[h:]), close_roi=(s * b.fair)[f].sum() / s[f].sum() * 100 if f.any() else np.nan)
 
 
+def verdict(a, b):
+    """a = main set, b = older set or None."""
+    if a["bets"] < 300: return "too few bets"
+    if ok(a) and a["close_roi"] > 0: return "passes main set only" if b is None else "PASS" if ok(b) else "fail"
+    return "fail"
+
+
 def ok(r):
     return r["bets"] >= 300 and r["lo"] > 0 and r["won"] > r["needed"]
 
@@ -296,21 +344,24 @@ def ok(r):
 def save(new):
     """Write each retest into its row of strategies.csv, adding the row if it is missing. Other rows stay as they are."""
     t = pd.read_csv(OUT, dtype=str, keep_default_na=False).set_index("id") if os.path.exists(OUT) else pd.DataFrame(columns=COLS).set_index("id")
+    t = t.reindex(columns=COLS[1:], fill_value="")
     f = lambda x: "" if x is None or pd.isna(x) else f"{x:+.1f}%"
-    passed = 0
-    for id, (fam, what, a, b) in new.items():
-        if a["bets"] < 300: res = "too few bets"
-        elif ok(a) and a["close_roi"] > 0 and b and ok(b): res, passed = "PASS", passed + 1
-        elif ok(a) and a["close_roi"] > 0 and b is None: res = "passes main set only"
-        else: res = "fail"
-        t.loc[id] = pd.Series({"strategy": what, "type": "Copy: " + fam, "retested": "yes", "retested_on": pd.Timestamp.now().date().isoformat(), "result": res,
-                               "roi": f(a.get("roi")), "roi_low": f(a.get("lo")), "roi_high": f(a.get("hi")), "bets": str(a["bets"]), "won": f"{a['won']:.1f}%", "needed": f"{a['needed']:.1f}%",
-                               "roi_by_closing_price": f(a.get("close_roi")), "roi_older_data": f(b["roi"]) if b else "", "bets_older_data": str(b["bets"]) if b else "",
-                               "note": t.note[id] if id in t.index else "" if b else "Main 13 months only: " + ("no older data for these traders" if fam.startswith("Hand") else "needs US or closing prices")})
+    passed = faded_ok = 0
+    for id, (fam, what, a, b, fa, fb) in new.items():
+        res, fres = verdict(a, b), verdict(fa, fb)
+        passed, faded_ok = passed + (res == "PASS"), faded_ok + (fres == "PASS")
+        won = {k: f"{a[k]:.1f}%" if k in a else "" for k in ("won", "needed")}
+        t.loc[id] = pd.Series({"strategy": what, "type": ("" if fam == "Leans" else "Copy: ") + fam, "retested": "yes", "retested_on": pd.Timestamp.now().date().isoformat(), "result": res,
+                               "roi": f(a.get("roi")), "roi_low": f(a.get("lo")), "roi_high": f(a.get("hi")), "bets": str(a["bets"]), **won,
+                               "roi_by_closing_price": f(a.get("close_roi")), "roi_older_data": f(b.get("roi")) if b else "", "bets_older_data": str(b["bets"]) if b else "",
+                               "note": t.note[id] if id in t.index else "" if b else "Main 13 months only: " + ("no older data for these traders" if fam.startswith("Hand") else "needs US or closing prices"),
+                               "fade": fres, "fade_roi": f(fa.get("roi")), "fade_low": f(fa.get("lo")), "fade_high": f(fa.get("hi")), "fade_bets": str(fa["bets"]), "fade_by_closing_price": f(fa.get("close_roi")),
+                               "fade_roi_older": f(fb.get("roi")) if fb else "", "fade_low_older": f(fb.get("lo")) if fb else "", "fade_note": ""})
     t.reset_index().to_csv(OUT, index=False)
-    print(len(new), "retested,", passed, "pass")
+    print(len(new), "retested,", passed, "pass,", faded_ok, "pass as a fade")
 
 
+GAP = gaps() if __name__ == "__main__" else {"all": .01}
 if __name__ == "__main__":
     DATA = {k: (*data(k), None) for k in SETS}
     DATA = {k: (e, x, E.weeks_for(e)) for k, (e, x, _) in DATA.items()}
@@ -322,7 +373,15 @@ if __name__ == "__main__":
     n = {k: len(DATA[k][2]) for k in SETS}
     new = {}
     for id, (fam, what, main, once, _) in rules().items():
-        new[id] = (fam, what, *(score(pd.concat(got[k, id]), n[k], once) if (k, id) in got else None for k in SETS))
+        bs = [pd.concat(got[k, id]) if (k, id) in got else None for k in SETS]
+        new[id] = (fam, what, *(None if b is None else score(b, n[k], once) for k, b in zip(SETS, bs)), *(None if b is None else score(faded(b), n[k], True) for k, b in zip(SETS, bs)))
     for id, (what, b) in named().items():
-        new[id] = ("Hand-picked traders", what, score(b, b.week.max() + 1), None)
+        new[id] = ("Hand-picked traders", what, score(b, b.week.max() + 1), None, score(faded(b), b.week.max() + 1, True), None)
+    L = {k: leans(k) for k in SETS}
+    nw = {k: max(b.week.max() for b in v.values()) + 1 for k, v in L.items()}
+    for lean, b in L["main"].items():
+        if b.event.nunique() < 300: continue
+        o = L["older"].get(lean)
+        o = None if o is None or o.event.nunique() < 300 else o
+        new["lean_" + lean.replace(" ", "_")] = ("Leans", "Every " + lean + " bet any trader made", *(None if x is None else score(g(x), nw[k], True) for g in (lambda x: x, faded) for k, x in zip(SETS, (b, o))))
     save(new)

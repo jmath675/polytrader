@@ -1,196 +1,196 @@
-id,strategy,type,retested,retested_on,result,roi,roi_low,roi_high,bets,won,needed,roi_by_closing_price,roi_older_data,bets_older_data,note
-pairs_per_sport_1,Best 1 per sport,Copy: Best per sport or bet type,yes,2026-12-24,fail,+0.9%,-5.5%,+7.5%,1149,47.7%,48.1%,-2.7%,-1.2%,1927,
-pairs_per_sport_2,Best 2 per sport,Copy: Best per sport or bet type,yes,2026-12-24,fail,-2.5%,-7.0%,+2.3%,2038,46.6%,48.6%,-3.0%,-1.3%,2865,
-pairs_per_sport_3,Best 3 per sport,Copy: Best per sport or bet type,yes,2026-12-24,fail,-1.3%,-4.9%,+2.7%,2563,47.4%,48.9%,-2.9%,-0.6%,3339,
-pairs_per_sport_5,Best 5 per sport,Copy: Best per sport or bet type,yes,2026-12-24,fail,-0.7%,-3.7%,+2.8%,3277,48.1%,49.1%,-2.7%,-0.8%,4040,
-pairs_per_sport_10,Best 10 per sport,Copy: Best per sport or bet type,yes,2026-12-24,fail,-1.9%,-4.7%,+0.9%,4285,47.9%,49.2%,-2.6%,-1.9%,4668,
-sport_gate_2,"Best 2 per sport, weak sports skipped",Copy: Best per sport or bet type,yes,2026-12-24,fail,+2.8%,-4.9%,+10.8%,777,44.6%,44.6%,-3.3%,+1.4%,927,
-sport_gate_3,"Best 3 per sport, weak sports skipped",Copy: Best per sport or bet type,yes,2026-12-24,fail,+4.3%,-2.2%,+11.0%,944,46.0%,45.1%,-3.4%,+0.8%,1038,
-sport_gate_5,"Best 5 per sport, weak sports skipped (paper: sports_usgate)",Copy: Best per sport or bet type,yes,2026-12-24,fail,+4.8%,-1.2%,+11.2%,1128,46.9%,45.5%,-3.1%,+1.0%,1086,
-bet_type_2,Best 2 per sport and bet type,Copy: Best per sport or bet type,yes,2026-12-24,fail,+1.0%,-5.9%,+8.1%,873,43.4%,43.9%,-3.0%,+2.9%,925,
-bet_type_3,Best 3 per sport and bet type,Copy: Best per sport or bet type,yes,2026-12-24,fail,+0.6%,-6.1%,+7.5%,929,43.0%,43.8%,-3.2%,+1.6%,1030,
-bet_type_5,Best 5 per sport and bet type,Copy: Best per sport or bet type,yes,2026-12-24,fail,+1.7%,-4.6%,+8.2%,982,43.3%,43.6%,-3.0%,+2.2%,1083,
-sector_leans_2,Best 2 per lean (such as NBA unders),Copy: Best per sport or bet type,yes,2026-12-24,fail,-0.3%,-7.8%,+7.6%,682,39.6%,40.2%,-3.4%,+1.9%,1059,
-sector_leans_3,Best 3 per lean (such as NBA unders),Copy: Best per sport or bet type,yes,2026-12-24,fail,+1.4%,-5.3%,+8.1%,768,40.2%,40.3%,-3.5%,+3.2%,1268,
-sector_leans_5,Best 5 per lean (such as NBA unders),Copy: Best per sport or bet type,yes,2026-12-24,fail,-1.1%,-7.5%,+5.4%,837,39.2%,40.0%,-3.5%,+1.2%,1446,Also covers: sector_leans_big_pool
-slices_mtype,Top 10 trader + bet type,Copy: Best per sport or bet type,yes,2026-12-24,fail,-2.8%,-8.1%,+2.3%,4208,43.7%,46.2%,-3.1%,-3.2%,6418,
-top5_strong_sports,"Top 5 traders, only sports where they are ahead",Copy: Best per sport or bet type,yes,2026-12-24,fail,+1.4%,-6.1%,+8.6%,1804,42.5%,43.0%,-3.5%,-3.3%,3378,
-copy_sector_bias,"Top 5 traders, skipping markets the pool loses",Copy: Best per sport or bet type,yes,2026-12-24,fail,+0.9%,-5.2%,+6.8%,2260,44.3%,44.8%,-3.5%,-2.4%,3267,
-due_hot_hand,"Top 5, 1.5x after a losing week",Copy: Bet sizing,yes,2026-12-24,fail,-0.7%,-6.7%,+5.3%,2472,44.9%,45.8%,-3.6%,-2.8%,3894,
-kelly_sizing,"Top 5, Kelly stake from their record",Copy: Bet sizing,yes,2026-12-24,fail,-2.7%,-6.8%,+1.5%,2472,44.9%,45.8%,-3.1%,-3.9%,3894,
-consensus_sizing,"Top 5, double when another trader who passes agrees",Copy: Bet sizing,yes,2026-12-24,fail,+0.1%,-6.5%,+6.2%,2472,44.9%,45.8%,-3.5%,-3.9%,3894,
-agreement_bets,"Top 5, only when another trader who passes agrees",Copy: Bet sizing,yes,2026-12-24,fail,+1.2%,-8.7%,+9.4%,974,38.7%,39.9%,-3.5%,-5.5%,1284,
-conviction_sizing,Stake 0.5-2x by the trader's bet size,Copy: Bet sizing,yes,2026-12-24,fail,+3.9%,-4.0%,+13.0%,651,,,,+2.9%,1088,"One shared test (trader_size_groups): 5 pairs, stake 0.5-5x with the trader's size. Worse than flat on the main set, better on the older set"
-conviction_cap,Stake up to 5x by the trader's bet size,Copy: Bet sizing,yes,2026-12-24,fail,+3.9%,-4.0%,+13.0%,651,,,,+2.9%,1088,"One shared test (trader_size_groups): 5 pairs, stake 0.5-5x with the trader's size. Worse than flat on the main set, better on the older set"
-own_size_scaled,Stake follows the trader's dollars,Copy: Bet sizing,yes,2026-12-24,fail,+3.9%,-4.0%,+13.0%,651,,,,+2.9%,1088,"One shared test (trader_size_groups): 5 pairs, stake 0.5-5x with the trader's size. Worse than flat on the main set, better on the older set Also covers: own_size, own_size_walkforward, audit_dollar_sizing, dollar_sizing_full_data"
-agree_dollars,"Top 5 traders in their top-10 sports, stake follows their dollars",Copy: Bet sizing,yes,2026-12-24,fail,+3.9%,-4.0%,+13.0%,651,,,,+2.9%,1088,"One shared test (trader_size_groups): 5 pairs, stake 0.5-5x with the trader's size. Worse than flat on the main set, better on the older set. The top-5-in-top-10 picks alone: see pairs_agree"
-clv_2c,Beat the close by > 2c on 10+ copies (clv_usgate),Copy: Closing price,yes,2026-12-24,fail,+1.0%,-2.8%,+4.9%,3599,53.4%,53.0%,+0.4%,,,Main 13 months only: needs US or closing prices
-bar_30_4_clv0,"30+ copies, > 4%, not losing to the close",Copy: Closing price,yes,2026-12-24,fail,-1.5%,-3.1%,+0.3%,27423,49.9%,50.8%,-2.4%,,,Main 13 months only: needs US or closing prices
-millionaires_like,Millionaires rule without the $250k filter,Copy: Closing price,yes,2026-12-24,fail,-1.6%,-3.2%,+0.2%,30259,50.0%,51.0%,-2.4%,,,Main 13 months only: needs US or closing prices
-net_clv_1c,"Beat the close by 1c after the fee, 10+ copies",Copy: Closing price,yes,2026-12-24,fail,+3.0%,-2.5%,+8.2%,1221,53.4%,52.1%,+0.8%,,,Main 13 months only: needs US or closing prices
-slice_filter,"Traders who pass, minus sports where they lose to the close",Copy: Closing price,yes,2026-12-24,fail,-0.5%,-3.7%,+2.9%,8563,48.9%,49.7%,-2.5%,,,Main 13 months only: needs US or closing prices
-clv_bench,"Top 5, benched while their last 15 lose to the close",Copy: Closing price,yes,2026-12-24,fail,+0.9%,-6.1%,+7.5%,1362,44.9%,45.9%,-3.1%,,,Main 13 months only: needs US or closing prices
-clv_pairs_top5,Top 5 pairs by closing-price gain,Copy: Closing price,yes,2026-12-24,fail,-2.7%,-11.1%,+5.7%,670,51.9%,54.0%,+1.5%,,,Main 13 months only: needs US or closing prices Also covers: clv_vs_profit_picks
-clv_pairs_all,Every pair that beats the close after the fee,Copy: Closing price,yes,2026-12-24,fail,+0.2%,-4.6%,+4.9%,1412,53.4%,53.8%,+0.9%,,,Main 13 months only: needs US or closing prices
-hrh_usgate,"HomeRunHazard, US price at or below theirs, paused after hot weeks",Copy: Hand-picked traders,yes,2026-12-24,fail,-1.8%,-4.8%,+1.8%,2548,52.9%,54.2%,-1.3%,,,Main 13 months only: their bets start in late April 2026
-hrh_no_pause,"HomeRunHazard, US price at or below theirs, no pause",Copy: Hand-picked traders,yes,2026-12-24,fail,-2.2%,-4.3%,+0.1%,4167,52.8%,54.1%,-1.4%,,,Main 13 months only: their bets start in late April 2026
-hrh_filtered,"HomeRunHazard, paying up to 2c more, paused after hot weeks",Copy: Hand-picked traders,yes,2026-12-24,fail,-0.1%,-1.7%,+1.4%,10415,54.5%,54.6%,-2.4%,,,Main 13 months only: their bets start in late April 2026
-hrh_hot_week,"HomeRunHazard, only the bets the hot-week pause skips",Copy: Hand-picked traders,yes,2026-12-24,fail,-2.8%,-6.5%,-0.1%,1619,52.5%,54.0%,-1.5%,,,Main 13 months only: their bets start in late April 2026
-takentrades,"Five kept traders (VeryLucky888, primm, SimpleTony, lukibazdonauki754, HomeRunHazard)",Copy: Hand-picked traders,yes,2026-12-24,fail,-0.8%,-3.2%,+1.7%,5734,52.8%,53.3%,-1.3%,,,"Traders picked by hand after seeing results, which flatters this. Main 13 months only: older bets too few or missing Also covers: millionaires_1m"
-verylucky888,VeryLucky888 alone,Copy: Hand-picked traders,yes,2026-12-24,fail,+1.0%,-4.0%,+5.9%,1295,54.4%,53.2%,-1.4%,,,"Traders picked by hand after seeing results, which flatters this. Main 13 months only: older bets too few or missing"
-primm,primm alone,Copy: Hand-picked traders,yes,2026-12-24,fail,+7.7%,-0.9%,+17.6%,467,51.2%,48.3%,-2.1%,,,"Traders picked by hand after seeing results, which flatters this. Main 13 months only: older bets too few or missing"
-monthly_board,"Seven monthly-leaderboard traders, up to 2c more",Copy: Hand-picked traders,yes,2026-12-24,fail,+3.6%,-5.8%,+12.2%,675,51.1%,50.3%,-3.6%,,,"Traders picked by hand after seeing results, which flatters this. Main 13 months only: older bets too few or missing"
-early_birds,"Seven early bettors, 12h+ before the game, up to 2c more",Copy: Hand-picked traders,yes,2026-12-24,too few bets,+6.7%,-9.0%,+20.0%,180,56.7%,52.8%,-0.8%,,,"Traders picked by hand after seeing results, which flatters this. Main 13 months only: older bets too few or missing"
-politics_live,Copy followed traders' election bets,Copy: Hand-picked traders,can't,,can't retest,,,,,,,,,,Both data sets are sports only
-weather_specialists,Copy weather-market traders,Copy: Hand-picked traders,can't,,can't retest,,,,,,,,,,"Both data sets are sports only, and those markets hold only about $60 near the price"
-koolder_check,K00ldr4g0n alone,Copy: Hand-picked traders,yes,2026-12-24,fail,+9.3%,-4.5%,+19.5%,353,47.0%,45.0%,+1.2%,,,"Main 13 months only, picked after seeing the results. CBB +33% on 122, NBA -9% on 170, NHL +13% on 61"
-hrh_nfl_spreads,"HomeRunHazard, NFL spreads only",Copy: Hand-picked traders,yes,2026-12-24,"lead, not proven",+16.3%,+0.5%,+32.7%,158,63.9%,58.1%,-1.2%,,,"Best of 23 sport and bet type slices found after looking, and it still loses to the close. All NFL: +10.4% on 283"
-limit_orders,Limit order at the trader's price,Copy: Order handling,can't,,can't retest,,,,,,,,,,Needs a record of which resting orders would fill
-sell_at_kickoff,Sell the copy at kickoff,Copy: Order handling,can't,,can't retest,,,,,,,,,,Sell prices are not saved. The closing-price column shows picks do not gain enough by kickoff
-cashout_stop,Sell losers early,Copy: Order handling,can't,,can't retest,,,,,,,,,,Needs prices during the game
-steam_follow,Follow sharp line moves,Copy: Order handling,can't,,can't retest,,,,,,,,,,International price paths are not saved
-conflict_rule,Never hold both sides of a game,Copy: Order handling,can't,,can't retest,,,,,,,,,,"Only 17 cases, all from live paper bets"
-taker_only,"Copy only trades they took, not resting orders",Copy: Order handling,can't,,can't retest,,,,,,,,,,"Both data sets hold taken trades only, so every copy retest already uses this rule"
-live_pause50_0,Pause a trader while their last 50 lose,Copy: Pauses and caps,yes,2026-12-24,fail,-1.4%,-3.8%,+1.0%,13441,48.8%,49.9%,-3.0%,-4.5%,7728,
-live_pause50_m5,Pause while their last 50 are below -5%,Copy: Pauses and caps,yes,2026-12-24,fail,-1.3%,-3.6%,+1.0%,14558,48.9%,50.0%,-3.0%,-3.5%,8743,
-losing_market_cut,Cut a trader's bet type after 50+ bets below -10%,Copy: Pauses and caps,yes,2026-12-24,fail,-1.9%,-4.2%,+0.5%,16541,48.6%,49.8%,-3.1%,-2.7%,10179,
-per_game_cap,"Top 5 traders, one bet a game",Copy: Pauses and caps,yes,2026-12-24,fail,-1.7%,-7.1%,+4.3%,1671,46.6%,47.9%,-3.5%,-2.8%,2699,
-loss_limits_cap,Cap one trader's share of bets,Copy: Pauses and caps,can't,,can't retest,,,,,,,,,,"Limits risk, does not pick winners. Tested Dec 23 on the main set, unclear"
-loss_limits_stop,Stop after a set fall from the peak,Copy: Pauses and caps,can't,,can't retest,,,,,,,,,,"Limits risk, does not pick winners Also covers: drawdown_stop"
-live_no_skip15,Without the 15-minute skip,Copy: Price and timing,yes,2026-12-24,fail,-2.2%,-4.4%,-0.1%,18181,48.5%,49.8%,-3.2%,-2.9%,11097,
-live_skip60,Skip the last 60 minutes,Copy: Price and timing,yes,2026-12-24,fail,-1.5%,-3.8%,+1.0%,14442,48.6%,49.7%,-3.1%,-3.0%,9383,
-live_50_65c,Only 50-65c prices,Copy: Price and timing,yes,2026-12-24,fail,-4.9%,-6.9%,-3.0%,7296,53.6%,56.4%,-2.8%,-7.0%,3412,
-time_cap_48h,Skip bets 48h+ before the game,Copy: Price and timing,yes,2026-12-24,fail,-2.0%,-4.4%,+0.5%,16117,48.4%,49.7%,-3.1%,-2.7%,9900,
-timing_window,Only 3-24h before the game,Copy: Price and timing,yes,2026-12-24,fail,-1.6%,-4.3%,+1.2%,10171,47.9%,49.2%,-3.0%,-3.9%,6669,
-price_cushion_0.5,Only when the US price is 0.5c+ cheaper,Copy: Price and timing,yes,2026-12-24,fail,-0.2%,-3.4%,+3.2%,6469,47.2%,47.8%,-2.4%,,,Main 13 months only: needs US or closing prices
-price_cushion_1,Only when the US price is 1c+ cheaper,Copy: Price and timing,yes,2026-12-24,fail,+3.4%,-0.7%,+7.8%,3657,48.3%,47.6%,-2.1%,,,Main 13 months only: needs US or closing prices
-price_cushion_2,Only when the US price is 2c+ cheaper,Copy: Price and timing,yes,2026-12-24,fail,+1.7%,-7.1%,+10.8%,554,49.0%,47.8%,-1.2%,,,Main 13 months only: needs US or closing prices
-live_delay60,Copy 60s after the trader,Copy: Price and timing,yes,2026-12-24,fail,-2.0%,-4.3%,+0.4%,16634,48.6%,49.9%,,,,Main 13 months only: needs US or closing prices Also covers: live_delay_minutes
-us_gate_tolerance_1c,Also pay up to 1c more than the trader,Copy: Price and timing,yes,2026-12-24,fail,-3.7%,-5.5%,-1.9%,9125,50.5%,52.1%,-4.2%,,,Main 13 months only: needs US or closing prices
-us_gate_tolerance_2c,Also pay up to 2c more than the trader,Copy: Price and timing,yes,2026-12-24,fail,-4.0%,-5.6%,-2.5%,11158,50.4%,52.3%,-4.4%,,,Main 13 months only: needs US or closing prices Also covers: audit_price_gate
-fast_copy,Copy in 1 second instead of 30,Copy: Price and timing,can't,,can't retest,,,,,,,,,,Saved prices start 30 seconds after the trade. 60 seconds is no different (live_delay60)
-first_mover,Copy only the first traders to move a price,Copy: Price and timing,can't,,can't retest,,,,,,,,,,Prices from before the trade are not saved
-fade_losing_slices,Bet against a trader's losing markets,Copy: Sectors,can't,,can't retest,,,,,,,,,,The other side's price is not saved. Wider retest with that price estimated: fade_losers
-fade_losers,Bet against traders who keep losing,Copy: Sectors,yes,2026-12-24,fail,-5.7%,-7.6%,-3.8%,6797,,,-5.1%,-3.1%,3191,"Lost both halves of 120 days in a sport. 0 of 6 versions pass. Other side's price estimated, not saved"
-slices_top5,"Top 5 pairs on 60 days, 30+ copies, > 10%",Copy: Trader + sport pairs,yes,2026-12-24,fail,+2.9%,-5.5%,+11.7%,1554,42.7%,43.2%,-3.5%,-2.1%,2127,
-slices_top10,"Top 10 pairs on 60 days, 30+ copies, > 10%",Copy: Trader + sport pairs,yes,2026-12-24,fail,+0.8%,-5.1%,+6.7%,3415,43.9%,45.2%,-3.4%,-4.3%,4337,
-pairs_usgate,Top 5 pairs on 120 days (live now),Copy: Trader + sport pairs,yes,2026-12-24,fail,+5.2%,-2.6%,+13.4%,708,42.9%,42.0%,-3.1%,+1.3%,1091,"Also covers: wide_pool_rules, slices_top5_strict, audit_pairs_repick_day, pairs_long_record, pairs_score_favs, live_rule_fragile, no_skill_check, live_rule_vs_close, unseen_data_check, unit_size"
-pairs_top10,Top 10 pairs on 120 days,Copy: Trader + sport pairs,yes,2026-12-24,fail,+3.8%,-1.9%,+9.8%,1257,46.9%,45.7%,-2.8%,-0.0%,2066,
-pairs_agree,"Top 5 traders, only in their top-10 pairs",Copy: Trader + sport pairs,yes,2026-12-24,fail,+4.6%,-4.7%,+13.4%,681,42.3%,41.3%,-3.4%,-2.6%,1345,
-pick_recency,Top 5 pairs with 5+ bets in the last 21 days,Copy: Trader + sport pairs,yes,2026-12-24,fail,+4.6%,-1.0%,+10.4%,1207,47.0%,45.8%,-2.8%,-2.0%,1513,
-both_rules,Top 5 pairs plus best 5 per sport,Copy: Trader + sport pairs,yes,2026-12-24,fail,+4.8%,-1.1%,+11.0%,1162,46.8%,45.4%,-3.2%,+0.0%,1299,
-loss_limits_pause,"Top 5 pairs, paused while their last 50 lose",Copy: Trader + sport pairs,yes,2026-12-24,fail,+7.2%,-1.1%,+15.4%,619,42.6%,40.9%,-2.7%,+1.9%,817,
-sector_nba_ml_dog,Every NBA moneyline underdog copy,Copy: Whole markets,yes,2026-12-24,fail,+4.8%,-3.4%,+13.8%,1311,36.4%,35.0%,-2.5%,+0.3%,1347,
-nba_ml_fav,Every NBA moneyline favourite copy (switched off),Copy: Whole markets,yes,2026-12-24,fail,-5.1%,-9.0%,-1.5%,1302,64.3%,67.5%,-3.1%,-6.4%,1351,Also covers: nba_ml_fav_off
-everyone,Copy every trader,Copy: Whole traders by past profit,yes,2026-12-24,fail,-1.6%,-2.5%,-0.5%,261521,51.1%,52.2%,-3.2%,-3.0%,196449,
-bar_30_4,"30+ copies, return > 4%",Copy: Whole traders by past profit,yes,2026-12-24,fail,-2.1%,-3.5%,-0.7%,52281,49.8%,51.2%,-3.1%,-2.4%,34758,
-bar_50_4,"50+ copies, return > 4%",Copy: Whole traders by past profit,yes,2026-12-24,fail,-2.7%,-4.1%,-1.3%,37943,49.6%,51.1%,-3.0%,-2.5%,28219,
-bar_50_0,"50+ copies, return > 0%",Copy: Whole traders by past profit,yes,2026-12-24,fail,-2.9%,-4.0%,-1.8%,58999,49.9%,51.5%,-3.1%,-2.4%,48850,Also covers: ret_bars_wide
-bar_30_10,"30+ copies, return > 10%",Copy: Whole traders by past profit,yes,2026-12-24,fail,-1.2%,-3.3%,+0.9%,26614,49.0%,50.1%,-3.1%,-2.9%,14693,
-bar_50_20,"50+ copies, return > 20%",Copy: Whole traders by past profit,yes,2026-12-24,fail,+0.0%,-5.4%,+5.0%,4289,44.0%,44.8%,-3.3%,-4.9%,1830,
-live_50_10,"50+ copies, return > 10%, everyone who passes",Copy: Whole traders by past profit,yes,2026-12-24,fail,-1.9%,-4.1%,+0.5%,16634,48.6%,49.8%,-3.1%,-2.9%,10335,
-ret_30,Old scout: return > 30% on 10+ copies,Copy: Whole traders by past profit,yes,2026-12-24,fail,+3.1%,-1.3%,+7.5%,10239,47.2%,47.0%,-3.3%,+1.2%,3490,
-live_look30,Same bar on a 30-day record,Copy: Whole traders by past profit,yes,2026-12-24,fail,-1.1%,-3.5%,+1.3%,14927,48.9%,49.9%,-3.1%,-2.1%,11363,
-live_look90,Same bar on a 90-day record,Copy: Whole traders by past profit,yes,2026-12-24,fail,-1.0%,-3.2%,+1.3%,17470,49.2%,50.0%,-3.1%,-1.6%,9961,
-live_look120,Same bar on a 120-day record,Copy: Whole traders by past profit,yes,2026-12-24,fail,-1.7%,-3.9%,+0.6%,17876,48.7%,49.7%,-3.1%,-1.6%,9712,
-live_top3_shrunk,Top 3 traders on 60 days,Copy: Whole traders by past profit,yes,2026-12-24,fail,+0.5%,-6.8%,+7.4%,1432,42.3%,43.4%,-3.7%,-3.2%,2344,
-live_top5_shrunk,Top 5 traders on 60 days (live until Dec 23),Copy: Whole traders by past profit,yes,2026-12-24,fail,-0.3%,-6.1%,+5.3%,2472,44.9%,45.8%,-3.5%,-3.4%,3894,"Also covers: audit_rerun_clean, audit_repick_day, audit_full_data, live_rule_changes, live_fade, audit_fine_cuts"
-live_top8_shrunk,Top 8 traders on 60 days,Copy: Whole traders by past profit,yes,2026-12-24,fail,+1.7%,-2.6%,+5.8%,4120,46.9%,47.0%,-3.3%,-3.6%,5851,
-live_top10_shrunk,Top 10 traders on 60 days,Copy: Whole traders by past profit,yes,2026-12-24,fail,+2.0%,-2.0%,+5.9%,5031,48.0%,47.9%,-3.2%,-3.1%,6944,
-live_top12_shrunk,Top 12 traders on 60 days,Copy: Whole traders by past profit,yes,2026-12-24,fail,+1.4%,-2.3%,+5.2%,6188,48.2%,48.4%,-3.1%,-3.5%,7862,
-live_top15_shrunk,Top 15 traders on 60 days,Copy: Whole traders by past profit,yes,2026-12-24,fail,+1.7%,-1.6%,+4.8%,7815,48.9%,48.9%,-3.1%,-2.8%,9053,
-live_top20_shrunk,Top 20 traders on 60 days,Copy: Whole traders by past profit,yes,2026-12-24,fail,-0.2%,-3.0%,+2.5%,10313,48.4%,49.1%,-3.0%,-3.1%,9917,
-live_top5_ret,Top 5 by raw return,Copy: Whole traders by past profit,yes,2026-12-24,fail,+6.0%,-0.5%,+12.4%,1719,46.0%,44.7%,-3.2%,-3.1%,2718,
-live_top12_ret,Top 12 by raw return,Copy: Whole traders by past profit,yes,2026-12-24,fail,+1.9%,-2.4%,+5.9%,4808,46.9%,47.1%,-3.2%,-3.1%,6525,
-live_top5_n,Top 5 by most copies,Copy: Whole traders by past profit,yes,2026-12-24,fail,+0.3%,-2.6%,+2.9%,4504,50.5%,50.8%,-3.0%,-3.8%,5196,
-live_100,"Top 5, 100+ copies",Copy: Whole traders by past profit,yes,2026-12-24,fail,-2.8%,-7.2%,+1.2%,3349,47.6%,49.1%,-3.2%,-5.2%,3762,
-consistent_45d,70%+ green weeks and > 3% over 45 days,Copy: Whole traders by past profit,yes,2026-12-24,fail,-0.5%,-2.3%,+1.4%,36959,51.2%,51.9%,-3.0%,-3.1%,24856,
-skill_vs_luck,Top 5 least likely to be lucky,Copy: Whole traders by past profit,yes,2026-12-24,fail,-1.0%,-5.1%,+3.0%,2957,48.4%,49.6%,-3.2%,-4.2%,5185,
-copy_sport_skill,"Top 10 traders, only sports where they beat 5%",Copy: Whole traders by past profit,yes,2026-12-24,fail,+2.2%,-2.0%,+6.3%,4859,47.6%,47.5%,-3.2%,-3.1%,6538,
-copy_value_model,"Model predicts each copy's return, bet over +5% (rebuilt)",Copy: Whole traders by past profit,yes,2026-12-24,fail,+2.7%,-2.6%,+7.9%,45689,45.4%,44.9%,-3.3%,-3.9%,26348,
-year_one_winners,"Traders clearly profitable Oct 2024 - Oct 2025, copied after",Copy: Whole traders by past profit,yes,2026-12-24,fail,+0.2%,-3.3%,+3.7%,3020,49.3%,,,,,Only 10 of 30 had enough later bets
-trader_profiles,"Filter traders by streak, form and sector",Copy: Whole traders by past profit,can't,,can't retest,,,,,,,,,,First code and profile snapshots were not saved
-cbb_weighted_sources,"CBB model against the spread, 12h out",CBB,yes,2026-12-24,fail,,,,625,,,,,,Polymarket US prices. -2.1c a bet; learned weights and totals no better
-cbb_book_lag,Polymarket US off the live sportsbook average,CBB,yes,2026-12-24,too few bets,,,,10,,,,,,Polymarket US prices. 10 or fewer bets at each hour
-cbb_us_prices,CBB model on halves and team totals,CBB,yes,2026-12-24,too few bets,,,,7,,,,,,Polymarket US prices. Almost nothing clears the price and fee
-cbb_us_main_line,Halves and team totals against the full-game line,CBB,yes,2026-12-24,too few bets,,,,42,,,,,,Polymarket US prices. +3.0c on 42 first-half totals
-price_moves_cbb,Model of which early prices move by tip,CBB,yes,2026-12-24,too few bets,,,,4,,,,,,Polymarket US prices. 4 bets and 0 bets qualify
-cbb_us_returning_starter,Fade the first half of a team with a starter back,CBB,yes,2026-12-24,too few bets,-21.6%,,,69,,,,,,Polymarket US prices
-cbb_line_indicators_us,"Better CBB forecasts from past lines, as bets",CBB,no,,fail (saved),,,,,,,,,,"The forecasts still improve, but no bet clears the price: betting result not rerun, saved result kept"
-cbb_market_anchor,CBB model 4+ points off the sportsbook opener,CBB,yes,2026-12-24,"holds, but we cannot bet it",+14.2%,,,1084,59.8%,52.4%,,,,"Sportsbook closing line at -110. Beats sportsbook openers only (52.0% at the close). Includes openers that were errors and full-season rosters, which flatter it. Polymarket US has moved by then"
-cbb_opener_errors,"CBB model 3+ points off the opener, without opener errors",CBB,yes,2026-12-24,"holds, but we cannot bet it",+2.9%,,,2162,53.9%,52.4%,,,,"Sportsbook closing line at -110. Totals 54.3% on 3,942. At the close: 51.1% and 48.9%"
-cbb_model_v3,CBB model 3+ points off the closing spread,CBB,yes,2026-12-24,fail,-2.4%,,,2526,51.1%,52.4%,,,,"Sportsbook closing line at -110. Totals 48.9% on 3,976"
-model_strongest_picks_cbb,Only the CBB model's strongest picks,CBB,yes,2026-12-24,fail,-4.4%,,,,50.1%,52.4%,,,,Sportsbook closing line at -110. 0 of 16 versions pass. Average of all
-cbb_all_in,CBB model with 71 variables and 196 matchups,CBB,yes,2026-12-24,fail,-3.4%,,,,50.6%,52.4%,,,,"Sportsbook closing line at -110. Forecasts improve a little; 0 of 30 versions pass at the close, 0 of 88 at Polymarket US"
-cbb_intl_lag,CBB when Polymarket US is off the international price,CBB,yes,2026-12-24,too few bets,,,,85,,,,,,"Polymarket US prices. Spreads 24h out 0.0c; every other hour loses, -1c to -21c"
-cbb_line_model,CBB model against Polymarket near tip,CBB,no,,fail (saved),,,,,,,,,,"The first test's code was not saved, so it needs rebuilding. Saved result: loses at 6h and 1h before tip; no edge on the close"
-cbb_early_lines,Old CBB model against new spread markets,CBB,no,,invalid,,,,,,,,,,"The first test's code was not saved, so it needs rebuilding. Saved result: 55.2% at 50c on 310 bets a day out (was 56.7% on 252), 52.7% at 18h, gone by 12h; mid prices, real books often 20c+ wide. Its saved lines leak the final score. Live: 53% of 34, needs 55.6%"
-cbb_early_v3,New CBB model against spreads 24h out,CBB,no,,fail (saved),,,,,,,,,,"The first test's code was not saved, so it needs rebuilding. Saved result: 54.0% at 48.5c on 265 (old model 55.2% on 310), mid prices; no better than the old one yet. Live: 56% of 16, needs 54.5%"
-cbb_hot_cold_dogs,Moneyline dogs that shoot many 3s,CBB,no,,fail (saved),,,,,,,,,,"The first test's code was not saved, so it needs rebuilding. Saved result: no: lose 10.3% then 1.1% (many 3s), 20.7% then 14.6% (swingy)"
-cbb_us_early_spreads,"New CBB model, Polymarket US spreads 24h out",CBB,no,,fail (saved),,,,,,,,,,"The first test's code was not saved, so it needs rebuilding. Saved result: +5.2c on 174 (t 1.4), both halves positive; the old model lost 1.2c on 233"
-cbb_us_early_spreads_recheck,"Same, first two weeks left out",CBB,no,,fail (saved),,,,,,,,,,"The first test's code was not saved, so it needs rebuilding. Saved result: +1.5c on 298 (t 0.5); with the line inputs added +0.1c on 131 over the original dates"
-cbb_us_alt_lines,Alternate lines in low-total and close games,CBB,no,,fail (saved),,,,,,,,,,"The first test's code was not saved, so it needs rebuilding. Saved result: the effect is real (spread miss 8.5 vs 9.0 in 2024-25, 8.7 vs 9.6 in 2026-27) but it loses 5.0c to 11.4c a bet on spreads"
-cbb_totals_box_us,Better CBB totals at Polymarket US,CBB,no,,fail (saved),,,,,,,,,,"The first test's code was not saved, so it needs rebuilding. Saved result: no bets: the model earns more weight (0.22 -> 0.45 at 24h) but only 1 bet clears ask and fee"
-podcast_sharp_square,Sharp or Square's official five,Experts,no,,fail (saved),,,,,,,,,,"Only this season has been transcribed, so there are no older picks to test. Saved result: 28-32, -10.9%"
-podcast_favorites,The Favorites podcast top 5,Experts,no,,fail (saved),,,,,,,,,,"Only this season has been transcribed, so there are no older picks to test. Saved result: -6.7% on 59 graded picks"
-action_experts_nfl,Koerner and Raybon NFL picks,Experts,can't,,can't retest,,,,,,,,,,Their picks sit behind terms that ban collecting them. By their own record +6.5%
-nfl_us_news_qb,"Side a QB change helps, next price",Injury and QB news,yes,2026-12-24,too few bets,+14.6%,,,22,59.1%,51.8%,,,,2026 Polymarket US prices. 
-nfl_us_news_injuries,Healthier team after the final injury report,Injury and QB news,yes,2026-12-24,fail,-7.8%,,,106,48.1%,52.0%,,,,"2026 Polymarket US prices. Game-day inactives +4.7c on 56, too few"
-nfl_us_schedule_qb,Side helped by a schedule-file QB change,Injury and QB news,no,,fail (saved),,,,,,,,,,"The first test's code was not saved, so it needs rebuilding. Saved result: 2026 weeks 1-15: 96h -1.5c on 32, 48h -7.5c on 29, 24h -2.2c on 20, 2h +0.7c on 19 (t 0.1 at best); price moves about 1c our way by kickoff"
-nba_news_fast,Moneyline when a reporter posts player news,Injury and QB news,no,,fail (saved),,,,,,,,,,"The first test's code was not saved, so it needs rebuilding. Saved result: 235 changes, Oct 24 - Dec 20, minute prices, marked to tip"
-nba_news_gap,Moneyline 5 minutes after the injury report,Injury and QB news,no,,fail (saved),,,,,,,,,,"The first test's code was not saved, so it needs rebuilding. Saved result: 224 changes, Oct 20 - Dec 21: price moves 2.8c (out) / 2.2c (in) before or as the report lands, then -0.1c / +0.1c to tip (t -0.3 / 0.5); stars worth 3.5+ the same"
-nba_news_props,Teammate props after a player is ruled out,Injury and QB news,no,,fail (saved),,,,,,,,,,"The first test's code was not saved, so it needs rebuilding. Saved result: 3,871 props, 87 games: up 2.7c by then, then -0.2c to tip (t -0.9)"
-cbb_model_trust,Copy only when the CBB model agrees,Models as a filter on traders,yes,2026-12-24,fail,+0.5%,,,4610,,,,,,"Traders' own price less the fee, rough. One row a game: agreeing earns less than disagreeing"
-nfl_model_trust,Copy only when the NFL model agrees,Models as a filter on traders,yes,2026-12-24,fail,-7.7%,,,487,,,,,,"Traders' own price less the fee, rough. Agreeing loses more than disagreeing. Uses only part of the first test's picks"
-nba_rotation_intact,Team whose usual rotation is more intact,NBA,yes,2026-12-24,fail,+0.7%,,,726,,,,,,Closing lines
-nba_fresh_absences,Fade teams with new absences,NBA,yes,2026-12-24,fail,-9.4%,,,807,,,,,,Closing lines
-nba_tired_players,Fade teams with tired top players,NBA,yes,2026-12-24,fail,-5.8%,,,815,,,,,,Closing lines
-nba_3pt_luck,Fade teams on 3-point luck,NBA,yes,2026-12-24,fail,-2.0%,,,828,,,,,,Closing lines. Team totals at Polymarket US -14.5%
-nba_player_model,"NBA player model, totals",NBA,yes,2026-12-24,fail,-5.0%,,,1654,,,,,,Closing lines
-nba_props_blanket,Every prop under,NBA,yes,2026-12-24,fail,-4.9%,,,24286,,,,,,Polymarket US prices
-nba_prop_return_under,Prop unders in the first games back,NBA,yes,2026-12-24,fail,-12.9%,,,389,,,,,,Polymarket US prices
-nba_prop_new_role,Props after a role change,NBA,yes,2026-12-24,fail,-10.9%,,,1085,,,,,,Polymarket US prices
-nba_prop_blowout_under,Starter unders when a blowout is likely,NBA,yes,2026-12-24,fail,-3.0%,,,2397,,,,,,Polymarket US prices
-nba_prop_share_over,Props where recent form differs from the line,NBA,yes,2026-12-24,fail,-3.4%,,,13025,,,,,,Polymarket US prices
-nfl_us_early_spreads,"NFL model 8c+ off the spread, 5 days out",NFL model,yes,2026-12-24,too few bets,+12.5%,,,54,57.4%,51.2%,,,,2026 Polymarket US prices. 
-nfl_us_early_spreads_v2,"NFL model 3+ points off the spread, 5 days out",NFL model,yes,2026-12-24,too few bets,+15.5%,,,44,59.1%,51.4%,,,,2026 Polymarket US prices. 
-nfl_us_early_totals,"NFL model 4c+ off the total, 5 days out",NFL model,yes,2026-12-24,fail,-16.1%,,,96,43.8%,51.9%,,,,2026 Polymarket US prices. 8c+ loses too
-nfl_early_totals_v2,New NFL model 2+ points off the early total,NFL model,yes,2026-12-24,fail,-25.2%,,,94,,,,,,"2026 Polymarket US prices, at kickoff. ROI is rough: -12.7c on about 50c. Loses at every hour"
-nfl_weighted_sources,"NFL model and Polymarket price, weights learned",NFL model,yes,2026-12-24,fail,+4.4%,,,25,52.0%,49.8%,,,,2026 Polymarket US prices. At kickoff; totals -0.2c on 103
-nfl_line_model,NFL model 2+ points off the closing spread,NFL model,yes,2026-12-24,fail,+0.2%,,,668,52.5%,52.4%,,,,Sportsbook closing line at -110. 2020-26. 3+ points off: 49.1% of 322 Also covers: model_confidence
-nfl_total_model,NFL model 2+ points off the closing total,NFL model,yes,2026-12-24,fail,-1.7%,,,648,51.5%,52.4%,,,,Sportsbook closing line at -110. 2020-26. 3+ points off: 53.8% of 290
-model_strongest_picks_nfl,Only the NFL model's strongest picks,NFL model,yes,2026-12-24,fail,+0.6%,,,,52.7%,52.4%,,,,Sportsbook closing line at -110. 0 of 16 versions pass. Average of all
-model_strongest_picks_nfl_us,"Only the NFL model's strongest picks, 5 days out",NFL model,yes,2026-12-24,too few bets,,,,35,,,,,,"2026 Polymarket US prices. +14.6c a bet, none of the versions pass"
-nfl_line_indicators,NFL model plus past line misses,NFL model,no,,fail (saved),-1.7%,,,620,51.5%,52.4%,,,,"Sportsbook closing line at -110. Betting result not rerun on its own; its inputs are part of nfl_all_in, which was"
-nfl_all_in,NFL model with 143 variables and 961 matchups,NFL model,yes,2026-12-24,fail,-3.0%,,,,50.8%,52.4%,,,,"Sportsbook closing line at -110. 0 of 30 versions pass at the close, 0 of 66 at Polymarket US. Average of all"
-nfl_weather_unders,Unders with wind 10+ mph or rain or snow,NFL rules,yes,2026-12-24,"lead, not proven",+5.0%,,,2176,55.0%,52.4%,,,,"Sportsbook closing line at -110. Best survivor. 2026 at Polymarket US prices: 53% of 38, needs 52.4%"
-nfl_wind_under,Unders with wind 15+ mph,NFL rules,yes,2026-12-24,"lead, not proven",+8.1%,,,693,56.6%,52.4%,,,,Sportsbook closing line at -110. 2024-26: 44% of 48
-nfl_special_teams,Side with a top-10% special teams edge,NFL rules,yes,2026-12-24,"lead, not proven",+4.8%,,,1132,54.9%,52.4%,,,,"Sportsbook closing line at -110. Best of 65 rules, so part luck. 2026 at Polymarket US prices: 59% of 41"
-nfl_fade_rush_mismatch,Fade a top rushing offense against a bottom run defense,NFL rules,yes,2026-12-24,"lead, not proven",+4.8%,,,712,54.9%,52.4%,,,,"Sportsbook closing line at -110. 52.8% to 2016, 58.4% since. Best of 80 rules, fails the luck correction"
-nfl_returners,Team getting more starters back,NFL rules,yes,2026-12-24,fail,+2.1%,,,546,53.5%,52.4%,,,,Sportsbook closing line at -110. 90% range 50.0% to 57.0%
-nfl_lookahead_dog,Dog against a 7+ favorite with a division game next,NFL rules,yes,2026-12-24,fail,-0.7%,,,506,52.0%,52.4%,,,,Sportsbook closing line at -110. 90% range 48.3% to 55.6%
-nfl_wong_teasers,6-point teaser legs through 3 and 7,NFL rules,yes,2026-12-24,fail,+2.6%,,,1453,74.8%,73.9%,,,,"Per leg; ROI is for a two-leg teaser at -120. The range includes break-even, and Polymarket US has no teasers"
-nfl_trends,31 podcast-style trends,NFL rules,yes,2026-12-24,fail,,,,,,,,,,"Sportsbook closing lines. 0 of 31 hold up on 2017 and later, so there is no single ROI"
-nfl_matchups,40 offense against defense mismatch rules,NFL rules,yes,2026-12-24,fail,-2.4%,,,13232,51.1%,52.4%,,,,Sportsbook closing line at -110. 0 of 40 pass. Average of all rules
-nfl_coach_ats,"Follow or fade coaches by record, 20 spots",NFL rules,yes,2026-12-24,fail,-4.0%,,,7233,50.3%,52.4%,,,,Sportsbook closing line at -110. 0 of 20 pass. Average of all rules
-nfl_qb_ats,"Follow or fade QBs by record, 20 spots",NFL rules,yes,2026-12-24,fail,-8.2%,,,6697,48.1%,52.4%,,,,Sportsbook closing line at -110. 0 of 20 pass. Average of all rules
-nfl_angles,"65 weather, travel and team-stat rules",NFL rules,yes,2026-12-24,fail,,,,,,,,,,"Sportsbook closing lines. 0 of 65 pass the full bar, so there is no single ROI"
-nfl_streak_fade,"Fade or follow hot teams and QBs, 25 rules",NFL rules,yes,2026-12-24,fail,,,,,,,,,,"Sportsbook closing lines. 0 of 25 pass, so there is no single ROI Also covers: nfl_streak_drivers"
-nfl_bigplay_bets,77 big-play and air-yards rules,NFL rules,yes,2026-12-24,fail,-4.0%,,,,50.3%,52.4%,,,,Sportsbook closing line at -110. 0 of 77 pass. Average of all rules
-nfl_streaky_teams,Dogs in games with streaky teams,NFL rules,yes,2026-12-24,fail,-6.1%,,,,49.2%,52.4%,,,,Sportsbook closing line at -110. Streaky teams do not land further from the line
-nfl_division_coach_ats,"48 division, rematch and coach rules",NFL rules,no,,fail (saved),,,,,,,,,,"The first test's code was not saved, so it needs rebuilding. Saved result: 0 of 48 pass; average 50.4% on 2017-26"
-nfl_rule_search,215 betting rules,NFL rules,no,,fail (saved),,,,,,,,,,"The first test's code was not saved, so it needs rebuilding. Saved result: none survives correction for how many were tried"
-nfl_us_1h_team_totals,"First-half team totals 6c+ cheap, 24h out",NFL side markets,yes,2026-12-24,"lead, not proven",+64.4%,,,56,67.9%,41.9%,,,,"2026 Polymarket US prices. Only 24 games, mostly weeks 1-2; 3 hours out it is +6.0c on 66"
-nfl_us_derivs,"Full-game team totals 6c+ cheap, 3h out",NFL side markets,yes,2026-12-24,too few bets,-12.9%,,,42,38.1%,43.5%,,,,2026 Polymarket US prices. First-half spreads -5.5c on 80
-nfl_us_props_out,Receiving-yard overs when a teammate is out,NFL side markets,yes,2026-12-24,fail,-7.0%,,,127,49.6%,53.2%,,,,"2026 Polymarket US prices. Receptions -8.7c, rushing -11.9c"
-nfl_us_props_blanket,Every receptions under,NFL side markets,yes,2026-12-24,fail,-3.9%,,,1706,51.3%,53.3%,,,,"2026 Polymarket US prices. Every version is within 5c of zero, none pass"
-nfl_us_hot_catch_rate_under,Receptions under on receivers with a hot catch rate,NFL side markets,yes,2026-12-24,"lead, not proven",+24.2%,,,100,65.0%,52.7%,,,,2026 Polymarket US prices. Best of 38 looks; shares for sale unknown
-nfl_us_hot_props_other,Overs on hot receivers,NFL side markets,yes,2026-12-24,fail,-16.9%,,,195,44.1%,52.7%,,,,2026 Polymarket US prices. Yards overs -10.4c
-nfl_us_1h_model,First-half model picks 6c+ cheap,NFL side markets,yes,2026-12-24,fail,-5.9%,,,666,41.6%,44.1%,,,,2026 Polymarket US prices.  Also covers: nfl_first_half_model
-nfl_us_first_td_coherence,First touchdown price against anytime price,NFL side markets,yes,2026-12-24,too few bets,+78.9%,,,12,,,,,,2026 Polymarket US prices. 11 games
-nfl_us_half_full,Half-time/full-time result 3c+ cheap,NFL side markets,yes,2026-12-24,"lead, not proven",+78.7%,,,235,,,,,,"2026 Polymarket US prices. ROI swings on long shots: +99.7% then +24.9%. Thin books, real size unknown, t 2.2 against a bar of 2.8"
-nfl_us_margin_bands,Winning-margin bands 3c+ cheap,NFL side markets,yes,2026-12-24,fail,+5.8%,,,220,,,,,,2026 Polymarket US prices. Negative when paying 2c more
-price_moves_nfl,Model of which early prices move by kickoff,NFL side markets,yes,2026-12-24,fail,,,,828,,,,,,"2026 Polymarket US prices. +1.8c a bet settled, but -1.7c when filled one snapshot later"
-nfl_us_key_numbers,Spread and total rungs 3c+ cheap by key numbers,NFL side markets,no,,fail (saved),,,,,,,,,,"The first test's code was not saved, so it needs rebuilding. Saved result: spreads -1.4c on 262 (120h), +2.7c on 324 (24h, t 0.5), +0.3c on 353 (3h); prices already as accurate as the fair value"
-pm_ladder_gaps,Spread rungs 5c+ below the fitted curve,NFL side markets,no,,fail (saved),,,,,,,,,,"The first test's code was not saved, so it needs rebuilding. Saved result: +4.5c, 116 games, one season, mid prices"
-pm_longshot_fade,Sell spread rungs priced 3-20c,NFL side markets,no,,fail (saved),,,,,,,,,,"The first test's code was not saved, so it needs rebuilding. Saved result: +2.2c before fees, 176 games"
+id,strategy,type,retested,retested_on,result,roi,roi_low,roi_high,bets,won,needed,roi_by_closing_price,roi_older_data,bets_older_data,note,fade,fade_roi,fade_low,fade_high,fade_bets,fade_by_closing_price,fade_roi_older,fade_low_older,fade_note
+pairs_per_sport_1,Best 1 per sport,Copy: Best per sport or bet type,yes,2026-12-24,fail,+0.9%,-5.5%,+7.5%,1149,47.7%,48.1%,-2.7%,-1.2%,1927,,,,,,,,,,
+pairs_per_sport_2,Best 2 per sport,Copy: Best per sport or bet type,yes,2026-12-24,fail,-2.5%,-7.0%,+2.3%,2038,46.6%,48.6%,-3.0%,-1.3%,2865,,,,,,,,,,
+pairs_per_sport_3,Best 3 per sport,Copy: Best per sport or bet type,yes,2026-12-24,fail,-1.3%,-4.9%,+2.7%,2563,47.4%,48.9%,-2.9%,-0.6%,3339,,,,,,,,,,
+pairs_per_sport_5,Best 5 per sport,Copy: Best per sport or bet type,yes,2026-12-24,fail,-0.7%,-3.7%,+2.8%,3277,48.1%,49.1%,-2.7%,-0.8%,4040,,,,,,,,,,
+pairs_per_sport_10,Best 10 per sport,Copy: Best per sport or bet type,yes,2026-12-24,fail,-1.9%,-4.7%,+0.9%,4285,47.9%,49.2%,-2.6%,-1.9%,4668,,,,,,,,,,
+sport_gate_2,"Best 2 per sport, weak sports skipped",Copy: Best per sport or bet type,yes,2026-12-24,fail,+2.8%,-4.9%,+10.8%,777,44.6%,44.6%,-3.3%,+1.4%,927,,,,,,,,,,
+sport_gate_3,"Best 3 per sport, weak sports skipped",Copy: Best per sport or bet type,yes,2026-12-24,fail,+4.3%,-2.2%,+11.0%,944,46.0%,45.1%,-3.4%,+0.8%,1038,,,,,,,,,,
+sport_gate_5,"Best 5 per sport, weak sports skipped (paper: sports_usgate)",Copy: Best per sport or bet type,yes,2026-12-24,fail,+4.8%,-1.2%,+11.2%,1128,46.9%,45.5%,-3.1%,+1.0%,1086,,,,,,,,,,
+bet_type_2,Best 2 per sport and bet type,Copy: Best per sport or bet type,yes,2026-12-24,fail,+1.0%,-5.9%,+8.1%,873,43.4%,43.9%,-3.0%,+2.9%,925,,,,,,,,,,
+bet_type_3,Best 3 per sport and bet type,Copy: Best per sport or bet type,yes,2026-12-24,fail,+0.6%,-6.1%,+7.5%,929,43.0%,43.8%,-3.2%,+1.6%,1030,,,,,,,,,,
+bet_type_5,Best 5 per sport and bet type,Copy: Best per sport or bet type,yes,2026-12-24,fail,+1.7%,-4.6%,+8.2%,982,43.3%,43.6%,-3.0%,+2.2%,1083,,,,,,,,,,
+sector_leans_2,Best 2 per lean (such as NBA unders),Copy: Best per sport or bet type,yes,2026-12-24,fail,-0.3%,-7.8%,+7.6%,682,39.6%,40.2%,-3.4%,+1.9%,1059,,,,,,,,,,
+sector_leans_3,Best 3 per lean (such as NBA unders),Copy: Best per sport or bet type,yes,2026-12-24,fail,+1.4%,-5.3%,+8.1%,768,40.2%,40.3%,-3.5%,+3.2%,1268,,,,,,,,,,
+sector_leans_5,Best 5 per lean (such as NBA unders),Copy: Best per sport or bet type,yes,2026-12-24,fail,-1.1%,-7.5%,+5.4%,837,39.2%,40.0%,-3.5%,+1.2%,1446,Also covers: sector_leans_big_pool,,,,,,,,,
+slices_mtype,Top 10 trader + bet type,Copy: Best per sport or bet type,yes,2026-12-24,fail,-2.8%,-8.1%,+2.3%,4208,43.7%,46.2%,-3.1%,-3.2%,6418,,,,,,,,,,
+top5_strong_sports,"Top 5 traders, only sports where they are ahead",Copy: Best per sport or bet type,yes,2026-12-24,fail,+1.4%,-6.1%,+8.6%,1804,42.5%,43.0%,-3.5%,-3.3%,3378,,,,,,,,,,
+copy_sector_bias,"Top 5 traders, skipping markets the pool loses",Copy: Best per sport or bet type,yes,2026-12-24,fail,+0.9%,-5.2%,+6.8%,2260,44.3%,44.8%,-3.5%,-2.4%,3267,,,,,,,,,,
+due_hot_hand,"Top 5, 1.5x after a losing week",Copy: Bet sizing,yes,2026-12-24,fail,-0.7%,-6.7%,+5.3%,2472,44.9%,45.8%,-3.6%,-2.8%,3894,,,,,,,,,,
+kelly_sizing,"Top 5, Kelly stake from their record",Copy: Bet sizing,yes,2026-12-24,fail,-2.7%,-6.8%,+1.5%,2472,44.9%,45.8%,-3.1%,-3.9%,3894,,,,,,,,,,
+consensus_sizing,"Top 5, double when another trader who passes agrees",Copy: Bet sizing,yes,2026-12-24,fail,+0.1%,-6.5%,+6.2%,2472,44.9%,45.8%,-3.5%,-3.9%,3894,,,,,,,,,,
+agreement_bets,"Top 5, only when another trader who passes agrees",Copy: Bet sizing,yes,2026-12-24,fail,+1.2%,-8.7%,+9.4%,974,38.7%,39.9%,-3.5%,-5.5%,1284,,,,,,,,,,
+conviction_sizing,Stake 0.5-2x by the trader's bet size,Copy: Bet sizing,yes,2026-12-24,fail,+3.9%,-4.0%,+13.0%,651,,,,+2.9%,1088,"One shared test (trader_size_groups): 5 pairs, stake 0.5-5x with the trader's size. Worse than flat on the main set, better on the older set",,,,,,,,,
+conviction_cap,Stake up to 5x by the trader's bet size,Copy: Bet sizing,yes,2026-12-24,fail,+3.9%,-4.0%,+13.0%,651,,,,+2.9%,1088,"One shared test (trader_size_groups): 5 pairs, stake 0.5-5x with the trader's size. Worse than flat on the main set, better on the older set",,,,,,,,,
+own_size_scaled,Stake follows the trader's dollars,Copy: Bet sizing,yes,2026-12-24,fail,+3.9%,-4.0%,+13.0%,651,,,,+2.9%,1088,"One shared test (trader_size_groups): 5 pairs, stake 0.5-5x with the trader's size. Worse than flat on the main set, better on the older set Also covers: own_size, own_size_walkforward, audit_dollar_sizing, dollar_sizing_full_data",,,,,,,,,
+agree_dollars,"Top 5 traders in their top-10 sports, stake follows their dollars",Copy: Bet sizing,yes,2026-12-24,fail,+3.9%,-4.0%,+13.0%,651,,,,+2.9%,1088,"One shared test (trader_size_groups): 5 pairs, stake 0.5-5x with the trader's size. Worse than flat on the main set, better on the older set. The top-5-in-top-10 picks alone: see pairs_agree",,,,,,,,,
+clv_2c,Beat the close by > 2c on 10+ copies (clv_usgate),Copy: Closing price,yes,2026-12-24,fail,+1.0%,-2.8%,+4.9%,3599,53.4%,53.0%,+0.4%,,,Main 13 months only: needs US or closing prices,,,,,,,,,
+bar_30_4_clv0,"30+ copies, > 4%, not losing to the close",Copy: Closing price,yes,2026-12-24,fail,-1.5%,-3.1%,+0.3%,27423,49.9%,50.8%,-2.4%,,,Main 13 months only: needs US or closing prices,,,,,,,,,
+millionaires_like,Millionaires rule without the $250k filter,Copy: Closing price,yes,2026-12-24,fail,-1.6%,-3.2%,+0.2%,30259,50.0%,51.0%,-2.4%,,,Main 13 months only: needs US or closing prices,,,,,,,,,
+net_clv_1c,"Beat the close by 1c after the fee, 10+ copies",Copy: Closing price,yes,2026-12-24,fail,+3.0%,-2.5%,+8.2%,1221,53.4%,52.1%,+0.8%,,,Main 13 months only: needs US or closing prices,,,,,,,,,
+slice_filter,"Traders who pass, minus sports where they lose to the close",Copy: Closing price,yes,2026-12-24,fail,-0.5%,-3.7%,+2.9%,8563,48.9%,49.7%,-2.5%,,,Main 13 months only: needs US or closing prices,,,,,,,,,
+clv_bench,"Top 5, benched while their last 15 lose to the close",Copy: Closing price,yes,2026-12-24,fail,+0.9%,-6.1%,+7.5%,1362,44.9%,45.9%,-3.1%,,,Main 13 months only: needs US or closing prices,,,,,,,,,
+clv_pairs_top5,Top 5 pairs by closing-price gain,Copy: Closing price,yes,2026-12-24,fail,-2.7%,-11.1%,+5.7%,670,51.9%,54.0%,+1.5%,,,Main 13 months only: needs US or closing prices Also covers: clv_vs_profit_picks,,,,,,,,,
+clv_pairs_all,Every pair that beats the close after the fee,Copy: Closing price,yes,2026-12-24,fail,+0.2%,-4.6%,+4.9%,1412,53.4%,53.8%,+0.9%,,,Main 13 months only: needs US or closing prices,,,,,,,,,
+hrh_usgate,"HomeRunHazard, US price at or below theirs, paused after hot weeks",Copy: Hand-picked traders,yes,2026-12-24,fail,-1.8%,-4.8%,+1.8%,2548,52.9%,54.2%,-1.3%,,,Main 13 months only: their bets start in late April 2026,,,,,,,,,
+hrh_no_pause,"HomeRunHazard, US price at or below theirs, no pause",Copy: Hand-picked traders,yes,2026-12-24,fail,-2.2%,-4.3%,+0.1%,4167,52.8%,54.1%,-1.4%,,,Main 13 months only: their bets start in late April 2026,,,,,,,,,
+hrh_filtered,"HomeRunHazard, paying up to 2c more, paused after hot weeks",Copy: Hand-picked traders,yes,2026-12-24,fail,-0.1%,-1.7%,+1.4%,10415,54.5%,54.6%,-2.4%,,,Main 13 months only: their bets start in late April 2026,,,,,,,,,
+hrh_hot_week,"HomeRunHazard, only the bets the hot-week pause skips",Copy: Hand-picked traders,yes,2026-12-24,fail,-2.8%,-6.5%,-0.1%,1619,52.5%,54.0%,-1.5%,,,Main 13 months only: their bets start in late April 2026,,,,,,,,,
+takentrades,"Five kept traders (VeryLucky888, primm, SimpleTony, lukibazdonauki754, HomeRunHazard)",Copy: Hand-picked traders,yes,2026-12-24,fail,-0.8%,-3.2%,+1.7%,5734,52.8%,53.3%,-1.3%,,,"Traders picked by hand after seeing results, which flatters this. Main 13 months only: older bets too few or missing Also covers: millionaires_1m",,,,,,,,,
+verylucky888,VeryLucky888 alone,Copy: Hand-picked traders,yes,2026-12-24,fail,+1.0%,-4.0%,+5.9%,1295,54.4%,53.2%,-1.4%,,,"Traders picked by hand after seeing results, which flatters this. Main 13 months only: older bets too few or missing",,,,,,,,,
+primm,primm alone,Copy: Hand-picked traders,yes,2026-12-24,fail,+7.7%,-0.9%,+17.6%,467,51.2%,48.3%,-2.1%,,,"Traders picked by hand after seeing results, which flatters this. Main 13 months only: older bets too few or missing",,,,,,,,,
+monthly_board,"Seven monthly-leaderboard traders, up to 2c more",Copy: Hand-picked traders,yes,2026-12-24,fail,+3.6%,-5.8%,+12.2%,675,51.1%,50.3%,-3.6%,,,"Traders picked by hand after seeing results, which flatters this. Main 13 months only: older bets too few or missing",,,,,,,,,
+early_birds,"Seven early bettors, 12h+ before the game, up to 2c more",Copy: Hand-picked traders,yes,2026-12-24,too few bets,+6.7%,-9.0%,+20.0%,180,56.7%,52.8%,-0.8%,,,"Traders picked by hand after seeing results, which flatters this. Main 13 months only: older bets too few or missing",,,,,,,,,
+politics_live,Copy followed traders' election bets,Copy: Hand-picked traders,can't,,can't retest,,,,,,,,,,Both data sets are sports only,,,,,,,,,
+weather_specialists,Copy weather-market traders,Copy: Hand-picked traders,can't,,can't retest,,,,,,,,,,"Both data sets are sports only, and those markets hold only about $60 near the price",,,,,,,,,
+koolder_check,K00ldr4g0n alone,Copy: Hand-picked traders,yes,2026-12-24,fail,+9.3%,-4.5%,+19.5%,353,47.0%,45.0%,+1.2%,,,"Main 13 months only, picked after seeing the results. CBB +33% on 122, NBA -9% on 170, NHL +13% on 61",,,,,,,,,
+hrh_nfl_spreads,"HomeRunHazard, NFL spreads only",Copy: Hand-picked traders,yes,2026-12-24,"lead, not proven",+16.3%,+0.5%,+32.7%,158,63.9%,58.1%,-1.2%,,,"Best of 23 sport and bet type slices found after looking, and it still loses to the close. All NFL: +10.4% on 283",,,,,,,,,
+limit_orders,Limit order at the trader's price,Copy: Order handling,can't,,can't retest,,,,,,,,,,Needs a record of which resting orders would fill,,,,,,,,,
+sell_at_kickoff,Sell the copy at kickoff,Copy: Order handling,can't,,can't retest,,,,,,,,,,Sell prices are not saved. The closing-price column shows picks do not gain enough by kickoff,,,,,,,,,
+cashout_stop,Sell losers early,Copy: Order handling,can't,,can't retest,,,,,,,,,,Needs prices during the game,,,,,,,,,
+steam_follow,Follow sharp line moves,Copy: Order handling,can't,,can't retest,,,,,,,,,,International price paths are not saved,,,,,,,,,
+conflict_rule,Never hold both sides of a game,Copy: Order handling,can't,,can't retest,,,,,,,,,,"Only 17 cases, all from live paper bets",,,,,,,,,
+taker_only,"Copy only trades they took, not resting orders",Copy: Order handling,can't,,can't retest,,,,,,,,,,"Both data sets hold taken trades only, so every copy retest already uses this rule",,,,,,,,,
+live_pause50_0,Pause a trader while their last 50 lose,Copy: Pauses and caps,yes,2026-12-24,fail,-1.4%,-3.8%,+1.0%,13441,48.8%,49.9%,-3.0%,-4.5%,7728,,,,,,,,,,
+live_pause50_m5,Pause while their last 50 are below -5%,Copy: Pauses and caps,yes,2026-12-24,fail,-1.3%,-3.6%,+1.0%,14558,48.9%,50.0%,-3.0%,-3.5%,8743,,,,,,,,,,
+losing_market_cut,Cut a trader's bet type after 50+ bets below -10%,Copy: Pauses and caps,yes,2026-12-24,fail,-1.9%,-4.2%,+0.5%,16541,48.6%,49.8%,-3.1%,-2.7%,10179,,,,,,,,,,
+per_game_cap,"Top 5 traders, one bet a game",Copy: Pauses and caps,yes,2026-12-24,fail,-1.7%,-7.1%,+4.3%,1671,46.6%,47.9%,-3.5%,-2.8%,2699,,,,,,,,,,
+loss_limits_cap,Cap one trader's share of bets,Copy: Pauses and caps,can't,,can't retest,,,,,,,,,,"Limits risk, does not pick winners. Tested Dec 23 on the main set, unclear",,,,,,,,,
+loss_limits_stop,Stop after a set fall from the peak,Copy: Pauses and caps,can't,,can't retest,,,,,,,,,,"Limits risk, does not pick winners Also covers: drawdown_stop",,,,,,,,,
+live_no_skip15,Without the 15-minute skip,Copy: Price and timing,yes,2026-12-24,fail,-2.2%,-4.4%,-0.1%,18181,48.5%,49.8%,-3.2%,-2.9%,11097,,,,,,,,,,
+live_skip60,Skip the last 60 minutes,Copy: Price and timing,yes,2026-12-24,fail,-1.5%,-3.8%,+1.0%,14442,48.6%,49.7%,-3.1%,-3.0%,9383,,,,,,,,,,
+live_50_65c,Only 50-65c prices,Copy: Price and timing,yes,2026-12-24,fail,-4.9%,-6.9%,-3.0%,7296,53.6%,56.4%,-2.8%,-7.0%,3412,,,,,,,,,,
+time_cap_48h,Skip bets 48h+ before the game,Copy: Price and timing,yes,2026-12-24,fail,-2.0%,-4.4%,+0.5%,16117,48.4%,49.7%,-3.1%,-2.7%,9900,,,,,,,,,,
+timing_window,Only 3-24h before the game,Copy: Price and timing,yes,2026-12-24,fail,-1.6%,-4.3%,+1.2%,10171,47.9%,49.2%,-3.0%,-3.9%,6669,,,,,,,,,,
+price_cushion_0.5,Only when the US price is 0.5c+ cheaper,Copy: Price and timing,yes,2026-12-24,fail,-0.2%,-3.4%,+3.2%,6469,47.2%,47.8%,-2.4%,,,Main 13 months only: needs US or closing prices,,,,,,,,,
+price_cushion_1,Only when the US price is 1c+ cheaper,Copy: Price and timing,yes,2026-12-24,fail,+3.4%,-0.7%,+7.8%,3657,48.3%,47.6%,-2.1%,,,Main 13 months only: needs US or closing prices,,,,,,,,,
+price_cushion_2,Only when the US price is 2c+ cheaper,Copy: Price and timing,yes,2026-12-24,fail,+1.7%,-7.1%,+10.8%,554,49.0%,47.8%,-1.2%,,,Main 13 months only: needs US or closing prices,,,,,,,,,
+live_delay60,Copy 60s after the trader,Copy: Price and timing,yes,2026-12-24,fail,-2.0%,-4.3%,+0.4%,16634,48.6%,49.9%,,,,Main 13 months only: needs US or closing prices Also covers: live_delay_minutes,,,,,,,,,
+us_gate_tolerance_1c,Also pay up to 1c more than the trader,Copy: Price and timing,yes,2026-12-24,fail,-3.7%,-5.5%,-1.9%,9125,50.5%,52.1%,-4.2%,,,Main 13 months only: needs US or closing prices,,,,,,,,,
+us_gate_tolerance_2c,Also pay up to 2c more than the trader,Copy: Price and timing,yes,2026-12-24,fail,-4.0%,-5.6%,-2.5%,11158,50.4%,52.3%,-4.4%,,,Main 13 months only: needs US or closing prices Also covers: audit_price_gate,,,,,,,,,
+fast_copy,Copy in 1 second instead of 30,Copy: Price and timing,can't,,can't retest,,,,,,,,,,Saved prices start 30 seconds after the trade. 60 seconds is no different (live_delay60),,,,,,,,,
+first_mover,Copy only the first traders to move a price,Copy: Price and timing,can't,,can't retest,,,,,,,,,,Prices from before the trade are not saved,,,,,,,,,
+fade_losing_slices,Bet against a trader's losing markets,Copy: Sectors,can't,,can't retest,,,,,,,,,,The other side's price is not saved. Wider retest with that price estimated: fade_losers,,,,,,,,,
+fade_losers,Bet against traders who keep losing,Copy: Sectors,yes,2026-12-24,fail,-5.7%,-7.6%,-3.8%,6797,,,-5.1%,-3.1%,3191,"Lost both halves of 120 days in a sport. 0 of 6 versions pass. Other side's price estimated, not saved",,,,,,,,,
+slices_top5,"Top 5 pairs on 60 days, 30+ copies, > 10%",Copy: Trader + sport pairs,yes,2026-12-24,fail,+2.9%,-5.5%,+11.7%,1554,42.7%,43.2%,-3.5%,-2.1%,2127,,,,,,,,,,
+slices_top10,"Top 10 pairs on 60 days, 30+ copies, > 10%",Copy: Trader + sport pairs,yes,2026-12-24,fail,+0.8%,-5.1%,+6.7%,3415,43.9%,45.2%,-3.4%,-4.3%,4337,,,,,,,,,,
+pairs_usgate,Top 5 pairs on 120 days (live now),Copy: Trader + sport pairs,yes,2026-12-24,fail,+5.2%,-2.6%,+13.4%,708,42.9%,42.0%,-3.1%,+1.3%,1091,"Also covers: wide_pool_rules, slices_top5_strict, audit_pairs_repick_day, pairs_long_record, pairs_score_favs, live_rule_fragile, no_skill_check, live_rule_vs_close, unseen_data_check, unit_size",,,,,,,,,
+pairs_top10,Top 10 pairs on 120 days,Copy: Trader + sport pairs,yes,2026-12-24,fail,+3.8%,-1.9%,+9.8%,1257,46.9%,45.7%,-2.8%,-0.0%,2066,,,,,,,,,,
+pairs_agree,"Top 5 traders, only in their top-10 pairs",Copy: Trader + sport pairs,yes,2026-12-24,fail,+4.6%,-4.7%,+13.4%,681,42.3%,41.3%,-3.4%,-2.6%,1345,,,,,,,,,,
+pick_recency,Top 5 pairs with 5+ bets in the last 21 days,Copy: Trader + sport pairs,yes,2026-12-24,fail,+4.6%,-1.0%,+10.4%,1207,47.0%,45.8%,-2.8%,-2.0%,1513,,,,,,,,,,
+both_rules,Top 5 pairs plus best 5 per sport,Copy: Trader + sport pairs,yes,2026-12-24,fail,+4.8%,-1.1%,+11.0%,1162,46.8%,45.4%,-3.2%,+0.0%,1299,,,,,,,,,,
+loss_limits_pause,"Top 5 pairs, paused while their last 50 lose",Copy: Trader + sport pairs,yes,2026-12-24,fail,+7.2%,-1.1%,+15.4%,619,42.6%,40.9%,-2.7%,+1.9%,817,,,,,,,,,,
+sector_nba_ml_dog,Every NBA moneyline underdog copy,Copy: Whole markets,yes,2026-12-24,fail,+4.8%,-3.4%,+13.8%,1311,36.4%,35.0%,-2.5%,+0.3%,1347,,,,,,,,,,
+nba_ml_fav,Every NBA moneyline favourite copy (switched off),Copy: Whole markets,yes,2026-12-24,fail,-5.1%,-9.0%,-1.5%,1302,64.3%,67.5%,-3.1%,-6.4%,1351,Also covers: nba_ml_fav_off,,,,,,,,,
+everyone,Copy every trader,Copy: Whole traders by past profit,yes,2026-12-24,fail,-1.6%,-2.5%,-0.5%,261521,51.1%,52.2%,-3.2%,-3.0%,196449,,,,,,,,,,
+bar_30_4,"30+ copies, return > 4%",Copy: Whole traders by past profit,yes,2026-12-24,fail,-2.1%,-3.5%,-0.7%,52281,49.8%,51.2%,-3.1%,-2.4%,34758,,,,,,,,,,
+bar_50_4,"50+ copies, return > 4%",Copy: Whole traders by past profit,yes,2026-12-24,fail,-2.7%,-4.1%,-1.3%,37943,49.6%,51.1%,-3.0%,-2.5%,28219,,,,,,,,,,
+bar_50_0,"50+ copies, return > 0%",Copy: Whole traders by past profit,yes,2026-12-24,fail,-2.9%,-4.0%,-1.8%,58999,49.9%,51.5%,-3.1%,-2.4%,48850,Also covers: ret_bars_wide,,,,,,,,,
+bar_30_10,"30+ copies, return > 10%",Copy: Whole traders by past profit,yes,2026-12-24,fail,-1.2%,-3.3%,+0.9%,26614,49.0%,50.1%,-3.1%,-2.9%,14693,,,,,,,,,,
+bar_50_20,"50+ copies, return > 20%",Copy: Whole traders by past profit,yes,2026-12-24,fail,+0.0%,-5.4%,+5.0%,4289,44.0%,44.8%,-3.3%,-4.9%,1830,,,,,,,,,,
+live_50_10,"50+ copies, return > 10%, everyone who passes",Copy: Whole traders by past profit,yes,2026-12-24,fail,-1.9%,-4.1%,+0.5%,16634,48.6%,49.8%,-3.1%,-2.9%,10335,,,,,,,,,,
+ret_30,Old scout: return > 30% on 10+ copies,Copy: Whole traders by past profit,yes,2026-12-24,fail,+3.1%,-1.3%,+7.5%,10239,47.2%,47.0%,-3.3%,+1.2%,3490,,,,,,,,,,
+live_look30,Same bar on a 30-day record,Copy: Whole traders by past profit,yes,2026-12-24,fail,-1.1%,-3.5%,+1.3%,14927,48.9%,49.9%,-3.1%,-2.1%,11363,,,,,,,,,,
+live_look90,Same bar on a 90-day record,Copy: Whole traders by past profit,yes,2026-12-24,fail,-1.0%,-3.2%,+1.3%,17470,49.2%,50.0%,-3.1%,-1.6%,9961,,,,,,,,,,
+live_look120,Same bar on a 120-day record,Copy: Whole traders by past profit,yes,2026-12-24,fail,-1.7%,-3.9%,+0.6%,17876,48.7%,49.7%,-3.1%,-1.6%,9712,,,,,,,,,,
+live_top3_shrunk,Top 3 traders on 60 days,Copy: Whole traders by past profit,yes,2026-12-24,fail,+0.5%,-6.8%,+7.4%,1432,42.3%,43.4%,-3.7%,-3.2%,2344,,,,,,,,,,
+live_top5_shrunk,Top 5 traders on 60 days (live until Dec 23),Copy: Whole traders by past profit,yes,2026-12-24,fail,-0.3%,-6.1%,+5.3%,2472,44.9%,45.8%,-3.5%,-3.4%,3894,"Also covers: audit_rerun_clean, audit_repick_day, audit_full_data, live_rule_changes, live_fade, audit_fine_cuts",,,,,,,,,
+live_top8_shrunk,Top 8 traders on 60 days,Copy: Whole traders by past profit,yes,2026-12-24,fail,+1.7%,-2.6%,+5.8%,4120,46.9%,47.0%,-3.3%,-3.6%,5851,,,,,,,,,,
+live_top10_shrunk,Top 10 traders on 60 days,Copy: Whole traders by past profit,yes,2026-12-24,fail,+2.0%,-2.0%,+5.9%,5031,48.0%,47.9%,-3.2%,-3.1%,6944,,,,,,,,,,
+live_top12_shrunk,Top 12 traders on 60 days,Copy: Whole traders by past profit,yes,2026-12-24,fail,+1.4%,-2.3%,+5.2%,6188,48.2%,48.4%,-3.1%,-3.5%,7862,,,,,,,,,,
+live_top15_shrunk,Top 15 traders on 60 days,Copy: Whole traders by past profit,yes,2026-12-24,fail,+1.7%,-1.6%,+4.8%,7815,48.9%,48.9%,-3.1%,-2.8%,9053,,,,,,,,,,
+live_top20_shrunk,Top 20 traders on 60 days,Copy: Whole traders by past profit,yes,2026-12-24,fail,-0.2%,-3.0%,+2.5%,10313,48.4%,49.1%,-3.0%,-3.1%,9917,,,,,,,,,,
+live_top5_ret,Top 5 by raw return,Copy: Whole traders by past profit,yes,2026-12-24,fail,+6.0%,-0.5%,+12.4%,1719,46.0%,44.7%,-3.2%,-3.1%,2718,,,,,,,,,,
+live_top12_ret,Top 12 by raw return,Copy: Whole traders by past profit,yes,2026-12-24,fail,+1.9%,-2.4%,+5.9%,4808,46.9%,47.1%,-3.2%,-3.1%,6525,,,,,,,,,,
+live_top5_n,Top 5 by most copies,Copy: Whole traders by past profit,yes,2026-12-24,fail,+0.3%,-2.6%,+2.9%,4504,50.5%,50.8%,-3.0%,-3.8%,5196,,,,,,,,,,
+live_100,"Top 5, 100+ copies",Copy: Whole traders by past profit,yes,2026-12-24,fail,-2.8%,-7.2%,+1.2%,3349,47.6%,49.1%,-3.2%,-5.2%,3762,,,,,,,,,,
+consistent_45d,70%+ green weeks and > 3% over 45 days,Copy: Whole traders by past profit,yes,2026-12-24,fail,-0.5%,-2.3%,+1.4%,36959,51.2%,51.9%,-3.0%,-3.1%,24856,,,,,,,,,,
+skill_vs_luck,Top 5 least likely to be lucky,Copy: Whole traders by past profit,yes,2026-12-24,fail,-1.0%,-5.1%,+3.0%,2957,48.4%,49.6%,-3.2%,-4.2%,5185,,,,,,,,,,
+copy_sport_skill,"Top 10 traders, only sports where they beat 5%",Copy: Whole traders by past profit,yes,2026-12-24,fail,+2.2%,-2.0%,+6.3%,4859,47.6%,47.5%,-3.2%,-3.1%,6538,,,,,,,,,,
+copy_value_model,"Model predicts each copy's return, bet over +5% (rebuilt)",Copy: Whole traders by past profit,yes,2026-12-24,fail,+2.7%,-2.6%,+7.9%,45689,45.4%,44.9%,-3.3%,-3.9%,26348,,,,,,,,,,
+year_one_winners,"Traders clearly profitable Oct 2024 - Oct 2025, copied after",Copy: Whole traders by past profit,yes,2026-12-24,fail,+0.2%,-3.3%,+3.7%,3020,49.3%,,,,,Only 10 of 30 had enough later bets,,,,,,,,,
+trader_profiles,"Filter traders by streak, form and sector",Copy: Whole traders by past profit,can't,,can't retest,,,,,,,,,,First code and profile snapshots were not saved,,,,,,,,,
+cbb_weighted_sources,"CBB model against the spread, 12h out",CBB,yes,2026-12-24,fail,,,,625,,,,,,Polymarket US prices. -2.1c a bet; learned weights and totals no better,,,,,,,,,
+cbb_book_lag,Polymarket US off the live sportsbook average,CBB,yes,2026-12-24,too few bets,,,,10,,,,,,Polymarket US prices. 10 or fewer bets at each hour,,,,,,,,,
+cbb_us_prices,CBB model on halves and team totals,CBB,yes,2026-12-24,too few bets,,,,7,,,,,,Polymarket US prices. Almost nothing clears the price and fee,,,,,,,,,
+cbb_us_main_line,Halves and team totals against the full-game line,CBB,yes,2026-12-24,too few bets,,,,42,,,,,,Polymarket US prices. +3.0c on 42 first-half totals,,,,,,,,,
+price_moves_cbb,Model of which early prices move by tip,CBB,yes,2026-12-24,too few bets,,,,4,,,,,,Polymarket US prices. 4 bets and 0 bets qualify,,,,,,,,,
+cbb_us_returning_starter,Fade the first half of a team with a starter back,CBB,yes,2026-12-24,too few bets,-21.6%,,,69,,,,,,Polymarket US prices,,,,,,,,,
+cbb_line_indicators_us,"Better CBB forecasts from past lines, as bets",CBB,no,,fail (saved),,,,,,,,,,"The forecasts still improve, but no bet clears the price: betting result not rerun, saved result kept",,,,,,,,,
+cbb_market_anchor,CBB model 4+ points off the sportsbook opener,CBB,yes,2026-12-24,"holds, but we cannot bet it",+14.2%,,,1084,59.8%,52.4%,,,,"Sportsbook closing line at -110. Beats sportsbook openers only (52.0% at the close). Includes openers that were errors and full-season rosters, which flatter it. Polymarket US has moved by then",fail,-22.8%,,,1084,,,,From the win rate: other side assumed 1c gap + fee
+cbb_opener_errors,"CBB model 3+ points off the opener, without opener errors",CBB,yes,2026-12-24,"holds, but we cannot bet it",+2.9%,,,2162,53.9%,52.4%,,,,"Sportsbook closing line at -110. Totals 54.3% on 3,942. At the close: 51.1% and 48.9%",fail,-12.0%,,,2162,,,,From the win rate: other side at -110
+cbb_model_v3,CBB model 3+ points off the closing spread,CBB,yes,2026-12-24,fail,-2.4%,,,2526,51.1%,52.4%,,,,"Sportsbook closing line at -110. Totals 48.9% on 3,976",fail,-6.7%,,,2526,,,,From the win rate: other side at -110
+model_strongest_picks_cbb,Only the CBB model's strongest picks,CBB,yes,2026-12-24,fail,-4.4%,,,,50.1%,52.4%,,,,Sportsbook closing line at -110. 0 of 16 versions pass. Average of all,fail,-4.8%,,,,,,,From the win rate: other side at -110
+cbb_all_in,CBB model with 71 variables and 196 matchups,CBB,yes,2026-12-24,fail,-3.4%,,,,50.6%,52.4%,,,,"Sportsbook closing line at -110. Forecasts improve a little; 0 of 30 versions pass at the close, 0 of 88 at Polymarket US",fail,-5.2%,,,,,,,From the win rate: other side assumed 1c gap + fee
+cbb_intl_lag,CBB when Polymarket US is off the international price,CBB,yes,2026-12-24,too few bets,,,,85,,,,,,"Polymarket US prices. Spreads 24h out 0.0c; every other hour loses, -1c to -21c",,,,,,,,,
+cbb_line_model,CBB model against Polymarket near tip,CBB,no,,fail (saved),,,,,,,,,,"The first test's code was not saved, so it needs rebuilding. Saved result: loses at 6h and 1h before tip; no edge on the close",,,,,,,,,
+cbb_early_lines,Old CBB model against new spread markets,CBB,no,,invalid,,,,,,,,,,"The first test's code was not saved, so it needs rebuilding. Saved result: 55.2% at 50c on 310 bets a day out (was 56.7% on 252), 52.7% at 18h, gone by 12h; mid prices, real books often 20c+ wide. Its saved lines leak the final score. Live: 53% of 34, needs 55.6%",,,,,,,,,
+cbb_early_v3,New CBB model against spreads 24h out,CBB,no,,fail (saved),,,,,,,,,,"The first test's code was not saved, so it needs rebuilding. Saved result: 54.0% at 48.5c on 265 (old model 55.2% on 310), mid prices; no better than the old one yet. Live: 56% of 16, needs 54.5%",,,,,,,,,
+cbb_hot_cold_dogs,Moneyline dogs that shoot many 3s,CBB,no,,fail (saved),,,,,,,,,,"The first test's code was not saved, so it needs rebuilding. Saved result: no: lose 10.3% then 1.1% (many 3s), 20.7% then 14.6% (swingy)",,,,,,,,,
+cbb_us_early_spreads,"New CBB model, Polymarket US spreads 24h out",CBB,no,,fail (saved),,,,,,,,,,"The first test's code was not saved, so it needs rebuilding. Saved result: +5.2c on 174 (t 1.4), both halves positive; the old model lost 1.2c on 233",,,,,,,,,
+cbb_us_early_spreads_recheck,"Same, first two weeks left out",CBB,no,,fail (saved),,,,,,,,,,"The first test's code was not saved, so it needs rebuilding. Saved result: +1.5c on 298 (t 0.5); with the line inputs added +0.1c on 131 over the original dates",,,,,,,,,
+cbb_us_alt_lines,Alternate lines in low-total and close games,CBB,no,,fail (saved),,,,,,,,,,"The first test's code was not saved, so it needs rebuilding. Saved result: the effect is real (spread miss 8.5 vs 9.0 in 2024-25, 8.7 vs 9.6 in 2026-27) but it loses 5.0c to 11.4c a bet on spreads",,,,,,,,,
+cbb_totals_box_us,Better CBB totals at Polymarket US,CBB,no,,fail (saved),,,,,,,,,,"The first test's code was not saved, so it needs rebuilding. Saved result: no bets: the model earns more weight (0.22 -> 0.45 at 24h) but only 1 bet clears ask and fee",,,,,,,,,
+podcast_sharp_square,Sharp or Square's official five,Experts,no,,fail (saved),,,,,,,,,,"Only this season has been transcribed, so there are no older picks to test. Saved result: 28-32, -10.9%",,,,,,,,,
+podcast_favorites,The Favorites podcast top 5,Experts,no,,fail (saved),,,,,,,,,,"Only this season has been transcribed, so there are no older picks to test. Saved result: -6.7% on 59 graded picks",,,,,,,,,
+action_experts_nfl,Koerner and Raybon NFL picks,Experts,can't,,can't retest,,,,,,,,,,Their picks sit behind terms that ban collecting them. By their own record +6.5%,,,,,,,,,
+nfl_us_news_qb,"Side a QB change helps, next price",Injury and QB news,yes,2026-12-24,too few bets,+14.6%,,,22,59.1%,51.8%,,,,2026 Polymarket US prices. ,too few bets,-22.4%,,,22,,,,From the win rate: other side assumed 1c gap + fee
+nfl_us_news_injuries,Healthier team after the final injury report,Injury and QB news,yes,2026-12-24,fail,-7.8%,,,106,48.1%,52.0%,,,,"2026 Polymarket US prices. Game-day inactives +4.7c on 56, too few",too few bets,-1.1%,,,106,,,,From the win rate: other side assumed 1c gap + fee
+nfl_us_schedule_qb,Side helped by a schedule-file QB change,Injury and QB news,no,,fail (saved),,,,,,,,,,"The first test's code was not saved, so it needs rebuilding. Saved result: 2026 weeks 1-15: 96h -1.5c on 32, 48h -7.5c on 29, 24h -2.2c on 20, 2h +0.7c on 19 (t 0.1 at best); price moves about 1c our way by kickoff",,,,,,,,,
+nba_news_fast,Moneyline when a reporter posts player news,Injury and QB news,no,,fail (saved),,,,,,,,,,"The first test's code was not saved, so it needs rebuilding. Saved result: 235 changes, Oct 24 - Dec 20, minute prices, marked to tip",,,,,,,,,
+nba_news_gap,Moneyline 5 minutes after the injury report,Injury and QB news,no,,fail (saved),,,,,,,,,,"The first test's code was not saved, so it needs rebuilding. Saved result: 224 changes, Oct 20 - Dec 21: price moves 2.8c (out) / 2.2c (in) before or as the report lands, then -0.1c / +0.1c to tip (t -0.3 / 0.5); stars worth 3.5+ the same",,,,,,,,,
+nba_news_props,Teammate props after a player is ruled out,Injury and QB news,no,,fail (saved),,,,,,,,,,"The first test's code was not saved, so it needs rebuilding. Saved result: 3,871 props, 87 games: up 2.7c by then, then -0.2c to tip (t -0.9)",,,,,,,,,
+cbb_model_trust,Copy only when the CBB model agrees,Models as a filter on traders,yes,2026-12-24,fail,+0.5%,,,4610,,,,,,"Traders' own price less the fee, rough. One row a game: agreeing earns less than disagreeing",,,,,,,,,
+nfl_model_trust,Copy only when the NFL model agrees,Models as a filter on traders,yes,2026-12-24,fail,-7.7%,,,487,,,,,,"Traders' own price less the fee, rough. Agreeing loses more than disagreeing. Uses only part of the first test's picks",,,,,,,,,
+nba_rotation_intact,Team whose usual rotation is more intact,NBA,yes,2026-12-24,fail,+0.7%,,,726,,,,,,Closing lines,fail,-9.3%,,,726,,,,Rerun on the other side at -110
+nba_fresh_absences,Fade teams with new absences,NBA,yes,2026-12-24,fail,-9.4%,,,807,,,,,,Closing lines,fail,+0.8%,,,807,,,,Rerun on the other side at -110
+nba_tired_players,Fade teams with tired top players,NBA,yes,2026-12-24,fail,-5.8%,,,815,,,,,,Closing lines,fail,-2.8%,,,815,,,,Rerun on the other side at -110
+nba_3pt_luck,Fade teams on 3-point luck,NBA,yes,2026-12-24,fail,-2.0%,,,828,,,,,,Closing lines. Team totals at Polymarket US -14.5%,fail,-6.6%,,,828,,,,Rerun on the other side at -110
+nba_player_model,"NBA player model, totals",NBA,yes,2026-12-24,fail,-5.0%,,,1654,,,,,,Closing lines,,,,,,,,,
+nba_props_blanket,Every prop under,NBA,yes,2026-12-24,fail,-4.9%,,,24286,,,,,,Polymarket US prices,fail,-4.4%,,,24286,,,,Rerun on the other side at real Polymarket US asks
+nba_prop_return_under,Prop unders in the first games back,NBA,yes,2026-12-24,fail,-12.9%,,,389,,,,,,Polymarket US prices,fail,+0.1%,,,389,,,,Rerun on the other side at real Polymarket US asks
+nba_prop_new_role,Props after a role change,NBA,yes,2026-12-24,fail,-10.9%,,,1085,,,,,,Polymarket US prices,fail,+2.4%,,,1085,,,,Rerun on the other side at real Polymarket US asks
+nba_prop_blowout_under,Starter unders when a blowout is likely,NBA,yes,2026-12-24,fail,-3.0%,,,2397,,,,,,Polymarket US prices,fail,-7.3%,,,2397,,,,Rerun on the other side at real Polymarket US asks
+nba_prop_share_over,Props where recent form differs from the line,NBA,yes,2026-12-24,fail,-3.4%,,,13025,,,,,,Polymarket US prices,fail,-6.1%,,,13025,,,,Rerun on the other side at real Polymarket US asks
+nfl_us_early_spreads,"NFL model 8c+ off the spread, 5 days out",NFL model,yes,2026-12-24,too few bets,+12.5%,,,54,57.4%,51.2%,,,,2026 Polymarket US prices. ,too few bets,-20.1%,,,54,,,,From the win rate: other side assumed 1c gap + fee
+nfl_us_early_spreads_v2,"NFL model 3+ points off the spread, 5 days out",NFL model,yes,2026-12-24,too few bets,+15.5%,,,44,59.1%,51.4%,,,,2026 Polymarket US prices. ,too few bets,-23.0%,,,44,,,,From the win rate: other side assumed 1c gap + fee
+nfl_us_early_totals,"NFL model 4c+ off the total, 5 days out",NFL model,yes,2026-12-24,fail,-16.1%,,,96,43.8%,51.9%,,,,2026 Polymarket US prices. 8c+ loses too,too few bets,+6.8%,,,96,,,,From the win rate: other side assumed 1c gap + fee
+nfl_early_totals_v2,New NFL model 2+ points off the early total,NFL model,yes,2026-12-24,fail,-25.2%,,,94,,,,,,"2026 Polymarket US prices, at kickoff. ROI is rough: -12.7c on about 50c. Loses at every hour",,,,,,,,,
+nfl_weighted_sources,"NFL model and Polymarket price, weights learned",NFL model,yes,2026-12-24,fail,+4.4%,,,25,52.0%,49.8%,,,,2026 Polymarket US prices. At kickoff; totals -0.2c on 103,too few bets,-12.2%,,,25,,,,From the win rate: other side assumed 1c gap + fee
+nfl_line_model,NFL model 2+ points off the closing spread,NFL model,yes,2026-12-24,fail,+0.2%,,,668,52.5%,52.4%,,,,Sportsbook closing line at -110. 2020-26. 3+ points off: 49.1% of 322 Also covers: model_confidence,fail,-9.4%,,,668,,,,From the win rate: other side at -110
+nfl_total_model,NFL model 2+ points off the closing total,NFL model,yes,2026-12-24,fail,-1.7%,,,648,51.5%,52.4%,,,,Sportsbook closing line at -110. 2020-26. 3+ points off: 53.8% of 290,fail,-7.4%,,,648,,,,From the win rate: other side at -110
+model_strongest_picks_nfl,Only the NFL model's strongest picks,NFL model,yes,2026-12-24,fail,+0.6%,,,,52.7%,52.4%,,,,Sportsbook closing line at -110. 0 of 16 versions pass. Average of all,fail,-9.7%,,,,,,,From the win rate: other side at -110
+model_strongest_picks_nfl_us,"Only the NFL model's strongest picks, 5 days out",NFL model,yes,2026-12-24,too few bets,,,,35,,,,,,"2026 Polymarket US prices. +14.6c a bet, none of the versions pass",,,,,,,,,
+nfl_line_indicators,NFL model plus past line misses,NFL model,no,,fail (saved),-1.7%,,,620,51.5%,52.4%,,,,"Sportsbook closing line at -110. Betting result not rerun on its own; its inputs are part of nfl_all_in, which was",fail,-7.4%,,,620,,,,From the win rate: other side at -110
+nfl_all_in,NFL model with 143 variables and 961 matchups,NFL model,yes,2026-12-24,fail,-3.0%,,,,50.8%,52.4%,,,,"Sportsbook closing line at -110. 0 of 30 versions pass at the close, 0 of 66 at Polymarket US. Average of all",fail,-5.6%,,,,,,,From the win rate: other side assumed 1c gap + fee
+nfl_weather_unders,Unders with wind 10+ mph or rain or snow,NFL rules,yes,2026-12-24,"lead, not proven",+5.0%,,,2176,55.0%,52.4%,,,,"Sportsbook closing line at -110. Best survivor. 2026 at Polymarket US prices: 53% of 38, needs 52.4%",fail,-13.6%,,,2176,,,,From the win rate: other side assumed 1c gap + fee
+nfl_wind_under,Unders with wind 15+ mph,NFL rules,yes,2026-12-24,"lead, not proven",+8.1%,,,693,56.6%,52.4%,,,,Sportsbook closing line at -110. 2024-26: 44% of 48,fail,-17.2%,,,693,,,,From the win rate: other side at -110
+nfl_special_teams,Side with a top-10% special teams edge,NFL rules,yes,2026-12-24,"lead, not proven",+4.8%,,,1132,54.9%,52.4%,,,,"Sportsbook closing line at -110. Best of 65 rules, so part luck. 2026 at Polymarket US prices: 59% of 41",fail,-13.4%,,,1132,,,,From the win rate: other side assumed 1c gap + fee
+nfl_fade_rush_mismatch,Fade a top rushing offense against a bottom run defense,NFL rules,yes,2026-12-24,"lead, not proven",+4.8%,,,712,54.9%,52.4%,,,,"Sportsbook closing line at -110. 52.8% to 2016, 58.4% since. Best of 80 rules, fails the luck correction",fail,-13.9%,,,712,,,,From the win rate: other side at -110
+nfl_returners,Team getting more starters back,NFL rules,yes,2026-12-24,fail,+2.1%,,,546,53.5%,52.4%,,,,Sportsbook closing line at -110. 90% range 50.0% to 57.0%,fail,-11.3%,,,546,,,,From the win rate: other side at -110
+nfl_lookahead_dog,Dog against a 7+ favorite with a division game next,NFL rules,yes,2026-12-24,fail,-0.7%,,,506,52.0%,52.4%,,,,Sportsbook closing line at -110. 90% range 48.3% to 55.6%,fail,-8.4%,,,506,,,,From the win rate: other side at -110
+nfl_wong_teasers,6-point teaser legs through 3 and 7,NFL rules,yes,2026-12-24,fail,+2.6%,,,1453,74.8%,73.9%,,,,"Per leg; ROI is for a two-leg teaser at -120. The range includes break-even, and Polymarket US has no teasers",,,,,,,,,
+nfl_trends,31 podcast-style trends,NFL rules,yes,2026-12-24,fail,,,,,,,,,,"Sportsbook closing lines. 0 of 31 hold up on 2017 and later, so there is no single ROI",,,,,,,,,
+nfl_matchups,40 offense against defense mismatch rules,NFL rules,yes,2026-12-24,fail,-2.4%,,,13232,51.1%,52.4%,,,,Sportsbook closing line at -110. 0 of 40 pass. Average of all rules,fail,-6.7%,,,13232,,,,From the win rate: other side at -110
+nfl_coach_ats,"Follow or fade coaches by record, 20 spots",NFL rules,yes,2026-12-24,fail,-4.0%,,,7233,50.3%,52.4%,,,,Sportsbook closing line at -110. 0 of 20 pass. Average of all rules,fail,-5.2%,,,7233,,,,From the win rate: other side at -110
+nfl_qb_ats,"Follow or fade QBs by record, 20 spots",NFL rules,yes,2026-12-24,fail,-8.2%,,,6697,48.1%,52.4%,,,,Sportsbook closing line at -110. 0 of 20 pass. Average of all rules,fail,-1.0%,,,6697,,,,From the win rate: other side at -110
+nfl_angles,"65 weather, travel and team-stat rules",NFL rules,yes,2026-12-24,fail,,,,,,,,,,"Sportsbook closing lines. 0 of 65 pass the full bar, so there is no single ROI",,,,,,,,,
+nfl_streak_fade,"Fade or follow hot teams and QBs, 25 rules",NFL rules,yes,2026-12-24,fail,,,,,,,,,,"Sportsbook closing lines. 0 of 25 pass, so there is no single ROI Also covers: nfl_streak_drivers",,,,,,,,,
+nfl_bigplay_bets,77 big-play and air-yards rules,NFL rules,yes,2026-12-24,fail,-4.0%,,,,50.3%,52.4%,,,,Sportsbook closing line at -110. 0 of 77 pass. Average of all rules,fail,-5.2%,,,,,,,From the win rate: other side at -110
+nfl_streaky_teams,Dogs in games with streaky teams,NFL rules,yes,2026-12-24,fail,-6.1%,,,,49.2%,52.4%,,,,Sportsbook closing line at -110. Streaky teams do not land further from the line,fail,-3.1%,,,,,,,From the win rate: other side at -110
+nfl_division_coach_ats,"48 division, rematch and coach rules",NFL rules,no,,fail (saved),,,,,,,,,,"The first test's code was not saved, so it needs rebuilding. Saved result: 0 of 48 pass; average 50.4% on 2017-26",,,,,,,,,
+nfl_rule_search,215 betting rules,NFL rules,no,,fail (saved),,,,,,,,,,"The first test's code was not saved, so it needs rebuilding. Saved result: none survives correction for how many were tried",,,,,,,,,
+nfl_us_1h_team_totals,"First-half team totals 6c+ cheap, 24h out",NFL side markets,yes,2026-12-24,"lead, not proven",+64.4%,,,56,67.9%,41.9%,,,,"2026 Polymarket US prices. Only 24 games, mostly weeks 1-2; 3 hours out it is +6.0c on 66",too few bets,-48.7%,,,56,,,,From the win rate: other side assumed 1c gap + fee
+nfl_us_derivs,"Full-game team totals 6c+ cheap, 3h out",NFL side markets,yes,2026-12-24,too few bets,-12.9%,,,42,38.1%,43.5%,,,,2026 Polymarket US prices. First-half spreads -5.5c on 80,too few bets,+1.5%,,,42,,,,From the win rate: other side assumed 1c gap + fee
+nfl_us_props_out,Receiving-yard overs when a teammate is out,NFL side markets,yes,2026-12-24,fail,-7.0%,,,127,49.6%,53.2%,,,,"2026 Polymarket US prices. Receptions -8.7c, rushing -11.9c",too few bets,-1.8%,,,127,,,,From the win rate: other side assumed 1c gap + fee
+nfl_us_props_blanket,Every receptions under,NFL side markets,yes,2026-12-24,fail,-3.9%,,,1706,51.3%,53.3%,,,,"2026 Polymarket US prices. Every version is within 5c of zero, none pass",fail,-4.9%,,,1706,,,,From the win rate: other side assumed 1c gap + fee
+nfl_us_hot_catch_rate_under,Receptions under on receivers with a hot catch rate,NFL side markets,yes,2026-12-24,"lead, not proven",+24.2%,,,100,65.0%,52.7%,,,,2026 Polymarket US prices. Best of 38 looks; shares for sale unknown,too few bets,-32.4%,,,100,,,,From the win rate: other side assumed 1c gap + fee
+nfl_us_hot_props_other,Overs on hot receivers,NFL side markets,yes,2026-12-24,fail,-16.9%,,,195,44.1%,52.7%,,,,2026 Polymarket US prices. Yards overs -10.4c,too few bets,+7.9%,,,195,,,,From the win rate: other side assumed 1c gap + fee
+nfl_us_1h_model,First-half model picks 6c+ cheap,NFL side markets,yes,2026-12-24,fail,-5.9%,,,666,41.6%,44.1%,,,,2026 Polymarket US prices.  Also covers: nfl_first_half_model,fail,-3.3%,,,666,,,,From the win rate: other side assumed 1c gap + fee
+nfl_us_first_td_coherence,First touchdown price against anytime price,NFL side markets,yes,2026-12-24,too few bets,+78.9%,,,12,,,,,,2026 Polymarket US prices. 11 games,,,,,,,,,
+nfl_us_half_full,Half-time/full-time result 3c+ cheap,NFL side markets,yes,2026-12-24,"lead, not proven",+78.7%,,,235,,,,,,"2026 Polymarket US prices. ROI swings on long shots: +99.7% then +24.9%. Thin books, real size unknown, t 2.2 against a bar of 2.8",,,,,,,,,
+nfl_us_margin_bands,Winning-margin bands 3c+ cheap,NFL side markets,yes,2026-12-24,fail,+5.8%,,,220,,,,,,2026 Polymarket US prices. Negative when paying 2c more,,,,,,,,,
+price_moves_nfl,Model of which early prices move by kickoff,NFL side markets,yes,2026-12-24,fail,,,,828,,,,,,"2026 Polymarket US prices. +1.8c a bet settled, but -1.7c when filled one snapshot later",,,,,,,,,
+nfl_us_key_numbers,Spread and total rungs 3c+ cheap by key numbers,NFL side markets,no,,fail (saved),,,,,,,,,,"The first test's code was not saved, so it needs rebuilding. Saved result: spreads -1.4c on 262 (120h), +2.7c on 324 (24h, t 0.5), +0.3c on 353 (3h); prices already as accurate as the fair value",,,,,,,,,
+pm_ladder_gaps,Spread rungs 5c+ below the fitted curve,NFL side markets,no,,fail (saved),,,,,,,,,,"The first test's code was not saved, so it needs rebuilding. Saved result: +4.5c, 116 games, one season, mid prices",,,,,,,,,
+pm_longshot_fade,Sell spread rungs priced 3-20c,NFL side markets,no,,fail (saved),,,,,,,,,,"The first test's code was not saved, so it needs rebuilding. Saved result: +2.2c before fees, 176 games",,,,,,,,,
