@@ -2,7 +2,10 @@ name: backtest-history
 # Rebuilds backtest/us_copies.csv.gz from Nov 2025 (first Polymarket US events) and re-runs the backtest suite.
 # Heavy (hours): each run stops cleanly before GitHub's 6h limit, saves its progress in the Actions cache and starts
 # the next run, until the data is complete. Then it commits the data and backtest/results.csv.
+# Every Tuesday it tops up us_copies_wide.csv.gz (wide=add), which also scores the sector pause on paper.
 on:
+  schedule:
+    - cron: "30 9 * * 2"
   workflow_dispatch:
     inputs:
       since:
@@ -21,7 +24,15 @@ permissions:
   contents: write
   actions: write
 jobs:
+  weekly:   # a scheduled run has no inputs, so it starts the top-up as a normal run
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/backtest-history.yml/dispatches -f ref=main -f 'inputs[wide]=add'
   pull:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 350
     env:
@@ -67,5 +78,6 @@ jobs:
           if [ "${{ inputs.wide }}" = leans ]; then python -m backtest.leans backtest/us_copies_leans.csv.gz > backtest/leans_results.txt 2>&1 || true; git add backtest/leans_results.txt; fi
           git add backtest/us_copies.csv.gz backtest/results.csv backtest/RESULTS.svg backtest/sectors_results.csv
           if [ "${{ inputs.wide }}" = add ]; then python -m backtest.retest && git add strategies.csv; fi   # retest every copy strategy on the new bets
+          if [ "${{ inputs.wide }}" = add ]; then python -m backtest.sector_pause && git add state/sector_pause*.csv; fi   # sector pause on paper
           git diff --cached --quiet || git commit -m "backtest data since ${{ inputs.since }} $(date -u +%Y-%m-%d)"
           for i in 1 2 3 4; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q && break; sleep 10; done
