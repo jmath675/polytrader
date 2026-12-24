@@ -13,7 +13,7 @@ Find the row for your task and open only those files. Past tests: `ideas.csv`. C
 | Copy-rule backtests | `backtest/queue/` (new ideas), `nightly.py`, `engine.py`, `ideas.py` (older ideas), data: see "Copy-trading test data" below |
 | Model tests, one sport | `models/{nfl,cbb,nba}/tests/<name>.py`, run from the repo root |
 | Model tests, several sports | `models/tests/`: `all_in`, `confidence`, `multi_source`, `price_moves`, `round3` |
-| Copy-trading side studies | `backtest/<name>.py`: `slices`, `sectors`, `cashout`, `trader_scope` |
+| Copy-trading side studies | `backtest/<name>.py`: `slices`, `sectors`, `cashout`, `trader_scope`, `fade_losers` |
 | Model paper bets | `models/model_bets.py` (hourly, `model-bets.yml`) |
 | NFL model | `models/nfl/predict.py`, `stakes.py` (locked playoff seeds) |
 | CBB model | `models/cbb/v3.py` (daily model), `README.md` |
@@ -36,7 +36,7 @@ All in `backtest/`, committed to git, so nothing here expires. One row = a trade
 | File (`.csv.gz`) | Covers | Known problems | Already used by |
 |---|---|---|---|
 | `us_copies_wide` | **Main set.** Nov 1 2025 - Dec 21 2026, 602k copies, 2,477 traders, Polymarket US asks 30s and 60s later | `clv_c` = closing mid minus our ask, in cents, on 99% of rows. No bet sizes. Keep `n120` <= 6000 | Nearly every copy rule: **not unseen** |
-| `us_copies_intl` | Sep 30 2024 - Oct 31 2025, 218k copies, 914 traders | Trader's own price, not a US ask. No closing prices or bet sizes | `unseen_data_check`, `unit_size`, `trader_size_groups`, `year_one_winners`: **seen by those rules and close variants** |
+| `us_copies_intl` | Sep 30 2024 - Oct 31 2025, 218k copies, 914 traders | Trader's own price, not a US ask. No closing prices or bet sizes | `unseen_data_check`, `unit_size`, `trader_size_groups`, `year_one_winners`, `fade_losers`: **seen by those rules and close variants** |
 | `us_copies` | Main set's dates, 264k copies | Misses newer traders. Older tests only | Tests before Dec 23 |
 | `us_copies_leans` | Main set plus specialists, 354k copies, already gated | No closing prices | `sector_leans_big_pool` |
 | `copy_sizes`, `copy_sizes_picked` | First-30s stake: 191 traders since Sep 2025; the 129 traders the live-style rules picked, Aug 2024 - Dec 2026 | Join on trader, ts, price; drop repeated keys | `own_size_walkforward`; `trader_size_groups` |
