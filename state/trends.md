@@ -1,5 +1,9 @@
 # Spoken betting trends (Sharp or Square)
 
+## 2026-12-24 · SHARP NFL Week 16 Bets: Packers-Bears, Niners-Chiefs and more
+
+- `16:36` their Achilles heel this season they come out slow they dig themselves in the hole that Josh has saved them we are going up against a really tough team that's just so much better home like I talked about their six and oh against the spread at home this is not built in any way into this line like I said you're getting the hook so could Josh Allen blow out
+
 ## 2026-12-17 · SHARP NFL Week 15 Bets: Bears-Bills, Lions-Vikings and more
 
 - `8:54` I told you though, Signeti, I've been fading them all year just blindly and I told you I think they're three and eight or four and eight against the spread. It's like, I just expected a let down for losing a Fernando
