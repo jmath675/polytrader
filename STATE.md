@@ -1,5 +1,5 @@
 # State
-_Updated 2026-12-24. Where things stand now, not a log. Test numbers live in `ideas.csv`: point to the row name, don't copy it here._
+_Updated 2026-12-25. Where things stand now, not a log. Test numbers live in `ideas.csv`: point to the row name, don't copy it here._
 
 ## Live now
 - **Real copying is off (Dec 24, Josh): paper only.** `NEW_REAL_BUYS` in `config.py`. Open real bets still follow sells and settle. Polymarket US account limits and kill switch: `GO_LIVE.md`.
@@ -19,6 +19,7 @@ _Updated 2026-12-24. Where things stand now, not a log. Test numbers live in `id
 - **Reverse-engineered the live 5 (Dec 24):** no rule behind their picks pays (`trader_models`). K00ldr4g0n is a market maker: the edge is buying 1c under the market with resting orders, which a delayed copy can't get (`trader_fill_quality`). Same on 1,161 traders: rules describe them, but neither following nor fading beats luck (`trader_models_wide`).
 - **Blank-page rule (Dec 25): no edge.** Bettor skill is real and lasts, but is worth less than our costs, in every sport (`blank_page`, `blank_page_by_sport`). The NBA-only pass was a look-ahead bug. Cheaper entry is the main open route. A hindsight-picked group (top bettor in NBA moneyline, CBB moneyline, MLB totals; `blank_page_sectors`) is a paper lead: judge its "AFTER DEC 21" line at 300+ bets. New bets are still scored Tuesdays into `state/blank_page.txt`.
 - **Resting orders fail too (Dec 25):** posting at the best bid cuts the cost from 1.7c to about 0.2c a bet, but the orders that fill are the worse bets (`resting_orders`). Buying only tight books or after a price drop loses (`tight_book_*`, `price_drop_*`).
+- **Losing months were luck around a near-zero edge (Dec 25, `roi_drop`):** no season pattern. The one check that holds up is US price at or below the bettor's (`price_gate_form`), and only when we copy inside about a minute; real orders ran about 4 minutes late.
 - **Tested, don't retry:** sector leans (NBA unders and so on) and a bigger trader pool both made copies worse (`sector_leans_big_pool`). **Fading anything loses too** (Dec 24, real other-side prices): steady losers, the top traders, all 38 leans, every past strategy (`fade_*` rows; fade columns in `strategies.csv`). Top 5 per bet type is unclear. Splitting every profitable trader by sector fails too, as one pool or as a list per sector (`sector_pairs_all`). Pausing a cold sector only gets it to about breakeven (`sector_pause`), and season phase doesn't explain the drop (`season_phase`).
 - **Dashboard (Dec 24):** Traders tab = every bet of the top 20 (the 5 `pairs_usgate` pairs, then scout return). Extended tab = ROI by sport, price, closing edge and month.
 
