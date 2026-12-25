@@ -1,7 +1,7 @@
 """Esports price gap: buy a LoL / CS2 match winner on Polymarket US when its ask is 2-5c below what someone just paid ($100+) on
 international Polymarket. Built from raw data, not from us_copies_wide, as a separate check of that file's result.
 python -m backtest.esports_gap <tape.csv> [max_events]   tape = the exchange trade log's lol / cs2 match-winner rows (esports-gap.yml)
-One bet a match: the first signal, 15 min to 72 h before the start. Since May 22 2026 a quote stamped k is the price at k + 60s."""
+One bet a match and rule: the first signal, up to 72 h before the start. Rule 2 = 2c+ and 15 min before, rule 3 = 3c+ and 2 h before. Since May 22 2026 a quote stamped k is the price at k + 60s."""
 import bisect, datetime as dt, json, os, re, sys, time
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
@@ -98,12 +98,16 @@ def one(x):
         if not 0 <= j < len(k) or abs(k[j] - t) > (3600 if late else 300): return None
         v = q[k[j]].get("longPrice" if is_long[i] else "shortPrice")
         return float(v) if v is not None and .01 < float(v) < .99 else None
-    for t, p, i in tr:
-        c = ask(t + 30, i)
-        if c is None or not .02 - 1e-9 <= p - c <= .05 + 1e-9: continue
-        mine, other = ask(gs - 60, i, True), ask(gs - 60, 1 - i, True)
-        close = None if None in (mine, other) or mine + other >= 1.06 else (mine + 1 - other) / 2
-        return dict(event=slug, us=us_slug, ts=t, start=gs, long=is_long[i], price=p, ask=c, opp=ask(t + 30, 1 - i), ask5=ask(t + 300, i), close=close, payout=pay[i]), "bet"
+    out = []
+    for rule, gap, before in ((2, .02, 900), (3, .03, 7200)):
+        for t, p, i in tr:
+            c = ask(t + 30, i) if t <= gs - before else None
+            if c is None or not gap - 1e-9 <= p - c <= .05 + 1e-9: continue
+            mine, other = ask(gs - 60, i, True), ask(gs - 60, 1 - i, True)
+            close = None if None in (mine, other) or mine + other >= 1.06 else (mine + 1 - other) / 2
+            out.append(dict(rule=rule, event=slug, us=us_slug, ts=t, start=gs, long=is_long[i], price=p, ask=c, opp=ask(t + 30, 1 - i), ask5=ask(t + 300, i), close=close, payout=pay[i]))
+            break
+    if out: return out, "bet"
     return None, "no gap"
 
 
@@ -115,7 +119,7 @@ def main(tape, cap=None):
     print(len(us), "US markets,", len(ie), "international with $20k+,", len(pairs), "paired")
     with ThreadPoolExecutor(12) as ex: r = list(ex.map(one, pairs))
     print(pd.Series([w for _, w in r]).value_counts().to_dict())
-    b = pd.DataFrame([a for a, _ in r if a])
+    b = pd.DataFrame([d for a, _ in r for d in a or []])
     if b.empty: return
     x["s"] = pd.to_datetime(x.t, utc=True, format="ISO8601").astype("datetime64[ns, UTC]").astype("int64") / 1e9
     g = {s: d for s, d in x[x.slug.isin(b.us)].groupby("slug")}
@@ -125,7 +129,8 @@ def main(tape, cap=None):
         return d.q.sum()
     b["q10"], b["q60"] = b.apply(sold, axis=1), b.apply(sold, axis=1, mins=60)
     b.to_csv(OUT, index=False)
-    report(b)
+    for rule, d in b.groupby("rule"):
+        print("RULE", rule); report(d.copy())
 
 
 def report(b):
@@ -141,7 +146,9 @@ def report(b):
     line("all", b); line("all, bought 5 min later", b, "ask5")
     line("LoL", b[b.event.str[:3] == "lol"]); line("CS2", b[b.event.str[:3] == "cs2"])
     line("30+ contracts traded at our ask within 10 min", b[b.q10 >= 30]); line("same within 60 min", b[b.q60 >= 30]); line("none in 60 min", b[b.q60 == 0])
-    print("by month", b.groupby(pd.to_datetime(b.start, unit="s").dt.strftime("%m")).size().to_dict(), "median contracts", b.q10.median())
+    mo = pd.to_datetime(b.start, unit="s").dt.month
+    for lo, hi in ((5, 8), (9, 9), (10, 12)): line(f"months {lo}-{hi}", b[mo.between(lo, hi)])
+    line("since October, 5 min later", b[mo >= 10], "ask5")
 
 
 if __name__ == "__main__":
