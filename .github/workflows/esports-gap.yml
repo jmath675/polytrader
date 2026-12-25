@@ -1,0 +1,40 @@
+name: esports-gap
+# Rebuilds the esports price-gap test from raw data: streams the exchange's trade log since May 22 2026, keeps LoL / CS2
+# match winners, commits backtest/esports_gap_bets.csv and esports_gap.txt. Runs when the script changes on a branch.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths: [backtest/esports_gap.py]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - shell: bash
+        run: |
+          set -eo pipefail
+          pip install -q requests pandas numpy
+          mkdir -p /tmp/tape
+          u=https://www.polymarketexchange.com/files/time-and-sales
+          curl -sSf $u/manifest.json | python -c 'import json,sys; print("\n".join(sorted(f["filename"] for f in json.load(sys.stdin)["files"] if f["filename"] >= "20260522")))' > /tmp/files
+          one() {
+            for i in 1 2 3; do
+              curl -sSf "https://www.polymarketexchange.com/files/time-and-sales/$1" | awk -F, '$2 ~ /^aec-(lol|cs2)-/' > "/tmp/tape/$1" && return 0
+              sleep 20
+            done
+            echo "failed: $1"; return 1
+          }
+          export -f one; export SHELLOPTS
+          xargs -P 6 -I{} bash -c 'one {}' < /tmp/files
+          cat /tmp/tape/* > /tmp/tape.csv; ls /tmp/tape | wc -l; wc -l /tmp/tape.csv
+          python -m backtest.esports_gap /tmp/tape.csv | tee backtest/esports_gap.txt
+          git config user.name "polytrader-bot"; git config user.email "polytrader-bot@users.noreply.github.com"
+          git add backtest/esports_gap.txt backtest/esports_gap_bets.csv
+          git commit -m "esports gap: results from raw data"
+          git pull --rebase -q; git push -q
