@@ -39,6 +39,26 @@ def drop_postponed(e, min_bets=5, gap_days=3):
     return e[~bad].sort_index()
 
 
+SWITCH = pd.Timestamp("2026-05-21 18:30").timestamp()   # UTC, when the US minute history went from start-of-minute to end-of-minute prices
+
+
+def first_quote_after(d):
+    """Make us_ask30 the first US price after the trade. Before SWITCH, for trades in seconds 0-29 of a minute, the saved one is from
+    before the trade, so use us_ask60 (1-60s after). Later rows are already 31-90s after. The other side's ask was saved at 30s only:
+    move it opposite to ours (approximate). The closing price clv_c implies stays the same. Evidence: ideas.csv `audit_price_timing`."""
+    if "us_ask60" not in d: return d
+    move = (d.us_ask60 - d.us_ask30).where(d.ts < SWITCH, 0.0)
+    fix = {"us_ask30": d.us_ask30 + move}
+    if "us_opp30" in d: fix["us_opp30"] = d.us_opp30 - move
+    if "clv_c" in d: fix["clv_c"] = d.clv_c.astype(float) - move * 100
+    return d.assign(**fix)
+
+
+def read_copies(path):
+    """A saved copies file with postponed games dropped and entry prices fixed. Every backtest reads the data through this."""
+    return first_quote_after(drop_postponed(pd.read_csv(path)))
+
+
 def gate(e):
     """Live price gate, minus asks more than 5c under the trader's price: 75% of those are exactly 50c (empty book) and most of
     the rest look like the other side's price, so nobody could buy them (Dec 22: 1,118 rows, +49% to +134% as copies)."""
@@ -47,7 +67,7 @@ def gate(e):
 
 
 def load(delay=30, path=DATA):
-    e = drop_postponed(pd.read_csv(path))
+    e = read_copies(path)
     e["ask"] = e[f"us_ask{delay}"]
     e = e[gate(e)].copy()
     e["roi"] = copy_roi(e.ask, e.payout)

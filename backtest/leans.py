@@ -11,7 +11,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import pandas as pd
 from polytrader.scout import PAIR_MAX_ENTRIES
-from .engine import DAY, copy_roi, drop_postponed, gate, weeks_for
+from .engine import DAY, copy_roi, drop_postponed, first_quote_after, gate, weeks_for
 
 WIDE = os.path.join(os.path.dirname(__file__), "us_copies_wide.csv.gz")
 STAKE, LEVELS, TOPS = 15, ("sport", "type", "lean", "blend"), (2, 3, 5)
@@ -19,7 +19,7 @@ STAKE, LEVELS, TOPS = 15, ("sport", "type", "lean", "blend"), (2, 3, 5)
 
 def load(path):
     d = pd.read_csv(path)
-    if "us_ask60" in d: d = drop_postponed(d)   # pull_history --leans has already dropped them
+    if "us_ask60" in d: d = first_quote_after(drop_postponed(d))   # pull_history --leans has already dropped them
     d["ask"] = d.us_ask30
     d = d[gate(d)].copy()
     d["roi"] = copy_roi(d.ask, d.payout)

@@ -30,7 +30,7 @@ def data(which):
 
 
 def raw(which):
-    d = E.drop_postponed(pd.read_csv(os.path.join(HERE, SETS[which])))
+    d = E.read_copies(os.path.join(HERE, SETS[which]))
     return d[d.n120 <= 6000].copy()
 
 
@@ -273,7 +273,7 @@ def rules():
 
 def named():
     """Fixed lists of traders, chosen by hand in Nov-Dec 2026 after seeing their results, so even these numbers flatter them."""
-    e, x = prices(E.drop_postponed(pd.read_csv(NAMED)))
+    e, x = prices(E.read_copies(NAMED))
     both, HRH = pd.concat([e, x]), ["0x52685279"]
     month = ["0xeb22f473", "0xeecca68c", "0xd24b9555", "0x23d81ba9", "0x76eca410", "0xe2349595", "0x6139c42e"]
     early = ["0x970998da", "0xf6474516", "0xeecca68c", "0x3f2c106c", "0xb7271c11", "0xc0f89d4e", "0xecc1a819"]
