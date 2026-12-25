@@ -3,7 +3,8 @@
 python -m backtest.resting_orders fills <tape.csv>   tape rows of the resting_bets.csv.gz markets -> resting_fills.csv.gz
 python -m backtest.resting_orders                    prints the summary
 The 54 GB log is read by .github/workflows/resting-orders.yml. A resting order pays no fee.
-`grp`: live = bets of the old live rule (top 5 trader + sport pairs, re-picked weekly), random = 40 bets each of 300 random traders.
+`grp`: live = bets of the old live rule (top 5 trader + sport pairs, re-picked weekly), random = 40 bets each of 300 random traders,
+signal = the blank_page picks (one bet a game, chosen from earlier weeks only; its 1c cutoff was picked after seeing results).
 """
 import os
 import sys
@@ -77,6 +78,7 @@ def main():
         fee = FEE * g.us_ask30 * (1 - g.us_ask30) * 100
         print(f"{grp}: {len(g)} bets, {g.trader.nunique()} traders. Pay the ask: {(copy_roi(g.us_ask30, g.payout) * 100).mean():+.1f}%, {(g.clv_c - fee).mean():+.2f}c by the close")
     f = per_bet(b)
+    f = pd.concat([f, f[(f.grp == "signal") & f.title.str.startswith("nba ")].assign(grp="signal nba")])
     for (grp, o), g in f.groupby(["grp", "order"]):
         for how in ("touch", "queue", "through"):
             y = g[g[how].notna()]
