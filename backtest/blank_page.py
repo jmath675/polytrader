@@ -9,7 +9,7 @@ One question per bet: given everyone who has bet this game so far, where will th
 3. Follow when the expected move beats half spread + fee. Fade (buy the other side at its real ask) when the opposite does.
    First bet that clears wins the game, one bet a game, flat stake.
 PASS = 300+ bets, net edge at the close >= +1% with its 90% range above zero, and real ROI above zero.
-RESULT (Dec 25): all sports failed, NBA only passed, but as the 3rd of 4 versions looked at (ideas.csv `blank_page`, `blank_page_nba`).
+RESULT (Dec 25): all sports failed, NBA only passed, but as one of 7 versions looked at, and NBA already looked best (ideas.csv `blank_page`, `blank_page_nba`).
 NBA only is the version to judge on the clean bets, by the same PASS, at 300+ bets. Added after seeing it: SIGNAL = first bet a game with an expected move over 1c, before
 any cost, which only a resting order could use. It holds up on the clean bets if, at 400+ games, the 90% range of its move is above zero.
 Weekly walk-forward. Bets after Dec 21 2026 are the clean test and print on their own line.
