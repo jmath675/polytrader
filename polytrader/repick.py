@@ -11,10 +11,11 @@ python -m polytrader.repick
 """
 import fcntl
 import os
+import subprocess
 import time
 
 from shared import api
-from . import config as C, run as R
+from . import config as C, live_orders, run as R
 
 BOOK = os.path.join(C.STATE, "repick_book.json")
 EVERY, SETTLE_EVERY = 3, 300
@@ -34,6 +35,12 @@ def locked(fn, *a):
         return fn(*a)
 
 
+def push():
+    """Commit and push a real order right away: if the runner dies before the main cycle's commit, the next run must know of it."""
+    subprocess.run('git add state && git commit -qm "re-pick order" && git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q '
+                   '|| { git rebase --abort; git push -q; }', shell=True, timeout=60)
+
+
 def step(pf, seen):
     """Handle every new taken trade of this week's bettors. seen = trades already handled by this process."""
     for x in R.repick_now():
@@ -43,6 +50,9 @@ def step(pf, seen):
                 if k in seen: continue
                 seen.add(k)
                 locked(R.handle, pf["books"]["repick"], "repick", C.REPICK_BOOK, x["wallet"], x["name"], t)
+                if live_orders.live() and C.REPICK_REAL and subprocess.run(
+                        ["git", "status", "--porcelain", "state/live", "state/repick_book.json"], capture_output=True).stdout:
+                    locked(push)
                 print(f"{t['title'][:50]}: handled {time.time() - t['timestamp']:.1f}s after the trade", flush=True)
         except Exception as e:
             print(f"re-pick error: {type(e).__name__} {e}", flush=True)

@@ -29,6 +29,7 @@ you do steps 1-6 yourself. Claude never sets the live switch or handles your key
 Day spend is saved to `state/live/ledger.json` **before** each order goes out, so a crash or restart can't reset it.
 
 ## Weekly re-pick strategy (Dec 25, off until Josh says yes)
+Runs in its own process. Before turning `NEW_REAL_BUYS` back on next to it, add a lock on `ledger.json` shared by both processes.
 Own switch `REPICK_REAL` and own limits `REPICK` in `config.py`: $10 a bet at the US ask, one bet a game, held to the end.
 It can lose **$200 in total**, open bets included. Once no $10 bet fits, it stays off until `REPICK["restart"]` is raised by 1
 (Josh's OK). `NEW_REAL_BUYS` does not touch it, and it does not touch the old copy bets. The STOP file and account floor stop both.

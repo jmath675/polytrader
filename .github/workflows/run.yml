@@ -34,7 +34,9 @@ jobs:
           # live trade feed: queues watched traders' trades ~1s after they happen (polytrader/live.py)
           python -m polytrader.live 3360 > live.log 2>&1 &
           # weekly re-pick strategy, own 3s loop. /tmp/state.lock keeps its writes out of the git steps
-          python -m polytrader.repick > repick.log 2>&1 &
+          # (pull first: it loads its book once). Restarted if it crashes
+          git pull --rebase -q origin "$GITHUB_REF_NAME" || true
+          while [ ! -e /tmp/repick_stop ]; do python -m polytrader.repick || sleep 5; done > repick.log 2>&1 &
           repick=$!
           while [ "$(date +%s)" -lt "$end" ]; do
             flock /tmp/state.lock git pull --rebase -q origin "$GITHUB_REF_NAME" || true  # a bare pull fetches every branch: ~20 min of history on a fresh checkout
@@ -45,7 +47,7 @@ jobs:
               python -m polytrader.pick || echo "pick failed"
             fi
             if ! flock /tmp/state.lock bash -c 'git add state; git diff --cached --quiet'; then
-              flock /tmp/state.lock bash -c 'git add state; git commit -q -m "cycle $(date -u +%Y-%m-%dT%H:%MZ)"; git pull --rebase -q origin "$GITHUB_REF_NAME"' \
+              flock /tmp/state.lock bash -c 'git add state; git commit -q -m "cycle $(date -u +%Y-%m-%dT%H:%MZ)"; git pull --rebase -q origin "$GITHUB_REF_NAME" || { git rebase --abort; false; }' \
                 && git push -q || echo "push failed, will retry next cycle"
             fi
             # metrics dashboard (polytrader/dashboard.py): rebuild every ~30 min and publish it as a one-commit
