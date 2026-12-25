@@ -8,12 +8,12 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - run: |
           set -e
           pip install -q requests pandas
-          cd tmp_tape && python tape.py 2000 80 60
+          cd tmp_tape && python tape.py 450 40 25
           git config user.name "polytrader-bot"; git config user.email "polytrader-bot@users.noreply.github.com"
-          git add tape.json.gz; git commit -qm "Temporary: esports trades around each signal"; git pull --rebase -q; git push -q
+          git add tape2.json.gz; git commit -qm "Temporary: esports trades around each signal"; git pull --rebase -q; git push -q

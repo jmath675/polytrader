@@ -38,4 +38,4 @@ b=pd.read_csv('esports_gap_bets.csv');b=b[b.rule==3].sample(frac=1,random_state=
 b=pd.concat([b[b.start>=pd.Timestamp('2026-10-01').timestamp()],b[b.start<pd.Timestamp('2026-10-01').timestamp()]]).iloc[:n]
 t0=time.time()
 with ThreadPoolExecutor(20) as ex:R=list(ex.map(one,b.itertuples()))
-import gzip;json.dump(R,gzip.open('tape.json.gz','wt'));print(len(R),sum(x['ok'] for x in R),sum(bool(x['t']) for x in R),round(time.time()-t0))
+import gzip;json.dump(R,gzip.open('tape2.json.gz','wt'));print(len(R),sum(x['ok'] for x in R),sum(bool(x['t']) for x in R),round(time.time()-t0))
