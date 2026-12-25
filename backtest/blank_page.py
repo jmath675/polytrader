@@ -1,0 +1,134 @@
+"""Following (and fading) bettors, designed from scratch. Design and pass mark written before any result was seen (Dec 25 2026).
+
+One question per bet: given everyone who has bet this game so far, where will the price close, and is that worth the cost now?
+1. Skill = how far the price moves the trader's way AFTER we could have copied (our 30s mid to the close), averaged per game,
+   shrunk by how much of the spread between traders is luck (empirical Bayes: trader, then trader x sport). No minimum record,
+   no top N, no lookback: thin records shrink to zero by themselves. Close, not profit: payout moves 0.96c per 1c of close.
+2. Expected move = regression on this trader's skill, the summed skill already on each side, the head count and the last move.
+   Fitted only on earlier weeks, with skills that were themselves known at the time.
+3. Follow when the expected move beats half spread + fee. Fade (buy the other side at its real ask) when the opposite does.
+   First bet that clears wins the game, one bet a game, flat stake.
+PASS = 300+ bets, net edge at the close >= +1% with its 90% range above zero, and real ROI above zero.
+Weekly walk-forward. Bets after Dec 21 2026 are the clean test and print on their own line.
+
+python -m backtest.blank_page
+"""
+import os
+import numpy as np
+import pandas as pd
+from backtest.engine import FEE, copy_roi, drop_postponed
+
+DATA = os.path.join(os.path.dirname(__file__), "us_copies_wide.csv.gz")
+SPORTS = "nba mlb nhl cbb nfl cfb cs2 lol wnba dota2".split()   # two-way markets only: a soccer "no" has no clean other side
+FEATS = ["skill", "same", "opp", "crowd", "pre"]
+WEEK, CLEAN = 7 * 86400, pd.Timestamp("2026-12-22").timestamp()
+WARMUP, MIN_FIT = 8, 4   # weeks of history before skills are scored, then weeks of scored bets before the first fit
+fee = lambda p: FEE * p * (1 - p)
+
+
+def load():
+    d = drop_postponed(pd.read_csv(DATA)).dropna(subset=["clv_c", "us_opp30", "us_before"])
+    d["sport"], d["mt"] = d.title.str.split().str[0], d.title.str.split().str[1]
+    d["ask"], d["other"] = d.us_ask30, d.us_opp30
+    d["mid"], spread = (d.ask + 1 - d.other) / 2, d.ask + d.other - 1
+    # shortcut: a real two-sided book is within 5c, and near the trader's own price; anything else is an empty or mismatched book
+    d = d[d.sport.isin(SPORTS) & d.payout.isin([0, 1]) & spread.between(0, .05) & ((d.mid - d.price).abs() <= .05) & (d.hours_before > 1 / 60)].copy()
+    d["close"] = d.ask + d.clv_c / 100
+    d["move"], d["pre"] = d.close - d.mid, d.ask - d.us_before
+    d["settled"] = d.ts + d.hours_before * 3600 + 4 * 3600
+    d["wk"] = ((d.ts - d.ts.min()) // WEEK).astype(int)
+    # payout only says which moneyline bets are on the same team; the model never sees whether that team won
+    d["side"] = np.where(d.mt == "ml", d.payout.astype(int).astype(str), d.sector.str.split().str[-1])
+    return d.sort_values("ts").reset_index(drop=True)
+
+
+def shrink(x, by):
+    """Mean of x per group, pulled to zero by the share of the between-group spread that is luck. Returns (posterior, true sd)."""
+    g = x.groupby(by).agg(["mean", "size", "var"])
+    s2 = (g["var"] * (g["size"] - 1)).sum() / max((g["size"] - 1).sum(), 1)
+    w = g["size"]
+    tau2 = max(0, ((w * g["mean"] ** 2).sum() - len(g) * s2) / w.sum())
+    return g["mean"] * tau2 / (tau2 + s2 / w), tau2 ** .5
+
+
+def skills(past):
+    """Posterior skill per (trader, sport) and per trader, from one averaged move per trader x game."""
+    g = past.groupby(["trader", "sport", "event"]).move.mean().reset_index()
+    g["r"] = g.move - g.groupby("sport").move.transform("mean")
+    t, sd = shrink(g.r, g.trader)
+    g["r2"] = g.r - g.trader.map(t)
+    c, _ = shrink(g.r2, [g.trader, g.sport])
+    return t, c, sd
+
+
+def crowd(d):
+    """Skill and head count already on each side of the same market when each bet lands."""
+    seen, out = {}, np.zeros((len(d), 3))
+    for i, (k, s, v) in enumerate(zip(d.event.astype(str) + d.title, d.side, d.skill)):
+        m = seen.setdefault(k, {})
+        for q, (tot, n) in m.items():
+            out[i, 0 if q == s else 1] += tot
+            out[i, 2] += n if q == s else -n
+        tot, n = m.get(s, (0, 0)); m[s] = (tot + v, n + 1)
+    d["same"], d["opp"], d["crowd"] = out[:, 0], out[:, 1], np.sign(out[:, 2]) * np.log1p(np.abs(out[:, 2]))
+    return d
+
+
+def walk(d):
+    t0, sds, parts = d.ts.min(), [], []
+    for w in range(WARMUP, d.wk.max() + 1):
+        b = d[d.wk == w].copy()
+        t, c, sd = skills(d[(d.settled < t0 + w * WEEK)])
+        b["skill"] = b.trader.map(t).fillna(0) + pd.Series(c.reindex(pd.MultiIndex.from_frame(b[["trader", "sport"]])).values, b.index).fillna(0)
+        sds.append(sd); parts.append(b)
+    s = crowd(pd.concat(parts).sort_values("ts"))
+    s["pred"] = np.nan
+    X = np.c_[np.ones(len(s)), s[FEATS]]
+    for w in range(WARMUP + MIN_FIT, d.wk.max() + 1):
+        tr = (s.settled < t0 + w * WEEK).values
+        beta = np.linalg.lstsq(X[tr], s.move.values[tr], rcond=None)[0]
+        s.loc[s.wk == w, "pred"] = X[(s.wk == w).values] @ beta
+    return s.dropna(subset=["pred"]), sds[-1], dict(zip(["base"] + FEATS, beta.round(4)))
+
+
+def bets(s):
+    """Both choices for every bet: follow at the ask, or fade at the other side's ask."""
+    f = s.assign(kind="follow", px=s.ask, ev=s.pred - (s.ask - s.mid) - fee(s.ask), win=s.payout, cl=s.close)
+    o = s.assign(kind="fade", px=s.other, ev=-s.pred - (s.other - 1 + s.mid) - fee(s.other), win=1 - s.payout, cl=1 - s.close)
+    a = pd.concat([f, o])
+    a["roi"], a["fair"] = copy_roi(a.px, a.win), copy_roi(a.px, a.cl)
+    return a
+
+
+def line(name, b, seed=1):
+    if not len(b): return print(f"{name}: 0 bets")
+    g, rng = b.groupby("wk")[["fair", "roi"]].sum().assign(n=b.groupby("wk").size()).values, np.random.default_rng(seed)
+    x = g[rng.integers(0, len(g), (2000, len(g)))].sum(1)
+    lo, hi = np.percentile(x[:, :2] / x[:, 2:], [5, 95], axis=0) * 100
+    print(f"{name}: {len(b)} bets, at close {b.fair.mean():+.2%} [{lo[0]:+.1f}, {hi[0]:+.1f}], real {b.roi.mean():+.2%} [{lo[1]:+.1f}, {hi[1]:+.1f}]")
+
+
+def check():
+    """Self-check: shrinkage keeps real skill and kills pure luck; the crowd only sees earlier bets."""
+    rng = np.random.default_rng(0)
+    who = np.repeat(np.arange(400), 50)
+    assert shrink(pd.Series(rng.normal(0, 3, 20000)), who)[1] < .2
+    assert abs(shrink(pd.Series(rng.normal(0, 3, 20000) + np.repeat(rng.normal(0, 1, 400), 50)), who)[1] - 1) < .15
+    c = crowd(pd.DataFrame(dict(event=[1, 1, 1], title="x", side=["a", "a", "b"], skill=[1., 2., 5.])))
+    assert c.same.tolist() == [0, 1, 0] and c.opp.tolist() == [0, 0, 3]
+
+
+if __name__ == "__main__":
+    check()
+    s, sd, beta = walk(load())
+    a = bets(s)
+    old = a[a.ts < CLEAN]
+    first = lambda q: q[q.ev > 0].sort_values("ts").drop_duplicates("event")
+    f = old[old.kind == "follow"]
+    print(f"true skill spread between traders {sd * 100:.2f}c, cost to copy {(f.px - f.mid + fee(f.px)).mean() * 100:.2f}c, weights {beta}")
+    q = pd.qcut(f.pred, 10, labels=False, duplicates="drop")
+    print("expected move c by tenth", (f.pred.groupby(q).mean() * 100).round(2).tolist(), "\nactual", (f.move.groupby(q).mean() * 100).round(2).tolist())
+    line("PASS TEST both", first(old))
+    for k in ("follow", "fade"): line(k, first(old[old.kind == k]))
+    line("follow everyone", f.drop_duplicates("event"))
+    line("AFTER DEC 21", first(a[a.ts >= CLEAN]))
