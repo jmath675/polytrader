@@ -2,13 +2,13 @@
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 import pandas as pd
-from backtest import fade_losers as F
+from backtest import fade_losers as F, retest as R
 from backtest.engine import DAY, FEE
 
-e = pd.DataFrame({"us_ask30": [.6, .6], "payout": [1., 0.], "clv_c": [0., -10.]})
-f = F.fade(e, .01)
+e = pd.DataFrame({"us_ask30": [.6, .6, .6], "us_opp30": [.41, .41, .5], "payout": [1., 0., 0.], "clv_c": [0., -10., 0.]})
+f = R.faded(R.fade_prices(e))
 cost = .41 + FEE * .41 * .59
-assert abs(f.ask[0] - .41) < 1e-9 and f.roi[0] == -1 and abs(f.roi[1] - (1 / cost - 1)) < 1e-9   # their win is our loss
+assert len(f) == 2 and f.roi[0] == -1 and abs(f.roi[1] - (1 / cost - 1)) < 1e-9 and f.payout[1] == 1   # their win is our loss; a 10c wide book is skipped
 assert abs(f.fair[1] - (.5 / cost - 1)) < 1e-9   # their side closed at 50c, so ours is worth 50c
 
 t0 = F.LOOK * DAY

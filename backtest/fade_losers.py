@@ -2,13 +2,12 @@
 
 Each Monday, pick losers from bets settled in the last 120 days, then take the other side of their next week's bets
 (skip the last 15 min, one bet per game and bet type). Losing is judged at the trader's own price, before any fee.
-The other side's ask isn't saved, so it is bounded: 1 - our ask is the cheapest it can be (the two asks can't add up to
-under $1), and `spread` adds the median extra cost seen when two traders bought opposite sides within 2 minutes.
-Pass mark, set before the first run: `nightly.verdict` = promising with the spread included, on both files.
+Prices of the other side: retest.fade_prices (real asks on the main set, estimated on the older one).
+Pass mark, set before the first run: `nightly.verdict` = promising on both files.
 """
 import numpy as np
 import pandas as pd
-from . import engine as E
+from . import engine as E, retest as R
 from .nightly import MAX_ENTRIES, WIDE, verdict
 
 INTL = WIDE.replace("us_copies_wide", "us_copies_intl")
@@ -22,19 +21,6 @@ def load(path):
     e["settled"] = e.ts + e.hours_before.clip(lower=0) * 3600 + 4 * 3600
     e["sport"], e["mt"] = e.title.str.split().str[0], e.title.str.split().str[1]
     return e.sort_values("ts").reset_index(drop=True)
-
-
-def fade(e, spread):
-    """roi = return per $ on the other side after the fee; fair = the same if the closing price is right."""
-    ask = (1 - e.us_ask30 + spread).clip(upper=0.99)
-    return e.assign(ask=ask, roi=E.copy_roi(ask, 1 - e.payout), fair=E.copy_roi(ask, 1 - (e.us_ask30 + e.clv_c.astype(float) / 100)))
-
-
-def pair_costs(e, secs=120):
-    """Ask A + ask B - 1 when opposite moneyline sides of a game were bought within `secs` of each other."""
-    m = e[e.mt == "ml"][["event", "title", "ts", "us_ask30", "payout"]].sort_values("ts")
-    j = pd.merge_asof(m[m.payout == 1], m[m.payout == 0], on="ts", by=["event", "title"], direction="nearest", tolerance=secs).dropna()
-    return j.us_ask30_x + j.us_ask30_y - 1
 
 
 def losers(past, by, t0, blocks=2, worst=None, close=False):
@@ -74,15 +60,12 @@ RULES = {
 }
 
 if __name__ == "__main__":
-    wide = load(WIDE)
-    c = pair_costs(wide)
-    spread = max(float(c.median()), 0)
-    print(f"both sides cost ${1 + spread:.3f} (median of {len(c)} pairs, middle half {c.quantile(.25):+.3f} to {c.quantile(.75):+.3f})")
-    for name, e in (("US", wide), ("older intl", load(INTL))):
+    R.GAP = R.gaps()
+    for name, path in (("US", WIDE), ("older intl", INTL)):
+        e = R.fade_prices(load(path))
         for rule, (by, pick) in RULES.items():
             if e.clv_c.isna().all() and "close" in rule: continue
-            parts = run(e, by, pick)
-            best, real = ([fade(p, s) for p in parts] for s in (0, spread))
-            f, late, b = E.summarize(real), E.summarize(real[len(real) // 2:]), E.summarize(best)
+            parts = [R.faded(p) for p in run(e, by, pick)]
+            f, late = E.summarize(parts), E.summarize(parts[len(parts) // 2:])
             print(f"{name:10} {rule:40} picks {f['traders_wk']:6} bets {f['bets']:6} ROI {f['roi']} [{f['lo90']}, {f['hi90']}] "
-                  f"late {late['roi']} close {f['fair']} | no spread {b['roi']} | {verdict(f, late)}")
+                  f"late {late['roi']} close {f['fair']} | {verdict(f, late)}")

@@ -12,13 +12,13 @@ on:
         description: "Start date (YYYY-MM-DD)"
         default: "2025-11-01"
       wide:
-        description: "add = top up us_copies_wide.csv.gz with new bets only (since is ignored), 1 = the live scout's wider pool (us_copies_wide.csv.gz), leans = plus specialists per sport and bet type (us_copies_leans.csv.gz), intl = international bets before Nov 2025 (us_copies_intl.csv.gz)"
+        description: "add = top up us_copies_wide.csv.gz with new bets only (since is ignored), sides = add the other side's price to its rows, 1 = the live scout's wider pool (us_copies_wide.csv.gz), leans = plus specialists per sport and bet type (us_copies_leans.csv.gz), intl = international bets before Nov 2025 (us_copies_intl.csv.gz)"
         default: ""
       chain:
         description: "Leave empty for fresh data. Set by the job when it resumes itself"
         default: ""
 concurrency:
-  group: backtest-history-${{ inputs.wide == 'add' && '1' || inputs.wide }}
+  group: backtest-history-${{ (inputs.wide == 'add' || inputs.wide == 'sides') && '1' || inputs.wide }}
   cancel-in-progress: false
 permissions:
   contents: write
@@ -53,7 +53,7 @@ jobs:
         id: pull
         run: |
           set +e
-          python -m backtest.pull_history --since "${{ inputs.since }}" --hours 5.2 ${{ inputs.wide == 'intl' && '--intl --until 2025-11-01 --out backtest/us_copies_intl.csv.gz' || inputs.wide == 'leans' && '--leans --out backtest/us_copies_leans.csv.gz' || inputs.wide == 'add' && '--wide --add --out backtest/us_copies_wide.csv.gz' || inputs.wide && '--wide --out backtest/us_copies_wide.csv.gz' || '' }}
+          python -m backtest.pull_history --since "${{ inputs.since }}" --hours 5.2 ${{ inputs.wide == 'intl' && '--intl --until 2025-11-01 --out backtest/us_copies_intl.csv.gz' || inputs.wide == 'sides' && '--sides --out backtest/us_copies_wide.csv.gz' || inputs.wide == 'leans' && '--leans --out backtest/us_copies_leans.csv.gz' || inputs.wide == 'add' && '--wide --add --out backtest/us_copies_wide.csv.gz' || inputs.wide && '--wide --out backtest/us_copies_wide.csv.gz' || '' }}
           code=$?
           echo "code=$code" >> "$GITHUB_OUTPUT"
           [ $code -eq 0 ] || [ $code -eq 3 ]
