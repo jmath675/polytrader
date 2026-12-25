@@ -4,6 +4,7 @@ name: resting-orders
 on:
   workflow_dispatch:
   push:
+    branches-ignore: [main]
     paths: [backtest/resting_bets.csv.gz]
 permissions:
   contents: write
