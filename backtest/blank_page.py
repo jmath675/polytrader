@@ -164,3 +164,10 @@ if __name__ == "__main__":
     d = load()
     report("all sports", d)
     report("nba only", d[d.sport == "nba"].reset_index(drop=True))
+    # proposed group, picked after seeing results (ideas.csv blank_page_sectors): the best-scored bettor in each, one bet a game, no cost test
+    s = walk(d.assign(sport=d.sport + " " + d.mt))[0]
+    g = s[s.sport.isin(["nba ml", "cbb ml", "mlb total"]) & (s["rank"] == 1) & (s.skill > 0)].drop_duplicates("event")
+    g = g.assign(roi=copy_roi(g.ask, g.payout), fair=copy_roi(g.ask, g.close))
+    print("== group: nba moneyline, cbb moneyline, mlb totals, top bettor in each")
+    line("all", g[g.ts < CLEAN])
+    line("AFTER DEC 21", g[g.ts >= CLEAN])
