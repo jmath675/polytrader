@@ -158,6 +158,8 @@ def _book_wallets(name, cfg):
     scout = load(os.path.join(C.STATE, "scout.json"), {})
     if cfg.get("source") == "scout":
         return {w: v["name"] for w, v in scout.get("pool", {}).items()}
+    if cfg.get("source") == "repick":
+        return {x["wallet"]: x["name"] for x in repick_now()}
     if cfg.get("source") in C.SLICE_SOURCES:
         return {x["wallet"]: x["name"] for x in load(os.path.join(C.STATE, cfg["source"] + ".json"), {}).get("slices", [])}
     if cfg.get("source") == "scout_us":
@@ -176,6 +178,13 @@ def _book_wallets(name, cfg):
     if cfg.get("include_promoted"):
         wallets.update({w: v["name"] for w, v in scout.get("promoted", {}).items()})
     return wallets
+
+
+def repick_now():
+    """This week's picks of the re-pick strategy (weeks run Wednesday to Tuesday UTC), or nothing when the weekly job hasn't written them."""
+    today = dt.datetime.fromtimestamp(now_ts(), dt.timezone.utc).date()
+    week = today - dt.timedelta(days=(today.weekday() - 2) % 7)
+    return load(os.path.join(C.STATE, "repick.json"), {}).get(week.isoformat(), [])
 
 
 def real_wallets():
@@ -366,6 +375,8 @@ def handle(bk, bname, cfg, wallet, trader, tr):
             "outcome": tr.get("outcome", ""), "trader_price": tr["price"], "condition_id": cond,
             "token_id": token, "event_slug": tr.get("event_slug", ""), "market_slug": tr.get("slug", ""),
             "tx": tr.get("transaction_hash", "")}
+    if tr["side"] == "SELL" and cfg.get("hold"):
+        return
     if tr["side"] == "BUY":
         if pid in bk["positions"] or pid in bk["pending"]:
             return  # we only copy the first entry; adds are ignored
@@ -377,7 +388,7 @@ def handle(bk, bname, cfg, wallet, trader, tr):
         if mi["category"] in cfg.get("exclude_categories", []):
             return
         sec = sectors.sector_of(tr.get("title"), tr.get("outcome"), tr.get("event_slug"), tr["price"], mi["category"])
-        if sec in SECTORS_OFF:  # Dec 20 (user): sectors switched off on the dashboard's Sectors panel
+        if sec in SECTORS_OFF and cfg.get("source") != "repick":  # the re-pick strategy chooses its own sectors. Dec 20 (user): sectors switched off on the dashboard's Sectors panel
             log_fill({**base, "action": "SKIP", "category": mi["category"], "note": f"sector off: {sec}"})
             return
         if (cfg.get("only_elections") or cfg.get("sports_only")) and not cfg.get("allow_elections"):
@@ -396,6 +407,10 @@ def handle(bk, bname, cfg, wallet, trader, tr):
             sport = str(tr.get("event_slug") or "").split("-")[0]
             if sport not in {x["sport"] for x in load(os.path.join(C.STATE, cfg["source"] + ".json"), {}).get("slices", [])
                              if x["wallet"] == wallet}:
+                return
+        if cfg.get("source") == "repick":
+            from .scout import slice_of
+            if (wallet, slice_of(tr).replace("moneyline", "ml")) not in {(x["wallet"], x["sector"]) for x in repick_now()}:
                 return
         if cfg.get("strong_slices_only"):
             from .scout import slice_of
@@ -420,7 +435,7 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                 start = None  # no game start time (most non-sports markets)
             if start is None and cfg.get("pregame_only"):
                 return  # can't tell pre-game from in-game
-            if start is not None and (tr["timestamp"] >= start or (cfg.get("max_under") and now_ts() >= start)):
+            if start is not None and (tr["timestamp"] >= start or ((cfg.get("max_under") or cfg.get("hold")) and now_ts() >= start)):
                 return  # in-game when they traded, or by the time we saw it
             if cfg.get("min_minutes_before") and start is not None and start - tr["timestamp"] < 60 * cfg["min_minutes_before"]:
                 return  # Dec 14: last-minute bets lose on US prices (research/us_wf: -4.6% vs -1.1%; kept traders -5.9% vs +5.0%)
@@ -448,6 +463,11 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                 return
             if not tk:
                 log_fill({**base, "action": "SKIP", "category": mi["category"], "note": "resting-order fill (not a trade they took)"})
+                return
+        if cfg.get("source") == "repick":  # like the backtest: only their first taken buy of this outcome, and never both sides
+            from .scout import entries_for
+            e = next((e for e in entries_for(wallet, tr["timestamp"] - 45 * 86400) if str(e["token_id"]) == token), None)
+            if not e or e["timestamp"] != tr["timestamp"] or e["other_side_held"]:
                 return
         if cfg.get("skip_if_other_side") and api.holds_other_side(wallet, cond, token):
             return
@@ -506,7 +526,18 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                                   "budget": stake, "posted_ts": now_ts(), "trade_ts": tr["timestamp"],
                                   "outcome": base["outcome"]}
             return
-        if cfg.get("us_price_gate"):
+        if cfg.get("source") == "repick":  # pay the US ask, with the backtest's checks for an empty or mismatched book
+            us_match(tr.get("event_slug"), tr.get("slug"), tr.get("outcome"))
+            pick = _us_pick.get((tr.get("event_slug"), tr.get("slug"), tr.get("outcome")))
+            q = pick and live_orders.quote(*pick)
+            if not q or not (-1e-9 <= q[3] <= 0.05 + 1e-9 and abs(q[2] - tr["price"]) <= 0.05 + 1e-9):
+                log_fill({**base, "action": "SKIP", "category": mi["category"], "note": "no usable US price near the trader's"})
+                return
+            usp = q[1]
+            fee_ps = mi["fee_rate"] * usp * (1 - usp)
+            shares = stake / (usp + fee_ps)
+            cost, fee = shares * usp, shares * fee_ps
+        elif cfg.get("us_price_gate"):
             # buy on Polymarket US only if its current ask is at or below what the trader paid
             _, _, usp = us_match(tr.get("event_slug"), tr.get("slug"), tr.get("outcome"))
             try:
@@ -560,6 +591,14 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                     live_orders.buy(_PF, pid, {**base, "category": mi["category"]}, pick[0], pick[1], usp, log_fill)
                 except Exception as e:
                     print(f"real order error on {base['title']}: {e}")
+        if cfg.get("source") == "repick":   # the real (or dry-run) $10 order
+            try:
+                from . import us_prices
+                p30 = us_prices.us_ask(pick[0], "long" if pick[1] else "short", tr["timestamp"] + 30)
+                live_orders.buy_repick(_PF, pid, {**base, "category": mi["category"]}, *pick, q[0], usp, p30, log_fill)
+            except Exception as e:
+                print(f"re-pick order error on {base['title']}: {type(e).__name__} {e}")
+            save(PORTFOLIO, _PF)   # a crash later in this cycle must not lose or repeat the bet
         for ob, opid, _ in c_close:  # switching sides: sell what we held from the other trader
             conflict.close(_PF, ob, opid, c_note, log_fill, iso, now_ts, fill_sell)
     elif tr["side"] == "SELL" and pid in bk["pending"]:

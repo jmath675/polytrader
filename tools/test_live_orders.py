@@ -168,3 +168,42 @@ trades[:] = [T("BUY", 100, t0 + 5, "b1"), T("SELL", 50, t0 + 60, "s1"), T("BUY",
 L.follow_sells(pf, fills.append); assert not sent                                                     # waits for the size to catch up
 os.environ.pop("POLYMARKET_LIVE_TRADING")
 print("follow sells ok")
+
+# --- weekly re-pick strategy (Dec 25): own switch, $10 stake, $200 total loss limit that stays tripped ---
+tmp2 = tempfile.mkdtemp()
+L.DIR, L.STOP, L.ORDERS = tmp2, os.path.join(tmp2, "STOP"), os.path.join(tmp2, "orders.csv")
+L.time.sleep = lambda s: None
+mk = {"status": "MARKET_STATUS_OPEN", "orderPriceMinTickSize": 0.001, "minimumTradeQty": 1}
+assert C.REPICK_REAL is False, "real re-pick bets need Josh's OK"
+assert C.REPICK["stake"] == 10 and C.REPICK["stop_usd"] == 200
+sent.clear(); fills.clear()
+L.send = lambda order: sent.append(order) or ("FILLED", "id", order["quantity"], float(order["price"]["value"]), 0.1, "")
+L.equity, L.held = lambda: (2000.0, 1900.0), lambda slug: 0.0
+pf = {"books": {}}
+go = lambda ev, ask=0.5, p30=0.49: L.buy_repick(pf, f"w:{ev}", base(ev), f"aec-{ev}", True, mk, ask, p30, fills.append)
+last = lambda: list(__import__("csv").DictReader(open(L.ORDERS)))[-1]
+os.environ["POLYMARKET_LIVE_TRADING"] = "1"
+C.NEW_REAL_BUYS = True; go("a"); C.NEW_REAL_BUYS = False
+assert not sent and pf["books"]["repick_dry"]["positions"] and "repick_real" not in pf["books"]   # the old switch does not turn this one on
+C.REPICK_REAL = True
+L.buy(pf, "w:old", base("old"), "aec-old", True, 0.55, fills.append); assert not sent               # and this one does not turn the old bets on
+go("a"); rb = pf["books"]["repick_real"]; p = rb["positions"]["w:a"]
+assert len(sent) == 1 and 9 < p["cost"] + p["fee"] <= 10 and last()["mode"] == "live" and last()["slip_c"] == "1.0"
+assert sent[0]["price"]["value"] == "0.5000" and sent[0]["tif"] == "TIME_IN_FORCE_IMMEDIATE_OR_CANCEL"
+go("a"); assert len(sent) == 1                                                                      # one bet a game
+L.held = lambda slug: 5.0; go("h"); assert len(sent) == 1; L.held = lambda slug: 0.0                # already held in the account
+for i in range(40): go(f"g{i}")
+risk = sum(p["cost"] + p["fee"] for p in rb["positions"].values())
+assert 185 < risk <= 200 and "more than the limit" in last()["note"], risk                          # open bets can't lose more than $200
+n = len(sent); rb["positions"].clear(); pf["books"]["real"] = {"cash": 0, "realized_pnl": -5000.0, "positions": {}}
+go("b"); assert len(sent) == n + 1                                                                  # the old bets' losses don't count
+rb["positions"].clear(); rb["realized_pnl"] = -189.0; go("c"); assert len(sent) == n + 2
+rb["positions"].clear(); rb["realized_pnl"] = -191.0; go("d"); assert len(sent) == n + 2 and "loss limit" in last()["note"]
+rb["realized_pnl"] = 50.0; pf = json.loads(json.dumps(pf)); rb = pf["books"]["repick_real"]
+go("e"); assert len(sent) == n + 2                                                                  # a later win or a restart of the bot doesn't undo it
+C.REPICK = {**C.REPICK, "restart": 1}; rb["realized_pnl"] = -191.0
+go("f"); assert len(sent) == n + 3 and L.repick_left(rb) == 200                                     # Josh's restart begins a new $200
+open(L.STOP, "w").close(); go("s"); assert len(sent) == n + 3; os.remove(L.STOP)                    # the shared STOP file stops it too
+C.REPICK_REAL = False; go("z"); assert len(sent) == n + 3
+os.environ.pop("POLYMARKET_LIVE_TRADING")
+print("re-pick limits ok")

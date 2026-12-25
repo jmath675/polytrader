@@ -16,7 +16,9 @@ Weekly walk-forward. Bets after Dec 21 2026 are the clean test and print on thei
 
 python -m backtest.blank_page
 """
+import json
 import os
+import time
 import numpy as np
 import pandas as pd
 from backtest.engine import FEE, copy_roi, drop_postponed
@@ -24,9 +26,11 @@ from backtest.engine import FEE, copy_roi, drop_postponed
 DATA = os.path.join(os.path.dirname(__file__), "us_copies_wide.csv.gz")
 SPORTS = "nba mlb nhl cbb nfl cfb cs2 lol wnba dota2".split()   # two-way markets only: a soccer "no" has no clean other side
 FEATS = ["skill", "same", "opp", "crowd", "pre"]
-WEEK, START, CLEAN = 7 * 86400, pd.Timestamp("2025-11-01").timestamp(), pd.Timestamp("2026-12-22").timestamp()
+WEEK, START, CLEAN = 7 * 86400, pd.Timestamp("2025-10-29").timestamp(), pd.Timestamp("2026-12-22").timestamp()
 WARMUP, MIN_FIT = 8, 4   # weeks of history before skills are scored, then weeks of scored bets before the first fit
 fee = lambda p: FEE * p * (1 - p)
+# weeks run Wednesday to Tuesday and use results known by the Sunday before: what the Tuesday job can really know (its data stops 2 days back)
+known = lambda w: START + w * WEEK - 3 * 86400
 
 
 def load():
@@ -77,60 +81,83 @@ def crowd(d):
     return d
 
 
+def board(d, w):
+    """(skill per bettor, per bettor x sector, spread, ranked list of the bettors active in the last 8 weeks) as known when week w begins."""
+    past = d[d.settled < known(w)]
+    t, c, sd = skills(past)
+    act = past[past.ts > START + (w - 8) * WEEK][["trader", "sport"]].drop_duplicates()
+    act["skill"] = act.trader.map(t).values + c.reindex(pd.MultiIndex.from_frame(act)).fillna(0).values
+    act["rank"] = act.groupby("sport").skill.rank(ascending=False)
+    return t, c, sd, act
+
+
 def ranked(d):
     """Each bet with its bettor's skill and rank as known when its week began (from the 9th week of data on)."""
-    t0, sds, parts, w0 = START, [], [], d.wk.min() + WARMUP   # a fixed start: one taken from a single sport's first bet let later results leak in
-    for w in range(w0, d.wk.max() + 1):
+    parts = []
+    for w in range(d.wk.min() + WARMUP, d.wk.max() + 1):
         b = d[d.wk == w].copy()
-        past = d[d.settled < t0 + w * WEEK]
-        assert not len(b) or past.settled.max() < b.ts.min(), "look-ahead"
-        t, c, sd = skills(past)
+        assert not len(b) or known(w) < b.ts.min(), "look-ahead"
+        t, c, sd, act = board(d, w)
         b["skill"] = b.trader.map(t).fillna(0) + pd.Series(c.reindex(pd.MultiIndex.from_frame(b[["trader", "sport"]])).values, b.index).fillna(0)
-        act = d[(d.settled < t0 + w * WEEK) & (d.ts > t0 + (w - 8) * WEEK)][["trader", "sport"]].drop_duplicates()   # rank only bettors active in the last 8 weeks
-        act["rank"] = (act.trader.map(t).values + c.reindex(pd.MultiIndex.from_frame(act)).fillna(0)).groupby(act.sport.values).rank(ascending=False).values
-        b["rank"] = b[["trader", "sport"]].merge(act, how="left")["rank"].values
-        sds.append(sd); parts.append(b)
-    return pd.concat(parts).sort_values("ts"), sds[-1]
+        b["rank"] = b[["trader", "sport"]].merge(act[["trader", "sport", "rank"]], how="left")["rank"].values
+        parts.append(b)
+    return pd.concat(parts).sort_values("ts"), sd
 
 
 def walk(d):
-    t0, w0 = START, d.wk.min() + WARMUP
+    w0 = d.wk.min() + WARMUP
     s, sd = ranked(d)
     s = crowd(s)
     s["pred"] = np.nan
     X = np.c_[np.ones(len(s)), s[FEATS]]
     for w in range(w0 + MIN_FIT, d.wk.max() + 1):
-        tr = (s.settled < t0 + w * WEEK).values
+        tr = (s.settled < known(w)).values
         beta = np.linalg.lstsq(X[tr], s.move.values[tr], rcond=None)[0]
         s.loc[s.wk == w, "pred"] = X[(s.wk == w).values] @ beta
     return s.dropna(subset=["pred"]), sd, dict(zip(["base"] + FEATS, beta.round(4)))
 
 
-def repick(s, counts=(1, 2, 3, 5, 10, 20, np.inf)):
-    """Each week, per sport + bet type, follow the number of bettors with the best edge at the close so far (mean less one standard
-    error, 30+ settled bets), and skip the type if none is above zero. Sectors and numbers come from earlier weeks only."""
-    s = s[s.skill > 0].assign(fair=lambda x: copy_roi(x.ask, x.close), roi=lambda x: copy_roi(x.ask, x.payout))
-    top = {n: s[s["rank"] <= n].drop_duplicates(["event", "sport"]) for n in counts}
+COUNTS = (1, 2, 3, 5, 10, 20, np.inf)
+
+
+def best_counts(s, w):
+    """{sport + bet type: how many bettors to follow in week w}: the number with the best edge at the close so far (mean less one
+    standard error, 30+ settled bets), leaving out types where no number is above zero. s = output of ranked()."""
+    s, best = s[(s.skill > 0) & (s.settled < known(w))], {}
+    for n in COUNTS:
+        b = s[s["rank"] <= n].drop_duplicates(["event", "sport"])
+        g = copy_roi(b.ask, b.close).groupby(b.sport).agg(["mean", "std", "size"])
+        g = g[g["size"] >= 30]
+        for k, v in (g["mean"] - g["std"] / g["size"] ** .5).items():
+            if v > max(0, best.get(k, (0,))[0]): best[k] = (v, n)
+    return {k: n for k, (_, n) in best.items()}
+
+
+def picks(d, s, w):
+    """[(sport + bet type, bettor)] to follow in week w."""
+    act, best = board(d, w)[3], best_counts(s, w)
+    act = act[(act.skill > 0) & (act["rank"] <= act.sport.map(best))].sort_values(["sport", "rank"])
+    return list(zip(act.sport, act.trader))
+
+
+def repick(d, s, saved={}):
+    """The bets of the re-pick strategy, one a game. Weeks in `saved` ({week number: picks}) use the picks the bot really followed."""
     out = []
     for w in range(s.wk.min() + MIN_FIT, s.wk.max() + 1):
-        best = {}
-        for n, b in top.items():
-            g = b[b.settled < START + w * WEEK].groupby("sport").fair.agg(["mean", "std", "size"])
-            g = g[g["size"] >= 30]
-            for k, v in (g["mean"] - g["std"] / g["size"] ** .5).items():
-                if v > max(0, best.get(k, (0,))[0]): best[k] = (v, n)
-        out += [top[n][(top[n].wk == w) & (top[n].sport == k)] for k, (_, n) in best.items()]
-    return pd.concat(out).sort_values("ts").drop_duplicates("event")
+        b = s[s.wk == w]
+        out.append(b[b.set_index(["sport", "trader"]).index.isin(saved[w] if w in saved else picks(d, s, w))])
+    b = pd.concat(out).sort_values("ts").drop_duplicates("event")
+    return b.assign(fair=copy_roi(b.ask, b.close), roi=copy_roi(b.ask, b.payout))
 
 
 def check_no_hindsight(d, bets, cut):
     """Scramble every result known only after the week `cut` begins: bets placed before that week ends must not change."""
     x, rng = d.copy(), np.random.default_rng(0)
-    late = x.settled >= START + cut * WEEK
+    late = x.settled >= known(cut)
     for c in ("close", "payout"): x.loc[late, c] = rng.permutation(x.loc[late, c].values)
     x["move"] = x.close - x.mid
     ids = lambda b: b[b.wk <= cut][["trader", "ts", "event", "title", "ask"]].reset_index(drop=True)
-    again = ids(repick(ranked(x)[0]))
+    again = ids(repick(x, ranked(x)[0]))
     assert len(again) and again.equals(ids(bets)), "hindsight"
 
 
@@ -206,8 +233,19 @@ if __name__ == "__main__":
     print("== group: nba moneyline, cbb moneyline, mlb totals, top bettor in each")
     line("all", g[g.ts < CLEAN])
     line("AFTER DEC 21", g[g.ts >= CLEAN])
-    b = repick(s)
-    check_no_hindsight(d.assign(sport=d.sport + " " + d.mt), b, b.wk.max() - 8)
+    x = d.assign(sport=d.sport + " " + d.mt)
+    check_no_hindsight(x, repick(x, s), s.wk.max() - 8)
+    path = os.path.join(os.path.dirname(__file__), "..", "state", "repick.json")
+    saved = json.load(open(path)) if os.path.exists(path) else {}
+    week = lambda w: str(pd.Timestamp(START + w * WEEK, unit="s").date())
+    w = int((time.time() + 86400 - START) // WEEK)   # the week the bot is in, or the one starting tomorrow when the Tuesday job runs
+    if week(w) not in saved and d.ts.max() >= known(w) - 86400:   # written once and never changed; stale data writes nothing, so nothing is bet
+        full = pd.read_csv(os.path.join(os.path.dirname(__file__), "copy_wallets.csv.gz")).drop_duplicates("trader").set_index("trader").wallet
+        name = pd.read_csv(os.path.join(os.path.dirname(__file__), "trader_rules.csv")).dropna(subset=["name"]).drop_duplicates("trader").set_index("trader").name
+        saved[week(w)] = [dict(sector=k, trader=t, wallet=full[t], name=name.get(t, t)) for k, t in picks(x, s, w)]
+        json.dump(saved, open(path, "w"), indent=1)
+    b = repick(x, s, {w: [(p["sector"], p["trader"]) for p in saved[week(w)]] for w in range(s.wk.max() + 1) if week(w) in saved})
     print("== repick: sectors and numbers chosen each week from earlier weeks only")
+    print(f"now following ({max(saved, default='-')}):", ", ".join(f"{p['name']} in {p['sector']}" for p in saved[max(saved)]) if saved else "nobody")
     line("all", b[b.ts < CLEAN])
     line("AFTER DEC 21", b[b.ts >= CLEAN])

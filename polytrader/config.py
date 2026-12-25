@@ -258,6 +258,14 @@ REAL = {
     "floor": 1600,          # account value below this sets the STOP file (needs a human to restart)
     "min_gap_s": 2,         # seconds between orders
 }
+# Dec 25: the weekly re-pick strategy (backtest/blank_page.py, picks in state/repick.json). $10 a bet, one bet a game, held to the end.
+# Its own switch and its own loss limit: NEW_REAL_BUYS above only controls the old copy bets, REPICK_REAL only this strategy.
+# False = dry run into the `repick_dry` book. Turning it on needs Josh's OK.
+REPICK_REAL = False
+# stop_usd: the most it can lose in total, open bets included. Once no $10 bet fits, it stays off until "restart" is raised by 1 (Josh's OK).
+REPICK = {"stake": 10, "stop_usd": 200, "restart": 0}
+BOOKS["repick"] = {"start_cash": 10_000.0, "stake": 10.0, "source": "repick", "mode": "taker", "taker_only": True, "pregame_only": True,
+                   "min_minutes_before": 1, "one_per_game": True, "hold": True}
 # Dec 14 (user): HomeRunHazard out of the live set (75-day real-US backtest -0.5% on 1,429 copies, live since Dec 10
 # -11.4% on 33). hrh_usgate keeps running as research under the same rules.
 BOOKS["hrh_usgate"]["taker_only"] = True

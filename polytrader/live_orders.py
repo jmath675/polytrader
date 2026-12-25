@@ -217,7 +217,7 @@ def bot_open_value(bk):
     return v
 
 
-def account_split(bk):
+def account_split(bk, repick=None):
     """Real account P&L split into the bot's copies and everything else (manual trades, interest, rebates).
     None in a dry run or if the account can't be read."""
     if not live():
@@ -227,7 +227,7 @@ def account_split(bk):
     except (requests.RequestException, ValueError, KeyError, IndexError):
         return None
     total = value - dep
-    bot = bk["cash"] + bot_open_value(bk) - bk["start_cash"]
+    bot = sum(b["cash"] + bot_open_value(b) - b["start_cash"] for b in (bk, repick) if b)
     return {"value": round(value, 2), "deposits": round(dep, 2), "pnl": round(total, 2),
             "bot_pnl": round(bot, 2), "manual_pnl": round(total - bot, 2)}
 
@@ -349,6 +349,98 @@ def buy(pf, pid, base, us_slug, long, paper_px, log_fill, stake=None):
         log_fill({**base, "book": book_name(), "action": "BUY", "our_price": round(our_px, 4), "shares": round(fq, 2),
                   "usdc": round(cost, 2), "fee": round(fee, 4), "us_listed": True, "us_market": us_slug,
                   "us_price": paper_px, "note": f"{status} {oid}".strip()})
+
+
+def quote(us_slug, long):
+    """(market, our side's ask, our side's mid, spread) from the live US book, or None when it has no two-sided price."""
+    m, bbo = market(us_slug)
+    ask, bid = ((bbo.get(k) or {}).get("value") for k in ("bestAsk", "bestBid"))
+    if ask is None or bid is None:
+        return None
+    ask, bid = float(ask), float(bid)
+    return m, (ask if long else 1 - bid), ((ask + bid) / 2 if long else 1 - (ask + bid) / 2), ask - bid
+
+
+def repick_left(bk):
+    """USD the re-pick strategy may still lose, from its own closed bets. 0 = stopped. Once under one stake it stays stopped,
+    whatever its open bets do later, until config.REPICK["restart"] is raised; that starts a new count."""
+    k = str(C.REPICK["restart"])
+    base = bk.setdefault("stop_base", {}).setdefault(k, bk["realized_pnl"])
+    left = C.REPICK["stop_usd"] + bk["realized_pnl"] - base
+    if left < C.REPICK["stake"] and k not in bk.setdefault("stopped", []):
+        bk["stopped"].append(k)
+        print(f"RE-PICK STRATEGY STOPPED: down ${base - bk['realized_pnl']:.0f}")
+    return 0.0 if k in bk.get("stopped", []) else left
+
+
+def buy_repick(pf, pid, base, us_slug, long, m, ask, paper_px, log_fill):
+    """One $10 bet of the weekly re-pick strategy at the current US ask (limit, immediate-or-cancel), held to the end.
+    Real only when both POLYMARKET_LIVE_TRADING=1 and config.REPICK_REAL; otherwise a dry run that sends nothing.
+    paper_px = the price the backtest would use (30s after the trader), so slip_c shows what being later costs."""
+    real = live() and C.REPICK_REAL
+    name = "repick_real" if real else "repick_dry"
+    bk = pf["books"].setdefault(name, {"cash": C.REPICK["stop_usd"], "start_cash": C.REPICK["stop_usd"], "realized_pnl": 0.0,
+                                       "fees": 0.0, "positions": {}, "pending": {}})
+    row = {"mode": "live" if real else "dry", "book": name, "trader": base["trader"], "title": base["title"][:80], "us_slug": us_slug,
+           "paper_px": paper_px, "trader_px": base["trader_price"]}
+    skip = lambda why: log_order({**row, "status": "SKIP", "note": why})
+    if any(p.get("event_slug") == base["event_slug"] for p in bk["positions"].values()):
+        return
+    if real and stopped():
+        return skip("STOP file present")
+    left = repick_left(bk)
+    if not left:
+        return skip(f"strategy stopped: ${C.REPICK['stop_usd']} loss limit")
+    if m.get("status") != "MARKET_STATUS_OPEN":
+        return skip(f"market {m.get('status')}")
+    b = build_buy(us_slug, long, ask, float(m["orderPriceMinTickSize"]), float(m["minimumTradeQty"]), C.REPICK["stake"])
+    if not b:
+        return skip("price out of range or zero size")
+    order, qty, pay, max_cost = b
+    row.update(intent=order["intent"], price_value=order["price"]["value"], qty=qty, max_cost=max_cost)
+    if sum(p["cost"] + p["fee"] for p in bk["positions"].values()) + max_cost > left:
+        return skip("open bets plus this one could lose more than the limit")
+    if not real:
+        status, oid, fq, fpx, fee, note = "DRY", "", qty, None, qty * _fee(pay), "dry run: not sent"
+        our_px = pay
+    else:
+        try:
+            lg = load_ledger()
+        except (OSError, ValueError) as e:
+            return halt(f"ledger unreadable: {e}")
+        value, power = equity()
+        if value < C.REAL["floor"]:
+            halt(f"account ${value:.0f} below the ${C.REAL['floor']} floor")
+            return skip("below floor: STOP set")
+        if power < max_cost:
+            return skip(f"buying power ${power:.2f}")
+        if held(us_slug):   # a bet we lost track of in a crash, or one Josh placed by hand
+            return skip("the account already holds this market")
+        day = lg.setdefault("days", {}).setdefault(_day(), {"spent": 0.0, "orders": 0})
+        all_open = sum(p["cost"] + p["fee"] for n in ("real", "repick_real") for p in (pf["books"].get(n) or {}).get("positions", {}).values())
+        why = risk_block(lg, all_open, max_cost, None)   # shared account caps; the loss limit above is this strategy's own
+        if why:
+            return skip(why)
+        day["spent"] += max_cost  # counted before sending and never lowered
+        day["orders"] += 1
+        time.sleep(max(0, lg.get("last_order_ts", 0) + C.REAL["min_gap_s"] - time.time()))
+        lg["last_order_ts"] = time.time()
+        save_ledger(lg)
+        status, oid, fq, fpx, fee, note = send(order)
+        our_px = (fpx if long else 1 - fpx) if fpx is not None else None
+    log_order({**row, "status": status, "order_id": oid, "filled_qty": fq, "fill_px": our_px, "fee": round(fee, 4),
+               "slip_c": round((our_px - paper_px) * 100, 2) if our_px is not None and paper_px else "", "note": note})
+    if fq:
+        cost = fq * our_px
+        bk["cash"] -= cost + fee
+        bk["fees"] += fee
+        bk["positions"][pid] = {"wallet": pid.split(":")[0], "trader": base["trader"], "title": base["title"], "outcome": base["outcome"],
+                                "category": base.get("category", "sports"), "condition_id": base["condition_id"], "token_id": base["token_id"],
+                                "shares": fq, "cost": cost, "fee": fee, "fee_rate": C.US_TAKER_FEE, "opened_utc": base["time_utc"],
+                                "trader_price": base["trader_price"], "event_slug": base["event_slug"], "us_slug": us_slug, "long": long,
+                                "order_id": oid}
+        log_fill({**base, "book": name, "action": "BUY", "our_price": round(our_px, 4), "shares": round(fq, 2), "usdc": round(cost, 2),
+                  "fee": round(fee, 4), "us_listed": True, "us_market": us_slug, "us_price": paper_px, "note": f"{status} {oid}".strip()})
 
 
 def follow_sells(pf, log_fill, queued=None):
