@@ -77,7 +77,8 @@ def crowd(d):
     return d
 
 
-def walk(d):
+def ranked(d):
+    """Each bet with its bettor's skill and rank as known when its week began (from the 9th week of data on)."""
     t0, sds, parts, w0 = START, [], [], d.wk.min() + WARMUP   # a fixed start: one taken from a single sport's first bet let later results leak in
     for w in range(w0, d.wk.max() + 1):
         b = d[d.wk == w].copy()
@@ -89,14 +90,48 @@ def walk(d):
         act["rank"] = (act.trader.map(t).values + c.reindex(pd.MultiIndex.from_frame(act)).fillna(0)).groupby(act.sport.values).rank(ascending=False).values
         b["rank"] = b[["trader", "sport"]].merge(act, how="left")["rank"].values
         sds.append(sd); parts.append(b)
-    s = crowd(pd.concat(parts).sort_values("ts"))
+    return pd.concat(parts).sort_values("ts"), sds[-1]
+
+
+def walk(d):
+    t0, w0 = START, d.wk.min() + WARMUP
+    s, sd = ranked(d)
+    s = crowd(s)
     s["pred"] = np.nan
     X = np.c_[np.ones(len(s)), s[FEATS]]
     for w in range(w0 + MIN_FIT, d.wk.max() + 1):
         tr = (s.settled < t0 + w * WEEK).values
         beta = np.linalg.lstsq(X[tr], s.move.values[tr], rcond=None)[0]
         s.loc[s.wk == w, "pred"] = X[(s.wk == w).values] @ beta
-    return s.dropna(subset=["pred"]), sds[-1], dict(zip(["base"] + FEATS, beta.round(4)))
+    return s.dropna(subset=["pred"]), sd, dict(zip(["base"] + FEATS, beta.round(4)))
+
+
+def repick(s, counts=(1, 2, 3, 5, 10, 20, np.inf)):
+    """Each week, per sport + bet type, follow the number of bettors with the best edge at the close so far (mean less one standard
+    error, 30+ settled bets), and skip the type if none is above zero. Sectors and numbers come from earlier weeks only."""
+    s = s[s.skill > 0].assign(fair=lambda x: copy_roi(x.ask, x.close), roi=lambda x: copy_roi(x.ask, x.payout))
+    top = {n: s[s["rank"] <= n].drop_duplicates(["event", "sport"]) for n in counts}
+    out = []
+    for w in range(s.wk.min() + MIN_FIT, s.wk.max() + 1):
+        best = {}
+        for n, b in top.items():
+            g = b[b.settled < START + w * WEEK].groupby("sport").fair.agg(["mean", "std", "size"])
+            g = g[g["size"] >= 30]
+            for k, v in (g["mean"] - g["std"] / g["size"] ** .5).items():
+                if v > max(0, best.get(k, (0,))[0]): best[k] = (v, n)
+        out += [top[n][(top[n].wk == w) & (top[n].sport == k)] for k, (_, n) in best.items()]
+    return pd.concat(out).sort_values("ts").drop_duplicates("event")
+
+
+def check_no_hindsight(d, bets, cut):
+    """Scramble every result known only after the week `cut` begins: bets placed before that week ends must not change."""
+    x, rng = d.copy(), np.random.default_rng(0)
+    late = x.settled >= START + cut * WEEK
+    for c in ("close", "payout"): x.loc[late, c] = rng.permutation(x.loc[late, c].values)
+    x["move"] = x.close - x.mid
+    ids = lambda b: b[b.wk <= cut][["trader", "ts", "event", "title", "ask"]].reset_index(drop=True)
+    again = ids(repick(ranked(x)[0]))
+    assert len(again) and again.equals(ids(bets)), "hindsight"
 
 
 def bets(s):
@@ -165,9 +200,14 @@ if __name__ == "__main__":
     report("all sports", d)
     report("nba only", d[d.sport == "nba"].reset_index(drop=True))
     # proposed group, picked after seeing results (ideas.csv blank_page_sectors): the best-scored bettor in each, one bet a game, no cost test
-    s = walk(d.assign(sport=d.sport + " " + d.mt))[0]
-    g = s[s.sport.isin(["nba ml", "cbb ml", "mlb total"]) & (s["rank"] == 1) & (s.skill > 0)].drop_duplicates("event")
+    s = ranked(d.assign(sport=d.sport + " " + d.mt))[0]
+    g = s[(s.wk >= s.wk.min() + MIN_FIT) & s.sport.isin(["nba ml", "cbb ml", "mlb total"]) & (s["rank"] == 1) & (s.skill > 0)].drop_duplicates("event")
     g = g.assign(roi=copy_roi(g.ask, g.payout), fair=copy_roi(g.ask, g.close))
     print("== group: nba moneyline, cbb moneyline, mlb totals, top bettor in each")
     line("all", g[g.ts < CLEAN])
     line("AFTER DEC 21", g[g.ts >= CLEAN])
+    b = repick(s)
+    check_no_hindsight(d.assign(sport=d.sport + " " + d.mt), b, b.wk.max() - 8)
+    print("== repick: sectors and numbers chosen each week from earlier weeks only")
+    line("all", b[b.ts < CLEAN])
+    line("AFTER DEC 21", b[b.ts >= CLEAN])
