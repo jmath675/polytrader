@@ -44,6 +44,9 @@ All in `backtest/`, committed to git, so nothing here expires. One row = a trade
 | `us_copies_named` | 25k bets of HomeRunHazard and 13 other hand-picked traders, main set dates | Picked after seeing results. `hot` = HomeRunHazard was up $210k+ in 7 days | `retest.py` |
 | `copy_wallets` | 10-character trader id to full wallet, for new API pulls |  | |
 
+- **What does a trader bet on, and does following or fading it pay:** `backtest/trader_rules.csv`, one row per trader + sport + bet (side or total), best rule fitted on their first 60% of bets.
+  `rule_holds` = it still describes later bets. ROI columns are % after 1c + fee. `follow_pass` / `fade_pass` = +2% early and later, t 2, 30+ bets.
+  **Luck alone gives about 7 follow and 6 fade passes in this file (it has 5 and 4)**, so a pass here is not a lead. Rebuild: project files `polymarket/reverse_engineer/`.
 - **Has a strategy been retested, and its ROI:** `strategies.csv`. `python -m backtest.retest` (2 minutes) reruns every copy strategy on both sets and fills its rows; `wide=add` does it too. Model rows are filled by hand.
 - **Add new bets:** run `backtest-history.yml` with `wide=add`. It re-reads the last 4 months of trader lists but only prices bets not saved yet, then commits.
 - **Unseen data:** main-set bets after Dec 21 2026. Write the rule and pass mark down first, then test it there once and add its id to "Already used by".
