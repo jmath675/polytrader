@@ -1,5 +1,5 @@
 # State
-_Updated 2026-12-24. Where things stand now, not a log. Test numbers live in `ideas.csv`: point to the row name, don't copy it here._
+_Updated 2026-12-25. Where things stand now, not a log. Test numbers live in `ideas.csv`: point to the row name, don't copy it here._
 
 ## Live now
 - **Real copying is off (Dec 24, Josh): paper only.** `NEW_REAL_BUYS` in `config.py`. Open real bets still follow sells and settle. Polymarket US account limits and kill switch: `GO_LIVE.md`.
@@ -8,6 +8,7 @@ _Updated 2026-12-24. Where things stand now, not a log. Test numbers live in `id
 - **Off:** NBA moneyline favourites (`state/sectors.json`).
 - **Dec 23 audit: the maths is right, the edge is not there.** The +5.0% rebuilds exactly, but no-skill luck gets that close 1 time in 8 (`no_skill_check`), and the picks gain 0.3c on the closing price against a 1.5c fee, about -3% a bet (`live_rule_vs_close`). Bigger stakes, the trader's bet size and year-one winners add nothing after the fee (`unit_size`, `trader_size_groups`, `year_one_winners`).
 - **Judge every copy rule by the closing price from now on**, not by profit: it settles in weeks, profit needs years.
+- **Proposed next live plan (Dec 25, waiting for Josh): the esports price gap** (`esports_gap`). Buy LoL / CS2 winners on Polymarket US when 3-5c cheaper than a $100+ buy just paid internationally, 2h+ before. **Dry run first:** quotes can be under 1 contract, and paying 1c more leaves no clear edge since October. If $10 fills near the quote: $10 a bet, stop at $200 down, judge by the close at 200 bets.
 ## On paper
 - `sports_usgate`, `both_usgate` (Dec 23): top 5 per sport skipping weak sports, and that plus the 5 pairs with no double bets. Fair backtest +3.5%, +4.7%, thin recent half (`sport_gate`, `both_rules`).
 - `close_usgate` (Dec 24, Josh): the 5 pairs that beat the closing price by most, more than the fee on 50+ copies, picks in `state/scout_close.json`. Backtest: gains by the close, loses in real results (`clv_vs_profit_picks`). **Judge it and `sports_usgate` on bets after Dec 21 only.**

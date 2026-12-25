@@ -43,6 +43,7 @@ All in `backtest/`, committed to git, so nothing here expires. One row = a trade
 | `copy_sizes`, `copy_sizes_picked` | First-30s stake: 191 traders since Sep 2025; the 129 traders the live-style rules picked, Aug 2024 - Dec 2026 | Join on trader, ts, price; drop repeated keys | `own_size_walkforward`; `trader_size_groups` |
 | `us_copies_named` | 25k bets of HomeRunHazard and 13 other hand-picked traders, main set dates | Picked after seeing results. `hot` = HomeRunHazard was up $210k+ in 7 days | `retest.py` |
 | `resting_bets`, `resting_fills` | 17,780 bets of the live rule, 300 random traders and the blank_page picks with their US market, and when a resting order on each would have filled | `queue` = fills once 1,000 contracts trade at our price, a guess at our place in line | `resting_orders`, `resting_orders_signal` |
+| `esports_gap_bets.csv` | Every LoL / CS2 match since May 22 2026 where Polymarket US was 2-5c (rule 2) or 3-5c (rule 3) cheaper than an international $100+ buy, with our ask, close, result and contracts traded at our ask | Quotes, not fills | `esports_gap` |
 | `copy_wallets` | 10-character trader id to full wallet, for new API pulls |  | |
 
 - **What does a trader bet on, and does following or fading it pay:** `backtest/trader_rules.csv`, one row per trader + sport + bet (side or total), best rule fitted on their first 60% of bets.
