@@ -162,8 +162,8 @@
    "start_cash": 10000.0
   },
   "clv_rules": {
-   "cash": 9835.930287808182,
-   "fees": 35.596959120058415,
+   "cash": 9825.930287808182,
+   "fees": 35.95868360031441,
    "pending": {},
    "positions": {
     "0x45185b026c729f2caf1b01f6230db5d22e81db24:880770342640608447565794668916826229560391529789686448396167405604997955585": {
@@ -181,6 +181,22 @@
      "trader": "VirIntrepidus",
      "trader_price": 0.4500000001,
      "wallet": "0x45185b026c729f2caf1b01f6230db5d22e81db24"
+    },
+    "0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a:490434709507905397448678129140945338954759453440504217813408588892049768449": {
+     "category": "Sports",
+     "condition_id": "0x0115938269011c9f52de5294d596d8d75d000000000000000000000000000000",
+     "cost": 9.638275519744008,
+     "event_slug": "dota2-z10-mnsp-2026-12-25",
+     "fee": 0.36172448025599263,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-25 19:56",
+     "outcome": "Monaspa",
+     "shares": 20.95277286900871,
+     "title": "Dota 2: Zero Tenacity vs Monaspa - Game 1 Winner",
+     "token_id": "490434709507905397448678129140945338954759453440504217813408588892049768449",
+     "trader": "0xf483653F527A9EE5730EAF28709C2856Ab5Fa89c-1765271749237",
+     "trader_price": 0.4700000028,
+     "wallet": "0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a"
     },
     "0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a:753547637275891739447062658236523639973903484895822689768688530762460299265": {
      "category": "Sports",
@@ -227,8 +243,8 @@
    "start_cash": 10000.0
   },
   "clv_tryout": {
-   "cash": 9908.981079206831,
-   "fees": 27.46327499618796,
+   "cash": 9898.981079206831,
+   "fees": 27.824999476443953,
    "pending": {},
    "positions": {
     "0x45185b026c729f2caf1b01f6230db5d22e81db24:880770342640608447565794668916826229560391529789686448396167405604997955585": {
@@ -246,6 +262,22 @@
      "trader": "VirIntrepidus",
      "trader_price": 0.4500000001,
      "wallet": "0x45185b026c729f2caf1b01f6230db5d22e81db24"
+    },
+    "0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a:490434709507905397448678129140945338954759453440504217813408588892049768449": {
+     "category": "Sports",
+     "condition_id": "0x0115938269011c9f52de5294d596d8d75d000000000000000000000000000000",
+     "cost": 9.638275519744008,
+     "event_slug": "dota2-z10-mnsp-2026-12-25",
+     "fee": 0.36172448025599263,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-25 19:56",
+     "outcome": "Monaspa",
+     "shares": 20.95277286900871,
+     "title": "Dota 2: Zero Tenacity vs Monaspa - Game 1 Winner",
+     "token_id": "490434709507905397448678129140945338954759453440504217813408588892049768449",
+     "trader": "0xf483653F527A9EE5730EAF28709C2856Ab5Fa89c-1765271749237",
+     "trader_price": 0.4700000028,
+     "wallet": "0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a"
     },
     "0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a:753547637275891739447062658236523639973903484895822689768688530762460299265": {
      "category": "Sports",
@@ -284,9 +316,29 @@
    "start_cash": 10000.0
   },
   "clv_tryout_limit": {
-   "cash": 10025.602203572313,
+   "cash": 10015.602203572313,
    "fees": 0.03191048457170032,
-   "pending": {},
+   "pending": {
+    "0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a:490434709507905397448678129140945338954759453440504217813408588892049768449": {
+     "bid": 0.4700000028,
+     "book": "clv_tryout_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0x0115938269011c9f52de5294d596d8d75d000000000000000000000000000000",
+     "event_slug": "dota2-z10-mnsp-2026-12-25",
+     "market_slug": "dota2-z10-mnsp-2026-12-25-game1",
+     "outcome": "Monaspa",
+     "posted_ts": 1798228696,
+     "time_utc": "2026-12-25 19:56",
+     "title": "Dota 2: Zero Tenacity vs Monaspa - Game 1 Winner",
+     "token_id": "490434709507905397448678129140945338954759453440504217813408588892049768449",
+     "trade_ts": 1798228580,
+     "trader": "0xf483653F527A9EE5730EAF28709C2856Ab5Fa89c-1765271749237",
+     "trader_price": 0.4700000028,
+     "tx": "0xef9b96f2216c4bc1690b3c283b5361c46b49cfd3f4325585d7906a8b2e0eb1a9",
+     "wallet": "0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a"
+    }
+   },
    "positions": {},
    "realized_pnl": 25.6022035723121,
    "start_cash": 10000.0
@@ -341,10 +393,26 @@
    "start_cash": 10000.0
   },
   "consistent": {
-   "cash": 5003.690191815613,
-   "fees": 2918.1164185703774,
+   "cash": 4703.690191815613,
+   "fees": 2926.787743694335,
    "pending": {},
    "positions": {
+    "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1:452890934517457228036124793362381871816470968825268311440750812701868949504": {
+     "category": "Sports",
+     "condition_id": "0x010053c26626a69f6129954fed342ce67a000000000000000000000000000000",
+     "cost": 96.77169621429124,
+     "event_slug": "nba-mia-bos-2026-12-25",
+     "fee": 3.2283037857087558,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-25 19:56",
+     "outcome": "Celtics",
+     "shares": 186.0994157967139,
+     "title": "Spread: Celtics (-8.5)",
+     "token_id": "452890934517457228036124793362381871816470968825268311440750812701868949504",
+     "trader": "Flexandr",
+     "trader_price": 0.51,
+     "wallet": "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1"
+    },
     "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1:465181000652889902300911331068737670224789901769970332267807549945118982145": {
      "category": "Sports",
      "condition_id": "0x0107487a49bd66c27d57ce1b7488837293000000000000000000000000000000",
@@ -357,6 +425,38 @@
      "shares": 216.32669797009316,
      "title": "Spread: Spurs (-4.5)",
      "token_id": "465181000652889902300911331068737670224789901769970332267807549945118982145",
+     "trader": "Flexandr",
+     "trader_price": 0.47,
+     "wallet": "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1"
+    },
+    "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1:716215756818686202345736183847897166851845584289560144780095188203380670464": {
+     "category": "Sports",
+     "condition_id": "0x01955d1ee773d4710b3c5f00acce457280000000000000000000000000000000",
+     "cost": 98.0911462931356,
+     "event_slug": "nba-mia-bos-2026-12-25",
+     "fee": 1.908853706864419,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-25 19:56",
+     "outcome": "Celtics",
+     "shares": 136.23770318491054,
+     "title": "Spread: Celtics (-2.5)",
+     "token_id": "716215756818686202345736183847897166851845584289560144780095188203380670464",
+     "trader": "Flexandr",
+     "trader_price": 0.72,
+     "wallet": "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1"
+    },
+    "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1:780153505727119509686185903105530033492957329406881621725129432501573386240": {
+     "category": "Sports",
+     "condition_id": "0x01b98d1dd1b94f713f69115b54fa139a87000000000000000000000000000000",
+     "cost": 96.46583236861524,
+     "event_slug": "nba-mia-bos-2026-12-25",
+     "fee": 3.534167631384755,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-25 19:56",
+     "outcome": "Celtics",
+     "shares": 204.02500535128178,
+     "title": "Spread: Celtics (-9.5)",
+     "token_id": "780153505727119509686185903105530033492957329406881621725129432501573386240",
      "trader": "Flexandr",
      "trader_price": 0.47,
      "wallet": "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1"
@@ -510,9 +610,67 @@
    "start_cash": 10000.0
   },
   "consistent_limit": {
-   "cash": 8565.379695045962,
+   "cash": 8265.379695045962,
    "fees": 55.457026498794065,
-   "pending": {},
+   "pending": {
+    "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1:452890934517457228036124793362381871816470968825268311440750812701868949504": {
+     "bid": 0.51,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0x010053c26626a69f6129954fed342ce67a000000000000000000000000000000",
+     "event_slug": "nba-mia-bos-2026-12-25",
+     "market_slug": "nba-mia-bos-2026-12-25-spread-home-8pt5",
+     "outcome": "Celtics",
+     "posted_ts": 1798228696,
+     "time_utc": "2026-12-25 19:56",
+     "title": "Spread: Celtics (-8.5)",
+     "token_id": "452890934517457228036124793362381871816470968825268311440750812701868949504",
+     "trade_ts": 1798228612,
+     "trader": "Flexandr",
+     "trader_price": 0.51,
+     "tx": "0xf3c8e678d6a189cf54f45cd1b48355154b200ea1c11f8ec381aaea48fa0fa060",
+     "wallet": "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1"
+    },
+    "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1:716215756818686202345736183847897166851845584289560144780095188203380670464": {
+     "bid": 0.72,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0x01955d1ee773d4710b3c5f00acce457280000000000000000000000000000000",
+     "event_slug": "nba-mia-bos-2026-12-25",
+     "market_slug": "nba-mia-bos-2026-12-25-spread-home-2pt5",
+     "outcome": "Celtics",
+     "posted_ts": 1798228696,
+     "time_utc": "2026-12-25 19:56",
+     "title": "Spread: Celtics (-2.5)",
+     "token_id": "716215756818686202345736183847897166851845584289560144780095188203380670464",
+     "trade_ts": 1798228613,
+     "trader": "Flexandr",
+     "trader_price": 0.72,
+     "tx": "0x541daaa22619dc13df9574b56219fb899c37e2d030a38297c423feea60ddb89e",
+     "wallet": "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1"
+    },
+    "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1:780153505727119509686185903105530033492957329406881621725129432501573386240": {
+     "bid": 0.47,
+     "book": "consistent_limit",
+     "budget": 100.0,
+     "category": "Sports",
+     "condition_id": "0x01b98d1dd1b94f713f69115b54fa139a87000000000000000000000000000000",
+     "event_slug": "nba-mia-bos-2026-12-25",
+     "market_slug": "nba-mia-bos-2026-12-25-spread-home-9pt5",
+     "outcome": "Celtics",
+     "posted_ts": 1798228696,
+     "time_utc": "2026-12-25 19:56",
+     "title": "Spread: Celtics (-9.5)",
+     "token_id": "780153505727119509686185903105530033492957329406881621725129432501573386240",
+     "trade_ts": 1798228598,
+     "trader": "Flexandr",
+     "trader_price": 0.47,
+     "tx": "0xc547cc0695273b5e31cc126e072ca1af9b1e1e5dad9d47909b97cc2f4ce9b342",
+     "wallet": "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1"
+    }
+   },
    "positions": {
     "0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1:465181000652889902300911331068737670224789901769970332267807549945118982145": {
      "category": "Sports",
@@ -8182,28 +8340,9 @@
    "start_cash": 10000.0
   },
   "millionaires_limit": {
-   "cash": 9497.791630439315,
+   "cash": 9517.791630439315,
    "fees": 115.85469364477675,
    "pending": {
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1225162297649387668882445313296326204508626916002873836548269305641379561729": {
-     "bid": 0.7200000022,
-     "book": "millionaires_limit",
-     "budget": 10.0,
-     "category": "Sports",
-     "condition_id": "0x02b56ad34ce167e68b9b2e87d01b420e3c000300000000000000000000000100",
-     "event_slug": "epl-tot-bou-2026-12-26",
-     "market_slug": "epl-tot-bou-2026-12-26-draw",
-     "outcome": "No",
-     "posted_ts": 1798226807,
-     "time_utc": "2026-12-25 19:26",
-     "title": "Will Tottenham Hotspur FC vs. AFC Bournemouth end in a draw?",
-     "token_id": "1225162297649387668882445313296326204508626916002873836548269305641379561729",
-     "trade_ts": 1798226792,
-     "trader": "VeryLucky888",
-     "trader_price": 0.7200000022,
-     "tx": "0xb673cd7e4c5ce19d0c501bb999e325559f92d6a5a040254a28a6afcdaa5f7c33",
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:584712715596424606912344797928707485881004608145578067875489853409735999488": {
      "bid": 0.51,
      "book": "millionaires_limit",
@@ -8221,25 +8360,6 @@
      "trader": "VeryLucky888",
      "trader_price": 0.51,
      "tx": "0x2775e1c970c5bfc7c9a8b59840e284aa80fa9cb8cda6c421c59d3044a6cdec64",
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:597222073935593106664209560435848589290675580534779848452087625025769701377": {
-     "bid": 0.430000006,
-     "book": "millionaires_limit",
-     "budget": 10.0,
-     "category": "Sports",
-     "condition_id": "0x01520405e6518f39ae0c9061e5f99f88e9000000000000000000000000000000",
-     "event_slug": "cfb-ohio-ndkst-2027-01-02",
-     "market_slug": "cfb-ohio-ndkst-2027-01-02-spread-home-8pt5",
-     "outcome": "Ohio",
-     "posted_ts": 1798226807,
-     "time_utc": "2026-12-25 19:25",
-     "title": "Spread: North Dakota State (-8.5)",
-     "token_id": "597222073935593106664209560435848589290675580534779848452087625025769701377",
-     "trade_ts": 1798226744,
-     "trader": "VeryLucky888",
-     "trader_price": 0.430000006,
-     "tx": "0x360656439b04d8ecb8a8b5cbcc053b435a73595756d4736c5bd6155e03a93d4d",
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:739726957585292935252852387619838743893644830327925868349540135977833463809": {
@@ -16496,8 +16616,8 @@
    "start_cash": 10000.0
   },
   "tryout": {
-   "cash": 9816.723793544557,
-   "fees": 66.53394745446349,
+   "cash": 9806.723793544557,
+   "fees": 66.89567193471947,
    "pending": {},
    "positions": {
     "0x44d96b8f1d8a5ed20f902b9f1f01efeeb0341bc7:514939333790938828137578358976131225338180817665607942437492487013808472064": {
@@ -16580,6 +16700,22 @@
      "trader_price": 0.4500000001,
      "wallet": "0x45185b026c729f2caf1b01f6230db5d22e81db24"
     },
+    "0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a:490434709507905397448678129140945338954759453440504217813408588892049768449": {
+     "category": "Sports",
+     "condition_id": "0x0115938269011c9f52de5294d596d8d75d000000000000000000000000000000",
+     "cost": 9.638275519744008,
+     "event_slug": "dota2-z10-mnsp-2026-12-25",
+     "fee": 0.36172448025599263,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-25 19:56",
+     "outcome": "Monaspa",
+     "shares": 20.95277286900871,
+     "title": "Dota 2: Zero Tenacity vs Monaspa - Game 1 Winner",
+     "token_id": "490434709507905397448678129140945338954759453440504217813408588892049768449",
+     "trader": "0xf483653F527A9EE5730EAF28709C2856Ab5Fa89c-1765271749237",
+     "trader_price": 0.4700000028,
+     "wallet": "0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a"
+    },
     "0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a:753547637275891739447062658236523639973903484895822689768688530762460299265": {
      "category": "Sports",
      "condition_id": "0x01aa7e2b4f691406954b056d921e99140c000000000000000000000000000000",
@@ -16617,7 +16753,7 @@
    "start_cash": 10000.0
   },
   "tryout_limit": {
-   "cash": 9903.076432937645,
+   "cash": 9893.076432937645,
    "fees": 0.7324904099778171,
    "pending": {
     "0x44d96b8f1d8a5ed20f902b9f1f01efeeb0341bc7:573415290037874825032842996653760406506372049771516740639119897569020346369": {
@@ -16638,6 +16774,25 @@
      "trader_price": 0.5,
      "tx": "0xf337c00fd7697f3906a970320eda2fbf58f0880f5f979feb42d2bb8844915e73",
      "wallet": "0x44d96b8f1d8a5ed20f902b9f1f01efeeb0341bc7"
+    },
+    "0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a:490434709507905397448678129140945338954759453440504217813408588892049768449": {
+     "bid": 0.4700000028,
+     "book": "tryout_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0x0115938269011c9f52de5294d596d8d75d000000000000000000000000000000",
+     "event_slug": "dota2-z10-mnsp-2026-12-25",
+     "market_slug": "dota2-z10-mnsp-2026-12-25-game1",
+     "outcome": "Monaspa",
+     "posted_ts": 1798228696,
+     "time_utc": "2026-12-25 19:56",
+     "title": "Dota 2: Zero Tenacity vs Monaspa - Game 1 Winner",
+     "token_id": "490434709507905397448678129140945338954759453440504217813408588892049768449",
+     "trade_ts": 1798228580,
+     "trader": "0xf483653F527A9EE5730EAF28709C2856Ab5Fa89c-1765271749237",
+     "trader_price": 0.4700000028,
+     "tx": "0xef9b96f2216c4bc1690b3c283b5361c46b49cfd3f4325585d7906a8b2e0eb1a9",
+     "wallet": "0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a"
     }
    },
    "positions": {
@@ -16694,8 +16849,8 @@
    "start_cash": 10000.0
   },
   "tryout_rules": {
-   "cash": 9935.342997925381,
-   "fees": 135.38699959917076,
+   "cash": 9925.342997925381,
+   "fees": 135.74872407942675,
    "pending": {},
    "positions": {
     "0x0f4020972342a4f1b1d546491d59c6c39cd3567c:574822573227337580820690618559768989893700485688479337077980415524385849345": {
@@ -16826,6 +16981,22 @@
      "trader_price": 0.4500000001,
      "wallet": "0x45185b026c729f2caf1b01f6230db5d22e81db24"
     },
+    "0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a:490434709507905397448678129140945338954759453440504217813408588892049768449": {
+     "category": "Sports",
+     "condition_id": "0x0115938269011c9f52de5294d596d8d75d000000000000000000000000000000",
+     "cost": 9.638275519744008,
+     "event_slug": "dota2-z10-mnsp-2026-12-25",
+     "fee": 0.36172448025599263,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-25 19:56",
+     "outcome": "Monaspa",
+     "shares": 20.95277286900871,
+     "title": "Dota 2: Zero Tenacity vs Monaspa - Game 1 Winner",
+     "token_id": "490434709507905397448678129140945338954759453440504217813408588892049768449",
+     "trader": "0xf483653F527A9EE5730EAF28709C2856Ab5Fa89c-1765271749237",
+     "trader_price": 0.4700000028,
+     "wallet": "0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a"
+    },
     "0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a:753547637275891739447062658236523639973903484895822689768688530762460299265": {
      "category": "Sports",
      "condition_id": "0x01aa7e2b4f691406954b056d921e99140c000000000000000000000000000000",
@@ -16948,7 +17119,7 @@
   "clv_mid:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796700494,
   "clv_mid:0x5559149a3cad2939ddadbbb7b52a4a48b0cb7c30": 1798171630,
   "clv_mid:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797274820,
-  "clv_mid:0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a": 1798228042,
+  "clv_mid:0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a": 1798228580,
   "clv_mid:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796601189,
   "clv_mid:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797927437,
   "clv_mid:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796703125,
@@ -16958,7 +17129,7 @@
   "clv_rules:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796700494,
   "clv_rules:0x5559149a3cad2939ddadbbb7b52a4a48b0cb7c30": 1798171630,
   "clv_rules:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797274820,
-  "clv_rules:0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a": 1798228042,
+  "clv_rules:0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a": 1798228580,
   "clv_rules:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796678228,
   "clv_rules:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797927437,
   "clv_rules:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796703125,
@@ -16975,7 +17146,7 @@
   "clv_strong:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797274820,
   "clv_strong:0x8314fd1f002a4e9bbf4b5abb939e24949a4e0f1e": 1798179133,
   "clv_strong:0xa19df895ec6624b12d86ca3036648b85825f3909": 1796937517,
-  "clv_strong:0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a": 1798228042,
+  "clv_strong:0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a": 1798228580,
   "clv_strong:0xa8b380701d5bbc4442d02c9e6b9f0d6a9113aeb0": 1797688058,
   "clv_strong:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796937088,
   "clv_strong:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797927437,
@@ -16988,7 +17159,7 @@
   "clv_tryout:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796700494,
   "clv_tryout:0x5559149a3cad2939ddadbbb7b52a4a48b0cb7c30": 1798171630,
   "clv_tryout:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797274820,
-  "clv_tryout:0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a": 1798228042,
+  "clv_tryout:0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a": 1798228580,
   "clv_tryout:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "clv_tryout:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797927437,
   "clv_tryout:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796703125,
@@ -16998,7 +17169,7 @@
   "clv_tryout_limit:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796700494,
   "clv_tryout_limit:0x5559149a3cad2939ddadbbb7b52a4a48b0cb7c30": 1798171630,
   "clv_tryout_limit:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797274820,
-  "clv_tryout_limit:0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a": 1798228042,
+  "clv_tryout_limit:0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a": 1798228580,
   "clv_tryout_limit:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "clv_tryout_limit:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797927437,
   "clv_tryout_limit:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796703125,
@@ -17008,7 +17179,7 @@
   "clv_usgate2c:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796700494,
   "clv_usgate2c:0x5559149a3cad2939ddadbbb7b52a4a48b0cb7c30": 1798171630,
   "clv_usgate2c:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797274820,
-  "clv_usgate2c:0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a": 1798228042,
+  "clv_usgate2c:0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a": 1798228580,
   "clv_usgate2c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "clv_usgate2c:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797927437,
   "clv_usgate2c:0xddc38b82423310f5bbf2e2dc58745661a624029c": 1796703125,
@@ -17024,7 +17195,7 @@
   "consistent:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796616614,
   "consistent:0x054964a95e2cb3fc2105a62a1edf3da44979c052": 1797250428,
   "consistent:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796483447,
-  "consistent:0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1": 1798228499,
+  "consistent:0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1": 1798228613,
   "consistent:0x16c11e81ae63ae5e8f90c0008fe692e3c4fd2cb5": 1797819404,
   "consistent:0x1a5c09d9a082aaf2a543b1fc7bce36c41dd8a375": 1797169849,
   "consistent:0x252efee5f0622bdcdd48c11d3103fdf23bab89aa": 1797792338,
@@ -17090,7 +17261,7 @@
   "consistent_limit:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e": 1796616614,
   "consistent_limit:0x054964a95e2cb3fc2105a62a1edf3da44979c052": 1797250428,
   "consistent_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796483447,
-  "consistent_limit:0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1": 1798228499,
+  "consistent_limit:0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1": 1798228613,
   "consistent_limit:0x16c11e81ae63ae5e8f90c0008fe692e3c4fd2cb5": 1797819404,
   "consistent_limit:0x1a5c09d9a082aaf2a543b1fc7bce36c41dd8a375": 1797169849,
   "consistent_limit:0x252efee5f0622bdcdd48c11d3103fdf23bab89aa": 1797792338,
@@ -17188,7 +17359,7 @@
   "edge_sized_usgate:0x44d96b8f1d8a5ed20f902b9f1f01efeeb0341bc7": 1798227635,
   "edge_sized_usgate:0x45185b026c729f2caf1b01f6230db5d22e81db24": 1798226371,
   "edge_sized_usgate:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796678228,
-  "edge_sized_usgate:0x4f1d5ae26fc31472966e951af3183308736d8de2": 1798228565,
+  "edge_sized_usgate:0x4f1d5ae26fc31472966e951af3183308736d8de2": 1798228624,
   "edge_sized_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1798228334,
   "edge_sized_usgate:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796700494,
   "edge_sized_usgate:0x54ce7dd357766fc3255645e55ef41edd51cc9f80": 1798076569,
@@ -17200,7 +17371,7 @@
   "edge_sized_usgate:0x970998da056e60c707d9b1fc55cfdf3d68c252ab": 1798228283,
   "edge_sized_usgate:0x9f2fe025f84839ca81dd8e0338892605702d2ca8": 1798227686,
   "edge_sized_usgate:0xa3358ec2bd77abb2287f8d0db21597fa98cd7624": 1797967740,
-  "edge_sized_usgate:0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a": 1798228042,
+  "edge_sized_usgate:0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a": 1798228580,
   "edge_sized_usgate:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796678228,
   "edge_sized_usgate:0xa974826f82380f9bb3d5b9c722c50f82fb1aef79": 1797265125,
   "edge_sized_usgate:0xaa8f7980c3cdfe89eb5dc2878e9437d9195a28fe": 1797983285,
@@ -17327,7 +17498,7 @@
   "nonsports_limit:0x121fd10502fbd639a491a4e5779bca49508c15c1": 1796427817,
   "nonsports_limit:0x12ec6d71325afac2b4d25b3de94185e2c48d41ae": 1796483447,
   "nonsports_limit:0x13d95965cda650390fce572d53da417368b49d81": 1796643905,
-  "nonsports_limit:0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1": 1798228499,
+  "nonsports_limit:0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1": 1798228613,
   "nonsports_limit:0x16c11e81ae63ae5e8f90c0008fe692e3c4fd2cb5": 1797819404,
   "nonsports_limit:0x1a5c09d9a082aaf2a543b1fc7bce36c41dd8a375": 1797169849,
   "nonsports_limit:0x1d1ade627d0bb0205758580b20d808573e720df6": 1798217404,
@@ -17417,7 +17588,7 @@
   "nonsports_limit:0xc289082ddba5a95e95efa216adbed7cc8ab4ab37": 1797196933,
   "nonsports_limit:0xc4a68d127318fd917a188c35e839a0707e374e4e": 1796645278,
   "nonsports_limit:0xc52ce9ab82877004321b12b199a25eaeb5b20078": 1797880301,
-  "nonsports_limit:0xc9f4bec86118be62d973fd53004efca8fed8c1e4": 1798228510,
+  "nonsports_limit:0xc9f4bec86118be62d973fd53004efca8fed8c1e4": 1798228597,
   "nonsports_limit:0xcd0684e5b854a040c1634cf296d748ea765125ea": 1797996344,
   "nonsports_limit:0xcd71fd5370880f3d92bb941e628c05840fe0d127": 1797855200,
   "nonsports_limit:0xce9bbd843e6ed420eb93756062bcffff41657f15": 1798020753,
@@ -17429,7 +17600,7 @@
   "nonsports_limit:0xd9cd3aa1548eeac39c840f8b468a6777644b50c6": 1797250428,
   "nonsports_limit:0xde6ac29d109206b9cec30e930115e912028b80dc": 1797197243,
   "nonsports_limit:0xe015b5a2a299167be835a2fd1e86f09c49e06ffd": 1797249604,
-  "nonsports_limit:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1798228520,
+  "nonsports_limit:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1798228648,
   "nonsports_limit:0xe188937db643232f8056e608ebbcb76c6c8ea504": 1797246477,
   "nonsports_limit:0xe47c09fc713a466b73f8776c26008c4fe38ce31a": 1798194142,
   "nonsports_limit:0xe567267582b61b63b7f97be977abdd50c0e54fcb": 1797205614,
@@ -17511,7 +17682,7 @@
   "tryout:0x44d96b8f1d8a5ed20f902b9f1f01efeeb0341bc7": 1798227635,
   "tryout:0x45185b026c729f2caf1b01f6230db5d22e81db24": 1798226371,
   "tryout:0x48185887c8dc95de60ee89722f1d0ee7894cbf0b": 1796277704,
-  "tryout:0x4f1d5ae26fc31472966e951af3183308736d8de2": 1798228565,
+  "tryout:0x4f1d5ae26fc31472966e951af3183308736d8de2": 1798228624,
   "tryout:0x56280cd4cf8f902b3971338ddb04038e9dbfabbc": 1798088854,
   "tryout:0x58b3380f71bd6c706dd398a5e60bde55fa3a653c": 1796288825,
   "tryout:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796278895,
@@ -17526,7 +17697,7 @@
   "tryout:0x9ba7ae7ae11df2477c567d6a5aeb5b3bc9cf00ef": 1796288138,
   "tryout:0x9f2fe025f84839ca81dd8e0338892605702d2ca8": 1797914894,
   "tryout:0xa3358ec2bd77abb2287f8d0db21597fa98cd7624": 1797967740,
-  "tryout:0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a": 1798228042,
+  "tryout:0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a": 1798228580,
   "tryout:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "tryout:0xa974826f82380f9bb3d5b9c722c50f82fb1aef79": 1797265125,
   "tryout:0xaa8f7980c3cdfe89eb5dc2878e9437d9195a28fe": 1797983285,
@@ -17556,7 +17727,7 @@
   "tryout_limit:0x44d96b8f1d8a5ed20f902b9f1f01efeeb0341bc7": 1798227635,
   "tryout_limit:0x45185b026c729f2caf1b01f6230db5d22e81db24": 1798226371,
   "tryout_limit:0x48185887c8dc95de60ee89722f1d0ee7894cbf0b": 1796288379,
-  "tryout_limit:0x4f1d5ae26fc31472966e951af3183308736d8de2": 1798228565,
+  "tryout_limit:0x4f1d5ae26fc31472966e951af3183308736d8de2": 1798228624,
   "tryout_limit:0x56280cd4cf8f902b3971338ddb04038e9dbfabbc": 1798088854,
   "tryout_limit:0x58b3380f71bd6c706dd398a5e60bde55fa3a653c": 1796288825,
   "tryout_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796288379,
@@ -17571,7 +17742,7 @@
   "tryout_limit:0x9ba7ae7ae11df2477c567d6a5aeb5b3bc9cf00ef": 1796288379,
   "tryout_limit:0x9f2fe025f84839ca81dd8e0338892605702d2ca8": 1797914894,
   "tryout_limit:0xa3358ec2bd77abb2287f8d0db21597fa98cd7624": 1797967740,
-  "tryout_limit:0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a": 1798228042,
+  "tryout_limit:0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a": 1798228580,
   "tryout_limit:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "tryout_limit:0xa974826f82380f9bb3d5b9c722c50f82fb1aef79": 1797265125,
   "tryout_limit:0xaa8f7980c3cdfe89eb5dc2878e9437d9195a28fe": 1797983285,
@@ -17593,13 +17764,13 @@
   "tryout_rules:0x30c7ac0158499ddc6761047f7f69bcf7d036ac3b": 1797967740,
   "tryout_rules:0x44d96b8f1d8a5ed20f902b9f1f01efeeb0341bc7": 1798227635,
   "tryout_rules:0x45185b026c729f2caf1b01f6230db5d22e81db24": 1798226371,
-  "tryout_rules:0x4f1d5ae26fc31472966e951af3183308736d8de2": 1798228565,
+  "tryout_rules:0x4f1d5ae26fc31472966e951af3183308736d8de2": 1798228624,
   "tryout_rules:0x56280cd4cf8f902b3971338ddb04038e9dbfabbc": 1798088854,
   "tryout_rules:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1796690415,
   "tryout_rules:0x96020c20842a5175e3e0aeef7843d1dbb7bc4d02": 1797971807,
   "tryout_rules:0x9f2fe025f84839ca81dd8e0338892605702d2ca8": 1797914894,
   "tryout_rules:0xa3358ec2bd77abb2287f8d0db21597fa98cd7624": 1797967740,
-  "tryout_rules:0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a": 1798228042,
+  "tryout_rules:0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a": 1798228580,
   "tryout_rules:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796678228,
   "tryout_rules:0xa974826f82380f9bb3d5b9c722c50f82fb1aef79": 1797265125,
   "tryout_rules:0xaa8f7980c3cdfe89eb5dc2878e9437d9195a28fe": 1797983285,
@@ -17623,7 +17794,7 @@
   "tryout_usgate:0x44d96b8f1d8a5ed20f902b9f1f01efeeb0341bc7": 1798227635,
   "tryout_usgate:0x45185b026c729f2caf1b01f6230db5d22e81db24": 1798226371,
   "tryout_usgate:0x48185887c8dc95de60ee89722f1d0ee7894cbf0b": 1796288379,
-  "tryout_usgate:0x4f1d5ae26fc31472966e951af3183308736d8de2": 1798228565,
+  "tryout_usgate:0x4f1d5ae26fc31472966e951af3183308736d8de2": 1798228624,
   "tryout_usgate:0x56280cd4cf8f902b3971338ddb04038e9dbfabbc": 1798088854,
   "tryout_usgate:0x58b3380f71bd6c706dd398a5e60bde55fa3a653c": 1796288825,
   "tryout_usgate:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796288379,
@@ -17638,7 +17809,7 @@
   "tryout_usgate:0x9ba7ae7ae11df2477c567d6a5aeb5b3bc9cf00ef": 1796288379,
   "tryout_usgate:0x9f2fe025f84839ca81dd8e0338892605702d2ca8": 1797914894,
   "tryout_usgate:0xa3358ec2bd77abb2287f8d0db21597fa98cd7624": 1797967740,
-  "tryout_usgate:0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a": 1798228042,
+  "tryout_usgate:0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a": 1798228580,
   "tryout_usgate:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "tryout_usgate:0xa974826f82380f9bb3d5b9c722c50f82fb1aef79": 1797265125,
   "tryout_usgate:0xaa8f7980c3cdfe89eb5dc2878e9437d9195a28fe": 1797983285,
@@ -17675,7 +17846,7 @@
   "us_usgate:0xedbb42bbfc9ad660396989a0aafebdb724f8c766": 1797280518,
   "us_usgate:0xfb88f6a86b877d2704328fc9f1ed63b41f8b0e4c": 1797307409
  },
- "last_run_utc": "2026-12-25 19:56",
+ "last_run_utc": "2026-12-25 19:58",
  "taker_wait": {
   "clv_usgate|0x3d63c19590696a17cb137fd184ec1a44b865919077d91101777700fd9554d561|1614966996620387701432394864791536852850385298297862546604616675898922369024": {
    "book": "clv_usgate",
@@ -17932,34 +18103,6 @@
    },
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "conviction|0x58c169c74aab8dae49ed87dd5d5047210f0a3811d8ca6ef401f226f9e33224c2|1239116010869738271508182150219741050319862547867948987545780264332024611329": {
-   "book": "conviction",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x02bd50974a11b9613789af41763b7df239000300000000000000000000000200",
-    "event_slug": "epl-ful-bri-2026-12-26",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/Repetitive-markets/premier+league.jpg",
-    "name": "VeryLucky888",
-    "outcome": "No",
-    "outcome_index": 1,
-    "price": 0.4700001537,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 1.886793,
-    "slug": "epl-ful-bri-2026-12-26-bri",
-    "timestamp": 1798227979,
-    "title": "Will Brighton & Hove Albion FC win on 2026-12-26?",
-    "token_id": "1239116010869738271508182150219741050319862547867948987545780264332024611329",
-    "transaction_hash": "0x58c169c74aab8dae49ed87dd5d5047210f0a3811d8ca6ef401f226f9e33224c2",
-    "type": "TRADE",
-    "usdc_size": 0.886793
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
   "conviction|0x7932838264e6ce1c25ad4bd0e452cf5e9ee39190fd31a54973b405f0d0d550b0|739726957585292935252852387619838743893644830327925868349540135977833463809": {
    "book": "conviction",
@@ -18408,34 +18551,6 @@
    },
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "takentrades|0x58c169c74aab8dae49ed87dd5d5047210f0a3811d8ca6ef401f226f9e33224c2|1239116010869738271508182150219741050319862547867948987545780264332024611329": {
-   "book": "takentrades",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x02bd50974a11b9613789af41763b7df239000300000000000000000000000200",
-    "event_slug": "epl-ful-bri-2026-12-26",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/Repetitive-markets/premier+league.jpg",
-    "name": "VeryLucky888",
-    "outcome": "No",
-    "outcome_index": 1,
-    "price": 0.4700001537,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 1.886793,
-    "slug": "epl-ful-bri-2026-12-26-bri",
-    "timestamp": 1798227979,
-    "title": "Will Brighton & Hove Albion FC win on 2026-12-26?",
-    "token_id": "1239116010869738271508182150219741050319862547867948987545780264332024611329",
-    "transaction_hash": "0x58c169c74aab8dae49ed87dd5d5047210f0a3811d8ca6ef401f226f9e33224c2",
-    "type": "TRADE",
-    "usdc_size": 0.886793
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
   "takentrades|0x7932838264e6ce1c25ad4bd0e452cf5e9ee39190fd31a54973b405f0d0d550b0|739726957585292935252852387619838743893644830327925868349540135977833463809": {
    "book": "takentrades",
