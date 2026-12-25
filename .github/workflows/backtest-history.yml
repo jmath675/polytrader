@@ -79,5 +79,6 @@ jobs:
           git add backtest/us_copies.csv.gz backtest/results.csv backtest/RESULTS.svg backtest/sectors_results.csv
           if [ "${{ inputs.wide }}" = add ]; then python -m backtest.retest && git add strategies.csv; fi   # retest every copy strategy on the new bets
           if [ "${{ inputs.wide }}" = add ]; then python -m backtest.sector_pause && git add state/sector_pause*.csv; fi   # sector pause on paper
+          if [ "${{ inputs.wide }}" = add ]; then python -m backtest.blank_page > state/blank_page.txt && git add state/blank_page.txt; fi   # blank-page signal on new bets
           git diff --cached --quiet || git commit -m "backtest data since ${{ inputs.since }} $(date -u +%Y-%m-%d)"
           for i in 1 2 3 4; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q && break; sleep 10; done

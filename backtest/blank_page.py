@@ -9,6 +9,9 @@ One question per bet: given everyone who has bet this game so far, where will th
 3. Follow when the expected move beats half spread + fee. Fade (buy the other side at its real ask) when the opposite does.
    First bet that clears wins the game, one bet a game, flat stake.
 PASS = 300+ bets, net edge at the close >= +1% with its 90% range above zero, and real ROI above zero.
+RESULT (Dec 25): all sports failed, NBA only passed, but as the 3rd of 4 versions looked at (ideas.csv `blank_page`, `blank_page_nba`).
+NBA only is the version to judge on the clean bets, by the same PASS, at 300+ bets. Added after seeing it: SIGNAL = first bet a game with an expected move over 1c, before
+any cost, which only a resting order could use. It holds up on the clean bets if, at 400+ games, the 90% range of its move is above zero.
 Weekly walk-forward. Bets after Dec 21 2026 are the clean test and print on their own line.
 
 python -m backtest.blank_page
@@ -108,6 +111,15 @@ def line(name, b, seed=1):
     print(f"{name}: {len(b)} bets, at close {b.fair.mean():+.2%} [{lo[0]:+.1f}, {hi[0]:+.1f}], real {b.roi.mean():+.2%} [{lo[1]:+.1f}, {hi[1]:+.1f}]")
 
 
+def signal(name, s):
+    g = s[s.pred > .01].drop_duplicates("event")
+    if not len(g): return print(f"{name}: 0 games")
+    w = g.groupby("wk").move.agg(["sum", "size"]).values
+    x = w[np.random.default_rng(1).integers(0, len(w), (2000, len(w)))].sum(1)
+    lo, hi = np.percentile(x[:, 0] / x[:, 1], [5, 95]) * 100
+    print(f"{name}: {len(g)} games, move {g.move.mean() * 100:+.2f}c [{lo:+.2f}, {hi:+.2f}], result {(g.payout - g.mid).mean() * 100:+.2f}c")
+
+
 def check():
     """Self-check: shrinkage keeps real skill and kills pure luck; the crowd only sees earlier bets."""
     rng = np.random.default_rng(0)
@@ -118,17 +130,26 @@ def check():
     assert c.same.tolist() == [0, 1, 0] and c.opp.tolist() == [0, 0, 3]
 
 
-if __name__ == "__main__":
-    check()
-    s, sd, beta = walk(load())
+def report(name, d):
+    print(f"== {name}")
+    s, sd, beta = walk(d)
     a = bets(s)
     old = a[a.ts < CLEAN]
     first = lambda q: q[q.ev > 0].sort_values("ts").drop_duplicates("event")
     f = old[old.kind == "follow"]
-    print(f"true skill spread between traders {sd * 100:.2f}c, cost to copy {(f.px - f.mid + fee(f.px)).mean() * 100:.2f}c, weights {beta}")
+    print(f"true skill spread between traders {sd * 100:.2f}c, cost to copy {(f.px - f.mid + fee(f.px)).mean() * 100:.2f}c")
     q = pd.qcut(f.pred, 10, labels=False, duplicates="drop")
     print("expected move c by tenth", (f.pred.groupby(q).mean() * 100).round(2).tolist(), "\nactual", (f.move.groupby(q).mean() * 100).round(2).tolist())
     line("PASS TEST both", first(old))
     for k in ("follow", "fade"): line(k, first(old[old.kind == k]))
     line("follow everyone", f.drop_duplicates("event"))
     line("AFTER DEC 21", first(a[a.ts >= CLEAN]))
+    signal("SIGNAL before costs", s[s.ts < CLEAN])
+    signal("SIGNAL AFTER DEC 21", s[s.ts >= CLEAN])
+
+
+if __name__ == "__main__":
+    check()
+    d = load()
+    report("all sports", d)
+    report("nba only", d[d.sport == "nba"].reset_index(drop=True))
