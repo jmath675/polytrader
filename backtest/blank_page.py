@@ -9,8 +9,8 @@ One question per bet: given everyone who has bet this game so far, where will th
 3. Follow when the expected move beats half spread + fee. Fade (buy the other side at its real ask) when the opposite does.
    First bet that clears wins the game, one bet a game, flat stake.
 PASS = 300+ bets, net edge at the close >= +1% with its 90% range above zero, and real ROI above zero.
-RESULT (Dec 25): all sports failed, NBA only passed, but as one of 7 versions looked at, and NBA already looked best (ideas.csv `blank_page`, `blank_page_nba`).
-NBA only is the version to judge on the clean bets, by the same PASS, at 300+ bets. Added after seeing it: SIGNAL = first bet a game with an expected move over 1c, before
+RESULT (Dec 25): failed on all sports and on every sport alone (ideas.csv `blank_page`, `blank_page_by_sport`). The first NBA-only run
+looked like a pass because of a look-ahead bug, since fixed. Added after seeing it: SIGNAL = first bet a game with an expected move over 1c, before
 any cost, which only a resting order could use. It holds up on the clean bets if, at 400+ games, the 90% range of its move is above zero.
 Weekly walk-forward. Bets after Dec 21 2026 are the clean test and print on their own line.
 
@@ -24,7 +24,7 @@ from backtest.engine import FEE, copy_roi, drop_postponed
 DATA = os.path.join(os.path.dirname(__file__), "us_copies_wide.csv.gz")
 SPORTS = "nba mlb nhl cbb nfl cfb cs2 lol wnba dota2".split()   # two-way markets only: a soccer "no" has no clean other side
 FEATS = ["skill", "same", "opp", "crowd", "pre"]
-WEEK, CLEAN = 7 * 86400, pd.Timestamp("2026-12-22").timestamp()
+WEEK, START, CLEAN = 7 * 86400, pd.Timestamp("2025-11-01").timestamp(), pd.Timestamp("2026-12-22").timestamp()
 WARMUP, MIN_FIT = 8, 4   # weeks of history before skills are scored, then weeks of scored bets before the first fit
 fee = lambda p: FEE * p * (1 - p)
 
@@ -39,7 +39,7 @@ def load():
     d["close"] = d.ask + d.clv_c / 100
     d["move"], d["pre"] = d.close - d.mid, d.ask - d.us_before
     d["settled"] = d.ts + d.hours_before * 3600 + 4 * 3600
-    d["wk"] = ((d.ts - d.ts.min()) // WEEK).astype(int)
+    d["wk"] = ((d.ts - START) // WEEK).astype(int)
     # payout only says which moneyline bets are on the same team; the model never sees whether that team won
     d["side"] = np.where(d.mt == "ml", d.payout.astype(int).astype(str), d.sector.str.split().str[-1])
     return d.sort_values("ts").reset_index(drop=True)
@@ -78,10 +78,12 @@ def crowd(d):
 
 
 def walk(d):
-    t0, sds, parts = d.ts.min(), [], []
-    for w in range(WARMUP, d.wk.max() + 1):
+    t0, sds, parts, w0 = START, [], [], d.wk.min() + WARMUP   # a fixed start: one taken from a single sport's first bet let later results leak in
+    for w in range(w0, d.wk.max() + 1):
         b = d[d.wk == w].copy()
-        t, c, sd = skills(d[(d.settled < t0 + w * WEEK)])
+        past = d[d.settled < t0 + w * WEEK]
+        assert not len(b) or past.settled.max() < b.ts.min(), "look-ahead"
+        t, c, sd = skills(past)
         b["skill"] = b.trader.map(t).fillna(0) + pd.Series(c.reindex(pd.MultiIndex.from_frame(b[["trader", "sport"]])).values, b.index).fillna(0)
         act = d[(d.settled < t0 + w * WEEK) & (d.ts > t0 + (w - 8) * WEEK)][["trader", "sport"]].drop_duplicates()   # rank only bettors active in the last 8 weeks
         act["rank"] = (act.trader.map(t).values + c.reindex(pd.MultiIndex.from_frame(act)).fillna(0)).groupby(act.sport.values).rank(ascending=False).values
@@ -90,7 +92,7 @@ def walk(d):
     s = crowd(pd.concat(parts).sort_values("ts"))
     s["pred"] = np.nan
     X = np.c_[np.ones(len(s)), s[FEATS]]
-    for w in range(WARMUP + MIN_FIT, d.wk.max() + 1):
+    for w in range(w0 + MIN_FIT, d.wk.max() + 1):
         tr = (s.settled < t0 + w * WEEK).values
         beta = np.linalg.lstsq(X[tr], s.move.values[tr], rcond=None)[0]
         s.loc[s.wk == w, "pred"] = X[(s.wk == w).values] @ beta
@@ -162,3 +164,10 @@ if __name__ == "__main__":
     d = load()
     report("all sports", d)
     report("nba only", d[d.sport == "nba"].reset_index(drop=True))
+    # proposed group, picked after seeing results (ideas.csv blank_page_sectors): the best-scored bettor in each, one bet a game, no cost test
+    s = walk(d.assign(sport=d.sport + " " + d.mt))[0]
+    g = s[s.sport.isin(["nba ml", "cbb ml", "mlb total"]) & (s["rank"] == 1) & (s.skill > 0)].drop_duplicates("event")
+    g = g.assign(roi=copy_roi(g.ask, g.payout), fair=copy_roi(g.ask, g.close))
+    print("== group: nba moneyline, cbb moneyline, mlb totals, top bettor in each")
+    line("all", g[g.ts < CLEAN])
+    line("AFTER DEC 21", g[g.ts >= CLEAN])
