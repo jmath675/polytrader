@@ -1,0 +1,54 @@
+name: resting-orders
+# Which resting orders would have filled: streams the exchange's public trade log (54 GB), keeps the markets in
+# backtest/resting_bets.csv.gz, commits backtest/resting_fills.csv.gz. Runs when that bet list changes.
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore: [main]
+    paths: [backtest/resting_bets.csv.gz]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - name: Read the log, match, commit
+        shell: bash
+        run: |
+          set -eo pipefail
+          pip install -q -r requirements.txt pandas numpy
+          mkdir -p /tmp/tape
+          python - <<'P'
+          import json, urllib.request, pandas as pd
+          b = pd.read_csv("backtest/resting_bets.csv.gz")
+          b.slug.drop_duplicates().to_csv("/tmp/slugs", index=False, header=False)
+          first = pd.Timestamp(b.ts.min(), unit="s").strftime("%Y%m%d")
+          u = "https://www.polymarketexchange.com/files/time-and-sales/"
+          req = urllib.request.Request(u + "manifest.json", headers={"User-Agent": "Mozilla/5.0"})
+          files = sorted(f["filename"] for f in json.load(urllib.request.urlopen(req))["files"])
+          open("/tmp/files", "w").write("\n".join(f for f in files if f >= first) + "\n")
+          P
+          one() {
+            for i in 1 2 3; do
+              curl -sSf "https://www.polymarketexchange.com/files/time-and-sales/$1" \
+                | awk -F, 'NR==FNR {s[$1]; next} $2 in s' /tmp/slugs - > "/tmp/tape/$1" && return 0
+              sleep 20
+            done
+            echo "failed: $1"; return 1
+          }
+          export -f one; export SHELLOPTS
+          xargs -P 4 -I{} bash -c 'one {}' < /tmp/files
+          cat /tmp/tape/*.csv > /tmp/tape.csv
+          ls /tmp/tape | wc -l; wc -l /tmp/tape.csv
+          python -m backtest.resting_orders fills /tmp/tape.csv
+          python -m backtest.resting_orders
+          git config user.name "polytrader-bot"
+          git config user.email "polytrader-bot@users.noreply.github.com"
+          git add backtest/resting_fills.csv.gz
+          git commit -m "resting orders: fills from the trade log"
+          for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep 10; done
+          exit 1
