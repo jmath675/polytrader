@@ -152,3 +152,13 @@ bet = {"wallet": "0xaaaaaaaabb", "timestamp": 1, "price": .5, "event_slug": "nba
 got = H.fill_sides(old, [bet, {**bet, "timestamp": 2, "price": .4}], {"m|long|1": [.52, .49, .5], "m|long|2": [.6, .6, .6]})
 assert got.us_opp30[0] == .52 and got.us_before[0] == .49 and got.us_opp30[1:].isna().all() and len(got) == 3
 print("retest scoring ok")
+
+# resting orders: only trades inside the window at our price or better count; a trade below our price is a sure fill
+import numpy as np
+from backtest import resting_orders as RO
+t, p, q = np.array([5., 40, 50, 60, 99]), np.array([.4, .5, .5, .49, .1]), np.array([9999., 600, 600, 1, 1])
+assert RO.fill_times(t, p, q, .5, 10, 90) == (30, 40, 50) and np.isnan(RO.fill_times(t, p, q, .45, 10, 90)).all()
+b = pd.DataFrame({"us_ask30": [.52, .505], "us_opp30": [.50, .5], "price": [.51, .6]})
+o = RO.orders(b)
+assert np.allclose(o["bid"], .5) and np.allclose(o["bid_1c"], [.51, .5]) and np.allclose(o["trader"], [.51, .504])
+print("resting orders ok")
