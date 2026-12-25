@@ -144,6 +144,9 @@ def report(name, d):
     for k in ("follow", "fade"): line(k, first(old[old.kind == k]))
     line("follow everyone", f.drop_duplicates("event"))
     line("AFTER DEC 21", first(a[a.ts >= CLEAN]))
+    dogs = lambda q: q[(q.mt == "ml") & (q.px < .5) & (q.hours_before > 24)]   # found after seeing results (blank_page_nba_who): watch only
+    line("ml underdogs 24h+ out", dogs(first(old)))
+    line("ml underdogs 24h+ out, AFTER DEC 21", dogs(first(a[a.ts >= CLEAN])))
     signal("SIGNAL before costs", s[s.ts < CLEAN])
     signal("SIGNAL AFTER DEC 21", s[s.ts >= CLEAN])
 
