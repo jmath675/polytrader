@@ -15,7 +15,7 @@ LOOK, MIN_N, LOSS = 120, 50, -0.05
 
 
 def load(path):
-    e = E.drop_postponed(pd.read_csv(path))
+    e = E.read_copies(path)
     e = e[(e.n120 <= MAX_ENTRIES) & ((e.price - e.us_ask30).abs() <= 0.05 + 1e-9)].copy()   # further off = an empty book (engine.gate)
     e["own"] = e.payout / e.price - 1
     e["settled"] = e.ts + e.hours_before.clip(lower=0) * 3600 + 4 * 3600

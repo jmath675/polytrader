@@ -15,7 +15,7 @@ python -m backtest.pick_traders [skill|pairs|size|agree]
 import os, sys
 import numpy as np
 import pandas as pd
-from .engine import DATA, DAY, copy_roi, drop_postponed, gate, weeks_for
+from .engine import DATA, DAY, copy_roi, read_copies, gate, weeks_for
 
 SIZES = os.path.join(os.path.dirname(__file__), "copy_sizes.csv.gz")
 Z = 1.645
@@ -165,7 +165,7 @@ def agree(e, weeks, live0):
 
 
 def main(what):
-    raw = drop_postponed(pd.read_csv(DATA))
+    raw = read_copies(DATA)
     raw["settled"] = raw.ts + raw.hours_before.clip(lower=0) * 3600 + 4 * 3600
     raw["sport"], raw["ask"] = raw.title.str.split().str[0], raw.us_ask30
     e = raw[gate(raw)].copy()

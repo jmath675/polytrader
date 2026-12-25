@@ -19,7 +19,7 @@ python -m backtest.blank_page
 import os
 import numpy as np
 import pandas as pd
-from backtest.engine import FEE, copy_roi, drop_postponed
+from backtest.engine import FEE, copy_roi, read_copies
 
 DATA = os.path.join(os.path.dirname(__file__), "us_copies_wide.csv.gz")
 SPORTS = "nba mlb nhl cbb nfl cfb cs2 lol wnba dota2".split()   # two-way markets only: a soccer "no" has no clean other side
@@ -30,7 +30,7 @@ fee = lambda p: FEE * p * (1 - p)
 
 
 def load():
-    d = drop_postponed(pd.read_csv(DATA)).dropna(subset=["clv_c", "us_opp30", "us_before"])
+    d = read_copies(DATA).dropna(subset=["clv_c", "us_opp30", "us_before"])
     d["sport"], d["mt"] = d.title.str.split().str[0], d.title.str.split().str[1]
     d["ask"], d["other"] = d.us_ask30, d.us_opp30
     d["mid"], spread = (d.ask + 1 - d.other) / 2, d.ask + d.other - 1
