@@ -4,7 +4,7 @@ _Updated 2026-12-24. Where things stand now, not a log. Test numbers live in `id
 ## Live now
 - **Real copying is off (Dec 24, Josh): paper only.** `NEW_REAL_BUYS` in `config.py`. Open real bets still follow sells and settle. Polymarket US account limits and kill switch: `GO_LIVE.md`.
 - **The old live rule, now on paper:** `pairs_usgate`, the 5 best trader + sport pairs over 120 days (50+ copies, > 5%, shrunk return), one bet a game, re-picked weekly into `state/scout_pairs.json`.
-- **Weekly re-pick strategy, built for real $10 bets but off (`REPICK_REAL`):** picks in `state/repick.json`, limits in `GO_LIVE.md`. The edge needs copies within about 30s (`repick_live_timing`), so it runs in its own 3s loop (`polytrader/repick.py`). Next: time it on GitHub in a dry run.
+- **Weekly re-pick strategy, built for real $10 bets but off (`REPICK_REAL`):** picks in `state/repick.json`, limits in `GO_LIVE.md`. **Don't turn on: no edge once the US quotes are timed right (`repick_fixed_prices`).** Reusable: its 3s copy loop (`polytrader/repick.py`).
 - **Which bets:** trades they took themselves, pre-game, 15-85c, not in the last 15 min, US ask at or below their price.
 - **Off:** NBA moneyline favourites (`state/sectors.json`).
 - **Dec 23 audit: the maths is right, the edge is not there.** The +5.0% rebuilds exactly, but no-skill luck gets that close 1 time in 8 (`no_skill_check`), and the picks gain 0.3c on the closing price against a 1.5c fee, about -3% a bet (`live_rule_vs_close`). Bigger stakes, the trader's bet size and year-one winners add nothing after the fee (`unit_size`, `trader_size_groups`, `year_one_winners`).
