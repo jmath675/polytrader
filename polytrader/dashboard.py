@@ -134,11 +134,15 @@ def trader_form(seqs):
 
 
 REAL_WHY = {"real": "Real-money orders on Polymarket US, copied from the live books.",
-            "real_dry": "Dry run of the real-money path: what we would have bought on the live US order book. No money."}
+            "real_dry": "Dry run of the real-money path: what we would have bought on the live US order book. No money.",
+            "repick_real": "Real $10 bets of the weekly re-pick strategy.",
+            "repick_dry": "Dry run of the weekly re-pick strategy: what its $10 orders would have paid. No money."}
 
 
 def build():
     pf = json.load(open(os.path.join(C.STATE, "portfolio.json")))
+    if os.path.exists(rp := os.path.join(C.STATE, "repick_book.json")):   # the re-pick strategy keeps its own file
+        pf["books"].update(json.load(open(rp))["books"])
     # per (book, day): buys, buy_usd, closes, basis, pnl, wins, fees, skips, lim_fill, lim_res
     # + sum pnl^2, basis^2, pnl*basis per close (for the ROI uncertainty range)
     daily = defaultdict(lambda: [0, 0.0, 0, 0.0, 0.0, 0, 0.0, 0, 0, 0, 0.0, 0.0, 0.0])
@@ -237,7 +241,7 @@ def build():
         cfg = C.BOOKS.get(name, {})
         pos = bk.get("positions", {})
         books.append({
-            "name": name, "active": name in C.BOOKS or name == "real", "live": name == "real",
+            "name": name, "active": name in C.BOOKS or name in ("real", "repick_real"), "live": name in ("real", "repick_real"),
             "why": REAL_WHY.get(name) or getattr(C, "LIVE_BOOKS", {}).get(name) or getattr(C, "OUT_REASONS", {}).get(name, "Not reviewed."), "mode": cfg.get("mode", "?"), "stake": cfg.get("stake"),
             "source": cfg.get("source") or ("fixed wallets" if cfg.get("wallets") else "?"),
             "note": notes.get(name, ""), "start_cash": bk["start_cash"], "cash": round(bk["cash"], 2),
@@ -246,7 +250,7 @@ def build():
             "pending": len(bk.get("pending") or {}),
             "skips": sorted(skips[name].items(), key=lambda kv: -kv[1])[:6],
             # Dec 20 (user): manual trades in the real account kept apart from the bot's copies
-            "account": live_orders.account_split(bk) if name == "real" else None,
+            "account": live_orders.account_split(bk, pf["books"].get("repick_real")) if name == "real" else None,
         })
     r2 = lambda v: round(v, 4)
     rd = lambda a: {k: r2(v) for k, v in a.items()}
