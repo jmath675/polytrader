@@ -83,6 +83,9 @@ def walk(d):
         b = d[d.wk == w].copy()
         t, c, sd = skills(d[(d.settled < t0 + w * WEEK)])
         b["skill"] = b.trader.map(t).fillna(0) + pd.Series(c.reindex(pd.MultiIndex.from_frame(b[["trader", "sport"]])).values, b.index).fillna(0)
+        act = d[(d.settled < t0 + w * WEEK) & (d.ts > t0 + (w - 8) * WEEK)][["trader", "sport"]].drop_duplicates()   # rank only bettors active in the last 8 weeks
+        act["rank"] = (act.trader.map(t).values + c.reindex(pd.MultiIndex.from_frame(act)).fillna(0)).groupby(act.sport.values).rank(ascending=False).values
+        b["rank"] = b[["trader", "sport"]].merge(act, how="left")["rank"].values
         sds.append(sd); parts.append(b)
     s = crowd(pd.concat(parts).sort_values("ts"))
     s["pred"] = np.nan
@@ -147,6 +150,9 @@ def report(name, d):
     dogs = lambda q: q[(q.mt == "ml") & (q.px < .5) & (q.hours_before > 24)]   # found after seeing results (blank_page_nba_who): watch only
     line("ml underdogs 24h+ out", dogs(first(old)))
     line("ml underdogs 24h+ out, AFTER DEC 21", dogs(first(a[a.ts >= CLEAN])))
+    top3 = lambda q: first(q[(q.kind == "follow") & (q["rank"] <= 3)])   # 3 picked after seeing results (blank_page_topn): watch only
+    line("top 3 bettors", top3(old))
+    line("top 3 bettors, AFTER DEC 21", top3(a[a.ts >= CLEAN]))
     signal("SIGNAL before costs", s[s.ts < CLEAN])
     signal("SIGNAL AFTER DEC 21", s[s.ts >= CLEAN])
 
