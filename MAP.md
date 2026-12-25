@@ -42,7 +42,7 @@ All in `backtest/`, committed to git, so nothing here expires. One row = a trade
 | `us_copies_leans` | Main set plus specialists, 354k copies, already gated | No closing prices | `sector_leans_big_pool` |
 | `copy_sizes`, `copy_sizes_picked` | First-30s stake: 191 traders since Sep 2025; the 129 traders the live-style rules picked, Aug 2024 - Dec 2026 | Join on trader, ts, price; drop repeated keys | `own_size_walkforward`; `trader_size_groups` |
 | `us_copies_named` | 25k bets of HomeRunHazard and 13 other hand-picked traders, main set dates | Picked after seeing results. `hot` = HomeRunHazard was up $210k+ in 7 days | `retest.py` |
-| `resting_bets`, `resting_fills` | 13,116 bets of the live rule and 300 random traders with their US market, and when a resting order on each would have filled | `queue` = fills once 1,000 contracts trade at our price, a guess at our place in line | `resting_orders` |
+| `resting_bets`, `resting_fills` | 17,780 bets of the live rule, 300 random traders and the blank_page picks with their US market, and when a resting order on each would have filled | `queue` = fills once 1,000 contracts trade at our price, a guess at our place in line | `resting_orders`, `resting_orders_signal` |
 | `copy_wallets` | 10-character trader id to full wallet, for new API pulls |  | |
 
 - **What does a trader bet on, and does following or fading it pay:** `backtest/trader_rules.csv`, one row per trader + sport + bet (side or total), best rule fitted on their first 60% of bets.
