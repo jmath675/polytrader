@@ -273,9 +273,14 @@ def send(order):
 
 
 # ---- hooks called from run.handle --------------------------------------------------------------------------------------
-def _others(pf, name):
-    """Open real bets of the other real book: the two strategies share one account, so they never bet the same game."""
-    return list((pf["books"].get(name) or {}).get("positions", {}).values()) if live() else []
+def _others(name, file):
+    """Open real bets of the other strategy, which runs in its own process and file. They share one account, so they never bet the
+    same game. An unreadable file raises: no order goes out."""
+    path = os.path.join(C.STATE, file)
+    if not live() or not os.path.exists(path):
+        return []
+    with open(path) as f:
+        return list((json.load(f)["books"].get(name) or {}).get("positions", {}).values())
 
 
 def _book(pf):
@@ -294,7 +299,7 @@ def buy(pf, pid, base, us_slug, long, paper_px, log_fill, stake=None):
     if stopped():
         return log_order({**row, "status": "SKIP", "note": "STOP file present"})
     bk = _book(pf)
-    if any(p.get("event_slug") == base["event_slug"] for p in [*bk["positions"].values(), *_others(pf, "repick_real")]):
+    if any(p.get("event_slug") == base["event_slug"] for p in [*bk["positions"].values(), *_others("repick_real", "repick_book.json")]):
         return  # one real position per game: never both sides, never the same bet twice
     try:
         lg = load_ledger()
@@ -322,7 +327,7 @@ def buy(pf, pid, base, us_slug, long, paper_px, log_fill, stake=None):
     day = lg.setdefault("days", {}).setdefault(_day(), {"spent": 0.0, "orders": 0})
     day.setdefault("start_equity", eq[0] if eq else None)   # kept for the record; the stop uses start_bot_pnl
     day.setdefault("start_bot_pnl", bk["realized_pnl"])
-    open_usd = sum(p["cost"] + p["fee"] for p in [*bk["positions"].values(), *_others(pf, "repick_real")])
+    open_usd = sum(p["cost"] + p["fee"] for p in [*bk["positions"].values(), *_others("repick_real", "repick_book.json")])
     why = risk_block(lg, open_usd, max_cost, bk["realized_pnl"])
     if why:
         save_ledger(lg)
@@ -389,7 +394,7 @@ def buy_repick(pf, pid, base, us_slug, long, m, ask, paper_px, log_fill):
     row = {"mode": "live" if real else "dry", "book": name, "trader": base["trader"], "title": base["title"][:80], "us_slug": us_slug,
            "paper_px": paper_px, "trader_px": base["trader_price"]}
     skip = lambda why: log_order({**row, "status": "SKIP", "note": why})
-    if any(p.get("event_slug") == base["event_slug"] for p in [*bk["positions"].values(), *(_others(pf, "real") if real else [])]):
+    if any(p.get("event_slug") == base["event_slug"] for p in [*bk["positions"].values(), *(_others("real", "portfolio.json") if real else [])]):
         return
     if real and stopped():
         return skip("STOP file present")
@@ -422,7 +427,7 @@ def buy_repick(pf, pid, base, us_slug, long, m, ask, paper_px, log_fill):
         if held(us_slug):   # a bet we lost track of in a crash, or one Josh placed by hand
             return skip("the account already holds this market")
         day = lg.setdefault("days", {}).setdefault(_day(), {"spent": 0.0, "orders": 0})
-        all_open = sum(p["cost"] + p["fee"] for p in [*bk["positions"].values(), *_others(pf, "real")])
+        all_open = sum(p["cost"] + p["fee"] for p in [*bk["positions"].values(), *_others("real", "portfolio.json")])
         why = risk_block(lg, all_open, max_cost, None)   # shared account caps; the loss limit above is this strategy's own
         if why:
             return skip(why)

@@ -33,18 +33,20 @@ jobs:
           end=$(( $(date +%s) + 55*60 ))
           # live trade feed: queues watched traders' trades ~1s after they happen (polytrader/live.py)
           python -m polytrader.live 3360 > live.log 2>&1 &
+          # weekly re-pick strategy, own 3s loop. /tmp/state.lock keeps its writes out of the git steps
+          python -m polytrader.repick > repick.log 2>&1 &
+          repick=$!
           while [ "$(date +%s)" -lt "$end" ]; do
-            git pull --rebase -q origin "$GITHUB_REF_NAME" || true  # a bare pull fetches every branch: ~20 min of history on a fresh checkout
+            flock /tmp/state.lock git pull --rebase -q origin "$GITHUB_REF_NAME" || true  # a bare pull fetches every branch: ~20 min of history on a fresh checkout
             python -m polytrader.run || echo "cycle failed, continuing"
             # GitHub's own cron for the weekly pick is unreliable, so this loop covers it too
             today=$(date -u +%Y-%m-%d)
             if [ "$(date -u +%u)" = 1 ] && [ "$(date -u +%H)" -ge 12 ] && ! grep -q "$today" state/watchlist.json 2>/dev/null; then
               python -m polytrader.pick || echo "pick failed"
             fi
-            git add state
-            if ! git diff --cached --quiet; then
-              git commit -q -m "cycle $(date -u +%Y-%m-%dT%H:%MZ)"
-              git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q || echo "push failed, will retry next cycle"
+            if ! flock /tmp/state.lock bash -c 'git add state; git diff --cached --quiet'; then
+              flock /tmp/state.lock bash -c 'git add state; git commit -q -m "cycle $(date -u +%Y-%m-%dT%H:%MZ)"; git pull --rebase -q origin "$GITHUB_REF_NAME"' \
+                && git push -q || echo "push failed, will retry next cycle"
             fi
             # metrics dashboard (polytrader/dashboard.py): rebuild every ~30 min and publish it as a one-commit
             # gh-pages branch, so GitHub Pages serves it without a Pages build on every cycle commit to main
@@ -67,6 +69,10 @@ jobs:
               sleep 0.5
             done
           done
+          touch /tmp/repick_stop; wait $repick || true   # never leave a bet uncommitted: the next run would not know about it
+          git add state; git diff --cached --quiet || git commit -q -m "cycle $(date -u +%Y-%m-%dT%H:%MZ) end"
+          for i in 1 2 3; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q && break; sleep 5; done || true
+          echo "--- re-pick log (last 40 lines)"; tail -40 repick.log || true
           echo "--- live feed log (last 40 lines)"; tail -40 live.log || true
       - name: Start the next run (GitHub's schedule alone is unreliable)
         if: always()

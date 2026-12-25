@@ -170,7 +170,8 @@ os.environ.pop("POLYMARKET_LIVE_TRADING")
 print("follow sells ok")
 
 # --- weekly re-pick strategy (Dec 25): own switch, $10 stake, $200 total loss limit that stays tripped ---
-tmp2 = tempfile.mkdtemp()
+tmp2 = C.STATE = tempfile.mkdtemp()
+put = lambda f, name, pos: json.dump({"books": {name: {"positions": pos}}}, open(os.path.join(tmp2, f), "w"))   # the other strategy's file
 L.DIR, L.STOP, L.ORDERS = tmp2, os.path.join(tmp2, "STOP"), os.path.join(tmp2, "orders.csv")
 L.time.sleep = lambda s: None
 mk = {"status": "MARKET_STATUS_OPEN", "orderPriceMinTickSize": 0.001, "minimumTradeQty": 1}
@@ -204,8 +205,8 @@ go("e"); assert len(sent) == n + 2                                              
 C.REPICK = {**C.REPICK, "restart": 1}; rb["realized_pnl"] = -191.0
 go("f"); assert len(sent) == n + 3 and L.repick_left(rb) == 200                                     # Josh's restart begins a new $200
 open(L.STOP, "w").close(); go("s"); assert len(sent) == n + 3; os.remove(L.STOP)                    # the shared STOP file stops it too
-pf["books"]["real"]["positions"] = {"o": {"event_slug": "x1", "cost": 9, "fee": 0}}; go("x1"); assert len(sent) == n + 3   # not a game the old bets hold
-C.NEW_REAL_BUYS = True; L.buy(pf, "w:o2", base("f"), "aec-f", False, 0.5, fills.append); C.NEW_REAL_BUYS = False
+put("portfolio.json", "real", {"o": {"event_slug": "x1", "cost": 9, "fee": 0}}); go("x1"); assert len(sent) == n + 3   # not a game the old bets hold
+put("repick_book.json", "repick_real", rb["positions"]); C.NEW_REAL_BUYS = True; L.buy(pf, "w:o2", base("f"), "aec-f", False, 0.5, fills.append); C.NEW_REAL_BUYS = False
 assert len(sent) == n + 3                                                                           # nor the other way round
 L.send = lambda order: ("UNKNOWN", "", 0, None, 0, "timeout"); go("u"); assert 190 < L.repick_left(rb) < 191   # may have filled: counts as lost
 assert "w:u" not in rb["positions"]

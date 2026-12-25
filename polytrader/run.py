@@ -158,8 +158,6 @@ def _book_wallets(name, cfg):
     scout = load(os.path.join(C.STATE, "scout.json"), {})
     if cfg.get("source") == "scout":
         return {w: v["name"] for w, v in scout.get("pool", {}).items()}
-    if cfg.get("source") == "repick":
-        return {x["wallet"]: x["name"] for x in repick_now()}
     if cfg.get("source") in C.SLICE_SOURCES:
         return {x["wallet"]: x["name"] for x in load(os.path.join(C.STATE, cfg["source"] + ".json"), {}).get("slices", [])}
     if cfg.get("source") == "scout_us":
@@ -338,7 +336,22 @@ def main(fast=False):
     except Exception as e:
         print(f"cashout track error: {e}")
 
-    # 4: settlement (one gamma call per 40 markets)
+    settle_all(pf)   # 4
+
+    pf["last_run_utc"] = iso(now_ts())
+    save(PORTFOLIO, pf)
+    bench._save()
+    if _cache is not None:
+        save(MARKETS, _cache)
+    for bname, bk in pf["books"].items():
+        locked = sum(p["cost"] + p["fee"] for p in bk["positions"].values())
+        print(f"[{bname}] cash ${bk['cash']:.2f}  open {len(bk['positions'])} (${locked:.2f} tied up)  "
+              f"resting orders {len(bk['pending'])}  "
+              f"realized ${bk['realized_pnl']:.2f}")
+
+
+def settle_all(pf):
+    """Settle positions whose market has resolved (one gamma call per 40 markets)."""
     conds = sorted({p["condition_id"] for bk in pf["books"].values() for p in bk["positions"].values() if p["condition_id"]})
     mk = {}
     for i in range(0, len(conds), 40):
@@ -357,17 +370,6 @@ def main(fast=False):
                     live_orders.repick_left(bk)
             except Exception as e:
                 print(f"[{bname}] settle error {p['title']}: {e}")
-
-    pf["last_run_utc"] = iso(now_ts())
-    save(PORTFOLIO, pf)
-    bench._save()
-    if _cache is not None:
-        save(MARKETS, _cache)
-    for bname, bk in pf["books"].items():
-        locked = sum(p["cost"] + p["fee"] for p in bk["positions"].values())
-        print(f"[{bname}] cash ${bk['cash']:.2f}  open {len(bk['positions'])} (${locked:.2f} tied up)  "
-              f"resting orders {len(bk['pending'])}  "
-              f"realized ${bk['realized_pnl']:.2f}")
 
 
 def handle(bk, bname, cfg, wallet, trader, tr):
@@ -468,7 +470,7 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                 return
         if cfg.get("source") == "repick":  # like the backtest: only their first taken buy of this outcome, and never both sides
             from .scout import entries_for
-            e = next((e for e in entries_for(wallet, tr["timestamp"] - 45 * 86400) if str(e["token_id"]) == token), None)
+            e = next((e for e in entries_for(wallet, tr["timestamp"] - 45 * 86400, now_ts() + 60) if str(e["token_id"]) == token), None)
             if not e or e["timestamp"] != tr["timestamp"] or e["other_side_held"]:
                 return
         if cfg.get("skip_if_other_side") and api.holds_other_side(wallet, cond, token):
@@ -518,6 +520,9 @@ def handle(bk, bname, cfg, wallet, trader, tr):
             log_fill({**base, "action": "SKIP", "category": mi["category"], "note": "out of paper cash"})
             return
         age_min = (now_ts() - tr["timestamp"]) / 60
+        if age_min > cfg.get("max_age_s", 9e9) / 60:
+            log_fill({**base, "action": "SKIP", "category": mi["category"], "note": f"seen too late ({age_min * 60:.0f}s after their trade)"})
+            return
         if age_min > C.MAX_TRADE_AGE_MIN:
             log_fill({**base, "action": "SKIP", "category": mi["category"],
                       "note": f"seen too late ({age_min:.0f} min after their trade)"})
@@ -596,7 +601,7 @@ def handle(bk, bname, cfg, wallet, trader, tr):
         if cfg.get("source") == "repick":   # the real (or dry-run) $10 order
             try:
                 from . import us_prices
-                p30 = us_prices.us_ask(pick[0], "long" if pick[1] else "short", tr["timestamp"] + 30)
+                p30 = us_prices.us_ask(pick[0], "long" if pick[1] else "short", tr["timestamp"] + 30) if now_ts() >= tr["timestamp"] + 30 else None
                 live_orders.buy_repick(_PF, pid, {**base, "category": mi["category"]}, *pick, q[0], usp, p30, log_fill)
             except Exception as e:
                 print(f"re-pick order error on {base['title']}: {type(e).__name__} {e}")

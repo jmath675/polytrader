@@ -141,6 +141,8 @@ REAL_WHY = {"real": "Real-money orders on Polymarket US, copied from the live bo
 
 def build():
     pf = json.load(open(os.path.join(C.STATE, "portfolio.json")))
+    if os.path.exists(rp := os.path.join(C.STATE, "repick_book.json")):   # the re-pick strategy keeps its own file
+        pf["books"].update(json.load(open(rp))["books"])
     # per (book, day): buys, buy_usd, closes, basis, pnl, wins, fees, skips, lim_fill, lim_res
     # + sum pnl^2, basis^2, pnl*basis per close (for the ROI uncertainty range)
     daily = defaultdict(lambda: [0, 0.0, 0, 0.0, 0.0, 0, 0.0, 0, 0, 0, 0.0, 0.0, 0.0])
