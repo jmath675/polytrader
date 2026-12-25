@@ -3,9 +3,9 @@
 import heapq,sys
 import numpy as np,pandas as pd
 from polytrader.scout import PAIR_MAX_ENTRIES
-from .engine import DATA,DAY,drop_postponed,read_copies,gate,weeks_for,copy_roi
+from .engine import DATA,DAY,drop_postponed,read_copies,first_quote_after,gate,weeks_for,copy_roi
 def run(favs_in_score=True,postponed=True,skip_score=False,step0=None,order='pair first'):
-    d=pd.read_csv(DATA)
+    d=first_quote_after(pd.read_csv(DATA))
     if postponed:d=drop_postponed(d)
     d=d.assign(ask=d.us_ask30);d=d[gate(d)].copy();d['roi']=copy_roi(d.ask,d.payout)
     d['settled']=d.ts+d.hours_before.clip(lower=0)*3600+4*3600;d['sport']=d.title.str.split().str[0];d=d.reset_index(drop=True)
