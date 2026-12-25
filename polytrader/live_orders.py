@@ -273,6 +273,11 @@ def send(order):
 
 
 # ---- hooks called from run.handle --------------------------------------------------------------------------------------
+def _others(pf, name):
+    """Open real bets of the other real book: the two strategies share one account, so they never bet the same game."""
+    return list((pf["books"].get(name) or {}).get("positions", {}).values()) if live() else []
+
+
 def _book(pf):
     return pf["books"].setdefault(book_name(), {"cash": C.REAL["bankroll"], "start_cash": C.REAL["bankroll"],
                                                 "realized_pnl": 0.0, "fees": 0.0, "positions": {}, "pending": {}})
@@ -289,7 +294,7 @@ def buy(pf, pid, base, us_slug, long, paper_px, log_fill, stake=None):
     if stopped():
         return log_order({**row, "status": "SKIP", "note": "STOP file present"})
     bk = _book(pf)
-    if any(p.get("event_slug") == base["event_slug"] for p in bk["positions"].values()):
+    if any(p.get("event_slug") == base["event_slug"] for p in [*bk["positions"].values(), *_others(pf, "repick_real")]):
         return  # one real position per game: never both sides, never the same bet twice
     try:
         lg = load_ledger()
@@ -317,7 +322,7 @@ def buy(pf, pid, base, us_slug, long, paper_px, log_fill, stake=None):
     day = lg.setdefault("days", {}).setdefault(_day(), {"spent": 0.0, "orders": 0})
     day.setdefault("start_equity", eq[0] if eq else None)   # kept for the record; the stop uses start_bot_pnl
     day.setdefault("start_bot_pnl", bk["realized_pnl"])
-    open_usd = sum(p["cost"] + p["fee"] for p in bk["positions"].values())
+    open_usd = sum(p["cost"] + p["fee"] for p in [*bk["positions"].values(), *_others(pf, "repick_real")])
     why = risk_block(lg, open_usd, max_cost, bk["realized_pnl"])
     if why:
         save_ledger(lg)
@@ -366,7 +371,7 @@ def repick_left(bk):
     whatever its open bets do later, until config.REPICK["restart"] is raised; that starts a new count."""
     k = str(C.REPICK["restart"])
     base = bk.setdefault("stop_base", {}).setdefault(k, bk["realized_pnl"])
-    left = C.REPICK["stop_usd"] + bk["realized_pnl"] - base
+    left = C.REPICK["stop_usd"] + bk["realized_pnl"] - base - bk.get("unknown", {}).get(k, 0)   # unknown = orders that may have filled: counted as lost
     if left < C.REPICK["stake"] and k not in bk.setdefault("stopped", []):
         bk["stopped"].append(k)
         print(f"RE-PICK STRATEGY STOPPED: down ${base - bk['realized_pnl']:.0f}")
@@ -384,7 +389,7 @@ def buy_repick(pf, pid, base, us_slug, long, m, ask, paper_px, log_fill):
     row = {"mode": "live" if real else "dry", "book": name, "trader": base["trader"], "title": base["title"][:80], "us_slug": us_slug,
            "paper_px": paper_px, "trader_px": base["trader_price"]}
     skip = lambda why: log_order({**row, "status": "SKIP", "note": why})
-    if any(p.get("event_slug") == base["event_slug"] for p in bk["positions"].values()):
+    if any(p.get("event_slug") == base["event_slug"] for p in [*bk["positions"].values(), *(_others(pf, "real") if real else [])]):
         return
     if real and stopped():
         return skip("STOP file present")
@@ -417,7 +422,7 @@ def buy_repick(pf, pid, base, us_slug, long, m, ask, paper_px, log_fill):
         if held(us_slug):   # a bet we lost track of in a crash, or one Josh placed by hand
             return skip("the account already holds this market")
         day = lg.setdefault("days", {}).setdefault(_day(), {"spent": 0.0, "orders": 0})
-        all_open = sum(p["cost"] + p["fee"] for n in ("real", "repick_real") for p in (pf["books"].get(n) or {}).get("positions", {}).values())
+        all_open = sum(p["cost"] + p["fee"] for p in [*bk["positions"].values(), *_others(pf, "real")])
         why = risk_block(lg, all_open, max_cost, None)   # shared account caps; the loss limit above is this strategy's own
         if why:
             return skip(why)
@@ -427,6 +432,9 @@ def buy_repick(pf, pid, base, us_slug, long, m, ask, paper_px, log_fill):
         lg["last_order_ts"] = time.time()
         save_ledger(lg)
         status, oid, fq, fpx, fee, note = send(order)
+        if status == "UNKNOWN":
+            u, k = bk.setdefault("unknown", {}), str(C.REPICK["restart"])
+            u[k] = u.get(k, 0) + max_cost
         our_px = (fpx if long else 1 - fpx) if fpx is not None else None
     log_order({**row, "status": status, "order_id": oid, "filled_qty": fq, "fill_px": our_px, "fee": round(fee, 4),
                "slip_c": round((our_px - paper_px) * 100, 2) if our_px is not None and paper_px else "", "note": note})

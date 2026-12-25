@@ -204,6 +204,11 @@ go("e"); assert len(sent) == n + 2                                              
 C.REPICK = {**C.REPICK, "restart": 1}; rb["realized_pnl"] = -191.0
 go("f"); assert len(sent) == n + 3 and L.repick_left(rb) == 200                                     # Josh's restart begins a new $200
 open(L.STOP, "w").close(); go("s"); assert len(sent) == n + 3; os.remove(L.STOP)                    # the shared STOP file stops it too
+pf["books"]["real"]["positions"] = {"o": {"event_slug": "x1", "cost": 9, "fee": 0}}; go("x1"); assert len(sent) == n + 3   # not a game the old bets hold
+C.NEW_REAL_BUYS = True; L.buy(pf, "w:o2", base("f"), "aec-f", False, 0.5, fills.append); C.NEW_REAL_BUYS = False
+assert len(sent) == n + 3                                                                           # nor the other way round
+L.send = lambda order: ("UNKNOWN", "", 0, None, 0, "timeout"); go("u"); assert 190 < L.repick_left(rb) < 191   # may have filled: counts as lost
+assert "w:u" not in rb["positions"]
 C.REPICK_REAL = False; go("z"); assert len(sent) == n + 3
 os.environ.pop("POLYMARKET_LIVE_TRADING")
 print("re-pick limits ok")

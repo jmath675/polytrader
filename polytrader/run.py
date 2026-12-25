@@ -353,6 +353,8 @@ def main(fast=False):
         for pid, p in list(bk["positions"].items()):
             try:
                 settle(bk, bname, pid, p, mk.get(p["condition_id"]))
+                if bname.startswith("repick_"):   # trip the loss limit on the losing bet itself, not at the next buy
+                    live_orders.repick_left(bk)
             except Exception as e:
                 print(f"[{bname}] settle error {p['title']}: {e}")
 
