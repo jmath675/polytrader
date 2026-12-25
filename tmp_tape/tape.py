@@ -6,7 +6,7 @@ def rng(f,a,b):
     if not hasattr(L,'s'):L.s=requests.Session();L.s.headers['User-Agent']='Mozilla/5.0'
     for i in range(5):
         try:
-            r=L.s.get(U+f,headers={'Range':f'bytes={a}-{b-1}'},timeout=60)
+            r=L.s.get(U+f,headers={'Range':f'bytes={a}-{b-1}'},timeout=(10,40))
             if r.status_code==206:return r.content
         except requests.RequestException:pass
         time.sleep(1+i)
@@ -36,6 +36,15 @@ def one(r):
     return dict(event=r.event,ok=ok,t=out)
 b=pd.read_csv('esports_gap_bets.csv');b=b[b.rule==3].sample(frac=1,random_state=1);n=int(sys.argv[1])
 b=pd.concat([b[b.start>=pd.Timestamp('2026-10-01').timestamp()],b[b.start<pd.Timestamp('2026-10-01').timestamp()]]).iloc[:n]
-t0=time.time()
-with ThreadPoolExecutor(20) as ex:R=list(ex.map(one,b.itertuples()))
-import gzip;json.dump(R,gzip.open('tape2.json.gz','wt'));print(len(R),sum(x['ok'] for x in R),sum(bool(x['t']) for x in R),round(time.time()-t0))
+t0=time.time();R=[];BUDGET=13*60
+from concurrent.futures import as_completed
+import gzip,os
+ex=ThreadPoolExecutor(8)
+F=[ex.submit(one,r) for r in b.itertuples()]
+try:
+    for f in as_completed(F,timeout=BUDGET):
+        R.append(f.result())
+        if len(R)%20==0: print(len(R),round(time.time()-t0),flush=True)
+except Exception as e: print('stopped',repr(e)[:80])
+json.dump(R,gzip.open('tape2.json.gz','wt'));print(len(R),sum(x['ok'] for x in R),sum(bool(x['t']) for x in R),round(time.time()-t0),flush=True)
+os._exit(0)
