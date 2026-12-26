@@ -1716,8 +1716,8 @@
    "start_cash": 10000.0
   },
   "homerunhazard": {
-   "cash": 3879.7629026476443,
-   "fees": 3269.745406746651,
+   "cash": 3869.7629026476443,
+   "fees": 3270.0290278467396,
    "pending": {},
    "positions": {
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:457506924390701618390271150023581153648371613969820037747831525538200027136": {
@@ -3544,6 +3544,22 @@
      "trader_price": 0.6100000001,
      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
     },
+    "0x5268527977f700f9bf9b6d5cd843859e4e70135d:735715845257266382974287458078516679118684312647708122064823987845575213057": {
+     "category": "Sports",
+     "condition_id": "0x01a066816244f13ac38fb8f8b04c1f82d3000000000000000000000000000000",
+     "cost": 9.71637889991158,
+     "event_slug": "nfl-la-sea-2026-12-26",
+     "fee": 0.28362110008841906,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-26 00:51",
+     "outcome": "Rams",
+     "shares": 16.75237741364066,
+     "title": "Spread: Seahawks (-6.5)",
+     "token_id": "735715845257266382974287458078516679118684312647708122064823987845575213057",
+     "trader": "HomeRunHazard",
+     "trader_price": 0.57,
+     "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+    },
     "0x5268527977f700f9bf9b6d5cd843859e4e70135d:738060651908879734899805172566315328028447621523727638319514169347642753024": {
      "category": "Sports",
      "condition_id": "0x01a1ba3f18ae2f42ddfd3f6351edff13db000000000000000000000000000000",
@@ -5031,8 +5047,8 @@
    "start_cash": 10000.0
   },
   "millionaires": {
-   "cash": 4200.571209277318,
-   "fees": 2526.771655342193,
+   "cash": 4200.573046093949,
+   "fees": 2526.771722840641,
    "pending": {},
    "positions": {
     "0x629bc4a1e53e1d475beb7ea3d388791e96dd995a:55764212211467781322980371912612507865974994976253196346176314491480419639168": {
@@ -6302,13 +6318,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:709327414545944914607885580792711185525975133048294641700732859564930629632": {
      "category": "Sports",
      "condition_id": "0x0191771016bee3dd40be3ba0027180c760000000000000000000000000000000",
-     "cost": 0.02107899877636168,
+     "cost": 0.0189415022585172,
      "event_slug": "nba-okc-min-2026-12-25",
-     "fee": 0.0006592456867307116,
+     "fee": 0.0005923954831351254,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-24 08:24",
      "outcome": "Over",
-     "shares": 0.03832545232065776,
+     "shares": 0.03443909501548596,
      "title": "Thunder vs. Timberwolves: O/U 223.5",
      "token_id": "709327414545944914607885580792711185525975133048294641700732859564930629632",
      "trader": "VeryLucky888",
@@ -7436,13 +7452,32 @@
      "wallet": "0xf705fa045201391d9632b7f3cde06a5e24453ca7"
     }
    },
-   "realized_pnl": -4489.940378281347,
+   "realized_pnl": -4489.9407458114365,
    "start_cash": 10000.0
   },
   "millionaires_limit": {
    "cash": 9475.473026892005,
    "fees": 116.43907260197602,
    "pending": {
+    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:642092246137340739221625990438358822246353473026971150116774555554183905281": {
+     "bid": 0.47,
+     "book": "millionaires_limit",
+     "budget": 10.0,
+     "category": "Sports",
+     "condition_id": "0x016b694d163964cead4427537aef89b6e3000000000000000000000000000000",
+     "event_slug": "nba-okc-min-2026-12-25",
+     "market_slug": "nba-okc-min-2026-12-25-points-lamelo-ball-22pt5",
+     "outcome": "No",
+     "posted_ts": 1798246431,
+     "time_utc": "2026-12-26 00:50",
+     "title": "LaMelo Ball: Points O/U 22.5",
+     "token_id": "642092246137340739221625990438358822246353473026971150116774555554183905281",
+     "trade_ts": 1798246225,
+     "trader": "VeryLucky888",
+     "trader_price": 0.47,
+     "tx": "0xa8d6f313058caa97f2054311f19a16ef82748f30f699af5e29a8a9b8254e130c",
+     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+    },
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:708950661144926783617433531227602093776728656314345451825936311992264425473": {
      "bid": 0.48,
      "book": "millionaires_limit",
@@ -7500,43 +7535,24 @@
      "tx": "0xd5932909c3d0afd038c0061915660bfb7c5f1c186d2a596f1f111d07108582cb",
      "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
     },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:859477342310478848836939227304916727502667790475440098405787711889609850880": {
-     "bid": 0.440000001,
+    "0x9f2fe025f84839ca81dd8e0338892605702d2ca8:696850315041837046233482203298407292774082102789674132765818358651569569792": {
+     "bid": 0.4300000033,
      "book": "millionaires_limit",
      "budget": 10.0,
      "category": "Sports",
-     "condition_id": "0x01e6726a71dad00390f59559b8efeac231000000000000000000000000000000",
-     "event_slug": "nba-okc-min-2026-12-25",
-     "market_slug": "nba-okc-min-2026-12-25-spread-home-5pt5",
-     "outcome": "Timberwolves",
-     "posted_ts": 1798244613,
-     "time_utc": "2026-12-26 00:22",
-     "title": "Spread: Timberwolves (-5.5)",
-     "token_id": "859477342310478848836939227304916727502667790475440098405787711889609850880",
-     "trade_ts": 1798244578,
-     "trader": "VeryLucky888",
-     "trader_price": 0.440000001,
-     "tx": "0x8815502066fda785eb937b2b0e0b4b706322d786aafe42c082e557cf9ccb441d",
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-    },
-    "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:875792693810449390298559450265659988752452306115907974680427879383271735297": {
-     "bid": 0.5700000009,
-     "book": "millionaires_limit",
-     "budget": 10.0,
-     "category": "Sports",
-     "condition_id": "0x01efae5c77518f26bef9a574ecfcba7fb7000000000000000000000000000000",
-     "event_slug": "nba-okc-min-2026-12-25",
-     "market_slug": "nba-okc-min-2026-12-25-1h-spread-home-4pt5",
-     "outcome": "Thunder",
-     "posted_ts": 1798244477,
-     "time_utc": "2026-12-26 00:19",
-     "title": "1H Spread: Timberwolves (-4.5)",
-     "token_id": "875792693810449390298559450265659988752452306115907974680427879383271735297",
-     "trade_ts": 1798244342,
-     "trader": "VeryLucky888",
-     "trader_price": 0.5700000009,
-     "tx": "0x9943b6b23b745201dd3a98e04d9f804a8c8e3c0378523ef2be23f143359d450a",
-     "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+     "condition_id": "0x018a673ebf22422b974d9837e2ae6ea810000000000000000000000000000000",
+     "event_slug": "nfl-la-sea-2026-12-26",
+     "market_slug": "nfl-la-sea-2026-12-26-total-40pt5",
+     "outcome": "Over",
+     "posted_ts": 1798246431,
+     "time_utc": "2026-12-26 00:51",
+     "title": "Rams vs. Seahawks: O/U 40.5",
+     "token_id": "696850315041837046233482203298407292774082102789674132765818358651569569792",
+     "trade_ts": 1798246298,
+     "trader": "surfandturf",
+     "trader_price": 0.4300000033,
+     "tx": "0x4eee8d3d3df62992585f232da23781a707970863f916e16bd08e179e43188212",
+     "wallet": "0x9f2fe025f84839ca81dd8e0338892605702d2ca8"
     }
    },
    "positions": {
@@ -7897,8 +7913,8 @@
    "start_cash": 10000.0
   },
   "millionaires_mid": {
-   "cash": 8458.052095852721,
-   "fees": 733.1010494105045,
+   "cash": 8458.053932669352,
+   "fees": 733.1011169089525,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1065837461615838619062571336532349901378433266517198050883962525074363252737": {
@@ -8224,13 +8240,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:709327414545944914607885580792711185525975133048294641700732859564930629632": {
      "category": "Sports",
      "condition_id": "0x0191771016bee3dd40be3ba0027180c760000000000000000000000000000000",
-     "cost": 0.02107899877636168,
+     "cost": 0.0189415022585172,
      "event_slug": "nba-okc-min-2026-12-25",
-     "fee": 0.0006592456867307116,
+     "fee": 0.0005923954831351254,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-24 08:24",
      "outcome": "Over",
-     "shares": 0.03832545232065776,
+     "shares": 0.03443909501548596,
      "title": "Thunder vs. Timberwolves: O/U 223.5",
      "token_id": "709327414545944914607885580792711185525975133048294641700732859564930629632",
      "trader": "VeryLucky888",
@@ -8446,12 +8462,12 @@
      "wallet": "0x9f2fe025f84839ca81dd8e0338892605702d2ca8"
     }
    },
-   "realized_pnl": -1252.9871214849416,
+   "realized_pnl": -1252.9874890150315,
    "start_cash": 10000.0
   },
   "millionaires_rules": {
-   "cash": 5569.196485477517,
-   "fees": 2011.2412408621403,
+   "cash": 5569.198322294148,
+   "fees": 2011.2413083605884,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1065837461615838619062571336532349901378433266517198050883962525074363252737": {
@@ -9609,13 +9625,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:709327414545944914607885580792711185525975133048294641700732859564930629632": {
      "category": "Sports",
      "condition_id": "0x0191771016bee3dd40be3ba0027180c760000000000000000000000000000000",
-     "cost": 0.02107899877636168,
+     "cost": 0.0189415022585172,
      "event_slug": "nba-okc-min-2026-12-25",
-     "fee": 0.0006592456867307116,
+     "fee": 0.0005923954831351254,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-24 08:24",
      "outcome": "Over",
-     "shares": 0.03832545232065776,
+     "shares": 0.03443909501548596,
      "title": "Thunder vs. Timberwolves: O/U 223.5",
      "token_id": "709327414545944914607885580792711185525975133048294641700732859564930629632",
      "trader": "VeryLucky888",
@@ -10567,7 +10583,7 @@
      "wallet": "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029"
     }
    },
-   "realized_pnl": -3278.9284218519883,
+   "realized_pnl": -3278.9287893820783,
    "start_cash": 10000.0
   },
   "millionaires_usgate": {
@@ -10579,8 +10595,8 @@
    "start_cash": 10000.0
   },
   "millionaires_usgate1c": {
-   "cash": 7173.574630675493,
-   "fees": 1664.9122171894505,
+   "cash": 7173.576644388349,
+   "fees": 1664.9122911883953,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1065837461615838619062571336532349901378433266517198050883962525074363252737": {
@@ -11578,13 +11594,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:709327414545944914607885580792711185525975133048294641700732859564930629632": {
      "category": "Sports",
      "condition_id": "0x0191771016bee3dd40be3ba0027180c760000000000000000000000000000000",
-     "cost": 0.021008209193614295,
+     "cost": 0.018877891028414907,
      "event_slug": "nba-okc-min-2026-12-25",
-     "fee": 0.0007300352694780968,
+     "fee": 0.0006560067132374181,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-25 06:17",
      "outcome": "Over",
-     "shares": 0.04201641838722869,
+     "shares": 0.037755782056829904,
      "title": "Thunder vs. Timberwolves: O/U 223.5",
      "token_id": "709327414545944914607885580792711185525975133048294641700732859564930629632",
      "trader": "VeryLucky888",
@@ -12200,12 +12216,12 @@
      "wallet": "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029"
     }
    },
-   "realized_pnl": -1922.8770735742442,
+   "realized_pnl": -1922.8772642081085,
    "start_cash": 10000.0
   },
   "millionaires_usgate2c": {
-   "cash": 6334.930326522449,
-   "fees": 2046.179945904297,
+   "cash": 6334.93216333908,
+   "fees": 2046.180013402745,
    "pending": {},
    "positions": {
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:1065837461615838619062571336532349901378433266517198050883962525074363252737": {
@@ -13507,13 +13523,13 @@
     "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294:709327414545944914607885580792711185525975133048294641700732859564930629632": {
      "category": "Sports",
      "condition_id": "0x0191771016bee3dd40be3ba0027180c760000000000000000000000000000000",
-     "cost": 0.02107899877636168,
+     "cost": 0.0189415022585172,
      "event_slug": "nba-okc-min-2026-12-25",
-     "fee": 0.0006592456867307117,
+     "fee": 0.0005923954831351256,
      "fee_rate": 0.0695,
      "opened_utc": "2026-12-24 08:24",
      "outcome": "Over",
-     "shares": 0.03832545232065776,
+     "shares": 0.03443909501548596,
      "title": "Thunder vs. Timberwolves: O/U 223.5",
      "token_id": "709327414545944914607885580792711185525975133048294641700732859564930629632",
      "trader": "VeryLucky888",
@@ -14321,7 +14337,7 @@
      "wallet": "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029"
     }
    },
-   "realized_pnl": -2492.6389277862336,
+   "realized_pnl": -2492.6392953163236,
    "start_cash": 10000.0
   },
   "monthly_picks": {
@@ -14935,40 +14951,11 @@
    "start_cash": 10000.0
   },
   "pairs_usgate": {
-   "cash": 9990.0,
-   "fees": 0.2606019434968822,
+   "cash": 10005.819483653935,
+   "fees": 0.2617014740282026,
    "pending": {},
-   "positions": {
-    "0xd2655a6685532f307475a7387cb7324514905521:891501638392848686353378626032049455870878961675864952636146600887120297984": {
-     "category": "Sports",
-     "co_checks": 104,
-     "co_hit": {
-      "0.30": [
-       0.297,
-       900000.0
-      ]
-     },
-     "co_last": 0.999,
-     "co_max": 0.999,
-     "co_min": 0.234,
-     "condition_id": "0x01f892719ad0ada27217208edd5658f805000000000000000000000000000000",
-     "cost": 9.739398056503118,
-     "event_slug": "nfl-buf-den-2026-12-25",
-     "fee": 0.2606019434968822,
-     "fee_rate": 0.0695,
-     "opened_utc": "2026-12-25 20:27",
-     "outcome": "Bills",
-     "shares": 15.83641960407011,
-     "title": "Bills vs. Broncos",
-     "token_id": "891501638392848686353378626032049455870878961675864952636146600887120297984",
-     "trader": "tirelesstracker",
-     "trader_price": 0.6199999984,
-     "us_long": true,
-     "us_slug": "aec-nfl-buf-den-2026-12-25-v2",
-     "wallet": "0xd2655a6685532f307475a7387cb7324514905521"
-    }
-   },
-   "realized_pnl": 0.0,
+   "positions": {},
+   "realized_pnl": 5.81948365393472,
    "start_cash": 10000.0
   },
   "real": {
@@ -14988,8 +14975,8 @@
    "start_cash": 2000
   },
   "slices_usgate": {
-   "cash": 9899.354469745402,
-   "fees": 32.44081666965833,
+   "cash": 9915.05168954941,
+   "fees": 32.441907702261474,
    "pending": {},
    "positions": {
     "0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8:724722255828213784593290323102649934899945067000061562788675831958528327680": {
@@ -15008,22 +14995,6 @@
      "trader_price": 0.3899999999,
      "wallet": "0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8"
     },
-    "0xd2655a6685532f307475a7387cb7324514905521:891501638392848686353378626032049455870878961675864952636146600887120297984": {
-     "category": "Sports",
-     "condition_id": "0x01f892719ad0ada27217208edd5658f805000000000000000000000000000000",
-     "cost": 9.74269541411327,
-     "event_slug": "nfl-buf-den-2026-12-25",
-     "fee": 0.25730458588673144,
-     "fee_rate": 0.0695,
-     "opened_utc": "2026-12-22 11:10",
-     "outcome": "Bills",
-     "shares": 15.714024861473014,
-     "title": "Bills vs. Broncos",
-     "token_id": "891501638392848686353378626032049455870878961675864952636146600887120297984",
-     "trader": "tirelesstracker",
-     "trader_price": 0.6199999997,
-     "wallet": "0xd2655a6685532f307475a7387cb7324514905521"
-    },
     "0xec31979eb472b4dbf924a150af38c835b3ee845a:859477342310478848836939227304916727502667790475440098405787711889609850880": {
      "category": "Sports",
      "condition_id": "0x01e6726a71dad00390f59559b8efeac231000000000000000000000000000000",
@@ -15041,7 +15012,7 @@
      "wallet": "0xec31979eb472b4dbf924a150af38c835b3ee845a"
     }
    },
-   "realized_pnl": -70.64553025459406,
+   "realized_pnl": -64.94831045058567,
    "start_cash": 10000.0
   },
   "sports_usgate": {
@@ -15772,7 +15743,7 @@
   "both_usgate:0xb6f16c6d561411d80e217bb9545e188b1d99eb10": 1798242353,
   "both_usgate:0xc34cd27593243598c66a9a2820f37bcfb87c2e29": 1798019957,
   "both_usgate:0xcf4916821aca8e6a8fb68fcdd235a9a62a60dbd8": 1798019957,
-  "both_usgate:0xd2655a6685532f307475a7387cb7324514905521": 1798234990,
+  "both_usgate:0xd2655a6685532f307475a7387cb7324514905521": 1798246349,
   "both_usgate:0xe8c4d68aff65b38cac46987b9b65e01eb47d395d": 1798140350,
   "both_usgate:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1798219129,
   "both_usgate:0xeb4efd30fe320d938e511a1298c751fe10c7c3c3": 1798229471,
@@ -15883,7 +15854,7 @@
   "consistent:0x4892c821a5b14fff5972f7e509d2db2f752f5661": 1797250428,
   "consistent:0x4f0eaecdea458c5ec4a248ce6a8443975bae0200": 1797177964,
   "consistent:0x5091f69b787e121e036d865cd1c4d55ad61e215c": 1798076268,
-  "consistent:0x6202b366439f96c44ada05ca9f2972826be39794": 1798246180,
+  "consistent:0x6202b366439f96c44ada05ca9f2972826be39794": 1798246349,
   "consistent:0x620f9b1d13960f1380fc7abd7d556dedfe52512b": 1796590344,
   "consistent:0x6b707305c410f4c2ae4e2c1c08406abb40b34828": 1798232425,
   "consistent:0x7056f248c5098cce2fb0a062cdd2ab0f8318c95c": 1797853914,
@@ -15903,7 +15874,7 @@
   "consistent:0xb14d2301f9efb07805f82c7348c1f38721395b38": 1798246138,
   "consistent:0xb320a88b354b77e5d6e26580b82105c976141acb": 1796264562,
   "consistent:0xb74e920c94f3d41843c5da4090b3d6155d5f62fd": 1796381382,
-  "consistent:0xb9c83c0c351242edfae496a23f3072682cbe1c32": 1798244267,
+  "consistent:0xb9c83c0c351242edfae496a23f3072682cbe1c32": 1798246262,
   "consistent:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796636747,
   "consistent:0xbe5334f738b8df35ae2885fbbd552fe2bafbc1db": 1797002031,
   "consistent:0xc4a68d127318fd917a188c35e839a0707e374e4e": 1796645278,
@@ -15949,7 +15920,7 @@
   "consistent_limit:0x4892c821a5b14fff5972f7e509d2db2f752f5661": 1797250428,
   "consistent_limit:0x4f0eaecdea458c5ec4a248ce6a8443975bae0200": 1797177964,
   "consistent_limit:0x5091f69b787e121e036d865cd1c4d55ad61e215c": 1798076268,
-  "consistent_limit:0x6202b366439f96c44ada05ca9f2972826be39794": 1798246180,
+  "consistent_limit:0x6202b366439f96c44ada05ca9f2972826be39794": 1798246349,
   "consistent_limit:0x620f9b1d13960f1380fc7abd7d556dedfe52512b": 1796590344,
   "consistent_limit:0x6b707305c410f4c2ae4e2c1c08406abb40b34828": 1798232425,
   "consistent_limit:0x7056f248c5098cce2fb0a062cdd2ab0f8318c95c": 1797853914,
@@ -15969,7 +15940,7 @@
   "consistent_limit:0xb14d2301f9efb07805f82c7348c1f38721395b38": 1798246138,
   "consistent_limit:0xb320a88b354b77e5d6e26580b82105c976141acb": 1796264562,
   "consistent_limit:0xb74e920c94f3d41843c5da4090b3d6155d5f62fd": 1796381382,
-  "consistent_limit:0xb9c83c0c351242edfae496a23f3072682cbe1c32": 1798244267,
+  "consistent_limit:0xb9c83c0c351242edfae496a23f3072682cbe1c32": 1798246262,
   "consistent_limit:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796636747,
   "consistent_limit:0xbe5334f738b8df35ae2885fbbd552fe2bafbc1db": 1797002031,
   "consistent_limit:0xc4a68d127318fd917a188c35e839a0707e374e4e": 1796645278,
@@ -15990,9 +15961,9 @@
   "consistent_limit:0xf4f381476cda20730dbfb9204d7dbdd1203da1a1": 1796616295,
   "consistent_limit:0xf7f0d598206bab7f3ebaaca96ad7e13dd8a6def5": 1797992201,
   "consistent_limit:0xfcbe3a79a2d0427f33e529c37413cff422c80c7a": 1798246079,
-  "conviction:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1798246079,
+  "conviction:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1798246270,
   "conviction:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1798241986,
-  "conviction:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798246171,
+  "conviction:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798246393,
   "conviction:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797927437,
   "conviction:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1798245181,
   "conviction_live:0x1800565111f3d3028f93fb0fe46bb802c75f2faa": 1798223027,
@@ -16028,17 +15999,17 @@
   "edge_sized_usgate:0x44d96b8f1d8a5ed20f902b9f1f01efeeb0341bc7": 1798245956,
   "edge_sized_usgate:0x45185b026c729f2caf1b01f6230db5d22e81db24": 1798243726,
   "edge_sized_usgate:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796678228,
-  "edge_sized_usgate:0x4f1d5ae26fc31472966e951af3183308736d8de2": 1798245964,
-  "edge_sized_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1798246079,
+  "edge_sized_usgate:0x4f1d5ae26fc31472966e951af3183308736d8de2": 1798246373,
+  "edge_sized_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1798246270,
   "edge_sized_usgate:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1796700494,
   "edge_sized_usgate:0x54ce7dd357766fc3255645e55ef41edd51cc9f80": 1798076569,
   "edge_sized_usgate:0x5559149a3cad2939ddadbbb7b52a4a48b0cb7c30": 1798246121,
   "edge_sized_usgate:0x56280cd4cf8f902b3971338ddb04038e9dbfabbc": 1798241021,
-  "edge_sized_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798246171,
+  "edge_sized_usgate:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798246393,
   "edge_sized_usgate:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1797274820,
   "edge_sized_usgate:0x96020c20842a5175e3e0aeef7843d1dbb7bc4d02": 1798233770,
   "edge_sized_usgate:0x970998da056e60c707d9b1fc55cfdf3d68c252ab": 1798244702,
-  "edge_sized_usgate:0x9f2fe025f84839ca81dd8e0338892605702d2ca8": 1798245782,
+  "edge_sized_usgate:0x9f2fe025f84839ca81dd8e0338892605702d2ca8": 1798246298,
   "edge_sized_usgate:0xa3358ec2bd77abb2287f8d0db21597fa98cd7624": 1797967740,
   "edge_sized_usgate:0xa4131264e0cfa60b1e8d994551d29ee5f9806c4a": 1798236280,
   "edge_sized_usgate:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796678228,
@@ -16057,21 +16028,21 @@
   "edge_sized_usgate:0xecc1a819084d80c7e53191eb2a59c1f6c2589717": 1798245790,
   "edge_sized_usgate:0xeecca68c6ba447d104fe8945aa143344dd858392": 1798242700,
   "edge_sized_usgate:0xf64745161e46cbd2143f021edd92cf6bed850ccb": 1798246154,
-  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1798246079,
-  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1798246079,
-  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1798246079,
-  "hrh_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1798246079,
+  "homerunhazard:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1798246270,
+  "hrh_filtered:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1798246270,
+  "hrh_filtered_scaled:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1798246270,
+  "hrh_usgate:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1798246270,
   "millionaires:0x44c1dfe43260c94ed4f1d00de2e1f80fb113ebc1": 1796151890,
   "millionaires:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1796251687,
   "millionaires:0x54ce7dd357766fc3255645e55ef41edd51cc9f80": 1798076569,
   "millionaires:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798246171,
+  "millionaires:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798246393,
   "millionaires:0x751a2b86cab503496efd325c8344e10159349ea1": 1796152432,
   "millionaires:0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3": 1796152469,
   "millionaires:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796151890,
-  "millionaires:0x9f2fe025f84839ca81dd8e0338892605702d2ca8": 1798245782,
+  "millionaires:0x9f2fe025f84839ca81dd8e0338892605702d2ca8": 1798246298,
   "millionaires:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
   "millionaires:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796345545,
@@ -16084,10 +16055,10 @@
   "millionaires_limit:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires_limit:0x54ce7dd357766fc3255645e55ef41edd51cc9f80": 1798076569,
   "millionaires_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796290529,
-  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798246171,
+  "millionaires_limit:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798246393,
   "millionaires_limit:0x7c3db723f1d4d8cb9c550095203b686cb11e5c6b": 1796342628,
   "millionaires_limit:0x924379a79c64b77ad5816ad362122a5f6228658e": 1796288379,
-  "millionaires_limit:0x9f2fe025f84839ca81dd8e0338892605702d2ca8": 1798245782,
+  "millionaires_limit:0x9f2fe025f84839ca81dd8e0338892605702d2ca8": 1798246298,
   "millionaires_limit:0xa19cbababc312f9df185e49d7004c249ed1ade6b": 1796340984,
   "millionaires_limit:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_limit:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796345545,
@@ -16097,8 +16068,8 @@
   "millionaires_limit:0xf705fa045201391d9632b7f3cde06a5e24453ca7": 1796344245,
   "millionaires_mid:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796601189,
   "millionaires_mid:0x54ce7dd357766fc3255645e55ef41edd51cc9f80": 1798076569,
-  "millionaires_mid:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798246171,
-  "millionaires_mid:0x9f2fe025f84839ca81dd8e0338892605702d2ca8": 1798245782,
+  "millionaires_mid:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798246393,
+  "millionaires_mid:0x9f2fe025f84839ca81dd8e0338892605702d2ca8": 1798246298,
   "millionaires_mid:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796601189,
   "millionaires_mid:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796601189,
   "millionaires_mid:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1798245181,
@@ -16106,8 +16077,8 @@
   "millionaires_mid:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797197330,
   "millionaires_rules:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796678228,
   "millionaires_rules:0x54ce7dd357766fc3255645e55ef41edd51cc9f80": 1798076569,
-  "millionaires_rules:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798246171,
-  "millionaires_rules:0x9f2fe025f84839ca81dd8e0338892605702d2ca8": 1798245782,
+  "millionaires_rules:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798246393,
+  "millionaires_rules:0x9f2fe025f84839ca81dd8e0338892605702d2ca8": 1798246298,
   "millionaires_rules:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796678228,
   "millionaires_rules:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796678228,
   "millionaires_rules:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1798245181,
@@ -16115,8 +16086,8 @@
   "millionaires_rules:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797197330,
   "millionaires_usgate1c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires_usgate1c:0x54ce7dd357766fc3255645e55ef41edd51cc9f80": 1798076569,
-  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798246171,
-  "millionaires_usgate1c:0x9f2fe025f84839ca81dd8e0338892605702d2ca8": 1798245782,
+  "millionaires_usgate1c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798246393,
+  "millionaires_usgate1c:0x9f2fe025f84839ca81dd8e0338892605702d2ca8": 1798246298,
   "millionaires_usgate1c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate1c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate1c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1798245181,
@@ -16124,8 +16095,8 @@
   "millionaires_usgate1c:0xe16d3f2a5807999b358affd9445c3a09e45e5e30": 1797197330,
   "millionaires_usgate2c:0x4ebc2722adc772bde8680792d0a6fdf15499a33d": 1796569827,
   "millionaires_usgate2c:0x54ce7dd357766fc3255645e55ef41edd51cc9f80": 1798076569,
-  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798246171,
-  "millionaires_usgate2c:0x9f2fe025f84839ca81dd8e0338892605702d2ca8": 1798245782,
+  "millionaires_usgate2c:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798246393,
+  "millionaires_usgate2c:0x9f2fe025f84839ca81dd8e0338892605702d2ca8": 1798246298,
   "millionaires_usgate2c:0xa927cdfebebe4ba309386f12201f4fb0bccb8d9f": 1796467396,
   "millionaires_usgate2c:0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d": 1796352760,
   "millionaires_usgate2c:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1798245181,
@@ -16147,7 +16118,7 @@
   "monthly_picks:0x6139c42e48cf190e67a0a85d492413b499336b7a": 1798059513,
   "monthly_picks:0x76eca4109d0dfe8649d5e3861dfccac67ae7d630": 1798173319,
   "monthly_picks:0xd24b95551eb288ff82bb625dcd7f32f62abdef76": 1796909112,
-  "monthly_picks:0xe234959595e01dacd391a9502a6ad0edf4e3304a": 1798246144,
+  "monthly_picks:0xe234959595e01dacd391a9502a6ad0edf4e3304a": 1798246275,
   "monthly_picks:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1798219129,
   "monthly_picks:0xeecca68c6ba447d104fe8945aa143344dd858392": 1798242700,
   "nonsports_limit:0x000d257d2dc7616feaef4ae0f14600fdf50a758e": 1796333301,
@@ -16170,7 +16141,7 @@
   "nonsports_limit:0x15668cbd0d7dc5deb557bad4df3039c0c038d7d1": 1798245622,
   "nonsports_limit:0x16c11e81ae63ae5e8f90c0008fe692e3c4fd2cb5": 1797819404,
   "nonsports_limit:0x1a5c09d9a082aaf2a543b1fc7bce36c41dd8a375": 1797169849,
-  "nonsports_limit:0x1d1ade627d0bb0205758580b20d808573e720df6": 1798245695,
+  "nonsports_limit:0x1d1ade627d0bb0205758580b20d808573e720df6": 1798246334,
   "nonsports_limit:0x21064fd320bfd5a86f8c92a94d3209edf4154dea": 1796644768,
   "nonsports_limit:0x24468e5b455417a344d2f583810e759efbd9d0c4": 1797176725,
   "nonsports_limit:0x252efee5f0622bdcdd48c11d3103fdf23bab89aa": 1797792338,
@@ -16204,7 +16175,7 @@
   "nonsports_limit:0x5091f69b787e121e036d865cd1c4d55ad61e215c": 1798076268,
   "nonsports_limit:0x5152b2e40e8e98d8b6fad95157b37b8acacb200d": 1797180905,
   "nonsports_limit:0x5188fa0e8a77e87bc6a58e6781fdfc4e165cc804": 1797854282,
-  "nonsports_limit:0x6202b366439f96c44ada05ca9f2972826be39794": 1798246180,
+  "nonsports_limit:0x6202b366439f96c44ada05ca9f2972826be39794": 1798246349,
   "nonsports_limit:0x620f9b1d13960f1380fc7abd7d556dedfe52512b": 1796590344,
   "nonsports_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1798204750,
   "nonsports_limit:0x629c2844d5c0e36774a67fe10dcd43ca31a76c01": 1798241200,
@@ -16250,7 +16221,7 @@
   "nonsports_limit:0xb4f2310271b208f35b543bde10522db44cf67851": 1796077486,
   "nonsports_limit:0xb5d19b53c973be1097119c9ddc48fcb18fff6e35": 1796644642,
   "nonsports_limit:0xb74e920c94f3d41843c5da4090b3d6155d5f62fd": 1796381382,
-  "nonsports_limit:0xb9c83c0c351242edfae496a23f3072682cbe1c32": 1798244267,
+  "nonsports_limit:0xb9c83c0c351242edfae496a23f3072682cbe1c32": 1798246262,
   "nonsports_limit:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1796636747,
   "nonsports_limit:0xbe5334f738b8df35ae2885fbbd552fe2bafbc1db": 1797002031,
   "nonsports_limit:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1796643964,
@@ -16297,7 +16268,7 @@
   "pairs_usgate:0x90a7860ebdf6c4f02171137b556caf0108135ac0": 1798019957,
   "pairs_usgate:0xc34cd27593243598c66a9a2820f37bcfb87c2e29": 1798019957,
   "pairs_usgate:0xcf4916821aca8e6a8fb68fcdd235a9a62a60dbd8": 1798019957,
-  "pairs_usgate:0xd2655a6685532f307475a7387cb7324514905521": 1798234990,
+  "pairs_usgate:0xd2655a6685532f307475a7387cb7324514905521": 1798246349,
   "slices_usgate:0x1800565111f3d3028f93fb0fe46bb802c75f2faa": 1798223027,
   "slices_usgate:0x1d3a805284bc8029cd6acd06d5a2b8b2b1807b63": 1797953318,
   "slices_usgate:0x2879ded7fe05df00eddbb2fba412a0d30964411a": 1797897033,
@@ -16312,7 +16283,7 @@
   "slices_usgate:0xa82b0e89cf734e2fa70cbd52ca65c77d64595220": 1797961014,
   "slices_usgate:0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": 1798243442,
   "slices_usgate:0xd0e583f76a339219339d3c17f019460ab7839105": 1797405379,
-  "slices_usgate:0xd2655a6685532f307475a7387cb7324514905521": 1798234990,
+  "slices_usgate:0xd2655a6685532f307475a7387cb7324514905521": 1798246349,
   "slices_usgate:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1798219129,
   "slices_usgate:0xec31979eb472b4dbf924a150af38c835b3ee845a": 1798246051,
   "slices_usgate:0xeecca68c6ba447d104fe8945aa143344dd858392": 1797962223,
@@ -16328,14 +16299,14 @@
   "sports_usgate:0xb6f16c6d561411d80e217bb9545e188b1d99eb10": 1798242353,
   "sports_usgate:0xc34cd27593243598c66a9a2820f37bcfb87c2e29": 1798019957,
   "sports_usgate:0xcf4916821aca8e6a8fb68fcdd235a9a62a60dbd8": 1798019957,
-  "sports_usgate:0xd2655a6685532f307475a7387cb7324514905521": 1798234990,
+  "sports_usgate:0xd2655a6685532f307475a7387cb7324514905521": 1798246349,
   "sports_usgate:0xe8c4d68aff65b38cac46987b9b65e01eb47d395d": 1798140350,
   "sports_usgate:0xeb22f4735df6bd5d14e1b5fd10faefa7757d808a": 1798219129,
   "sports_usgate:0xeb4efd30fe320d938e511a1298c751fe10c7c3c3": 1798229471,
   "sports_usgate:0xec31979eb472b4dbf924a150af38c835b3ee845a": 1798246051,
-  "takentrades:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1798246079,
+  "takentrades:0x5268527977f700f9bf9b6d5cd843859e4e70135d": 1798246270,
   "takentrades:0x52b7fc8a97df5f18974c06a83909f60c81010aa1": 1798241986,
-  "takentrades:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798246171,
+  "takentrades:0x6d3c5bd13984b2de47c3a88ddc455309aab3d294": 1798246393,
   "takentrades:0xc0f89d4e30b3ab40ab1f1979ebdcf8a02c39ae2e": 1797927437,
   "takentrades:0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029": 1798245181,
   "tryout:0x018d6c652ca2f1d428a1186faafcf03b537eac8a": 1796257616,
@@ -16351,7 +16322,7 @@
   "tryout:0x44d96b8f1d8a5ed20f902b9f1f01efeeb0341bc7": 1798245956,
   "tryout:0x45185b026c729f2caf1b01f6230db5d22e81db24": 1798243726,
   "tryout:0x48185887c8dc95de60ee89722f1d0ee7894cbf0b": 1796277704,
-  "tryout:0x4f1d5ae26fc31472966e951af3183308736d8de2": 1798245964,
+  "tryout:0x4f1d5ae26fc31472966e951af3183308736d8de2": 1798246373,
   "tryout:0x56280cd4cf8f902b3971338ddb04038e9dbfabbc": 1798241021,
   "tryout:0x58b3380f71bd6c706dd398a5e60bde55fa3a653c": 1796288825,
   "tryout:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796278895,
@@ -16396,7 +16367,7 @@
   "tryout_limit:0x44d96b8f1d8a5ed20f902b9f1f01efeeb0341bc7": 1798245956,
   "tryout_limit:0x45185b026c729f2caf1b01f6230db5d22e81db24": 1798243726,
   "tryout_limit:0x48185887c8dc95de60ee89722f1d0ee7894cbf0b": 1796288379,
-  "tryout_limit:0x4f1d5ae26fc31472966e951af3183308736d8de2": 1798245964,
+  "tryout_limit:0x4f1d5ae26fc31472966e951af3183308736d8de2": 1798246373,
   "tryout_limit:0x56280cd4cf8f902b3971338ddb04038e9dbfabbc": 1798241021,
   "tryout_limit:0x58b3380f71bd6c706dd398a5e60bde55fa3a653c": 1796288825,
   "tryout_limit:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796288379,
@@ -16433,7 +16404,7 @@
   "tryout_rules:0x30c7ac0158499ddc6761047f7f69bcf7d036ac3b": 1797967740,
   "tryout_rules:0x44d96b8f1d8a5ed20f902b9f1f01efeeb0341bc7": 1798245956,
   "tryout_rules:0x45185b026c729f2caf1b01f6230db5d22e81db24": 1798243726,
-  "tryout_rules:0x4f1d5ae26fc31472966e951af3183308736d8de2": 1798245964,
+  "tryout_rules:0x4f1d5ae26fc31472966e951af3183308736d8de2": 1798246373,
   "tryout_rules:0x56280cd4cf8f902b3971338ddb04038e9dbfabbc": 1798241021,
   "tryout_rules:0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": 1796690415,
   "tryout_rules:0x96020c20842a5175e3e0aeef7843d1dbb7bc4d02": 1798233770,
@@ -16463,7 +16434,7 @@
   "tryout_usgate:0x44d96b8f1d8a5ed20f902b9f1f01efeeb0341bc7": 1798245956,
   "tryout_usgate:0x45185b026c729f2caf1b01f6230db5d22e81db24": 1798243726,
   "tryout_usgate:0x48185887c8dc95de60ee89722f1d0ee7894cbf0b": 1796288379,
-  "tryout_usgate:0x4f1d5ae26fc31472966e951af3183308736d8de2": 1798245964,
+  "tryout_usgate:0x4f1d5ae26fc31472966e951af3183308736d8de2": 1798246373,
   "tryout_usgate:0x56280cd4cf8f902b3971338ddb04038e9dbfabbc": 1798241021,
   "tryout_usgate:0x58b3380f71bd6c706dd398a5e60bde55fa3a653c": 1796288825,
   "tryout_usgate:0x629bc4a1e53e1d475beb7ea3d388791e96dd995a": 1796288379,
@@ -16515,7 +16486,7 @@
   "us_usgate:0xedbb42bbfc9ad660396989a0aafebdb724f8c766": 1797280518,
   "us_usgate:0xfb88f6a86b877d2704328fc9f1ed63b41f8b0e4c": 1797307409
  },
- "last_run_utc": "2026-12-26 00:49",
+ "last_run_utc": "2026-12-26 00:53",
  "taker_wait": {
   "clv_usgate|0x3d63c19590696a17cb137fd184ec1a44b865919077d91101777700fd9554d561|1614966996620387701432394864791536852850385298297862546604616675898922369024": {
    "book": "clv_usgate",
@@ -16689,34 +16660,6 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
-  "conviction|0x06b20b2b0e076ed48112931ec2bc4657622fdd63b4c44018cfc4032393d9ffb8|647309069945154512774382099940594760758316661033822005861756774597139628032": {
-   "book": "conviction",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x016e5d2bd61be64ad1f6a3e74b97233273000000000000000000000000000000",
-    "event_slug": "nfl-la-sea-2026-12-26",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png",
-    "name": "VeryLucky888",
-    "outcome": "Rams",
-    "outcome_index": 0,
-    "price": 0.340000037,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 7.575758,
-    "slug": "nfl-la-sea-2026-12-26",
-    "timestamp": 1798245628,
-    "title": "Rams vs. Seahawks",
-    "token_id": "647309069945154512774382099940594760758316661033822005861756774597139628032",
-    "transaction_hash": "0x06b20b2b0e076ed48112931ec2bc4657622fdd63b4c44018cfc4032393d9ffb8",
-    "type": "TRADE",
-    "usdc_size": 2.575758
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
   "conviction|0x06c61d76f787d4bdb32bfe505c666616422f3e70e936797182e433af6d4da8d8|709327414545944914607885580792711185525975133048294641700732859564930629632": {
    "book": "conviction",
    "tr": {
@@ -16801,34 +16744,6 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "conviction|0x17d0f9b27934dbc5e66f90fa144057543b4f8053e67a88de16bbb71b095418bd|709327414545944914607885580792711185525975133048294641700732859564930629633": {
-   "book": "conviction",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x0191771016bee3dd40be3ba0027180c760000000000000000000000000000000",
-    "event_slug": "nba-okc-min-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Under",
-    "outcome_index": 1,
-    "price": 0.5,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 248.6,
-    "slug": "nba-okc-min-2026-12-25-total-223pt5",
-    "timestamp": 1798245634,
-    "title": "Thunder vs. Timberwolves: O/U 223.5",
-    "token_id": "709327414545944914607885580792711185525975133048294641700732859564930629633",
-    "transaction_hash": "0x17d0f9b27934dbc5e66f90fa144057543b4f8053e67a88de16bbb71b095418bd",
-    "type": "TRADE",
-    "usdc_size": 124.3
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
   "conviction|0x18878350addb33f7231eab445256d8623a5a2c57922b488fc13f4d80b11613b7|550608332069763785244090311553276395454596839662753192034890682924254887936": {
    "book": "conviction",
    "tr": {
@@ -16909,34 +16824,6 @@
     "transaction_hash": "0x1f6250dc02efc812fa3266853eab8dd821f4f43dc253fca498b0b4b1d5e6e8e7",
     "type": "TRADE",
     "usdc_size": 13.467907
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "conviction|0x27c1f38eea8a51af4b6b6bd10cf9d34b06cf1396fa0c4f90eed8d091a075712e|605968612532559828954079219953589516926962353812258827842943320240966074368": {
-   "book": "conviction",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x0156f7510c1b63d5044eaee319aa30d03f000000000000000000000000000000",
-    "event_slug": "nba-den-gsw-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Over",
-    "outcome_index": 0,
-    "price": 0.51,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 20.0,
-    "slug": "nba-den-gsw-2026-12-25-total-235pt5",
-    "timestamp": 1798245556,
-    "title": "Nuggets vs. Warriors: O/U 235.5",
-    "token_id": "605968612532559828954079219953589516926962353812258827842943320240966074368",
-    "transaction_hash": "0x27c1f38eea8a51af4b6b6bd10cf9d34b06cf1396fa0c4f90eed8d091a075712e",
-    "type": "TRADE",
-    "usdc_size": 10.2
    },
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
@@ -17081,33 +16968,33 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "conviction|0x47d6ba4a2f908afc9739b4e671c5455fda309ec475df0d263671ac3605a234c2|666309303289530965051585419439720261874021419497420940964431230096459694080": {
+  "conviction|0x3ee885c5db4df7acff72969014c20703eb601e512a5402895afb9fd7baaf2bef|647309069945154512774382099940594760758316661033822005861756774597139628032": {
    "book": "conviction",
    "tr": {
     "bio": "",
-    "condition_id": "0x01791e21a904086d95593dd395bac7e35e000000000000000000000000000000",
-    "event_slug": "nba-okc-min-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Timberwolves",
+    "condition_id": "0x016e5d2bd61be64ad1f6a3e74b97233273000000000000000000000000000000",
+    "event_slug": "nfl-la-sea-2026-12-26",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png",
+    "name": "VeryLucky888",
+    "outcome": "Rams",
     "outcome_index": 0,
-    "price": 0.5200000295,
-    "profile_image": "",
+    "price": 0.34,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
     "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
     "side": "BUY",
-    "size": 5.416667,
-    "slug": "nba-okc-min-2026-12-25-spread-home-3pt5",
-    "timestamp": 1798245760,
-    "title": "Spread: Timberwolves (-3.5)",
-    "token_id": "666309303289530965051585419439720261874021419497420940964431230096459694080",
-    "transaction_hash": "0x47d6ba4a2f908afc9739b4e671c5455fda309ec475df0d263671ac3605a234c2",
+    "size": 2062.828188,
+    "slug": "nfl-la-sea-2026-12-26",
+    "timestamp": 1798246186,
+    "title": "Rams vs. Seahawks",
+    "token_id": "647309069945154512774382099940594760758316661033822005861756774597139628032",
+    "transaction_hash": "0x3ee885c5db4df7acff72969014c20703eb601e512a5402895afb9fd7baaf2bef",
     "type": "TRADE",
-    "usdc_size": 2.816667
+    "usdc_size": 701.361584
    },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
   "conviction|0x4b5dd1009031826c8741dc8003bf9eb560ccb73d61640f85908ff5f8d85a8fb3|647309069945154512774382099940594760758316661033822005861756774597139628032": {
    "book": "conviction",
@@ -17221,30 +17108,30 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "conviction|0x6caa17bd345bdae656d8eb1ed511461260b9533a92794a7d425f3f8adac5773b|758865787422907878628442142283753384976463530151201984646684428985079693312": {
+  "conviction|0x6e005676a7a1a3c1b3fb03b83772ebccd8382ef8d831ed325b8358a6ae216dc4|735715845257266382974287458078516679118684312647708122064823987845575213057": {
    "book": "conviction",
    "tr": {
     "bio": "",
-    "condition_id": "0x01ad80b87669e01de78ad15813878da08b000000000000000000000000000000",
-    "event_slug": "nba-okc-min-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "condition_id": "0x01a066816244f13ac38fb8f8b04c1f82d3000000000000000000000000000000",
+    "event_slug": "nfl-la-sea-2026-12-26",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png",
     "name": "HomeRunHazard",
-    "outcome": "Timberwolves",
-    "outcome_index": 0,
-    "price": 0.5800001092,
+    "outcome": "Rams",
+    "outcome_index": 1,
+    "price": 0.57,
     "profile_image": "",
     "profile_image_optimized": "",
     "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
     "pseudonym": "Powerless-Savannah",
     "side": "BUY",
-    "size": 2.380953,
-    "slug": "nba-okc-min-2026-12-25-spread-home-1pt5",
-    "timestamp": 1798245746,
-    "title": "Spread: Timberwolves (-1.5)",
-    "token_id": "758865787422907878628442142283753384976463530151201984646684428985079693312",
-    "transaction_hash": "0x6caa17bd345bdae656d8eb1ed511461260b9533a92794a7d425f3f8adac5773b",
+    "size": 10662.89814,
+    "slug": "nfl-la-sea-2026-12-26-spread-home-6pt5",
+    "timestamp": 1798246270,
+    "title": "Spread: Seahawks (-6.5)",
+    "token_id": "735715845257266382974287458078516679118684312647708122064823987845575213057",
+    "transaction_hash": "0x6e005676a7a1a3c1b3fb03b83772ebccd8382ef8d831ed325b8358a6ae216dc4",
     "type": "TRADE",
-    "usdc_size": 1.380953
+    "usdc_size": 6077.85194
    },
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
@@ -17333,6 +17220,34 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "conviction|0x75de5b5858544b6238bf9ecc6b2215ce472978d0b8df9b371a7963a20c3ef584|644318033162112540259289521934538895364280863927630202417666394234803978241": {
+   "book": "conviction",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x016cabcc1db49ecf04a79fda354eb5e783000000000000000000000000000000",
+    "event_slug": "nfl-la-sea-2026-12-26-player-props",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl-player-props/sea-cooper-kupp.png",
+    "name": "VeryLucky888",
+    "outcome": "No",
+    "outcome_index": 1,
+    "price": 0.7700000007,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 103.782609,
+    "slug": "nfl-la-sea-2026-12-26-anytime-td-cooper-kupp",
+    "timestamp": 1798246205,
+    "title": "Cooper Kupp: Anytime Touchdown",
+    "token_id": "644318033162112540259289521934538895364280863927630202417666394234803978241",
+    "transaction_hash": "0x75de5b5858544b6238bf9ecc6b2215ce472978d0b8df9b371a7963a20c3ef584",
+    "type": "TRADE",
+    "usdc_size": 79.912609
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "conviction|0x7677e9cbfa8ceb3a718bc99dc8b4a2815b8cceb179b5a8326d2188d291e8b0a2|647309069945154512774382099940594760758316661033822005861756774597139628032": {
    "book": "conviction",
    "tr": {
@@ -17389,6 +17304,34 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "conviction|0x7d9b9455fd8f41f84941c142975580079d67037708be073301db7f4f0e4223a4|708950661144926783617433531227602093776728656314345451825936311992264425473": {
+   "book": "conviction",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01914079874d87aab42bf3875ddf9878cd000000000000000000000000000000",
+    "event_slug": "nba-okc-min-2026-12-25",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "Thunder",
+    "outcome_index": 1,
+    "price": 0.5,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 295.0,
+    "slug": "nba-okc-min-2026-12-25-1q-spread-home-1pt5",
+    "timestamp": 1798246349,
+    "title": "1Q Spread: Timberwolves (-1.5)",
+    "token_id": "708950661144926783617433531227602093776728656314345451825936311992264425473",
+    "transaction_hash": "0x7d9b9455fd8f41f84941c142975580079d67037708be073301db7f4f0e4223a4",
+    "type": "TRADE",
+    "usdc_size": 147.5
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "conviction|0x7e87ef629bb053e2b1db590da1042e548210a1130598787631d5431216a9f733|647309069945154512774382099940594760758316661033822005861756774597139628032": {
    "book": "conviction",
    "tr": {
@@ -17413,6 +17356,62 @@
     "transaction_hash": "0x7e87ef629bb053e2b1db590da1042e548210a1130598787631d5431216a9f733",
     "type": "TRADE",
     "usdc_size": 3.5938
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "conviction|0x7fdc4b40f7225adf2a7dba463eb4aaa3d611e37e085aa4850743cc9b6d904409|944405155182060949681279000597890134140622917235147813768276458069014085633": {
+   "book": "conviction",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x021683ae1a79dec472e3e7fb3ceaf7c35b000300000000000000000000000000",
+    "event_slug": "epl-ast-lee-2026-12-26",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/Repetitive-markets/premier+league.jpg",
+    "name": "VeryLucky888",
+    "outcome": "No",
+    "outcome_index": 1,
+    "price": 0.5400002024,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 2.173914,
+    "slug": "epl-ast-lee-2026-12-26-ast",
+    "timestamp": 1798246183,
+    "title": "Will Aston Villa FC win on 2026-12-26?",
+    "token_id": "944405155182060949681279000597890134140622917235147813768276458069014085633",
+    "transaction_hash": "0x7fdc4b40f7225adf2a7dba463eb4aaa3d611e37e085aa4850743cc9b6d904409",
+    "type": "TRADE",
+    "usdc_size": 1.173914
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "conviction|0x7fe506ec7c6942537607656362f97afb145d36b862580dca11298d168ddb7ac8|708950661144926783617433531227602093776728656314345451825936311992264425473": {
+   "book": "conviction",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01914079874d87aab42bf3875ddf9878cd000000000000000000000000000000",
+    "event_slug": "nba-okc-min-2026-12-25",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "Thunder",
+    "outcome_index": 1,
+    "price": 0.5,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 1435.62,
+    "slug": "nba-okc-min-2026-12-25-1q-spread-home-1pt5",
+    "timestamp": 1798246369,
+    "title": "1Q Spread: Timberwolves (-1.5)",
+    "token_id": "708950661144926783617433531227602093776728656314345451825936311992264425473",
+    "transaction_hash": "0x7fe506ec7c6942537607656362f97afb145d36b862580dca11298d168ddb7ac8",
+    "type": "TRADE",
+    "usdc_size": 717.81
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -17497,34 +17496,6 @@
     "transaction_hash": "0x94224cc55cd927340857c7fc934a202caccda9eb6f939326260ccda08e3c1081",
     "type": "TRADE",
     "usdc_size": 1.525283
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
-  "conviction|0x950f1bcec3914b9cb65e53d47cc6e4090532c2b580cc5cf81cacaa36e0b78b1c|885683976851590607075506729629950142446014843901374171513172358890291986433": {
-   "book": "conviction",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01f547848b873a364ec91308163268e443000000000000000000000000000000",
-    "event_slug": "epl-new-mac-2026-12-26-more-markets",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/Repetitive-markets/premier+league.jpg",
-    "name": "VeryLucky888",
-    "outcome": "No",
-    "outcome_index": 1,
-    "price": 0.3500000406,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 6.153845,
-    "slug": "epl-new-mac-2026-12-26-btts",
-    "timestamp": 1798245577,
-    "title": "Newcastle United FC vs. Manchester City FC: Both Teams to Score",
-    "token_id": "885683976851590607075506729629950142446014843901374171513172358890291986433",
-    "transaction_hash": "0x950f1bcec3914b9cb65e53d47cc6e4090532c2b580cc5cf81cacaa36e0b78b1c",
-    "type": "TRADE",
-    "usdc_size": 2.153846
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -17669,62 +17640,6 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "conviction|0xa43d5e9560c0e17176671a56028b3882543c192acd6b57bc05f0a856a28256f5|666309303289530965051585419439720261874021419497420940964431230096459694080": {
-   "book": "conviction",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01791e21a904086d95593dd395bac7e35e000000000000000000000000000000",
-    "event_slug": "nba-okc-min-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Timberwolves",
-    "outcome_index": 0,
-    "price": 0.52,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 9.92,
-    "slug": "nba-okc-min-2026-12-25-spread-home-3pt5",
-    "timestamp": 1798245758,
-    "title": "Spread: Timberwolves (-3.5)",
-    "token_id": "666309303289530965051585419439720261874021419497420940964431230096459694080",
-    "transaction_hash": "0xa43d5e9560c0e17176671a56028b3882543c192acd6b57bc05f0a856a28256f5",
-    "type": "TRADE",
-    "usdc_size": 5.1584
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "conviction|0xa4f36772334144338fa12d4619b6578234f928c2053acbf871818797dc165bd5|666309303289530965051585419439720261874021419497420940964431230096459694080": {
-   "book": "conviction",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01791e21a904086d95593dd395bac7e35e000000000000000000000000000000",
-    "event_slug": "nba-okc-min-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Timberwolves",
-    "outcome_index": 0,
-    "price": 0.5200000292,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 5.479167,
-    "slug": "nba-okc-min-2026-12-25-spread-home-3pt5",
-    "timestamp": 1798245760,
-    "title": "Spread: Timberwolves (-3.5)",
-    "token_id": "666309303289530965051585419439720261874021419497420940964431230096459694080",
-    "transaction_hash": "0xa4f36772334144338fa12d4619b6578234f928c2053acbf871818797dc165bd5",
-    "type": "TRADE",
-    "usdc_size": 2.849167
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
   "conviction|0xa52619816bdb05badc533dd3aab627d7c811fabf7e1dab519a8c3fa7fe3a6fa5|550608332069763785244090311553276395454596839662753192034890682924254887936": {
    "book": "conviction",
    "tr": {
@@ -17781,6 +17696,34 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "conviction|0xa8d6f313058caa97f2054311f19a16ef82748f30f699af5e29a8a9b8254e130c|642092246137340739221625990438358822246353473026971150116774555554183905281": {
+   "book": "conviction",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x016b694d163964cead4427537aef89b6e3000000000000000000000000000000",
+    "event_slug": "nba-okc-min-2026-12-25",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "No",
+    "outcome_index": 1,
+    "price": 0.4700000034,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 137.205282,
+    "slug": "nba-okc-min-2026-12-25-points-lamelo-ball-22pt5",
+    "timestamp": 1798246225,
+    "title": "LaMelo Ball: Points O/U 22.5",
+    "token_id": "642092246137340739221625990438358822246353473026971150116774555554183905281",
+    "transaction_hash": "0xa8d6f313058caa97f2054311f19a16ef82748f30f699af5e29a8a9b8254e130c",
+    "type": "TRADE",
+    "usdc_size": 64.486483
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "conviction|0xa95bc48f769b93059b930a8c974407ad56392b32ea15665cb898979c6cd64632|709327414545944914607885580792711185525975133048294641700732859564930629633": {
    "book": "conviction",
    "tr": {
@@ -17809,6 +17752,34 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
+  "conviction|0xaad96af68125918c5407d4b6db4c4501eadd169564b2a528f08d53c4b8fe026a|647309069945154512774382099940594760758316661033822005861756774597139628032": {
+   "book": "conviction",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x016e5d2bd61be64ad1f6a3e74b97233273000000000000000000000000000000",
+    "event_slug": "nfl-la-sea-2026-12-26",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png",
+    "name": "VeryLucky888",
+    "outcome": "Rams",
+    "outcome_index": 0,
+    "price": 0.3400002112,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 1.515152,
+    "slug": "nfl-la-sea-2026-12-26",
+    "timestamp": 1798246219,
+    "title": "Rams vs. Seahawks",
+    "token_id": "647309069945154512774382099940594760758316661033822005861756774597139628032",
+    "transaction_hash": "0xaad96af68125918c5407d4b6db4c4501eadd169564b2a528f08d53c4b8fe026a",
+    "type": "TRADE",
+    "usdc_size": 0.515152
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "conviction|0xabaf4db7b644bbef14ee809237aa5971b88656ed50cc3fc60f43eb2b504e8d06|550608332069763785244090311553276395454596839662753192034890682924254887936": {
    "book": "conviction",
    "tr": {
@@ -17833,6 +17804,34 @@
     "transaction_hash": "0xabaf4db7b644bbef14ee809237aa5971b88656ed50cc3fc60f43eb2b504e8d06",
     "type": "TRADE",
     "usdc_size": 5.764706
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "conviction|0xad0437e850808cafb0fb54cc52d70d409c1a3dabdd608e658b10670abf23d876|626112908501266033040797526594058059309552210145085342528887785481054453761": {
+   "book": "conviction",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01625e0a832b215d1727de6de48cc9a113000000000000000000000000000000",
+    "event_slug": "nfl-la-sea-2026-12-26-player-props",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl-player-props/lar-blake-corum.png",
+    "name": "VeryLucky888",
+    "outcome": "No",
+    "outcome_index": 1,
+    "price": 0.57,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 13.02,
+    "slug": "nfl-la-sea-2026-12-26-anytime-td-blake-corum",
+    "timestamp": 1798246232,
+    "title": "Blake Corum: Anytime Touchdown",
+    "token_id": "626112908501266033040797526594058059309552210145085342528887785481054453761",
+    "transaction_hash": "0xad0437e850808cafb0fb54cc52d70d409c1a3dabdd608e658b10670abf23d876",
+    "type": "TRADE",
+    "usdc_size": 7.4214
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -17921,30 +17920,30 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "conviction|0xbb1e1f55d13e1fb17322f29f9527664a238719589c27f7573c05f429b5385145|497671942083014697596511659571636973666462324908414244253571467754636050432": {
+  "conviction|0xb57525f084ab26397e7943047a9bc937b1cb7e610cc8067748a973cce07e7ef0|817014194242791856568814016581929628766733054002030618367570846136632606721": {
    "book": "conviction",
    "tr": {
     "bio": "",
-    "condition_id": "0x0119ac1e49368e92b7bdc55d71ef971107000000000000000000000000000000",
-    "event_slug": "bkjpn-shi2-sag-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "condition_id": "0x01ce69e4beae066ab70287c12dc9f91a37000000000000000000000000000000",
+    "event_slug": "nfl-la-sea-2026-12-26-player-props",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl-player-props/sea-aj-barner.png",
     "name": "VeryLucky888",
-    "outcome": "Shimane Susanoo Magic",
-    "outcome_index": 0,
-    "price": 0.7400000104,
+    "outcome": "No",
+    "outcome_index": 1,
+    "price": 0.6900000046,
     "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
     "profile_image_optimized": "",
     "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
     "pseudonym": "Scornful-West",
     "side": "BUY",
-    "size": 19.23077,
-    "slug": "bkjpn-shi2-sag-2026-12-25",
-    "timestamp": 1798245671,
-    "title": "Shimane Susanoo Magic vs. Saga Ballooners",
-    "token_id": "497671942083014697596511659571636973666462324908414244253571467754636050432",
-    "transaction_hash": "0xbb1e1f55d13e1fb17322f29f9527664a238719589c27f7573c05f429b5385145",
+    "size": 64.51613,
+    "slug": "nfl-la-sea-2026-12-26-anytime-td-aj-barner",
+    "timestamp": 1798246291,
+    "title": "AJ Barner: Anytime Touchdown",
+    "token_id": "817014194242791856568814016581929628766733054002030618367570846136632606721",
+    "transaction_hash": "0xb57525f084ab26397e7943047a9bc937b1cb7e610cc8067748a973cce07e7ef0",
     "type": "TRADE",
-    "usdc_size": 14.23077
+    "usdc_size": 44.51613
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -17973,6 +17972,34 @@
     "transaction_hash": "0xbd2f0fd469cf47ce60ae4b43fe0c31bc52c73814de819ebaf469dedaaa99b03b",
     "type": "TRADE",
     "usdc_size": 1.325582
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "conviction|0xbf1d36a93cfe464416f9e70a0c5de773ef8d32f12fd63b7321a310d414a998a3|647309069945154512774382099940594760758316661033822005861756774597139628032": {
+   "book": "conviction",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x016e5d2bd61be64ad1f6a3e74b97233273000000000000000000000000000000",
+    "event_slug": "nfl-la-sea-2026-12-26",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png",
+    "name": "VeryLucky888",
+    "outcome": "Rams",
+    "outcome_index": 0,
+    "price": 0.34,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 100.0,
+    "slug": "nfl-la-sea-2026-12-26",
+    "timestamp": 1798246220,
+    "title": "Rams vs. Seahawks",
+    "token_id": "647309069945154512774382099940594760758316661033822005861756774597139628032",
+    "transaction_hash": "0xbf1d36a93cfe464416f9e70a0c5de773ef8d32f12fd63b7321a310d414a998a3",
+    "type": "TRADE",
+    "usdc_size": 34.0
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -18032,34 +18059,6 @@
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
-  "conviction|0xc6dec024ed34c5140be85c4bf3325ccc75c686d43f6b43b3f1190845af79deed|666309303289530965051585419439720261874021419497420940964431230096459694080": {
-   "book": "conviction",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01791e21a904086d95593dd395bac7e35e000000000000000000000000000000",
-    "event_slug": "nba-okc-min-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Timberwolves",
-    "outcome_index": 0,
-    "price": 0.52,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 9.25,
-    "slug": "nba-okc-min-2026-12-25-spread-home-3pt5",
-    "timestamp": 1798245757,
-    "title": "Spread: Timberwolves (-3.5)",
-    "token_id": "666309303289530965051585419439720261874021419497420940964431230096459694080",
-    "transaction_hash": "0xc6dec024ed34c5140be85c4bf3325ccc75c686d43f6b43b3f1190845af79deed",
-    "type": "TRADE",
-    "usdc_size": 4.81
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
   "conviction|0xcc0f802f77a9dac91208029a227b4c4679396a118d2db8d93307304be30996c0|550608332069763785244090311553276395454596839662753192034890682924254887937": {
    "book": "conviction",
@@ -18173,62 +18172,6 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
-  "conviction|0xd92ce138b857a0ad5b86b53f577e43387f58c4b31430dc5ccd02aa90cc214022|605968612532559828954079219953589516926962353812258827842943320240966074368": {
-   "book": "conviction",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x0156f7510c1b63d5044eaee319aa30d03f000000000000000000000000000000",
-    "event_slug": "nba-den-gsw-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Over",
-    "outcome_index": 0,
-    "price": 0.51,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 4909.482039,
-    "slug": "nba-den-gsw-2026-12-25-total-235pt5",
-    "timestamp": 1798245695,
-    "title": "Nuggets vs. Warriors: O/U 235.5",
-    "token_id": "605968612532559828954079219953589516926962353812258827842943320240966074368",
-    "transaction_hash": "0xd92ce138b857a0ad5b86b53f577e43387f58c4b31430dc5ccd02aa90cc214022",
-    "type": "TRADE",
-    "usdc_size": 2503.83584
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "conviction|0xda660616eab71adef10087bf58b9dfc20a1b1f069d5880f735ec70160975ca62|696850315041837046233482203298407292774082102789674132765818358651569569793": {
-   "book": "conviction",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x018a673ebf22422b974d9837e2ae6ea810000000000000000000000000000000",
-    "event_slug": "nfl-la-sea-2026-12-26",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png",
-    "name": "HomeRunHazard",
-    "outcome": "Under",
-    "outcome_index": 1,
-    "price": 0.56,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 2000.0,
-    "slug": "nfl-la-sea-2026-12-26-total-40pt5",
-    "timestamp": 1798245608,
-    "title": "Rams vs. Seahawks: O/U 40.5",
-    "token_id": "696850315041837046233482203298407292774082102789674132765818358651569569793",
-    "transaction_hash": "0xda660616eab71adef10087bf58b9dfc20a1b1f069d5880f735ec70160975ca62",
-    "type": "TRADE",
-    "usdc_size": 1120.0
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
   "conviction|0xde555117706f1b68d096ada326bbd1960db9bab1a1c72c3278359e856551bea0|666309303289530965051585419439720261874021419497420940964431230096459694080": {
    "book": "conviction",
    "tr": {
@@ -18253,34 +18196,6 @@
     "transaction_hash": "0xde555117706f1b68d096ada326bbd1960db9bab1a1c72c3278359e856551bea0",
     "type": "TRADE",
     "usdc_size": 4.81
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "conviction|0xe8bcef37992ea8f0dab76a2a4e0a6ed05b98f037980867b6046219b733bad750|666309303289530965051585419439720261874021419497420940964431230096459694080": {
-   "book": "conviction",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01791e21a904086d95593dd395bac7e35e000000000000000000000000000000",
-    "event_slug": "nba-okc-min-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Timberwolves",
-    "outcome_index": 0,
-    "price": 0.52,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 15.87,
-    "slug": "nba-okc-min-2026-12-25-spread-home-3pt5",
-    "timestamp": 1798245758,
-    "title": "Spread: Timberwolves (-3.5)",
-    "token_id": "666309303289530965051585419439720261874021419497420940964431230096459694080",
-    "transaction_hash": "0xe8bcef37992ea8f0dab76a2a4e0a6ed05b98f037980867b6046219b733bad750",
-    "type": "TRADE",
-    "usdc_size": 8.2524
    },
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
@@ -18369,34 +18284,6 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "conviction|0xf5c468900ddcee9108c6def23a38b9e7aef1e1769cc1d6ad632ce8fbf692583b|758865787422907878628442142283753384976463530151201984646684428985079693313": {
-   "book": "conviction",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01ad80b87669e01de78ad15813878da08b000000000000000000000000000000",
-    "event_slug": "nba-okc-min-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Thunder",
-    "outcome_index": 1,
-    "price": 0.4100000003,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 329.893051,
-    "slug": "nba-okc-min-2026-12-25-spread-home-1pt5",
-    "timestamp": 1798245743,
-    "title": "Spread: Timberwolves (-1.5)",
-    "token_id": "758865787422907878628442142283753384976463530151201984646684428985079693313",
-    "transaction_hash": "0xf5c468900ddcee9108c6def23a38b9e7aef1e1769cc1d6ad632ce8fbf692583b",
-    "type": "TRADE",
-    "usdc_size": 135.256151
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
   "conviction|0xfda87e3ee5686d1d39c86ce13a4b79a7c35f6b3f6cbc1c3228995f6a17751737|666309303289530965051585419439720261874021419497420940964431230096459694080": {
    "book": "conviction",
    "tr": {
@@ -18481,34 +18368,6 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
-  "hrh_usgate|0x17d0f9b27934dbc5e66f90fa144057543b4f8053e67a88de16bbb71b095418bd|709327414545944914607885580792711185525975133048294641700732859564930629633": {
-   "book": "hrh_usgate",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x0191771016bee3dd40be3ba0027180c760000000000000000000000000000000",
-    "event_slug": "nba-okc-min-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Under",
-    "outcome_index": 1,
-    "price": 0.5,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 248.6,
-    "slug": "nba-okc-min-2026-12-25-total-223pt5",
-    "timestamp": 1798245634,
-    "title": "Thunder vs. Timberwolves: O/U 223.5",
-    "token_id": "709327414545944914607885580792711185525975133048294641700732859564930629633",
-    "transaction_hash": "0x17d0f9b27934dbc5e66f90fa144057543b4f8053e67a88de16bbb71b095418bd",
-    "type": "TRADE",
-    "usdc_size": 124.3
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
   "hrh_usgate|0x1f6250dc02efc812fa3266853eab8dd821f4f43dc253fca498b0b4b1d5e6e8e7|779919265554449055812013162593073171275597795813319534113076794245370609664": {
    "book": "hrh_usgate",
    "tr": {
@@ -18533,34 +18392,6 @@
     "transaction_hash": "0x1f6250dc02efc812fa3266853eab8dd821f4f43dc253fca498b0b4b1d5e6e8e7",
     "type": "TRADE",
     "usdc_size": 13.467907
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "hrh_usgate|0x27c1f38eea8a51af4b6b6bd10cf9d34b06cf1396fa0c4f90eed8d091a075712e|605968612532559828954079219953589516926962353812258827842943320240966074368": {
-   "book": "hrh_usgate",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x0156f7510c1b63d5044eaee319aa30d03f000000000000000000000000000000",
-    "event_slug": "nba-den-gsw-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Over",
-    "outcome_index": 0,
-    "price": 0.51,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 20.0,
-    "slug": "nba-den-gsw-2026-12-25-total-235pt5",
-    "timestamp": 1798245556,
-    "title": "Nuggets vs. Warriors: O/U 235.5",
-    "token_id": "605968612532559828954079219953589516926962353812258827842943320240966074368",
-    "transaction_hash": "0x27c1f38eea8a51af4b6b6bd10cf9d34b06cf1396fa0c4f90eed8d091a075712e",
-    "type": "TRADE",
-    "usdc_size": 10.2
    },
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
@@ -18677,34 +18508,6 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
-  "hrh_usgate|0x47d6ba4a2f908afc9739b4e671c5455fda309ec475df0d263671ac3605a234c2|666309303289530965051585419439720261874021419497420940964431230096459694080": {
-   "book": "hrh_usgate",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01791e21a904086d95593dd395bac7e35e000000000000000000000000000000",
-    "event_slug": "nba-okc-min-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Timberwolves",
-    "outcome_index": 0,
-    "price": 0.5200000295,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 5.416667,
-    "slug": "nba-okc-min-2026-12-25-spread-home-3pt5",
-    "timestamp": 1798245760,
-    "title": "Spread: Timberwolves (-3.5)",
-    "token_id": "666309303289530965051585419439720261874021419497420940964431230096459694080",
-    "transaction_hash": "0x47d6ba4a2f908afc9739b4e671c5455fda309ec475df0d263671ac3605a234c2",
-    "type": "TRADE",
-    "usdc_size": 2.816667
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
   "hrh_usgate|0x5a503e73fd739f8d5d93f571314b0057d47ba4a161e2719b252d53a0221dade8|709327414545944914607885580792711185525975133048294641700732859564930629633": {
    "book": "hrh_usgate",
    "tr": {
@@ -18761,30 +18564,30 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
-  "hrh_usgate|0x6caa17bd345bdae656d8eb1ed511461260b9533a92794a7d425f3f8adac5773b|758865787422907878628442142283753384976463530151201984646684428985079693312": {
+  "hrh_usgate|0x6e005676a7a1a3c1b3fb03b83772ebccd8382ef8d831ed325b8358a6ae216dc4|735715845257266382974287458078516679118684312647708122064823987845575213057": {
    "book": "hrh_usgate",
    "tr": {
     "bio": "",
-    "condition_id": "0x01ad80b87669e01de78ad15813878da08b000000000000000000000000000000",
-    "event_slug": "nba-okc-min-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "condition_id": "0x01a066816244f13ac38fb8f8b04c1f82d3000000000000000000000000000000",
+    "event_slug": "nfl-la-sea-2026-12-26",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png",
     "name": "HomeRunHazard",
-    "outcome": "Timberwolves",
-    "outcome_index": 0,
-    "price": 0.5800001092,
+    "outcome": "Rams",
+    "outcome_index": 1,
+    "price": 0.57,
     "profile_image": "",
     "profile_image_optimized": "",
     "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
     "pseudonym": "Powerless-Savannah",
     "side": "BUY",
-    "size": 2.380953,
-    "slug": "nba-okc-min-2026-12-25-spread-home-1pt5",
-    "timestamp": 1798245746,
-    "title": "Spread: Timberwolves (-1.5)",
-    "token_id": "758865787422907878628442142283753384976463530151201984646684428985079693312",
-    "transaction_hash": "0x6caa17bd345bdae656d8eb1ed511461260b9533a92794a7d425f3f8adac5773b",
+    "size": 10662.89814,
+    "slug": "nfl-la-sea-2026-12-26-spread-home-6pt5",
+    "timestamp": 1798246270,
+    "title": "Spread: Seahawks (-6.5)",
+    "token_id": "735715845257266382974287458078516679118684312647708122064823987845575213057",
+    "transaction_hash": "0x6e005676a7a1a3c1b3fb03b83772ebccd8382ef8d831ed325b8358a6ae216dc4",
     "type": "TRADE",
-    "usdc_size": 1.380953
+    "usdc_size": 6077.85194
    },
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
@@ -18845,62 +18648,6 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
-  "hrh_usgate|0xa43d5e9560c0e17176671a56028b3882543c192acd6b57bc05f0a856a28256f5|666309303289530965051585419439720261874021419497420940964431230096459694080": {
-   "book": "hrh_usgate",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01791e21a904086d95593dd395bac7e35e000000000000000000000000000000",
-    "event_slug": "nba-okc-min-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Timberwolves",
-    "outcome_index": 0,
-    "price": 0.52,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 9.92,
-    "slug": "nba-okc-min-2026-12-25-spread-home-3pt5",
-    "timestamp": 1798245758,
-    "title": "Spread: Timberwolves (-3.5)",
-    "token_id": "666309303289530965051585419439720261874021419497420940964431230096459694080",
-    "transaction_hash": "0xa43d5e9560c0e17176671a56028b3882543c192acd6b57bc05f0a856a28256f5",
-    "type": "TRADE",
-    "usdc_size": 5.1584
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "hrh_usgate|0xa4f36772334144338fa12d4619b6578234f928c2053acbf871818797dc165bd5|666309303289530965051585419439720261874021419497420940964431230096459694080": {
-   "book": "hrh_usgate",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01791e21a904086d95593dd395bac7e35e000000000000000000000000000000",
-    "event_slug": "nba-okc-min-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Timberwolves",
-    "outcome_index": 0,
-    "price": 0.5200000292,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 5.479167,
-    "slug": "nba-okc-min-2026-12-25-spread-home-3pt5",
-    "timestamp": 1798245760,
-    "title": "Spread: Timberwolves (-3.5)",
-    "token_id": "666309303289530965051585419439720261874021419497420940964431230096459694080",
-    "transaction_hash": "0xa4f36772334144338fa12d4619b6578234f928c2053acbf871818797dc165bd5",
-    "type": "TRADE",
-    "usdc_size": 2.849167
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
   "hrh_usgate|0xa95bc48f769b93059b930a8c974407ad56392b32ea15665cb898979c6cd64632|709327414545944914607885580792711185525975133048294641700732859564930629633": {
    "book": "hrh_usgate",
    "tr": {
@@ -18925,34 +18672,6 @@
     "transaction_hash": "0xa95bc48f769b93059b930a8c974407ad56392b32ea15665cb898979c6cd64632",
     "type": "TRADE",
     "usdc_size": 227.805
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "hrh_usgate|0xc6dec024ed34c5140be85c4bf3325ccc75c686d43f6b43b3f1190845af79deed|666309303289530965051585419439720261874021419497420940964431230096459694080": {
-   "book": "hrh_usgate",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01791e21a904086d95593dd395bac7e35e000000000000000000000000000000",
-    "event_slug": "nba-okc-min-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Timberwolves",
-    "outcome_index": 0,
-    "price": 0.52,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 9.25,
-    "slug": "nba-okc-min-2026-12-25-spread-home-3pt5",
-    "timestamp": 1798245757,
-    "title": "Spread: Timberwolves (-3.5)",
-    "token_id": "666309303289530965051585419439720261874021419497420940964431230096459694080",
-    "transaction_hash": "0xc6dec024ed34c5140be85c4bf3325ccc75c686d43f6b43b3f1190845af79deed",
-    "type": "TRADE",
-    "usdc_size": 4.81
    },
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
@@ -18985,62 +18704,6 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
-  "hrh_usgate|0xd92ce138b857a0ad5b86b53f577e43387f58c4b31430dc5ccd02aa90cc214022|605968612532559828954079219953589516926962353812258827842943320240966074368": {
-   "book": "hrh_usgate",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x0156f7510c1b63d5044eaee319aa30d03f000000000000000000000000000000",
-    "event_slug": "nba-den-gsw-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Over",
-    "outcome_index": 0,
-    "price": 0.51,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 4909.482039,
-    "slug": "nba-den-gsw-2026-12-25-total-235pt5",
-    "timestamp": 1798245695,
-    "title": "Nuggets vs. Warriors: O/U 235.5",
-    "token_id": "605968612532559828954079219953589516926962353812258827842943320240966074368",
-    "transaction_hash": "0xd92ce138b857a0ad5b86b53f577e43387f58c4b31430dc5ccd02aa90cc214022",
-    "type": "TRADE",
-    "usdc_size": 2503.83584
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "hrh_usgate|0xda660616eab71adef10087bf58b9dfc20a1b1f069d5880f735ec70160975ca62|696850315041837046233482203298407292774082102789674132765818358651569569793": {
-   "book": "hrh_usgate",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x018a673ebf22422b974d9837e2ae6ea810000000000000000000000000000000",
-    "event_slug": "nfl-la-sea-2026-12-26",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png",
-    "name": "HomeRunHazard",
-    "outcome": "Under",
-    "outcome_index": 1,
-    "price": 0.56,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 2000.0,
-    "slug": "nfl-la-sea-2026-12-26-total-40pt5",
-    "timestamp": 1798245608,
-    "title": "Rams vs. Seahawks: O/U 40.5",
-    "token_id": "696850315041837046233482203298407292774082102789674132765818358651569569793",
-    "transaction_hash": "0xda660616eab71adef10087bf58b9dfc20a1b1f069d5880f735ec70160975ca62",
-    "type": "TRADE",
-    "usdc_size": 1120.0
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
   "hrh_usgate|0xde555117706f1b68d096ada326bbd1960db9bab1a1c72c3278359e856551bea0|666309303289530965051585419439720261874021419497420940964431230096459694080": {
    "book": "hrh_usgate",
    "tr": {
@@ -19065,34 +18728,6 @@
     "transaction_hash": "0xde555117706f1b68d096ada326bbd1960db9bab1a1c72c3278359e856551bea0",
     "type": "TRADE",
     "usdc_size": 4.81
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "hrh_usgate|0xe8bcef37992ea8f0dab76a2a4e0a6ed05b98f037980867b6046219b733bad750|666309303289530965051585419439720261874021419497420940964431230096459694080": {
-   "book": "hrh_usgate",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01791e21a904086d95593dd395bac7e35e000000000000000000000000000000",
-    "event_slug": "nba-okc-min-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Timberwolves",
-    "outcome_index": 0,
-    "price": 0.52,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 15.87,
-    "slug": "nba-okc-min-2026-12-25-spread-home-3pt5",
-    "timestamp": 1798245758,
-    "title": "Spread: Timberwolves (-3.5)",
-    "token_id": "666309303289530965051585419439720261874021419497420940964431230096459694080",
-    "transaction_hash": "0xe8bcef37992ea8f0dab76a2a4e0a6ed05b98f037980867b6046219b733bad750",
-    "type": "TRADE",
-    "usdc_size": 8.2524
    },
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
@@ -19149,34 +18784,6 @@
     "transaction_hash": "0xed5a6faece7cbc86969e7932a64a9e1e2c5469d5c66fd4431b9d6bd065971a0d",
     "type": "TRADE",
     "usdc_size": 7045.002
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "hrh_usgate|0xf5c468900ddcee9108c6def23a38b9e7aef1e1769cc1d6ad632ce8fbf692583b|758865787422907878628442142283753384976463530151201984646684428985079693313": {
-   "book": "hrh_usgate",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01ad80b87669e01de78ad15813878da08b000000000000000000000000000000",
-    "event_slug": "nba-okc-min-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Thunder",
-    "outcome_index": 1,
-    "price": 0.4100000003,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 329.893051,
-    "slug": "nba-okc-min-2026-12-25-spread-home-1pt5",
-    "timestamp": 1798245743,
-    "title": "Spread: Timberwolves (-1.5)",
-    "token_id": "758865787422907878628442142283753384976463530151201984646684428985079693313",
-    "transaction_hash": "0xf5c468900ddcee9108c6def23a38b9e7aef1e1769cc1d6ad632ce8fbf692583b",
-    "type": "TRADE",
-    "usdc_size": 135.256151
    },
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
@@ -19265,34 +18872,6 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
-  "takentrades|0x06b20b2b0e076ed48112931ec2bc4657622fdd63b4c44018cfc4032393d9ffb8|647309069945154512774382099940594760758316661033822005861756774597139628032": {
-   "book": "takentrades",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x016e5d2bd61be64ad1f6a3e74b97233273000000000000000000000000000000",
-    "event_slug": "nfl-la-sea-2026-12-26",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png",
-    "name": "VeryLucky888",
-    "outcome": "Rams",
-    "outcome_index": 0,
-    "price": 0.340000037,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 7.575758,
-    "slug": "nfl-la-sea-2026-12-26",
-    "timestamp": 1798245628,
-    "title": "Rams vs. Seahawks",
-    "token_id": "647309069945154512774382099940594760758316661033822005861756774597139628032",
-    "transaction_hash": "0x06b20b2b0e076ed48112931ec2bc4657622fdd63b4c44018cfc4032393d9ffb8",
-    "type": "TRADE",
-    "usdc_size": 2.575758
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
   "takentrades|0x06c61d76f787d4bdb32bfe505c666616422f3e70e936797182e433af6d4da8d8|709327414545944914607885580792711185525975133048294641700732859564930629632": {
    "book": "takentrades",
    "tr": {
@@ -19377,34 +18956,6 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "takentrades|0x17d0f9b27934dbc5e66f90fa144057543b4f8053e67a88de16bbb71b095418bd|709327414545944914607885580792711185525975133048294641700732859564930629633": {
-   "book": "takentrades",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x0191771016bee3dd40be3ba0027180c760000000000000000000000000000000",
-    "event_slug": "nba-okc-min-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Under",
-    "outcome_index": 1,
-    "price": 0.5,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 248.6,
-    "slug": "nba-okc-min-2026-12-25-total-223pt5",
-    "timestamp": 1798245634,
-    "title": "Thunder vs. Timberwolves: O/U 223.5",
-    "token_id": "709327414545944914607885580792711185525975133048294641700732859564930629633",
-    "transaction_hash": "0x17d0f9b27934dbc5e66f90fa144057543b4f8053e67a88de16bbb71b095418bd",
-    "type": "TRADE",
-    "usdc_size": 124.3
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
   "takentrades|0x18878350addb33f7231eab445256d8623a5a2c57922b488fc13f4d80b11613b7|550608332069763785244090311553276395454596839662753192034890682924254887936": {
    "book": "takentrades",
    "tr": {
@@ -19485,34 +19036,6 @@
     "transaction_hash": "0x1f6250dc02efc812fa3266853eab8dd821f4f43dc253fca498b0b4b1d5e6e8e7",
     "type": "TRADE",
     "usdc_size": 13.467907
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "takentrades|0x27c1f38eea8a51af4b6b6bd10cf9d34b06cf1396fa0c4f90eed8d091a075712e|605968612532559828954079219953589516926962353812258827842943320240966074368": {
-   "book": "takentrades",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x0156f7510c1b63d5044eaee319aa30d03f000000000000000000000000000000",
-    "event_slug": "nba-den-gsw-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Over",
-    "outcome_index": 0,
-    "price": 0.51,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 20.0,
-    "slug": "nba-den-gsw-2026-12-25-total-235pt5",
-    "timestamp": 1798245556,
-    "title": "Nuggets vs. Warriors: O/U 235.5",
-    "token_id": "605968612532559828954079219953589516926962353812258827842943320240966074368",
-    "transaction_hash": "0x27c1f38eea8a51af4b6b6bd10cf9d34b06cf1396fa0c4f90eed8d091a075712e",
-    "type": "TRADE",
-    "usdc_size": 10.2
    },
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
@@ -19657,33 +19180,33 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "takentrades|0x47d6ba4a2f908afc9739b4e671c5455fda309ec475df0d263671ac3605a234c2|666309303289530965051585419439720261874021419497420940964431230096459694080": {
+  "takentrades|0x3ee885c5db4df7acff72969014c20703eb601e512a5402895afb9fd7baaf2bef|647309069945154512774382099940594760758316661033822005861756774597139628032": {
    "book": "takentrades",
    "tr": {
     "bio": "",
-    "condition_id": "0x01791e21a904086d95593dd395bac7e35e000000000000000000000000000000",
-    "event_slug": "nba-okc-min-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Timberwolves",
+    "condition_id": "0x016e5d2bd61be64ad1f6a3e74b97233273000000000000000000000000000000",
+    "event_slug": "nfl-la-sea-2026-12-26",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png",
+    "name": "VeryLucky888",
+    "outcome": "Rams",
     "outcome_index": 0,
-    "price": 0.5200000295,
-    "profile_image": "",
+    "price": 0.34,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
     "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
     "side": "BUY",
-    "size": 5.416667,
-    "slug": "nba-okc-min-2026-12-25-spread-home-3pt5",
-    "timestamp": 1798245760,
-    "title": "Spread: Timberwolves (-3.5)",
-    "token_id": "666309303289530965051585419439720261874021419497420940964431230096459694080",
-    "transaction_hash": "0x47d6ba4a2f908afc9739b4e671c5455fda309ec475df0d263671ac3605a234c2",
+    "size": 2062.828188,
+    "slug": "nfl-la-sea-2026-12-26",
+    "timestamp": 1798246186,
+    "title": "Rams vs. Seahawks",
+    "token_id": "647309069945154512774382099940594760758316661033822005861756774597139628032",
+    "transaction_hash": "0x3ee885c5db4df7acff72969014c20703eb601e512a5402895afb9fd7baaf2bef",
     "type": "TRADE",
-    "usdc_size": 2.816667
+    "usdc_size": 701.361584
    },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
   "takentrades|0x4b5dd1009031826c8741dc8003bf9eb560ccb73d61640f85908ff5f8d85a8fb3|647309069945154512774382099940594760758316661033822005861756774597139628032": {
    "book": "takentrades",
@@ -19797,30 +19320,30 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "takentrades|0x6caa17bd345bdae656d8eb1ed511461260b9533a92794a7d425f3f8adac5773b|758865787422907878628442142283753384976463530151201984646684428985079693312": {
+  "takentrades|0x6e005676a7a1a3c1b3fb03b83772ebccd8382ef8d831ed325b8358a6ae216dc4|735715845257266382974287458078516679118684312647708122064823987845575213057": {
    "book": "takentrades",
    "tr": {
     "bio": "",
-    "condition_id": "0x01ad80b87669e01de78ad15813878da08b000000000000000000000000000000",
-    "event_slug": "nba-okc-min-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "condition_id": "0x01a066816244f13ac38fb8f8b04c1f82d3000000000000000000000000000000",
+    "event_slug": "nfl-la-sea-2026-12-26",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png",
     "name": "HomeRunHazard",
-    "outcome": "Timberwolves",
-    "outcome_index": 0,
-    "price": 0.5800001092,
+    "outcome": "Rams",
+    "outcome_index": 1,
+    "price": 0.57,
     "profile_image": "",
     "profile_image_optimized": "",
     "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
     "pseudonym": "Powerless-Savannah",
     "side": "BUY",
-    "size": 2.380953,
-    "slug": "nba-okc-min-2026-12-25-spread-home-1pt5",
-    "timestamp": 1798245746,
-    "title": "Spread: Timberwolves (-1.5)",
-    "token_id": "758865787422907878628442142283753384976463530151201984646684428985079693312",
-    "transaction_hash": "0x6caa17bd345bdae656d8eb1ed511461260b9533a92794a7d425f3f8adac5773b",
+    "size": 10662.89814,
+    "slug": "nfl-la-sea-2026-12-26-spread-home-6pt5",
+    "timestamp": 1798246270,
+    "title": "Spread: Seahawks (-6.5)",
+    "token_id": "735715845257266382974287458078516679118684312647708122064823987845575213057",
+    "transaction_hash": "0x6e005676a7a1a3c1b3fb03b83772ebccd8382ef8d831ed325b8358a6ae216dc4",
     "type": "TRADE",
-    "usdc_size": 1.380953
+    "usdc_size": 6077.85194
    },
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
@@ -19909,6 +19432,34 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "takentrades|0x75de5b5858544b6238bf9ecc6b2215ce472978d0b8df9b371a7963a20c3ef584|644318033162112540259289521934538895364280863927630202417666394234803978241": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x016cabcc1db49ecf04a79fda354eb5e783000000000000000000000000000000",
+    "event_slug": "nfl-la-sea-2026-12-26-player-props",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl-player-props/sea-cooper-kupp.png",
+    "name": "VeryLucky888",
+    "outcome": "No",
+    "outcome_index": 1,
+    "price": 0.7700000007,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 103.782609,
+    "slug": "nfl-la-sea-2026-12-26-anytime-td-cooper-kupp",
+    "timestamp": 1798246205,
+    "title": "Cooper Kupp: Anytime Touchdown",
+    "token_id": "644318033162112540259289521934538895364280863927630202417666394234803978241",
+    "transaction_hash": "0x75de5b5858544b6238bf9ecc6b2215ce472978d0b8df9b371a7963a20c3ef584",
+    "type": "TRADE",
+    "usdc_size": 79.912609
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "takentrades|0x7677e9cbfa8ceb3a718bc99dc8b4a2815b8cceb179b5a8326d2188d291e8b0a2|647309069945154512774382099940594760758316661033822005861756774597139628032": {
    "book": "takentrades",
    "tr": {
@@ -19965,6 +19516,34 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "takentrades|0x7d9b9455fd8f41f84941c142975580079d67037708be073301db7f4f0e4223a4|708950661144926783617433531227602093776728656314345451825936311992264425473": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01914079874d87aab42bf3875ddf9878cd000000000000000000000000000000",
+    "event_slug": "nba-okc-min-2026-12-25",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "Thunder",
+    "outcome_index": 1,
+    "price": 0.5,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 295.0,
+    "slug": "nba-okc-min-2026-12-25-1q-spread-home-1pt5",
+    "timestamp": 1798246349,
+    "title": "1Q Spread: Timberwolves (-1.5)",
+    "token_id": "708950661144926783617433531227602093776728656314345451825936311992264425473",
+    "transaction_hash": "0x7d9b9455fd8f41f84941c142975580079d67037708be073301db7f4f0e4223a4",
+    "type": "TRADE",
+    "usdc_size": 147.5
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "takentrades|0x7e87ef629bb053e2b1db590da1042e548210a1130598787631d5431216a9f733|647309069945154512774382099940594760758316661033822005861756774597139628032": {
    "book": "takentrades",
    "tr": {
@@ -19989,6 +19568,62 @@
     "transaction_hash": "0x7e87ef629bb053e2b1db590da1042e548210a1130598787631d5431216a9f733",
     "type": "TRADE",
     "usdc_size": 3.5938
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "takentrades|0x7fdc4b40f7225adf2a7dba463eb4aaa3d611e37e085aa4850743cc9b6d904409|944405155182060949681279000597890134140622917235147813768276458069014085633": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x021683ae1a79dec472e3e7fb3ceaf7c35b000300000000000000000000000000",
+    "event_slug": "epl-ast-lee-2026-12-26",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/Repetitive-markets/premier+league.jpg",
+    "name": "VeryLucky888",
+    "outcome": "No",
+    "outcome_index": 1,
+    "price": 0.5400002024,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 2.173914,
+    "slug": "epl-ast-lee-2026-12-26-ast",
+    "timestamp": 1798246183,
+    "title": "Will Aston Villa FC win on 2026-12-26?",
+    "token_id": "944405155182060949681279000597890134140622917235147813768276458069014085633",
+    "transaction_hash": "0x7fdc4b40f7225adf2a7dba463eb4aaa3d611e37e085aa4850743cc9b6d904409",
+    "type": "TRADE",
+    "usdc_size": 1.173914
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "takentrades|0x7fe506ec7c6942537607656362f97afb145d36b862580dca11298d168ddb7ac8|708950661144926783617433531227602093776728656314345451825936311992264425473": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01914079874d87aab42bf3875ddf9878cd000000000000000000000000000000",
+    "event_slug": "nba-okc-min-2026-12-25",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "Thunder",
+    "outcome_index": 1,
+    "price": 0.5,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 1435.62,
+    "slug": "nba-okc-min-2026-12-25-1q-spread-home-1pt5",
+    "timestamp": 1798246369,
+    "title": "1Q Spread: Timberwolves (-1.5)",
+    "token_id": "708950661144926783617433531227602093776728656314345451825936311992264425473",
+    "transaction_hash": "0x7fe506ec7c6942537607656362f97afb145d36b862580dca11298d168ddb7ac8",
+    "type": "TRADE",
+    "usdc_size": 717.81
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -20073,34 +19708,6 @@
     "transaction_hash": "0x94224cc55cd927340857c7fc934a202caccda9eb6f939326260ccda08e3c1081",
     "type": "TRADE",
     "usdc_size": 1.525283
-   },
-   "trader": "VeryLucky888",
-   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
-  "takentrades|0x950f1bcec3914b9cb65e53d47cc6e4090532c2b580cc5cf81cacaa36e0b78b1c|885683976851590607075506729629950142446014843901374171513172358890291986433": {
-   "book": "takentrades",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01f547848b873a364ec91308163268e443000000000000000000000000000000",
-    "event_slug": "epl-new-mac-2026-12-26-more-markets",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/Repetitive-markets/premier+league.jpg",
-    "name": "VeryLucky888",
-    "outcome": "No",
-    "outcome_index": 1,
-    "price": 0.3500000406,
-    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
-    "pseudonym": "Scornful-West",
-    "side": "BUY",
-    "size": 6.153845,
-    "slug": "epl-new-mac-2026-12-26-btts",
-    "timestamp": 1798245577,
-    "title": "Newcastle United FC vs. Manchester City FC: Both Teams to Score",
-    "token_id": "885683976851590607075506729629950142446014843901374171513172358890291986433",
-    "transaction_hash": "0x950f1bcec3914b9cb65e53d47cc6e4090532c2b580cc5cf81cacaa36e0b78b1c",
-    "type": "TRADE",
-    "usdc_size": 2.153846
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -20245,62 +19852,6 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "takentrades|0xa43d5e9560c0e17176671a56028b3882543c192acd6b57bc05f0a856a28256f5|666309303289530965051585419439720261874021419497420940964431230096459694080": {
-   "book": "takentrades",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01791e21a904086d95593dd395bac7e35e000000000000000000000000000000",
-    "event_slug": "nba-okc-min-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Timberwolves",
-    "outcome_index": 0,
-    "price": 0.52,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 9.92,
-    "slug": "nba-okc-min-2026-12-25-spread-home-3pt5",
-    "timestamp": 1798245758,
-    "title": "Spread: Timberwolves (-3.5)",
-    "token_id": "666309303289530965051585419439720261874021419497420940964431230096459694080",
-    "transaction_hash": "0xa43d5e9560c0e17176671a56028b3882543c192acd6b57bc05f0a856a28256f5",
-    "type": "TRADE",
-    "usdc_size": 5.1584
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "takentrades|0xa4f36772334144338fa12d4619b6578234f928c2053acbf871818797dc165bd5|666309303289530965051585419439720261874021419497420940964431230096459694080": {
-   "book": "takentrades",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01791e21a904086d95593dd395bac7e35e000000000000000000000000000000",
-    "event_slug": "nba-okc-min-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Timberwolves",
-    "outcome_index": 0,
-    "price": 0.5200000292,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 5.479167,
-    "slug": "nba-okc-min-2026-12-25-spread-home-3pt5",
-    "timestamp": 1798245760,
-    "title": "Spread: Timberwolves (-3.5)",
-    "token_id": "666309303289530965051585419439720261874021419497420940964431230096459694080",
-    "transaction_hash": "0xa4f36772334144338fa12d4619b6578234f928c2053acbf871818797dc165bd5",
-    "type": "TRADE",
-    "usdc_size": 2.849167
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
   "takentrades|0xa52619816bdb05badc533dd3aab627d7c811fabf7e1dab519a8c3fa7fe3a6fa5|550608332069763785244090311553276395454596839662753192034890682924254887936": {
    "book": "takentrades",
    "tr": {
@@ -20357,6 +19908,34 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
+  "takentrades|0xa8d6f313058caa97f2054311f19a16ef82748f30f699af5e29a8a9b8254e130c|642092246137340739221625990438358822246353473026971150116774555554183905281": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x016b694d163964cead4427537aef89b6e3000000000000000000000000000000",
+    "event_slug": "nba-okc-min-2026-12-25",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "name": "VeryLucky888",
+    "outcome": "No",
+    "outcome_index": 1,
+    "price": 0.4700000034,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 137.205282,
+    "slug": "nba-okc-min-2026-12-25-points-lamelo-ball-22pt5",
+    "timestamp": 1798246225,
+    "title": "LaMelo Ball: Points O/U 22.5",
+    "token_id": "642092246137340739221625990438358822246353473026971150116774555554183905281",
+    "transaction_hash": "0xa8d6f313058caa97f2054311f19a16ef82748f30f699af5e29a8a9b8254e130c",
+    "type": "TRADE",
+    "usdc_size": 64.486483
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "takentrades|0xa95bc48f769b93059b930a8c974407ad56392b32ea15665cb898979c6cd64632|709327414545944914607885580792711185525975133048294641700732859564930629633": {
    "book": "takentrades",
    "tr": {
@@ -20385,6 +19964,34 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
+  "takentrades|0xaad96af68125918c5407d4b6db4c4501eadd169564b2a528f08d53c4b8fe026a|647309069945154512774382099940594760758316661033822005861756774597139628032": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x016e5d2bd61be64ad1f6a3e74b97233273000000000000000000000000000000",
+    "event_slug": "nfl-la-sea-2026-12-26",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png",
+    "name": "VeryLucky888",
+    "outcome": "Rams",
+    "outcome_index": 0,
+    "price": 0.3400002112,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 1.515152,
+    "slug": "nfl-la-sea-2026-12-26",
+    "timestamp": 1798246219,
+    "title": "Rams vs. Seahawks",
+    "token_id": "647309069945154512774382099940594760758316661033822005861756774597139628032",
+    "transaction_hash": "0xaad96af68125918c5407d4b6db4c4501eadd169564b2a528f08d53c4b8fe026a",
+    "type": "TRADE",
+    "usdc_size": 0.515152
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
   "takentrades|0xabaf4db7b644bbef14ee809237aa5971b88656ed50cc3fc60f43eb2b504e8d06|550608332069763785244090311553276395454596839662753192034890682924254887936": {
    "book": "takentrades",
    "tr": {
@@ -20409,6 +20016,34 @@
     "transaction_hash": "0xabaf4db7b644bbef14ee809237aa5971b88656ed50cc3fc60f43eb2b504e8d06",
     "type": "TRADE",
     "usdc_size": 5.764706
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "takentrades|0xad0437e850808cafb0fb54cc52d70d409c1a3dabdd608e658b10670abf23d876|626112908501266033040797526594058059309552210145085342528887785481054453761": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x01625e0a832b215d1727de6de48cc9a113000000000000000000000000000000",
+    "event_slug": "nfl-la-sea-2026-12-26-player-props",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl-player-props/lar-blake-corum.png",
+    "name": "VeryLucky888",
+    "outcome": "No",
+    "outcome_index": 1,
+    "price": 0.57,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 13.02,
+    "slug": "nfl-la-sea-2026-12-26-anytime-td-blake-corum",
+    "timestamp": 1798246232,
+    "title": "Blake Corum: Anytime Touchdown",
+    "token_id": "626112908501266033040797526594058059309552210145085342528887785481054453761",
+    "transaction_hash": "0xad0437e850808cafb0fb54cc52d70d409c1a3dabdd608e658b10670abf23d876",
+    "type": "TRADE",
+    "usdc_size": 7.4214
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -20497,30 +20132,30 @@
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
   },
-  "takentrades|0xbb1e1f55d13e1fb17322f29f9527664a238719589c27f7573c05f429b5385145|497671942083014697596511659571636973666462324908414244253571467754636050432": {
+  "takentrades|0xb57525f084ab26397e7943047a9bc937b1cb7e610cc8067748a973cce07e7ef0|817014194242791856568814016581929628766733054002030618367570846136632606721": {
    "book": "takentrades",
    "tr": {
     "bio": "",
-    "condition_id": "0x0119ac1e49368e92b7bdc55d71ef971107000000000000000000000000000000",
-    "event_slug": "bkjpn-shi2-sag-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
+    "condition_id": "0x01ce69e4beae066ab70287c12dc9f91a37000000000000000000000000000000",
+    "event_slug": "nfl-la-sea-2026-12-26-player-props",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl-player-props/sea-aj-barner.png",
     "name": "VeryLucky888",
-    "outcome": "Shimane Susanoo Magic",
-    "outcome_index": 0,
-    "price": 0.7400000104,
+    "outcome": "No",
+    "outcome_index": 1,
+    "price": 0.6900000046,
     "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
     "profile_image_optimized": "",
     "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
     "pseudonym": "Scornful-West",
     "side": "BUY",
-    "size": 19.23077,
-    "slug": "bkjpn-shi2-sag-2026-12-25",
-    "timestamp": 1798245671,
-    "title": "Shimane Susanoo Magic vs. Saga Ballooners",
-    "token_id": "497671942083014697596511659571636973666462324908414244253571467754636050432",
-    "transaction_hash": "0xbb1e1f55d13e1fb17322f29f9527664a238719589c27f7573c05f429b5385145",
+    "size": 64.51613,
+    "slug": "nfl-la-sea-2026-12-26-anytime-td-aj-barner",
+    "timestamp": 1798246291,
+    "title": "AJ Barner: Anytime Touchdown",
+    "token_id": "817014194242791856568814016581929628766733054002030618367570846136632606721",
+    "transaction_hash": "0xb57525f084ab26397e7943047a9bc937b1cb7e610cc8067748a973cce07e7ef0",
     "type": "TRADE",
-    "usdc_size": 14.23077
+    "usdc_size": 44.51613
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -20549,6 +20184,34 @@
     "transaction_hash": "0xbd2f0fd469cf47ce60ae4b43fe0c31bc52c73814de819ebaf469dedaaa99b03b",
     "type": "TRADE",
     "usdc_size": 1.325582
+   },
+   "trader": "VeryLucky888",
+   "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
+  },
+  "takentrades|0xbf1d36a93cfe464416f9e70a0c5de773ef8d32f12fd63b7321a310d414a998a3|647309069945154512774382099940594760758316661033822005861756774597139628032": {
+   "book": "takentrades",
+   "tr": {
+    "bio": "",
+    "condition_id": "0x016e5d2bd61be64ad1f6a3e74b97233273000000000000000000000000000000",
+    "event_slug": "nfl-la-sea-2026-12-26",
+    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png",
+    "name": "VeryLucky888",
+    "outcome": "Rams",
+    "outcome_index": 0,
+    "price": 0.34,
+    "profile_image": "https://polymarket-upload.s3.us-east-2.amazonaws.com/profile-image-3980992-50a3f24e-e4d8-4388-86ae-d9c063867f3e.webp",
+    "profile_image_optimized": "",
+    "proxy_wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294",
+    "pseudonym": "Scornful-West",
+    "side": "BUY",
+    "size": 100.0,
+    "slug": "nfl-la-sea-2026-12-26",
+    "timestamp": 1798246220,
+    "title": "Rams vs. Seahawks",
+    "token_id": "647309069945154512774382099940594760758316661033822005861756774597139628032",
+    "transaction_hash": "0xbf1d36a93cfe464416f9e70a0c5de773ef8d32f12fd63b7321a310d414a998a3",
+    "type": "TRADE",
+    "usdc_size": 34.0
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
@@ -20608,34 +20271,6 @@
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
-  "takentrades|0xc6dec024ed34c5140be85c4bf3325ccc75c686d43f6b43b3f1190845af79deed|666309303289530965051585419439720261874021419497420940964431230096459694080": {
-   "book": "takentrades",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01791e21a904086d95593dd395bac7e35e000000000000000000000000000000",
-    "event_slug": "nba-okc-min-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Timberwolves",
-    "outcome_index": 0,
-    "price": 0.52,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 9.25,
-    "slug": "nba-okc-min-2026-12-25-spread-home-3pt5",
-    "timestamp": 1798245757,
-    "title": "Spread: Timberwolves (-3.5)",
-    "token_id": "666309303289530965051585419439720261874021419497420940964431230096459694080",
-    "transaction_hash": "0xc6dec024ed34c5140be85c4bf3325ccc75c686d43f6b43b3f1190845af79deed",
-    "type": "TRADE",
-    "usdc_size": 4.81
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
   "takentrades|0xcc0f802f77a9dac91208029a227b4c4679396a118d2db8d93307304be30996c0|550608332069763785244090311553276395454596839662753192034890682924254887937": {
    "book": "takentrades",
@@ -20749,62 +20384,6 @@
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
-  "takentrades|0xd92ce138b857a0ad5b86b53f577e43387f58c4b31430dc5ccd02aa90cc214022|605968612532559828954079219953589516926962353812258827842943320240966074368": {
-   "book": "takentrades",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x0156f7510c1b63d5044eaee319aa30d03f000000000000000000000000000000",
-    "event_slug": "nba-den-gsw-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Over",
-    "outcome_index": 0,
-    "price": 0.51,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 4909.482039,
-    "slug": "nba-den-gsw-2026-12-25-total-235pt5",
-    "timestamp": 1798245695,
-    "title": "Nuggets vs. Warriors: O/U 235.5",
-    "token_id": "605968612532559828954079219953589516926962353812258827842943320240966074368",
-    "transaction_hash": "0xd92ce138b857a0ad5b86b53f577e43387f58c4b31430dc5ccd02aa90cc214022",
-    "type": "TRADE",
-    "usdc_size": 2503.83584
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "takentrades|0xda660616eab71adef10087bf58b9dfc20a1b1f069d5880f735ec70160975ca62|696850315041837046233482203298407292774082102789674132765818358651569569793": {
-   "book": "takentrades",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x018a673ebf22422b974d9837e2ae6ea810000000000000000000000000000000",
-    "event_slug": "nfl-la-sea-2026-12-26",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/nfl.png",
-    "name": "HomeRunHazard",
-    "outcome": "Under",
-    "outcome_index": 1,
-    "price": 0.56,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 2000.0,
-    "slug": "nfl-la-sea-2026-12-26-total-40pt5",
-    "timestamp": 1798245608,
-    "title": "Rams vs. Seahawks: O/U 40.5",
-    "token_id": "696850315041837046233482203298407292774082102789674132765818358651569569793",
-    "transaction_hash": "0xda660616eab71adef10087bf58b9dfc20a1b1f069d5880f735ec70160975ca62",
-    "type": "TRADE",
-    "usdc_size": 1120.0
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
   "takentrades|0xde555117706f1b68d096ada326bbd1960db9bab1a1c72c3278359e856551bea0|666309303289530965051585419439720261874021419497420940964431230096459694080": {
    "book": "takentrades",
    "tr": {
@@ -20829,34 +20408,6 @@
     "transaction_hash": "0xde555117706f1b68d096ada326bbd1960db9bab1a1c72c3278359e856551bea0",
     "type": "TRADE",
     "usdc_size": 4.81
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
-  },
-  "takentrades|0xe8bcef37992ea8f0dab76a2a4e0a6ed05b98f037980867b6046219b733bad750|666309303289530965051585419439720261874021419497420940964431230096459694080": {
-   "book": "takentrades",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01791e21a904086d95593dd395bac7e35e000000000000000000000000000000",
-    "event_slug": "nba-okc-min-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Timberwolves",
-    "outcome_index": 0,
-    "price": 0.52,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 15.87,
-    "slug": "nba-okc-min-2026-12-25-spread-home-3pt5",
-    "timestamp": 1798245758,
-    "title": "Spread: Timberwolves (-3.5)",
-    "token_id": "666309303289530965051585419439720261874021419497420940964431230096459694080",
-    "transaction_hash": "0xe8bcef37992ea8f0dab76a2a4e0a6ed05b98f037980867b6046219b733bad750",
-    "type": "TRADE",
-    "usdc_size": 8.2524
    },
    "trader": "HomeRunHazard",
    "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
@@ -20944,34 +20495,6 @@
    },
    "trader": "VeryLucky888",
    "wallet": "0x6d3c5bd13984b2de47c3a88ddc455309aab3d294"
-  },
-  "takentrades|0xf5c468900ddcee9108c6def23a38b9e7aef1e1769cc1d6ad632ce8fbf692583b|758865787422907878628442142283753384976463530151201984646684428985079693313": {
-   "book": "takentrades",
-   "tr": {
-    "bio": "",
-    "condition_id": "0x01ad80b87669e01de78ad15813878da08b000000000000000000000000000000",
-    "event_slug": "nba-okc-min-2026-12-25",
-    "icon": "https://polymarket-upload.s3.us-east-2.amazonaws.com/super+cool+basketball+in+red+and+blue+wow.png",
-    "name": "HomeRunHazard",
-    "outcome": "Thunder",
-    "outcome_index": 1,
-    "price": 0.4100000003,
-    "profile_image": "",
-    "profile_image_optimized": "",
-    "proxy_wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-    "pseudonym": "Powerless-Savannah",
-    "side": "BUY",
-    "size": 329.893051,
-    "slug": "nba-okc-min-2026-12-25-spread-home-1pt5",
-    "timestamp": 1798245743,
-    "title": "Spread: Timberwolves (-1.5)",
-    "token_id": "758865787422907878628442142283753384976463530151201984646684428985079693313",
-    "transaction_hash": "0xf5c468900ddcee9108c6def23a38b9e7aef1e1769cc1d6ad632ce8fbf692583b",
-    "type": "TRADE",
-    "usdc_size": 135.256151
-   },
-   "trader": "HomeRunHazard",
-   "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d"
   },
   "takentrades|0xfda87e3ee5686d1d39c86ce13a4b79a7c35f6b3f6cbc1c3228995f6a17751737|666309303289530965051585419439720261874021419497420940964431230096459694080": {
    "book": "takentrades",
