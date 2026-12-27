@@ -93,4 +93,4 @@ flowchart LR
 1. Repo → Settings → Actions → General → Workflow permissions: **Read and write**.
 2. Actions tab → run **sandbox-cycle** once by hand to start copying.
 
-Run locally: `pip install -r requirements.txt && python -m polytrader.pick && python -m polytrader.run`
+Run locally: `pip install -r requirements.txt && python -m polytrader.run`
