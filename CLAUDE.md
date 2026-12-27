@@ -7,26 +7,25 @@ Bet following copies profitable Polymarket traders on Polymarket US. **Real copy
 
 ## Start of a thread
 1. Read `STATE.md` (one page: where things stand).
-2. Testing an idea? `grep -i <word> ideas.csv` first. If it's there, report that row and don't re-test. Rows are long,
-   so list names with `cut -d: -f1 ideas.csv | grep -i <word>` when the word is broad (nfl, cbb).
+2. `archive/` holds every idea tested before Dec 27. **Don't open or search it unless Josh asks**: this is a clean start.
 3. Open anything else only when the task needs it: `MAP.md` (task to file, saved data), `README.md` (how the bot works),
    `GO_LIVE.md` (before touching real money).
 
 ## End of a thread
-1. Edit `STATE.md` in your PR: change what moved, delete what's stale, keep it under 40 short lines.
-   Test numbers go in `ideas.csv`, not here.
-2. Tested something outside the nightly queue? Add one row to `ideas.csv`. Retested a strategy? Update its row in `strategies.csv` too.
+1. Edit `STATE.md` in your PR: change what moved, delete what's stale, keep it under 15 lines.
+2. Don't list tested or rejected ideas anywhere. `ideas.csv` is written by the weekly job, not by hand.
 3. Next phase or new topic: tell Josh to start a fresh thread. `STATE.md` is the handoff, so don't write another doc.
 
 ## Output
 - **Print about 10 summary lines at most** from any script, log or CSV. Aggregate in code, or use `tail`/`head`/`grep`.
-- **No research docs or reports.** A finding is one row in `ideas.csv`.
+- **No research docs or reports.** A finding goes in the reply to Josh.
 - Replies to Josh: answer first, short bullets, **bold** the key numbers, under 150 words, one next step at most.
 
 ## Testing ideas
-- Replayable copy rule: add a file to `backtest/queue/` (see `run-backtest`). One nightly job tests everything queued
-  on one load of the data and adds the rows to `ideas.csv`. Don't run it in the session.
-- Set the minimum edge worth having before you test. About 5% of rules look good by luck.
+- **Old bets (before Dec 22) are for coming up with ideas, never proof.** Hundreds of rules were tried on them, so any result there is partly luck.
+- **An idea is one file in `backtest/ideas/`** (see `run-backtest`), 3 at most. It's judged only on bets placed after it was written,
+  once at 100 bets and once at 300. Changing the rule makes it a new idea.
+- When you report a result on old bets, say how many versions you tried.
 
 ## Saving tokens
 - Never read a big file whole. `grep -n`, then read only the lines you need. Don't re-read a file you just edited.

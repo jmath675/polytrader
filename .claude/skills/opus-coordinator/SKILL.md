@@ -9,7 +9,7 @@ description: Subagent brief template and the for/against debate for real-money d
 
 ## Brief template
 Fill in every line and paste nothing else. The subagent gets `CLAUDE.md` but none of this thread, so paste the
-`STATE.md` lines and `ideas.csv` rows it needs instead of sending it to read them.
+`STATE.md` lines it needs instead of sending it to read them.
 
 ```
 Goal: <one sentence>
@@ -27,4 +27,3 @@ If one query answers it, run the query instead.
    file and sample size.
 3. Check both for small samples, look-ahead, survivorship, missing fees or slippage, and cherry-picked windows.
 4. Give Josh the verdict and the strongest point on each side. If one hole could flip it, run one more round on that hole.
-5. Add one row to `ideas.csv`.

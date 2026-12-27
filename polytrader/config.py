@@ -24,32 +24,13 @@ MAKER_ORDER_TTL_MIN = 30            # resting limit order at the trader's price 
 US_MODE = True
 
 
-# Paper books. Dec 27 (Josh: "clean up all that clutter"): 34 books that failed their retest (strategies.csv) are gone. Their open bets
-# still settle from state/portfolio.json. Old definitions: git history before Dec 27.
-BOOKS = {
-    # Dec 15 (user chose "Add paper book"): top 10 trader x sport slices from the --us scout (state/scout_slices.json),
-    # same live filters (US gate, taken trades, pre-game, 15-min skip). Research only; frozen rule, review after 8-12 weeks.
-    "slices_usgate": {"start_cash": 10_000.0, "stake": 10.0, "mode": "taker", "source": "scout_slices", "us_price_gate": True,
-                      "skip_in_game": True, "skip_if_other_side": True, "taker_only": True, "min_minutes_before": 15},
-}
-# Dec 23 (user asked to track both): the 5 best trader + sport pairs over 120 days, the top 5 per sport skipping sports
-# where nobody scores 10%+, and both together. One bet a game, so the combined book never bets a duplicate (scout.py --pairs).
-# Backtest on the wide pool: +5.0%, +3.5%, combined +4.7% (ideas.csv wide_pool_rules, sport_gate, both_rules).
+# Paper books. Empty since Dec 27 (Josh: "I want to start clean"). Dropped books hold their open bets to settlement.
+# A book is a dict of the options run.handle reads; earlier ones are in git history before that date.
+BOOKS = {}
 SLICE_SOURCES = ("scout_slices", "scout_pairs", "scout_sports", "scout_both", "scout_close")
-# close (Dec 24, user chose it): the 5 pairs that beat the closing price by most. Paper only (ideas.csv clv_vs_profit_picks).
-for _s in ("pairs", "sports", "both", "close"):   # max_under: the backtest dropped asks 5c+ under the trader's price
-    BOOKS[f"{_s}_usgate"] = {**BOOKS["slices_usgate"], "source": f"scout_{_s}", "pregame_only": True, "sports_only": True,
-                             "one_per_game": True, "max_under": 0.05 + 1e-9}
-# Dec 27 (user: "build it paper only"): skilled traders' moneylines when the US price lags, polytrader/gap_model.py. Stake is the
-# model's (half Kelly on $2,000), so "stake" is unused. Never add it to LIVE_BOOKS before 300+ bets after Dec 21 beat the close.
-BOOKS["gap_usgate"] = {"start_cash": 2_000.0, "stake": 10.0, "mode": "taker", "source": "gap_model", "gap_model": True, "taker_only": True,
-                       "sports_only": True, "pregame_only": True, "min_minutes_before": 15, "max_under": 0.05 + 1e-9,
-                       "skip_if_other_side": True, "one_per_game": True, "hold": True}
-# Dec 23 (user chose "Switch to the 5 pairs at $15"): real money copies the pairs book instead of the top 5 traders on 60 days.
-# Wide pool, 13 months: +5.0% [-1.2, +11.4] vs +2.4%, worst drop $527 vs $772. Not a proven edge (ideas.csv wide_pool_rules).
-LIVE_BOOKS = {"pairs_usgate": "Top 5 trader + sport pairs on a 120-day record. Backtest +5.0% a bet, last six months +1.0%. Paper only since Dec 24."}
+LIVE_BOOKS = {}   # books whose bets are copied with real money: name -> why
 # Dec 24 (user chose "Stop real copying, paper only"): False = no new real or dry-run buys. Open real bets still follow their
-# trader's sells and settle. 0 of 89 copy strategies held up on both data sets (strategies.csv).
+# trader's sells and settle.
 NEW_REAL_BUYS = False
 # Dec 15: real-money copies of the live books on Polymarket US (polytrader/live_orders.py). Dry run unless the
 # workflow sets POLYMARKET_LIVE_TRADING=1. Bankroll is the user's Dec 4 plan; the caps are hard limits checked per order.
@@ -63,14 +44,6 @@ REAL = {
     "day_loss_stop": 150,   # no new buys after the bot's realized P&L drops this much since the day's first order (manual trades ignored)
     "floor": 1600,          # account value below this sets the STOP file (needs a human to restart)
     "min_gap_s": 2,         # seconds between orders
-}
-# What "the current strategy" means on the dashboard: the live books under today's rules, compared with the backtest
-# that justified them (RESEARCH_LOG Dec 10, takentrades on real US prices, conflict rule on).
-CURRENT_STRATEGY = {
-    "since_utc": "2026-12-23 19:30",   # the 120-day pairs went live
-    "rules": "Top 5 trader + sport pairs on a 120-day record, trades they took themselves, one bet a game",
-    "backtest": {"roi": 0.050, "lo": -0.012, "hi": 0.114, "ci": "90%", "bets": 717, "pnl": 535,
-                 "span": "Dec 2025 to Dec 2026 (53 weeks)", "how": "real Polymarket US prices, $15 bets"},
 }
 
 
@@ -96,14 +69,7 @@ CONFLICT_RULE = {
     "score_books": {"HomeRunHazard": "homerunhazard", "VeryLucky888": "millionaires", "primm": "millionaires",
                     "SimpleTony": "clv_tryout", "lukibazdonauki754": "clv_tryout"},
 }
-OUT_REASONS = {
-    "gap_usgate": "Paper (Dec 27): skilled traders' moneylines while the US price lags, stake by predicted edge. Judge at 300+ bets by the closing price.",
-    "close_usgate": "Paper (Dec 24): the 5 trader + sport pairs that beat the closing price by most. Backtest: +1.5% a bet if the close is right, -2.7% in real results.",
-    "slices_usgate": "Paper (Dec 15): top 10 trader x sport slices on US copy return.",
-    "sports_usgate": "Paper (Dec 23): the top 5 pairs per sport, skipping weak sports.",
-    "both_usgate": "Paper (Dec 23): the 5 pairs plus the per-sport picks, one bet a game.",
-    "experts": "Paper: podcast picks.",
-}
+OUT_REASONS = {"experts": "Paper: podcast picks."}
 
 # Dec 7 (user): dropped from every book (catalogue: -34% over 95 bets, losing in every timing window).
 DROPPED_WALLETS = {"0xe47c09fc713a466b73f8776c26008c4fe38ce31a"}  # bigbigrocket1

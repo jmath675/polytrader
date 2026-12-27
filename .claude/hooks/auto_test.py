@@ -12,8 +12,8 @@ TESTS = {
     "polytrader/conviction.py": ["test_conviction"],
     "polytrader/sectors.py": ["test_sectors"],
     "backtest/sectors.py": ["test_sectors"],
-    "backtest/engine.py": ["test_backtest", "test_nightly"],
-    "backtest/nightly.py": ["test_nightly"],
+    "backtest/engine.py": ["test_backtest", "test_live_test"],
+    "backtest/live_test.py": ["test_live_test"],
     "tools/profiles.py": ["test_profiles"],
 }
 

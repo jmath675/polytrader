@@ -1,7 +1,7 @@
 # polytrader
 
 Copies the trades of consistently profitable Polymarket traders on Polymarket US, on paper and with real money
-([GO_LIVE.md](GO_LIVE.md)). **Current strategy and live settings: [STATE.md](STATE.md).**
+([GO_LIVE.md](GO_LIVE.md)). **Where things stand: [STATE.md](STATE.md).**
 
 ## How it works
 
@@ -18,7 +18,7 @@ Copies the trades of consistently profitable Polymarket traders on Polymarket US
 - Resolved markets settle at $1 or $0.
 - Each copy records whether the event is also listed on **Polymarket US**, and at what price.
 
-**Books:** defined in `polytrader/config.py` (`BOOKS`); what each one tests and when to judge it is in `STATE.md`.
+**Books:** defined in `polytrader/config.py` (`BOOKS`); empty since the clean start on Dec 27 2026, so nothing is copied.
 A book removed from `config.py` stops buying and holds its open bets to settlement.
 
 ## Sectors (Dec 20)
@@ -39,13 +39,11 @@ changed vs holding (`saved_X`, after the fee, limited to the shares bid). The **
 All books copy only bets whose market is also listed on Polymarket US and pay the US API taker fee (0.0695 × price × (1 − price), every market). See `US_MODE` in `polytrader/config.py`.
 
 ## Backtest suite (`backtest/`)
-`ideas.csv` has one row per idea ever tested: idea, result, verdict, date. To test a new one, add a rule file to
-`backtest/queue/` (copy `_template.py`). The **nightly-ideas** workflow runs everything queued on one load of the data
-and adds the rows. The test is a weekly walk-forward on real Polymarket US asks 30s after the trader, with the live
-price gate and the US API taker fee (`backtest/us_copies.csv.gz`, 13 months).
+An idea is one file in `backtest/ideas/` (copy `_template.py`), 3 at most. `python -m backtest.live_test` scores each on bets placed
+after it was written, by the closing price, at real Polymarket US asks 5 minutes after the bettor with the US API taker fee, and
+writes `ideas.csv`. The **backtest-history** workflow adds new bets and runs it every Tuesday. Ideas tested before Dec 27 2026 are in `archive/`.
 
-`python -m backtest` re-runs the older ideas in `backtest/ideas.py` and writes `backtest/results.csv` and the chart
-`RESULTS.svg`. `python3 tools/test_backtest.py` checks the engine (fee, gate, no look-ahead). To rebuild the data from
+`python3 tools/test_backtest.py` checks the engine (fee, gate, no look-ahead). To rebuild the data from
 Nov 2025, run the **backtest-history** workflow. It takes hours, resumes by itself, and commits the data and results.
 
 ## Diagram
@@ -55,7 +53,6 @@ flowchart LR
     run[run.yml<br/>hourly loop]
     pod[podcast.yml]
     hist[backtest-history.yml]
-    nightly[ideas.yml<br/>nightly]
   end
   subgraph Bot["polytrader/ (live bot)"]
     runpy[run.py] --> live[live.py<br/>see trades ~1s]
@@ -72,15 +69,13 @@ flowchart LR
   us --> runpy
   us --> mbp
   subgraph Test["backtest/ (research)"]
-    q[queue/<br/>new ideas] --> night[nightly.py] --> led[(ideas.csv)]
-    night --> eng[engine.py]
-    ideas[ideas.py<br/>older ideas] --> eng --> res[results.csv + RESULTS.svg]
-    ph[pull_history.py] --> data[(us_copies.csv.gz)] --> eng
+    q[ideas/<br/>3 at most] --> lt[live_test.py] --> led[(ideas.csv)]
+    eng[engine.py] --> lt
+    ph[pull_history.py] --> data[(us_copies_wide.csv.gz)] --> eng
   end
   run --> runpy
   pod --> tools[tools/podcast.py] --> exp[experts.py]
   hist --> ph
-  nightly --> night
   mb[model-bets.yml<br/>hourly] --> mbp[models/model_bets.py<br/>CBB + NFL paper picks] --> state
   runpy --> state[(state/)]
 ```

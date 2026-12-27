@@ -625,7 +625,7 @@ SPORT_MIN_SCORE = 0.10   # shrunk return a trader needs in a sport; a sport wher
 def pick_pairs(copies, names):
     """copies: {(wallet, sport): [return per copy, oldest game first]} -> three pick lists, best first by return shrunk toward 0 by 100 breakeven
     copies: "pairs" (top 5 overall), "sports" (top 5 in each sport with a score of 10%+), "both" (either, once each).
-    last50 = average of the latest 50 copies: recorded only, to score a cold-streak pause later (ideas.csv loss_limits_pause)."""
+    last50 = average of the latest 50 copies: recorded only, to score a cold-streak pause later (archive/ideas.csv loss_limits_pause)."""
     rows = [(w, sp, len(r), sum(r) / len(r)) for (w, sp), r in copies.items() if len(r) >= PAIR_MIN_COPIES]
     score = lambda x: x[3] * x[2] / (x[2] + SLICE_SHRINK)
     rows = sorted((x for x in rows if x[3] > PAIR_MIN_RET), key=lambda x: -score(x))
@@ -650,7 +650,7 @@ def pick_close(gains, names):
 
 
 def main_pairs():
-    """Who the pairs, sports, both and close paper books copy: trader + sport pairs over 120 days, scored like backtest/ (ideas.csv
+    """Who the pairs, sports, both and close paper books copy: trader + sport pairs over 120 days, scored like backtest/ (archive/ideas.csv
     wide_pool_rules, sport_gate, clv_vs_profit_picks). Writes state/scout_{pairs,sports,both,close}.json."""
     global US_MIN_BET, US_MAX_WALLETS, FILL_CAP
     from .us_prices import close_gain, real_copy_us

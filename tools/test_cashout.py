@@ -18,6 +18,7 @@ assert abs(lost["saved_15"] - (20 * 0.12 - 0.0695 * 0.12 * 0.88 * 20)) < 0.01   
 assert abs(lost["saved_10"] - (5 * 0.08 - 0.0695 * 0.08 * 0.92 * 5)) < 0.01      # only 5 shares bid at 8c
 won = K.row("x", p, 1.0, "t")
 assert won["saved_30"] < -13                                                    # cutting a comeback costs money
+K.C.LIVE_BOOKS = {"live_book": "test"}
 # track(): one BBO call per US market, paper copy borrows the slug from the real copy
 pf = {"books": {"real": {"positions": {"w:t": {"us_slug": "s", "long": False, "shares": 1, "cost": 1, "fee": 0}}},
                 next(iter(K.C.LIVE_BOOKS)): {"positions": {"w:t": {"shares": 1, "cost": 1, "fee": 0}}}}}

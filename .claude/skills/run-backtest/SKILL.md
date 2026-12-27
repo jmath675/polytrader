@@ -1,35 +1,23 @@
 ---
 name: run-backtest
-description: How to test a strategy idea through the nightly queue, and how to run a one-off or heavy backtest. Use for any "does X work / should we copy Y" question, new rule, or backtest re-run.
+description: How to try a betting idea on old bets and test it on new ones, and how to refresh the data. Use for any "does X work / should we copy Y" question, new rule, or data refresh.
 ---
 
 # Testing an idea
 
-`grep -i <word> ideas.csv` first (see `CLAUDE.md`). Already there: report that row and stop.
+1. **Try it:** copy `backtest/ideas/_template.py` to `backtest/ideas/<id>.py` and run `python -m backtest.live_test --old <id>`.
+   This uses old bets, so it only tells you if the idea is worth a slot. Count how many versions you try and tell Josh.
+2. **Start the test:** set `WRITTEN` to today and merge the file. Never edit it after that. 3 ideas at most; Josh picks which one to replace.
+3. **Read it:** `backtest-history.yml` adds new bets every Tuesday and updates `ideas.csv`. `waiting` = not enough bets yet.
+   `failed` at 100 bets = clearly losing, at 300 = not clearly above the closing price. `passed` = tell Josh; real money needs their OK.
 
-## Normal route: the nightly queue
-1. Copy `backtest/queue/_template.py` to `backtest/queue/<id>.py`. Set who to copy (`select`) and which bets (`bet`).
-2. Merge it. The `nightly-ideas` job runs everything queued on one load of the data, adds one row per idea to
-   `ideas.csv`, and moves the file to `backtest/queue/done/`.
-3. Next thread: `tail -5 ideas.csv`.
+A good rule makes 10+ bets a week, or 300 bets takes over half a year.
 
-Verdicts: `promising` = 90% range above zero and the recent half also positive. `rejected` = whole range below zero.
-`unclear` = in between. `too few bets` = under 300. `error` = fix the file and move it back to `queue/`.
+## Watch for
+- Using a result before the game ended, or a bettor before they had a record (`known`).
+- A price we couldn't get: the bot buys 1.5-5 minutes after the bettor, so the default is the 5-minute price.
+- Data traps: `MAP.md`, "Copy-trading test data".
 
-Need it today? Start the job by hand:
-`gh api -X POST repos/jmath675/polytrader/actions/workflows/ideas.yml/dispatches -f ref=main`
-
-## Other routes
-- **Re-check a known idea:** `python -m backtest --only <id>,live_top5_shrunk` (~30s). Ids are in `backtest/ideas.py`.
-- **Engine change:** `python3 tools/test_backtest.py` (fee, gate, no look-ahead).
-- **Refresh the data:** `backtest-history.yml` with `wide=add` (new bets only). A full rebuild (`wide=1`) takes hours and resumes by itself.
-- **Can't be replayed** (models, sizing, other data): write a script, copy the `backtest-history.yml` pattern if it's
-  heavy, and add the `ideas.csv` row yourself.
-
-Data: `backtest/us_copies_wide.csv.gz`, real US asks 30s after the trader, US taker fee `0.0695·p·(1-p)`. Every data file, its problems and
-which tests already used it: `MAP.md`, "Copy-trading test data".
-
-## Reading results
-- Out of sample only, and no threshold sweeps.
-- Check for tiny samples, look-ahead, survivorship, missing fees, postponed games.
-- `promising` means paper-test it next. Real money needs Josh's OK (debate: `opus-coordinator`).
+## Other jobs
+- **Engine change:** `python3 tools/test_backtest.py`.
+- **Refresh the data now:** `backtest-history.yml` with `wide=add` (new bets only). A full rebuild (`wide=1`) takes hours and resumes by itself.
