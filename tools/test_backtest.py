@@ -46,14 +46,6 @@ assert sorted(E.drop_postponed(pp).ts) == sorted(pp.ts[5:])             # only t
 q = pd.DataFrame(dict(ts=[E.SWITCH - 10, E.SWITCH + 10], us_ask30=[.50, .50], us_ask60=[.52, .52], us_opp30=[.51, .51], clv_c=[3., 3.]))
 x = E.first_quote_after(q).round(6)
 assert list(x.us_ask30) == [.52, .50] and list(x.us_opp30) == [.49, .51] and list(x.clv_c) == [1., 3.]
-# pick_traders: bets on one game flip together, and stake averages never see the bet itself
-from backtest import pick_traders as P
-z = P.flip_z(pd.Series([.5, .5, .5, .5]), pd.Series(["a", "a", "b", "b"]), pd.Series([1, 1, 1, 2]))
-assert abs(z["a"] - 1) < 1e-9 and abs(z["b"] - 2 ** .5) < 1e-9
-sz = pd.DataFrame({"trader": "a", "ts": [W + i * H for i in range(21)], "price": .5, "usd": [10.0] * 20 + [500.0]})
-sz.to_csv("/tmp/bt_sizes.csv.gz", index=False); P.SIZES = "/tmp/bt_sizes.csv.gz"
-got = P.with_sizes(pd.DataFrame({"trader": "a", "ts": [W + 20 * H, W + 5 * H], "price": .5}))
-assert got.usd[0] == 500 and got.med[0] == got.avg[0] == 10 and got.usd.isna()[1]   # under 20 earlier bets: unknown
 print("ok")
 # team codes and dates that differ on Polymarket US (Dec 22 audit: the scouts and this data missed a third of NBA games)
 from polytrader import us_prices as U
@@ -89,7 +81,7 @@ for code in (400, 503):
     except (api.requests.HTTPError, RuntimeError): pass
 api._S, api.time.sleep = _S, _sleep
 assert hits == [400, 503, 503, 503] and len(naps) == 3, (hits, naps)
-# trader + sport pair books: right picks, only the picked sport, never an empty-book price, no duplicates; only pairs_usgate is real money
+# trader + sport pair books: right picks, only the picked sport, never an empty-book price, no duplicates
 from polytrader import config as C, run, scout as SC
 P5 = SC.pick_pairs({("0xa", "cbb"): [.2] * 100, ("0xb", "nba"): [.3] * 60, ("0xc", "nba"): [.9] * 49, ("0xd", "nfl"): [.06] * 200}, {"0xa": "A"})
 pk = lambda k, p=P5: [(x["wallet"], x["sport"]) for x in p[k]]
@@ -98,13 +90,13 @@ P9 = SC.pick_pairs({(f"0x{i}", s): [.5 + i / 100] * 60 for i in range(9) for s i
 assert len(P9["pairs"]) == 5 and len(P9["sports"]) == 10 == len(P9["both"]) and not {"0x0", "0x3"} & {w for w, _ in pk("sports", P9)}
 cold = SC.pick_pairs({("0xc", "cbb"): [.5] * 70 + [-.1] * 50, ("0xd", "nba"): [-.1] * 50 + [.5] * 70}, {})["pairs"]
 assert {x["wallet"]: x["last50"] for x in cold} == {"0xc": -.1, "0xd": .5}   # the latest 50 only
-new = ("pairs_usgate", "sports_usgate", "both_usgate", "close_usgate")
 # closing-price picks: 50+ copies, average gain above the average fee, most gain first; a copy without a close still counts as a copy
 G5 = SC.pick_close({("0xa", "nba"): [(2.0, 1.6)] * 60, ("0xb", "nba"): [(3.0, 1.6)] * 49, ("0xc", "nfl"): [(1.5, 1.6)] * 90, ("0xd", "cbb"): [(4.0, 1.6)] * 30 + [(None, 1.6)] * 20, ("0xe", "nhl"): [(None, 1.6)] * 80}, {"0xa": "A"})
 assert [(x["wallet"], x["clv_c"]) for x in G5] == [("0xd", 4.0), ("0xa", 2.0)]
-assert list(C.LIVE_BOOKS) == ["pairs_usgate"] and set(C.BOOKS) == {"slices_usgate", "gap_usgate", *new} and all(C.BOOKS[n]["source"] in C.SLICE_SOURCES for n in new)
-b = C.BOOKS["pairs_usgate"]
-assert all(b[k] for k in ("us_price_gate", "taker_only", "pregame_only", "skip_if_other_side", "one_per_game")) and b["min_minutes_before"] == 15
+assert not C.BOOKS and not C.LIVE_BOOKS and not C.NEW_REAL_BUYS   # clean start (Dec 27): nothing is copied until a new book is added
+b = {"start_cash": 1e4, "stake": 10.0, "mode": "taker", "source": "scout_pairs", "us_price_gate": True, "skip_in_game": True, "skip_if_other_side": True,
+     "taker_only": True, "min_minutes_before": 15, "pregame_only": True, "sports_only": True, "one_per_game": True, "max_under": 0.05 + 1e-9}
+C.LIVE_BOOKS = {"pairs_usgate": "test book"}
 wait = {k: {"tr": {"timestamp": run.now_ts() - m * 60}} for k, m in (("new", 5), ("stuck", C.MAX_TRADE_AGE_MIN + 1))}
 assert list(run.fresh(wait)) == ["new"]   # a trade that keeps erroring is dropped once it is too old to copy
 bought, held = [], {"cash": 1e4, "fees": 0.0, "positions": {}, "pending": {}}
@@ -155,37 +147,10 @@ new, ids = H.split_new(keep, [keep[4]], old)
 assert [(e["wallet"], e["timestamp"]) for e in new] == [("a", 5), ("a", 6), ("c", 5)] and ids == {"nba-x": 7}   # p and q share a key: no number
 assert H.number_events(["nba-x", "nba-y", "nba-x", "nba-y"], ids, 10) == [7, 10, 7, 10]
 
-# leans: score uses the trader's own sport record as the prior in "blend", and small samples are left out
-from backtest import leans as L
-h = pd.DataFrame({"trader": "a", "sport": "nba", "lean": ["nba under"] * 30 + ["nba over"] * 20, "roi": [.5] * 30 + [0.] * 20})
-g = L.score(h, "lean")
-assert list(g.sector) == ["nba under"] and abs(g.score.iloc[0] - 15 / 130) < 1e-9
-prior = h.groupby(["trader", "sport"]).roi.agg(lambda r: .2)
-assert abs(L.score(h, "lean", prior=prior).score.iloc[0] - 35 / 130) < 1e-9
-print("lean pool and lean scores ok")
-
-# retest: one bet a game keeps the first bet, stakes weight the ROI, and a pause only counts copies settled before the bet
 import numpy as np
-from backtest import retest as T
-b = pd.DataFrame({"ts": [2, 1, 3], "event": [1, 1, 2], "payout": [1., 0., 1.], "need": .5, "roi": [1., -1., 1.], "fair": [.1, .1, .1], "week": [0, 0, 1], "stake": [1., 1., 3.]})
-assert T.score(b, 2, once=True)["bets"] == 2 and abs(T.score(b, 2, once=True)["roi"] - 50) < 1e-9   # -1 at 1x, +1 at 3x
-e = pd.DataFrame({"trader": "a", "ts": [0, 1, 2, 10, 30], "settled": [5, 6, 20, 25, 40], "roi": [1., 1., -9., 1., 1.], "hours_before": 1., "sector": "x", "known": 0})
-w = T.Week(e, e.iloc[:0], 10)
-assert list(T.last_k(w, np.ones(len(w.b), bool), "roi", 2, 0.)) == [True, False]   # the -9 settled at 20: unknown at 10, known at 30
-assert not T.ok(dict(bets=299, lo=1, won=60, needed=50)) and not T.ok(dict(bets=300, lo=-.1, won=60, needed=50))
 # pull_history --sides: prices land on their own row; a key that fits two bets stays empty
 old = pd.DataFrame({"trader": ["0xaaaaaaaa"] * 3, "ts": [1, 2, 2], "price": [.5, .4, .4], "title": ["nba ml"] * 3})
 bet = {"wallet": "0xaaaaaaaabb", "timestamp": 1, "price": .5, "event_slug": "nba-a-b", "smt": "ml", "us_slug": "m", "us_side": "long"}
 got = H.fill_sides(old, [bet, {**bet, "timestamp": 2, "price": .4}], {"m|long|1": [.52, .49, .5], "m|long|2": [.6, .6, .6]})
 assert got.us_opp30[0] == .52 and got.us_before[0] == .49 and got.us_opp30[1:].isna().all() and len(got) == 3
-print("retest scoring ok")
-
-# resting orders: only trades inside the window at our price or better count; a trade below our price is a sure fill
-import numpy as np
-from backtest import resting_orders as RO
-t, p, q = np.array([5., 40, 50, 60, 99]), np.array([.4, .5, .5, .49, .1]), np.array([9999., 600, 600, 1, 1])
-assert RO.fill_times(t, p, q, .5, 10, 90) == (30, 40, 50) and np.isnan(RO.fill_times(t, p, q, .45, 10, 90)).all()
-b = pd.DataFrame({"us_ask30": [.52, .505], "us_opp30": [.50, .5], "price": [.51, .6]})
-o = RO.orders(b)
-assert np.allclose(o["bid"], .5) and np.allclose(o["bid_1c"], [.51, .5]) and np.allclose(o["trader"], [.51, .504])
-print("resting orders ok")
+print("pull history ok")

@@ -1,8 +1,8 @@
 name: backtest-history
 # Rebuilds backtest/us_copies.csv.gz from Nov 2025 (first Polymarket US events) and re-runs the backtest suite.
 # Heavy (hours): each run stops cleanly before GitHub's 6h limit, saves its progress in the Actions cache and starts
-# the next run, until the data is complete. Then it commits the data and backtest/results.csv.
-# Every Tuesday it tops up us_copies_wide.csv.gz (wide=add), which also scores the sector pause on paper.
+# the next run, until the data is complete. Then it commits the data.
+# Every Tuesday it tops up us_copies_wide.csv.gz (wide=add), then scores the ideas in backtest/ideas/ on the new bets.
 on:
   schedule:
     - cron: "30 9 * * 2"
@@ -71,14 +71,11 @@ jobs:
       - name: Re-run the suite and commit
         if: steps.pull.outputs.code == '0'
         run: |
-          if [ -z "${{ inputs.wide }}" ]; then python -m backtest; python -m backtest.sectors; fi
+          if [ -z "${{ inputs.wide }}" ]; then python -m backtest.sectors; fi
           git config user.name "polytrader-bot"
           git config user.email "polytrader-bot@users.noreply.github.com"
           [ -z "${{ inputs.wide }}" ] || git add backtest/us_copies_*.csv.gz backtest/copy_wallets.csv.gz
-          if [ "${{ inputs.wide }}" = leans ]; then python -m backtest.leans backtest/us_copies_leans.csv.gz > backtest/leans_results.txt 2>&1 || true; git add backtest/leans_results.txt; fi
-          git add backtest/us_copies.csv.gz backtest/results.csv backtest/RESULTS.svg backtest/sectors_results.csv
-          if [ "${{ inputs.wide }}" = add ]; then python -m backtest.retest && git add strategies.csv; fi   # retest every copy strategy on the new bets
-          if [ "${{ inputs.wide }}" = add ]; then python -m backtest.sector_pause && git add state/sector_pause*.csv; fi   # sector pause on paper
-          if [ "${{ inputs.wide }}" = add ]; then python -m backtest.blank_page > state/blank_page.txt && git add state/blank_page.txt state/gap_model.json; fi   # blank-page signal on new bets
+          git add backtest/us_copies.csv.gz backtest/sectors_results.csv
+          if [ "${{ inputs.wide }}" = add ]; then python -m backtest.live_test && git add ideas.csv; fi   # score the current ideas on new bets only
           git diff --cached --quiet || git commit -m "backtest data since ${{ inputs.since }} $(date -u +%Y-%m-%d)"
           for i in 1 2 3 4; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q && break; sleep 10; done

@@ -1,11 +1,11 @@
-"""CBB v3 = the v2 ratings plus the ideas that lowered the miss (ideas.csv, cbb_acc_*):
+"""CBB v3 = the v2 ratings plus the ideas that lowered the miss (archive/ideas.csv, cbb_acc_*):
 - luck: ratings train on scores with 40% of each team's hot or cold 3-point shooting taken out
 - overtime: totals are scaled back to 40 minutes, for seasons whose games file has the number of periods
 - roster: preseason rating = last season's rating, plus player value lost and transferred in, plus the conference average
 - market: a second set of ratings fit on past sportsbook closing lines (2024 on), blended in; weights fit on 2024-25, better on 2026-27
 - box (totals only): expected possessions, free throws, fouls, 3-point tries, offensive rebounds and turnovers, rated like points
 - recent (totals only): how far the closing total was from ours in each team's last games (line_indicators.py)
-Cut 2026-12-22, no worse without them (ideas.csv, cbb_cut_inputs): players kept, a home edge relearned daily, result vs closing total on totals
+Cut 2026-12-22, no worse without them (archive/ideas.csv, cbb_cut_inputs): players kept, a home edge relearned daily, result vs closing total on totals
 Weights were fit on 2009-2023 and scored on 2024-27. Player value = Game Score per minute above a bench player x minutes per game.
 Usage: python models/cbb/v3.py  -> backtest (2024-27, about 1 minute)"""
 from concurrent.futures import ThreadPoolExecutor

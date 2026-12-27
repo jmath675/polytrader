@@ -55,7 +55,7 @@ SWITCH = pd.Timestamp("2026-05-21 18:30").timestamp()   # UTC, when the US minut
 def first_quote_after(d):
     """Make us_ask30 the first US price after the trade. Before SWITCH, for trades in seconds 0-29 of a minute, the saved one is from
     before the trade, so use us_ask60 (1-60s after). Later rows are already 31-90s after. The other side's ask was saved at 30s only:
-    move it opposite to ours (approximate). The closing price clv_c implies stays the same. Evidence: ideas.csv `audit_price_timing`."""
+    move it opposite to ours (approximate). The closing price clv_c implies stays the same. Evidence: archive/ideas.csv `audit_price_timing`."""
     if "us_ask60" not in d: return d
     move = (d.us_ask60 - d.us_ask30).where(d.ts < SWITCH, 0.0)
     fix = {"us_ask30": d.us_ask30 + move}
