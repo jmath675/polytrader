@@ -65,7 +65,7 @@ def first_quote_after(d):
 
 
 def read_copies(path):
-    """A saved copies file with postponed games dropped and entry prices fixed. New scripts should read the data through this."""
+    """A saved copies file with postponed games dropped and entry prices fixed. Every backtest reads the data through this."""
     return first_quote_after(drop_postponed(pd.read_csv(path)))
 
 
@@ -77,7 +77,7 @@ def gate(e):
 
 
 def load(delay=30, path=DATA):
-    e = drop_postponed(pd.read_csv(path))
+    e = read_copies(path)
     e["known"] = known_since(e)   # on every row, before the gate
     e["ask"] = e[f"us_ask{delay}"]
     e = e[gate(e)].copy()

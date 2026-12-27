@@ -60,7 +60,7 @@ def flag(d, now=None):
 
 def load():
     path = os.path.join(os.path.dirname(__file__), "us_copies_wide.csv.gz")
-    raw = E.drop_postponed(pd.read_csv(path))
+    raw = E.read_copies(path)
     raw["own"], raw["settled"] = raw.payout / raw.price - 1, raw.ts + raw.hours_before.clip(lower=0) * 3600 + 4 * 3600
     e = E.load(path=path)
     e["sport"] = e.sport.where(~e.sport.isin(SOCCER), "soccer")

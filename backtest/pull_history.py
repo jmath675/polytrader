@@ -35,7 +35,7 @@ os.makedirs(A.work, exist_ok=True)
 os.environ.setdefault("POLY_CACHE", os.path.join(A.work, "http.sqlite"))  # settled US prices are cached here
 from shared import api  # noqa: E402
 from polytrader import scout as S, us_prices as U  # noqa: E402  (scout reads POLY_CACHE at import)
-from backtest.engine import drop_postponed, gate  # noqa: E402
+from backtest.engine import drop_postponed, first_quote_after, gate  # noqa: E402
 from polytrader.sectors import sector_of, sport_of  # noqa: E402
 
 T0, DEADLINE = time.time(), time.time() + A.hours * 3600
@@ -370,7 +370,7 @@ def main():
         log(f"{len(df)} new copies")
         df = pd.concat([OLD, df[[c for c in df if c in OLD or c == "clv_c"]]])
     if A.leans:   # only rows a backtest can use, to keep the file small
-        df = drop_postponed(df)
+        df = first_quote_after(drop_postponed(df))
         df = df[gate(df.assign(ask=df.us_ask30))].drop(columns=["us_ask60"])
     df.sort_values("ts").to_csv(A.out, index=False, compression="gzip")
     path = os.path.join(os.path.dirname(A.out), "copy_wallets.csv.gz")   # files hold 10-character trader ids; the API needs full wallets
