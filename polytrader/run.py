@@ -18,7 +18,7 @@ import time
 from shared import api
 from shared.us import _us_pick, us_match
 from . import bench, conflict, config as C
-from . import pauses, live_orders, sectors, cashout
+from . import pauses, live_orders, sectors, cashout, gap_model
 
 SECTORS_OFF = set()  # re-read from state/sectors.json each cycle
 _PF = None  # the portfolio of the running cycle (the conflict rule looks across all live books)
@@ -135,13 +135,6 @@ def trader_rule(wallet):
 
 
 def book_wallets(name, cfg):
-    out = _book_wallets(name, cfg)
-    if cfg.get("live_only"):  # Dec 14: books that copy only the top 5 traders (config.TOP5_TRADERS); all on paper since Dec 23
-        out = {w: n for w, n in out.items() if n in C.TOP5_TRADERS}
-    return out
-
-
-def _book_wallets(name, cfg):
     if cfg.get("wallets_from_books"):  # union of other books' traders
         out = {}
         for b in cfg["wallets_from_books"]:
@@ -155,6 +148,8 @@ def _book_wallets(name, cfg):
     if cfg.get("source") == "watchlist_all":
         wl = load(os.path.join(C.STATE, "watchlist.json"), {})
         return wl.get("wallets_all") or wl.get("wallets", {})
+    if cfg.get("source") == "gap_model":
+        return gap_model.wallets()
     scout = load(os.path.join(C.STATE, "scout.json"), {})
     if cfg.get("source") == "scout":
         return {w: v["name"] for w, v in scout.get("pool", {}).items()}
@@ -167,8 +162,6 @@ def _book_wallets(name, cfg):
     if cfg.get("source") == "scout_clv":
         clv = load(os.path.join(C.STATE, "scout_clv.json"), {})
         out = {w: v["name"] for w, v in clv.get("pool", {}).items()}
-        if cfg.get("strong_slices_only"):
-            out.update({w: n for w, (n, _) in C.CLV_PINNED.items() if w not in {k.lower() for k in out}})
         return out
     wallets = dict(cfg.get("wallets", {}))
     if cfg.get("source") == "scout_millionaires":
@@ -182,6 +175,11 @@ def real_wallets():
     """Whoever our open real bets were copied from: watched until those bets close, picked or not."""
     bk = load(PORTFOLIO, {"books": {}})["books"].get(live_orders.book_name(), {})
     return {p["wallet"].lower() for p in bk.get("positions", {}).values()}
+
+
+def fresh(waiting):
+    """Drop trades too old to copy. One that always errors (parlays: 400 from /positions) used to be retried forever (Dec 27)."""
+    return {k: v for k, v in waiting.items() if now_ts() - v["tr"]["timestamp"] <= C.MAX_TRADE_AGE_MIN * 60}
 
 
 def drain_queue():
@@ -202,14 +200,6 @@ def drain_queue():
     return out
 
 
-def strong_slices(wallet):
-    """Markets (sport + bet type) where the scout found this trader beating the close by 2c+ on 20+ entries (Dec 10)."""
-    out = set(C.CLV_PINNED.get(wallet.lower(), ("", []))[1])
-    for f in ("scout_clv.json", "scout_millionaires.json", "scout.json"):
-        out.update(load(os.path.join(C.STATE, f), {}).get("pool", {}).get(wallet, {}).get("strong_slices", []))
-    return out
-
-
 def skip_slices(wallet):
     """Sport/bet-type slices where the scout found this trader losing to the closing line (idea 2)."""
     out = set()
@@ -227,6 +217,9 @@ def main(fast=False):
         pf["books"].setdefault(name, {"cash": cfg["start_cash"], "start_cash": cfg["start_cash"],
                                       "realized_pnl": 0.0, "fees": 0.0, "positions": {}})
         pf["books"][name].setdefault("pending", {})
+    # a dropped book or trader leaves an old cursor behind, which would make us re-read that trader's trades from then every cycle
+    current = {f"{b}:{w}" for b, cfg in C.BOOKS.items() for w in book_wallets(b, cfg)}
+    pf["cursor"] = {k: v for k, v in pf["cursor"].items() if k in current}
     t0 = now_ts()
 
     # 0: trades seen on the live feed (about 1s after they happen), handled right away
@@ -245,7 +238,7 @@ def main(fast=False):
                 print(f"[{bname}] {trader}: live trade error on {tr.get('title')}: {e}")
         print(f"live: {tr.get('side')} {tr.get('title', '')[:40]} handled {now_ts() - tr['timestamp']:.1f}s after the trade")
     # 0b: fills waiting for the taker check (taken trades reach /v2/trades a few minutes late)
-    waiting = pf.pop("taker_wait", {})
+    waiting = fresh(pf.pop("taker_wait", {}))
     for k, v in waiting.items():
         if v["book"] not in C.BOOKS: continue
         try:
@@ -369,6 +362,8 @@ def handle(bk, bname, cfg, wallet, trader, tr):
     if tr["side"] == "BUY":
         if pid in bk["positions"] or pid in bk["pending"]:
             return  # we only copy the first entry; adds are ignored
+        if cfg.get("gap_model") and (not gap_model.wants(wallet, tr) or pid in bk.get("judged", {})):
+            return
         if not (C.MIN_ENTRY_PRICE <= tr["price"] <= C.MAX_ENTRY_PRICE):
             return
         if not (cfg.get("min_price", 0) <= tr["price"] < cfg.get("max_price", 1)):
@@ -396,12 +391,6 @@ def handle(bk, bname, cfg, wallet, trader, tr):
             sport = str(tr.get("event_slug") or "").split("-")[0]
             if sport not in {x["sport"] for x in load(os.path.join(C.STATE, cfg["source"] + ".json"), {}).get("slices", [])
                              if x["wallet"] == wallet}:
-                return
-        if cfg.get("strong_slices_only"):
-            from .scout import slice_of
-            sl = slice_of(tr)
-            if sl not in strong_slices(wallet):
-                log_fill({**base, "action": "SKIP", "category": mi["category"], "note": f"not a strong market for this trader: {sl}"})
                 return
         if cfg.get("bench"):
             benched, avg, n = bench.is_benched(wallet)
@@ -442,7 +431,7 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                 return
         if cfg.get("taker_only"):  # Dec 10 takentrades: skip fills where someone hit the trader's resting order
             tk = api.is_taker_fill(wallet, tr.get("transaction_hash", ""), tr["timestamp"])
-            if tk is None:  # not indexed yet: re-check next cycle (Dec 10 fix: deciding after 8s skipped real taker trades)
+            if tk is None or cfg.get("gap_model") and tk and now_ts() - tr["timestamp"] < gap_model.WAIT_S:  # not indexed yet: re-check next cycle (Dec 10 fix: deciding after 8s skipped real taker trades)
                 _PF.setdefault("taker_wait", {})[f"{bname}|{tr.get('transaction_hash', '')}|{token}"] = \
                     {"book": bname, "wallet": wallet, "trader": trader, "tr": tr}
                 return
@@ -491,6 +480,19 @@ def handle(bk, bname, cfg, wallet, trader, tr):
             k = conviction.dollar_multiplier(usd, [conviction.mean_for(w) for w in book_wallets(bname, cfg)])
             stake *= k
             conv_note = f"dollar sized {k:.2f}x (${usd:,.0f})"
+        if cfg.get("gap_model"):
+            try:
+                usp, stake, conv_note = gap_model.check(bk, wallet, tr, _us_pick.get((tr.get("event_slug"), tr.get("slug"), tr.get("outcome"))))
+            except Exception as e:   # a failed price lookup is tried again next cycle, until the trade is too old
+                print(f"[{bname}] price check on {base['title']}, retried next cycle: {type(e).__name__}")
+                _PF.setdefault("taker_wait", {})[f"{bname}|{tr.get('transaction_hash', '')}|{token}"] = \
+                    {"book": bname, "wallet": wallet, "trader": trader, "tr": tr}
+                return
+            # only their first buy counts, as in the backtest: a later add to a bet we skipped is not a new signal
+            bk["judged"] = {k: t for k, t in bk.get("judged", {}).items() if now_ts() - t < 14 * 86400} | {pid: now_ts()}
+            if usp is None:
+                log_fill({**base, "action": "SKIP", "category": mi["category"], "note": conv_note})
+                return
         stake = min(stake, bk["cash"])
         if stake < 1:
             log_fill({**base, "action": "SKIP", "category": mi["category"], "note": "out of paper cash"})
@@ -506,7 +508,11 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                                   "budget": stake, "posted_ts": now_ts(), "trade_ts": tr["timestamp"],
                                   "outcome": base["outcome"]}
             return
-        if cfg.get("us_price_gate"):
+        if cfg.get("gap_model"):
+            fee_ps = mi["fee_rate"] * usp * (1 - usp)
+            shares = stake / (usp + fee_ps)
+            cost, fee = shares * usp, shares * fee_ps
+        elif cfg.get("us_price_gate"):
             # buy on Polymarket US only if its current ask is at or below what the trader paid
             _, _, usp = us_match(tr.get("event_slug"), tr.get("slug"), tr.get("outcome"))
             try:
@@ -538,6 +544,8 @@ def handle(bk, bname, cfg, wallet, trader, tr):
         us_listed, us_market, us_price = us_match(tr.get("event_slug"), tr.get("slug"), tr.get("outcome"))
         bk["cash"] -= cost + fee
         bk["fees"] += fee
+        if cfg.get("gap_model"):
+            bk["day"][1] += cost + fee   # counts toward the 15% a day cap
         bk["positions"][pid] = {"wallet": wallet, "trader": trader, "title": base["title"],
                                 "outcome": base["outcome"], "category": mi["category"], "condition_id": cond,
                                 "token_id": token, "shares": shares, "cost": cost, "fee": fee,
@@ -566,6 +574,8 @@ def handle(bk, bname, cfg, wallet, trader, tr):
         o = bk["pending"].pop(pid)
         bk["cash"] += o["budget"]
         log_fill({**base, "action": "SKIP", "category": o["category"], "note": "limit cancelled: trader sold first"})
+    elif tr["side"] == "SELL" and cfg.get("hold"):
+        return   # backtested held to settlement
     elif tr["side"] == "SELL" and pid in bk["positions"]:
         p = bk["positions"][pid]
         remaining = api.position_size(wallet, cond, token)

@@ -25,8 +25,9 @@ def get(url, params=None, tries=5):
                 continue
             r.raise_for_status()
             return r.json()
-        except requests.RequestException:
-            if i == tries - 1:
+        except requests.RequestException as e:
+            bad = e.response is not None and 400 <= e.response.status_code < 500   # a bad request stays bad: don't wait 15s on it
+            if bad or i == tries - 1:
                 raise
             time.sleep(2 ** i)
     raise RuntimeError(f"GET failed: {url} {params}")

@@ -1,0 +1,21 @@
+name: tests
+# Every tools/test_*.py on each code push and pull request. No network data, no keys, no orders. The bot's state commits don't start it.
+on:
+  push:
+    paths: ["**.py", "requirements.txt", ".github/workflows/tests.yml"]
+  pull_request:
+permissions: {contents: read}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt pandas numpy
+      - name: Run every test, then fail if any failed
+        run: |
+          bad=0
+          for t in tools/test_*.py; do python "$t" || { echo "::error::$t failed"; bad=1; }; done
+          exit $bad

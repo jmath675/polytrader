@@ -18,6 +18,15 @@ rows = [  # trader, ts, price, ask30, payout, hours_before
 df = pd.DataFrame(rows, columns=["trader", "ts", "price", "us_ask30", "payout", "hours_before"])
 df["us_ask60"], df["clv_c"], df["title"], df["event"] = df.us_ask30, 0.0, "nba ml", 0
 df.to_csv("/tmp/bt_test.csv.gz", index=False)
+# file membership is not known early: a pair reaches POOL_N bets on its 3rd bet here, one spread too thin never does
+kn = pd.DataFrame({"trader": ["a"] * 5 + ["b"] * 3, "title": ["nba ml"] * 4 + ["nfl ml"] + ["nba ml"] * 3,
+                   "ts": [d * 86400 for d in (3, 1, 2, 9, 4, 0, 100, 200)]})
+E.POOL_N = 3; assert list(E.known_since(kn)) == [3 * 86400] * 4 + [float("inf")] * 4
+wf = E.pd.DataFrame({"trader": "a", "title": "nba ml", "ts": [W - 5 * H, W - 4 * H, W + H, W + 2 * H], "settled": [W - 2, W - 1, W + 3 * H, W + 4 * H], "roi": 1., "ask": .5, "clv_c": 0.})
+wf["known"] = E.known_since(wf)
+assert len(E.walk_forward(wf, lambda s: ["a"], weeks=WK)[0]) == 2 and not len(E.walk_forward(wf, E.bar(1, 0.), weeks=WK)[0])   # bets count from the 3rd on, and the record is empty until then
+wf["known"] = float(W + 2 * H); assert list(E.walk_forward(wf, lambda s: ["a"], weeks=WK)[0].ts) == [W + 2 * H]
+E.POOL_N = 1   # the tiny tables below test other things
 e = E.load(path="/tmp/bt_test.csv.gz")
 assert len(e) == 6                                                      # gate dropped two rows
 p = e[(e.settled < W)]; s = E.trailing_stats(p)
@@ -68,6 +77,18 @@ us._US_INDEX = {"nfl": {"2026-12-20": ["nfl-kc-cin-2026-12-20", "nfl-det-min-202
 assert us.us_event_for("nfl-det-min-2026-12-21") == "nfl-det-min-2026-12-20"
 assert us.us_event_for("nba-gsw-mil-2026-12-20") is None and us.us_event_for("nfl-min-det-2026-12-21") is None
 print("ok, live NFL dates")
+# a 400 is final: no retries, no waiting; a 503 is still retried
+hits, naps, _S, _sleep = [], [], api._S, api.time.sleep
+def reply(code):
+    r = api.requests.Response(); r.status_code, r._content = code, b"{}"
+    return type("S", (), {"get": lambda s, *a, **k: hits.append(code) or r})()
+api.time.sleep = naps.append
+for code in (400, 503):
+    api._S = reply(code)
+    try: api.get("http://x", tries=3); raise AssertionError("should raise")
+    except (api.requests.HTTPError, RuntimeError): pass
+api._S, api.time.sleep = _S, _sleep
+assert hits == [400, 503, 503, 503] and len(naps) == 3, (hits, naps)
 # trader + sport pair books: right picks, only the picked sport, never an empty-book price, no duplicates; only pairs_usgate is real money
 from polytrader import config as C, run, scout as SC
 P5 = SC.pick_pairs({("0xa", "cbb"): [.2] * 100, ("0xb", "nba"): [.3] * 60, ("0xc", "nba"): [.9] * 49, ("0xd", "nfl"): [.06] * 200}, {"0xa": "A"})
@@ -81,9 +102,11 @@ new = ("pairs_usgate", "sports_usgate", "both_usgate", "close_usgate")
 # closing-price picks: 50+ copies, average gain above the average fee, most gain first; a copy without a close still counts as a copy
 G5 = SC.pick_close({("0xa", "nba"): [(2.0, 1.6)] * 60, ("0xb", "nba"): [(3.0, 1.6)] * 49, ("0xc", "nfl"): [(1.5, 1.6)] * 90, ("0xd", "cbb"): [(4.0, 1.6)] * 30 + [(None, 1.6)] * 20, ("0xe", "nhl"): [(None, 1.6)] * 80}, {"0xa": "A"})
 assert [(x["wallet"], x["clv_c"]) for x in G5] == [("0xd", 4.0), ("0xa", 2.0)]
-assert list(C.LIVE_BOOKS) == ["pairs_usgate"] and all("live_only" in C.BOOKS[p] for p in C.PAST_LIVE_BOOKS) and all(C.BOOKS[n]["source"] in C.SLICE_SOURCES for n in new)
+assert list(C.LIVE_BOOKS) == ["pairs_usgate"] and set(C.BOOKS) == {"slices_usgate", "gap_usgate", *new} and all(C.BOOKS[n]["source"] in C.SLICE_SOURCES for n in new)
 b = C.BOOKS["pairs_usgate"]
 assert all(b[k] for k in ("us_price_gate", "taker_only", "pregame_only", "skip_if_other_side", "one_per_game")) and b["min_minutes_before"] == 15
+wait = {k: {"tr": {"timestamp": run.now_ts() - m * 60}} for k, m in (("new", 5), ("stuck", C.MAX_TRADE_AGE_MIN + 1))}
+assert list(run.fresh(wait)) == ["new"]   # a trade that keeps erroring is dropped once it is too old to copy
 bought, held = [], {"cash": 1e4, "fees": 0.0, "positions": {}, "pending": {}}
 run.load = lambda p, d=None: {"slices": [{"wallet": "0xa", "name": "A", "sport": "cbb"}]} if p.endswith("scout_pairs.json") else d
 run.market_info = lambda c, s=None: {"category": "Sports", "fee_rate": .0695, "game_start": "2030-01-01T00:00:00Z", "end_date": "", "slug": ""}
@@ -146,7 +169,7 @@ import numpy as np
 from backtest import retest as T
 b = pd.DataFrame({"ts": [2, 1, 3], "event": [1, 1, 2], "payout": [1., 0., 1.], "need": .5, "roi": [1., -1., 1.], "fair": [.1, .1, .1], "week": [0, 0, 1], "stake": [1., 1., 3.]})
 assert T.score(b, 2, once=True)["bets"] == 2 and abs(T.score(b, 2, once=True)["roi"] - 50) < 1e-9   # -1 at 1x, +1 at 3x
-e = pd.DataFrame({"trader": "a", "ts": [0, 1, 2, 10, 30], "settled": [5, 6, 20, 25, 40], "roi": [1., 1., -9., 1., 1.], "hours_before": 1., "sector": "x"})
+e = pd.DataFrame({"trader": "a", "ts": [0, 1, 2, 10, 30], "settled": [5, 6, 20, 25, 40], "roi": [1., 1., -9., 1., 1.], "hours_before": 1., "sector": "x", "known": 0})
 w = T.Week(e, e.iloc[:0], 10)
 assert list(T.last_k(w, np.ones(len(w.b), bool), "roi", 2, 0.)) == [True, False]   # the -9 settled at 20: unknown at 10, known at 30
 assert not T.ok(dict(bets=299, lo=1, won=60, needed=50)) and not T.ok(dict(bets=300, lo=-.1, won=60, needed=50))
