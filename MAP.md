@@ -33,6 +33,7 @@ Find the row for your task and open only those files. Past tests: `ideas.csv`. C
 
 ## Copy-trading test data
 All in `backtest/`, committed to git, so nothing here expires. One row = a trader's first buy of an outcome, before the game, 15-85c.
+**A trader + sport is in a file only if it ever reaches 50 bets in 120 days, so use `engine.known_since` to drop bets and records from before that.**
 
 | File (`.csv.gz`) | Covers | Known problems | Already used by |
 |---|---|---|---|

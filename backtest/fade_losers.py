@@ -16,6 +16,7 @@ LOOK, MIN_N, LOSS = 120, 50, -0.05
 
 def load(path):
     e = E.drop_postponed(pd.read_csv(path))
+    e["known"] = E.known_since(e)
     e = e[(e.n120 <= MAX_ENTRIES) & ((e.price - e.us_ask30).abs() <= 0.05 + 1e-9)].copy()   # further off = an empty book (engine.gate)
     e["own"] = e.payout / e.price - 1
     e["settled"] = e.ts + e.hours_before.clip(lower=0) * 3600 + 4 * 3600
@@ -41,8 +42,8 @@ def run(e, by, pick):
     parts = []
     for w in E.weeks_for(e):
         t0 = int(w.timestamp())
-        ids = pick(e[(e.settled < t0) & (e.ts >= t0 - LOOK * E.DAY)], by, t0)
-        b = e[(e.ts >= t0) & (e.ts < t0 + 7 * E.DAY) & (e.hours_before >= 0.25)]
+        ids = pick(e[(e.settled < t0) & (e.ts >= t0 - LOOK * E.DAY) & (e.known <= t0)], by, t0)
+        b = e[(e.ts >= t0) & (e.ts < t0 + 7 * E.DAY) & (e.hours_before >= 0.25) & (e.known <= e.ts)]
         b = b[b.set_index(by).index.isin(ids)].drop_duplicates(["event", "title"])
         parts.append(b.assign(week=w.date(), npick=len(ids)))
     return parts

@@ -79,6 +79,19 @@ L.buy(pf, "w:tok", base("g3"), "aec-g3", True, 0.55, fills.append)
 assert len(calls) == n                                               # STOP blocks every later order
 os.remove(L.STOP)
 
+# an accepted order whose reply can't be read is an unknown bet, so it stops everything too (Dec 27)
+timeout_api = L._api
+def junk_api(method, path, *a, **k):
+    if path != "/v1/orders": return timeout_api(method, path, *a, **k)
+    r = requests.Response(); r.status_code, r._content = 200, junk
+    return r
+L._api = junk_api
+for junk in (b"<html>", b'{"id": "x", "executions": [{"lastShares": "5"}]}'):
+    L.buy(pf, "w:tok", base("g4"), "aec-g4", True, 0.55, fills.append)
+    assert os.path.exists(L.STOP) and not pf["books"]["real"]["positions"], junk
+    os.remove(L.STOP)
+L._api = timeout_api
+
 # live sell never sells more than the account holds
 pf["books"]["real"]["positions"]["w:tok"] = {"trader": "t", "title": "A vs B", "us_slug": "aec-g2", "long": True, "shares": 18,
                                               "cost": 9.9, "fee": 0.1, "outcome": "A", "category": "sports", "condition_id": "c",

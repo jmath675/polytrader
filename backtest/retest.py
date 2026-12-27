@@ -31,6 +31,7 @@ def data(which):
 
 def raw(which):
     d = E.drop_postponed(pd.read_csv(os.path.join(HERE, SETS[which])))
+    d["known"] = E.known_since(d)
     return d[d.n120 <= 6000].copy()
 
 
@@ -59,7 +60,7 @@ def faded(b):
 def leans(which):
     """{lean: every bet on it that isn't a fake quote}, week = weeks since the data starts."""
     d = fade_prices(raw(which))
-    d = d[((d.price - d.us_ask30).abs() <= .05 + 1e-9) & (d.hours_before >= .25)].copy()
+    d = d[((d.price - d.us_ask30).abs() <= .05 + 1e-9) & (d.hours_before >= .25) & (d.known <= d.ts)].copy()
     d["need"] = d.us_ask30 + FEE * d.us_ask30 * (1 - d.us_ask30)
     d["roi"], d["fair"] = d.payout / d.need - 1, (d.us_ask30 + d.clv_c.astype(float) / 100) / d.need - 1
     d["week"], d["stake"] = (d.ts - d.ts.min()) // (7 * DAY), 1.
@@ -85,8 +86,8 @@ class Week:
     """One Monday: the bets of the next 7 days (b) and stats of copies settled before it, computed once per look-back."""
     def __init__(s, e, extra, t0):
         s.t0, s.e, s.memo = t0, e, {}
-        s.b = e[(e.ts >= t0) & (e.ts < t0 + 7 * DAY)]
-        s.x = extra[(extra.ts >= t0) & (extra.ts < t0 + 7 * DAY)]
+        s.b = e[(e.ts >= t0) & (e.ts < t0 + 7 * DAY) & (e.known <= e.ts)]
+        s.x = extra[(extra.ts >= t0) & (extra.ts < t0 + 7 * DAY) & (extra.known <= extra.ts)]
         s.late, s.fav = (s.b.hours_before >= .25).values, (s.b.sector == "nba ml fav").values
 
     def _m(s, key, f):
@@ -94,7 +95,7 @@ class Week:
         return s.memo[key]
 
     def past(s, look):
-        return s._m(("p", look), lambda: s.e[(s.e.settled < s.t0) & (s.e.ts >= s.t0 - look * DAY)])
+        return s._m(("p", look), lambda: s.e[(s.e.settled < s.t0) & (s.e.ts >= s.t0 - look * DAY) & (s.e.known <= s.t0)])
 
     def stats(s, look, by="trader"):
         return s._m(("s", look, str(by)), lambda: E.trailing_stats(s.past(look), by))

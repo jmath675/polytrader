@@ -16,7 +16,7 @@ assert N.verdict(r(300, -9, -1), r(150, 0, 0)) == "rejected"
 
 D, T0 = 86400, int(pd.Timestamp("2026-08-03", tz="UTC").timestamp())
 rows = pd.DataFrame({"ts": [T0 + i * D // 8 for i in range(8 * 90)]})
-rows = rows.assign(trader="a", price=0.5, ask=0.5, roi=0.9, fair=0.1, clv_c=0.0, hours_before=1.0, settled=rows.ts + 5 * 3600)
+rows = rows.assign(trader="a", price=0.5, ask=0.5, roi=0.9, fair=0.1, clv_c=0.0, hours_before=1.0, settled=rows.ts + 5 * 3600, known=0)
 loads = []
 def fake_load(delay):
     loads.append(delay)
