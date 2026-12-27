@@ -184,6 +184,11 @@ def real_wallets():
     return {p["wallet"].lower() for p in bk.get("positions", {}).values()}
 
 
+def fresh(waiting):
+    """Drop trades too old to copy. One that always errors (parlays: 400 from /positions) used to be retried forever (Dec 27)."""
+    return {k: v for k, v in waiting.items() if now_ts() - v["tr"]["timestamp"] <= C.MAX_TRADE_AGE_MIN * 60}
+
+
 def drain_queue():
     """Trades the live websocket listener (live.py) queued since the last cycle: [(wallet, trade), ...]."""
     q = os.path.join(C.STATE, "live_queue.jsonl")
@@ -245,7 +250,7 @@ def main(fast=False):
                 print(f"[{bname}] {trader}: live trade error on {tr.get('title')}: {e}")
         print(f"live: {tr.get('side')} {tr.get('title', '')[:40]} handled {now_ts() - tr['timestamp']:.1f}s after the trade")
     # 0b: fills waiting for the taker check (taken trades reach /v2/trades a few minutes late)
-    waiting = pf.pop("taker_wait", {})
+    waiting = fresh(pf.pop("taker_wait", {}))
     for k, v in waiting.items():
         if v["book"] not in C.BOOKS: continue
         try:

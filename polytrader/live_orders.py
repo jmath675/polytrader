@@ -264,11 +264,15 @@ def send(order):
         return "UNKNOWN", "", 0, None, 0, f"create {r.status_code}: STOP set"
     if r.status_code != 200:
         return "REJECTED", "", 0, None, 0, f"create {r.status_code}: {r.text[:120]}"
-    d = r.json()
-    oid, ex = d.get("id", ""), [e for e in d.get("executions") or [] if float(e.get("lastShares") or 0) > 0]
-    qty = sum(float(e["lastShares"]) for e in ex)
-    px = sum(float(e["lastShares"]) * float(e["lastPx"]["value"]) for e in ex) / qty if qty else None
-    fee = sum(float((e.get("commissionNotionalCollected") or {}).get("value") or 0) for e in ex)
+    try:
+        d = r.json()
+        oid, ex = d.get("id", ""), [e for e in d.get("executions") or [] if float(e.get("lastShares") or 0) > 0]
+        qty = sum(float(e["lastShares"]) for e in ex)
+        px = sum(float(e["lastShares"]) * float(e["lastPx"]["value"]) for e in ex) / qty if qty else None
+        fee = sum(float((e.get("commissionNotionalCollected") or {}).get("value") or 0) for e in ex)
+    except (ValueError, KeyError, TypeError, AttributeError) as e:   # accepted, but we can't tell what filled
+        halt(f"unreadable order reply ({type(e).__name__}) on {order['marketSlug']}: check the account before removing STOP")
+        return "UNKNOWN", "", 0, None, 0, "unreadable reply: STOP set"
     return ("FILLED" if qty else "NO_FILL"), oid, qty, px, fee, ""
 
 

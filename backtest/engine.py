@@ -12,6 +12,7 @@ import pandas as pd
 FEE = 0.0695            # US API taker fee rate, no rebate (Dec 14 standard)
 DATA = os.path.join(os.path.dirname(__file__), "us_copies.csv.gz")
 DAY = 86400
+POOL_N, POOL_DAYS = 50, 120   # pull_history.pickable: a trader + sport is in the file only if it reaches this many bets in this many days
 WEEKS = None   # set by load(): Mondays from 30 days after the data starts to the last full week
 
 
@@ -39,6 +40,15 @@ def drop_postponed(e, min_bets=5, gap_days=3):
     return e[~bad].sort_index()
 
 
+def known_since(e):
+    """When each row's trader + sport had really reached POOL_N bets in POOL_DAYS (inf = never). Before that it is in the file only
+    because of bets made later, and losers quit first: first 10 bets beat the close by 1.6c, bets after the 50th by 0.0c (Dec 27)."""
+    k = [e.trader, e.title.str.split().str[0]]
+    ts = e.ts.sort_values()
+    ok = ts - ts.groupby([x.reindex(ts.index) for x in k]).shift(POOL_N - 1) <= POOL_DAYS * DAY
+    return ts.where(ok).reindex(e.index).groupby(k).transform("min").fillna(np.inf)
+
+
 def gate(e):
     """Live price gate, minus asks more than 5c under the trader's price: 75% of those are exactly 50c (empty book) and most of
     the rest look like the other side's price, so nobody could buy them (Dec 22: 1,118 rows, +49% to +134% as copies)."""
@@ -48,6 +58,7 @@ def gate(e):
 
 def load(delay=30, path=DATA):
     e = drop_postponed(pd.read_csv(path))
+    e["known"] = known_since(e)   # on every row, before the gate
     e["ask"] = e[f"us_ask{delay}"]
     e = e[gate(e)].copy()
     e["roi"] = copy_roi(e.ask, e.payout)
@@ -73,9 +84,9 @@ def walk_forward(e, select, bet=None, look=60, weeks=None, by="trader"):
     parts = []
     for w in (weeks if weeks is not None else weeks_for(e)):
         t0 = int(w.timestamp())
-        past = e[(e.settled < t0) & (e.ts >= t0 - look * DAY)]
+        past = e[(e.settled < t0) & (e.ts >= t0 - look * DAY) & (e.known <= t0)]
         picks = list(select(trailing_stats(past, by)))
-        b = e[(e.ts >= t0) & (e.ts < t0 + 7 * DAY)]
+        b = e[(e.ts >= t0) & (e.ts < t0 + 7 * DAY) & (e.known <= e.ts)]
         b = b[b.trader.isin(picks)] if by == "trader" else b[b.set_index(by).index.isin(picks)]
         if bet is not None and len(b):
             b = b[bet(b, e)]
