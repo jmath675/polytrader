@@ -239,6 +239,11 @@ SLICE_SOURCES = ("scout_slices", "scout_pairs", "scout_sports", "scout_both", "s
 for _s in ("pairs", "sports", "both", "close"):   # max_under: the backtest dropped asks 5c+ under the trader's price
     BOOKS[f"{_s}_usgate"] = {**BOOKS["slices_usgate"], "source": f"scout_{_s}", "pregame_only": True, "sports_only": True,
                              "one_per_game": True, "max_under": 0.05 + 1e-9}
+# Dec 27 (user: "build it paper only"): skilled traders' moneylines when the US price lags, polytrader/gap_model.py. Stake is the
+# model's (half Kelly on $2,000), so "stake" is unused. Never add it to LIVE_BOOKS before 300+ bets after Dec 21 beat the close.
+BOOKS["gap_usgate"] = {"start_cash": 2_000.0, "stake": 10.0, "mode": "taker", "source": "gap_model", "gap_model": True, "taker_only": True,
+                       "sports_only": True, "pregame_only": True, "min_minutes_before": 15, "max_under": 0.05 + 1e-9,
+                       "skip_if_other_side": True, "one_per_game": True, "hold": True}
 # Dec 23 (user chose "Switch to the 5 pairs at $15"): real money copies the pairs book instead of the top 5 traders on 60 days.
 # Wide pool, 13 months: +5.0% [-1.2, +11.4] vs +2.4%, worst drop $527 vs $772. Not a proven edge (ideas.csv wide_pool_rules).
 LIVE_BOOKS = {"pairs_usgate": "Top 5 trader + sport pairs on a 120-day record. Backtest +5.0% a bet, last six months +1.0%. Paper only since Dec 24."}
@@ -333,6 +338,7 @@ _PAYS_UP = "Pays above the trader's price; every such book loses."
 _CLOSE = "Paper (Dec 24): the 5 trader + sport pairs that beat the closing price by most. Backtest: +1.5% a bet if the close is right, -2.7% in real results."
 _LIMIT = "Limit fills are judged on the international tape, not Polymarket US: unconfirmed."
 OUT_REASONS = {
+    "gap_usgate": "Paper (Dec 27): skilled traders' moneylines while the US price lags, stake by predicted edge. Judge at 300+ bets by the closing price.",
     "close_usgate": _CLOSE,
     **{b: "Real money until Dec 23: the top 5 traders on a 60-day record. Backtest +2.4%, last six months -0.4%." for b in PAST_LIVE_BOOKS},
     "conviction_live": "Research (Dec 15): the old live traders with conviction sizing ($5-20). Backtest on the top 12: +2.7% vs flat +4.2%.",

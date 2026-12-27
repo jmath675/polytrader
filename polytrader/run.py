@@ -18,7 +18,7 @@ import time
 from shared import api
 from shared.us import _us_pick, us_match
 from . import bench, conflict, config as C
-from . import pauses, live_orders, sectors, cashout
+from . import pauses, live_orders, sectors, cashout, gap_model
 
 SECTORS_OFF = set()  # re-read from state/sectors.json each cycle
 _PF = None  # the portfolio of the running cycle (the conflict rule looks across all live books)
@@ -155,6 +155,8 @@ def _book_wallets(name, cfg):
     if cfg.get("source") == "watchlist_all":
         wl = load(os.path.join(C.STATE, "watchlist.json"), {})
         return wl.get("wallets_all") or wl.get("wallets", {})
+    if cfg.get("source") == "gap_model":
+        return gap_model.wallets()
     scout = load(os.path.join(C.STATE, "scout.json"), {})
     if cfg.get("source") == "scout":
         return {w: v["name"] for w, v in scout.get("pool", {}).items()}
@@ -374,6 +376,8 @@ def handle(bk, bname, cfg, wallet, trader, tr):
     if tr["side"] == "BUY":
         if pid in bk["positions"] or pid in bk["pending"]:
             return  # we only copy the first entry; adds are ignored
+        if cfg.get("gap_model") and (not gap_model.wants(wallet, tr) or pid in bk.get("judged", {})):
+            return
         if not (C.MIN_ENTRY_PRICE <= tr["price"] <= C.MAX_ENTRY_PRICE):
             return
         if not (cfg.get("min_price", 0) <= tr["price"] < cfg.get("max_price", 1)):
@@ -447,7 +451,7 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                 return
         if cfg.get("taker_only"):  # Dec 10 takentrades: skip fills where someone hit the trader's resting order
             tk = api.is_taker_fill(wallet, tr.get("transaction_hash", ""), tr["timestamp"])
-            if tk is None:  # not indexed yet: re-check next cycle (Dec 10 fix: deciding after 8s skipped real taker trades)
+            if tk is None or cfg.get("gap_model") and tk and now_ts() - tr["timestamp"] < gap_model.WAIT_S:  # not indexed yet: re-check next cycle (Dec 10 fix: deciding after 8s skipped real taker trades)
                 _PF.setdefault("taker_wait", {})[f"{bname}|{tr.get('transaction_hash', '')}|{token}"] = \
                     {"book": bname, "wallet": wallet, "trader": trader, "tr": tr}
                 return
@@ -496,6 +500,19 @@ def handle(bk, bname, cfg, wallet, trader, tr):
             k = conviction.dollar_multiplier(usd, [conviction.mean_for(w) for w in book_wallets(bname, cfg)])
             stake *= k
             conv_note = f"dollar sized {k:.2f}x (${usd:,.0f})"
+        if cfg.get("gap_model"):
+            try:
+                usp, stake, conv_note = gap_model.check(bk, wallet, tr, _us_pick.get((tr.get("event_slug"), tr.get("slug"), tr.get("outcome"))))
+            except Exception as e:   # a failed price lookup is tried again next cycle, until the trade is too old
+                print(f"[{bname}] price check on {base['title']}, retried next cycle: {type(e).__name__}")
+                _PF.setdefault("taker_wait", {})[f"{bname}|{tr.get('transaction_hash', '')}|{token}"] = \
+                    {"book": bname, "wallet": wallet, "trader": trader, "tr": tr}
+                return
+            # only their first buy counts, as in the backtest: a later add to a bet we skipped is not a new signal
+            bk["judged"] = {k: t for k, t in bk.get("judged", {}).items() if now_ts() - t < 14 * 86400} | {pid: now_ts()}
+            if usp is None:
+                log_fill({**base, "action": "SKIP", "category": mi["category"], "note": conv_note})
+                return
         stake = min(stake, bk["cash"])
         if stake < 1:
             log_fill({**base, "action": "SKIP", "category": mi["category"], "note": "out of paper cash"})
@@ -511,7 +528,11 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                                   "budget": stake, "posted_ts": now_ts(), "trade_ts": tr["timestamp"],
                                   "outcome": base["outcome"]}
             return
-        if cfg.get("us_price_gate"):
+        if cfg.get("gap_model"):
+            fee_ps = mi["fee_rate"] * usp * (1 - usp)
+            shares = stake / (usp + fee_ps)
+            cost, fee = shares * usp, shares * fee_ps
+        elif cfg.get("us_price_gate"):
             # buy on Polymarket US only if its current ask is at or below what the trader paid
             _, _, usp = us_match(tr.get("event_slug"), tr.get("slug"), tr.get("outcome"))
             try:
@@ -543,6 +564,8 @@ def handle(bk, bname, cfg, wallet, trader, tr):
         us_listed, us_market, us_price = us_match(tr.get("event_slug"), tr.get("slug"), tr.get("outcome"))
         bk["cash"] -= cost + fee
         bk["fees"] += fee
+        if cfg.get("gap_model"):
+            bk["day"][1] += cost + fee   # counts toward the 15% a day cap
         bk["positions"][pid] = {"wallet": wallet, "trader": trader, "title": base["title"],
                                 "outcome": base["outcome"], "category": mi["category"], "condition_id": cond,
                                 "token_id": token, "shares": shares, "cost": cost, "fee": fee,
@@ -571,6 +594,8 @@ def handle(bk, bname, cfg, wallet, trader, tr):
         o = bk["pending"].pop(pid)
         bk["cash"] += o["budget"]
         log_fill({**base, "action": "SKIP", "category": o["category"], "note": "limit cancelled: trader sold first"})
+    elif tr["side"] == "SELL" and cfg.get("hold"):
+        return   # backtested held to settlement
     elif tr["side"] == "SELL" and pid in bk["positions"]:
         p = bk["positions"][pid]
         remaining = api.position_size(wallet, cond, token)

@@ -18,6 +18,7 @@ Weekly walk-forward. Bets after Dec 21 2026 are the clean test and print on thei
 
 python -m backtest.blank_page
 """
+import json
 import os
 import numpy as np
 import pandas as pd
@@ -27,6 +28,9 @@ DATA = os.path.join(os.path.dirname(__file__), "us_copies_wide.csv.gz")
 SPORTS = "nba mlb nhl cbb nfl cfb cs2 lol wnba dota2".split()   # two-way markets only: a soccer "no" has no clean other side
 FEATS = ["skill", "same", "opp", "crowd", "pre"]
 GAP = FEATS + ["gap", "spr"]
+BOT = ["skill", "pre", "gap", "spr"]   # what the bot can see live (no crowd)
+BOT_TOP = 150   # bettors it watches
+MODEL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "state", "gap_model.json")
 WEEK, START, CLEAN = 7 * 86400, pd.Timestamp("2025-11-01").timestamp(), pd.Timestamp("2026-12-22").timestamp()
 WARMUP, MIN_FIT = 8, 4   # weeks of history before skills are scored, then weeks of scored bets before the first fit
 fee = lambda p: FEE * p * (1 - p)
@@ -93,16 +97,54 @@ def walk(d, feats=FEATS):
         b["skill"] = b.trader.map(t).fillna(0) + pd.Series(c.reindex(pd.MultiIndex.from_frame(b[["trader", "sport"]])).values, b.index).fillna(0)
         act = past[past.ts > t0 + (w - 8) * WEEK][["trader", "sport"]].drop_duplicates()   # rank only bettors active in the last 8 weeks
         act["rank"] = (act.trader.map(t).values + c.reindex(pd.MultiIndex.from_frame(act)).fillna(0)).groupby(act.sport.values).rank(ascending=False).values
+        best = (act.trader.map(t).values + c.reindex(pd.MultiIndex.from_frame(act[["trader", "sport"]])).fillna(0)).groupby(act.trader.values).max()
+        b["srank"] = b.trader.map(best.rank(ascending=False))
         b["rank"] = b[["trader", "sport"]].merge(act, how="left")["rank"].values
         sds.append(sd); parts.append(b)
     s = crowd(pd.concat(parts).sort_values("ts"))
+    s, beta = fit(s, feats, w0 + MIN_FIT)
+    return s, sds[-1], beta
+
+
+def fit(s, feats, w1):
     s["pred"] = np.nan
     X = np.c_[np.ones(len(s)), s[feats]]
-    for w in range(w0 + MIN_FIT, d.wk.max() + 1):
-        tr = (s.settled < t0 + w * WEEK).values
+    for w in range(w1, s.wk.max() + 1):
+        tr = (s.settled < START + w * WEEK).values
         beta = np.linalg.lstsq(X[tr], s.move.values[tr], rcond=None)[0]
         s.loc[s.wk == w, "pred"] = X[(s.wk == w).values] @ beta
-    return s.dropna(subset=["pred"]), sds[-1], dict(zip(["base"] + feats, beta.round(4)))
+    return s.dropna(subset=["pred"]), dict(zip(["base"] + feats, beta.round(4)))
+
+
+def bot_rule(s, col):
+    """The gap_usgate paper book: top bettors' moneylines, worth it at the 30s ask AND at the later ask `col` that we pay."""
+    s = s[(s.mt == "ml") & (s.srank <= BOT_TOP) & (s.hours_before >= .25) & (s.sector != "nba ml fav") & s[col].between(.01, .99)]
+    ev = lambda p: s.pred - (p - s.mid) - fee(p)
+    x = s[(ev(s.ask) > 0) & (ev(s[col]) > 0) & ((s[col] - s.ask).abs() <= .05)].drop_duplicates("event")
+    return x.assign(roi=copy_roi(x[col], x.payout), fair=copy_roi(x[col], x.close))
+
+
+def simple_rule(s, col="us_5m", top=25, cheaper=.01):
+    """No model: the top bettors' moneylines, only while the US ask is 1c+ under what they paid, at 30s and when we buy."""
+    s = s[(s.mt == "ml") & (s.srank <= top) & (s.hours_before >= .25) & (s.sector != "nba ml fav")]
+    x = s[(s.price - s.ask >= cheaper - 1e-9) & (s.price - s[col]).between(cheaper - 1e-9, .05)].drop_duplicates("event")
+    return x.assign(roi=copy_roi(x[col], x.payout), fair=copy_roi(x[col], x.close))
+
+
+def export(d, beta, path=MODEL):
+    """Weights and the top bettors' skill per sport for the bot, from everything settled so far."""
+    now = d.settled.max()
+    past = d[d.known <= now]
+    t, c, _ = skills(past)
+    act = past[past.ts > past.ts.max() - 8 * WEEK][["trader", "sport"]].drop_duplicates()
+    act["skill"] = act.trader.map(t).values + c.reindex(pd.MultiIndex.from_frame(act)).fillna(0).values
+    top = act.groupby("trader").skill.max().nlargest(BOT_TOP).index
+    full = pd.read_csv(os.path.join(os.path.dirname(__file__), "copy_wallets.csv.gz")).set_index("trader").wallet
+    out = {}
+    for r in act[act.trader.isin(top) & act.trader.isin(full.index)].itertuples(): out.setdefault(full[r.trader], {})[r.sport] = round(r.skill, 5)
+    with open(path, "w") as f:
+        json.dump({"data_to": str(pd.Timestamp(d.ts.max(), unit="s").date()), "beta": {k: float(v) for k, v in beta.items()}, "skills": out}, f, indent=1, sort_keys=True)
+    return out
 
 
 def bets(s):
@@ -171,13 +213,22 @@ if __name__ == "__main__":
     report("all sports", d)
     report("nba only", d[d.sport == "nba"].reset_index(drop=True))
     print("== all sports, price gap added")
-    a = bets(walk(d, GAP)[0])
+    s = walk(d, GAP)[0]
+    a = bets(s)
     old, new = a[a.ts < CLEAN], a[a.ts >= CLEAN]
     first = lambda q: q[q.ev > 0].sort_values("ts").drop_duplicates("event")
     line("both", first(old)); line("follow", first(old[old.kind == "follow"]))
     late = first(old[(old.kind == "follow") & old.us_ask60.notna()])
     line("follow, paying the 60s ask", late.assign(roi=copy_roi(late.us_ask60, late.win), fair=copy_roi(late.us_ask60, late.cl)))
     line("CLEAN TEST, AFTER DEC 21, both", first(new)); line("AFTER DEC 21, follow", first(new[new.kind == "follow"]))
+    print(f"== bot rule (paper book gap_usgate): top {BOT_TOP} bettors' moneylines, worth it at 30s and when we buy")
+    s, beta = fit(s.copy(), BOT, s.wk.min() + 1)
+    for n, col in (("buying at 60s", "us_ask60"), ("buying at 5 min", "us_5m")):
+        x = bot_rule(s, col)
+        line(n, x[x.ts < CLEAN]); line(n + ", AFTER DEC 21", x[x.ts >= CLEAN])
+    x = simple_rule(s)
+    line("simple rule (top 25, US 1c+ cheaper), 5 min", x[x.ts < CLEAN]); line("simple rule, AFTER DEC 21", x[x.ts >= CLEAN])
+    print("weights", beta, "|", len(export(d, beta)), "bettors saved for the bot")
     # proposed group, picked after seeing results (ideas.csv blank_page_sectors): the best-scored bettor in each, one bet a game, no cost test
     s = walk(d.assign(sport=d.sport + " " + d.mt))[0]
     g = s[s.sport.isin(["nba ml", "cbb ml", "mlb total"]) & (s["rank"] == 1) & (s.skill > 0)].drop_duplicates("event")
