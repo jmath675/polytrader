@@ -1,19 +1,14 @@
 # polytrader
 
 Copies the trades of consistently profitable Polymarket traders on Polymarket US, on paper and with real money
-([GO_LIVE.md](GO_LIVE.md)). **Current strategy and live settings: [STATE.md](STATE.md).** The trader rule and books below include older research books.
+([GO_LIVE.md](GO_LIVE.md)). **Current strategy and live settings: [STATE.md](STATE.md).**
 
 ## How it works
 
 | Job | Schedule | What it does |
 |---|---|---|
-| `weekly-trader-pick` | Mondays 12:00 UTC | Scores the top 300 traders on the weekly and monthly leaderboards over the last 45 days and writes `state/watchlist.json` |
 | `sandbox-cycle` | starts hourly, then cycles back to back (~30-40s apart) | Reads new trades from watched wallets and paper-copies them (see below). Commits `state/` |
 | metrics dashboard | every ~30 min, inside `sandbox-cycle` | `polytrader/dashboard.py` builds one HTML page (daily/weekly/monthly P&L, ROI, win rate, CLV, profit by sport, ROI per book and trader) and force-pushes it to the `gh-pages` branch. Turn on GitHub Pages for that branch to view it at https://jmath675.github.io/polytrader/ |
-
-**Trader rule** (it held up in a walk-forward backtest; see the research log): over 45 days a trader needs
-≥20 settled bets, ≤30 bets/day, ≥70% profitable weeks, >3% return on cost, and no single bet
-supplying more than half their profit. Unredeemed losing bets on ended markets count as losses.
 
 **Copy rules:**
 - We copy only the first entry into a market, and only when it's priced 15 to 85c.
@@ -23,18 +18,8 @@ supplying more than half their profit. Unredeemed losing bets on ended markets c
 - Resolved markets settle at $1 or $0.
 - Each copy records whether the event is also listed on **Polymarket US**, and at what price.
 
-**Books** (`polytrader/config.py`), each with $10,000 of paper money:
-- `consistent`: $100 per bet. Buys at market from the top-20 watchlist (taker fee, up to +2c). This is the control.
-- `consistent_limit`: the same traders, but places a **limit buy at the trader's own price** (maker: no fee, no slippage). It fills only if someone trades at or below that price within 30 minutes; otherwise it's logged as a SKIP.
-- `nonsports_limit`: up to 50 passing traders, but only **non-sports markets ending more than 7 days out**. Uses limit orders.
-- `homerunhazard`: $10 per bet, HomeRunHazard only, at market (for comparison).
-- `millionaires`: $10 per bet, 6 traders with $1M+ all-time profit, whose pre-game, one-sided entries beat copying costs out of sample (Dec 1 study). Skips in-game bets and markets where the trader already holds the other side.
-- `monthly_picks`: $10 per bet, 7 traders from the Dec 1 monthly-board scan (mostly politics/elections and college football), same filters as millionaires. A tryout pool before promoting anyone into millionaires.
-- `tryout`: $10 per bet, filled automatically by the weekly scout (`polytrader/scout.py`, `state/scout.json`): traders whose past 60-day copyable return on real prices is above 30%. After 30+ settled bets at +3% or better here, a trader is promoted into `millionaires`; at -10% or worse after 20 bets, dropped.
-- `millionaires_limit`, `tryout_limit`: same traders, but post a limit order at the trader's price (no taker fee; 30-min expiry). Fills are judged on the international trade tape, so they are optimistic.
-- `millionaires_usgate`, `tryout_usgate`, `hrh_usgate`: buy only when the Polymarket US ask is at or below the trader's price, at that US price.
-
-Why the limit-order books: a rolling 16-week backtest found that picked traders keep a real but small edge (+2 to 5% per bet). Buying at market costs about 6 to 7% (slippage plus taker fee), which wipes it out. The limit books test whether copying at their price, with no fee, keeps the edge, and how often those orders actually fill.
+**Books:** defined in `polytrader/config.py` (`BOOKS`); what each one tests and when to judge it is in `STATE.md`.
+A book removed from `config.py` stops buying and holds its open bets to settlement.
 
 ## Sectors (Dec 20)
 Every bet gets a sector: sport x bet type x side, e.g. `nba under`, `nfl spread fav`, `cbb ml dog`, `nba prop`, `crypto`
@@ -68,7 +53,6 @@ Nov 2025, run the **backtest-history** workflow. It takes hours, resumes by itse
 flowchart LR
   subgraph Actions["GitHub Actions (.github/workflows)"]
     run[run.yml<br/>hourly loop]
-    pick[pick.yml<br/>Mon]
     pod[podcast.yml]
     hist[backtest-history.yml]
     nightly[ideas.yml<br/>nightly]
@@ -94,7 +78,6 @@ flowchart LR
     ph[pull_history.py] --> data[(us_copies.csv.gz)] --> eng
   end
   run --> runpy
-  pick --> pk[pick.py]
   pod --> tools[tools/podcast.py] --> exp[experts.py]
   hist --> ph
   nightly --> night
@@ -105,10 +88,9 @@ flowchart LR
 ## Files
 - `state/portfolio.json`: cash, open positions and realized P&L per book.
 - `state/fills/YYYY-MM-DD.csv`: every paper BUY / SELL / SETTLE / SKIP, with prices, fees and the US match, one file per UTC day (older rows in `state/fills_archive/`). Read them all with `polytrader.fills.rows()`.
-- `state/watchlist.json`: the current traders and their stats.
 
 ## Setup
 1. Repo → Settings → Actions → General → Workflow permissions: **Read and write**.
-2. Actions tab → run **weekly-trader-pick** once by hand, then **sandbox-cycle** starts copying.
+2. Actions tab → run **sandbox-cycle** once by hand to start copying.
 
-Run locally: `pip install -r requirements.txt && python -m polytrader.pick && python -m polytrader.run`
+Run locally: `pip install -r requirements.txt && python -m polytrader.run`
