@@ -13,7 +13,9 @@ from .engine import copy_roi, known_since, read_copies
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 IDEAS, OUT, DATA = os.path.join(HERE, "ideas"), os.path.join(os.path.dirname(HERE), "ideas.csv"), os.path.join(HERE, "us_copies_wide.csv.gz")
-SEEN, MAX_IDEAS, EARLY, FINAL = pd.Timestamp("2026-12-22").timestamp(), 3, 100, 300   # bets before SEEN (UTC) were used by hundreds of old tests
+SEEN, MAX_IDEAS, EARLY, FINAL = int(pd.Timestamp("2026-12-22").timestamp()), 3, 100, 300   # bets before SEEN (UTC) were used by hundreds of old tests
+
+WEEK, RESULT = 7 * 86400, ["payout", "clv_c", "close"]
 
 
 def load():
@@ -33,38 +35,48 @@ def score(b):
     return r.mean(), r.mean() - half, r.mean() + half
 
 
-def judge(b):
-    """(check at 100, check at 300, verdict) from an idea's bets in time order."""
+def judge(b, before=("", "", "waiting")):
+    """(check at 100, check at 300, verdict) from an idea's bets in time order. Late data can add older bets, so what was written before stays."""
+    if before[2] in ("passed", "failed"): return before
     show = lambda s: f"{s[0]:+.1%} [{s[1]:+.1%}, {s[2]:+.1%}]"
     if len(b) < EARLY: return "", "", "waiting"
-    a = score(b[:EARLY])
-    if a[2] < 0: return show(a), "", "failed"
-    if len(b) < FINAL: return show(a), "", "waiting"
+    a, first = score(b[:EARLY]), before[0]
+    if not first and a[2] < 0: return show(a), "", "failed"
+    first = first or show(a)
+    if len(b) < FINAL: return first, "", "waiting"
     z = score(b[:FINAL])
-    return show(a), show(z), "passed" if z[1] > 0 else "failed"
+    return first, show(z), "passed" if z[1] > 0 else "failed"
 
 
-def bets(idea, d):
-    """The idea's bets, first one per game. px = the price we'd pay, 5 minutes after the bettor unless the idea sets it; more than 5c off theirs = no bet."""
-    b = idea["bets"](d.copy())
-    if "px" not in b: b = b.assign(px=b.us_5m)
+def bets(idea, d, start, end=float("inf")):
+    """The idea's bets from start to end, first one per game. Week by week it sees only finished games, and the week's bets without results.
+    px = the price we'd pay, 5 minutes after the bettor unless the idea sets it; more than 5c off theirs, or under 7 min to the game = no bet."""
+    d = d[d.ts < end]
+    settled, out = d.ts + d.hours_before * 3600 + 4 * 3600, []
+    for w in sorted((d.ts[d.ts >= start] // WEEK).unique()):
+        t = max(w * WEEK, start)
+        now = d[(d.ts >= t) & (d.ts < (w + 1) * WEEK) & (d.known <= d.ts) & (d.hours_before > 7 / 60)]
+        out.append(idea["bets"](d[(settled < t) & (d.known <= t)].copy(), now.drop(columns=RESULT)))
+    if not out: return d.iloc[:0].assign(px=[])
+    b = pd.concat(out)
+    b = b.assign(px=b.px if "px" in b else b.us_5m, **{c: d[c].reindex(b.index) for c in RESULT})
     return b[b.px.between(.01, .99) & ((b.px - b.price).abs() <= .05 + 1e-9) & b.close.notna()].sort_values("ts").drop_duplicates("event")
 
 
 def main(folder=IDEAS, out=OUT, load=load):
     files = [f for f in sorted(glob.glob(os.path.join(folder, "*.py"))) if not os.path.basename(f).startswith("_")]
     assert len(files) <= MAX_IDEAS, f"{len(files)} ideas, the limit is {MAX_IDEAS}: remove one first"
+    old = {r["idea"]: (r["check_100"], r["check_300"], r["verdict"]) for r in csv.DictReader(open(out))} if os.path.exists(out) else {}
     d, rows = load() if files else None, []
     for f in files:
         name = os.path.basename(f)[:-3]
         try:   # one broken idea must not stop the others
             idea = runpy.run_path(f)
-            start = pd.Timestamp(idea["WRITTEN"]).timestamp() + 86400   # from the day after it was written
-            b = bets(idea, d)
-            b = b[b.ts >= max(start, SEEN)]
-            rows.append([name, idea["WHAT"], idea["WRITTEN"], len(b), *judge(b)])
+            b = bets(idea, d, max(int(pd.Timestamp(idea["WRITTEN"]).timestamp()) + 86400, SEEN))   # from the day after it was written
+            rows.append([name, idea["WHAT"], idea["WRITTEN"], len(b), *judge(b, old.get(name, ("", "", "waiting")))])
         except Exception as e:
-            rows.append([name, "", "", 0, "", "", f"error: {type(e).__name__}: {e}"[:200]])
+            a, z, v = old.get(name, ("", "", ""))
+            rows.append([name, "", "", 0, a, z, v if v in ("passed", "failed") else f"error: {type(e).__name__}: {e}"[:200]])
         print(rows[-1])
     with open(out, "w", newline="") as fh:
         csv.writer(fh, lineterminator="\n").writerows([["idea", "what", "written", "new_bets", "check_100", "check_300", "verdict"], *rows])
@@ -73,7 +85,7 @@ def main(folder=IDEAS, out=OUT, load=load):
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--old"]:
-        d = load(); b = bets(runpy.run_path(os.path.join(IDEAS, sys.argv[2] + ".py")), d[d.ts < SEEN])
+        d = load(); b = bets(runpy.run_path(os.path.join(IDEAS, sys.argv[2] + ".py")), d, int(d.ts.min()), SEEN)
         print(f"OLD BETS, not a test: {len(b)} bets, at close {score(b)[0]:+.1%} [{score(b)[1]:+.1%}, {score(b)[2]:+.1%}], real {copy_roi(b.px, b.payout).mean():+.1%}")
     else:
         main()

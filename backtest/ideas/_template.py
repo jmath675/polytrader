@@ -3,6 +3,7 @@ WHAT = "One plain sentence: whose bets, which bets, at what price"
 WRITTEN = "2026-12-28"   # today: only bets placed after this day count
 
 
-def bets(d):
-    """Rows of d to copy. A bet may only use rows whose game ended before it: ts + hours_before * 3600 + 4 hours < the bet's ts, and known <= ts."""
-    return d[(d.known <= d.ts) & (d.title == "nba ml")]
+def bets(past, now):
+    """Called once a week. past = every finished bet so far, with results (payout, close, clv_c). now = this week's bets, without them.
+    Return the rows of now to copy. Don't count later rows of now when deciding on an earlier one."""
+    return now[now.title == "nba ml"]
