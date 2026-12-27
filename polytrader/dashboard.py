@@ -238,7 +238,7 @@ def build():
         pos = bk.get("positions", {})
         books.append({
             "name": name, "active": name in C.BOOKS or name == "real", "live": name == "real",
-            "why": REAL_WHY.get(name) or getattr(C, "LIVE_BOOKS", {}).get(name) or getattr(C, "OUT_REASONS", {}).get(name, "Not reviewed."), "mode": cfg.get("mode", "?"), "stake": cfg.get("stake"),
+            "why": REAL_WHY.get(name) or getattr(C, "LIVE_BOOKS", {}).get(name) or C.OUT_REASONS.get(name, "Switched off Dec 27: failed its retest (strategies.csv)."), "mode": cfg.get("mode", "?"), "stake": cfg.get("stake"),
             "source": cfg.get("source") or ("fixed wallets" if cfg.get("wallets") else "?"),
             "note": notes.get(name, ""), "start_cash": bk["start_cash"], "cash": round(bk["cash"], 2),
             "realized": round(bk["realized_pnl"], 2), "fees": round(bk["fees"], 2),

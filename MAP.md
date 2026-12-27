@@ -8,7 +8,7 @@ Find the row for your task and open only those files. Past tests: `ideas.csv`. C
 | Live loop: see trades, copy, settle | `polytrader/run.py`, `live.py`, `fills.py`, `us_prices.py` |
 | Shared: Polymarket calls, US market matching, fee | `shared/api.py`, `us.py`, `__init__.py` |
 | Real orders and limits | `polytrader/live_orders.py`, `config.py` (`REAL`), spec in `GO_LIVE.md` |
-| Which traders and books | `polytrader/scout.py`, `pick.py`, `config.py` (`BOOKS`, `LIVE_BOOKS`), `trust.py`, `conviction.py`, `sectors.py` |
+| Which traders and books | `polytrader/scout.py`, `gap_model.py`, `config.py` (`BOOKS`, `LIVE_BOOKS`), `trust.py`, `conviction.py`, `sectors.py` |
 | Dashboard | `polytrader/dashboard.py`, `dashboard_template.html`. Traders tab: `polytrader/trader_bets.py`; Extended tab: `backtest/extended.py`. `trader-bets.yml` runs both daily into the `trader-bets` branch |
 | Copy-rule backtests | `backtest/queue/` (new ideas), `nightly.py`, `engine.py`, `ideas.py` (older ideas), data: see "Copy-trading test data" below |
 | Model tests, one sport | `models/{nfl,cbb,nba}/tests/<name>.py`, run from the repo root |
@@ -33,7 +33,7 @@ Find the row for your task and open only those files. Past tests: `ideas.csv`. C
 
 ## Copy-trading test data
 All in `backtest/`, committed to git, so nothing here expires. One row = a trader's first buy of an outcome, before the game, 15-85c.
-**A trader + sport is in a file only if it ever reaches 50 bets in 120 days, so use `engine.known_since` to drop bets and records from before that.**
+**A trader + sport is in a file only if it ever reaches 50 bets in 120 days, so read it with `engine.read_copies` (fixes prices saved too early) and use `engine.known_since` to drop bets and records from before that.**
 
 | File (`.csv.gz`) | Covers | Known problems | Already used by |
 |---|---|---|---|

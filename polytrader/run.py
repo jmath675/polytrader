@@ -135,13 +135,6 @@ def trader_rule(wallet):
 
 
 def book_wallets(name, cfg):
-    out = _book_wallets(name, cfg)
-    if cfg.get("live_only"):  # Dec 14: books that copy only the top 5 traders (config.TOP5_TRADERS); all on paper since Dec 23
-        out = {w: n for w, n in out.items() if n in C.TOP5_TRADERS}
-    return out
-
-
-def _book_wallets(name, cfg):
     if cfg.get("wallets_from_books"):  # union of other books' traders
         out = {}
         for b in cfg["wallets_from_books"]:
@@ -169,8 +162,6 @@ def _book_wallets(name, cfg):
     if cfg.get("source") == "scout_clv":
         clv = load(os.path.join(C.STATE, "scout_clv.json"), {})
         out = {w: v["name"] for w, v in clv.get("pool", {}).items()}
-        if cfg.get("strong_slices_only"):
-            out.update({w: n for w, (n, _) in C.CLV_PINNED.items() if w not in {k.lower() for k in out}})
         return out
     wallets = dict(cfg.get("wallets", {}))
     if cfg.get("source") == "scout_millionaires":
@@ -209,14 +200,6 @@ def drain_queue():
     return out
 
 
-def strong_slices(wallet):
-    """Markets (sport + bet type) where the scout found this trader beating the close by 2c+ on 20+ entries (Dec 10)."""
-    out = set(C.CLV_PINNED.get(wallet.lower(), ("", []))[1])
-    for f in ("scout_clv.json", "scout_millionaires.json", "scout.json"):
-        out.update(load(os.path.join(C.STATE, f), {}).get("pool", {}).get(wallet, {}).get("strong_slices", []))
-    return out
-
-
 def skip_slices(wallet):
     """Sport/bet-type slices where the scout found this trader losing to the closing line (idea 2)."""
     out = set()
@@ -234,6 +217,9 @@ def main(fast=False):
         pf["books"].setdefault(name, {"cash": cfg["start_cash"], "start_cash": cfg["start_cash"],
                                       "realized_pnl": 0.0, "fees": 0.0, "positions": {}})
         pf["books"][name].setdefault("pending", {})
+    # a dropped book or trader leaves an old cursor behind, which would make us re-read that trader's trades from then every cycle
+    current = {f"{b}:{w}" for b, cfg in C.BOOKS.items() for w in book_wallets(b, cfg)}
+    pf["cursor"] = {k: v for k, v in pf["cursor"].items() if k in current}
     t0 = now_ts()
 
     # 0: trades seen on the live feed (about 1s after they happen), handled right away
@@ -405,12 +391,6 @@ def handle(bk, bname, cfg, wallet, trader, tr):
             sport = str(tr.get("event_slug") or "").split("-")[0]
             if sport not in {x["sport"] for x in load(os.path.join(C.STATE, cfg["source"] + ".json"), {}).get("slices", [])
                              if x["wallet"] == wallet}:
-                return
-        if cfg.get("strong_slices_only"):
-            from .scout import slice_of
-            sl = slice_of(tr)
-            if sl not in strong_slices(wallet):
-                log_fill({**base, "action": "SKIP", "category": mi["category"], "note": f"not a strong market for this trader: {sl}"})
                 return
         if cfg.get("bench"):
             benched, avg, n = bench.is_benched(wallet)

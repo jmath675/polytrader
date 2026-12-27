@@ -22,7 +22,7 @@ import json
 import os
 import numpy as np
 import pandas as pd
-from backtest.engine import FEE, copy_roi, drop_postponed, known_since
+from backtest.engine import FEE, copy_roi, read_copies, known_since
 
 DATA = os.path.join(os.path.dirname(__file__), "us_copies_wide.csv.gz")
 SPORTS = "nba mlb nhl cbb nfl cfb cs2 lol wnba dota2".split()   # two-way markets only: a soccer "no" has no clean other side
@@ -37,7 +37,7 @@ fee = lambda p: FEE * p * (1 - p)
 
 
 def load():
-    d = drop_postponed(pd.read_csv(DATA))
+    d = read_copies(DATA)
     d["known"] = known_since(d)
     d = d.dropna(subset=["clv_c", "us_opp30", "us_before"])
     d["sport"], d["mt"] = d.title.str.split().str[0], d.title.str.split().str[1]

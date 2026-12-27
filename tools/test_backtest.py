@@ -42,6 +42,10 @@ D = 86400
 pp = pd.DataFrame({"event": [1] * 7 + [2], "ts": [W + i * H for i in range(5)] + [W + 60 * D - H, W + 60 * D - 2 * H, W],
                    "hours_before": [(W + 61 * D - (W + i * H)) / H for i in range(5)] + [1, 2, 120]})
 assert sorted(E.drop_postponed(pp).ts) == sorted(pp.ts[5:])             # only the 5 postponed bets are dropped
+# entry price: before the switch the 60s ask replaces the 30s one and the closing price stays put; after it nothing changes
+q = pd.DataFrame(dict(ts=[E.SWITCH - 10, E.SWITCH + 10], us_ask30=[.50, .50], us_ask60=[.52, .52], us_opp30=[.51, .51], clv_c=[3., 3.]))
+x = E.first_quote_after(q).round(6)
+assert list(x.us_ask30) == [.52, .50] and list(x.us_opp30) == [.49, .51] and list(x.clv_c) == [1., 3.]
 # pick_traders: bets on one game flip together, and stake averages never see the bet itself
 from backtest import pick_traders as P
 z = P.flip_z(pd.Series([.5, .5, .5, .5]), pd.Series(["a", "a", "b", "b"]), pd.Series([1, 1, 1, 2]))
@@ -98,7 +102,7 @@ new = ("pairs_usgate", "sports_usgate", "both_usgate", "close_usgate")
 # closing-price picks: 50+ copies, average gain above the average fee, most gain first; a copy without a close still counts as a copy
 G5 = SC.pick_close({("0xa", "nba"): [(2.0, 1.6)] * 60, ("0xb", "nba"): [(3.0, 1.6)] * 49, ("0xc", "nfl"): [(1.5, 1.6)] * 90, ("0xd", "cbb"): [(4.0, 1.6)] * 30 + [(None, 1.6)] * 20, ("0xe", "nhl"): [(None, 1.6)] * 80}, {"0xa": "A"})
 assert [(x["wallet"], x["clv_c"]) for x in G5] == [("0xd", 4.0), ("0xa", 2.0)]
-assert list(C.LIVE_BOOKS) == ["pairs_usgate"] and all("live_only" in C.BOOKS[p] for p in C.PAST_LIVE_BOOKS) and all(C.BOOKS[n]["source"] in C.SLICE_SOURCES for n in new)
+assert list(C.LIVE_BOOKS) == ["pairs_usgate"] and set(C.BOOKS) == {"slices_usgate", "gap_usgate", *new} and all(C.BOOKS[n]["source"] in C.SLICE_SOURCES for n in new)
 b = C.BOOKS["pairs_usgate"]
 assert all(b[k] for k in ("us_price_gate", "taker_only", "pregame_only", "skip_if_other_side", "one_per_game")) and b["min_minutes_before"] == 15
 wait = {k: {"tr": {"timestamp": run.now_ts() - m * 60}} for k, m in (("new", 5), ("stuck", C.MAX_TRADE_AGE_MIN + 1))}
