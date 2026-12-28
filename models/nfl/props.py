@@ -170,30 +170,53 @@ KINDS = {f"player_{k}": k for k in STATS}
 EDGE, MAX_SUM, ASKS, HOURS = 5.0, 106.0, (15.0, 85.0), "1"   # cents over price and fee, widest sum of both asks, price range, hours before kickoff
 
 
-def bets():
-    """Every rated 2026 prop with its price an hour before kickoff, our chance and the better side."""
-    d = table(2026); setup(d)
+def us_prices():
     q = pd.concat(pd.read_csv(f).assign(game_id=os.path.basename(f)[:-7]) for f in glob.glob(PRICES))
     q = q[q.type.isin(KINDS)].rename(columns={f"l_{HOURS}": "yes", f"s_{HOURS}": "no"})[["game_id", "type", "title", "line", "won", "yes", "no"]]
     q = q[(q.game_id.str[5:7].astype(int) <= 15) & q.won.isin([0, 1])].dropna()
+    return q.assign(name=q.title.str.replace(r"\s\d+\+.*$", "", regex=True))
+
+
+def kalshi_prices(path="data/nfl/kalshi_props_2025.csv.gz"):
+    q = pd.read_csv(path); q = q[q.result.isin(["yes", "no"])].dropna(subset=["bid_1", "ask_1", "strike"])
+    kind = q.series.map(dict(KXNFLRECYDS="receiving_yards", KXNFLREC="receptions", KXNFLRSHYDS="rushing_yards", KXNFLPASSYDS="passing_yards"))
+    return pd.DataFrame(dict(game_id=q.game_id, type=kind.map({v: k for k, v in KINDS.items()}), line=q.strike + .5, won=(q.result == "yes") * 1,
+                             yes=100 * q.ask_1, no=100 - 100 * q.bid_1, name=q.title.str.replace(r"(: | records )\d+\+.*$", "", regex=True)))
+
+
+def bets(season=2026, q=None, rate=6.95):
+    """Every rated prop with its price an hour before kickoff, our chance and the better side."""
+    d = table(season); setup(d); q = us_prices() if q is None else q
     clean = lambda s: s.str.lower().str.replace(r"[^a-z ]", "", regex=True).str.replace(r" (jr|sr|ii|iii|iv)$", "", regex=True).str.strip()
-    q["key"] = clean(q.title.str.replace(r"\s\d+\+.*$", "", regex=True))
+    q["key"] = clean(q.name)
     d["key"] = clean(d.player_display_name.fillna(""))
     out = []
     for kind, stat in KINDS.items():
-        f = features(d, stat); tr, te = rated(d, f, stat, LEARN.get(stat, TRAIN)), rated(d, f, stat, [2026])
+        f = features(d, stat); tr, te = rated(d, f, stat, LEARN.get(stat, TRAIN)), rated(d, f, stat, [season])
         model = Model(f[tr], d[stat][tr].values)
         x = d[te][["game_id", "week", "key", "player_id", stat]].rename(columns={stat: "actual"}).assign(mu=model.mean(f[te]))
         x = q[q.type == kind].merge(x, on=["game_id", "key"])
         out.append(x.assign(stat=stat, p=100 * model.chance(x.mu.values, x.line.values, stat != "receptions")))
     b = pd.concat(out, ignore_index=True)
-    fee = lambda a: 6.95 * a / 100 * (1 - a / 100)
+    fee = lambda a: rate * a / 100 * (1 - a / 100)
     over, under = b.p - b.yes - fee(b.yes), 100 - b.p - b.no - fee(b.no)
     b["side"] = np.where(over >= under, "yes", "no")
     b["ask"], b["edge"] = np.where(over >= under, b.yes, b.no), np.maximum(over, under)
     b["win"] = np.where(over >= under, b.won, 1 - b.won)
     b["profit"] = 100 * b.win - b.ask - fee(b.ask)   # cents per contract
     return b
+
+
+def overs():
+    """The overs rule, fixed Dec 28 before any 2025 prop price was scored: Kalshi's price an hour before kickoff plus 1c, 5c+ edge after fees."""
+    b = bets(2025, kalshi_prices(), 7.0); b = b[b.yes + b.no <= MAX_SUM]
+    print(len(b), "priced props,", b.game_id.nunique(), "games, result agrees with the box score:", f"{((b.actual >= b.line) == (b.won == 1)).mean():.1%}")
+    for more in (1, 0, 2):
+        x = b[b.side == "yes"].copy(); x["edge"] -= more; x["ask"] += more
+        x["profit"] = 100 * x.win - x.ask - 7 * x.ask / 100 * (1 - x.ask / 100)
+        x = x[(x.edge >= EDGE) & x.ask.between(*ASKS)].sort_values("edge", ascending=False).drop_duplicates(["game_id", "player_id", "stat"])
+        g = x.groupby("game_id").profit.sum()
+        print(f"overs, paying {more}c more: {len(x)} bets, won {x.win.mean():.1%} at {x.ask.mean():.1f}c, return {g.sum() / x.ask.sum():+.1%} +- {g.std() * len(g) ** .5 / x.ask.sum():.1%}")
 
 
 def bench():
@@ -258,4 +281,4 @@ def main():
 
 
 if __name__ == "__main__":
-    {"train": lambda: evaluate(TRAIN), "test": lambda: evaluate(TEST), "bench": bench, "data": data}.get(" ".join(sys.argv[1:]), main)()
+    {"train": lambda: evaluate(TRAIN), "test": lambda: evaluate(TEST), "bench": bench, "overs": overs, "data": data}.get(" ".join(sys.argv[1:]), main)()
