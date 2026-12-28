@@ -1,9 +1,10 @@
 """Data for testing CBB ideas on seasons before 2024. Runs in the cbb-old-seasons workflow; commits small files only.
   lineups  -> data/cbb/hist_lineup.csv.gz: v4.lineup() for every game 2009-23, from per-game player boxes (about 1.5 GB, not kept)
   first    -> data/cbb/hist_first.csv.gz: which of his team's games each player first appeared in (1 = opener), 2009-23, so tests don't know about a season-long injury early
+  props    -> data/cbb/hist_props.csv.gz: player prop lines from Nov 2024 (props.py)
   odds DIR -> data/cbb/hist_lines.csv.gz: opening and closing spread and total, 2008-21, from sportsbookreviewsonline.com's yearly files
               (copies: github.com/ajhildebrand/WinLossSequencesSpring24, sportsbookreviewsonline/ncaab/raw_data/sbro_ncaab_<start year>.xlsx, saved as sbro_<year>.xlsx)
-Usage: python models/cbb/old_seasons.py lineups | first | odds DIR"""
+Usage: python models/cbb/old_seasons.py lineups | first | props | odds DIR"""
 import sys
 from concurrent.futures import ProcessPoolExecutor
 import pandas as pd
@@ -83,6 +84,8 @@ if __name__ == "__main__":
     if "first" in sys.argv:
         with ProcessPoolExecutor(3) as ex: d = pd.concat(ex.map(first_season, range(2009, 2024)))
         d.to_csv("data/cbb/hist_first.csv.gz", index=False); print(len(d), "first 5 games:", (d["first"] <= 5).groupby(d.season).mean().round(3).to_dict())
+    if "props" in sys.argv:
+        import props; props.pull()
     if "odds" in sys.argv: odds(sys.argv[sys.argv.index("odds") + 1])
     if "lineups" in sys.argv:
         with ProcessPoolExecutor(3) as ex: d = pd.concat(ex.map(lineup_season, range(2009, 2024)))
