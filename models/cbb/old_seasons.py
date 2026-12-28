@@ -1,11 +1,11 @@
 """Data for testing CBB ideas on seasons before 2024. Runs in the cbb-old-seasons workflow; commits small files only.
-  lineups  -> data/cbb/hist_lineup.csv.gz: v4.lineup() for every game 2009-23, from per-game player boxes (about 1.5 GB, not kept)
-  first    -> data/cbb/hist_first.csv.gz: which of his team's games each player first appeared in (1 = opener), 2009-23, so tests don't know about a season-long injury early
+  lineups  -> data/cbb/hist_lineup.csv.gz: v4.lineup() for every game 2007-23, from per-game player boxes (about 1.5 GB, not kept)
+  first    -> data/cbb/hist_first.csv.gz: which of his team's games each player first appeared in (1 = opener), 2007-23, so tests don't know about a season-long injury early
   props    -> data/cbb/hist_props.csv.gz: player prop lines from Nov 2024 (props.py)
   odds DIR -> data/cbb/hist_lines.csv.gz: opening and closing spread and total, 2008-21, from sportsbookreviewsonline.com's yearly files
               (copies: github.com/ajhildebrand/WinLossSequencesSpring24, sportsbookreviewsonline/ncaab/raw_data/sbro_ncaab_<start year>.xlsx, saved as sbro_<year>.xlsx)
   web      -> adds 2021-22 to hist_lines, read from the site's own page (2022-23 has no table there). Run after odds
-Usage: python models/cbb/old_seasons.py lineups | first | props | web | odds DIR"""
+Usage: python models/cbb/old_seasons.py lineups | first | props | web | tracker | odds DIR"""
 import sys
 from concurrent.futures import ProcessPoolExecutor
 import pandas as pd
@@ -98,14 +98,27 @@ def web():
         pd.concat([old[~old.season.isin(new.season)], new]).to_csv("data/cbb/hist_lines.csv.gz", index=False)
 
 
+def tracker():
+    """Looks for thepredictiontracker.com's yearly college basketball files (opening and closing line, final score) before 2008."""
+    import requests
+    for y in range(0, 9):
+        for u in (f"https://www.thepredictiontracker.com/ncaabb{y:02d}.csv", f"https://www.thepredictiontracker.com/ncaabb{2000 + y}.csv", f"https://www.thepredictiontracker.com/bb{y:02d}.csv"):
+            try: r = requests.get(u, headers={"User-Agent": "Mozilla/5.0"}, timeout=40)
+            except requests.RequestException as x: print("TRACKER", u, type(x).__name__); continue
+            good = r.ok and "," in r.text[:200] and "<html" not in r.text[:500].lower()
+            print("TRACKER", u, r.status_code, len(r.content), " / ".join(r.text.splitlines()[:2])[:300] if good else "")
+            if good: open(f"data/cbb/hist_tracker_{2000 + y}.csv", "wb").write(r.content); break
+
+
 if __name__ == "__main__":
     if "first" in sys.argv:
-        with ProcessPoolExecutor(3) as ex: d = pd.concat(ex.map(first_season, range(2009, 2024)))
+        with ProcessPoolExecutor(3) as ex: d = pd.concat(ex.map(first_season, range(2007, 2024)))
         d.to_csv("data/cbb/hist_first.csv.gz", index=False); print(len(d), "first 5 games:", (d["first"] <= 5).groupby(d.season).mean().round(3).to_dict())
     if "props" in sys.argv:
         import props; props.pull()
+    if "tracker" in sys.argv: tracker()
     if "web" in sys.argv: web()
     if "odds" in sys.argv: odds(sys.argv[sys.argv.index("odds") + 1])
     if "lineups" in sys.argv:
-        with ProcessPoolExecutor(3) as ex: d = pd.concat(ex.map(lineup_season, range(2009, 2024)))
+        with ProcessPoolExecutor(3) as ex: d = pd.concat(ex.map(lineup_season, range(2007, 2024)))
         d.to_csv("data/cbb/hist_lineup.csv.gz", index=False); print(len(d), d.groupby("season").home.std().round(2).to_dict())
