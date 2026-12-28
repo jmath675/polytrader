@@ -28,7 +28,7 @@ def load():
     return G.sort_values(["tip", "game_id"]).reset_index(drop=True), B
 
 
-def features(G, B, rate=.05, carry=.7, fast=.2, slow=.05, pace_rate=.05):
+def features(G, B, rate=.04, carry=.85, fast=.2, slow=.03, pace_rate=.08):
     """(games, players): one row per game, one row per player who played, with inputs known before tip-off."""
     B = B[B.minutes > 0]
     box = {k: v for k, v in B.groupby("game_id")}
@@ -171,6 +171,14 @@ def market_props(p):
     return M.merge(p, on=["date", "who"]).dropna(subset=["l_0.25", "s_0.25"])
 
 
+PHASES = ["early (games 1-27)", "mid (28-55)", "late (56+)", "playoffs"]
+
+
+def phase(g):
+    n = g[["h_n", "a_n"]].min(axis=1)
+    return np.where(g.playoffs == 1, PHASES[3], np.where(n < 27, PHASES[0], np.where(n < 55, PHASES[1], PHASES[2])))
+
+
 def hit(side, result, k):
     k = k & (result != 0) & result.notna(); n = int(k.sum())
     return f"{(np.sign(side[k]) == np.sign(result[k])).mean():.1%} of {n}" if n else "none"
@@ -187,13 +195,21 @@ def score(g, p):
     for name, pred, y, close, open_ in (("spread", te.pm, te.margin, -te.close_spread, -te.open_spread), ("total", te.pt, te.total, te.close_total, te.open_total)):
         for when, line in (("close", close), ("open", open_)):
             print(f"{name} vs {when}: " + ", ".join(f"{e}+ off {hit(pred - line, y - line, (pred - line).abs() >= e)}" for e in (0, 3, 5, 7)))
-    p = prop_inputs(p.merge(g[["game_id", "date"]], on="game_id")); tr, te = p[p.season % 2 == 0], p[p.season % 2 == 1].copy()
+    te["phase"] = phase(te)
+    for ph in PHASES:
+        x = te[te.phase == ph]; ok = x.close_spread.notna() & x.close_total.notna(); fav = ok & (x.close_spread != 0); w = (x.pm > 0) == (x.margin > 0)
+        es, et, eo = x.pm + x.close_spread, x.pt - x.close_total, x.pt - x.open_total; rs, rt, ro = x.margin + x.close_spread, x.total - x.close_total, x.total - x.open_total
+        print(f"{ph}: winner {w.mean():.1%} of {len(x)} (same games with a line: model {w[fav].mean():.1%}, Vegas favorite {((x.close_spread < 0) == (x.margin > 0))[fav].mean():.1%})\n"
+              f"  miss spread {(x.pm - x.margin)[ok].abs().mean():.2f} vs line {rs[ok].abs().mean():.2f}, total {(x.pt - x.total)[ok].abs().mean():.2f} vs line {rt[ok].abs().mean():.2f}\n"
+              f"  spread vs close {hit(es, rs, es.abs() >= 0)}, 3+ off {hit(es, rs, es.abs() >= 3)}; total vs close {hit(et, rt, et.abs() >= 0)}, 5+ off {hit(et, rt, et.abs() >= 5)}; total vs open 5+ off {hit(eo, ro, eo.abs() >= 5)}")
+    p = prop_inputs(p.merge(te[["game_id", "phase"]], on="game_id", how="left").merge(g[["game_id", "date"]], on="game_id")); tr, te = p[p.season % 2 == 0], p[p.season % 2 == 1].copy()
     W = {}
     for k in PROPS:
         m, W[k] = fit_prop(tr, k); te["q_" + k] = m.predict(te[prop_cols(k)])
         line = np.floor(te["avg_" + k]) + .5; e = te["q_" + k] - line; top = (e.abs() / np.sqrt(line + 1)).rank(pct=True) >= .8
         print(f"{k}: miss {(te['q_' + k] - te['y_' + k]).abs().mean():.2f} (season average {(te['avg_' + k] - te['y_' + k]).abs().mean():.2f}); "
               f"over/under the season average {hit(e, te['y_' + k] - line, e.abs() >= 0)}, strongest fifth {hit(e, te['y_' + k] - line, top)}")
+        print("  strongest fifth by phase: " + ", ".join(f"{ph.split()[0]} {hit(e, te['y_' + k] - line, top & (te.phase == ph))}" for ph in PHASES))
     M = market_props(te[te.season == te.season.max()])
     M["prob"] = np.nan
     for k in PROPS:
