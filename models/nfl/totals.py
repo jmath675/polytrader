@@ -61,7 +61,9 @@ def evaluate(seasons, fit=False):
         print("BASE, EPA_W, QB_W, WIND_W =", solve(s > 0).round(3).tolist())
     else:
         d["pred_total"] = final(d)
-    report(d[d.season >= 2010], "2010 on"); report(d[d.season < 2010], "before 2010")
+    report(d[d.season >= 2010], "2010 on")
+    if min(seasons) < 2010:
+        report(d[d.season < 2010], "before 2010")
     return d
 
 

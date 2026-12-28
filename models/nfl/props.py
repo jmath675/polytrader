@@ -3,14 +3,14 @@ Expected value = weighted regression on the player's recent and longer-run produ
 workload of teammates who are out or just back, our own spread and offense numbers (independent.py, totals.py), wind and home field.
 Chance = how often players with nearly the same expected value got there. Trained on even seasons 2014-2022 (snap counts start in 2013) with `train`;
 odd seasons 2015-2021 are the test set (`test`). There are no old prop prices, so win rates come only from 2026 Polymarket US prices (`bench`).
-Usage: python models/nfl/props.py train | test | bench | data"""
+Usage: python models/nfl/props.py train | test | bench | data   (no argument: next 8 days -> state/nfl_props.csv)"""
 import glob, os, sys
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import predict as N, independent as I, totals as T
 
-PLAYERS, PRICES = "data/nfl/player_games.csv.gz", "data/nfl/us_prices/*.csv.gz"
+OUT, PLAYERS, PRICES = "state/nfl_props.csv", "data/nfl/player_games.csv.gz", "data/nfl/us_prices/*.csv.gz"
 COLS = ["season", "week", "game_id", "team", "opponent_team", "player_id", "player_display_name", "position", "attempts", "completions", "passing_yards",
         "passing_tds", "carries", "rushing_yards", "rushing_tds", "targets", "receptions", "receiving_yards", "receiving_tds"]
 TRAIN, TEST = range(2014, 2023, 2), range(2015, 2022, 2)
@@ -31,19 +31,25 @@ def data():
     d[(d.season < 2026) | (d.week <= 15)][COLS].to_csv(PLAYERS, index=False)
 
 
-def table(last):
-    """One row per player and game with an offensive snap, 2012 on, zero-touch games included, plus our own game numbers."""
+def table(last, new=None):
+    """One row per player and game with an offensive snap, 2012 on, zero-touch games included, plus our own game numbers.
+    new = (this season's player games, snaps, prepared games with the upcoming ones and their predictions, players expected to play) for a live run."""
     d = pd.read_csv(PLAYERS, low_memory=False).query(f"2012 <= season <= {last}")
     g = I.history(last)
+    s = pd.read_csv(I.DATA % "snaps", low_memory=False).query(f"season <= {last}")
     seasons = range(2014, last + 1)
     ours = T.walk(g, seasons)[["game_id", "epa_sum", "mph"]].merge(I.walk(g, seasons)[["game_id", "pred"]], on="game_id")
     g = g[g.season >= 2012].merge(ours, on="game_id", how="left")
+    if new:
+        d, s, g = pd.concat([d, new[0]]), pd.concat([s, new[1]]), pd.concat([g, new[2]], ignore_index=True)
     side = lambda s, o, sign: g.assign(team=g[f"{s}_team"], opp=g[f"{o}_team"], home=float(s == "home"), margin=sign * g.pred)
     g = pd.concat([side("home", "away", 1), side("away", "home", -1)])[["game_id", "season", "week", "gameday", "team", "opp", "home", "margin", "epa_sum", "mph"]]
-    s = pd.read_csv(I.DATA % "snaps", low_memory=False).replace({"team": N.MOVED}).query(f"season <= {last} and offense_pct > 0")
+    s = s.replace({"team": N.MOVED}).query("offense_pct > 0")
     s = s.merge(I.player_ids(), left_on="pfr_player_id", right_on="pfr_id").rename(columns={"gsis_id": "player_id"})
     s = s[["season", "week", "team", "player_id", "position", "offense_pct"]].drop_duplicates(["season", "week", "player_id"])
     d = d.drop(columns=["game_id", "opponent_team"]).merge(s, on=["season", "week", "team", "player_id"], how="outer", suffixes=("", "_s"))
+    if new:
+        d = pd.concat([d, new[3]], ignore_index=True)
     d["position"] = d.position.fillna(d.position_s).replace({"HB": "RB", "FB": "RB"})
     d = d[d.position.isin(["QB", "RB", "WR", "TE"])].drop(columns="position_s")
     d[COLS[8:]] = d[COLS[8:]].fillna(0)
@@ -193,5 +199,52 @@ def bench():
     return b
 
 
+def expected(d, g, up, ir, inj):
+    """Players likely to play in each upcoming game: had a snap in one of the team's last 2 games and are not Out, Doubtful or on injured reserve."""
+    bad = pd.concat([inj[inj.report_status.isin(["Out", "Doubtful"])], ir])[["season", "week", "gsis_id"]]
+    rows = []
+    for x in up.itertuples():
+        out = set(bad[(bad.season == x.season) & (bad.week == x.week)].gsis_id)
+        for t, qb in ((x.home_team, x.home_exp), (x.away_team, x.away_exp)):
+            p = d[(d.team == t) & (d.season == x.season)].sort_values("week")
+            p = p[p.week.isin(p.week.unique()[-2:])].drop_duplicates("player_id", keep="last")
+            p = p[~p.player_id.isin(out) & ((p.position != "QB") | (p.player_id == qb))]
+            rows.append(p[["player_id", "player_display_name", "position"]].assign(season=x.season, week=x.week, team=t))
+    return pd.concat(rows)
+
+
+def main():
+    """Expected values for the next 8 days -> state/nfl_props.csv."""
+    now = pd.Timestamp.now(tz="UTC")
+    got = I.live(now)
+    if got is None:
+        print("no games in the next 8 days"); return
+    g, up, ir, inj, snaps = got
+    season, day = int(up.season.max()), now.tz_localize(None).normalize() + pd.Timedelta(days=1)
+    done = g[g.result.notna()]
+    nxt = I.predict(g.loc[up.index].assign(start=up.start), done, day, season)[0]
+    nxt = T.inputs(N.add_weather(nxt, now), done, day, season)
+    gone = T.walk(g, [season])[["game_id", "epa_sum", "mph"]].merge(I.walk(g, [season])[["game_id", "pred"]], on="game_id")
+    this = pd.concat([done[done.season == season].merge(gone, on="game_id"), nxt], ignore_index=True)
+    played, snaps = games(season), snaps[snaps.season == season]
+    who = snaps[snaps.offense_pct > 0].replace({"team": N.MOVED}).merge(I.player_ids(), left_on="pfr_player_id", right_on="pfr_id").rename(columns={"gsis_id": "player_id", "player": "player_display_name"})
+    who = who.assign(position=who.position.replace({"HB": "RB", "FB": "RB"}))
+    d = table(season - 1, (played, snaps, this, expected(who, g, nxt, ir, inj)))
+    setup(d)
+    out = []
+    for stat in STATS:
+        f = features(d, stat)
+        tr, te = rated(d, f, stat, TRAIN), rated(d, f, stat, [season]) & d.game_id.isin(nxt.game_id)
+        m = Model(f[tr], d[stat][tr].values)
+        x = d[te][["game_id", "team", "player_display_name", "position"]].assign(stat=stat, expected=m.mean(f[te]))
+        grid = np.arange(1, 13) if stat == "receptions" else np.arange(0.5, 420, 5 if stat != "passing_yards" else 10)
+        p = np.array([m.chance(x.expected.values, np.full(len(x), l), stat != "receptions") for l in grid])
+        x["even_line"] = [grid[max((q >= 0.5).sum() - 1, 0)] for q in p.T]   # highest line reached at least half the time
+        out.append(x)
+    out = pd.concat(out).sort_values(["game_id", "stat", "expected"], ascending=[True, True, False])
+    out.assign(expected=out.expected.round(1)).to_csv(OUT, index=False)
+    print(len(out), "projections for", out.game_id.nunique(), "games")
+
+
 if __name__ == "__main__":
-    {"train": lambda: evaluate(TRAIN), "test": lambda: evaluate(TEST), "bench": bench, "data": data}[sys.argv[1]]()
+    {"train": lambda: evaluate(TRAIN), "test": lambda: evaluate(TEST), "bench": bench, "data": data}.get(" ".join(sys.argv[1:]), main)()

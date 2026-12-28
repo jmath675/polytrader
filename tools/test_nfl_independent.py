@@ -51,4 +51,9 @@ rows = [dict(season=2025, gameday=pd.Timestamp("2025-01-01") + pd.Timedelta(days
 g = pd.DataFrame(rows); te, day = g.iloc[[250]], g.gameday[250]
 late = g.copy(); late.loc[250:, "home_sacks"] = 99
 assert np.allclose(I.matchups(te, g, day, 2025), I.matchups(te, late, day, 2025))
+# the first line and prediction of a game are kept when a later run changes them; games with no line yet wait for one
+now, new = pd.Timestamp("2026-12-29T15:00Z"), pd.DataFrame(dict(game_id=["a", "b"], pred_margin=[3.0, 1.0], book_margin=[2.5, np.nan]))
+one = I.first_seen(new, pd.DataFrame(), now)
+two = I.first_seen(new.assign(pred_margin=[5.0, 1.0], book_margin=[4.5, -1.0]), one, now + pd.Timedelta(days=1)).set_index("game_id")
+assert two.first_line["a"] == 2.5 and two.first_pred["a"] == 3.0 and two.book_margin["a"] == 4.5 and two.first_line["b"] == -1.0
 print("ok")
