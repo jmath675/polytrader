@@ -1,0 +1,293 @@
+"""CBB v4: makes a spread, total and moneyline for every D1 game, fit to land on the closing line (far less noisy than final scores).
+1. preseason(): team ratings before game one, from the last three seasons, players lost and transferred in, and the conference. Fit on 2010-23.
+2. rate(): offense and defense ratings refit every day on scores, on past closing lines, and on where closing lines disagree with the scores rating.
+3. features(): those ratings, how lines and results have moved for each team lately, who played last time, home edge by team.
+4. A small ridge regression turns them into the line. Its weights are in v4_weights.json (python models/cbb/v4.py fit).
+Usage: python models/cbb/v4.py         -> backtest: 2026-27 scored with weights fit on 2024-25
+       python models/cbb/v4.py fit     -> refit the weights on every season with lines
+       python models/cbb/v4.py lines   -> data/cbb/model_lines.csv, the lines for the next 3 days (needs ESPN; predict.py runs it daily)
+Only closing lines of finished games are used, never the line of the game being priced."""
+import os
+os.environ.setdefault("OMP_NUM_THREADS", "1"); os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")   # seasons run side by side instead
+import datetime as dt, json, sys, warnings
+from concurrent.futures import ProcessPoolExecutor
+from math import erf
+import numpy as np, pandas as pd
+sys.path.insert(0, "models/cbb")
+import pull, ratings as R, v3
+warnings.filterwarnings("ignore", category=pd.errors.DtypeWarning)
+SIDES, FIRST, LIVE = ("home", "away"), 2024, 2027      # FIRST = first season with a full set of saved lines
+RATINGS = ["pre", "res", "mk"]                        # each also gets a weight that fades as the season goes on; md is the main one
+COLS = ["md", *RATINGS, "home", *(f"{k}{n}" for k in ("gap", "beat") for n in (1, 3, 8)), "line", "edge", "conf"]
+WEIGHTS = "models/cbb/v4_weights.json"
+
+
+def rate(g, y, prior, mu, lam, half_life, hca=0.0, hca_pen=50.0):
+    """Ridge offense/defense ratings refit every day, on earlier days only. y: games x (home, away) x stats, blank = predict but don't learn.
+    prior: {team: 2 x stats}. Returns expected y for each game, and the ratings after the last day."""
+    teams = pd.Index(sorted(set(g.home_id) | set(g.away_id) | set(prior))); n, m, s = len(teams), len(g), y.shape[2]
+    hi, ai, r = teams.get_indexer(g.home_id), teams.get_indexer(g.away_id), np.arange(m)
+    X = np.zeros((2, m, 2 * n + 2))
+    X[0, r, hi] = X[1, r, ai] = 1; X[0, r, n + ai] = X[1, r, n + hi] = -1; X[:, :, 2 * n] = 1
+    X[0, :, 2 * n + 1] = ~g.neutral.to_numpy(bool) * .5; X[1, :, 2 * n + 1] = -X[0, :, 2 * n + 1]
+    pen, pr = np.full(2 * n + 2, float(lam)), np.zeros((2 * n + 2, s))
+    pen[2 * n:], pr[2 * n], pr[2 * n + 1] = (5.0, hca_pen), mu, hca
+    for t, v in prior.items():
+        k = teams.get_loc(t); pr[[k, n + k]] = v
+    A, b, out, known = np.zeros((2 * n + 2,) * 2), np.zeros(pr.shape), np.empty((2, m, s)), np.isfinite(y).all(axis=(1, 2))
+    day, f, last = (g.day - g.day.min()).dt.days.to_numpy(), .5 ** (1 / half_life), -1
+    for t in [*np.unique(day), day.max() + 1]:
+        k = (day == last) & known
+        for i in (0, 1): A += X[i, k].T @ X[i, k]; b += X[i, k].T @ y[k, i]
+        A *= f ** (t - last); b *= f ** (t - last); last = t
+        beta, k = np.linalg.solve(A + np.diag(pen), b + pen[:, None] * pr), day == t
+        out[:, k] = X[:, k] @ beta
+    return out.transpose(1, 0, 2), {t: beta[[k, n + k]] for k, t in enumerate(teams)}
+
+
+def points(g): return g[["home_score", "away_score"]].to_numpy(float)[:, :, None]
+
+
+# ---- 1. preseason
+PRE = ["own1", "own2", "own3", "conf", "lost", "tin", "back"]
+def player_values(p, end):
+    """v3's box score value, plus the player's share of how good his team was (a starter on a top team is worth more than his box score says)."""
+    v = v3.player_values(p)
+    share = p.minutes / p.groupby("team_id").minutes.transform("sum")
+    net = p.team_id.map({t: x[0] + x[1] for t, x in end.items()}).fillna(-15)
+    return v.assign(adj=v.val + share * net, share=share)
+
+
+def pre_inputs(ends, last, now, conf):
+    """One row per (team, side): what is known before the season. ends = final ratings of the last three seasons, newest first."""
+    v = player_values(last, ends[0]); key = lambda d: pd.MultiIndex.from_frame(d[["team_id", "athlete_id"]])
+    here = key(v).isin(key(now))
+    m = now[["team_id", "athlete_id"]].merge(v.rename(columns={"team_id": "old"}), on="athlete_id")
+    teams, rows = pd.Index(list(conf)), []
+    mv = pd.DataFrame({"lost": v[~here].groupby("team_id").adj.sum(), "tin": m[m.old != m.team_id].groupby("team_id").adj.sum(),
+                       "back": v[here].groupby("team_id").share.sum()}).reindex(teams)
+    seen = teams.isin(now.team_id) & teams.isin(last.team_id)       # roster unknown = average turnover
+    mv[seen] = mv[seen].fillna(0); mv[~seen] = np.nan; mv = (mv - mv.mean()).fillna(0)
+    c = pd.Series(teams.map(conf), teams)
+    for side in (0, 1):
+        d = mv.copy()
+        for i, e in enumerate(ends): d[f"own{i + 1}"] = [e[t][side] if t in e else np.nan for t in teams]
+        d["own1"] = d.own1.fillna(d.own1.groupby(c).transform("mean")).fillna(-5)
+        d["own2"] = d.own2.fillna(d.own1); d["own3"] = d.own3.fillna(d.own2)
+        d["conf"] = d.own1.groupby(c).transform("mean").fillna(-5)
+        rows.append(d.assign(side=side))
+    return pd.concat(rows)
+
+
+def hist_ends(tab, last=2023):
+    """Season-end ratings from 2008 on, from scores alone."""
+    out = {}
+    for s in range(2008, last + 1):
+        g = tab["games"]; g = g[(g.season == s) & (g.status_type_name == "STATUS_FINAL")].dropna(subset=["home_score", "away_score"])
+        n = pd.concat([g.home_id, g.away_id]).value_counts(); d1 = set(n[n >= 10].index)
+        g = g[g.home_id.isin(d1) & g.away_id.isin(d1)]
+        g = g.assign(neutral=g.neutral_site.astype(str).eq("True"), day=pd.Timestamp("2000-01-01"))   # one refit, all games equal
+        mu = points(g).mean()
+        out[s] = rate(g, points(g), {}, mu, 1.0, 1e6, hca=3.0)[1]
+        out[s] = {t: x[:, 0] for t, x in out[s].items()}
+    return out
+
+
+def pre_fit(tab, ends):
+    """Preseason weights: next season's final ratings on what was known before it, 2011-23."""
+    at, W = lambda n, s: tab[n][tab[n].season == s], {}
+    d = pd.concat([pre_inputs([ends[s - 1], ends[s - 2], ends[s - 3]], at("player_seasons", s - 1), at("player_seasons", s), v3.conferences(at("games", s)))
+                   .assign(y=lambda x: [ends[s].get(t, (np.nan,) * 2)[k] for t, k in zip(x.index, x.side)]) for s in range(2011, 2024)]).dropna(subset=["y"])
+    for side in (0, 1):
+        x = d[d.side == side]; X = np.c_[x[PRE], np.ones(len(x))]
+        W[side] = np.linalg.lstsq(X, x.y.to_numpy(float), rcond=None)[0]
+    return W
+
+
+def preseason(ends, last, now, conf, W):
+    d = pre_inputs(ends, last, now, conf); out = {}
+    for side in (0, 1):
+        x = d[d.side == side]; p = np.c_[x[PRE], np.ones(len(x))] @ W[side]
+        out[side] = dict(zip(x.index, p - p.mean()))
+    return {t: np.array([[out[0][t]], [out[1][t]]]) for t in out[0]}
+
+
+def home_edges(tab, ends, season):
+    """How many points better than average each team does at home, last 10 seasons before `season`, shrunk (altitude, travel, crowd)."""
+    rows = []
+    for s in range(max(2008, season - 10), min(season, 2024)):
+        g = tab["games"]; g = g[(g.season == s) & (g.status_type_name == "STATUS_FINAL") & ~g.neutral_site.astype(str).eq("True") & g.home_id.isin(ends[s]) & g.away_id.isin(ends[s])]
+        net = {t: x.sum() for t, x in ends[s].items()}
+        e = (g.home_score - g.away_score) - g.home_id.map(net) + g.away_id.map(net); e -= e.mean()
+        rows += [pd.DataFrame({"t": g.home_id, "h": e}), pd.DataFrame({"t": g.away_id, "a": -e})]
+    q = pd.concat(rows).groupby("t").agg(h=("h", "mean"), a=("a", "mean"), n=("h", "count"))
+    return ((q.h - q.a) / 2 * q.n / (q.n + 60)).dropna().to_dict()      # half the home-away gap = edge at home above average
+
+
+# ---- 3. features
+def lineup(g, box, last):
+    """Before each game: how good the players who appeared last time are, against the lineups its rating was built on (points per game).
+    Below zero = someone who usually plays sat out last time; above = someone is back."""
+    b = box[pd.to_numeric(box.MIN, errors="coerce") > 0].copy()
+    num = lambda c: pd.to_numeric(b[c], errors="coerce").fillna(0)
+    made = lambda c: b[c].astype(str).str.split("-", expand=True).reindex(columns=[0, 1]).apply(pd.to_numeric, errors="coerce").fillna(0)
+    fg, ft = made("FG"), made("FT")
+    b["gs"] = num("PTS") + .4 * fg[0] - .7 * fg[1] - .4 * (ft[1] - ft[0]) + .7 * num("OREB") + .3 * num("DREB") + num("STL") + .7 * num("AST") + .7 * num("BLK") - .4 * num("PF") - num("TO")
+    b["min"] = num("MIN")
+    lg = (last.points + .4 * last.fgm - .7 * last.fga - .4 * (last.fta - last.ftm) + .7 * last.oreb + .3 * last.dreb + last.stl + .7 * last.ast + .7 * last.blk - .4 * last.pf - last.tov)
+    avg = lg.sum() / last.minutes.sum()
+    old = pd.DataFrame({"gs": .5 * lg, "min": .5 * last.minutes}).groupby(last.athlete_id).sum()      # last season counts half
+    out = {s: np.zeros(len(g)) for s in SIDES}
+    sched = pd.concat([pd.DataFrame({"t": g[s + "_id"], "ev": g.event_id, "day": g.day, "s": s, "i": np.arange(len(g))}) for s in SIDES]).sort_values("day", kind="stable")
+    by = {t: x for t, x in b.groupby("team_id")}
+    for t, games in sched.groupby("t"):
+        if t not in by: continue
+        x = by[t]; M, G = (x.pivot_table(index="event_id", columns="athlete_id", values=c, aggfunc="sum", fill_value=0) for c in ("min", "gs"))
+        games = games.assign(k=games.ev.isin(M.index)); played = games[games.k]
+        M, G = M.reindex(played.ev).to_numpy(float), G.reindex(played.ev).to_numpy(float)
+        o = old.reindex(x.athlete_id.drop_duplicates().sort_values()).fillna(0).to_numpy()
+        for s, i, d in zip(games.s, games.i, games.day):
+            n = int((played.day < d).sum())
+            if n < 2: continue
+            m = M[:n]; rate_ = (G[:n].sum(0) + o[:, 0] + 100 * .7 * avg) / (m.sum(0) + o[:, 1] + 100)
+            usual = m.sum(0) / np.maximum((m > 0).sum(0), 1) * ((m > 0).mean(0) > .15) * (m[-1] > 0)
+            past = m @ rate_ / m.sum(1); w = .5 ** (np.arange(n)[::-1] / 15)
+            if usual.sum() > 0: out[s][i] = 200 * (usual @ rate_ / usual.sum() - (w * past).sum() / w.sum())
+    return out
+
+
+def games_before(g):
+    """Games already played this season by the less experienced of the two teams."""
+    x = pd.concat([pd.DataFrame({"t": g[s + "_id"], "i": np.arange(len(g))}) for s in SIDES]).sort_values("i", kind="stable")
+    return x.assign(n=x.groupby("t").cumcount()).groupby("i").n.min().to_numpy()
+
+
+def features(season, tab, ends, W, up=None):
+    """Everything known before each game of a season (plus the unplayed games in `up`), and its closing line."""
+    at = lambda n, s: tab[n][tab[n].season == s]
+    raw, box, ok = R.load(season), at("team_box", season), d1(season)
+    raw = raw[raw.home_id.isin(ok) & raw.away_id.isin(ok)].reset_index(drop=True)
+    g = v3.deluck(raw, box)
+    if up is not None: g = pd.concat([g, up.assign(home_score=np.nan, away_score=np.nan)], ignore_index=True)
+    g["day"] = (pd.to_datetime(g.date, utc=True) - pd.Timedelta(hours=10)).dt.floor("D").dt.tz_localize(None)
+    g = g.sort_values("day", kind="stable").reset_index(drop=True); g["neutral"] = g.neutral.astype(bool)
+    l = pd.read_csv(f"data/cbb/lines_{season}.csv.gz").drop_duplicates("event_id").set_index("event_id")
+    cm, ct = -g.event_id.map(l.close_spread), g.event_id.map(l.close_total)
+    played = g.home_score.notna(); cm, ct = cm.where(played), ct.where(played)   # an unplayed game's line is never an input
+    conf = v3.conferences(at("games", season))
+    pr = preseason([ends[season - 1], ends[season - 2], ends[season - 3]], at("player_seasons", season - 1), at("player_seasons", season), conf, W)
+    d = g[["event_id", "day", "date", "home", "away", "home_id", "away_id", "neutral"]].assign(season=season, close_m=cm, close_t=ct)
+    def add(name, o): d[name + "_m"], d[name + "_t"] = o[:, 0, 0] - o[:, 1, 0], o[:, 0, 0] + o[:, 1, 0]
+    mu = points(R.load(season - 1)).mean()
+    y, lines = points(g), np.stack([(ct + cm) / 2, (ct - cm) / 2], 1)[:, :, None]      # each team's points, by result and as the line implied
+    add("pre", rate(g.assign(day=g.day.min()), y * np.nan, pr, mu, 1.0, 100.0, 3.0)[0])
+    res = rate(g, y, pr, mu, 5.0, 150.0, 3.0)[0]; add("res", res)
+    add("mk", rate(g, lines, pr, mu, .3, 30.0, 3.0)[0])
+    add("md", res + rate(g, lines - res, {}, 0.0, .3, 15.0)[0])     # scores rating + how far the market has disagreed with it
+    for a, close, sign in (("m", cm, -1), ("t", ct, 1)):            # gap = close vs md, beat = result vs close, in each team's last n games
+        final = g.home_score + sign * g.away_score
+        for n in (1, 3, 8):
+            d[f"gap{n}_{a}"] = v3.form(d, close - d["md_" + a], n, sign)
+            d[f"beat{n}_{a}"] = v3.form(d, (final - close).clip(-25, 25), n, sign)
+    L, home = lineup(g, pd.read_csv(f"data/cbb/box_{season}.csv.gz"), at("player_seasons", season - 1)), ~g.neutral
+    edge = [g[s + "_id"].map(tab["edges"][season]).fillna(0) for s in SIDES]
+    d["line_m"], d["line_t"] = L["home"] - L["away"], L["home"] + L["away"]
+    d["edge_m"], d["edge_t"] = (edge[0] + edge[1]) * home, (edge[0] - edge[1]) * home
+    d["home_m"] = d["home_t"] = home.astype(float)
+    d["conf_m"] = d["conf_t"] = (g.home_id.map(conf) == g.away_id.map(conf)).astype(float)
+    return d.assign(games=games_before(g))
+
+
+def d1(season):
+    """Division 1 teams: everyone in last season's games, plus this season's newcomers. R.load alone lets in small schools early in a season."""
+    ids = lambda g: pd.concat([g.home_id, g.away_id])
+    n = ids(R.load(season)).value_counts()
+    return set(ids(R.load(season - 1))) | set(n[n >= 9].index)
+
+
+def setup(live=None):
+    tab = v3.tables(live)
+    ends = hist_ends(tab); W = pre_fit(tab, ends)
+    for s in range(FIRST, LIVE):
+        g = v3.deluck(R.load(s), tab["team_box"][tab["team_box"].season == s]).assign(day=pd.Timestamp("2000-01-01"))
+        ends[s] = {t: x[:, 0] for t, x in rate(g, points(g), {}, points(g).mean(), 1.0, 1e6, hca=3.0)[1].items()}
+    tab["edges"] = {s: home_edges(tab, ends, s) for s in range(FIRST, LIVE + 1)}
+    return tab, ends, W
+
+
+def slim(tab, s): return {k: (v if k == "edges" else v[v.season.isin([s, s - 1])]) for k, v in tab.items()}
+def all_features(tab, ends, W):
+    with ProcessPoolExecutor(4) as ex:
+        return pd.concat([f.result() for f in [ex.submit(features, s, slim(tab, s), ends, W) for s in range(FIRST, LIVE + 1)]], ignore_index=True)
+
+
+# ---- 4. the line
+def design(d, a):
+    X, early = d[[f"{c}_{a}" for c in COLS]].to_numpy(float), np.exp(-d.games.to_numpy(float) / 6)
+    E = np.c_[X[:, 1:len(RATINGS) + 1] - X[:, :1], X[:, len(RATINGS) + 1]]
+    return np.c_[X, E * early[:, None], early]
+
+
+def learn(d, lam=1.0):
+    """Weights for margin (m) and total (t). Misses over 1.5 points count less, so odd or stale lines don't steer it."""
+    W = {}
+    for a in "mt":
+        y = d["close_" + a].to_numpy(float); ok = np.isfinite(y); X, y = design(d, a)[ok], y[ok]
+        mean, sd, w = X.mean(0), X.std(0) + 1e-9, np.ones(len(y)); Z = (X - mean) / sd
+        for _ in range(10):
+            c = np.average(y, weights=w); k = np.linalg.solve((Z * w[:, None]).T @ Z + lam * np.eye(Z.shape[1]), (Z * w[:, None]).T @ (y - c))
+            w = np.minimum(1, 1.5 / np.maximum(abs(y - c - Z @ k), 1e-6))
+        W[a] = [float(c - mean / sd @ k), *map(float, k / sd)]
+    return W
+
+
+def price(d, W): return [W[a][0] + design(d, a) @ np.array(W[a][1:]) for a in "mt"]
+def finals(d):
+    r = pd.concat([R.load(s) for s in d.season.unique()]).drop_duplicates("event_id").set_index("event_id")
+    return d.event_id.map(r.home_score - r.away_score), d.event_id.map(r.home_score + r.away_score)
+
+
+def spreads(d):
+    """How far final scores land from the line (standard deviation), for win and cover chances."""
+    ok = d.close_m.notna()
+    return [float(np.nanstd((f - p)[ok])) for f, p in zip(finals(d), (d.margin, d.total))]
+
+
+def lines(days=3):
+    """Lines for the games not yet played, using everything finished so far."""
+    today = (pd.Timestamp.now(tz="UTC") - pd.Timedelta(hours=10)).date()
+    up = pd.DataFrame([r for n in range(days) for r in pull.espn_day(today + dt.timedelta(n))])
+    up = up[up.status == "STATUS_SCHEDULED"].drop_duplicates("event_id") if len(up) else up
+    if up.empty: return print("no games scheduled")
+    up["neutral"] = up.neutral.astype(str).eq("True")
+    up[["home_id", "away_id"]] = up[["home_id", "away_id"]].astype(int); up["event_id"] = up.event_id.astype(int)
+    (tab, ends, W), ok, w = setup(LIVE), d1(LIVE), json.load(open(WEIGHTS))
+    n, up = len(up), up[up.home_id.isin(ok) & up.away_id.isin(ok)]
+    tab["player_seasons"] = v3.add_rosters(tab["player_seasons"], LIVE, ok)
+    d = features(LIVE, slim(tab, LIVE), ends, W, up)
+    d = d[d.event_id.isin(up.event_id)].reset_index(drop=True); m, t = price(d, w)
+    z = np.array([.5 * (1 + erf(x / w["sd_margin"] / 2 ** .5)) for x in m])
+    half = lambda x: np.round(x * 2) / 2 + 0.0
+    ml = lambda p: np.where(p >= .5, -100 * p / (1 - p), 100 * (1 - p) / p).round(0).astype(int)
+    out = d[["date", "event_id", "home", "away", "neutral"]].assign(home_spread=half(-m), total=half(t), home_pts=((t + m) / 2).round(1), away_pts=((t - m) / 2).round(1),
+        p_home_win=z.round(3), home_ml=ml(z.clip(.005, .995)), away_ml=ml(1 - z.clip(.005, .995)), margin_exact=m.round(2), total_exact=t.round(2))
+    out.sort_values("date").to_csv("data/cbb/model_lines.csv", index=False)
+    print(f"{len(out)} games -> data/cbb/model_lines.csv ({n - len(out)} games against small schools left out)")
+
+
+if __name__ == "__main__":
+    mode = sys.argv[1] if len(sys.argv) > 1 else "test"
+    if mode == "lines": lines(); sys.exit()
+    d = all_features(*setup())
+    if mode == "fit":
+        W = learn(d); d["margin"], d["total"] = price(d, W); W["sd_margin"], W["sd_total"] = spreads(d)
+        json.dump(W, open(WEIGHTS, "w"), indent=1); print("saved", WEIGHTS, "SD", round(W["sd_margin"], 2), round(W["sd_total"], 2)); sys.exit()
+    W = learn(d[d.season <= 2025]); d["margin"], d["total"] = price(d, W)
+    if len(sys.argv) > 2: d.to_pickle(sys.argv[2])
+    l = pd.concat([pd.read_csv(f"data/cbb/lines_{s}.csv.gz") for s in range(FIRST, LIVE + 1)]).drop_duplicates("event_id").set_index("event_id")
+    d["open_m"], d["open_t"], (d["real_m"], d["real_t"]) = -d.event_id.map(l.open_spread), d.event_id.map(l.open_total), finals(d)
+    for s in (2026, 2027):
+        x = d[d.season == s].dropna(subset=["close_m", "close_t", "open_m", "open_t"]); mae = lambda a, b: (a - b).abs().mean()
+        for a, c, n in (("m", "margin", "spread"), ("t", "total", "total ")):
+            print(s, n, f"n {len(x)} | off the close: model {mae(x[c], x['close_' + a]):.2f}, open {mae(x['open_' + a], x['close_' + a]):.2f}"
+                  f" | off the result: model {mae(x[c], x['real_' + a]):.2f}, open {mae(x['open_' + a], x['real_' + a]):.2f}, close {mae(x['close_' + a], x['real_' + a]):.2f}")

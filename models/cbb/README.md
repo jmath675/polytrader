@@ -2,6 +2,12 @@
 
 Code in `models/cbb/`, data in `data/cbb/` (gzipped). Older raw ESPN odds files (2022-2026, ~14 MB) live only in the project folder `polymarket/models/cbb/data/`.
 
+## v4 (Dec 28, v4.py): the line maker
+Prices every D1 game (spread, total, win chance, moneyline) into `data/cbb/model_lines.csv`, daily with predict.py. How it works: top of `v4.py`. Weights: `v4_weights.json`.
+Designed and fit on 2024-25, scored on 2026-27 (n 7,957; rerun once after fixing a filter that let in small schools). Average points off the closing line: spread v4 1.27, v3 1.56, opener 1.32; total v4 1.89, v3 2.03, opener 2.14.
+Off the final margin: v4 9.1, v3 9.16, opener 9.2, close 9.04. It does not beat the close: about 50-52% where it differs by 2+ points, below break-even.
+v3 and v2 still write `state/cbb_preds.csv`, because the paper bets read them. Reproduce: `python models/cbb/v4.py`. Saved weights are refit on every season, so never backtest with them.
+
 ## Data (pulled by .github/workflows/cbb-model.yml on GitHub runners: daily once on main, or push models/cbb/steps.txt to choose steps)
 | File | What | Coverage |
 | --- | --- | --- |
@@ -40,7 +46,7 @@ Results (held-out 2024-27, `results_v2.txt`): MAE 8.94 vs open 8.81 vs close 8.7
 vs the opener: 55.0% (n 746) at edge 4+, 66.3% (n 193) at 6+, but the edge rides on big opener-to-close moves
 (sign flips, stale openers, news), so it is not a model that beats the market.
 
-## v3 (Dec 21, v3.py): the daily model now
+## v3 (Dec 21, v3.py): the model behind the paper bets
 Roster turnover + conference average in the preseason rating, and 3-point luck taken out of the training scores. Weights fit on 2009-23.
 Held-out 2024-27, all games with a closing line (n 18,877): spread miss 9.03 (with ratings from past closing lines; 9.07 without) vs v2 9.25, open 9.01, close 8.90. Reproduce: `python models/cbb/v3.py`.
 A player counts as on the roster once he has appeared this season; before a team's first game it gets average turnover.

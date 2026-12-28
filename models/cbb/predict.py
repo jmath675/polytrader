@@ -2,13 +2,14 @@
 pred_margin / pred_total: the v3 model (v3.py). pred_margin_v2: the older model, kept so its paper track (cbb_early) stays comparable.
 v2: ratings (ratings.py, lam 4, 150-day half-life, carry 0.9) refit on every final game so far,
 margin x 0.936 and total x 0.819 + 25.58 (calibration fit on 2020-23); residual SD margin 11.19, total 16.59.
+Also runs v4.py, the current line maker (data/cbb/model_lines.csv).
 Also writes point-in-time (walk-forward, weekly refit) predictions for every game this season: data/cbb/preds_v2_2027.csv.gz.
 P(home covers line L, L = home spread like -5.5) = Phi((pred_margin + L) / SD).
 Usage: python models/cbb/predict.py [days_ahead=2]  (needs ESPN; runs in the cbb-model workflow)"""
 import datetime as dt, sys, numpy as np, pandas as pd
 from math import erf
 sys.path.insert(0, "models/cbb")
-import ratings as R, pull, v3
+import ratings as R, pull, v3, v4
 P = dict(lam=4.0, half_life=150.0); CARRY, SLOPE, SD, SEASON = 0.9, 0.936, 11.19, 2027
 T_SLOPE, T_INT, SD_TOTAL, SD_SMALL = 0.819, 25.58, 16.59, 16.3
 phi = lambda z: 0.5 * (1 + erf(z / 2 ** 0.5))
@@ -68,4 +69,6 @@ if __name__ == "__main__":
             "p_home_win", "espn_home_spread", "p_home_cover_espn", "over_under", "small_school"]
     up[cols].sort_values("date").to_csv("state/cbb_preds.csv", index=False)
     print(len(up), "games ->", "state/cbb_preds.csv")
+    try: v4.lines(ahead)
+    except Exception as x: failed = failed or x
     if failed: raise failed
