@@ -1,8 +1,9 @@
 """NFL player props: expected receiving yards, receptions, rushing yards and passing yards, and the chance of reaching any line. No bets, no betting lines as inputs.
 Expected value = weighted regression on the player's recent and longer-run production and workload, snap share, what the opponent allows his position,
 workload of teammates who are out or just back, our own spread and offense numbers (independent.py, totals.py), wind and home field.
-Chance = how often players with nearly the same expected value got there. Trained on even seasons 2014-2022 (snap counts start in 2013) with `train`;
-odd seasons 2015-2021 are the test set (`test`). There are no old prop prices, so win rates come only from 2026 Polymarket US prices (`bench`).
+Chance = how often players with nearly the same expected value got there. Trained on even seasons 2014-2022 with `train`; odd seasons 2015-2021 are the test set
+(`test`). Passing yards rate expected starters only and also learn from even seasons 2000-2012; for the rest those seasons made it worse on the training
+set, because games with no touches are only known since snap counts start in 2013. There are no old prop prices, so win rates come only from 2026 Polymarket US prices (`bench`).
 Usage: python models/nfl/props.py train | test | bench | data   (no argument: next 8 days -> state/nfl_props.csv)"""
 import glob, os, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -14,6 +15,7 @@ OUT, PLAYERS, PRICES = "state/nfl_props.csv", "data/nfl/player_games.csv.gz", "d
 COLS = ["season", "week", "game_id", "team", "opponent_team", "player_id", "player_display_name", "position", "attempts", "completions", "passing_yards",
         "passing_tds", "carries", "rushing_yards", "rushing_tds", "targets", "receptions", "receiving_yards", "receiving_tds"]
 TRAIN, TEST = range(2014, 2023, 2), range(2015, 2022, 2)
+LEARN = {"passing_yards": range(2000, 2023, 2)}   # seasons the weights come from, if not TRAIN
 STATS = {"receiving_yards": ("targets", ["WR", "TE", "RB"], 12), "receptions": ("targets", ["WR", "TE", "RB"], 1.2),   # workload column, positions, least average to be rated
          "rushing_yards": ("carries", ["RB", "QB", "WR"], 10), "passing_yards": ("attempts", ["QB"], 120)}
 FEATS = ["recent", "long", "work_recent", "work_long", "eff", "snap", "opp", "out", "back", "margin", "offense", "wind", "home"]
@@ -32,18 +34,18 @@ def data():
 
 
 def table(last, new=None):
-    """One row per player and game with an offensive snap, 2012 on, zero-touch games included, plus our own game numbers.
+    """One row per player and game with an offensive snap, 1999 on, zero-touch games included from 2013, plus our own game numbers.
     new = (this season's player games, snaps, prepared games with the upcoming ones and their predictions, players expected to play) for a live run."""
-    d = pd.read_csv(PLAYERS, low_memory=False).query(f"2012 <= season <= {last}")
+    d = pd.read_csv(PLAYERS, low_memory=False).query(f"1999 <= season <= {last}")
     g = I.history(last)
     s = pd.read_csv(I.DATA % "snaps", low_memory=False).query(f"season <= {last}")
-    seasons = range(2014, last + 1)
+    seasons = range(2000, last + 1)
     ours = T.walk(g, seasons)[["game_id", "epa_sum", "mph"]].merge(I.walk(g, seasons)[["game_id", "pred"]], on="game_id")
-    g = g[g.season >= 2012].merge(ours, on="game_id", how="left")
+    g = g.merge(ours, on="game_id", how="left")
     if new:
         d, s, g = pd.concat([d, new[0]]), pd.concat([s, new[1]]), pd.concat([g, new[2]], ignore_index=True)
-    side = lambda s, o, sign: g.assign(team=g[f"{s}_team"], opp=g[f"{o}_team"], home=float(s == "home"), margin=sign * g.pred)
-    g = pd.concat([side("home", "away", 1), side("away", "home", -1)])[["game_id", "season", "week", "gameday", "team", "opp", "home", "margin", "epa_sum", "mph"]]
+    side = lambda s, o, sign: g.assign(team=g[f"{s}_team"], qb=g[f"{s}_qb_exp"], opp=g[f"{o}_team"], home=float(s == "home"), margin=sign * g.pred)
+    g = pd.concat([side("home", "away", 1), side("away", "home", -1)])[["game_id", "season", "week", "gameday", "team", "qb", "opp", "home", "margin", "epa_sum", "mph"]]
     s = s.replace({"team": N.MOVED}).query("offense_pct > 0")
     s = s.merge(I.player_ids(), left_on="pfr_player_id", right_on="pfr_id").rename(columns={"gsis_id": "player_id"})
     s = s[["season", "week", "team", "player_id", "position", "offense_pct"]].drop_duplicates(["season", "week", "player_id"])
@@ -53,7 +55,9 @@ def table(last, new=None):
     d["position"] = d.position.fillna(d.position_s).replace({"HB": "RB", "FB": "RB"})
     d = d[d.position.isin(["QB", "RB", "WR", "TE"])].drop(columns="position_s")
     d[COLS[8:]] = d[COLS[8:]].fillna(0)
-    return d.merge(g, on=["season", "week", "team"]).sort_values(["gameday", "game_id", "player_id"], ignore_index=True)
+    d.loc[(d.season < 2013) & (d.position == "QB"), "offense_pct"] = 0.95   # no snap counts yet; only starting QBs use those seasons
+    d = d.merge(g, on=["season", "week", "team"])
+    return d.assign(start=d.player_id == d.qb).sort_values(["gameday", "game_id", "player_id"], ignore_index=True)
 
 
 def past(d, key, col, hl, k, prior):
@@ -80,6 +84,12 @@ def absences(d, work):
 
 
 def features(d, stat):
+    if stat == "passing_yards":   # relief appearances say little about a start: use the expected starter's games only
+        return numbers(d[d.start].reset_index(), stat).set_index("index").reindex(d.index)
+    return numbers(d, stat)
+
+
+def numbers(d, stat):
     vol, _, _ = STATS[stat]
     prior = lambda c: d.position.map(PRIOR[c])
     f = pd.DataFrame(index=d.index)
@@ -98,13 +108,13 @@ def features(d, stat):
         out, back, share = absences(d[pool], f.work_long[pool].values)
         f.loc[pool, "out"], f.loc[pool, "back"] = out * share * per[pool], back * share * per[pool]
     f["margin"], f["offense"], f["wind"], f["home"] = d.margin.fillna(0) * f.long, d.epa_sum.fillna(0) * f.long, d.mph.fillna(0) * f.long, d.home * f.long
-    return f.assign(n=d.groupby("player_id").cumcount())
+    return f.assign(n=d.groupby("player_id").cumcount(), **({"index": d["index"]} if "index" in d else {}))
 
 
 def setup(d):
     """Position averages, from training seasons only."""
     global PRIOR, ALLOWED
-    t = d[d.season.isin(TRAIN)]
+    t = d[d.season.isin(TRAIN) & ((d.position != "QB") | d.start)]
     PRIOR = {c: t.groupby("position")[c].mean() for c in set(STATS) | {v[0] for v in STATS.values()}}
     ALLOWED = {c: t.groupby(["game_id", "opp", "position"])[c].sum().groupby("position").mean() for c in STATS}
 
@@ -142,9 +152,9 @@ def evaluate(seasons):
     """Accuracy, and how often lines set at our own 30/50/70% chances came in. Training seasons are scored with weights from the other seasons."""
     d = table(max(max(seasons), max(TRAIN))); setup(d)
     for stat in STATS:
-        f = features(d, stat); tr, te = rated(d, f, stat, TRAIN), rated(d, f, stat, seasons)
+        f = features(d, stat); tr, te = rated(d, f, stat, LEARN.get(stat, TRAIN)), rated(d, f, stat, seasons)
         mu, p = pd.Series(0.0, d.index), {}
-        lines = {"receptions": [2, 3, 4, 5, 6], "passing_yards": [200, 225, 250, 275]}.get(stat, [20, 30, 40, 50, 60, 70, 80])
+        lines = {"receptions": [2, 3, 4, 5, 6], "passing_yards": [175, 200, 225, 250, 275, 300]}.get(stat, [20, 30, 40, 50, 60, 70, 80])
         got = []
         for s in seasons:
             m, k = te & (d.season == s), tr & (d.season != s)
@@ -171,7 +181,7 @@ def bets():
     d["key"] = clean(d.player_display_name.fillna(""))
     out = []
     for kind, stat in KINDS.items():
-        f = features(d, stat); tr, te = rated(d, f, stat, TRAIN), rated(d, f, stat, [2026])
+        f = features(d, stat); tr, te = rated(d, f, stat, LEARN.get(stat, TRAIN)), rated(d, f, stat, [2026])
         model = Model(f[tr], d[stat][tr].values)
         x = d[te][["game_id", "week", "key", "player_id", stat]].rename(columns={stat: "actual"}).assign(mu=model.mean(f[te]))
         x = q[q.type == kind].merge(x, on=["game_id", "key"])
@@ -227,6 +237,7 @@ def main():
     gone = T.walk(g, [season])[["game_id", "epa_sum", "mph"]].merge(I.walk(g, [season])[["game_id", "pred"]], on="game_id")
     this = pd.concat([done[done.season == season].merge(gone, on="game_id"), nxt], ignore_index=True)
     played, snaps = games(season), snaps[snaps.season == season]
+    this = this.assign(home_qb_exp=this.home_exp, away_qb_exp=this.away_exp)
     who = snaps[snaps.offense_pct > 0].replace({"team": N.MOVED}).merge(I.player_ids(), left_on="pfr_player_id", right_on="pfr_id").rename(columns={"gsis_id": "player_id", "player": "player_display_name"})
     who = who.assign(position=who.position.replace({"HB": "RB", "FB": "RB"}))
     d = table(season - 1, (played, snaps, this, expected(who, g, nxt, ir, inj)))
@@ -234,7 +245,7 @@ def main():
     out = []
     for stat in STATS:
         f = features(d, stat)
-        tr, te = rated(d, f, stat, TRAIN), rated(d, f, stat, [season]) & d.game_id.isin(nxt.game_id)
+        tr, te = rated(d, f, stat, LEARN.get(stat, TRAIN)), rated(d, f, stat, [season]) & d.game_id.isin(nxt.game_id)
         m = Model(f[tr], d[stat][tr].values)
         x = d[te][["game_id", "team", "player_display_name", "position"]].assign(stat=stat, expected=m.mean(f[te]))
         grid = np.arange(1, 13) if stat == "receptions" else np.arange(0.5, 420, 5 if stat != "passing_yards" else 10)
