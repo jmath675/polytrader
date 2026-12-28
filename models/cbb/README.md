@@ -49,7 +49,6 @@ Learned on 2023-24 (projection) and 2024-25 (opening lines); 2025-26 and this se
 | hist_lineup, hist_first (.csv.gz) | v4's lineup input; each player's first game of the season (old_seasons.py) | 2009-2023 |
 | preds_v3_2027.csv.gz | v3 walk-forward predictions this season with final scores | 2026-27 |
 | inj_<season>.csv.gz | ESPN injury lists: came back empty for every game, so unused | - |
-| avail_<season>.csv.gz | Player-availability adjustments per team-game (players.py) | 2024-2027 |
 | pm_markets_2027.csv, pm_prices_2027.csv.gz | Polymarket CBB moneyline + most-traded spread rung, matched to ESPN (86%), prices for the last 48h before tip (pm_cbb.py) | 2026-27 |
 | preds_v2_all.csv.gz | v2 walk-forward predictions, all seasons (v2.py) | 2019-2027 |
 | preds_v2_2027.csv.gz | v2 point-in-time predictions this season, calibrated, with SDs (predict.py) | 2026-27 |
@@ -58,11 +57,6 @@ Season = end year (2027 = 2026-27). Torvik (barttorvik.com) answered once, then 
 
 ## Baseline model (ratings.py)
 Ridge regression on points: offense/defense per team, home court, 40-day half-life decay, prior = 0.6 x last season's ratings. Refit weekly, predicts only games after each refit.
-
-## Baseline results (evaluate.py, 2024-2027 seasons, games after each season's first 30 days, n = 13,175)
-See results_baseline.txt. Margin MAE: model 9.07, opening line 8.79, closing line 8.70. The model doesn't beat the close,
-but it does lean the same way the line moves: model-vs-open edge correlates 0.17 with the open-to-close move, and games where the model
-differs from the opener by 6+ points gained +1.0 point of CLV on average (561 games, 52.6% ATS vs open).
 
 ## v2 (Dec 18): what changed and what it shows
 - **Tuning** on 2020-23 only: ridge 4, half-life 150 days, carry 0.9 of last season (was 40 days / 0.6). Small grid, flat optimum.
@@ -82,15 +76,3 @@ Held-out 2024-27, all games with a closing line (n 18,877): spread miss 9.03 (wi
 A player counts as on the roster once he has appeared this season; before a team's first game it gets average turnover.
 v2 still runs as `pred_margin_v2`, so the `cbb_early` paper record stays comparable. What was tried and dropped: `cbb_acc_*` in archive/ideas.csv.
 
-## Player availability (players.py, avail_eval.py; `results_avail.txt`)
-CBB version of the NFL QB value: Game Score per minute, shrunk to replacement, times expected minutes, for regulars missing a game
-(fresh absences only; 3+ straight games out is already in the rating). Factor fit on 2024, tested 2025-27 (n 9,563):
-- Who actually played (look-ahead): MAE 8.991 -> 8.976. Who missed the previous game (known pre-game): 8.991 -> 8.985.
-- Neither beats the close (ATS 50-55%, n 160-3,258). Small gain vs the opener (56.8% vs 55.0% at edge 4+). Not used in predict.py.
-
-## vs Polymarket, 2026-27 so far (pm_eval.py; `results_polymarket.txt`; mid prices + US taker fee, optimistic)
-- T-6h and T-1h: **Polymarket is better** (Brier: price 0.247 vs model 0.274 on spreads; 0.186 vs 0.202 moneylines).
-  Betting the model's disagreements loses 4-25%.
-- T-24h spreads (only 451 games had a spread market that early): edge 8%+ hit 56.7% at avg 47.9c (n 252), and the price moved
-  +7.1c toward the model by T-1h. Gone by T-12h (50.4%, n 673). Same story as sportsbook openers: the model catches early, thin lines.
-- Lead worth paper-tracking: compare the model to each new CBB spread market in its first hours, logging book depth.

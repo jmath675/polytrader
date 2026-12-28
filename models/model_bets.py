@@ -137,7 +137,7 @@ def lookahead(g, sched):
 
 def special_edges(st, sched, season, week):
     """{team: special teams edge over this week's opponent}. st = special teams EPA per game_id and posteam.
-    Same definition as the backtest (models/nfl/tests/nfl_angles.py): this season so far plus last season as 4 games,
+    Same definition as the backtest: this season so far plus last season as 4 games,
     ranked within the week, own offense + what the opponent allows, minus the reverse."""
     x = st[(st.season == season - 1) | ((st.season == season) & (st.week < week))]
     both = x.merge(x[["game_id", "posteam", "st_epa"]], on="game_id", suffixes=("", "_vs")).query("posteam != posteam_vs")

@@ -1,0 +1,17 @@
+rank,idea,where,bets,roi_pct,plus_minus,evidence,status,reproduce
+1,CBB player props,sportsbook openers,2541,6.9,2.1,season not used to build it,logging on paper,models/cbb/props.py test
+2,CBB spreads 1.5+ pts off the opener,sportsbook openers,7189,6.7,1.1,seasons not used to fit (assumes -110),logging on paper,models/cbb/v4.py
+3,CBB totals 1.5+ pts off the opener,sportsbook openers,10104,4.4,0.9,seasons not used to fit (assumes -110),logging on paper,models/cbb/v4.py
+4,Copy price_gap,Polymarket US,272,3.6,1.4,old bets the rule was picked on; priced at the close,real money and paper,backtest.live_test --old price_gap
+5,Copy early_bets,Polymarket US,191,3.8,2.0,old bets the rule was picked on; priced at the close,real money and paper,backtest.live_test --old early_bets
+6,Copy top_record,Polymarket US,384,2.6,1.1,old bets the rule was picked on; priced at the close,real money and paper,backtest.live_test --old top_record
+7,NFL spreads 4+ pts off 6 days out,Polymarket US,21,9.2,21.5,2026; not repeated in 2025 moneylines,first line logged daily,models/nfl/independent.py
+8,Podcast picks,Polymarket US,14,23.5,,2026 paper bets; all 98 graded picks won 52%,paper,state/experts.csv
+9,NFL spreads 1.5+ pts off in the playoffs,sportsbook close,112,7.4,9.0,half training years; found by splitting (assumes -110),none,models/nfl/independent.py
+10,CBB spreads 1.5+ pts off the close,sportsbook close,6650,1.8,1.2,seasons not used to fit (assumes -110),logging on paper,models/cbb/v4.py
+11,NFL prop overs 5c+ edge,Kalshi 2025 + Polymarket US 2026,1110,1.9,4.7,2025 alone -21.2 on 267,dropped,models/nfl/props.py
+12,NFL longshot paper rule,Polymarket US,244,0.1,,16 games,paper,state/model_bets.csv
+13,NFL totals 2+ pts off,sportsbook close,1260,-0.9,2.7,odd seasons 2001-21; 2026 won 44%,dropped,models/nfl/totals.py test
+14,NFL spreads 1.5+ pts off,sportsbook close,1261,-2.4,2.7,odd seasons 2001-21 (assumes -110),dropped,models/nfl/independent.py test
+15,NFL prop unders 5c+ edge,Kalshi 2025,1120,-2.2,4.1,2025,dropped,models/nfl/props.py
+16,CBB spreads 12h before tip,Polymarket US,1138,-3.3,2.9,2026-27,dropped,models/cbb/README.md
