@@ -311,12 +311,37 @@
    "start_cash": 10000.0
   },
   "early_bets": {
-   "cash": 10000.0,
-   "fees": 0.0,
+   "cash": 9985.0,
+   "fees": 0.5850730548497581,
    "pending": {},
-   "positions": {},
+   "positions": {
+    "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:564331830397700228631419008609277648460940154147161400184881620196733747200": {
+     "category": "Sports",
+     "co_checks": 1,
+     "co_hit": {},
+     "co_last": 0.411,
+     "co_max": 0.411,
+     "co_min": 0.411,
+     "condition_id": "0x013f6686f6a1471e51317fef46af2e918c000000000000000000000000000000",
+     "cost": 14.414926945150242,
+     "event_slug": "nba-orl-cha-2026-12-29",
+     "fee": 0.5850730548497581,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-28 04:04",
+     "outcome": "Magic",
+     "shares": 34.6512666950727,
+     "title": "Magic vs. Hornets",
+     "token_id": "564331830397700228631419008609277648460940154147161400184881620196733747200",
+     "trader": "0x42b53f1f",
+     "trader_price": 0.4399999994,
+     "us_long": true,
+     "us_slug": "aec-nba-orl-cha-2026-12-29-v2",
+     "wallet": "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6"
+    }
+   },
    "realized_pnl": 0.0,
    "seen": {
+    "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:564331830397700228631419008609277648460940154147161400184881620196733747200": 1798430680,
     "0x951634357346bb291df117f9ac410100feea2104:623760613378396745793386777251397999008553661909975253381120915860571029505": 1798430090,
     "0xfd144099a983b0cfdb88d0b89e0ca049fae22267:473023802959627736033640205598251739630770696861464740942947041905546887169": 1798429225
    },
@@ -7216,22 +7241,80 @@
    "start_cash": 10000.0
   },
   "price_gap": {
-   "cash": 10000.0,
-   "fees": 0.0,
+   "cash": 9985.0,
+   "fees": 0.5850730548497581,
    "pending": {},
-   "positions": {},
+   "positions": {
+    "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:564331830397700228631419008609277648460940154147161400184881620196733747200": {
+     "category": "Sports",
+     "co_checks": 1,
+     "co_hit": {},
+     "co_last": 0.411,
+     "co_max": 0.411,
+     "co_min": 0.411,
+     "condition_id": "0x013f6686f6a1471e51317fef46af2e918c000000000000000000000000000000",
+     "cost": 14.414926945150242,
+     "event_slug": "nba-orl-cha-2026-12-29",
+     "fee": 0.5850730548497581,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-28 04:04",
+     "outcome": "Magic",
+     "shares": 34.6512666950727,
+     "title": "Magic vs. Hornets",
+     "token_id": "564331830397700228631419008609277648460940154147161400184881620196733747200",
+     "trader": "0x42b53f1f",
+     "trader_price": 0.4399999994,
+     "us_long": true,
+     "us_slug": "aec-nba-orl-cha-2026-12-29-v2",
+     "wallet": "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6"
+    }
+   },
    "realized_pnl": 0.0,
    "seen": {
+    "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:564331830397700228631419008609277648460940154147161400184881620196733747200": 1798430680,
     "0x951634357346bb291df117f9ac410100feea2104:623760613378396745793386777251397999008553661909975253381120915860571029505": 1798430090
    },
    "start_cash": 10000.0
   },
   "real": {
-   "cash": 2040.5352500000004,
-   "fees": 23.840000000000003,
+   "cash": 2025.8082700000004,
+   "fees": 24.410000000000004,
    "pending": {},
-   "positions": {},
+   "positions": {
+    "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:564331830397700228631419008609277648460940154147161400184881620196733747200": {
+     "category": "Sports",
+     "co_checks": 1,
+     "co_hit": {},
+     "co_last": 0.411,
+     "co_max": 0.411,
+     "co_min": 0.411,
+     "condition_id": "0x013f6686f6a1471e51317fef46af2e918c000000000000000000000000000000",
+     "cost": 14.156979999999999,
+     "event_slug": "nba-orl-cha-2026-12-29",
+     "fee": 0.57,
+     "fee_rate": 0.0695,
+     "long": true,
+     "opened_utc": "2026-12-28 04:04",
+     "order_id": "EKEPHY7017S0",
+     "outcome": "Magic",
+     "shares": 33.63,
+     "strategies": [
+      "top_record",
+      "early_bets",
+      "price_gap"
+     ],
+     "title": "Magic vs. Hornets",
+     "token_id": "564331830397700228631419008609277648460940154147161400184881620196733747200",
+     "trader": "0x42b53f1f",
+     "trader_price": 0.4399999994,
+     "us_slug": "aec-nba-orl-cha-2026-12-29-v2",
+     "wallet": "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6"
+    }
+   },
    "realized_pnl": 40.53524999999996,
+   "slips": [
+    0.5
+   ],
    "start_cash": 2000
   },
   "real_dry": {
@@ -7366,11 +7449,38 @@
    "start_cash": 10000.0
   },
   "top_record": {
-   "cash": 10000.0,
-   "fees": 0.0,
+   "cash": 9985.0,
+   "fees": 0.5850730548497581,
    "pending": {},
-   "positions": {},
+   "positions": {
+    "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:564331830397700228631419008609277648460940154147161400184881620196733747200": {
+     "category": "Sports",
+     "co_checks": 1,
+     "co_hit": {},
+     "co_last": 0.411,
+     "co_max": 0.411,
+     "co_min": 0.411,
+     "condition_id": "0x013f6686f6a1471e51317fef46af2e918c000000000000000000000000000000",
+     "cost": 14.414926945150242,
+     "event_slug": "nba-orl-cha-2026-12-29",
+     "fee": 0.5850730548497581,
+     "fee_rate": 0.0695,
+     "opened_utc": "2026-12-28 04:04",
+     "outcome": "Magic",
+     "shares": 34.6512666950727,
+     "title": "Magic vs. Hornets",
+     "token_id": "564331830397700228631419008609277648460940154147161400184881620196733747200",
+     "trader": "0x42b53f1f",
+     "trader_price": 0.4399999994,
+     "us_long": true,
+     "us_slug": "aec-nba-orl-cha-2026-12-29-v2",
+     "wallet": "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6"
+    }
+   },
    "realized_pnl": 0.0,
+   "seen": {
+    "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6:564331830397700228631419008609277648460940154147161400184881620196733747200": 1798430680
+   },
    "start_cash": 10000.0
   },
   "tryout": {
@@ -7447,7 +7557,7 @@
   "early_bets:0x3724379b7192ddf7fb43aadbba6d8bc3895e69b5": 1798428145,
   "early_bets:0x3e04fbc51adb75418129f6ce2091ae633070564d": 1798428145,
   "early_bets:0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": 1798428145,
-  "early_bets:0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6": 1798430423,
+  "early_bets:0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6": 1798430680,
   "early_bets:0x494e6eec37f3d1350854987360a5ae3bd8326f79": 1798428145,
   "early_bets:0x4b957359f85b96844b245e68e390e4f016a9b23e": 1798428145,
   "early_bets:0x4bba295eeac984ace1f8bb6c81d24f49699dcf14": 1798428145,
@@ -7477,7 +7587,7 @@
   "early_bets:0x9b963178d3b8765cfc5af94c00550d6ec6c54389": 1798428145,
   "early_bets:0x9c42dd4f90d3ee8c68a61f2f149aad23eb3bb792": 1798428145,
   "early_bets:0x9d8c906108696d3e207a8ad378e613624c942799": 1798428145,
-  "early_bets:0x9d8d4b09b9f4eaf7b12fe84615fbe92a423995b0": 1798430350,
+  "early_bets:0x9d8d4b09b9f4eaf7b12fe84615fbe92a423995b0": 1798430869,
   "early_bets:0xa080dadd87036ad01dbf5e9c254b0c3dbdba234f": 1798428145,
   "early_bets:0xa142698e6eb210864c15edacadc6ba288863caf6": 1798428145,
   "early_bets:0xa2fc0448a1dce9258ebb91b2f3abcddb98a0b1b4": 1798428145,
@@ -7498,7 +7608,7 @@
   "early_bets:0xe40ecff63ec661d218a86c048186ac83389a9770": 1798428145,
   "early_bets:0xf68a281980f8c13828e84e147e3822381d6e5b1b": 1798430116,
   "early_bets:0xfb681e23db8d1cca8a6b7e2a70a29e000ddfa240": 1798428145,
-  "early_bets:0xfd144099a983b0cfdb88d0b89e0ca049fae22267": 1798429994,
+  "early_bets:0xfd144099a983b0cfdb88d0b89e0ca049fae22267": 1798430753,
   "price_gap:0x033f0346c007323030eb420305ffede19a95618e": 1798428145,
   "price_gap:0x0944e4da1f949b201a136d73f488d03c0c506771": 1798428145,
   "price_gap:0x0bf840764ca2efac73ba45dbc67142fdd91403b2": 1798428145,
@@ -7511,7 +7621,7 @@
   "price_gap:0x3724379b7192ddf7fb43aadbba6d8bc3895e69b5": 1798428145,
   "price_gap:0x3e04fbc51adb75418129f6ce2091ae633070564d": 1798428145,
   "price_gap:0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": 1798428145,
-  "price_gap:0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6": 1798430423,
+  "price_gap:0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6": 1798430680,
   "price_gap:0x494e6eec37f3d1350854987360a5ae3bd8326f79": 1798428145,
   "price_gap:0x4b957359f85b96844b245e68e390e4f016a9b23e": 1798428145,
   "price_gap:0x4bba295eeac984ace1f8bb6c81d24f49699dcf14": 1798428145,
@@ -7552,7 +7662,7 @@
   "top_record:0x1f3a646ce5cbe2c70270e7a46161d89b7c7b895d": 1798428145,
   "top_record:0x3e04fbc51adb75418129f6ce2091ae633070564d": 1798428145,
   "top_record:0x4278f7e5cb5f2d68d204d7403270c79cb07e0e92": 1798428145,
-  "top_record:0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6": 1798430423,
+  "top_record:0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6": 1798430680,
   "top_record:0x52ed504e3c3c7cfceaa61dc4f23a6e29d79f8db7": 1798428145,
   "top_record:0x54ce7dd357766fc3255645e55ef41edd51cc9f80": 1798428145,
   "top_record:0x684baa57c338c2549aec0aa3f034f695d72a8409": 1798428145,
@@ -7563,6 +7673,6 @@
   "top_record:0xbc43c8bfbc4d77c2fc9011adad38ba43b88996d3": 1798428145
  },
  "done": {},
- "last_run_utc": "2026-12-28 04:08",
- "polled": 1798430597
+ "last_run_utc": "2026-12-28 04:09",
+ "polled": 1798430944
 }
