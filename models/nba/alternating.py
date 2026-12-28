@@ -229,5 +229,49 @@ def score(g, p):
     return te, M
 
 
+
+# ---- props against sportsbooks (2023-24 on). Written before any sportsbook prop was scored. Test: 2024-25 and 2026-27. ----
+def decimal(o): return np.where(o > 0, 1 + o / 100, 1 - 100 / np.minimum(o, -1))
+
+
+def logit(q): q = np.clip(q, .01, .99); return np.log(q / (1 - q))
+
+
+def book_props(tr, p, k):
+    """One row per player, line and side: the model's chance, the books' no-vig chance, the best price among real books (and Polymarket this season)."""
+    p, out = p[p.season >= 2024], []
+    for y in (2024, 2026, None):   # even seasons are predicted by models that never saw them; odd ones by the full even-season model
+        m, w = fit_prop(tr[tr.season != y], k); x = p[p.season == y] if y else p[p.season % 2 == 1]
+        x = x[["game_id", "season", "phase", "date", "name", "y_" + k, "sd_" + k]].assign(q=m.predict(x[prop_cols(k)])); x["w"] = [w] * len(x); out.append(x)
+    x = pd.concat(out); x["who"] = x.name.map(plain)
+    b = pd.concat([pd.read_csv(f) for f in glob.glob(f"{D}/book_props_*.csv.gz")]); b = b[b.stat == k].dropna(subset=["over", "under", "line"])
+    b["who"], b["date"] = b.player.map(plain), pd.to_datetime(b.date.astype(str)); b["o"], b["u"] = decimal(b.over), decimal(b.under)
+    b = b[b.o.between(1.2, 6) & b.u.between(1.2, 6) & (1 / b.o + 1 / b.u).between(1, 1.2)]; b["fair"] = (1 / b.o) / (1 / b.o + 1 / b.u)
+    fair = b[b.book != 30].groupby(["date", "who", "line"]).fair.mean().reset_index()   # 30 = opening lines, 15 = average: neither can be bet
+    r = b[~b.book.isin([15, 30])][["date", "who", "line", "book", "o", "u"]]
+    M = pd.concat([pd.read_csv(f) for f in glob.glob(f"{D}/us_prices/*.csv.gz")]); M = M[M.type == {"pts": "player_points", "reb": "player_rebounds", "ast": "player_assists", "fg3": "player_threes"}[k]].dropna(subset=["l_0.25", "s_0.25"])
+    a, c = M["l_0.25"] / 100, M["s_0.25"] / 100
+    M = pd.DataFrame(dict(date=pd.to_datetime(M.event.str[-10:]), who=M.title.str.replace(r"\s+\d+\+.*", "", regex=True).map(plain), line=M.line - .5, book=0,
+                          o=1 / (a + .0695 * a * (1 - a)), u=1 / (c + .0695 * c * (1 - c))))
+    r = pd.concat([r, M]).merge(fair, on=["date", "who", "line"]).merge(x, on=["date", "who"])
+    r = pd.concat([z.assign(p=prob_at_least(np.floor(z.line) + 1, z.q.to_numpy(), z["sd_" + k].to_numpy(), z.w.iloc[0])) for _, z in r.groupby("season")], ignore_index=True)
+    r = r[r.line % 1 == .5]   # whole-number lines can push; books mostly hang half points
+    L = r.drop_duplicates(["game_id", "who", "line"]); e = L[L.season % 2 == 0]
+    from sklearn.linear_model import LogisticRegression
+    X = lambda z: np.c_[logit(z.fair), logit(z.p) - logit(z.fair)]
+    m = LogisticRegression(C=1e6).fit(X(e), e["y_" + k] > e.line); r["mix"] = m.predict_proba(X(r))[:, 1]
+    S = pd.concat([r.assign(side=s, dec=r[d], model=pm, blend=mx, fair=fr, win=wn) for s, d, pm, mx, fr, wn in (
+        ("over", "o", r.p, r.mix, r.fair, r["y_" + k] > r.line), ("under", "u", 1 - r.p, 1 - r.mix, 1 - r.fair, r["y_" + k] < r.line))])
+    S["stat"] = k; S["weight"] = m.coef_[0][1]
+    return S[["season", "phase", "date", "game_id", "who", "stat", "line", "book", "side", "dec", "model", "blend", "fair", "win", "weight"]]
+
+
+def bets(S, by, edge=.05, sure=0., venue=None):
+    """Best price for each player and stat, one bet at most, where the expected return is at least `edge`."""
+    if venue is not None: S = S[(S.book == 0) == (venue == "polymarket")]
+    S = S.assign(ev=S[by] * S.dec - 1); S = S[S.dec.between(1.25, 5)].sort_values("ev").drop_duplicates(["game_id", "who", "stat"], keep="last")
+    return S[(S.ev >= edge) & (S[by] >= sure)].assign(pnl=lambda z: z.win * z.dec - 1)
+
+
 if __name__ == "__main__":
     score(*features(*load()))
