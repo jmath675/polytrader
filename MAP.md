@@ -16,7 +16,7 @@ Find the row for your task and open only those files. Current state: `STATE.md`.
 | Model tests, several sports | `models/tests/`: `all_in`, `confidence`, `multi_source`, `price_moves`, `round3` |
 | Model paper bets | `models/model_bets.py` (hourly, `model-bets.yml`) |
 | NFL model | `models/nfl/predict.py`, `stakes.py` (locked playoff seeds) |
-| NFL models with no betting lines | `models/nfl/independent.py` and `totals.py` -> `state/nfl_independent.csv`; `props.py` -> `state/nfl_props.csv` (`nfl-independent.yml`); saved inputs `ir`, `salaries`, `player_games` in `data/nfl/`; 2026 opening and closing spreads in `open_lines.csv`, 2025 Polymarket US trades in `trades_2025.csv.gz` |
+| NFL models with no betting lines | `models/nfl/independent.py` and `totals.py` -> `state/nfl_independent.csv`; `props.py` -> `state/nfl_props.csv` (`nfl-independent.yml`); saved inputs `ir`, `salaries`, `player_games` in `data/nfl/`; 2026 opening and closing spreads in `open_lines.csv`, 2025 Polymarket US trades in `trades_2025.csv.gz`, 2025 Kalshi prop prices in `kalshi_props_2025.csv.gz` |
 | CBB model | `models/cbb/v3.py` (daily model), `README.md` |
 | NBA model | `models/nba/pull.py`, `predict.py` |
 | Podcasts, experts | skill `podcast-picks` |
