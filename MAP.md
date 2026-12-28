@@ -19,7 +19,7 @@ Find the row for your task and open only those files. Current state: `STATE.md`.
 | NFL model with no betting lines | `models/nfl/independent.py` -> `state/nfl_independent.csv` (`nfl-independent.yml`); saved inputs `ir`, `salaries` in `data/nfl/`; 2026 opening and closing spreads in `open_lines.csv` |
 | CBB model | `models/cbb/v4.py` (spreads, totals: `data/cbb/model_lines.csv`, `model_picks.csv`), `props.py` (player props: `prop_picks.csv`), `v3.py` (behind the paper bets), `README.md` |
 | NHL model | `models/nhl/model.py` (moneyline, puck line, totals), `data.py` (joins lines, expected goals); data by `models/history.py` (`sports-history.yml`) |
-| Tennis game spreads | `models/tennis/model.py`; Polymarket US prices Jul-Nov 2026 in `data/tennis/us_prices.csv.gz` |
+| Tennis game spreads | `models/tennis/model.py`; Polymarket US prices Jul-Nov 2026 in `data/tennis/us_prices.csv.gz`, sportsbook odds, surface and scores since 2021 in `pinnacle.csv.gz` (Valuebetennis, CC BY 4.0) |
 | NBA model | `models/nba/pull.py`, `predict.py` |
 | Podcasts, experts | skill `podcast-picks` |
 | Tests | `tools/test_*.py` |

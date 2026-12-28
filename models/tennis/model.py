@@ -2,8 +2,8 @@
 1. The match-winner price says who is better. table() adds what it misses: Elo by surface, and three habits from each player's past matches:
    winning by more games than the price implied (dom), playing closer or more lopsided matches than expected (tight), and playing long matches (long).
 2. cover(): for each handicap, one regression turns those into a chance (LINES, learned on 2010 on).
-Polymarket US 1 hour out: 465 bets, +7.5% +- 3.7; bought half an hour later +4.5%, at the start -2.1%; at 3h +0.4%, at 6h -2.7%. Displayed prices, size unknown.
-Only earlier days are used. Usage: python models/tennis/model.py -> learn on even years 2010-20, score odd years and 2022-26, then Polymarket US prices."""
+Polymarket US 1 hour out: 815 bets, +6.2% +- 2.6; bought half an hour later +3.0%, at the start -1.6%; at 3h +1.4%, at 6h -0.8%. Displayed prices, size unknown.
+Only earlier days are used. Usage: python models/tennis/model.py -> learn on even years since 2010, replay odd years, then Polymarket US prices. Fresh sportsbook data: python models/history.py tennis_pinnacle tennis_events."""
 import os
 os.environ.setdefault("OMP_NUM_THREADS", "1"); os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys, unicodedata
