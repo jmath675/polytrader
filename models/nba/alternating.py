@@ -11,12 +11,13 @@ SHORT = ["min", "pts", "reb", "ast", "fg3", "fga", "fta", "fg3a", "tov", "stl", 
 PROPS = {"pts": 1, "reb": 2, "ast": 3, "fg3": 4}
 
 
-def load():
+def load(since=None):
     G = pd.concat([pd.read_csv(f) for f in (f"{D}/games_early.csv.gz", f"{D}/games.csv.gz") if os.path.exists(f)])
+    if since: G = G[G.season >= since]
     G = G[(G.status == "STATUS_FINAL") & G.season_type.isin([2, 3, 5]) & (G.home_id <= 30) & (G.away_id <= 30)].drop_duplicates("game_id")
     G["tip"] = pd.to_datetime(G.tip, utc=True, format="mixed")
     G["date"] = G.tip.dt.tz_convert("America/New_York").dt.tz_localize(None).dt.normalize()
-    B = pd.concat([pd.read_csv(f, low_memory=False) for f in sorted(glob.glob(f"{D}/box_*.csv.gz"))])
+    B = pd.concat([pd.read_csv(f, low_memory=False) for f in sorted(glob.glob(f"{D}/box_*.csv.gz")) if int(f[-11:-7]) >= (since or 0)])
     B = B[B.game_id.isin(G.game_id) & B.athlete_id.notna()].drop_duplicates(["game_id", "athlete_id"]).copy()
     num = ["minutes", "points", "offensive_rebounds", "defensive_rebounds", "assists", "steals", "blocks", "turnovers", "fouls"] + \
           [f"{k}_{x}" for k in ("field_goals", "three_point_field_goals", "free_throws") for x in ("made", "attempted")]
@@ -72,6 +73,9 @@ def features(G, B, rate=.04, carry=.85, fast=.2, slow=.03, pace_rate=.08):
                     r |= {f"sd_{k}": np.sqrt(max(p["sq"][j] - p["s"][j] ** 2, 0)) for k, j in PROPS.items()}
                     r |= {f"opp_{k}": u["allow"][j] for j, k in enumerate(PROPS)} | {f"y_{k}": y[j] for k, j in PROPS.items()} | {"y_min": y[0]}
                     ps.append(r)
+        if getattr(g, "future", False) is True:   # not played yet (paper.py): inputs only, but later games must see it on the calendar
+            for w in "ha": side[w]["t"]["dates"].append(g.date)
+            continue
         # update after the game
         S = {w: side[w]["x"][["field_goals_attempted", "free_throws_attempted", "offensive_rebounds", "turnovers", "minutes", "reb", "assists", "three_point_field_goals_made"]].sum() for w in "ha"}
         poss = np.mean([q.field_goals_attempted + .44 * q.free_throws_attempted - q.offensive_rebounds + q.turnovers for q in S.values()])
@@ -237,6 +241,24 @@ def decimal(o): return np.where(o > 0, 1 + o / 100, 1 - 100 / np.minimum(o, -1))
 def logit(q): q = np.clip(q, .01, .99); return np.log(q / (1 - q))
 
 
+def book_lines(b):
+    """Raw sportsbook prop rows -> one row per bettable book and line with decimal odds, plus `fair`, the books' average no-vig chance of the over."""
+    b = b.dropna(subset=["over", "under", "line"]).copy()
+    b["who"], b["date"], b["o"], b["u"] = b.player.map(plain), pd.to_datetime(b.date.astype(str)), decimal(b.over), decimal(b.under)
+    b = b[b.o.between(1.2, 6) & b.u.between(1.2, 6) & (1 / b.o + 1 / b.u).between(1, 1.2)]; b["fair"] = (1 / b.o) / (1 / b.o + 1 / b.u)
+    fair = b[b.book != 30].groupby(["date", "who", "line"]).fair.mean().reset_index()   # 30 = opening lines, 15 = average: neither can be bet
+    return b[~b.book.isin([15, 30])][["date", "who", "line", "book", "o", "u"]], fair
+
+
+def blend(fair, p, c):
+    """Chance of the over from the books' and the model's, weights c fitted on even seasons."""
+    return 1 / (1 + np.exp(-(c[0] + c[1] * logit(fair) + c[2] * (logit(p) - logit(fair)))))
+
+
+def sides(r):
+    return pd.concat([r.assign(side="over", dec=r.o, model=r.p, blend=r.mix), r.assign(side="under", dec=r.u, model=1 - r.p, blend=1 - r.mix, fair=1 - r.fair)])
+
+
 def book_props(tr, p, k):
     """One row per player, line and side: the model's chance, the books' no-vig chance, the best price among real books (and Polymarket this season)."""
     p, out = p[p.season >= 2024], []
@@ -244,11 +266,7 @@ def book_props(tr, p, k):
         m, w = fit_prop(tr[tr.season != y], k); x = p[p.season == y] if y else p[p.season % 2 == 1]
         x = x[["game_id", "season", "phase", "date", "name", "y_" + k, "sd_" + k]].assign(q=m.predict(x[prop_cols(k)])); x["w"] = [w] * len(x); out.append(x)
     x = pd.concat(out); x["who"] = x.name.map(plain)
-    b = pd.concat([pd.read_csv(f) for f in glob.glob(f"{D}/book_props_*.csv.gz")]); b = b[b.stat == k].dropna(subset=["over", "under", "line"])
-    b["who"], b["date"] = b.player.map(plain), pd.to_datetime(b.date.astype(str)); b["o"], b["u"] = decimal(b.over), decimal(b.under)
-    b = b[b.o.between(1.2, 6) & b.u.between(1.2, 6) & (1 / b.o + 1 / b.u).between(1, 1.2)]; b["fair"] = (1 / b.o) / (1 / b.o + 1 / b.u)
-    fair = b[b.book != 30].groupby(["date", "who", "line"]).fair.mean().reset_index()   # 30 = opening lines, 15 = average: neither can be bet
-    r = b[~b.book.isin([15, 30])][["date", "who", "line", "book", "o", "u"]]
+    b = pd.concat([pd.read_csv(f) for f in glob.glob(f"{D}/book_props_*.csv.gz")]); r, fair = book_lines(b[b.stat == k])
     M = pd.concat([pd.read_csv(f) for f in glob.glob(f"{D}/us_prices/*.csv.gz")]); M = M[M.type == {"pts": "player_points", "reb": "player_rebounds", "ast": "player_assists", "fg3": "player_threes"}[k]].dropna(subset=["l_0.25", "s_0.25"])
     a, c = M["l_0.25"] / 100, M["s_0.25"] / 100
     M = pd.DataFrame(dict(date=pd.to_datetime(M.event.str[-10:]), who=M.title.str.replace(r"\s+\d+\+.*", "", regex=True).map(plain), line=M.line - .5, book=0,
@@ -259,11 +277,10 @@ def book_props(tr, p, k):
     L = r.drop_duplicates(["game_id", "who", "line"]); e = L[L.season % 2 == 0]
     from sklearn.linear_model import LogisticRegression
     X = lambda z: np.c_[logit(z.fair), logit(z.p) - logit(z.fair)]
-    m = LogisticRegression(C=1e6).fit(X(e), e["y_" + k] > e.line); r["mix"] = m.predict_proba(X(r))[:, 1]
-    S = pd.concat([r.assign(side=s, dec=r[d], model=pm, blend=mx, fair=fr, win=wn) for s, d, pm, mx, fr, wn in (
-        ("over", "o", r.p, r.mix, r.fair, r["y_" + k] > r.line), ("under", "u", 1 - r.p, 1 - r.mix, 1 - r.fair, r["y_" + k] < r.line))])
-    S["stat"] = k; S["weight"] = m.coef_[0][1]
-    return S[["season", "phase", "date", "game_id", "who", "stat", "line", "book", "side", "dec", "model", "blend", "fair", "win", "weight"]]
+    m = LogisticRegression(C=1e6).fit(X(e), e["y_" + k] > e.line); c = [m.intercept_[0], *m.coef_[0]]; r["mix"] = blend(r.fair, r.p, c)
+    S = sides(r); S["win"] = np.where(S.side == "over", S["y_" + k] > S.line, S["y_" + k] < S.line); S["stat"] = k
+    S[["c0", "c1", "c2"]] = c
+    return S[["season", "phase", "date", "game_id", "who", "stat", "line", "book", "side", "dec", "model", "blend", "fair", "win", "c0", "c1", "c2"]]
 
 
 def bets(S, by, edge=.05, sure=0., venue=None):
