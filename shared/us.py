@@ -121,8 +121,8 @@ def us_match(event_slug, market_slug, outcome):
     ev = _us_cache[event_slug]
     if not ev:
         return False, "", ""
-    if re.search(r"team-total|-([1-4]q|2h)-(spread|total)-", market_slug or ""):
-        return True, "(event listed, market not matched)", ""  # team totals, quarters, second halves: no reliable US mapping yet
+    if re.search(r"team-total|-([1-4]q|2h)-(spread|total)-|-([1-4]q|[12]h)-moneyline", market_slug or ""):
+        return True, "(event listed, market not matched)", ""  # team totals, quarters, halves' winners: no reliable US mapping yet
     best, side = _spread_pick(ev, market_slug, outcome)
     if best is None and re.search(r"-spread-(home|away)-", market_slug or ""):   # a near match could be the other side of the line
         return True, "(event listed, market not matched)", ""

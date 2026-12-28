@@ -28,7 +28,7 @@ assert pick(ALL, SLUG + "-1h-total-24pt5", "Over")[0] == TOT(24.5)["slug"] and p
 # never a market for what the US site doesn't list
 assert pick(ALL, SLUG + "-team-total-home-24pt5", "Over") is None and pick(ALL, SLUG + "-1q-total-47pt5", "Over") is None
 MISSES = {"line not listed": "-spread-home-9pt5", "other team favored": "-spread-away-6pt5", "only the first half has that line": "-spread-home-3pt5", "1h asked, only full game listed": "-1h-spread-home-6pt5",
-          "a quarter is not the full game": "-1q-spread-home-6pt5", "nor is a second half": "-2h-spread-home-6pt5"}
+          "a quarter is not the full game": "-1q-spread-home-6pt5", "nor is a second half": "-2h-spread-home-6pt5", "a half's winner is not its spread": "-1h-moneyline"}
 for why, m in MISSES.items():
     got = pick(ALL, SLUG + m, "Lions"); print(f"{why}: {got}") if "-v" in sys.argv else None
     assert got is None, (why, got)
