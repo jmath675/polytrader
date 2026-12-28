@@ -40,7 +40,8 @@ LIVE_BOOKS = {"top_record": "Best records: 1c+ past edge, US price 1c+ cheaper",
               "price_gap": "US price 2c+ cheaper"}   # only bet real money while NEW_REAL_BUYS is True. Books whose bets are copied with real money: name -> why
 # Dec 24 (user chose "Stop real copying, paper only"): False = no new real or dry-run buys. Open real bets still follow their
 # trader's sells and settle.
-NEW_REAL_BUYS = False
+# Dec 28 (Josh: "add all and make the strategies live"): on again, for the three books above.
+NEW_REAL_BUYS = True
 # Dec 15: real-money copies of the live books on Polymarket US (polytrader/live_orders.py). Dry run unless the
 # workflow sets POLYMARKET_LIVE_TRADING=1. Bankroll is the user's Dec 4 plan; the caps are hard limits checked per order.
 REAL = {
@@ -51,6 +52,7 @@ REAL = {
     "max_orders_day": 40,
     "max_open_usd": 900,    # cost of all open real bets
     "day_loss_stop": 150,   # no new buys after the bot's realized P&L drops this much since the day's first order (manual trades ignored)
+    "strategy_stop": 300,   # REAL (Dec 28 user): a strategy whose closed real bets are down this much in total buys no more until Josh says so
     "floor": 1600,          # account value below this sets the STOP file (needs a human to restart)
     "min_gap_s": 2,         # seconds between orders
 }

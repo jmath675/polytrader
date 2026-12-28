@@ -282,6 +282,12 @@ def _book(pf):
                                                 "realized_pnl": 0.0, "fees": 0.0, "positions": {}, "pending": {}})
 
 
+def credit(bk, p, pnl):
+    """Count a closed real bet toward every strategy that picked it (its strategy_stop)."""
+    for s in p.get("strategies", []):
+        bk.setdefault("by_strategy", {})[s] = bk.get("by_strategy", {}).get(s, 0.0) + pnl
+
+
 def buy(pf, pid, base, us_slug, long, paper_px, log_fill, stake=None, max_px=None):
     """Copy one live-book BUY with real money (or a dry run). base = run.handle's fill row base.
     stake defaults to config.REAL["stake"]. max_px = the most we pay, by default the trader's own price."""
@@ -293,8 +299,15 @@ def buy(pf, pid, base, us_slug, long, paper_px, log_fill, stake=None, max_px=Non
     if stopped():
         return log_order({**row, "status": "SKIP", "note": "STOP file present"})
     bk = _book(pf)
-    if any(p.get("event_slug") == base["event_slug"] for p in bk["positions"].values()):
+    strategy = base.get("book", "")
+    held_now = [p for p in bk["positions"].values() if p.get("event_slug") == base["event_slug"]]
+    if held_now:
+        for p in held_now:   # the same bet from another strategy or bettor: one bet, counted for each strategy
+            if p["token_id"] == base["token_id"] and strategy not in p.setdefault("strategies", []): p["strategies"].append(strategy)
         return  # one real position per game: never both sides, never the same bet twice
+    down = -bk.get("by_strategy", {}).get(strategy, 0.0)
+    if down >= C.REAL["strategy_stop"]:
+        return log_order({**row, "status": "SKIP", "note": f"{strategy} down ${down:.0f} (stop at ${C.REAL['strategy_stop']})"})
     try:
         lg = load_ledger()
     except (OSError, ValueError) as e:
@@ -349,7 +362,7 @@ def buy(pf, pid, base, us_slug, long, paper_px, log_fill, stake=None, max_px=Non
                                 "condition_id": base["condition_id"], "token_id": base["token_id"], "shares": fq,
                                 "cost": cost, "fee": fee, "fee_rate": C.US_TAKER_FEE, "opened_utc": base["time_utc"],
                                 "trader_price": base["trader_price"], "event_slug": base["event_slug"],
-                                "us_slug": us_slug, "long": long, "order_id": oid}
+                                "us_slug": us_slug, "long": long, "order_id": oid, "strategies": [strategy]}
         log_fill({**base, "book": book_name(), "action": "BUY", "our_price": round(our_px, 4), "shares": round(fq, 2),
                   "usdc": round(cost, 2), "fee": round(fee, 4), "us_listed": True, "us_market": us_slug,
                   "us_price": paper_px, "note": f"{status} {oid}".strip()})
@@ -455,6 +468,7 @@ def sell(pf, pid, frac, trader_px, tx, log_fill):
         bk["cash"] += fq * our_px - fee
         bk["fees"] += fee
         bk["realized_pnl"] += pnl
+        credit(bk, p, pnl)
         p["shares"] -= fq; p["cost"] *= 1 - k; p["fee"] *= 1 - k
         log_fill({"time_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S"), "book": book_name(),
                   "action": "SELL", "trader": p["trader"], "title": p["title"], "outcome": p["outcome"],

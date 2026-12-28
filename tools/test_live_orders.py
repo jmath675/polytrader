@@ -55,7 +55,8 @@ base = lambda ev: {"trader": "t", "title": "A vs B", "outcome": "A", "trader_pri
 
 os.environ.pop("POLYMARKET_LIVE_TRADING", None)                     # dry run: no API calls at all
 pf = {"books": {}}
-assert C.NEW_REAL_BUYS is False   # Dec 24: Josh stopped real copying. Turning it back on needs their OK
+assert C.NEW_REAL_BUYS is True   # Dec 28: Josh turned real copying back on ("make the strategies live")
+C.NEW_REAL_BUYS = False
 L.buy(pf, "w:tok", base("g1"), "aec-g1", True, 0.55, fills.append)
 assert not fills and not os.path.exists(L.ORDERS), "no order, not even a logged one"
 C.NEW_REAL_BUYS = True   # the rest checks the order code itself
@@ -65,6 +66,20 @@ assert pf["books"]["real_dry"]["positions"]["w:tok"]["shares"] == 25   # $15 sta
 L.buy(pf, "w:tok2", base("g1"), "aec-g1", False, 0.45, fills.append)  # same game again: skipped
 assert len(pf["books"]["real_dry"]["positions"]) == 1
 assert os.path.exists(os.path.join(tmp, "ledger_dry.json")) and not os.path.exists(os.path.join(tmp, "ledger.json"))
+
+# strategy stop: one bet counts for each strategy that picked it, and only the strategy that is down stops
+from polytrader import run
+sp, by = {"books": {}}, lambda ev, s: {**base(ev), "book": s}
+L.buy(sp, "w:a", by("s1", "x"), "aec-s1", True, 0.55, fills.append); L.buy(sp, "w2:a", by("s1", "y"), "aec-s1", True, 0.55, fills.append)   # y: the same bet through another bettor
+L.buy(sp, "w:other", {**by("s1", "z"), "token_id": "no"}, "aec-s1", False, 0.45, fills.append)   # the other side of a held game isn't z's bet
+sb = sp["books"]["real_dry"]; assert len(sb["positions"]) == 1 and sb["positions"]["w:a"]["strategies"] == ["x", "y"]
+run.log_fill = run.cashout.on_settle = lambda *a: None
+lost = sb["positions"]["w:a"]["cost"] + sb["positions"]["w:a"]["fee"]
+run.settle(sb, "real_dry", "w:a", sb["positions"]["w:a"], {"closed": True, "clobTokenIds": json.dumps([sb["positions"]["w:a"]["token_id"], "no"]), "outcomePrices": '["0", "1"]'})
+assert abs(sb["by_strategy"]["x"] + lost) < 1e-9 and sb["by_strategy"]["x"] == sb["by_strategy"]["y"] and not sb["positions"]
+sb["by_strategy"].update(x=-R["strategy_stop"], y=1 - R["strategy_stop"])
+L.buy(sp, "w:b", by("s2", "x"), "aec-s2", True, 0.55, fills.append); assert not sb["positions"]
+L.buy(sp, "w:b", by("s2", "y"), "aec-s2", True, 0.55, fills.append); assert len(sb["positions"]) == 1
 
 L.buy(pf, "w:tok3", base("g9"), "aec-g9", True, 0.55, fills.append, stake=12)   # a stake other than the default
 assert pf["books"]["real_dry"]["positions"]["w:tok3"]["shares"] == 20

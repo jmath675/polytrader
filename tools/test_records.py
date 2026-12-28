@@ -60,6 +60,10 @@ _, _, bk = play("top_record", []); run.api.quick_taker = boom; run.us_match = la
 t = {"side": "BUY", "token_id": "1", "condition_id": "c", "price": .5, "size": 9, "timestamp": run.now_ts(), "title": "A vs. B", "outcome": "X", "event_slug": EV, "slug": EV, "transaction_hash": "h"}
 run.handle(bk, "top_record", C.BOOKS["top_record"], "0xa", "A", t); assert len(run._PF["taker_wait"]) == 1  # a failed lookup is retried, not lost
 
+saves = []; run.save, run.api.quick_taker = (lambda p, o: saves.append(p)), (lambda *a: True)
+run.live_orders.buy = lambda pf, pid, *a, **k: pf["books"].setdefault("real_dry", {"positions": {}})["positions"].update({pid: {}})
+run._PF = {"books": {"top_record": bk}}; run.handle(bk, "top_record", C.BOOKS["top_record"], "0xa", "A", t); assert saves == [run.PORTFOLIO]   # a real fill is saved at once
+
 # feed and poll: each trade once per book, and a trade the feed missed is still there for the poll
 play("top_record", []); seen = []; run.handle = lambda bk, b, cfg, w, n, tr: seen.append((b, tr["transaction_hash"]))
 pf = {"books": {b: {} for b in C.BOOKS}, "cursor": {f"{b}:0xa": 100 for b in C.BOOKS}}

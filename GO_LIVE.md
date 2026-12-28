@@ -23,13 +23,14 @@ you do steps 1-6 yourself. Claude never sets the live switch or handles your key
 | New buys per UTC day | $450, 40 orders |
 | All open real bets | $900 |
 | Daily loss stop (no new buys rest of day; bot's realized P&L only, manual trades ignored) | $150 |
+| Strategy stop: no new buys for a strategy once its closed real bets are down this much in total (a bet two strategies picked counts for both) | $300 |
 | Account floor (sets STOP) | $1,600 |
 | Gap between orders | 2 s |
 
 Day spend is saved to `state/live/ledger.json` **before** each order goes out, so a crash or restart can't reset it.
 
 ## Kill switch
-**Off since Dec 24:** `NEW_REAL_BUYS = False` in `polytrader/config.py` stops new buys, while open bets still follow sells and settle.
+**On since Dec 28.** `NEW_REAL_BUYS = False` in `polytrader/config.py` stops new buys, while open bets still follow sells and settle.
 Create the file `state/live/STOP` (GitHub → Add file → Create new file, any text). Every order stops on the next
 cycle. The code also creates it on its own after a timeout/5xx on an order (outcome unknown), a 401/403, or when
 the account drops below the floor. Check the account in the app, then delete the file to resume.

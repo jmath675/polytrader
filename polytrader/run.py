@@ -606,6 +606,8 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                     live_orders.buy(_PF, pid, {**base, "category": mi["category"]}, pick[0], pick[1], usp, log_fill, max_px=tr["price"] + min(tol, 0))
                 except Exception as e:
                     print(f"real order error on {base['title']}: {e}")
+                if pid in _PF["books"].get(live_orders.book_name(), {}).get("positions", {}):
+                    save(PORTFOLIO, _PF)   # a crash later in the cycle must not lose a real bet
         for ob, opid, _ in c_close:  # switching sides: sell what we held from the other trader
             conflict.close(_PF, ob, opid, c_note, log_fill, iso, now_ts, fill_sell)
     elif tr["side"] == "SELL" and pid in bk["pending"]:
@@ -703,6 +705,7 @@ def settle(bk, bname, pid, p, m):
     pnl = proceeds - p["cost"] - p["fee"]
     bk["cash"] += proceeds
     bk["realized_pnl"] += pnl
+    live_orders.credit(bk, p, pnl)
     log_fill({"time_utc": iso(now_ts()), "book": bname, "action": "SETTLE", "trader": p["trader"],
               "title": p["title"], "outcome": p["outcome"], "category": p["category"], "our_price": px,
               "shares": round(p["shares"], 2), "usdc": round(proceeds, 2), "pnl": round(pnl, 2),
