@@ -1,8 +1,9 @@
 """Data for testing CBB ideas on seasons before 2024. Runs in the cbb-old-seasons workflow; commits small files only.
   lineups  -> data/cbb/hist_lineup.csv.gz: v4.lineup() for every game 2009-23, from per-game player boxes (about 1.5 GB, not kept)
+  first    -> data/cbb/hist_first.csv.gz: which of his team's games each player first appeared in (1 = opener), 2009-23, so tests don't know about a season-long injury early
   odds DIR -> data/cbb/hist_lines.csv.gz: opening and closing spread and total, 2008-21, from sportsbookreviewsonline.com's yearly files
               (copies: github.com/ajhildebrand/WinLossSequencesSpring24, sportsbookreviewsonline/ncaab/raw_data/sbro_ncaab_<start year>.xlsx, saved as sbro_<year>.xlsx)
-Usage: python models/cbb/old_seasons.py lineups | odds DIR"""
+Usage: python models/cbb/old_seasons.py lineups | first | odds DIR"""
 import sys
 from concurrent.futures import ProcessPoolExecutor
 import pandas as pd
@@ -21,6 +22,20 @@ def lineup_season(s):
     g = g.sort_values("day", kind="stable").reset_index(drop=True)
     L = v4.lineup(g, b, p[p.season == s - 1])
     return pd.DataFrame({"event_id": g.event_id, "season": s, "home": L["home"].round(3), "away": L["away"].round(3)})
+
+
+def first_games(b, day):
+    """b: one row per player who played in a game (event_id, team_id, athlete_id). day: {event_id: day}."""
+    b = b.assign(day=b.event_id.map(day)).dropna(subset=["day"])
+    n = b.drop_duplicates(["team_id", "event_id"]).sort_values(["day", "event_id"]); n["first"] = n.groupby("team_id").cumcount() + 1
+    return b.merge(n[["team_id", "event_id", "first"]], on=["team_id", "event_id"]).groupby(["team_id", "athlete_id"])["first"].min().reset_index()
+
+
+def first_season(s):
+    d = H.read("player_boxscores", "player_box", s, ["game_id", "team_id", "athlete_id", "minutes"])
+    d = d[pd.to_numeric(d.minutes, errors="coerce") > 0].rename(columns={"game_id": "event_id"})
+    g = pd.read_csv("data/cbb/hist_games.csv.gz", low_memory=False)
+    return first_games(d, g.drop_duplicates("game_id").set_index("game_id").date).assign(season=s)
 
 
 def sbr(path, start):
@@ -72,6 +87,9 @@ def odds(folder):
 
 
 if __name__ == "__main__":
+    if "first" in sys.argv:
+        with ProcessPoolExecutor(3) as ex: d = pd.concat(ex.map(first_season, range(2009, 2024)))
+        d.to_csv("data/cbb/hist_first.csv.gz", index=False); print(len(d), "first 5 games:", (d["first"] <= 5).groupby(d.season).mean().round(3).to_dict())
     if "odds" in sys.argv: odds(sys.argv[sys.argv.index("odds") + 1])
     if "lineups" in sys.argv:
         with ProcessPoolExecutor(3) as ex: d = pd.concat(ex.map(lineup_season, range(2009, 2024)))
