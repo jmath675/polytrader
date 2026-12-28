@@ -84,6 +84,15 @@ L.buy(sp, "w:b", by("s2", "y"), "aec-s2", True, 0.55, fills.append); assert len(
 L.buy(pf, "w:tok3", base("g9"), "aec-g9", True, 0.55, fills.append, stake=12)   # a stake other than the default
 assert pf["books"]["real_dry"]["positions"]["w:tok3"]["shares"] == 20
 
+# health monitor: needs 20 buys, judges the last 20, stops above 1c, then starts over
+hb = {}
+for x in [5.0] + [1.0] * 19: assert not os.path.exists(L.STOP); L.check_health(hb, x)
+assert os.path.exists(L.STOP) and hb["slips"] == []; os.remove(L.STOP)                 # average 1.2c
+for x in [5.0] * 19: L.check_health(hb, x)
+assert not os.path.exists(L.STOP); hb["slips"] = [9.0] + [1.0] * 19; L.check_health(hb, 1.0)
+assert not os.path.exists(L.STOP) and hb["slips"] == [1.0] * 20                        # exactly 1c is fine, and the old 9c is out of the window
+assert "slips" not in pf["books"]["real_dry"]                                          # dry-run fills don't count
+
 os.environ["POLYMARKET_LIVE_TRADING"] = "1"                         # live, with the fake order endpoint
 L.buy(pf, "w:tok", base("g2"), "aec-g2", True, 0.55, fills.append)
 assert calls[-1] == "/v1/orders" and os.path.exists(L.STOP), calls   # ambiguous result -> STOP, no retry
@@ -106,6 +115,11 @@ for junk in (b"<html>", b'{"id": "x", "executions": [{"lastShares": "5"}]}'):
     assert os.path.exists(L.STOP) and not pf["books"]["real"]["positions"], junk
     os.remove(L.STOP)
 L._api = timeout_api
+_send = L.send; L.send = lambda order: ("FILLED", "id0", order["quantity"], 0.57, 0.01, "")   # a real fill reaches the monitor
+pf["books"]["real"]["slips"] = [1.0] * 19
+L.buy(pf, "w:tokh", {**base("g5"), "trader_price": 0.58}, "aec-g5", True, 0.55, fills.append)
+assert "w:tokh" in pf["books"]["real"]["positions"] and "health check" in open(L.STOP).read()   # 2c worse: the bet is recorded, then all orders stop
+os.remove(L.STOP); del pf["books"]["real"]["positions"]["w:tokh"]; L.send = _send
 
 # live sell never sells more than the account holds
 pf["books"]["real"]["positions"]["w:tok"] = {"trader": "t", "title": "A vs B", "us_slug": "aec-g2", "long": True, "shares": 18,
