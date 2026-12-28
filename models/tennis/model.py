@@ -4,7 +4,7 @@
 2. cover(): for each handicap, one regression turns those into a chance (LINES, learned on 2010 on).
 Polymarket US 1 hour out: 815 bets, +6.2% +- 2.6; bought half an hour later +3.0%, at the start -1.6%; at 3h +1.4%, at 6h -0.8%. Displayed prices, size unknown.
 Only earlier days are used. Usage: python models/tennis/model.py -> learn on even years since 2010, replay odd years, then Polymarket US prices. Fresh sportsbook data: python models/history.py tennis_pinnacle tennis_events."""
-import os
+import os, sys
 os.environ.setdefault("OMP_NUM_THREADS", "1"); os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import unicodedata
 from collections import defaultdict
@@ -129,20 +129,20 @@ def key(name, tour):
     return [tour + "".join(t[k:]) + t[0][0] for k in range(1, len(t))]
 
 
-def prices(d):
+def prices(d, file="us_prices"):
     """Every spread market with its match's inputs as of that day. d = matches()."""
-    m = pd.read_csv("data/tennis/us_prices.csv.gz"); ev = m[m.type == "match_winner"].drop_duplicates("event").copy(); ev["tour"] = ev.event.str[:3]
+    m = pd.read_csv(f"data/tennis/{file}.csv.gz"); ev = m[m.type == "match_winner"].drop_duplicates("event").copy(); ev["tour"] = ev.event.str[:3]
     known = {clean(p): p for p in pd.concat([d.p1, d.p2]).unique()}
     for n in ("1", "2"): ev["p" + n] = seat(ev["team" + n], ev.tour, known)
-    ev["bo5"] = ev.event.map(m[m.type == "match_total_games"].groupby("event").line.max()).ge(33) & (ev.tour == "atp") * 1.0; ev["day"] = pd.to_datetime(ev.start, utc=True).dt.tz_localize(None).dt.normalize()
+    ev["bo5"] = ev.bo5 if "bo5" in ev else ev.event.map(m[m.type == "match_total_games"].groupby("event").line.max()).ge(33) & (ev.tour == "atp") * 1.0; ev["day"] = pd.to_datetime(ev.start, utc=True).dt.tz_localize(None).dt.normalize()
     ev = ev[ev.p1.notna() & ev.p2.notna()]; ev = ev[ev.p1 != ev.p2]; pair = lambda z: np.where(z.p1 < z.p2, z.p1 + z.p2, z.p2 + z.p1)
     # The same match in the results: gives the surface, and its local date, which for US night matches is a day before the UTC one (else a match's own result would feed its ratings).
     z = d[d.day >= ev.day.min() - pd.Timedelta(9, "D")]; f = ev[["event", "day"]].assign(pair=pair(ev)).merge(pd.DataFrame({"pair": pair(z), "on": z.day, "surf": z.surf}), on="pair"); f = f[(f.on - f.day).dt.days.between(-3, 3)]
     f = f.assign(off=abs((f.on - f.day).dt.days)).sort_values("off"); ev["surf"] = ev.event.map(f.drop_duplicates("event").set_index("event").surf); ev["day"] = ev.event.map(f.groupby("event").on.min()).fillna(ev.day).where(lambda x: x < ev.day, ev.day)
-    where = ev.event.map(pd.read_csv("data/tennis/us_events.csv.gz").set_index("event").tournament); ev["surf"] = ev.surf.fillna(where.map(ev.groupby(where).surf.agg(lambda x: x.mode().iloc[0] if x.notna().any() else None))).fillna("H")
+    where = ev.tournament if "tournament" in ev else ev.event.map(pd.read_csv("data/tennis/us_events.csv.gz").set_index("event").tournament); ev["surf"] = ev.surf.fillna(where.map(ev.groupby(where).surf.agg(lambda x: x.mode().iloc[0] if x.notna().any() else None))).fillna("H")
     rows = ev[["event", "tour", "p1", "p2", "day", "surf"]].assign(bo5=ev.bo5.astype(float), done=False, q=np.nan, won=np.nan)
     x = table(pd.concat([d, rows]).sort_values("day", kind="stable").reset_index(drop=True)); x.attrs = {}; x = x[x.event.notna()].set_index("event")[["bo5", "wta", "elo", "tight", "dom", "long", "margin", "n", "day", "tour", "surf"]]
-    s = m[m.type == "match_games_spread"].merge(x, left_on="event", right_index=True); w = ev.set_index("event")
+    s = m[m.type == "match_games_spread"].drop(columns="bo5", errors="ignore").merge(x, left_on="event", right_index=True); w = ev.set_index("event")
     return s, w
 
 
@@ -170,8 +170,22 @@ def replay(x, W, W0, knows=0.0):
     return x.assign(cost=np.where(long, a_, b_)[i, k], pay=np.where(long, Y, ~Y)[i, k] * 100.0, ev=e[i, k])[z]
 
 
+def kalshi(raw, ok):
+    """The rule that made +6.2% on Polymarket US from July, unchanged, on ATP matches of May and June 2026 at Kalshi's prices with Polymarket US's fee. Weights
+    come from matches before May 1. Written before any result was seen: 1h before the start is the verdict, 6h and 3h are for comparison.
+    A match over in under 3 minutes a game after its listed start was already being played, so it is dropped."""
+    t = ok[ok.day < "2026-05-01"]; W, W0 = learn(t), learn(t, []); s, w = prices(raw, "kalshi_prices"); z = raw[(raw.day >= "2026-04-25") & raw.done]; near = {}
+    for a, b, day, n in zip(z.p1, z.p2, z.day, z.total): near.setdefault(frozenset((a, b)), []).append((day, n))
+    games = pd.Series([next((n for day, n in near.get(frozenset((a, b)), []) if abs((day - on).days) <= 3), np.nan) for a, b, on in zip(w.p1, w.p2, w.day)], w.index); live = w.minutes < 3 * games
+    print("matches", len(w), "| no score to check the start time", int(games.isna().sum()), "| already being played", int(live.sum())); s = s[~s.event.map(live)]
+    for h in ("6", "3", "1"):
+        for n, w_, hb in (("model", W, HABITS), ("odds only", W0, [])): one, _ = bets(s, w, w_, h, hb); print(f"Kalshi {h}h before, {n}: {show(one[one.ev >= MIN_EV])} | of {len(one)} matches with a usable spread price")
+
+
 if __name__ == "__main__":
-    raw = with_pinnacle(matches()); d = table(raw.copy()); d.attrs = {}; ok = d[d.done & d.q.notna() & (d.n >= 10)]; t = ok[ok.year.isin(EVEN)]; W, W0 = learn(t), learn(t, [])
+    raw = with_pinnacle(matches()); d = table(raw.copy()); d.attrs = {}; ok = d[d.done & d.q.notna() & (d.n >= 10)]
+    if sys.argv[1:] == ["kalshi"]: kalshi(raw, ok); sys.exit()
+    t = ok[ok.year.isin(EVEN)]; W, W0 = learn(t), learn(t, [])
     for name, x in (("main tour", ok[(ok.year % 2 == 1) & (ok.year > 2010) & ~ok.extra.astype(bool)]), ("Challengers and qualifying", ok[(ok.year % 2 == 1) & (ok.year > 2010) & ok.extra.astype(bool)])):
         for knows in (0, .5):
             b = replay(x, W, W0, knows); print(f"odd years, {name}, market knows {knows:.0%} of our edge: {show(b)}"); print("   ", " | ".join(f"{y}: {show(b[b.tour == y])}" for y in ("atp", "wta")))

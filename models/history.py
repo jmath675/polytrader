@@ -186,6 +186,60 @@ def nhl_us(): us_games("nhl", dt.date(2025, 10, 28), dt.datetime.now(dt.timezone
 def cbb_us(): us_games("cbb", dt.date(2025, 11, 1), dt.date(2026, 4, 10), "data/cbb/us_prices_2026.csv.gz", [48, 36, 27, 24, 21, 18, 15, 12, 9, 6, 5, 4, 3, 2, 1, .5, 0])
 
 
+
+def tennis_kalshi(first="2026-04-01", last="2026-07-01", only=None):
+    """Kalshi's ATP game spreads and match winners from before Polymarket US listed spreads (Jul 2026), in the columns of data/tennis/us_prices.csv.gz.
+    Kalshi's own start times are hours off, so the start is Polymarket US's for the same match; a match without one is left out."""
+    sys.path[:0] = ["models/nfl", "models/tennis"]; import us_prices as N, model as T
+    H = [12, 9, 6, 4, 3, 2, 1, 0]; ts = lambda x: int(dt.datetime.fromisoformat(x.replace("Z", "+00:00")).timestamp()); http, gone = requests.Session(), []
+    def get(path, **q):
+        for i in range(12):
+            r = http.get("https://api.elections.kalshi.com/trade-api/v2/historical/" + path, params=q, timeout=30)
+            if r.status_code == 404: gone.append(path); return {}
+            if r.status_code != 429 and r.status_code < 500: r.raise_for_status(); return r.json()
+            time.sleep(min(1.5 ** i, 15))
+        raise RuntimeError(path)
+    ms, c = [], None
+    while True:
+        j = get("markets", series_ticker="KXATPGSPREAD", limit=1000, **({"cursor": c} if c else {})); ms += j["markets"]; c = j.get("cursor")
+        if not c: break
+    ms = [m for m in ms if first <= m["close_time"] < last]; g = {}
+    for m in ms: g.setdefault(m["event_ticker"], []).append(m)
+    def day(d):
+        o, off = [], 0
+        while True:
+            p = N.get("events", limit=100, offset=off, tagSlug="atp", endDateMin=f"{d}T00:00:00Z", endDateMax=f"{d + dt.timedelta(1)}T00:00:00Z").get("events") or []; off += 100
+            for e in p:
+                m = next((m for m in e.get("markets") or [] if m["sportsMarketType"] in ("moneyline", "tennis_match_winner") and m.get("gameStartTime")), None); t = [x["name"] for x in e.get("teams") or []]
+                if m and len(t) == 2: o.append((e["slug"].removeprefix("aec-"), ts(m["gameStartTime"]), *t))
+            if len(p) < 100: return o
+    a, b = dt.date.fromisoformat(first), dt.date.fromisoformat(last)
+    with ThreadPoolExecutor(12) as ex: U = sorted({x for o in ex.map(day, [a + dt.timedelta(n) for n in range((b - a).days + 3)]) for x in o})
+    d = T.matches(); known = {T.clean(p): p for p in pd.concat([d.p1, d.p2]).unique()}; ids = lambda x, y: tuple(map(str, T.seat([x, y], ["atp"] * 2, known))); near = {}
+    for x in U: near.setdefault(frozenset(ids(*x[2:])), []).append(x)
+    games = []
+    for k, v in g.items():
+        rule = v[0]["rules_primary"]; one, two = re.search(r"in the (.+?) vs (.+?) professional", rule).groups(); end = ts(v[0]["close_time"]); hit = [x for x in near.get(frozenset(ids(one, two)), []) if end - 30 * 3600 < x[1] < end]
+        where = re.search(r"match in the \d{4} (.+?), then", rule)[1]
+        if hit: x = max(hit, key=lambda x: x[1]); games.append((k, v, one, two, x[1], x[0], where))
+    print("Kalshi matches", len(g), "with a start time", len(games), flush=True); games = games[:only]
+    def quote(ticker, start, flip):
+        """Cents to buy yes and no by hour, from the last hourly quote at or before it; flip swaps the two."""
+        c = sorted(get(f"markets/{ticker}/candlesticks", start_ts=start - 25 * 3600, end_ts=start, period_interval=60).get("candlesticks") or [], key=lambda c: c["end_period_ts"]); o = {}
+        for h in H:
+            q = [x for x in c if x["end_period_ts"] <= start - h * 3600]; f = lambda k: q[-1].get(k, {}).get("close") if q else None; ask, bid = f("yes_ask"), f("yes_bid")
+            y, n = (None if ask is None else round(100 * float(ask), 1)), (None if bid is None else round(100 - 100 * float(bid), 1)); o[f"l_{h}"], o[f"s_{h}"] = (n, y) if flip else (y, n)
+        return o
+    def row(a):
+        (k, v, one, two, start, event, where), m = a; base = dict(event=event, start=dt.datetime.fromtimestamp(start, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), team1=one, team2=two, minutes=round((ts(v[0]["close_time"]) - start) / 60), tournament=re.split(r" Qualif| Round| Quarter| Semi| Final", where)[0], bo5=bool(re.search("Open|Wimbledon", where)) and "Qualif" not in where)
+        first = f"in favor of {one} " in (m or v[0])["rules_primary"]; t = (m or v[0])["ticker"]
+        if m is None: t = re.sub(r"\d+$", "", t).replace("KXATPGSPREAD", "KXATPMATCH"); return base | dict(slug=t, type="match_winner") | quote(t, start, not first)
+        won = {"yes": 1.0, "no": 0.0}.get(m["result"], float(m.get("settlement_value_dollars") or "nan")); x = float(m["floor_strike"])
+        return base | dict(slug=t, type="match_games_spread", title=m["title"], line=-x if first else x, won=won if first else 1 - won) | quote(t, start, not first)
+    with ThreadPoolExecutor(4) as ex: o = pd.DataFrame(list(ex.map(row, [(x, m) for x in games for m in [None] + x[1]])))
+    o.to_csv("data/tennis/kalshi_prices.csv.gz", index=False); print("saved", len(o), o.event.nunique(), "matches", o.start.min(), o.start.max(), "| price files not found:", len(gone), "| winner quoted 1h before:", int((o.type.eq("match_winner") & o.l_1.notna()).sum()))
+
+
 if __name__ == "__main__":
     for f in sys.argv[1:]:
         try: globals()[f]()
