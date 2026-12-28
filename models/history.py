@@ -47,56 +47,48 @@ def nhl_odds():
 
 
 def nhl_games():
-    """api.nhle.com: every team-game (goals, shots, power plays) and goalie-game since 2005-06. moneypuck.com: expected goals for every team-game."""
-    base = "https://api.nhle.com/stats/rest/en/"
-    def page(a):
-        kind, season, start = a; r = get(base + kind, isAggregate="false", isGame="true", start=start, limit=100, sort='[{"property":"gameId","direction":"ASC"},{"property":"%s","direction":"ASC"}]' % ("teamId" if kind[0] == "t" else "playerId"), cayenneExp=f"seasonId={season} and gameTypeId in (2,3)")
-        return r.json() if r is not None else {"data": [], "total": 0}
-    for kind, name in (("team/summary", "team_games"), ("goalie/summary", "goalie_games")):
-        out = []
-        for y in range(2005, 2027):
-            s = f"{y}{y + 1}"; first = page((kind, s, 0)); n = first.get("total") or 0; rows = list(first["data"])
-            with ThreadPoolExecutor(4) as ex: rows += [x for p in ex.map(page, [(kind, s, k) for k in range(100, n, 100)]) for x in p["data"]]
-            print("NHL", name, s, len(rows), "of", n); out.append(pd.DataFrame(rows).assign(season=y + 1))
-        pd.concat(out, ignore_index=True).to_csv(f"data/nhl/{name}.csv.gz", index=False)
+    """moneypuck.com: goals, shots and expected goals for every team-game since 2008-09."""
     r = get("https://moneypuck.com/moneypuck/playerData/careers/gameByGame/all_teams.csv")
     if r is not None and "," in r.text[:200]:
         d = pd.read_csv(io.StringIO(r.text)); d = d[d.situation.isin(["all", "5on5"])]; keep = [c for c in d if c in ("team", "season", "gameId", "opposingTeam", "home_or_away", "gameDate", "situation", "playoffGame", "iceTime") or re.fullmatch(r"(xGoals|scoreVenueAdjustedxGoals|flurryScoreVenueAdjustedxGoals|shotAttempts|goals|highDangerxGoals|penalityMinutes)(For|Against)", c)]
         d[keep].to_csv("data/nhl/xg.csv.gz", index=False); print("xG", d[keep].shape, d.season.min(), d.season.max())
 
 
-def nhl_recent(first=dt.date(2018, 10, 1)):
-    """Action Network: the last line before each game since 2018-19, and the opener (book 30) where they kept it, from about late 2024."""
+def nhl_recent(first=dt.date(2021, 10, 1)):
+    """ESPN: score, starting date and each sportsbook's opening and closing moneyline, puck line and total, 2021-22 on."""
     def day(d):
-        r = get("https://api.actionnetwork.com/web/v2/scoreboard/nhl", bookIds="15,30,68,69", date=f"{d:%Y%m%d}"); out = []
-        for g in (r.json().get("games") or [] if r is not None else []):
-            t = {x["id"]: x["abbr"] for x in g["teams"]}; b = g.get("boxscore") or {}; go = b.get("goalies") or {}
-            x = dict(game=g["id"], start=g["start_time"], status=g["status"], type=g.get("type"), home=t.get(g["home_team_id"]), away=t.get(g["away_team_id"]), home_goals=b.get("total_home_points"), away_goals=b.get("total_away_points"), periods=len(b.get("linescore") or []),
-                     home_goalie=((go.get("home") or {}).get("starting_id")), away_goalie=((go.get("away") or {}).get("starting_id")), **{"c_" + k: v for k, v in ((b.get("latest_odds") or {}).get("game") or {}).items()})
-            for bk, nm in (("30", "o"), ("15", "avg"), ("68", "b68"), ("69", "b69")):
-                for k, v in (((g.get("markets") or {}).get(bk) or {}).get("event") or {}).items():
-                    if k in ("spread", "total", "moneyline"):
-                        for q in v: x[f"{nm}_{k}_{q['side']}"], x[f"{nm}_{k}_{q['side']}_line"] = q.get("odds"), q.get("value")
+        r = get("https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard", dates=f"{d:%Y%m%d}"); out = []
+        for e in (r.json().get("events") or [] if r is not None else []):
+            c = e["competitions"][0]; t = {x["homeAway"]: x for x in c["competitors"]}
+            out.append(dict(event_id=e["id"], start=e["date"], type=e["season"]["type"], status=c["status"]["type"]["name"], periods=c["status"].get("period"), **{f"{h}{k}": v for h, x in t.items() for k, v in (("", x["team"]["abbreviation"]), ("_goals", x.get("score")))}))
+        return out
+    def odds(g):
+        r = get(f"https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/events/{g['event_id']}/competitions/{g['event_id']}/odds"); out = []
+        american = lambda q, *k: next((v for v in [((q.get(a) or {}).get("american")) for a in k] if v is not None), None)
+        for o in (r.json().get("items") or [] if r is not None else []):
+            x = {**g, "book": (o.get("provider") or {}).get("name"), "total": o.get("overUnder"), "spread": o.get("spread"), "over": o.get("overOdds"), "under": o.get("underOdds")}
+            for w in ("open", "close"):
+                x[f"{w}_total"], x[f"{w}_over"], x[f"{w}_under"] = [american((o.get(w) or {}), k) for k in ("total", "over", "under")]
+                for h in ("home", "away"):
+                    q = (o.get(h + "TeamOdds") or {}); z = q.get(w) or {}; x[f"{w}_{h}_ml"], x[f"{w}_{h}_spread"], x[f"{w}_{h}_spread_odds"] = [american(z, k) for k in ("moneyLine", "pointSpread", "spread")]
+                    x[f"{h}_ml"], x[f"{h}_spread_odds"] = q.get("moneyLine"), q.get("spreadOdds")
             out.append(x)
         return out
-    today = dt.datetime.now(dt.timezone.utc).date(); days = [d for d in (first + dt.timedelta(n) for n in range((today - first).days)) if d.month not in (8,) or d.year == 2020]
-    with ThreadPoolExecutor(6) as ex: d = pd.DataFrame([x for q in ex.map(day, days) for x in q])
-    d.drop_duplicates("game").to_csv("data/nhl/lines_recent.csv.gz", index=False); print("NHL recent", len(d), "closing", d.c_total.notna().sum(), "openers", d.get("o_moneyline_home", pd.Series(dtype=float)).notna().sum())
+    today = dt.datetime.now(dt.timezone.utc).date(); days = [d for d in (first + dt.timedelta(n) for n in range((today - first).days)) if d.month not in (7, 8, 9)]
+    with ThreadPoolExecutor(6) as ex:
+        G = [x for q in ex.map(day, days) for x in q]; print("NHL ESPN games", len(G)); G = list({g["event_id"]: g for g in G if g["type"] in (2, 3)}.values())
+        d = pd.DataFrame([x for q in ex.map(odds, G) for x in q])
+    d.to_csv("data/nhl/lines_recent.csv.gz", index=False); print("NHL recent", d.event_id.nunique(), "games", d.groupby(d.start.str[:4]).open_home_ml.agg(["size", "count"]).to_dict(), d.book.value_counts().head(6).to_dict())
 
 
 def tennis():
-    """tennis-data.co.uk: every main-tour match with set scores, surface, ranking and match-winner odds (ATP 2001 on, WTA 2007 on)."""
-    for tour, first in (("atp", 2001), ("wta", 2007)):
-        out = []
-        for y in range(first, 2027):
-            for e in ("xlsx", "xls"):
-                r = get(f"http://www.tennis-data.co.uk/{y}{'w' if tour == 'wta' else ''}/{y}.{e}")
-                if r is None: continue
-                try: t = pd.read_excel(io.BytesIO(r.content))
-                except Exception as x: print("BAD", tour, y, repr(x)[:80]); continue
-                out.append(t.assign(year=y).rename(columns=lambda c: str(c).strip())); print("tennis", tour, y, t.shape); break
-            time.sleep(1)
-        if out: pd.concat(out, ignore_index=True).to_csv(f"data/tennis/{tour}.csv.gz", index=False)
+    """Main-tour matches with set scores, rankings, surface and match-winner odds: tennis-data.co.uk's yearly files, as mirrored in github.com/narvall018/tennis_modele. Plus that repo's serve and return stats."""
+    base = "https://raw.githubusercontent.com/narvall018/tennis_modele/HEAD/data/raw/"
+    for tour, first in (("atp", 2000), ("wta", 2007)):
+        for path, name in ((f"tennis_data/{tour}_odds_{first}_current.csv.gz", tour), (f"tennis_mylife/{tour}_matches_2000_current.csv.gz", tour + "_stats")):
+            r = get(base + path)
+            if r is None: continue
+            d = pd.read_csv(io.BytesIO(r.content), compression="gzip", low_memory=False); print("tennis", name, d.shape, list(d.columns)[:60]); d.to_csv(f"data/tennis/{name}.csv.gz", index=False)
 
 
 def tennis_prices(first=dt.date(2026, 7, 1)):
