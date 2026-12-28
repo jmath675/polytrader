@@ -18,7 +18,7 @@ Copies the trades of consistently profitable Polymarket traders on Polymarket US
 - Resolved markets settle at $1 or $0.
 - Each copy records whether the event is also listed on **Polymarket US**, and at what price.
 
-**Books:** defined in `polytrader/config.py` (`BOOKS`); empty since the clean start on Dec 27 2026, so nothing is copied.
+**Books:** defined in `polytrader/config.py` (`BOOKS`).
 A book removed from `config.py` stops buying and holds its open bets to settlement.
 
 ## Sectors (Dec 20)
@@ -31,8 +31,7 @@ that are off (logged as `SKIP sector off: ...`). `python -m backtest.sectors` wr
 The API can sell a position any time (it already mirrors trader sells). `polytrader/cashout.py` sells nothing: each full
 cycle it reads the US best bid for every open bet in the live books and the real book, and at settlement writes a row
 to `state/cashout.csv` with the lowest/highest bid and what selling at the first touch of 5/10/15/20/30c would have
-changed vs holding (`saved_X`, after the fee, limited to the shares bid). The **cashout-backtest** workflow runs
-`backtest/cashout.py` on all settled US-gated copies (traded prices, so optimistic) and commits `backtest/cashout_results.csv`.
+changed vs holding (`saved_X`, after the fee, limited to the shares bid).
 
 ## Polymarket US terms
 

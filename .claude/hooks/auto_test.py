@@ -5,16 +5,20 @@ import json, os, subprocess, sys
 TESTS = {
     "polytrader/live_orders.py": ["test_live_orders"],
     "polytrader/config.py": ["test_live_orders", "test_backtest"],
-    "shared/us.py": ["test_backtest", "test_model_bets"],
+    "shared/us.py": ["test_us_match", "test_backtest", "test_model_bets"],
     "shared/api.py": ["test_backtest"],
     "models/model_bets.py": ["test_model_bets"],
+    "polytrader/run.py": ["test_us_match", "test_records"],
     "polytrader/trust.py": ["test_trust"],
     "polytrader/conviction.py": ["test_conviction"],
     "polytrader/sectors.py": ["test_sectors"],
     "backtest/sectors.py": ["test_sectors"],
     "backtest/engine.py": ["test_backtest", "test_live_test"],
     "backtest/live_test.py": ["test_live_test"],
-    "tools/profiles.py": ["test_profiles"],
+    "polytrader/cashout.py": ["test_cashout"],
+    "polytrader/trader_bets.py": ["test_trader_bets"],
+    "backtest/records.py": ["test_records"],
+    "models/odds.py": ["test_odds"],
 }
 
 def tests_for(path, root):

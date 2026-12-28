@@ -1,6 +1,6 @@
 """One-off downloads for the NHL and tennis models: results, stats and old betting lines -> data/nhl, data/tennis. Run by sports-history.yml.
 A site whose robots.txt bars AI crawlers is skipped. Usage: python models/history.py nhl_odds nhl_games nhl_recent tennis tennis_prices"""
-import datetime as dt, io, os, re, sys, time
+import datetime as dt, io, re, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from urllib import robotparser
 from urllib.parse import urlparse

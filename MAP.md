@@ -12,8 +12,7 @@ Find the row for your task and open only those files. Current state: `STATE.md`.
 | Dashboard | `polytrader/dashboard.py`, `dashboard_template.html`. Traders tab: `polytrader/trader_bets.py`; Extended tab: `backtest/extended.py`. `trader-bets.yml` runs both daily into the `trader-bets` branch |
 | Who the bot may copy | `backtest/records.py` writes `state/records.json` |
 | Betting ideas and their tests | `backtest/ideas/`, `live_test.py`, `engine.py`; skill `run-backtest` |
-| Model tests, one sport | `models/{nfl,cbb,nba}/tests/<name>.py`, run from the repo root |
-| Model tests, several sports | `models/tests/`: `all_in`, `confidence`, `multi_source`, `price_moves`, `round3` |
+| **Results of every test, ranked** | `results.csv`: one row a test, edited in place. `run` says how to redo it (removed scripts come back with `git show`) |
 | Model paper bets | `models/model_bets.py` (hourly, `model-bets.yml`) |
 | NFL model | `models/nfl/predict.py`, `stakes.py` (locked playoff seeds) |
 | NFL model with no betting lines | `models/nfl/independent.py` -> `state/nfl_independent.csv` (`nfl-independent.yml`); saved inputs `ir`, `salaries` in `data/nfl/`; 2026 opening and closing spreads in `open_lines.csv` |

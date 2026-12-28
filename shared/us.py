@@ -121,9 +121,11 @@ def us_match(event_slug, market_slug, outcome):
     ev = _us_cache[event_slug]
     if not ev:
         return False, "", ""
-    if "team-total" in (market_slug or ""):
-        return True, "(event listed, market not matched)", ""  # team totals: no reliable US mapping yet
+    if re.search(r"team-total|-([1-4]q|2h)-(spread|total)-", market_slug or ""):
+        return True, "(event listed, market not matched)", ""  # team totals, quarters, second halves: no reliable US mapping yet
     best, side = _spread_pick(ev, market_slug, outcome)
+    if best is None and re.search(r"-spread-(home|away)-", market_slug or ""):   # a near match could be the other side of the line
+        return True, "(event listed, market not matched)", ""
     t = re.search(r"-(1h-)?total-(\d+)pt(\d)$", market_slug or "")
     if best is None and t:  # game total: same line in the full-game (or first-half) total market
         x, typ = float(f"{t[2]}.{t[3]}"), ("first_half_total" if t[1] else "full_game_total")

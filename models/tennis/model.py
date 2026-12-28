@@ -6,9 +6,8 @@ Polymarket US 1 hour out: 815 bets, +6.2% +- 2.6; bought half an hour later +3.0
 Only earlier days are used. Usage: python models/tennis/model.py -> learn on even years since 2010, replay odd years, then Polymarket US prices. Fresh sportsbook data: python models/history.py tennis_pinnacle tennis_events."""
 import os
 os.environ.setdefault("OMP_NUM_THREADS", "1"); os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
-import sys, unicodedata
+import unicodedata
 from collections import defaultdict
-from concurrent.futures import ProcessPoolExecutor
 import numpy as np, pandas as pd
 EVEN = range(2010, 2027, 2)
 LINES = [-7.5, -6.5, -5.5, -4.5, -3.5, -2.5, -1.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5]

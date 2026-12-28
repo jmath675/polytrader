@@ -17,12 +17,12 @@ d = a[a.close_m.notna()].head(3).assign(open_ml_h=100, open_ml_a=-120, real_m=[1
 o = H.picks(d, {"m_open": [0.0, float(np.log(1.5) - np.log(f / (1 - f)))]}, "m", "open"); assert abs(o.ev - .2).max() < 1e-9 and list(o.roi) == [1, -1, 0]
 
 # tennis: later matches never change earlier inputs; player 1 and player 2 are interchangeable; bigger handicaps are easier to cover
-m = T.with_pinnacle(T.matches()); m["extra"] = m.extra.astype(bool); m = m[m.day.dt.year.between(2005, 2012)].reset_index(drop=True); x = T.table(m.copy()); m2 = m.copy(); k = m2.day >= "2012-03-01"; m2.loc[k, "margin"] = rng.permutation(m2.loc[k, "margin"]); m2.loc[k, "won"] = 1 - m2.loc[k, "won"]; y = T.table(m2)
+r = T.with_pinnacle(T.matches()); m = r[r.day.dt.year.between(2005, 2012)].reset_index(drop=True); x = T.table(m.copy()); m2 = m.copy(); k = m2.day >= "2012-03-01"; m2.loc[k, "margin"] = rng.permutation(m2.loc[k, "margin"]); m2.loc[k, "won"] = 1 - m2.loc[k, "won"]; y = T.table(m2)
 C = ["elo", "dom", "tight", "long"]; assert abs(x[C] - y[C])[~k | (m.day == "2012-03-01")].max().max() < 1e-9 < .01 < abs(x[C] - y[C])[k].max().max()
 x.attrs = {}; W = T.learn(x); q = x[x.q.notna()].head(500); p = np.column_stack([T.cover(q, W, L) for L in T.LINES])
 assert abs(T.cover(T.mirror(q), W, 4.5) - (1 - T.cover(q, W, -4.5))).max() < 1e-9 and (np.diff(p.mean(0)) > 0).all()
 # Polymarket matches: flipping a match's own result never moves its own ratings (US night matches carry the next day's UTC date)
-r = T.with_pinnacle(T.matches()); k = r.day.between("2026-08-10", "2026-08-13"); ev = pd.read_csv("data/tennis/us_prices.csv.gz", usecols=["event", "start"]).drop_duplicates(); s1, w1 = T.prices(r); e = s1.drop_duplicates("event").set_index("event")
+r = r[r.day >= "2025-09-01"].reset_index(drop=True); r.loc[:3000, "day"] = pd.Timestamp("2009-01-01"); k = r.day.between("2026-08-10", "2026-08-13"); s1, w1 = T.prices(r); e = s1.drop_duplicates("event").set_index("event")
 night = w1[(w1.start.str[11:13] < "06") & w1.start.str[:10].between("2026-08-11", "2026-08-14")].iloc[0]; same = k & (((r.p1 == night.p1) & (r.p2 == night.p2)) | ((r.p1 == night.p2) & (r.p2 == night.p1))); assert same.sum() == 1
 r2 = r.copy(); r2.loc[same, "won"] = 1 - r2.loc[same, "won"]; e2 = T.prices(r2)[0].drop_duplicates("event").set_index("event"); assert abs(e.elo[night.name] - e2.elo[night.name]) < 1e-9 and e.surf.isin(list("HCG")).all()
 print("nhl and tennis ok")
