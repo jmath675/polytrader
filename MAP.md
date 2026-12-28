@@ -16,7 +16,7 @@ Find the row for your task and open only those files. Current state: `STATE.md`.
 | Model tests, several sports | `models/tests/`: `all_in`, `confidence`, `multi_source`, `price_moves`, `round3` |
 | Model paper bets | `models/model_bets.py` (hourly, `model-bets.yml`) |
 | NFL model | `models/nfl/predict.py`, `stakes.py` (locked playoff seeds) |
-| NFL model with no betting lines, 2022 on, run by hand | `models/nfl/independent.py` -> `state/nfl_independent.csv` |
+| NFL model with no betting lines, 2022 on, run by hand | `models/nfl/independent.py` -> `state/nfl_independent.csv`; saved inputs `ir`, `salaries`, `team_rates` in `data/nfl/` |
 | CBB model | `models/cbb/v3.py` (daily model), `README.md` |
 | NBA model | `models/nba/pull.py`, `predict.py` |
 | Podcasts, experts | skill `podcast-picks` |

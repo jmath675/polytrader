@@ -20,7 +20,33 @@ assert line(location="Neutral") == 7.0 and line(qb_exp=3.0) == 12.0
 late = g.copy(); late.loc[late.gameday >= asof, "result"] = 99
 assert np.allclose(I.fit(late, asof, 2025, **s)[1], b)                         # later games can't leak in
 assert np.allclose(I.fit(g.assign(spread_line=50.0), asof, 2025, **s)[1], b)   # nor can betting lines
-one = pd.DataFrame([dict(base=3.0, out=1.0, rest=0.0, lock=0.0), dict(base=3.0, out=0.0, rest=7.0, lock=0.0), dict(base=3.0, out=0.0, rest=0.0, lock=1.0)])
-x = I.final(one).values
-assert x[0] < 3 and x[1] > 3 and x[2] < 3                                      # injuries and a locked seed hurt, rest helps
+zero = dict(base=3.0, home_edge=3.0, out=0.0, short=0.0, bye=0.0, lock=0.0, **{k: 0.0 for k in I.MATCH})
+f = lambda **kw: float(I.final(pd.DataFrame([{**zero, **kw}])).iloc[0])
+assert abs(f() - 3) < 1e-9 and abs(f(out=0.05) - 1.5) < 1e-9 and f(short=2.5) < 3 < f(bye=7.0) and f(lock=1.0) < 3   # injuries, short week, locked seed hurt; bye helps
+assert f(gap_pass_yds=0.5) > 3 > f(gap_turnovers=0.5) and f(gap_sacks=0.5) < 3
+
+# rest: home plays Sunday 8:20pm then Thursday 8:15pm (4 days), away had Sunday 1pm 11 days before
+g = pd.DataFrame([["H", "B", "2025-09-14", "20:20"], ["C", "A", "2025-09-07", "20:15"], ["H", "A", "2025-09-18", "20:15"]], columns=["home_team", "away_team", "gameday", "gametime"])
+g = g.assign(season=2025, game_id=list("123"), gameday=pd.to_datetime(g.gameday), home_qb_id="x", away_qb_id="x")
+qb = pd.DataFrame(dict(season=[2025], game_id=["1"], id=["x"], epa=[1.0], dropbacks=[30]))
+p = I.prepare(g, qb, ("home_qb_id", "away_qb_id")).iloc[2]
+assert abs(p.short - 2.5) < 0.01 and abs(p.bye + 4) < 0.01, (p.short, p.bye)
+
+# injuries: a star counts at the 5% cap, a cheap starter for little, injured reserve counts, QBs and later contracts don't
+g = pd.DataFrame(dict(game_id=["1", "2"], season=2025, week=[1, 2], gameday=pd.to_datetime(["2025-09-07", "2025-09-14"]), home_team="H", away_team="A"))
+ids = pd.DataFrame(dict(gsis_id=["star", "cheap", "qb"], pfr_id=["s", "c", "q"]))
+snaps = pd.DataFrame([dict(season=2025, week=1, team="H", pfr_player_id=k, offense_pct=0.0, defense_pct=1.0) for k in "scq"])
+pay = pd.DataFrame(dict(gsis_id=["star", "cheap", "cheap", "qb"], year_signed=[2024, 2023, 2026, 2024], apy_cap_pct=[0.16, 0.01, 0.10, 0.2]))
+row = lambda who, pos, **kw: pd.DataFrame([dict(season=2025, week=2, team="H", gsis_id=who, position=pos, **kw)])
+none = row("star", "DE", report_status="Questionable")
+val = lambda inj=none, ir=row("nobody", "DE"): round(I.missing(g, inj, ir, snaps, ids, pay)[1] * 8, 4)
+assert val() == 0 and val(row("star", "DE", report_status="Out")) == 0.05 and val(row("cheap", "LB", report_status="Out")) == 0.01
+assert val(ir=row("star", "DE")) == 0.05 and val(row("qb", "QB", report_status="Out")) == 0
+
+# matchups: later games can't leak in
+rows = [dict(season=2025, gameday=pd.Timestamp("2025-01-01") + pd.Timedelta(days=k), home_team=T[k % 8], away_team=T[(k * 3 + 1) % 8 if (k * 3 + 1) % 8 != k % 8 else (k + 1) % 8],
+             **{f"{s}_{c}": float(rng.normal() + (k % 8 == 7 and s == "home")) for s in ("home", "away") for c in I.STATS}) for k in range(300)]
+g = pd.DataFrame(rows); te, day = g.iloc[[250]], g.gameday[250]
+late = g.copy(); late.loc[250:, "home_sacks"] = 99
+assert np.allclose(I.matchups(te, g, day, 2025), I.matchups(te, late, day, 2025))
 print("ok")
