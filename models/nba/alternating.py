@@ -28,7 +28,7 @@ def load():
     return G.sort_values(["tip", "game_id"]).reset_index(drop=True), B
 
 
-def features(G, B, rate=.05, carry=.7, fast=.2, slow=.05):
+def features(G, B, rate=.05, carry=.7, fast=.2, slow=.05, pace_rate=.05):
     """(games, players): one row per game, one row per player who played, with inputs known before tip-off."""
     B = B[B.minutes > 0]
     box = {k: v for k, v in B.groupby("game_id")}
@@ -82,7 +82,7 @@ def features(G, B, rate=.05, carry=.7, fast=.2, slow=.05):
             eh, ea = g.home_score / poss - lg["eff"] - adv, g.away_score / poss - lg["eff"] + adv
             r = max(rate, 1 / (min(h["n"], a["n"]) + 12))
             dh, da, dp = eh - h["off"] - a["deff"], ea - a["off"] - h["deff"], pace - lg["pace"] - h["pace"] - a["pace"]
-            h["off"] += r * dh; a["deff"] += r * dh; a["off"] += r * da; h["deff"] += r * da; h["pace"] += r * dp; a["pace"] += r * dp
+            h["off"] += r * dh; a["deff"] += r * dh; a["off"] += r * da; h["deff"] += r * da; rp = max(pace_rate, 1 / (min(h["n"], a["n"]) + 12)); h["pace"] += rp * dp; a["pace"] += rp * dp
             m = 100 * (dh - da); h["form"] += .15 * (m - h["form"]); a["form"] += .15 * (-m - a["form"])
             lg["eff"] += .003 * ((g.home_score + g.away_score) / 2 / poss - lg["eff"]); lg["pace"] += .003 * (pace - lg["pace"])
             for w, o, sc in (("h", "a", g.home_score), ("a", "h", g.away_score)):
