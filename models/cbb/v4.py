@@ -4,7 +4,7 @@
 3. features(): those ratings, how lines and results have moved for each team lately, who played last time, home edge by team.
 4. learn(): one regression puts the line where the closing line should be, a second one nudges it toward how games really end (NUDGE, 7-8 inputs each).
    That is where it disagrees with the book on purpose. Weights: v4_weights.json (python models/cbb/v4.py fit).
-Usage: python models/cbb/v4.py         -> backtest: learn on even seasons 2010-20, score odd seasons 2011-21, then 2024-27 (about 1 minute)
+Usage: python models/cbb/v4.py         -> backtest: learn on even seasons 2010-20, score odd seasons 2011-21, then 2009, 2022 and 2024-27 (about 1 minute)
        python models/cbb/v4.py fit     -> refit the weights on every season with lines
        python models/cbb/v4.py lines   -> data/cbb/model_lines.csv, the lines for the next 3 days (needs ESPN; predict.py runs it daily),
                                             and data/cbb/model_picks.csv, every game where we were VALUE+ points off the book, graded
@@ -23,7 +23,8 @@ RATINGS = ["pre", "res", "mk"]                        # each also gets a weight 
 COLS = ["md", *RATINGS, "home", *(f"{k}{n}" for k in ("gap", "beat") for n in (1, 3, 8)), "line", "edge", "conf", "luck", "two"]
 NUDGE = {"m": ["size", "pre", "edge", "luck", "total", "b2b", "ast", "tz"], "t": ["size", "pre", "luck", "two", "line", "home", "week"]}   # what closing lines get slightly wrong
 WEIGHTS, PICKS, VALUE = "models/cbb/v4_weights.json", "data/cbb/model_picks.csv", 1.5
-EVEN, ODD, RECENT = range(2010, 2021, 2), range(2011, 2022, 2), range(FIRST, LIVE + 1)     # seasons with lines: train, test, already used by older models
+EVEN, ODD, NEW, RECENT = range(2010, 2021, 2), range(2011, 2022, 2), (2009, 2022), range(FIRST, LIVE + 1)     # seasons with lines: train, test, second test, already used by older models
+ALL = [*EVEN, *ODD, *NEW, *RECENT]
 
 
 def rate(g, y, prior, mu, lam, half_life, hca=0.0, hca_pen=50.0):
@@ -396,14 +397,14 @@ def lines(days=3):
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "test"
     if mode == "lines": lines(); sys.exit()
-    d = all_features(*setup(seasons=[*EVEN, *ODD, *RECENT], pre_years=EVEN if mode == "test" else range(2010, 2024)), seasons=[*EVEN, *ODD, *RECENT])
+    d = all_features(*setup(seasons=ALL, pre_years=EVEN if mode == "test" else range(2010, 2024)), seasons=ALL)
     if mode == "fit":
         W = learn(d); d["margin"], d["total"] = price(d, W); W["sd_margin"], W["sd_total"] = spreads(d[d.season >= FIRST])
         json.dump(W, open(WEIGHTS, "w"), indent=1); print("saved", WEIGHTS, "SD", round(W["sd_margin"], 2), round(W["sd_total"], 2)); sys.exit()
     W = learn(d[d.season.isin(EVEN)]); d["margin"], d["total"] = price(d, W)
     l = pd.concat([book_lines(s) for s in d.season.unique()])
     d["open_m"], d["open_t"], (d["real_m"], d["real_t"]) = -d.event_id.map(l.open_spread), d.event_id.map(l.open_total), finals(d)
-    for name, group in (("odd seasons 2011-21", ODD), ("2024-27", RECENT)):
+    for name, group in (("odd seasons 2011-21", ODD), ("2009 and 2022", NEW), ("2024-27", RECENT)):
         x = d[d.season.isin(group)]
         for a, c in (("m", "margin"), ("t", "total")):
             for at in ("open", "close"):

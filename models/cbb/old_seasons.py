@@ -4,7 +4,7 @@
   props    -> data/cbb/hist_props.csv.gz: player prop lines from Nov 2024 (props.py)
   odds DIR -> data/cbb/hist_lines.csv.gz: opening and closing spread and total, 2008-21, from sportsbookreviewsonline.com's yearly files
               (copies: github.com/ajhildebrand/WinLossSequencesSpring24, sportsbookreviewsonline/ncaab/raw_data/sbro_ncaab_<start year>.xlsx, saved as sbro_<year>.xlsx)
-  web      -> data/cbb/hist_lines_new.csv.gz: the same for 2021-22 and 2022-23, read from the site's own pages
+  web      -> adds 2021-22 to hist_lines, read from the site's own page (2022-23 has no table there). Run after odds
 Usage: python models/cbb/old_seasons.py lineups | first | props | web | odds DIR"""
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -93,7 +93,9 @@ def web():
         if "Team" not in [str(c).strip() for c in t.columns]: t = t.iloc[1:].set_axis([str(c).strip() for c in t.iloc[0]], axis=1).reset_index(drop=True)
         print(list(t.columns), len(t)); g = v4.load(s); x = match(sbr(t, s - 1), g.assign(day=g.day.dt.tz_localize(None))); print(s, "games", len(g), "matched", len(x), "open", x.open_spread.notna().sum(), "close", x.close_spread.notna().sum())
         rows.append(x.assign(season=s))
-    if rows: pd.concat(rows).to_csv("data/cbb/hist_lines_new.csv.gz", index=False)
+    if rows:
+        new, old = pd.concat(rows), pd.read_csv("data/cbb/hist_lines.csv.gz")
+        pd.concat([old[~old.season.isin(new.season)], new]).to_csv("data/cbb/hist_lines.csv.gz", index=False)
 
 
 if __name__ == "__main__":
