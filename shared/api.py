@@ -71,6 +71,26 @@ _TAKER = {}  # wallet -> (fetched_ts, set of tx hashes, rows)
 TAKER_LAG_S = 600  # Dec 10: a taken trade shows up in /v2/trades 1-5 min after /activity; wait up to 10 min
 
 
+_QUICK = {}  # transaction -> answer, so several books ask once per cycle
+
+
+def quick_taker(wallet, tx, condition_id, tries=5):
+    """is_taker_fill within seconds: with taker_only=false the feed is 2-3s behind, not 5 min, and lists every fill of a transaction, the
+    taker first (Dec 28: 12,317 of 12,317 on 24 game markets). None = not there yet or only half of it is."""
+    if (wallet, tx) in _QUICK:
+        return _QUICK[wallet, tx]
+    _QUICK[wallet, tx] = None
+    for i in range(tries):
+        rows = [r for r in get(f"{DATA}/trades", {"condition": condition_id, "limit": 500, "taker_only": "false"}).get("data", [])
+                if r.get("transaction_hash") == tx]
+        if len(rows) > 1:
+            _QUICK[wallet, tx] = rows[0]["proxy_wallet"].lower() == wallet.lower()
+            break
+        if i < tries - 1:
+            time.sleep(1)
+    return _QUICK[wallet, tx]
+
+
 def is_taker_fill(wallet, tx, trade_ts):
     """True if this fill was a trade the wallet took itself (it crossed the spread), False if someone hit the
     wallet's resting order. data-api /v2/trades defaults to takerOnly=true, so a taker fill's tx shows up there;

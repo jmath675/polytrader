@@ -55,11 +55,11 @@ jobs:
                 echo "dashboard build failed"; touch /tmp/dash_built
               fi
             fi
-            # wait ~15s before the next full cycle, copying live-feed trades the moment they arrive
-            t=$(( $(date +%s) + 15 ))
+            # wait ~60s before the next full cycle, copying live-feed trades the moment they arrive
+            t=$(( $(date +%s) + 60 ))
             while [ "$(date +%s)" -lt "$t" ]; do
               if [ -s state/live_queue.jsonl ]; then python -m polytrader.run --fast || echo "fast cycle failed"; fi
-              sleep 0.5
+              sleep 0.1
             done
           done
           echo "--- live feed log (last 40 lines)"; tail -40 live.log || true

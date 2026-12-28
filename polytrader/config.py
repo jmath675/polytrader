@@ -24,14 +24,24 @@ MAKER_ORDER_TTL_MIN = 30            # resting limit order at the trader's price 
 US_MODE = True
 
 
-# Paper books. Empty since Dec 27 (Josh: "I want to start clean"). Dropped books hold their open bets to settlement.
+# Paper books. Books dropped Dec 27 (Josh: "I want to start clean") hold their open bets to settlement.
 # A book is a dict of the options run.handle reads; earlier ones are in git history before that date.
-BOOKS = {}
+# Dec 28 (Josh: "put 1,2,3 all into live betting", flat bets): each is also a test in backtest/ideas/. They copy a bettor's first taken buy of an
+# outcome as soon as we see it, when their record in that sport is above min_record cents and the US ask is 1c+ (gap: 2c+) under their price.
+_RECORD = {"start_cash": 10000.0, "stake": 15.0, "mode": "taker", "source": "records", "us_price_gate": True, "max_under": 0.05 + 1e-9,
+           "taker_only": True, "pregame_only": True, "min_minutes_before": 7, "sports_only": True, "one_per_game": True}
+BOOKS = {"top_record": {**_RECORD, "min_record": 1.0, "us_price_tolerance": -0.01},
+         "early_bets": {**_RECORD, "min_record": 0.5, "us_price_tolerance": -0.01, "min_hours_before": 24},
+         "price_gap": {**_RECORD, "min_record": 0.6, "us_price_tolerance": -0.02}}
+RECORDS_MAX_AGE_D = 15   # bettor records refresh on Tuesdays; two missed weeks = copy nobody
+POLL_S = 300             # backup poll of every bettor's trades; the live feed is the fast path
 SLICE_SOURCES = ("scout_slices", "scout_pairs", "scout_sports", "scout_both", "scout_close")
-LIVE_BOOKS = {}   # books whose bets are copied with real money: name -> why
+LIVE_BOOKS = {"top_record": "Best records: 1c+ past edge, US price 1c+ cheaper", "early_bets": "24+ hours before the game, US price 1c+ cheaper",
+              "price_gap": "US price 2c+ cheaper"}   # only bet real money while NEW_REAL_BUYS is True. Books whose bets are copied with real money: name -> why
 # Dec 24 (user chose "Stop real copying, paper only"): False = no new real or dry-run buys. Open real bets still follow their
 # trader's sells and settle.
-NEW_REAL_BUYS = False
+# Dec 28 (Josh: "add all and make the strategies live"): on again, for the three books above.
+NEW_REAL_BUYS = True
 # Dec 15: real-money copies of the live books on Polymarket US (polytrader/live_orders.py). Dry run unless the
 # workflow sets POLYMARKET_LIVE_TRADING=1. Bankroll is the user's Dec 4 plan; the caps are hard limits checked per order.
 REAL = {
@@ -42,6 +52,7 @@ REAL = {
     "max_orders_day": 40,
     "max_open_usd": 900,    # cost of all open real bets
     "day_loss_stop": 150,   # no new buys after the bot's realized P&L drops this much since the day's first order (manual trades ignored)
+    "strategy_stop": 300,   # REAL (Dec 28 user): a strategy whose closed real bets are down this much in total buys no more until Josh says so
     "floor": 1600,          # account value below this sets the STOP file (needs a human to restart)
     "min_gap_s": 2,         # seconds between orders
 }

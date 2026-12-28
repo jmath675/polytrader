@@ -40,7 +40,7 @@ All books copy only bets whose market is also listed on Polymarket US and pay th
 
 ## Backtest suite (`backtest/`)
 An idea is one file in `backtest/ideas/` (copy `_template.py`), 3 at most. `python -m backtest.live_test` scores each on bets placed
-after it was written, by the closing price, at real Polymarket US asks 5 minutes after the bettor with the US API taker fee, and
+after it was written, by the closing price, at real Polymarket US asks right after the bettor with the US API taker fee, and
 writes `ideas.csv`. The **backtest-history** workflow adds new bets and runs it every Tuesday. Ideas tested before Dec 27 2026 are in `archive/`.
 
 `python3 tools/test_backtest.py` checks the engine (fee, gate, no look-ahead). To rebuild the data from

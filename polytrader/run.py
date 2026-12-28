@@ -151,6 +151,8 @@ def book_wallets(name, cfg):
     scout = load(os.path.join(C.STATE, "scout.json"), {})
     if cfg.get("source") == "scout":
         return {w: v["name"] for w, v in scout.get("pool", {}).items()}
+    if cfg.get("source") == "records":
+        return {x["wallet"]: x["name"] for x in good_records(cfg)}
     if cfg.get("source") in C.SLICE_SOURCES:
         return {x["wallet"]: x["name"] for x in load(os.path.join(C.STATE, cfg["source"] + ".json"), {}).get("slices", [])}
     if cfg.get("source") == "scout_us":
@@ -167,6 +169,23 @@ def book_wallets(name, cfg):
     if cfg.get("include_promoted"):
         wallets.update({w: v["name"] for w, v in scout.get("promoted", {}).items()})
     return wallets
+
+
+def good_records(cfg):
+    """Bettor + sport pairs above the book's min_record (state/records.json, written weekly by backtest/records.py). None once it is stale."""
+    r = load(os.path.join(C.STATE, "records.json"), {})
+    if now_ts() - r.get("updated_ts", 0) > C.RECORDS_MAX_AGE_D * 86400:
+        return []
+    return [x for x in r["slices"] if x["record"] > cfg["min_record"]]
+
+
+# market slugs the old bets cover: moneyline, a soccer team or draw, and spreads and totals, full game or first half
+TESTED = re.compile(r"(1h-)?(moneyline|spread-(home|away)-\d+pt\d+|total-\d+pt\d+)|draw|[a-z]{3}|")
+
+
+def tested_market(tr):
+    ev, slug = tr.get("event_slug") or "?", tr.get("slug") or ""
+    return slug.startswith(ev) and bool(TESTED.fullmatch(slug[len(ev):].lstrip("-")))
 
 
 def real_wallets():
@@ -206,6 +225,39 @@ def skip_slices(wallet):
     return out
 
 
+def first_time(pf, ckey, tr):
+    """False if this book already handled the trade (the live feed and the backup poll both see it)."""
+    done = pf.setdefault("done", {})
+    k = f"{ckey}:{tr.get('transaction_hash', '')}:{tr['token_id']}:{tr['side']}"
+    if k in done: return False
+    done[k] = tr["timestamp"]
+    return True
+
+
+def live_trades(pf):
+    """0: trades seen on the live feed (about 1s after they happen), handled right away. Also called between a full cycle's slow steps."""
+    queued = drain_queue()
+    for wallet, tr in queued:
+        for bname, cfg in C.BOOKS.items():
+            names = {w.lower(): (w, n) for w, n in book_wallets(bname, cfg).items()}
+            if wallet not in names: continue
+            w, trader = names[wallet]
+            ckey = f"{bname}:{w}"
+            if ckey not in pf["cursor"] or tr["timestamp"] <= pf["cursor"][ckey] or not first_time(pf, ckey, tr): continue   # only the poll moves the cursor, so it still finds what the feed missed
+            try:
+                handle(pf["books"][bname], bname, cfg, w, trader, tr)
+            except Exception as e:
+                print(f"[{bname}] {trader}: live trade error on {tr.get('title')}: {e}")
+        print(f"live: {tr.get('side')} {tr.get('title', '')[:40]} handled {now_ts() - tr['timestamp']:.1f}s after the trade")
+    return queued
+
+
+def catch_up(pf):
+    """Between a full cycle's slow steps: handle what the live feed has queued since, sells included."""
+    q = live_trades(pf)
+    if q: live_orders.follow_sells(pf, log_fill, q)
+
+
 def main(fast=False):
     os.makedirs(C.STATE, exist_ok=True)
     global _PF, SECTORS_OFF
@@ -220,21 +272,7 @@ def main(fast=False):
     pf["cursor"] = {k: v for k, v in pf["cursor"].items() if k in current}
     t0 = now_ts()
 
-    # 0: trades seen on the live feed (about 1s after they happen), handled right away
-    queued = drain_queue()
-    for wallet, tr in queued:
-        for bname, cfg in C.BOOKS.items():
-            names = {w.lower(): (w, n) for w, n in book_wallets(bname, cfg).items()}
-            if wallet not in names: continue
-            w, trader = names[wallet]
-            ckey = f"{bname}:{w}"
-            if ckey not in pf["cursor"] or tr["timestamp"] <= pf["cursor"][ckey]: continue
-            pf["cursor"][ckey] = tr["timestamp"]
-            try:
-                handle(pf["books"][bname], bname, cfg, w, trader, tr)
-            except Exception as e:
-                print(f"[{bname}] {trader}: live trade error on {tr.get('title')}: {e}")
-        print(f"live: {tr.get('side')} {tr.get('title', '')[:40]} handled {now_ts() - tr['timestamp']:.1f}s after the trade")
+    queued = live_trades(pf)
     # 0b: fills waiting for the taker check (taken trades reach /v2/trades a few minutes late)
     waiting = fresh(pf.pop("taker_wait", {}))
     for k, v in waiting.items():
@@ -259,10 +297,12 @@ def main(fast=False):
             activity[wallet] = api.activity_since(wallet, oldest)
         return [t for t in activity[wallet] if t["timestamp"] > since]
 
-    # fetch every watched wallet's new activity in parallel (the slow part of a cycle)
+    # the live feed sees trades first; this backup poll is slow, so it runs every 5 minutes
+    poll = t0 - pf.get("polled", 0) >= C.POLL_S
+    if poll: pf["polled"] = t0
     from concurrent.futures import ThreadPoolExecutor
     watched = {w for bname, cfg in C.BOOKS.items() for w in book_wallets(bname, cfg)
-               if f"{bname}:{w}" in pf["cursor"]}
+               if poll and f"{bname}:{w}" in pf["cursor"]}
 
     def prefetch(w):
         try:
@@ -275,6 +315,7 @@ def main(fast=False):
         for w, rows in ex.map(prefetch, watched):
             if rows is not None:
                 activity[w] = rows
+    catch_up(pf)
 
     # 1-3: new trades
     for bname, cfg in C.BOOKS.items():
@@ -284,6 +325,7 @@ def main(fast=False):
             if ckey not in pf["cursor"]:
                 pf["cursor"][ckey] = t0  # start fresh: don't copy history
                 continue
+            if not poll: continue
             try:
                 trades = trades_for(wallet, pf["cursor"][ckey])
             except Exception as e:
@@ -291,6 +333,7 @@ def main(fast=False):
                 continue
             for tr in trades:
                 pf["cursor"][ckey] = max(pf["cursor"][ckey], tr["timestamp"])
+                if not first_time(pf, ckey, tr): continue
                 try:
                     handle(bk, bname, cfg, wallet, trader, tr)
                 except Exception as e:
@@ -307,6 +350,7 @@ def main(fast=False):
     except Exception as e:
         print(f"experts update error: {e}")
 
+    catch_up(pf)
     # 3b: resting limit orders (maker books)
     for bname, bk in pf["books"].items():
         for pid, o in list(bk["pending"].items()):
@@ -320,6 +364,7 @@ def main(fast=False):
     except Exception as e:
         print(f"cashout track error: {e}")
 
+    catch_up(pf)
     # 4: settlement (one gamma call per 40 markets)
     conds = sorted({p["condition_id"] for bk in pf["books"].values() for p in bk["positions"].values() if p["condition_id"]})
     mk = {}
@@ -338,6 +383,8 @@ def main(fast=False):
             except Exception as e:
                 print(f"[{bname}] settle error {p['title']}: {e}")
 
+    catch_up(pf)
+    pf["done"] = {k: t for k, t in pf.get("done", {}).items() if t > pf["cursor"].get(k.rsplit(":", 3)[0], t)}   # the poll won't return older ones
     pf["last_run_utc"] = iso(now_ts())
     save(PORTFOLIO, pf)
     bench._save()
@@ -360,8 +407,16 @@ def handle(bk, bname, cfg, wallet, trader, tr):
     if tr["side"] == "BUY":
         if pid in bk["positions"] or pid in bk["pending"]:
             return  # we only copy the first entry; adds are ignored
+        by_record, wait_key = cfg.get("source") == "records", f"{bname}|{tr.get('transaction_hash', '')}|{token}"
+        if by_record and any(k != wait_key and v["book"] == bname and v["wallet"] == wallet and str(v["tr"]["token_id"]) == token
+                             for k, v in (_PF or {}).get("taker_wait", {}).items()):
+            return  # an add while their first buy still waits for the taker check
         if not (C.MIN_ENTRY_PRICE <= tr["price"] <= C.MAX_ENTRY_PRICE):
+            if by_record: bk.setdefault("seen", {}).setdefault(pid, tr["timestamp"])
             return
+        if by_record and (pid in bk.get("seen", {}) or not tested_market(tr) or (wallet, (tr.get("event_slug") or "").split("-")[0])
+                                               not in {(x["wallet"], x["sport"]) for x in good_records(cfg)}):
+            return  # only their first buy of an outcome, in a sport where their record is good
         if not (cfg.get("min_price", 0) <= tr["price"] < cfg.get("max_price", 1)):
             return  # per-book price band (Dec 6: 50-65c entries were the only band near breakeven across traders)
         mi = market_info(cond, tr.get("event_slug"))
@@ -426,14 +481,20 @@ def handle(bk, bname, cfg, wallet, trader, tr):
                 log_fill({**base, "action": "SKIP", "category": mi["category"], "note": f"trader rule: skip {timing if timing in rule.get('skip_timing', []) else sport}"})
                 return
         if cfg.get("taker_only"):  # Dec 10 takentrades: skip fills where someone hit the trader's resting order
-            tk = api.is_taker_fill(wallet, tr.get("transaction_hash", ""), tr["timestamp"])
+            try:
+                tk = api.quick_taker(wallet, tr.get("transaction_hash", ""), cond) if by_record else None
+                if tk is None: tk = api.is_taker_fill(wallet, tr.get("transaction_hash", ""), tr["timestamp"])
+            except Exception as e:
+                tk = print(f"[{bname}] {trader}: taker check failed, asked again next cycle: {e}")
             if tk is None:  # not indexed yet: re-check next cycle (Dec 10 fix: deciding after 8s skipped real taker trades)
-                _PF.setdefault("taker_wait", {})[f"{bname}|{tr.get('transaction_hash', '')}|{token}"] = \
+                _PF.setdefault("taker_wait", {})[wait_key] = \
                     {"book": bname, "wallet": wallet, "trader": trader, "tr": tr}
                 return
             if not tk:
                 log_fill({**base, "action": "SKIP", "category": mi["category"], "note": "resting-order fill (not a trade they took)"})
                 return
+        if by_record:
+            bk["seen"] = {**{k: t for k, t in bk.get("seen", {}).items() if now_ts() - t < 30 * 86400}, pid: tr["timestamp"]}
         if cfg.get("skip_if_other_side") and api.holds_other_side(wallet, cond, token):
             return
         if cfg.get("one_per_game") and any(p.get("event_slug") == base["event_slug"] for p in bk["positions"].values()):
@@ -505,7 +566,7 @@ def handle(bk, bname, cfg, wallet, trader, tr):
             tol = cfg.get("us_price_tolerance", 0.0)  # Dec 4: allow paying up to this much more than the trader
             if not (0 < usp <= tr["price"] + tol + 1e-9):
                 log_fill({**base, "action": "SKIP", "category": mi["category"],
-                          "note": f"US price {usp:.3f} above trader's {tr['price']:.3f}" + (f" +{tol:.2f}" if tol else "")})
+                          "note": f"US price {usp:.3f} above trader's {tr['price']:.3f}" + (f" {tol:+.2f}" if tol else "")})
                 return
             fee_ps = mi["fee_rate"] * usp * (1 - usp)
             shares = stake / (usp + fee_ps)
@@ -542,9 +603,11 @@ def handle(bk, bname, cfg, wallet, trader, tr):
             if pick:
                 bk["positions"][pid].update(us_slug=pick[0], us_long=pick[1])  # for cashout tracking
                 try:
-                    live_orders.buy(_PF, pid, {**base, "category": mi["category"]}, pick[0], pick[1], usp, log_fill)
+                    live_orders.buy(_PF, pid, {**base, "category": mi["category"]}, pick[0], pick[1], usp, log_fill, max_px=tr["price"] + min(tol, 0))
                 except Exception as e:
                     print(f"real order error on {base['title']}: {e}")
+                if pid in _PF["books"].get(live_orders.book_name(), {}).get("positions", {}):
+                    save(PORTFOLIO, _PF)   # a crash later in the cycle must not lose a real bet
         for ob, opid, _ in c_close:  # switching sides: sell what we held from the other trader
             conflict.close(_PF, ob, opid, c_note, log_fill, iso, now_ts, fill_sell)
     elif tr["side"] == "SELL" and pid in bk["pending"]:
@@ -642,6 +705,7 @@ def settle(bk, bname, pid, p, m):
     pnl = proceeds - p["cost"] - p["fee"]
     bk["cash"] += proceeds
     bk["realized_pnl"] += pnl
+    live_orders.credit(bk, p, pnl)
     log_fill({"time_utc": iso(now_ts()), "book": bname, "action": "SETTLE", "trader": p["trader"],
               "title": p["title"], "outcome": p["outcome"], "category": p["category"], "our_price": px,
               "shares": round(p["shares"], 2), "usdc": round(proceeds, 2), "pnl": round(pnl, 2),
