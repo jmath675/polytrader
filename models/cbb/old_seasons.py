@@ -4,7 +4,8 @@
   props    -> data/cbb/hist_props.csv.gz: player prop lines from Nov 2024 (props.py)
   odds DIR -> data/cbb/hist_lines.csv.gz: opening and closing spread and total, 2008-21, from sportsbookreviewsonline.com's yearly files
               (copies: github.com/ajhildebrand/WinLossSequencesSpring24, sportsbookreviewsonline/ncaab/raw_data/sbro_ncaab_<start year>.xlsx, saved as sbro_<year>.xlsx)
-Usage: python models/cbb/old_seasons.py lineups | first | props | odds DIR"""
+  web      -> data/cbb/hist_lines_new.csv.gz: the same for 2021-22 and 2022-23, read from the site's own pages
+Usage: python models/cbb/old_seasons.py lineups | first | props | web | odds DIR"""
 import sys
 from concurrent.futures import ProcessPoolExecutor
 import pandas as pd
@@ -34,7 +35,7 @@ def first_season(s):
 
 def sbr(path, start):
     """One yearly file -> one row per game. Two rows a game: one has the total, the favorite's row has the spread. That can swap between open and close."""
-    d = pd.read_excel(path).reset_index(drop=True)
+    d = path if isinstance(path, pd.DataFrame) else pd.read_excel(path).reset_index(drop=True)
     d.columns = [str(c).strip() for c in d.columns]
     val = lambda c: pd.to_numeric(d[c].astype(str).str.strip().str.lower().replace({"pk": "0", "p": "0"}), errors="coerce")
     d["o"], d["c"], d["pts"] = val("Open"), val("Close"), val("Final")
@@ -80,12 +81,27 @@ def odds(folder):
     pd.concat(rows).to_csv("data/cbb/hist_lines.csv.gz", index=False)
 
 
+def web():
+    import io, requests
+    rows = []
+    for s in (2022, 2023):
+        r = requests.get(f"https://www.sportsbookreviewsonline.com/scoresoddsarchives/ncaa-basketball-{s - 1}-{s % 100}/", headers={"User-Agent": "Mozilla/5.0"}, timeout=90)
+        print(s, r.status_code, len(r.content))
+        if not r.ok: continue
+        t = max(pd.read_html(io.StringIO(r.text)), key=len)
+        if "Team" not in [str(c).strip() for c in t.columns]: t = t.iloc[1:].set_axis([str(c).strip() for c in t.iloc[0]], axis=1).reset_index(drop=True)
+        print(list(t.columns), len(t)); g = v4.load(s); x = match(sbr(t, s - 1), g.assign(day=g.day.dt.tz_localize(None))); print(s, "games", len(g), "matched", len(x), "open", x.open_spread.notna().sum(), "close", x.close_spread.notna().sum())
+        rows.append(x.assign(season=s))
+    if rows: pd.concat(rows).to_csv("data/cbb/hist_lines_new.csv.gz", index=False)
+
+
 if __name__ == "__main__":
     if "first" in sys.argv:
         with ProcessPoolExecutor(3) as ex: d = pd.concat(ex.map(first_season, range(2009, 2024)))
         d.to_csv("data/cbb/hist_first.csv.gz", index=False); print(len(d), "first 5 games:", (d["first"] <= 5).groupby(d.season).mean().round(3).to_dict())
     if "props" in sys.argv:
         import props; props.pull()
+    if "web" in sys.argv: web()
     if "odds" in sys.argv: odds(sys.argv[sys.argv.index("odds") + 1])
     if "lineups" in sys.argv:
         with ProcessPoolExecutor(3) as ex: d = pd.concat(ex.map(lineup_season, range(2009, 2024)))
