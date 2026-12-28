@@ -14,6 +14,17 @@ Design and weights came from even seasons 2010-20 only; odd seasons 2011-21 were
 | Total, odd seasons 2011-21 | 56.2% of 9,817 | 52.3% of 11,399 |
 | Total, 2008-09 and 2021-22 | 57.0% of 5,064 | 52.9% of 4,168 |
 | Total, 2024-27 | 54.7% of 10,104 | **49.9% of 9,313: no edge** |
+
+**Best picks: 60%+ chance of winning at the opener** (`chance`, `total_chance` in model_lines.csv; `chance` in model_picks.csv). Four inputs: how far the line should move toward us, our nudge, how early in the season, how big the line.
+| Walk-forward: each season learned from earlier seasons only (`v4.py walk`) | Right | Picks |
+| --- | --- | --- |
+| Spreads / totals, 2013-27 | 60.4% / 60.9% | 2,141 / 3,027 |
+| Both, without the even seasons it was designed on | 60.0% | 3,714 |
+| Both, 2024-27 | 59.6% | 1,386 |
+- Designed on even seasons 2010-20 (16 versions compared), cutoff committed before scoring (f92ba57). With weights from those six seasons alone the test seasons came to 59.0% of 6,406; more seasons to learn from closed the gap. The score says 62.4%, so it runs 2 points high.
+- Same picks a half point worse: about 1 point less. Against the close: 54% (six-season weights). The chance only holds if the line we see is still close to the opener.
+- KenPom-style ratings (points per possession, pace, from box scores) moved nothing that mattered: 57.2% vs 57.0% at 1.5+ points. Left out.
+- 2004-08, scored with locked weights and lines from thepredictiontracker.com: spreads 1.5+ points off beat openers 55.2% of 3,487 (2005-06 on), closes 54.0% of 4,948.
 - Break-even at -110 is 52.4%. The spread edge vs the close is about 1 point over that, so it needs good prices.
 - **No edge at Polymarket US prices** (2026-27, 2,055 games, ask plus fee): spread picks with positive expected profit were right 50.5% 18h before tip (922, ROI -4.6% +- 3.2) and 51.1% at 12h (1,138, -3.3% +- 2.9);
   totals +0.8% +- 3.8 and -0.3% +- 3.3; first halves and team totals mostly lost. The edge is against sportsbook openers.

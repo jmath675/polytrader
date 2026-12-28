@@ -5,6 +5,7 @@
 4. learn(): one regression puts the line where the closing line should be, a second one nudges it toward how games really end (NUDGE, 7-8 inputs each).
    That is where it disagrees with the book on purpose. Weights: v4_weights.json (python models/cbb/v4.py fit).
 Usage: python models/cbb/v4.py         -> backtest: learn on even seasons 2010-20, score odd seasons 2011-21, then 2009, 2022 and 2024-27 (about 1 minute)
+       python models/cbb/v4.py walk    -> best picks (60%+ chance at the opener), each season learned from earlier seasons only
        python models/cbb/v4.py fit     -> refit the weights on every season with lines
        python models/cbb/v4.py lines   -> data/cbb/model_lines.csv, the lines for the next 3 days (needs ESPN; predict.py runs it daily),
                                             and data/cbb/model_picks.csv, every game where we were VALUE+ points off the book, graded
@@ -362,6 +363,16 @@ def learn_sure(d):
     return out
 
 
+def walk(d, s):
+    """Best picks in season s, learned from earlier seasons only."""
+    t, x, out = d[d.season < s], d[d.season == s], []
+    W = learn(t); W.update(learn_sure(t))
+    for a in "mt":
+        p, r = chance(x, W, a) - .5, x["real_" + a] - x["open_" + a]
+        out.append(pd.DataFrame({"season": s, "market": a, "chance": abs(p) + .5, "won": np.sign(p) == np.sign(r)})[(abs(p) >= SURE - .5) & r.notna() & (r != 0)])
+    return pd.concat(out)
+
+
 def add_opens(d):
     l = pd.concat([book_lines(s) for s in d.season.unique()]); m, t = finals(d)
     return d.assign(open_m=-d.event_id.map(l.open_spread), open_t=d.event_id.map(l.open_total), real_m=m, real_t=t)
@@ -432,10 +443,15 @@ def lines(days=3):
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "test"
     if mode == "lines": lines(); sys.exit()
-    d = all_features(*setup(seasons=ALL, pre_years=EVEN if mode == "test" else range(2010, 2024)), seasons=ALL)
+    d = all_features(*setup(seasons=ALL, pre_years=EVEN if mode in ("test", "walk") else range(2010, 2024)), seasons=ALL)
     if mode == "fit":
         d = add_opens(d); W = learn(d); W.update(learn_sure(d)); d["margin"], d["total"] = price(d, W); W["sd_margin"], W["sd_total"] = spreads(d[d.season >= FIRST])
         json.dump(W, open(WEIGHTS, "w"), indent=1); print("saved", WEIGHTS, "SD", round(W["sd_margin"], 2), round(W["sd_total"], 2)); sys.exit()
+    if mode == "walk":
+        d = add_opens(d)
+        with ProcessPoolExecutor(4) as ex: k = pd.concat(ex.map(walk, [d] * 14, [s for s in sorted(d.season.unique()) if s >= 2013]))
+        for n, q in (("spreads", k[k.market == "m"]), ("totals", k[k.market == "t"]), ("both, not design seasons", k[~k.season.isin(EVEN)]), ("both, 2024-27", k[k.season >= FIRST]), ("both", k)): print(f"walk-forward best picks, {n}: {q.won.mean() * 100:.1f}% of {len(q)}, said {q.chance.mean() * 100:.1f}%")
+        sys.exit()
     d = add_opens(d); W = learn(d[d.season.isin(EVEN)]); W.update(learn_sure(d[d.season.isin(EVEN)])); d["margin"], d["total"] = price(d, W)
     for name, group in (("odd seasons 2011-21", ODD), ("2009 and 2022", NEW), ("2024-27", RECENT)):
         x = d[d.season.isin(group)]
