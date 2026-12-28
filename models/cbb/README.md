@@ -23,6 +23,8 @@ Design and weights came from even seasons 2010-20 only; odd seasons 2011-21 were
 | Both, 2024-27 | 59.6% | 1,386 |
 - Designed on even seasons 2010-20 (16 versions compared), cutoff committed before scoring (f92ba57). With weights from those six seasons alone the test seasons came to 59.0% of 6,406; more seasons to learn from closed the gap. The score says 62.4%, so it runs 2 points high.
 - Same picks a half point worse: about 1 point less. Against the close: 54% (six-season weights). The chance only holds if the line we see is still close to the opener.
+- The same score built against the **closing** line (not in the live job): spreads at 55%+ won 54.8% of 4,611 walk-forward (54.7% of 3,601 without design seasons), but 48% of 247 this season,
+  and lost 3.5-8.5% at Polymarket US prices (about 220 picks per hour checked). Totals: 48.7% of 261 since 2024, no edge.
 - KenPom-style ratings (points per possession, pace, from box scores) moved nothing that mattered: 57.2% vs 57.0% at 1.5+ points. Left out.
 - 2004-08, scored with locked weights and lines from thepredictiontracker.com: spreads 1.5+ points off beat openers 55.2% of 3,487 (2005-06 on), closes 54.0% of 4,948.
 - Break-even at -110 is 52.4%. The spread edge vs the close is about 1 point over that, so it needs good prices.
