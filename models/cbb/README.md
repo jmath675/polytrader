@@ -15,6 +15,8 @@ Design and weights came from even seasons 2010-20 only; odd seasons 2011-21 were
 | Total, 2008-09 and 2021-22 | 57.0% of 5,064 | 52.9% of 4,168 |
 | Total, 2024-27 | 54.7% of 10,104 | **49.9% of 9,313: no edge** |
 - Break-even at -110 is 52.4%. The spread edge vs the close is about 1 point over that, so it needs good prices.
+- **No edge at Polymarket US prices** (2026-27, 2,055 games, ask plus fee): spread picks with positive expected profit were right 50.5% 18h before tip (922, ROI -4.6% +- 3.2) and 51.1% at 12h (1,138, -3.3% +- 2.9);
+  totals +0.8% +- 3.8 and -0.3% +- 3.3; first halves and team totals mostly lost. The edge is against sportsbook openers.
 - The opener edge fades fast (Dec 2026, 60-90 picks): our side's later line move is worth 0.8 points at open, 0.5 after 2 hours, 0.2 after 14.
 - What books miss: big favorites, preseason strength, venue, three-point luck, time zones, back-to-backs. What moves lines most is a team's recent line moves; left out on purpose (money, not basketball).
 - Tried on even seasons and dropped: about 30 more inputs, 13 rating settings, boosted trees (no better than the linear model).
