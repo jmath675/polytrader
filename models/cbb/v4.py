@@ -9,7 +9,7 @@ Usage: python models/cbb/v4.py         -> backtest: 2026-27 scored with weights 
 Only closing lines of finished games are used, never the line of the game being priced."""
 import os
 os.environ.setdefault("OMP_NUM_THREADS", "1"); os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")   # seasons run side by side instead
-import datetime as dt, json, sys, warnings
+import datetime as dt, functools, json, sys, warnings
 from concurrent.futures import ProcessPoolExecutor
 from math import erf
 import numpy as np, pandas as pd
@@ -43,6 +43,25 @@ def rate(g, y, prior, mu, lam, half_life, hca=0.0, hca_pen=50.0):
         beta, k = np.linalg.solve(A + np.diag(pen), b + pen[:, None] * pr), day == t
         out[:, k] = X[:, k] @ beta
     return out.transpose(1, 0, 2), {t: beta[[k, n + k]] for k, t in enumerate(teams)}
+
+
+@functools.lru_cache(40)
+def load(season):
+    """Finished D1 games. Seasons before 2019 come from the history table."""
+    if season >= 2019: return R.load(season)
+    g = pd.read_csv("data/cbb/hist_games.csv.gz", low_memory=False)
+    g = g[(g.season == season) & (g.status_type_name == "STATUS_FINAL")].dropna(subset=["home_score", "away_score"]).rename(
+        columns={"game_id": "event_id", "neutral_site": "neutral", "home_location": "home", "away_location": "away"})
+    n = pd.concat([g.home_id, g.away_id]).value_counts(); ok = set(n[n >= 10].index)
+    g = g[g.home_id.isin(ok) & g.away_id.isin(ok)].astype({"home_id": int, "away_id": int})
+    g["date"] = pd.to_datetime(g.date, utc=True); g["neutral"] = g.neutral.astype(str).eq("True")
+    return g.assign(day=(g.date - pd.Timedelta(hours=10)).dt.floor("D")).sort_values("date").reset_index(drop=True)
+
+
+def book_lines(season):
+    """Opening and closing lines by game."""
+    d = pd.read_csv("data/cbb/hist_lines.csv.gz").query("season == @season") if season < FIRST else pd.read_csv(f"data/cbb/lines_{season}.csv.gz")
+    return d.drop_duplicates("event_id").set_index("event_id")
 
 
 def points(g): return g[["home_score", "away_score"]].to_numpy(float)[:, :, None]
@@ -80,9 +99,9 @@ def pre_inputs(ends, last, now, conf):
 
 
 def hist_ends(tab, last=2023):
-    """Season-end ratings from 2008 on, from scores alone."""
+    """Season-end ratings from 2006 on, from scores alone (no neutral courts are marked before 2008)."""
     out = {}
-    for s in range(2008, last + 1):
+    for s in range(2006, last + 1):
         g = tab["games"]; g = g[(g.season == s) & (g.status_type_name == "STATUS_FINAL")].dropna(subset=["home_score", "away_score"])
         n = pd.concat([g.home_id, g.away_id]).value_counts(); d1 = set(n[n >= 10].index)
         g = g[g.home_id.isin(d1) & g.away_id.isin(d1)]
@@ -93,11 +112,11 @@ def hist_ends(tab, last=2023):
     return out
 
 
-def pre_fit(tab, ends):
-    """Preseason weights: next season's final ratings on what was known before it, 2011-23."""
+def pre_fit(tab, ends, years=range(2010, 2024)):
+    """Preseason weights: next season's final ratings on what was known before it."""
     at, W = lambda n, s: tab[n][tab[n].season == s], {}
     d = pd.concat([pre_inputs([ends[s - 1], ends[s - 2], ends[s - 3]], at("player_seasons", s - 1), at("player_seasons", s), v3.conferences(at("games", s)))
-                   .assign(y=lambda x: [ends[s].get(t, (np.nan,) * 2)[k] for t, k in zip(x.index, x.side)]) for s in range(2011, 2024)]).dropna(subset=["y"])
+                   .assign(y=lambda x: [ends[s].get(t, (np.nan,) * 2)[k] for t, k in zip(x.index, x.side)]) for s in years]).dropna(subset=["y"])
     for side in (0, 1):
         x = d[d.side == side]; X = np.c_[x[PRE], np.ones(len(x))]
         W[side] = np.linalg.lstsq(X, x.y.to_numpy(float), rcond=None)[0]
@@ -172,20 +191,20 @@ def games_before(g):
 def features(season, tab, ends, W, up=None):
     """Everything known before each game of a season (plus the unplayed games in `up`), and its closing line."""
     at = lambda n, s: tab[n][tab[n].season == s]
-    raw, box, ok = R.load(season), at("team_box", season), d1(season)
+    raw, box, ok = load(season), at("team_box", season), d1(season)
     raw = raw[raw.home_id.isin(ok) & raw.away_id.isin(ok)].reset_index(drop=True)
     g = v3.deluck(raw, box)
     if up is not None: g = pd.concat([g, up.assign(home_score=np.nan, away_score=np.nan)], ignore_index=True)
     g["day"] = (pd.to_datetime(g.date, utc=True) - pd.Timedelta(hours=10)).dt.floor("D").dt.tz_localize(None)
     g = g.sort_values("day", kind="stable").reset_index(drop=True); g["neutral"] = g.neutral.astype(bool)
-    l = pd.read_csv(f"data/cbb/lines_{season}.csv.gz").drop_duplicates("event_id").set_index("event_id")
+    l = book_lines(season)
     cm, ct = -g.event_id.map(l.close_spread), g.event_id.map(l.close_total)
     played = g.home_score.notna(); cm, ct = cm.where(played), ct.where(played)   # an unplayed game's line is never an input
     conf = v3.conferences(at("games", season))
     pr = preseason([ends[season - 1], ends[season - 2], ends[season - 3]], at("player_seasons", season - 1), at("player_seasons", season), conf, W)
     d = g[["event_id", "day", "date", "home", "away", "home_id", "away_id", "neutral"]].assign(season=season, close_m=cm, close_t=ct)
     def add(name, o): d[name + "_m"], d[name + "_t"] = o[:, 0, 0] - o[:, 1, 0], o[:, 0, 0] + o[:, 1, 0]
-    mu = points(R.load(season - 1)).mean()
+    mu = points(load(season - 1)).mean()
     y, lines = points(g), np.stack([(ct + cm) / 2, (ct - cm) / 2], 1)[:, :, None]      # each team's points, by result and as the line implied
     add("pre", rate(g.assign(day=g.day.min()), y * np.nan, pr, mu, 1.0, 100.0, 3.0)[0])
     res = rate(g, y, pr, mu, 5.0, 150.0, 3.0)[0]; add("res", res)
@@ -196,7 +215,9 @@ def features(season, tab, ends, W, up=None):
         for n in (1, 3, 8):
             d[f"gap{n}_{a}"] = v3.form(d, close - d["md_" + a], n, sign)
             d[f"beat{n}_{a}"] = v3.form(d, (final - close).clip(-25, 25), n, sign)
-    L, home = lineup(g, player_games(season), at("player_seasons", season - 1)), ~g.neutral
+    if season < FIRST: x = pd.read_csv("data/cbb/hist_lineup.csv.gz").set_index("event_id"); L = {s: g.event_id.map(x[s]).fillna(0).to_numpy() for s in SIDES}
+    else: L = lineup(g, player_games(season), at("player_seasons", season - 1))
+    home = ~g.neutral
     edge = [g[s + "_id"].map(tab["edges"][season]).fillna(0) for s in SIDES]
     d["line_m"], d["line_t"] = L["home"] - L["away"], L["home"] + L["away"]
     d["edge_m"], d["edge_t"] = (edge[0] + edge[1]) * home, (edge[0] - edge[1]) * home
@@ -208,24 +229,24 @@ def features(season, tab, ends, W, up=None):
 def d1(season):
     """Division 1 teams: everyone in last season's games, plus this season's newcomers. R.load alone lets in small schools early in a season."""
     ids = lambda g: pd.concat([g.home_id, g.away_id])
-    n = ids(R.load(season)).value_counts()
-    return set(ids(R.load(season - 1))) | set(n[n >= 9].index)
+    n = ids(load(season)).value_counts()
+    return set(ids(load(season - 1))) | set(n[n >= 9].index)
 
 
-def setup(live=None):
+def setup(live=None, seasons=range(FIRST, LIVE + 1), pre_years=range(2010, 2024)):
     tab = v3.tables(live)
-    ends = hist_ends(tab); W = pre_fit(tab, ends)
+    ends = hist_ends(tab); W = pre_fit(tab, ends, pre_years)
     for s in range(FIRST, LIVE):
-        g = v3.deluck(R.load(s), tab["team_box"][tab["team_box"].season == s]).assign(day=pd.Timestamp("2000-01-01"))
+        g = v3.deluck(load(s), tab["team_box"][tab["team_box"].season == s]).assign(day=pd.Timestamp("2000-01-01"))
         ends[s] = {t: x[:, 0] for t, x in rate(g, points(g), {}, points(g).mean(), 1.0, 1e6, hca=3.0)[1].items()}
-    tab["edges"] = {s: home_edges(tab, ends, s) for s in range(FIRST, LIVE + 1)}
+    tab["edges"] = {s: home_edges(tab, ends, s) for s in seasons}
     return tab, ends, W
 
 
 def slim(tab, s): return {k: (v if k == "edges" else v[v.season.isin([s, s - 1])]) for k, v in tab.items()}
-def all_features(tab, ends, W):
+def all_features(tab, ends, W, seasons=range(FIRST, LIVE + 1)):
     with ProcessPoolExecutor(4) as ex:
-        return pd.concat([f.result() for f in [ex.submit(features, s, slim(tab, s), ends, W) for s in range(FIRST, LIVE + 1)]], ignore_index=True)
+        return pd.concat([f.result() for f in [ex.submit(features, s, slim(tab, s), ends, W) for s in seasons]], ignore_index=True)
 
 
 # ---- 4. the line
@@ -250,7 +271,7 @@ def learn(d, lam=1.0):
 
 def price(d, W): return [W[a][0] + design(d, a) @ np.array(W[a][1:]) for a in "mt"]
 def finals(d):
-    r = pd.concat([R.load(s) for s in d.season.unique()]).drop_duplicates("event_id").set_index("event_id")
+    r = pd.concat([load(s) for s in d.season.unique()]).drop_duplicates("event_id").set_index("event_id")
     return d.event_id.map(r.home_score - r.away_score), d.event_id.map(r.home_score + r.away_score)
 
 
@@ -291,7 +312,7 @@ if __name__ == "__main__":
         json.dump(W, open(WEIGHTS, "w"), indent=1); print("saved", WEIGHTS, "SD", round(W["sd_margin"], 2), round(W["sd_total"], 2)); sys.exit()
     W = learn(d[d.season <= 2025]); d["margin"], d["total"] = price(d, W)
     if len(sys.argv) > 2: d.to_pickle(sys.argv[2])
-    l = pd.concat([pd.read_csv(f"data/cbb/lines_{s}.csv.gz") for s in range(FIRST, LIVE + 1)]).drop_duplicates("event_id").set_index("event_id")
+    l = pd.concat([book_lines(s) for s in range(FIRST, LIVE + 1)])
     d["open_m"], d["open_t"], (d["real_m"], d["real_t"]) = -d.event_id.map(l.open_spread), d.event_id.map(l.open_total), finals(d)
     for s in (2026, 2027):
         x = d[d.season == s].dropna(subset=["close_m", "close_t", "open_m", "open_t"]); mae = lambda a, b: (a - b).abs().mean()
