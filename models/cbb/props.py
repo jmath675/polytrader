@@ -4,17 +4,19 @@ project(): expected minutes x per-minute rate for every player before every game
 learn(), chance(): 1. a regression per stat turns that into a projection (fit on player games, no betting lines needed)
                    2. chance of the over = the book's own chance + a weight x (projection - line) + how much books lean to the over
 Only the "open" line is used to learn and test: whether the consensus and BetMGM records exist depends on how the game went, which fakes an edge.
-Usage: python models/cbb/props.py test -> learn on 2023-24 (projection) and 2024-25 (lines), score 2025-26 and 2026-27 (about 1 minute)"""
+Usage: python models/cbb/props.py test -> learn on 2023-24 (projection) and 2024-25 (lines), score 2025-26 and 2026-27 (about 1 minute)
+       python models/cbb/props.py fit  -> props_weights.json, from every season (never backtest with it)
+       python models/cbb/props.py live -> data/cbb/prop_picks.csv: today's and tomorrow's picks, logged once and graded (needs model_lines.csv from v4.py lines)"""
 import os
 os.environ.setdefault("OMP_NUM_THREADS", "1"); os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
-import sys, time
+import json, sys, time
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np, pandas as pd, requests
 sys.path.insert(0, "models/cbb")
 import v4
 STATS = {"points": "27_points", "rebounds": "23_rebounds", "assists": "26_assists", "threes": "21_3fgm", "pra": "85_points_rebounds_assists"}
 BOOKS = {15: "consensus", 30: "open", 68: "dk", 69: "fanduel", 71: "rivers", 75: "mgm", 79: "bet365"}
-FILE = "data/cbb/hist_props.csv.gz"
+FILE, WEIGHTS, PICKS, MIN_EV = "data/cbb/hist_props.csv.gz", "models/cbb/props_weights.json", "data/cbb/prop_picks.csv", .03
 
 
 def day_lines(day, stat):
@@ -77,7 +79,7 @@ def project(d, last, lines):
     d["n"] = d.groupby("athlete_id").cumcount(); d["xmin"] = (fast["min"] * n1 + mpg * 1.0) / (n1 + 1.0); d["xstart"] = fast.starter
     margin, total = d.event_id.map(lines.margin), d.event_id.map(lines.total)
     d["team_pts"] = (total + margin.where(d.home == 1, -margin)) / 2; d["blowout"] = (margin.abs() - 8).clip(lower=0)
-    t = d.groupby(["event_id", "team_id", "opp_id", "day"], sort=False)[BASE].sum().reset_index()
+    t = d.groupby(["event_id", "team_id", "opp_id", "day"], sort=False)[BASE].sum(min_count=1).reset_index()
     own, k1 = before(t, "team_id", BASE, 15); allow, k2 = before(t, "opp_id", BASE, 15); lg = t[BASE].mean()
     for c in BASE:
         w_old = (old.minutes * .5).clip(upper=250)
@@ -151,10 +153,48 @@ def results(m):
     m["real"] = np.select([m["stat"] == c for c in BASE], [m[c] for c in BASE], np.nan); return m
 
 
-if __name__ == "__main__" and "test" in sys.argv:
+def live(days=2):
+    """Picks at each player's best price among the books that have him. Only games v4 has a line for."""
+    now = pd.Timestamp.now(tz="UTC"); today = (now - pd.Timedelta(hours=10)).tz_localize(None).floor("D")
+    got = [x for x in (day_lines(today + pd.Timedelta(days=i), c) for i in range(days) for c in BASE) if x is not None]
+    g = pd.read_csv("data/cbb/model_lines.csv"); g["tip"] = pd.to_datetime(g.date, utc=True); g = g[g.tip > now]
+    d, e = logs(v4.LIVE), pd.read_csv(f"data/cbb/espn_games_{v4.LIVE}.csv.gz").drop_duplicates("event_id").set_index("event_id"); new = pd.DataFrame()
+    if got and len(g):
+        ids = {s: g.event_id.map(e[s + "_id"]) for s in v4.SIDES}
+        up = pd.concat([pd.DataFrame({"event_id": g.event_id, "team_id": ids[s], "opp_id": ids[o], "home": float(s == "home"), "day": (g.tip - pd.Timedelta(hours=10)).dt.tz_localize(None).dt.floor("D")})
+                        for s, o in (("home", "away"), ("away", "home"))]).dropna(subset=["team_id", "opp_id"])
+        up = up.sort_values("day").drop_duplicates("team_id")      # each team's next game
+        up = up.merge(d.drop_duplicates("athlete_id", keep="last")[["team_id", "athlete_id", "name"]], on="team_id")
+        hist = pd.read_csv("data/cbb/hist_player_seasons.csv.gz")
+        x = project(pd.concat([d, up], ignore_index=True), hist[hist.season == v4.LIVE - 1], g.assign(margin=g.margin_exact, total=g.total_exact).set_index("event_id"))
+        m = attach(pd.concat(got), x[x["min"].isna()]); W = json.load(open(WEIGHTS))
+        m = pd.concat([priced(m, b) for b in BOOKS.values() if b not in ("consensus", "open")])
+        if len(m):
+            m = chance(m, W).sort_values("ev", ascending=False).drop_duplicates(["event_id", "athlete_id", "stat"]); print(len(m), "player lines priced")
+            m["odds"] = np.where(m.side == "over", m.over, m.under); m["chance"] = np.where(m.side == "over", m.p_over, 1 - m.p_over)
+            new = m[m.ev > MIN_EV][["day", "event_id", "athlete_id", "player", "stat", "side", "line", "odds", "book", "proj", "chance", "ev"]].round({"proj": 1, "chance": 3, "ev": 3})
+    old = pd.read_csv(PICKS) if os.path.exists(PICKS) else new.iloc[:0]
+    k = pd.concat([x for x in (old, new) if len(x)]) if len(old) or len(new) else new
+    if k.empty: return print("no prop picks")
+    k = grade(k.drop_duplicates(["event_id", "athlete_id", "stat"]).reset_index(drop=True), d); k.to_csv(PICKS, index=False)
+    z = k[k.result.isin(["win", "loss"])]; print(f"{len(new)} picks now, {len(k)} logged, graded {(z.result == 'win').sum()}-{(z.result == 'loss').sum()}")
+
+
+def grade(k, d):
+    """win, loss, push, or void when his team's box score is in and he didn't play. Blank = not played yet."""
+    real = d.set_index(["event_id", "athlete_id"])[BASE].stack()
+    k["real"] = real.reindex(pd.MultiIndex.from_frame(k[["event_id", "athlete_id", "stat"]])).to_numpy()
+    x = (k.real - k.line) * np.where(k.side == "over", 1, -1)
+    k["result"] = np.select([x > 0, x < 0, x == 0, k.event_id.isin(d.event_id)], ["win", "loss", "push", "void"], ""); return k
+
+
+if __name__ == "__main__" and "live" in sys.argv: live()
+if __name__ == "__main__" and ("test" in sys.argv or "fit" in sys.argv):
     g = v4.all_features(*v4.setup(seasons=v4.EVEN, pre_years=v4.EVEN), seasons=v4.EVEN)
     d = history([2024, 2025, 2026, 2027], v4.learn(g)); p = pd.read_csv(FILE)
     lines = lambda s, book="open": results(priced(attach(p[p.season == s], d[d.season == s]), book))
+    if "fit" in sys.argv:
+        json.dump(learn(d, pd.concat([lines(s) for s in (2025, 2026, 2027)])), open(WEIGHTS, "w"), indent=1); print("saved", WEIGHTS); sys.exit()
     W = learn(d[d.season == 2024], lines(2025))
     for s in (2026, 2027):
         for book in ("open", "bet365"):

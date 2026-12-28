@@ -18,6 +18,19 @@ Design and weights came from even seasons 2010-20 only; odd seasons 2011-21 were
 - Tried on even seasons and dropped: about 30 more inputs, 13 rating settings, boosted trees (no better than the linear model).
 - v3 and v2 still write `state/cbb_preds.csv`, because the paper bets read them. `v4_weights.json` is fit on every season, so never backtest with it.
 
+## Player props (Dec 28, props.py)
+Points, rebounds, assists, threes: expected minutes x rate, adjusted for our projected score and the opponent. Picks with 3%+ expected profit -> `data/cbb/prop_picks.csv`, logged once and graded.
+Learned on 2023-24 (projection) and 2024-25 (opening lines); 2025-26 and this season were scored once, after commit b7880d2. Prices include the vig. Reproduce: `python models/cbb/props.py test`.
+| | Picks | Right | ROI (opening line) | ROI (bet365's line) |
+| --- | --- | --- | --- | --- |
+| 2025-26 | 8,112 | 61.2% | +12.4% +- 1.0 | +12.2% |
+| 2026-27 to Dec 27 | 2,541 | 58.3% | +6.9% +- 2.1 | +6.8% |
+- **Expect the second row, not the first**: in 2025-26 books set rebounds about 0.25 too high, and blind rebound unders alone made 8%. That lean is gone this season.
+- Over 90% of picks are unders. Threes have no edge. Points are the weakest of the other three.
+- Never test on the consensus or BetMGM records: whether they exist depends on how the game went, which fakes an edge.
+- Checked: box scores equal ESPN's current ones (1,547 players, 0 differences); live code gives the backtest's projections (Dec 20 replay).
+- Not known: how much a book will take. College prop limits are small, and Polymarket US and Kalshi showed no college props.
+
 ## Data (pulled by .github/workflows/cbb-model.yml on GitHub runners: daily once on main, or push models/cbb/steps.txt to choose steps)
 | File | What | Coverage |
 | --- | --- | --- |
@@ -28,6 +41,7 @@ Design and weights came from even seasons 2010-20 only; odd seasons 2011-21 were
 | box_<season>.csv.gz | Player box scores per game (boxscores.py; ESPN summary) | 2024-2027 |
 | hist_games, hist_team_box, hist_player_seasons (.csv.gz) | Schedule and scores 2003+; team box scores and player season totals 2006+ (history.py, `cbb-history` job). ESPN marks no neutral courts before 2008: infer them from venue_id | 2003-2027 |
 | hist_lines.csv.gz | Opening and closing spread and total, matched to ESPN games (old_seasons.py, from sportsbookreviewsonline.com files) | 2008-2021 |
+| hist_props.csv.gz | Player prop lines and odds by book, Action Network (props.py) | Nov 2024 on |
 | hist_lineup, hist_first (.csv.gz) | v4's lineup input; each player's first game of the season (old_seasons.py) | 2009-2023 |
 | preds_v3_2027.csv.gz | v3 walk-forward predictions this season with final scores | 2026-27 |
 | inj_<season>.csv.gz | ESPN injury lists: came back empty for every game, so unused | - |
