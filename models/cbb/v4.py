@@ -2,7 +2,7 @@
 1. preseason(): team ratings before game one, from the last three seasons, players lost and transferred in, and the conference. Fit on 2010-23.
 2. rate(): offense and defense ratings refit every day on scores, on past closing lines, and on where closing lines disagree with the scores rating.
 3. features(): those ratings, how lines and results have moved for each team lately, who played last time, home edge by team.
-4. learn(): one regression puts the line where the closing line should be, a second one nudges it toward how games really end (NUDGE, 6 inputs each).
+4. learn(): one regression puts the line where the closing line should be, a second one nudges it toward how games really end (NUDGE, 7-8 inputs each).
    That is where it disagrees with the book on purpose. Weights: v4_weights.json (python models/cbb/v4.py fit).
 Usage: python models/cbb/v4.py         -> backtest: 2026-27 scored with weights fit on 2024-25
        python models/cbb/v4.py fit     -> refit the weights on every season with lines
@@ -20,7 +20,7 @@ warnings.filterwarnings("ignore", category=pd.errors.DtypeWarning)
 SIDES, FIRST, LIVE = ("home", "away"), 2024, 2027      # FIRST = first season with a full set of saved lines
 RATINGS = ["pre", "res", "mk"]                        # each also gets a weight that fades as the season goes on; md is the main one
 COLS = ["md", *RATINGS, "home", *(f"{k}{n}" for k in ("gap", "beat") for n in (1, 3, 8)), "line", "edge", "conf", "luck", "two"]
-NUDGE = {"m": ["size", "pre", "edge", "luck", "total", "b2b"], "t": ["size", "pre", "luck", "two", "line", "home"]}   # what closing lines get slightly wrong
+NUDGE = {"m": ["size", "pre", "edge", "luck", "total", "b2b", "ast", "tz"], "t": ["size", "pre", "luck", "two", "line", "home", "week"]}   # what closing lines get slightly wrong
 WEIGHTS = "models/cbb/v4_weights.json"
 
 
@@ -211,6 +211,17 @@ def played_yesterday(g, side):
     return g[["day"]].assign(t=g[side + "_id"]).merge(days, on=["t", "day"], how="left").y.fillna(0).to_numpy()
 
 
+ZONE = {s: z for z, names in enumerate(("CT DE FL GA IN KY ME MD MA MI NH NJ NY NC OH PA RI SC VT VA WV DC", "AL AR IL IA KS LA MN MS MO NE ND OK SD TN TX WI",
+                                        "AZ CO ID MT NM UT WY", "CA NV OR WA", "AK", "HI")) for s in names.split()}
+def time_zones(g, games):
+    """Time zones the away team crossed minus those the home team crossed (neutral courts). Unknown = 0."""
+    games = games.dropna(subset=["venue_address_state"]); at_home = games[games.neutral_site.astype(str) != "True"]
+    zone = at_home.assign(z=at_home.venue_address_state.map(ZONE)).groupby("home_id").z.median()
+    here = g.event_id.map(games.drop_duplicates("game_id").set_index("game_id").venue_address_state.map(ZONE))
+    trip = {s: (here - g[s + "_id"].map(zone)).abs().fillna(0) for s in SIDES}
+    return (trip["away"] - trip["home"]).to_numpy()
+
+
 def features(season, tab, ends, W, up=None):
     """Everything known before each game of a season (plus the unplayed games in `up`), and its closing line."""
     at = lambda n, s: tab[n][tab[n].season == s]
@@ -234,8 +245,8 @@ def features(season, tab, ends, W, up=None):
     add("mk", rate(g, lines, pr, mu, .3, 30.0, 3.0)[0])
     add("md", res + rate(g, lines - res, {}, 0.0, .3, 15.0)[0])     # scores rating + how far the market has disagreed with it
     b = box.drop_duplicates(["game_id", "team_id"]).set_index(["game_id", "team_id"]); luck = {}
-    for n, made, tried in (("luck", 3 * b.fg3m, b.fg3a), ("two", 2 * (b.fgm - b.fg3m), b.fga - b.fg3a)):      # points above what an average shooter makes on the same shots
-        x = made - made.sum() / tried.sum() * tried
+    over = lambda made, tried: made - made.sum() / tried.sum() * tried      # points above what an average shooter makes on the same shots
+    for n, x in dict(luck=over(3 * b.fg3m, b.fg3a), two=over(2 * (b.fgm - b.fg3m), b.fga - b.fg3a), ast=b.ast).items():
         luck[n] = {s: x.reindex(pd.MultiIndex.from_arrays([g.event_id, g[s + "_id"]])).set_axis(g.index) for s in SIDES}
     for a, close, sign in (("m", cm, -1), ("t", ct, 1)):            # gap = close vs md, beat = result vs close, in each team's last n games
         final = g.home_score + sign * g.away_score
@@ -251,6 +262,7 @@ def features(season, tab, ends, W, up=None):
     d["edge_m"], d["edge_t"] = (edge[0] + edge[1]) * home, (edge[0] - edge[1]) * home
     d["home_m"] = d["home_t"] = home.astype(float)
     d["conf_m"] = d["conf_t"] = (g.home_id.map(conf) == g.away_id.map(conf)).astype(float)
+    d["tz_m"], d["week_t"] = time_zones(g, tab["games"]), (g.day - g.day.min()).dt.days / 7
     d["b2b"] = played_yesterday(g, "home") - played_yesterday(g, "away")
     return d.assign(games=games_before(g))
 

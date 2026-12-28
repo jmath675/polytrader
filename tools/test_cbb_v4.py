@@ -18,7 +18,7 @@ for z in (y2, y3): assert abs(v4.rate(g, z, {}, 71.0, .01, 1e6, 3.0, .01)[0] - o
 assert abs(v4.rate(g, y2, {}, 71.0, .01, 1e6, 3.0, .01)[0] - out)[g.day > cut].max() > 5
 
 # weights: a line that is exactly md + 2 x edge is learned and a few wild lines don't steer it; then results that run 1 x edge past the line move it by that much
-d = pd.DataFrame({f"{c}_{s}": rng.normal(0, 5, 20000) for c in v4.COLS for s in "mt"}).assign(games=rng.integers(0, 30, 20000), b2b=0.0)
+d = pd.DataFrame({f"{c}_{s}": rng.normal(0, 5, 20000) for c in v4.COLS for s in "mt"}).assign(games=rng.integers(0, 30, 20000), b2b=0.0, tz_m=rng.normal(0, 1, 20000), week_t=rng.normal(8, 4, 20000), ast_m=rng.normal(0, 3, 20000))
 for s in "mt": d["close_" + s] = 1 + d["md_" + s] + 2 * d["edge_" + s]
 truth = d.close_m.copy(); d.loc[:9, "close_m"] += 60; d.loc[10:20, "close_m"] = np.nan
 v4.finals = lambda x: (truth + d.edge_m + rng.normal(0, 3, len(d)), d.close_t)
