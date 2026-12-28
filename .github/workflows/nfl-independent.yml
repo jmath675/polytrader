@@ -5,7 +5,7 @@ on:
     - cron: "25 15,21 * * *"
     - cron: "25 16 * * 0"      # Sunday, before the early games
   push:
-    paths: ["models/nfl/independent.py", ".github/workflows/nfl-independent.yml"]
+    paths: ["models/nfl/independent.py", "models/nfl/props.py", ".github/workflows/nfl-independent.yml"]
   workflow_dispatch:
 concurrency: {group: "nfl-independent-${{ github.ref }}", cancel-in-progress: false}
 permissions: {contents: write}
@@ -22,6 +22,9 @@ jobs:
       - if: github.event_name == 'push'
         run: |
           for i in 1 2 3; do python models/nfl/independent.py data && exit 0; sleep 30; done; exit 1   # downloads sometimes fail briefly
+      - if: github.event_name == 'push'
+        run: |
+          for i in 1 2 3; do python models/nfl/props.py data && exit 0; sleep 30; done; exit 1
       - run: |
           for i in 1 2 3; do python models/nfl/independent.py && exit 0; sleep 30; done; exit 1   # downloads sometimes fail briefly
       - name: Commit
@@ -29,6 +32,6 @@ jobs:
         run: |
           git config user.name "polytrader-bot"
           git config user.email "polytrader-bot@users.noreply.github.com"
-          git add state/nfl_independent.csv data/nfl/ir.csv.gz data/nfl/salaries.csv.gz
+          git add state/nfl_independent.csv data/nfl/ir.csv.gz data/nfl/salaries.csv.gz $(ls data/nfl/player_games.csv.gz)
           git diff --cached --quiet || git commit -qm "nfl independent model $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3 4; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 10; done
