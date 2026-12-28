@@ -81,14 +81,23 @@ def nhl_recent(first=dt.date(2021, 10, 1)):
     d.to_csv("data/nhl/lines_recent.csv.gz", index=False); print("NHL recent", d.event_id.nunique(), "games", d.groupby(d.start.str[:4]).open_home_ml.agg(["size", "count"]).to_dict(), d.book.value_counts().head(6).to_dict())
 
 
+def nhl_goalies():
+    """github.com/sportsdataverse/fastRhockey-data: every goalie's shots and saves by game, 2010-11 to 2023-24 (last one partial)."""
+    out = []
+    for y in range(2011, 2025):
+        r = get(f"https://raw.githubusercontent.com/sportsdataverse/fastRhockey-data/main/nhl/player_box/csv/player_box_{y}.csv.gz")
+        if r is None: continue
+        d = pd.read_csv(io.BytesIO(r.content), compression="gzip", low_memory=False); d = d[d.goalie_stats_time_on_ice.notna()]; m = d.goalie_stats_time_on_ice.str.split(":", expand=True).astype(float)
+        out.append(pd.DataFrame({"game_id": d.game_id, "season": y, "side": d.home_away, "goalie": d.player_id, "name": d.player_full_name, "min": (m[0] + m[1] / 60).round(1), "shots": d.goalie_stats_shots, "saves": d.goalie_stats_saves}))
+    d = pd.concat(out); d.to_csv("data/nhl/goalies.csv.gz", index=False); print("NHL goalies", d.shape, d.groupby("season").game_id.nunique().to_dict())
+
+
 def tennis():
-    """Main-tour matches with set scores, rankings, surface and match-winner odds: tennis-data.co.uk's yearly files, as mirrored in github.com/narvall018/tennis_modele. Plus that repo's serve and return stats."""
-    base = "https://raw.githubusercontent.com/narvall018/tennis_modele/HEAD/data/raw/"
-    for tour, first in (("atp", 2000), ("wta", 2007)):
-        for path, name in ((f"tennis_data/{tour}_odds_{first}_current.csv.gz", tour), (f"tennis_mylife/{tour}_matches_2000_current.csv.gz", tour + "_stats")):
-            r = get(base + path)
-            if r is None: continue
-            d = pd.read_csv(io.BytesIO(r.content), compression="gzip", low_memory=False); print("tennis", name, d.shape, list(d.columns)[:60]); d.to_csv(f"data/tennis/{name}.csv.gz", index=False)
+    """Main-tour matches with set scores, rankings, surface and match-winner odds (tennis-data.co.uk's yearly files, mirrored in github.com/narvall018/tennis_modele)."""
+    for tour in ("atp", "wta"):
+        r = get(f"https://raw.githubusercontent.com/narvall018/tennis_modele/HEAD/data/{tour}_tennis.csv"); d = pd.read_csv(io.BytesIO(r.content), low_memory=False)
+        d = d[["Tournament", "Date", "Series", "Court", "Surface", "Round", "Best of", "Player_1", "Player_2", "Winner", "Rank_1", "Rank_2", "Pts_1", "Pts_2", "Score", "Status", "Avg_1", "Avg_2", "Pinnacle_1", "Pinnacle_2", "B365_1", "B365_2"]]
+        d.to_csv(f"data/tennis/{tour}.csv.gz", index=False); print("tennis", tour, d.shape, d.Date.min(), d.Date.max(), "with odds", (d.B365_1 > 1).sum())
 
 
 def tennis_prices(first=dt.date(2026, 7, 1)):
