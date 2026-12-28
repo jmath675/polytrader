@@ -2,7 +2,8 @@
 1. preseason(): team ratings before game one, from the last three seasons, players lost and transferred in, and the conference. Fit on 2010-23.
 2. rate(): offense and defense ratings refit every day on scores, on past closing lines, and on where closing lines disagree with the scores rating.
 3. features(): those ratings, how lines and results have moved for each team lately, who played last time, home edge by team.
-4. A small ridge regression turns them into the line. Its weights are in v4_weights.json (python models/cbb/v4.py fit).
+4. learn(): one regression puts the line where the closing line should be, a second one nudges it toward how games really end (NUDGE, 6 inputs each).
+   That is where it disagrees with the book on purpose. Weights: v4_weights.json (python models/cbb/v4.py fit).
 Usage: python models/cbb/v4.py         -> backtest: 2026-27 scored with weights fit on 2024-25
        python models/cbb/v4.py fit     -> refit the weights on every season with lines
        python models/cbb/v4.py lines   -> data/cbb/model_lines.csv, the lines for the next 3 days (needs ESPN; predict.py runs it daily)
@@ -18,7 +19,8 @@ import pull, ratings as R, v3
 warnings.filterwarnings("ignore", category=pd.errors.DtypeWarning)
 SIDES, FIRST, LIVE = ("home", "away"), 2024, 2027      # FIRST = first season with a full set of saved lines
 RATINGS = ["pre", "res", "mk"]                        # each also gets a weight that fades as the season goes on; md is the main one
-COLS = ["md", *RATINGS, "home", *(f"{k}{n}" for k in ("gap", "beat") for n in (1, 3, 8)), "line", "edge", "conf"]
+COLS = ["md", *RATINGS, "home", *(f"{k}{n}" for k in ("gap", "beat") for n in (1, 3, 8)), "line", "edge", "conf", "luck", "two"]
+NUDGE = {"m": ["size", "pre", "edge", "luck", "total", "b2b"], "t": ["size", "pre", "luck", "two", "line", "home"]}   # what closing lines get slightly wrong
 WEIGHTS = "models/cbb/v4_weights.json"
 
 
@@ -115,7 +117,7 @@ def hist_ends(tab, last=2023):
 def pre_fit(tab, ends, years=range(2010, 2024)):
     """Preseason weights: next season's final ratings on what was known before it."""
     at, W = lambda n, s: tab[n][tab[n].season == s], {}
-    d = pd.concat([pre_inputs([ends[s - 1], ends[s - 2], ends[s - 3]], at("player_seasons", s - 1), at("player_seasons", s), v3.conferences(at("games", s)))
+    d = pd.concat([pre_inputs([ends[s - 1], ends[s - 2], ends[s - 3]], at("player_seasons", s - 1), roster(at("player_seasons", s), s), v3.conferences(at("games", s)))
                    .assign(y=lambda x: [ends[s].get(t, (np.nan,) * 2)[k] for t, k in zip(x.index, x.side)]) for s in years]).dropna(subset=["y"])
     for side in (0, 1):
         x = d[d.side == side]; X = np.c_[x[PRE], np.ones(len(x))]
@@ -157,6 +159,22 @@ def player_games(season):
     return d.assign(gs=game_score(d))[["event_id", "team_id", "athlete_id", "min", "gs"]]
 
 
+def first_games(b, day):
+    """In which of his team's games each player first appeared (1 = opener). b: event_id, team_id, athlete_id of everyone who played. day: {event_id: day}."""
+    b = b.assign(day=b.event_id.map(day)).dropna(subset=["day"])
+    n = b.drop_duplicates(["team_id", "event_id"]).sort_values(["day", "event_id"]); n["first"] = n.groupby("team_id").cumcount() + 1
+    return b.merge(n[["team_id", "event_id", "first"]], on=["team_id", "event_id"]).groupby(["team_id", "athlete_id"])["first"].min().reset_index()
+
+
+def roster(now, season):
+    """Players who appeared in their team's first 5 games. Counting anyone who plays later would tell November who is out for the year.
+    Teams that haven't played keep the names they have (ESPN's list, see v3.add_rosters)."""
+    if season < FIRST: f = pd.read_csv("data/cbb/hist_first.csv.gz").query("season == @season")
+    else: f = first_games(player_games(season), load(season).set_index("event_id").day)
+    m = now[["team_id", "athlete_id"]].merge(f, on=["team_id", "athlete_id"], how="left")["first"].to_numpy()
+    return now[(m <= 5) | ~now.team_id.isin(f.team_id).to_numpy()]
+
+
 def lineup(g, b, last):
     """Before each game: how good the players who appeared last time are, against the lineups its rating was built on (points per game).
     Below zero = someone who usually plays sat out last time; above = someone is back. b = player_games()."""
@@ -188,6 +206,11 @@ def games_before(g):
     return x.assign(n=x.groupby("t").cumcount()).groupby("i").n.min().to_numpy()
 
 
+def played_yesterday(g, side):
+    days = pd.concat([pd.DataFrame({"t": g[s + "_id"], "day": g.day}) for s in SIDES]).assign(day=lambda x: x.day + pd.Timedelta(days=1), y=1.0).drop_duplicates()
+    return g[["day"]].assign(t=g[side + "_id"]).merge(days, on=["t", "day"], how="left").y.fillna(0).to_numpy()
+
+
 def features(season, tab, ends, W, up=None):
     """Everything known before each game of a season (plus the unplayed games in `up`), and its closing line."""
     at = lambda n, s: tab[n][tab[n].season == s]
@@ -201,7 +224,7 @@ def features(season, tab, ends, W, up=None):
     cm, ct = -g.event_id.map(l.close_spread), g.event_id.map(l.close_total)
     played = g.home_score.notna(); cm, ct = cm.where(played), ct.where(played)   # an unplayed game's line is never an input
     conf = v3.conferences(at("games", season))
-    pr = preseason([ends[season - 1], ends[season - 2], ends[season - 3]], at("player_seasons", season - 1), at("player_seasons", season), conf, W)
+    pr = preseason([ends[season - 1], ends[season - 2], ends[season - 3]], at("player_seasons", season - 1), roster(at("player_seasons", season), season), conf, W)
     d = g[["event_id", "day", "date", "home", "away", "home_id", "away_id", "neutral"]].assign(season=season, close_m=cm, close_t=ct)
     def add(name, o): d[name + "_m"], d[name + "_t"] = o[:, 0, 0] - o[:, 1, 0], o[:, 0, 0] + o[:, 1, 0]
     mu = points(load(season - 1)).mean()
@@ -210,8 +233,13 @@ def features(season, tab, ends, W, up=None):
     res = rate(g, y, pr, mu, 5.0, 150.0, 3.0)[0]; add("res", res)
     add("mk", rate(g, lines, pr, mu, .3, 30.0, 3.0)[0])
     add("md", res + rate(g, lines - res, {}, 0.0, .3, 15.0)[0])     # scores rating + how far the market has disagreed with it
+    b = box.drop_duplicates(["game_id", "team_id"]).set_index(["game_id", "team_id"]); luck = {}
+    for n, made, tried in (("luck", 3 * b.fg3m, b.fg3a), ("two", 2 * (b.fgm - b.fg3m), b.fga - b.fg3a)):      # points above what an average shooter makes on the same shots
+        x = made - made.sum() / tried.sum() * tried
+        luck[n] = {s: x.reindex(pd.MultiIndex.from_arrays([g.event_id, g[s + "_id"]])).set_axis(g.index) for s in SIDES}
     for a, close, sign in (("m", cm, -1), ("t", ct, 1)):            # gap = close vs md, beat = result vs close, in each team's last n games
         final = g.home_score + sign * g.away_score
+        for n, x in luck.items(): d[f"{n}_{a}"] = v3.form(d, x["home"] + sign * x["away"], 12, sign)
         for n in (1, 3, 8):
             d[f"gap{n}_{a}"] = v3.form(d, close - d["md_" + a], n, sign)
             d[f"beat{n}_{a}"] = v3.form(d, (final - close).clip(-25, 25), n, sign)
@@ -223,6 +251,7 @@ def features(season, tab, ends, W, up=None):
     d["edge_m"], d["edge_t"] = (edge[0] + edge[1]) * home, (edge[0] - edge[1]) * home
     d["home_m"] = d["home_t"] = home.astype(float)
     d["conf_m"] = d["conf_t"] = (g.home_id.map(conf) == g.away_id.map(conf)).astype(float)
+    d["b2b"] = played_yesterday(g, "home") - played_yesterday(g, "away")
     return d.assign(games=games_before(g))
 
 
@@ -256,20 +285,41 @@ def design(d, a):
     return np.c_[X, E * early[:, None], early]
 
 
-def learn(d, lam=1.0):
-    """Weights for margin (m) and total (t). Misses over 1.5 points count less, so odd or stale lines don't steer it."""
-    W = {}
+def nudges(d, a, close, total):
+    """The second regression's inputs. close = the first regression's line, total = its total."""
+    x = dict(size=close, pre=d["pre_" + a] - close, total=total, b2b=d.b2b)
+    return np.column_stack([x[c] if c in x else d[f"{c}_{a}"] for c in NUDGE[a]]).astype(float)
+
+
+def ridge(X, y, lam, clip=None):
+    """[intercept, weights]. clip: misses beyond it count less, so odd or stale lines don't steer the fit."""
+    m, sd, w = X.mean(0), X.std(0) + 1e-9, np.ones(len(y)); Z = np.c_[np.ones(len(y)), (X - m) / sd]
+    pen = np.eye(Z.shape[1]) * lam; pen[0, 0] = 0
+    for _ in range(10 if clip else 1):
+        k = np.linalg.solve((Z * w[:, None]).T @ Z + pen, (Z * w[:, None]).T @ y)
+        if clip: w = np.minimum(1, clip / np.maximum(abs(y - Z @ k), 1e-6))
+    return [float(k[0] - m / sd @ k[1:]), *map(float, k[1:] / sd)]
+
+
+use = lambda X, w: w[0] + X @ np.array(w[1:])
+def learn(d):
+    """Weights for the margin (m) and total (t), from games that had a closing line."""
+    W, real = {}, dict(zip("mt", finals(d)))
     for a in "mt":
-        y = d["close_" + a].to_numpy(float); ok = np.isfinite(y); X, y = design(d, a)[ok], y[ok]
-        mean, sd, w = X.mean(0), X.std(0) + 1e-9, np.ones(len(y)); Z = (X - mean) / sd
-        for _ in range(10):
-            c = np.average(y, weights=w); k = np.linalg.solve((Z * w[:, None]).T @ Z + lam * np.eye(Z.shape[1]), (Z * w[:, None]).T @ (y - c))
-            w = np.minimum(1, 1.5 / np.maximum(abs(y - c - Z @ k), 1e-6))
-        W[a] = [float(c - mean / sd @ k), *map(float, k / sd)]
+        ok = d["close_" + a].notna().to_numpy(); W[a] = ridge(design(d, a)[ok], d["close_" + a].to_numpy(float)[ok], 1.0, 1.5)
+    first = {a: use(design(d, a), W[a]) for a in "mt"}
+    for a in "mt":
+        miss = np.clip(real[a].to_numpy(float) - first[a], -30, 30); ok = (d["close_" + a].notna() & np.isfinite(miss)).to_numpy()
+        W["nudge_" + a] = ridge(nudges(d, a, first[a], first["t"])[ok], miss[ok], 1000.0)
     return W
 
 
-def price(d, W): return [W[a][0] + design(d, a) @ np.array(W[a][1:]) for a in "mt"]
+def price(d, W, nudge=True):
+    """Margin and total for each game. nudge=False: only where the closing line should land."""
+    first = {a: use(design(d, a), W[a]) for a in "mt"}
+    return [first[a] + nudge * use(nudges(d, a, first[a], first["t"]), W["nudge_" + a]) for a in "mt"]
+
+
 def finals(d):
     r = pd.concat([load(s) for s in d.season.unique()]).drop_duplicates("event_id").set_index("event_id")
     return d.event_id.map(r.home_score - r.away_score), d.event_id.map(r.home_score + r.away_score)

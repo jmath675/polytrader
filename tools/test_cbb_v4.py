@@ -17,9 +17,16 @@ cut = pd.Timestamp("2026-12-01"); y2 = y.copy(); y2[g.day >= cut] += [[30], [-30
 for z in (y2, y3): assert abs(v4.rate(g, z, {}, 71.0, .01, 1e6, 3.0, .01)[0] - out)[g.day <= cut].max() < 1e-9
 assert abs(v4.rate(g, y2, {}, 71.0, .01, 1e6, 3.0, .01)[0] - out)[g.day > cut].max() > 5
 
-# weights: a line that is exactly md + 2 x edge is learned, a few wild lines don't steer it, blank lines are skipped
-d = pd.DataFrame({f"{c}_{s}": rng.normal(0, 5, 500) for c in v4.COLS for s in "mt"}).assign(games=rng.integers(0, 30, 500))
+# weights: a line that is exactly md + 2 x edge is learned and a few wild lines don't steer it; then results that run 1 x edge past the line move it by that much
+d = pd.DataFrame({f"{c}_{s}": rng.normal(0, 5, 20000) for c in v4.COLS for s in "mt"}).assign(games=rng.integers(0, 30, 20000), b2b=0.0)
 for s in "mt": d["close_" + s] = 1 + d["md_" + s] + 2 * d["edge_" + s]
 truth = d.close_m.copy(); d.loc[:9, "close_m"] += 60; d.loc[10:20, "close_m"] = np.nan
-assert abs(v4.price(d, v4.learn(d))[0] - truth).max() < .75
+v4.finals = lambda x: (truth + d.edge_m + rng.normal(0, 3, len(d)), d.close_t)
+W = v4.learn(d)
+assert abs(v4.price(d, W, nudge=False)[0] - truth).max() < .75 and abs(v4.price(d, W)[0] - truth - d.edge_m).mean() < .5
+
+# roster: a player whose first game was the team's 6th or later isn't counted; first appearance is per team, in day order
+b = pd.DataFrame([(e, 1, 10) for e in range(1, 8)] + [(6, 1, 11), (5, 1, 12), (1, 2, 11)], columns=["event_id", "team_id", "athlete_id"])
+f = v4.first_games(b, {e: pd.Timestamp("2026-11-01") + pd.Timedelta(days=e) for e in range(1, 8)}).set_index(["team_id", "athlete_id"])["first"]
+assert f.to_dict() == {(1, 10): 1, (1, 11): 6, (1, 12): 5, (2, 11): 1}, f
 print("cbb v4 ok")

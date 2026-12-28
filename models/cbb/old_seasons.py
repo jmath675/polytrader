@@ -24,18 +24,11 @@ def lineup_season(s):
     return pd.DataFrame({"event_id": g.event_id, "season": s, "home": L["home"].round(3), "away": L["away"].round(3)})
 
 
-def first_games(b, day):
-    """b: one row per player who played in a game (event_id, team_id, athlete_id). day: {event_id: day}."""
-    b = b.assign(day=b.event_id.map(day)).dropna(subset=["day"])
-    n = b.drop_duplicates(["team_id", "event_id"]).sort_values(["day", "event_id"]); n["first"] = n.groupby("team_id").cumcount() + 1
-    return b.merge(n[["team_id", "event_id", "first"]], on=["team_id", "event_id"]).groupby(["team_id", "athlete_id"])["first"].min().reset_index()
-
-
 def first_season(s):
     d = H.read("player_boxscores", "player_box", s, ["game_id", "team_id", "athlete_id", "minutes"])
     d = d[pd.to_numeric(d.minutes, errors="coerce") > 0].rename(columns={"game_id": "event_id"})
     g = pd.read_csv("data/cbb/hist_games.csv.gz", low_memory=False)
-    return first_games(d, g.drop_duplicates("game_id").set_index("game_id").date).assign(season=s)
+    return v4.first_games(d, g.drop_duplicates("game_id").set_index("game_id").date).assign(season=s)
 
 
 def sbr(path, start):
