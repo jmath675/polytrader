@@ -22,7 +22,7 @@ SHORT = {"Phoenix": "ARI", "Arizona": "ARI", "Arizonas": "ARI", "Anaheim": "ANA"
 
 def games():
     """Every game with its expected goals and lines, in day order. open_m, close_m (home margin) and open_t, close_t (total) are the prices in goals."""
-    o, x = N.old_odds(), N.xg(); o["home"], o["away"] = (o[c].str.replace(" ", "").map(SHORT) for c in ("home", "away"))
+    o, x = N.old_odds(), N.xg(); o["home"], o["away"] = (o[c].str.replace(" ", "").map(SHORT) for c in ("home", "away")); o = pd.concat([o[o.season < 2023], N.recent_odds()])
     d = x.merge(o.drop(columns=["season"]), on=["day", "home", "away"], how="left", suffixes=("", "_o")).drop_duplicates("game_id").sort_values(["day", "game_id"]).reset_index(drop=True)
     d["fg_h"], d["fg_a"] = d.hg_o.fillna(d.hg), d.ag_o.fillna(d.ag)                    # the final score as bets settle it: a shootout win counts as a goal
     for w in ("open", "close"):
@@ -138,9 +138,10 @@ def show(z):
 def walk(a): d, s = a; W = learn(d[d.season < s]); x = d[d.season == s]; return pd.concat([picks(x, W, b, at) for b, at in ALL])
 ALL = (("m", "open"), ("m", "close"), ("p", "close"), ("t", "open"), ("t", "close"))
 if __name__ == "__main__":
-    np.seterr(all="ignore"); d = table(range(2009, 2023)); d = d[d.close_m.notna() & (d.season >= 2009)]; W = learn(d[d.season.isin(EVEN)]); new = d[~d.season.isin(EVEN)]
+    np.seterr(all="ignore"); d = table(range(2009, 2028)); d = d[d.close_m.notna() & (d.season >= 2009)]; W = learn(d[d.season.isin(EVEN)]); new, late = d[~d.season.isin(EVEN) & (d.season < 2023)], d[d.season >= 2023]
     with ProcessPoolExecutor(4) as ex: K = pd.concat(ex.map(walk, [(d, s) for s in sorted(d.season.unique()) if s >= 2012]))
     for b, at in ALL:
         o = picks(new, W, b, at) if b != "p" else picks(new[new.pl_h_odds.notna()], W, b, at); k = K[(K.bet == b) & (K["at"] == at)]
         print(f"\n{BETS[b]} at the {at}: test seasons {show(o[o.ev > MIN_EV])}\n  walk-forward {show(k[k.ev > MIN_EV])} | " + " ".join(f"{s % 100}:{q.roi.mean() * 100:+.0f}%" for s, q in k[k.ev > MIN_EV].groupby("season")))
+        o = picks(late, W, b, at); print(f"  2022-23 on, same weights: {show(o[o.ev > MIN_EV])} | this season {show(o[(o.ev > MIN_EV) & (o.season == 2027)])}")
         for n, q in k[k.ev > MIN_EV].groupby("part"): print("   ", n, show(q))

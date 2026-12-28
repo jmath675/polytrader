@@ -1,6 +1,9 @@
 """One row per NHL game: result, expected goals, starting goalies, and opening and closing moneyline, puck line and total. Season = end year."""
 import numpy as np, pandas as pd
-NAMES = {"L.A": "LAK", "N.J": "NJD", "S.J": "SJS", "T.B": "TBL"}
+NAMES = {"L.A": "LAK", "N.J": "NJD", "S.J": "SJS", "T.B": "TBL", "LA": "LAK", "NJ": "NJD", "SJ": "SJS", "TB": "TBL", "UTAH": "ARI", "UTA": "ARI"}      # Utah is Arizona's old team
+
+
+BOOKS = ["DraftKings", "ESPN BET", "Caesars Sportsbook (Colorado)", "Caesars Sportsbook (New Jersey)", "MGM", "Bet365", "SugarHouse", "Unibet"]
 
 
 def prob(o):
@@ -34,6 +37,20 @@ def old_odds():
         r[f"{w}_ml_h"], r[f"{w}_ml_a"], r[f"{w}_tot"], r[f"{w}_over"], r[f"{w}_under"] = x[f"ml_{w}_h"], x[f"ml_{w}_a"], x[f"tot_{w}_a"], x[f"tot_{w}_odds_a"], x[f"tot_{w}_odds_h"]
     r["pl_h"], r["pl_h_odds"], r["pl_a_odds"] = x.get("pl_h"), x.get("pl_odds_h"), x.get("pl_odds_a")
     return r
+
+
+def recent_odds(first=2023):
+    """ESPN: opening (from late 2023) and closing prices, 2022-23 on, in old_odds()'s columns. One book a game, the first in BOOKS with a two-way price, an opener if any has one."""
+    d = pd.read_csv("data/nhl/lines_recent.csv.gz", low_memory=False); d = d[(d.status == "STATUS_FINAL") & d.book.isin(BOOKS)]
+    f = lambda c: pd.to_numeric(d[c], errors="coerce"); hold = lambda x, y: (prob(x) + prob(y)); ok = np.ones(len(d), bool)
+    for h, v in ((f("close_home_ml").fillna(f("home_ml")), f("close_away_ml").fillna(f("away_ml"))),): ok &= hold(h, v) > 1; ok &= hold(h, v) < 1.08      # regulation-time (3-way) prices fail this
+    d = d[ok].assign(rank=lambda x: x.book.map(BOOKS.index) + 100 * x.open_home_ml.isna()).sort_values("rank", kind="stable").drop_duplicates("event_id")
+    day = (pd.to_datetime(d.start, utc=True) - pd.Timedelta(hours=10)).dt.tz_localize(None).dt.normalize(); n = lambda c: pd.to_numeric(d[c], errors="coerce")
+    r = pd.DataFrame({"season": day.dt.year + (day.dt.month >= 9), "day": day, "home": d.home.replace(NAMES), "away": d.away.replace(NAMES), "hg": n("home_goals"), "ag": n("away_goals")})
+    for c, o, z in (("ml_h", "home_ml", "home_ml"), ("ml_a", "away_ml", "away_ml"), ("tot", "total", "total"), ("over", "over", "over"), ("under", "under", "under")):
+        r["open_" + c], r["close_" + c] = n("open_" + o), n("close_" + o).fillna(n(z))
+    r["pl_h"], r["pl_h_odds"], r["pl_a_odds"] = n("close_home_spread").fillna(n("spread")), n("close_home_spread_odds").fillna(n("home_spread_odds")), n("close_away_spread_odds").fillna(n("away_spread_odds"))
+    return r[r.season >= first]
 
 
 def xg():
