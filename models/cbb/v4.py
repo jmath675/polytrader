@@ -4,9 +4,10 @@
 3. features(): those ratings, how lines and results have moved for each team lately, who played last time, home edge by team.
 4. learn(): one regression puts the line where the closing line should be, a second one nudges it toward how games really end (NUDGE, 7-8 inputs each).
    That is where it disagrees with the book on purpose. Weights: v4_weights.json (python models/cbb/v4.py fit).
-Usage: python models/cbb/v4.py         -> backtest: 2026-27 scored with weights fit on 2024-25
+Usage: python models/cbb/v4.py         -> backtest: learn on even seasons 2010-20, score odd seasons 2011-21, then 2024-27 (about 1 minute)
        python models/cbb/v4.py fit     -> refit the weights on every season with lines
-       python models/cbb/v4.py lines   -> data/cbb/model_lines.csv, the lines for the next 3 days (needs ESPN; predict.py runs it daily)
+       python models/cbb/v4.py lines   -> data/cbb/model_lines.csv, the lines for the next 3 days (needs ESPN; predict.py runs it daily),
+                                            and data/cbb/model_picks.csv, every game where we were VALUE+ points off the book, graded
 Only closing lines of finished games are used, never the line of the game being priced."""
 import os
 os.environ.setdefault("OMP_NUM_THREADS", "1"); os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")   # seasons run side by side instead
@@ -21,7 +22,8 @@ SIDES, FIRST, LIVE = ("home", "away"), 2024, 2027      # FIRST = first season wi
 RATINGS = ["pre", "res", "mk"]                        # each also gets a weight that fades as the season goes on; md is the main one
 COLS = ["md", *RATINGS, "home", *(f"{k}{n}" for k in ("gap", "beat") for n in (1, 3, 8)), "line", "edge", "conf", "luck", "two"]
 NUDGE = {"m": ["size", "pre", "edge", "luck", "total", "b2b", "ast", "tz"], "t": ["size", "pre", "luck", "two", "line", "home", "week"]}   # what closing lines get slightly wrong
-WEIGHTS = "models/cbb/v4_weights.json"
+WEIGHTS, PICKS, VALUE = "models/cbb/v4_weights.json", "data/cbb/model_picks.csv", 1.5
+EVEN, ODD, RECENT = range(2010, 2021, 2), range(2011, 2022, 2), range(FIRST, LIVE + 1)     # seasons with lines: train, test, already used by older models
 
 
 def rate(g, y, prior, mu, lam, half_life, hca=0.0, hca_pen=50.0):
@@ -343,6 +345,30 @@ def spreads(d):
     return [float(np.nanstd((f - p)[ok])) for f, p in zip(finals(d), (d.margin, d.total))]
 
 
+def home_line(details, home, away):
+    """ESPN's "DUKE -5.5" as the home team's spread."""
+    t, _, x = str(details or "").strip().rpartition(" ")
+    if x.upper() == "EVEN": return 0.0
+    try: x = float(x)
+    except ValueError: return np.nan
+    return x if t == home else -x if t == away else np.nan
+
+
+def log_picks(out):
+    """Adds new picks at the book line we saw first (never changed after that) and grades finished ones."""
+    new = [(r.event_id, r.date, r.home, r.away, m, (("home", "away") if m == "spread" else ("over", "under"))[int(v < 0)], line, ours, abs(v))
+           for r in out.itertuples() for m, v, line, ours in (("spread", r.value, r.book_spread, r.home_spread), ("total", r.total_value, r.book_total, r.total)) if abs(v) >= VALUE]
+    d = pd.DataFrame(new, columns=["event_id", "date", "home", "away", "market", "side", "book", "ours", "value"])
+    if os.path.exists(PICKS): d = pd.concat([pd.read_csv(PICKS), d])
+    d = d.drop_duplicates(["event_id", "market"]).reset_index(drop=True)
+    g, c = load(LIVE).drop_duplicates("event_id").set_index("event_id"), book_lines(LIVE); sp = d.market.eq("spread")
+    d["close"] = d.event_id.map(c.close_spread).where(sp, d.event_id.map(c.close_total)).where(d.event_id.isin(g.index))
+    x = d.event_id.map(g.home_score - g.away_score).add(d.book).where(sp, d.event_id.map(g.home_score + g.away_score) - d.book) * np.where(d.side.isin(["home", "over"]), 1, -1)
+    d["result"] = np.select([x > 0, x < 0, x == 0], ["win", "loss", "push"], "")
+    d.to_csv(PICKS, index=False); k = d[d.result.isin(["win", "loss"])]
+    print(f"{len(d)} picks, graded:", {m: f"{(q.result == 'win').sum()}-{(q.result == 'loss').sum()}" for m, q in k.groupby("market")})
+
+
 def lines(days=3):
     """Lines for the games not yet played, using everything finished so far."""
     today = (pd.Timestamp.now(tz="UTC") - pd.Timedelta(hours=10)).date()
@@ -351,6 +377,7 @@ def lines(days=3):
     if up.empty: return print("no games scheduled")
     up["neutral"] = up.neutral.astype(str).eq("True")
     up[["home_id", "away_id"]] = up[["home_id", "away_id"]].astype(int); up["event_id"] = up.event_id.astype(int)
+    book = pd.DataFrame({"spread": [home_line(x.details, x.home_abbr, x.away_abbr) for x in up.itertuples()], "total": pd.to_numeric(up.over_under, errors="coerce").to_numpy()}, index=up.event_id)
     (tab, ends, W), ok, w = setup(LIVE), d1(LIVE), json.load(open(WEIGHTS))
     n, up = len(up), up[up.home_id.isin(ok) & up.away_id.isin(ok)]
     tab["player_seasons"] = v3.add_rosters(tab["player_seasons"], LIVE, ok)
@@ -360,24 +387,25 @@ def lines(days=3):
     half = lambda x: np.round(x * 2) / 2 + 0.0
     ml = lambda p: np.where(p >= .5, -100 * p / (1 - p), 100 * (1 - p) / p).round(0).astype(int)
     out = d[["date", "event_id", "home", "away", "neutral"]].assign(home_spread=half(-m), total=half(t), home_pts=((t + m) / 2).round(1), away_pts=((t - m) / 2).round(1),
-        p_home_win=z.round(3), home_ml=ml(z.clip(.005, .995)), away_ml=ml(1 - z.clip(.005, .995)), margin_exact=m.round(2), total_exact=t.round(2))
-    out.sort_values("date").to_csv("data/cbb/model_lines.csv", index=False)
+        book_spread=d.event_id.map(book.spread), book_total=d.event_id.map(book.total), p_home_win=z.round(3), home_ml=ml(z.clip(.005, .995)), away_ml=ml(1 - z.clip(.005, .995)), margin_exact=m.round(2), total_exact=t.round(2))
+    out["value"] = (out.margin_exact + out.book_spread).round(1); out["total_value"] = (out.total_exact - out.book_total).round(1)      # + = home / over
+    out.sort_values("date").to_csv("data/cbb/model_lines.csv", index=False); log_picks(out)
     print(f"{len(out)} games -> data/cbb/model_lines.csv ({n - len(out)} games against small schools left out)")
 
 
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "test"
     if mode == "lines": lines(); sys.exit()
-    d = all_features(*setup())
+    d = all_features(*setup(seasons=[*EVEN, *ODD, *RECENT], pre_years=EVEN if mode == "test" else range(2010, 2024)), seasons=[*EVEN, *ODD, *RECENT])
     if mode == "fit":
-        W = learn(d); d["margin"], d["total"] = price(d, W); W["sd_margin"], W["sd_total"] = spreads(d)
+        W = learn(d); d["margin"], d["total"] = price(d, W); W["sd_margin"], W["sd_total"] = spreads(d[d.season >= FIRST])
         json.dump(W, open(WEIGHTS, "w"), indent=1); print("saved", WEIGHTS, "SD", round(W["sd_margin"], 2), round(W["sd_total"], 2)); sys.exit()
-    W = learn(d[d.season <= 2025]); d["margin"], d["total"] = price(d, W)
-    if len(sys.argv) > 2: d.to_pickle(sys.argv[2])
-    l = pd.concat([book_lines(s) for s in range(FIRST, LIVE + 1)])
+    W = learn(d[d.season.isin(EVEN)]); d["margin"], d["total"] = price(d, W)
+    l = pd.concat([book_lines(s) for s in d.season.unique()])
     d["open_m"], d["open_t"], (d["real_m"], d["real_t"]) = -d.event_id.map(l.open_spread), d.event_id.map(l.open_total), finals(d)
-    for s in (2026, 2027):
-        x = d[d.season == s].dropna(subset=["close_m", "close_t", "open_m", "open_t"]); mae = lambda a, b: (a - b).abs().mean()
-        for a, c, n in (("m", "margin", "spread"), ("t", "total", "total ")):
-            print(s, n, f"n {len(x)} | off the close: model {mae(x[c], x['close_' + a]):.2f}, open {mae(x['open_' + a], x['close_' + a]):.2f}"
-                  f" | off the result: model {mae(x[c], x['real_' + a]):.2f}, open {mae(x['open_' + a], x['real_' + a]):.2f}, close {mae(x['close_' + a], x['real_' + a]):.2f}")
+    for name, group in (("odd seasons 2011-21", ODD), ("2024-27", RECENT)):
+        x = d[d.season.isin(group)]
+        for a, c in (("m", "margin"), ("t", "total")):
+            for at in ("open", "close"):
+                line, gap = x[f"{at}_{a}"], x[c] - x[f"{at}_{a}"]; won = np.sign(gap) == np.sign(x["real_" + a] - line); live = x["real_" + a].ne(line)
+                print(f"{name} {c:6s} vs {at:5s}", "  ".join(f"{e}+ pts: {won[k].mean() * 100:.1f}% of {k.sum()}" for e in (1, 1.5, 2.5) for k in [(gap.abs() >= e) & live]))
