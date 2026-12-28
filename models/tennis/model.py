@@ -10,7 +10,7 @@ import sys, unicodedata
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np, pandas as pd
-EVEN = range(2010, 2021, 2)
+EVEN = range(2010, 2027, 2)
 LINES = [-7.5, -6.5, -5.5, -4.5, -3.5, -2.5, -1.5, 1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5]
 sig = lambda x: 1 / (1 + np.exp(-x)); lg = lambda p: np.log(p / (1 - p))
 
@@ -21,8 +21,36 @@ def matches():
     s = d.Score.fillna("").str.extractall(r"(\d+)-(\d+)").astype(int).groupby(level=0)[[0, 1]].sum(); s = s.reindex(d.index)
     a, b = [next_valid(d, c) for c in ("1", "2")]; hold = 1 / a + 1 / b
     d = d.assign(day=pd.to_datetime(d.Date), margin=s[0] - s[1], total=s[0] + s[1], q=np.where((hold > 1) & (hold < 1.15), lg((1 / a) / hold), np.nan), bo5=(pd.to_numeric(d["Best of"], errors="coerce") == 5) * 1.0, won=(d.Winner == d.Player_1) * 1.0,
-                 surf=d.Surface.fillna("Hard").str[0], done=(d.Status == "completed") & s[0].notna() & (s[0] + s[1] >= 12), p1=d.tour + d.Player_1.str.strip(), p2=d.tour + d.Player_2.str.strip())
+                 surf=d.Surface.fillna("Hard").replace("Carpet", "Hard").str[0], done=(d.Status == "completed") & s[0].notna() & (s[0] + s[1] >= 12), p1=d.tour + d.Player_1.str.strip(), p2=d.tour + d.Player_2.str.strip())
     return d.sort_values("day", kind="stable").reset_index(drop=True)
+
+
+clean = lambda p: p[:3] + "".join(c for c in unicodedata.normalize("NFD", p[3:]).lower() if c.isalpha() and not unicodedata.combining(c))
+def seat(names, tours, known):
+    """Full names -> the player ids matches() uses; players it never saw get surname plus initial."""
+    memo = {}
+    def one(x, t):
+        if (x, t) not in memo: k = key(x, t); memo[x, t] = next((known[i] for i in k if i in known), k[0] if k else None)
+        return memo[x, t]
+    return [one(x, t) for x, t in zip(names, tours)]
+
+
+def pinnacle(d):
+    """Sportsbook matches since 2021 that matches() lacks: Challengers, qualifying, and everything after its last day. Odds are Pinnacle's last price, else its opener."""
+    x = pd.read_csv("data/tennis/pinnacle.csv.gz", low_memory=False); known = {clean(p): p for p in pd.concat([d.p1, d.p2]).unique()}
+    x["day"] = pd.to_datetime(x.start).dt.normalize(); x["p1"], x["p2"] = seat(x.p1, x.tour, known), seat(x.p2, x.tour, known); x = x[x.p1.notna() & x.p2.notna() & (x.p1 != x.p2)].reset_index(drop=True)
+    s = x.score.str.replace(r"\([^)]*\)?", "", regex=True).str.extractall(r"(\d+)-(\d+)").astype(int).groupby(level=0)[[0, 1]].sum().reindex(x.index)
+    odds = lambda a, b: np.where((1 / a + 1 / b > 1) & (1 / a + 1 / b < 1.15), lg((1 / a) / (1 / a + 1 / b)), np.nan)
+    x = x.assign(margin=s[0] - s[1], total=s[0] + s[1], q_open=odds(x.open1, x.open2), q_close=odds(x.close1, x.close2), bo5=((x.level == "Grand Chelem") & (x.tour == "atp") & (s[0] + s[1] >= 18)) * 1.0, won=x.won * 1.0, surf=x.surface.fillna("Hard").str[0],
+                 done=s[0].notna() & (s[0] + s[1] >= 12) & ~x.score.str.contains("[a-zA-Z]"), extra=True)
+    x["q"] = x.q_close.fillna(x.q_open); return x
+
+
+def with_pinnacle(d):
+    x = pinnacle(d); pair = lambda z: np.where(z.p1 < z.p2, z.p1 + z.p2, z.p2 + z.p1); near = set()
+    for k, day in zip(pair(d[d.day >= "2020-12-20"]), d.day[d.day >= "2020-12-20"]): near |= {(k, day + pd.Timedelta(n, "D")) for n in range(-3, 4)}
+    x = x[[(k, t) not in near for k, t in zip(pair(x), x.day)]]
+    return pd.concat([d.assign(extra=False), x[["day", "tour", "p1", "p2", "margin", "total", "q", "bo5", "won", "surf", "done", "extra"]]]).sort_values("day", kind="stable").reset_index(drop=True)
 
 
 def next_valid(d, n):
@@ -32,7 +60,7 @@ def next_valid(d, n):
     return out
 
 
-BASE = ["q", "bo5", "wta"]; HABITS = ["elo", "tight"]      # dom and long added nothing on even years
+BASE = ["q", "bo5", "wta"]; HABITS = ["elo", "tight", "surf"]      # dom and long added nothing on even years
 def expected(d):
     """What the match odds alone imply for the margin and for its size: averages by odds, tour and format, from 2005-09 matches (before every season scored here)."""
     def curves(d, odd):
@@ -43,7 +71,7 @@ def expected(d):
     return fit(True, t.margin), fit(False, abs(t.margin)), fit(False, t.total)
 
 
-def table(d=None, K=28.0, n=12.0, half=180.0):
+def table(d=None, K=28.0, n=20.0, half=1460.0):
     d = matches() if d is None else d; d["wta"], d["year"] = (d.tour == "wta") * 1.0, d.day.dt.year
     d["e_m"], d["e_s"], d["e_t"] = expected(d)
     d["r_dom"], d["r_tight"], d["r_long"] = (d.margin - d.e_m).where(d.done & d.q.notna()), (abs(d.margin) - d.e_s).where(d.done & d.q.notna()), (d.total - d.e_t).where(d.done & d.q.notna())
@@ -105,11 +133,16 @@ def key(name, tour):
 def prices(d):
     """Every spread market with its match's inputs as of that day. d = matches()."""
     m = pd.read_csv("data/tennis/us_prices.csv.gz"); ev = m[m.type == "match_winner"].drop_duplicates("event").copy(); ev["tour"] = ev.event.str[:3]
-    clean = lambda p: p[:3] + "".join(c for c in unicodedata.normalize("NFD", p[3:]).lower() if c.isalpha() and not unicodedata.combining(c)); known = {clean(p): p for p in pd.concat([d.p1, d.p2]).unique()}
-    for n in ("1", "2"): ev["p" + n] = [next((known[k] for k in key(x, t) if k in known), None) for x, t in zip(ev["team" + n], ev.tour)]
+    known = {clean(p): p for p in pd.concat([d.p1, d.p2]).unique()}
+    for n in ("1", "2"): ev["p" + n] = seat(ev["team" + n], ev.tour, known)
     ev["bo5"] = ev.event.map(m[m.type == "match_total_games"].groupby("event").line.max()).ge(33) & (ev.tour == "atp") * 1.0; ev["day"] = pd.to_datetime(ev.start, utc=True).dt.tz_localize(None).dt.normalize()
-    ev = ev[ev.p1.notna() & ev.p2.notna()]; rows = ev[["event", "tour", "p1", "p2", "day"]].assign(bo5=ev.bo5.astype(float), surf="Hard", done=False, q=np.nan, won=np.nan)
-    x = table(pd.concat([d, rows]).sort_values("day", kind="stable").reset_index(drop=True)); x.attrs = {}; x = x[x.event.notna()].set_index("event")[["bo5", "wta", "elo", "tight", "dom", "long", "margin", "n", "day", "tour"]]
+    ev = ev[ev.p1.notna() & ev.p2.notna()]; ev = ev[ev.p1 != ev.p2]; pair = lambda z: np.where(z.p1 < z.p2, z.p1 + z.p2, z.p2 + z.p1)
+    # The same match in the results: gives the surface, and its local date, which for US night matches is a day before the UTC one (else a match's own result would feed its ratings).
+    z = d[d.day >= ev.day.min() - pd.Timedelta(9, "D")]; f = ev[["event", "day"]].assign(pair=pair(ev)).merge(pd.DataFrame({"pair": pair(z), "on": z.day, "surf": z.surf}), on="pair"); f = f[(f.on - f.day).dt.days.between(-3, 3)]
+    f = f.assign(off=abs((f.on - f.day).dt.days)).sort_values("off"); ev["surf"] = ev.event.map(f.drop_duplicates("event").set_index("event").surf); ev["day"] = ev.event.map(f.groupby("event").on.min()).fillna(ev.day).where(lambda x: x < ev.day, ev.day)
+    where = ev.event.map(pd.read_csv("data/tennis/us_events.csv.gz").set_index("event").tournament); ev["surf"] = ev.surf.fillna(where.map(ev.groupby(where).surf.agg(lambda x: x.mode().iloc[0] if x.notna().any() else None))).fillna("H")
+    rows = ev[["event", "tour", "p1", "p2", "day", "surf"]].assign(bo5=ev.bo5.astype(float), done=False, q=np.nan, won=np.nan)
+    x = table(pd.concat([d, rows]).sort_values("day", kind="stable").reset_index(drop=True)); x.attrs = {}; x = x[x.event.notna()].set_index("event")[["bo5", "wta", "elo", "tight", "dom", "long", "margin", "n", "day", "tour", "surf"]]
     s = m[m.type == "match_games_spread"].merge(x, left_on="event", right_index=True); w = ev.set_index("event")
     return s, w
 
@@ -118,7 +151,7 @@ def bets(s, w, W, h, habits=HABITS):
     """One bet a match: the side and handicap with the most expected profit at the prices h hours before the start."""
     s = s.assign(l=s[f"l_{h}"], s_=s[f"s_{h}"]); a, b = s.event.map(w[f"l_{h}"]), s.event.map(w[f"s_{h}"]); mid = (a + 100 - b) / 200
     # a quote of 0-4c is an empty book, not a price
-    s = s.assign(q=lg(mid.clip(.02, .98))); ok = (a + b - 100).between(0, WIDTH) & (s.l + s.s_ - 100).between(0, WIDTH) & s.l.between(5, 95) & s.s_.between(5, 95) & s.line.isin(LINES) & (s.n >= 10); s = s[ok].copy(); s["surf"] = "H"
+    s = s.assign(q=lg(mid.clip(.02, .98))); ok = (a + b - 100).between(0, WIDTH) & (s.l + s.s_ - 100).between(0, WIDTH) & s.l.between(5, 95) & s.s_.between(5, 95) & s.line.isin(LINES) & (s.n >= 10); s = s[ok].copy()
     s["p"] = np.nan
     for L in LINES: k = s.line == L; s.loc[k, "p"] = cover(s[k], W, L, habits) if k.any() else np.nan
     fee = lambda c: FEE * c * (100 - c) / 100; el, es = 100 * s.p - s.l - fee(s.l), 100 * (1 - s.p) - s.s_ - fee(s.s_); long = el >= es
@@ -130,16 +163,19 @@ def show(z):
     r = (z.pay - z.cost); return f"{len(z)} bets, right {(z.pay > 50).mean() * 100:.1f}%, paid {z.cost.mean():.1f}c, ROI {r.sum() / z.cost.sum() * 100:+.1f}% +- {r.std() / max(len(z), 1) ** .5 / z.cost.mean() * 100:.1f}" if len(z) else "no bets"
 
 
+def replay(x, W, W0, knows=0.0):
+    """Past years have no spread prices: price every handicap from match odds alone (1c spread, Polymarket's fee), then bet by the same rule. knows = share of our edge the market already has."""
+    L = np.array(LINES); P, B = (np.column_stack([cover(x, w, l, h) for l in LINES]) * 100 for w, h in ((W, HABITS), (W0, []))); Y = x.margin.to_numpy()[:, None] + L > 0
+    M = B + knows * (P - B); a, b = M + .5, 100 - M + .5; fee = lambda c: FEE * c * (100 - c) / 100; a_, b_ = a + fee(a), b + fee(b); ea, eb = P - a_, 100 - P - b_; long = ea >= eb
+    e = np.where((a >= 5) & (b >= 5) & (abs(P - M) <= FAR), np.maximum(ea, eb), -99); k, i = e.argmax(1), np.arange(len(x)); z = e[i, k] >= MIN_EV
+    return x.assign(cost=np.where(long, a_, b_)[i, k], pay=np.where(long, Y, ~Y)[i, k] * 100.0, ev=e[i, k])[z]
+
+
 if __name__ == "__main__":
-    raw = matches(); d = table(raw.copy()); d.attrs = {}; ok = d[d.done & d.q.notna() & (d.n >= 10)]
-    W, W0 = learn(ok[ok.year.isin(EVEN)]), learn(ok[ok.year.isin(EVEN)], [])
-    for name, x in (("odd years 2011-21", ok[ok.year.isin(range(2011, 2022, 2))]), ("2022-26", ok[ok.year >= 2022])):
-        for L in (-4.5, -7.5, 4.5, 7.5):
-            p, b, y = cover(x, W, L), cover(x, W0, L, []), x.margin + L > 0; g = p - b; z = abs(g) >= .03
-            print(f"{name} handicap {L:+}: loss {-np.log(np.where(y, p, 1 - p)).mean():.4f} vs odds alone {-np.log(np.where(y, b, 1 - b)).mean():.4f}; when 3+ points apart ({z.sum()}), results moved {((y - b) * np.sign(g))[z].mean() * 100:+.1f} our way, we said {abs(g)[z].mean() * 100:.1f}")
-        # a fair spread from the odds alone: the handicap nearest 50%, and which side of it our habits like
-        P0, P = (np.column_stack([cover(x, w, L, hb) for L in LINES]) for w, hb in ((W0, []), (W, HABITS))); k = abs(P0 - .5).argmin(1); i = np.arange(len(x)); g = P[i, k] - P0[i, k]; won = (x.margin.to_numpy() + np.array(LINES)[k] > 0) == (g > 0); near = abs(P0[i, k] - .5) < .06
-        print(f"{name} right side of the odds-implied spread:", "  ".join(f"{e}+ points: {won[(abs(g) >= e / 100) & near].mean() * 100:.1f}% of {((abs(g) >= e / 100) & near).sum()}" for e in (2, 4, 6)))
-    W = learn(ok[ok.day < "2026-07-01"]); W0 = learn(ok[ok.day < "2026-07-01"], []); s, w = prices(raw)
+    raw = with_pinnacle(matches()); d = table(raw.copy()); d.attrs = {}; ok = d[d.done & d.q.notna() & (d.n >= 10)]; t = ok[ok.year.isin(EVEN)]; W, W0 = learn(t), learn(t, [])
+    for name, x in (("main tour", ok[(ok.year % 2 == 1) & (ok.year > 2010) & ~ok.extra.astype(bool)]), ("Challengers and qualifying", ok[(ok.year % 2 == 1) & (ok.year > 2010) & ok.extra.astype(bool)])):
+        for knows in (0, .5):
+            b = replay(x, W, W0, knows); print(f"odd years, {name}, market knows {knows:.0%} of our edge: {show(b)}"); print("   ", " | ".join(f"{y}: {show(b[b.tour == y])}" for y in ("atp", "wta")))
+    t = ok[ok.day < "2026-07-01"]; W, W0 = learn(t), learn(t, []); s, w = prices(raw)
     for h in ("6", "3", "1", "0"):
-        for n, w_, hb in (("with habits", W, HABITS), ("odds only", W0, [])): one, every = bets(s, w, w_, h, hb); print(f"Polymarket US {h}h before, {n}: {show(one[one.ev >= MIN_EV])} | of {len(one)} matches with a usable spread price")
+        for n, w_, hb in (("model", W, HABITS), ("odds only", W0, [])): one, every = bets(s, w, w_, h, hb); print(f"Polymarket US {h}h before, {n}: {show(one[one.ev >= MIN_EV])} | of {len(one)} matches with a usable spread price")

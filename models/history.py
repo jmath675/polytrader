@@ -125,6 +125,36 @@ def tennis_prices(first=dt.date(2026, 7, 1)):
     if len(d): d.to_csv("data/tennis/us_prices.csv.gz", index=False); print(d.type.value_counts().to_dict(), d.start.min(), d.start.max())
 
 
+
+def tennis_events(first=dt.date(2026, 6, 20)):
+    """Polymarket US: tournament, round and final score of every ATP and WTA singles match -> data/tennis/us_events.csv.gz (keeps form current after the yearly files end)."""
+    sys.path.insert(0, "models/nfl"); import us_prices as N
+    today = dt.datetime.now(dt.timezone.utc).date(); days = [first + dt.timedelta(n) for n in range((today - first).days + 1)]
+    def day(a):
+        tag, d = a; off, out = 0, {}
+        while True:
+            p = N.get("events", limit=100, offset=off, tagSlug=tag, endDateMin=f"{d}T00:00:00Z", endDateMax=f"{d + dt.timedelta(1)}T00:00:00Z").get("events") or []
+            for e in p:
+                if not re.fullmatch(rf"{tag}-[a-z0-9]+-[a-z0-9]+-\d{{4}}-\d\d-\d\d", e["slug"]): continue
+                v = e.get("eventState") or {}; t = v.get("tennisState") or {}; n = [x["name"] for x in e.get("teams") or []] + [None, None]; m = next((m for m in e.get("markets") or [] if m["sportsMarketType"] == "tennis_match_winner"), {})
+                out[e["slug"]] = dict(event=e["slug"], start=e.get("startTime"), finished=e.get("finishedTimestamp"), ended=e.get("ended"), team1=n[0], team2=n[1], tournament=t.get("tournamentName"), round=t.get("round"), score=e.get("score"), won=m.get("outcomePrices"),
+                                      sets="|".join(f"{(q['scores'] or [{}])[0].get('competitorId')}:" + "-".join(str(z.get("score", 0)) for z in q["scores"]) for q in v.get("periodScores") or [] if q.get("scores")), ids="|".join(str(x.get("id")) for x in e.get("teams") or []))
+            off += 100
+            if len(p) < 100: return out
+    with ThreadPoolExecutor(12) as ex: E = {k: v for o in ex.map(day, [(t, d) for t in ("atp", "wta") for d in days]) for k, v in o.items()}
+    d = pd.DataFrame(E.values()); d.to_csv("data/tennis/us_events.csv.gz", index=False); print("tennis events", len(d), "with score", d.score.notna().sum(), "with tournament", d.tournament.notna().sum(), d.start.min(), d.start.max())
+
+
+
+def tennis_pinnacle(src="https://raw.githubusercontent.com/sumeetamin/tennis-history-data/HEAD/data/odds/atp_wta_match_odds.csv"):
+    """Pinnacle opening and closing odds, surface and score for every ATP, WTA and Challenger singles match since 2021 -> data/tennis/pinnacle.csv.gz.
+    Valuebetennis odds via github.com/sumeetamin/tennis-history-data, CC BY 4.0. Refreshed there daily."""
+    d = pd.read_csv(src, low_memory=False); d = d[(d.categorie != "ITF") & d.score.notna() & d.vainqueur_id.notna()]
+    o = pd.DataFrame({"start": d.date, "tour": d.genre, "level": d.categorie, "tournament": d.tournoi, "surface": d.surface.str.split().str[0].map({"dur": "Hard", "terre": "Clay", "gazon": "Grass", "moquette": "Hard"}), "p1": d.joueur1, "p2": d.joueur2, "won": (d.vainqueur_id == d.joueur1_id) * 1, "score": d.score,
+                      "open1": d.cote1_ouverture, "open2": d.cote2_ouverture, "close1": d.cote1_cloture, "close2": d.cote2_cloture})
+    o.to_csv("data/tennis/pinnacle.csv.gz", index=False); print("pinnacle", len(o), o.start.min(), o.start.max(), o.isna().mean().round(2).to_dict())
+
+
 if __name__ == "__main__":
     for f in sys.argv[1:]:
         try: globals()[f]()
