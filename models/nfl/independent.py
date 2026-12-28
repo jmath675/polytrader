@@ -141,9 +141,10 @@ def player_ids():
 
 def data():
     """Saved tables stop at week 15 of 2026, like the backtest."""
-    for name, d in zip(("ir", "team_rates"), fetch(range(FIRST, 2027))):
-        d[(d.season < 2026) | (d.week <= 15)].to_csv(DATA % name, index=False)
-    salaries().to_csv(DATA % "salaries", index=False)
+    ir = pd.concat([pd.read_csv(f"{N.NV}/weekly_rosters/roster_weekly_{y}.csv", usecols=KEY + ["gsis_id", "position", "status"], low_memory=False).query("status == 'RES'")
+                    for y in range(2013, 2027)]).drop(columns="status")
+    for name, d in (("ir", ir), ("team_rates", fetch(range(FIRST, 2027))[1]), ("salaries", salaries())):
+        (d if name == "salaries" else d[(d.season < 2026) | (d.week <= 15)]).to_csv(DATA % name, index=False)
 
 
 def history():
@@ -152,7 +153,7 @@ def history():
     g = g.merge(pd.read_csv(DATA % "expected_qb"), on="game_id", how="left").reset_index(drop=True)
     g = add_stats(prepare(g, pd.read_csv(DATA % "qb_dropbacks"), ("home_qb_exp", "away_qb_exp")), pd.read_csv(DATA % "team_rates"))
     inj = pd.read_csv(DATA % "injuries")
-    out = missing(g, inj[inj.season >= FIRST], *(pd.read_csv(DATA % k) for k in ("ir", "snaps")), player_ids(), pd.read_csv(DATA % "salaries"))
+    out = missing(g, inj[inj.season >= FIRST], pd.read_csv(DATA % "ir").query("season >= @FIRST"), pd.read_csv(DATA % "snaps"), player_ids(), pd.read_csv(DATA % "salaries"))
     lh, la = locked(g)
     return g.assign(out=out, lock=lh - la)
 
