@@ -1,0 +1,28 @@
+name: cbb-old-seasons
+# Data for testing CBB ideas on old seasons (models/cbb/old_seasons.py). Change models/cbb/old_steps.txt to choose steps.
+on:
+  push:
+    paths: ["models/cbb/old_steps.txt"]
+  workflow_dispatch:
+concurrency: {group: "cbb-old-seasons-${{ github.ref }}", cancel-in-progress: false}
+permissions: {contents: write}
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt pandas numpy openpyxl xlrd lxml
+      - run: python models/cbb/old_seasons.py $(cat models/cbb/old_steps.txt) 2>&1 | tail -30
+        shell: bash -eo pipefail {0}
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "polytrader-bot"
+          git config user.email "polytrader-bot@users.noreply.github.com"
+          git add data/cbb/hist_*
+          git diff --cached --quiet || git commit -qm "cbb old seasons $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; git rebase --abort || true; sleep 10; done
+          exit 1

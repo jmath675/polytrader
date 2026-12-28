@@ -125,16 +125,23 @@ def home_edges(tab, ends, season):
 
 
 # ---- 3. features
-def lineup(g, box, last):
+def game_score(d): return (d.points + .4 * d.fgm - .7 * d.fga - .4 * (d.fta - d.ftm) + .7 * d.oreb + .3 * d.dreb + d.stl + .7 * d.ast + .7 * d.blk - .4 * d.pf - d.tov)
+def player_games(season):
+    """Minutes and Game Score of every player who played, by game."""
+    b = pd.read_csv(f"data/cbb/box_{season}.csv.gz")
+    b = b[pd.to_numeric(b.MIN, errors="coerce") > 0]
+    made = lambda c: b[c].astype(str).str.split("-", expand=True).reindex(columns=[0, 1])
+    d = b.rename(columns=dict(PTS="points", OREB="oreb", DREB="dreb", STL="stl", AST="ast", BLK="blk", PF="pf", TO="tov", MIN="min"))
+    d[["fgm", "fga"]], d[["ftm", "fta"]] = made("FG"), made("FT")
+    c = ["points", "fgm", "fga", "ftm", "fta", "oreb", "dreb", "stl", "ast", "blk", "pf", "tov", "min"]
+    d[c] = d[c].apply(pd.to_numeric, errors="coerce").fillna(0)
+    return d.assign(gs=game_score(d))[["event_id", "team_id", "athlete_id", "min", "gs"]]
+
+
+def lineup(g, b, last):
     """Before each game: how good the players who appeared last time are, against the lineups its rating was built on (points per game).
-    Below zero = someone who usually plays sat out last time; above = someone is back."""
-    b = box[pd.to_numeric(box.MIN, errors="coerce") > 0].copy()
-    num = lambda c: pd.to_numeric(b[c], errors="coerce").fillna(0)
-    made = lambda c: b[c].astype(str).str.split("-", expand=True).reindex(columns=[0, 1]).apply(pd.to_numeric, errors="coerce").fillna(0)
-    fg, ft = made("FG"), made("FT")
-    b["gs"] = num("PTS") + .4 * fg[0] - .7 * fg[1] - .4 * (ft[1] - ft[0]) + .7 * num("OREB") + .3 * num("DREB") + num("STL") + .7 * num("AST") + .7 * num("BLK") - .4 * num("PF") - num("TO")
-    b["min"] = num("MIN")
-    lg = (last.points + .4 * last.fgm - .7 * last.fga - .4 * (last.fta - last.ftm) + .7 * last.oreb + .3 * last.dreb + last.stl + .7 * last.ast + .7 * last.blk - .4 * last.pf - last.tov)
+    Below zero = someone who usually plays sat out last time; above = someone is back. b = player_games()."""
+    lg = game_score(last)
     avg = lg.sum() / last.minutes.sum()
     old = pd.DataFrame({"gs": .5 * lg, "min": .5 * last.minutes}).groupby(last.athlete_id).sum()      # last season counts half
     out = {s: np.zeros(len(g)) for s in SIDES}
@@ -189,7 +196,7 @@ def features(season, tab, ends, W, up=None):
         for n in (1, 3, 8):
             d[f"gap{n}_{a}"] = v3.form(d, close - d["md_" + a], n, sign)
             d[f"beat{n}_{a}"] = v3.form(d, (final - close).clip(-25, 25), n, sign)
-    L, home = lineup(g, pd.read_csv(f"data/cbb/box_{season}.csv.gz"), at("player_seasons", season - 1)), ~g.neutral
+    L, home = lineup(g, player_games(season), at("player_seasons", season - 1)), ~g.neutral
     edge = [g[s + "_id"].map(tab["edges"][season]).fillna(0) for s in SIDES]
     d["line_m"], d["line_t"] = L["home"] - L["away"], L["home"] + L["away"]
     d["edge_m"], d["edge_t"] = (edge[0] + edge[1]) * home, (edge[0] - edge[1]) * home
