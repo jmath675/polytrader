@@ -27,7 +27,7 @@ assert f(gap_sacks=0.5) < 3 and f(gap_turnovers=0.5) < 3                        
 # rest: home plays Sunday 8:20pm then Thursday 8:15pm (4 days), away had Sunday 1pm 11 days before
 g = pd.DataFrame([["H", "B", "2025-09-14", "20:20"], ["C", "A", "2025-09-07", "20:15"], ["H", "A", "2025-09-18", "20:15"]], columns=["home_team", "away_team", "gameday", "gametime"])
 g = g.assign(season=2025, game_id=list("123"), gameday=pd.to_datetime(g.gameday), home_qb_id="x", away_qb_id="x")
-team = pd.DataFrame([dict(game_id="1", posteam=t, plays=60, dropbacks=40, success=k, sacks=2, interceptions=1, fumbles_lost=0, st_epa=e) for t, k, e in (("H", 30, 2.0), ("B", 24, 0.0))])
+team = pd.DataFrame([dict(game_id="1", posteam=t, plays=60, dropbacks=40, epa=5.0, success=k, sacks=2, interceptions=1, fumbles_lost=0, st_epa=e) for t, k, e in (("H", 30, 2.0), ("B", 24, 0.0))])
 qb = pd.DataFrame(dict(season=[2025], game_id=["1"], id=["x"], epa=[1.0], dropbacks=[30]))
 g["result"] = 3.0
 d = I.prepare(g, team, qb, ("home_qb_id", "away_qb_id")); p = d.iloc[2]

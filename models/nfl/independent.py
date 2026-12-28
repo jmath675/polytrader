@@ -21,6 +21,7 @@ EXTRA = dict(gap_sacks=-0.45, gap_turnovers=-0.9, out=-15.0, short=-0.5, bye=0.2
 SALARY_CAP, NO_SALARY = 0.05, 0.005  # a missing player counts for his yearly pay as a share of the salary cap, at most 5% (0.75 points)
 NORMAL_WEEK = 6.5                    # days between kickoffs; less is a short week (Sunday night to Thursday night = 4.0)
 MIN_GAP = 1.5                        # points of disagreement with the book before the file names a side
+STRONG = (4, 3.0)                    # strong sides: from this week on, at this gap. Picked on the training seasons (56% of 513)
 STATS, KEY = ["sacks", "turnovers"], ["season", "week", "team"]
 
 
@@ -36,16 +37,17 @@ def rest(g):
 
 def prepare(g, team, qb, qb_cols):
     """Adds the QB gap in points (actual and expected starter), rest, the success margin and per-play stats. qb_cols = (home, away) expected QB columns.
-    team = one row per game and offense: plays, dropbacks, success, sacks, interceptions, fumbles_lost, st_epa."""
+    team = one row per game and offense: plays, dropbacks, epa, success, sacks, interceptions, fumbles_lost, st_epa."""
     g = g.reset_index(drop=True)
     for out, cols in (("qb_act", ("home_qb_id", "away_qb_id")), ("qb_exp", qb_cols)):
         x, y = N.qb_values(g.assign(home_qb=g[cols[0]], away_qb=g[cols[1]]), qb, g)
         g[out] = (np.array(x) - np.array(y)) * N.DB_PER_GAME
+        g[out + "_sum"] = (np.array(x) + np.array(y)) * N.DB_PER_GAME
     g["short"], g["bye"] = rest(g)
     t = team.replace({"posteam": N.MOVED}).drop_duplicates(["game_id", "posteam"]).set_index(["game_id", "posteam"])
-    t = pd.DataFrame({"success": t.success / t.plays, "special": t.st_epa, "sacks": t.sacks / t.dropbacks, "turnovers": (t.interceptions + t.fumbles_lost) / t.plays})
+    t = pd.DataFrame({"success": t.success / t.plays, "special": t.st_epa, "sacks": t.sacks / t.dropbacks, "turnovers": (t.interceptions + t.fumbles_lost) / t.plays, "epa": t.epa / t.plays})
     h, a = (t.reindex(pd.MultiIndex.from_arrays([g.game_id, g[f"{s}_team"]])) for s in ("home", "away"))
-    for k in STATS:
+    for k in STATS + ["epa"]:
         g[f"home_{k}"], g[f"away_{k}"] = h[k].values, a[k].values
     m = SUCCESS * (h.success.values - a.success.values) + SPECIAL * (h.special.values - a.special.values)
     return g.assign(steady=np.where(np.isnan(m), g.result, m))   # no play-by-play yet: use the score
@@ -175,11 +177,11 @@ def scored(d):
 def report(d, name):
     gap = d.pred - d.spread_line
     won, y = (d.result - d.spread_line) * np.sign(gap), d.result - d.spread_line
-    def hit(k):
-        w = won[(abs(gap) >= k) & (won != 0)]
+    def hit(k, when=True):
+        w = won[(abs(gap) >= k) & (won != 0) & when]
         return f"{(w > 0).mean():.1%} +- {50 / len(w) ** .5:.1f} of {len(w)}"
     print(f"{name}: {len(d)} games, avg miss {abs(d.result - d.pred).mean():.2f} (closing line {abs(y).mean():.2f}); points won per point of gap "
-          f"{(gap * y).sum() / (gap ** 2).sum():+.2f}; wins vs closing line: all {hit(0)}; 1.5+ {hit(1.5)}; 3+ {hit(3)}")
+          f"{(gap * y).sum() / (gap ** 2).sum():+.2f}; wins vs closing line: all {hit(0)}; 1.5+ {hit(1.5)}; 3+ {hit(3)}; strong {hit(STRONG[1], d.week >= STRONG[0])}")
 
 
 def evaluate(seasons):
@@ -197,7 +199,7 @@ def current(season):
     key = ["game_id", "season", "week", "posteam"]
     st = p[p.play_type.isin(["punt", "kickoff", "field_goal", "extra_point"])].groupby(key).epa.sum().rename("st_epa")
     p = p[p.play_type.isin(["pass", "run"])]
-    team = p.groupby(key).agg(plays=("epa", "size"), dropbacks=("qb_dropback", "sum"), success=("success", "sum"), interceptions=("interception", "sum"),
+    team = p.groupby(key).agg(plays=("epa", "size"), dropbacks=("qb_dropback", "sum"), epa=("epa", "sum"), success=("success", "sum"), interceptions=("interception", "sum"),
                               fumbles_lost=("fumble_lost", "sum"), sacks=("sack", "sum")).join(st).fillna({"st_epa": 0}).reset_index()
     return team, p[p.qb_dropback == 1].groupby(key + ["id"]).agg(name=("name", "last"), dropbacks=("epa", "size"), epa=("epa", "sum")).reset_index()
 
@@ -231,7 +233,7 @@ def main():
     gap = d.pred - d.spread_line
     side = np.where(gap >= MIN_GAP, d.home_team, np.where(gap <= -MIN_GAP, d.away_team, ""))
     N.save_preds(pd.DataFrame({"game_id": d.game_id, "start_utc": d.start.dt.strftime("%Y-%m-%dT%H:%MZ"), "week": d.week, "away": d.away_team, "home": d.home_team,
-        "pred_margin": d.pred.round(1), "book_margin": d.spread_line, "side": side, "away_qb": d.away_name, "home_qb": d.home_name,
+        "pred_margin": d.pred.round(1), "book_margin": d.spread_line, "side": side, "strong": (d.week >= STRONG[0]) & (abs(gap) >= STRONG[1]), "away_qb": d.away_name, "home_qb": d.home_name,
         "injuries": (EXTRA["out"] * d.out).round(1), "rest": (EXTRA["short"] * d.short + EXTRA["bye"] * d.bye).round(1),
         "matchups": sum(EXTRA[f"gap_{k}"] * d[f"gap_{k}"] for k in STATS).round(1)}), g)
     print(f"{len(d)} games; home field {b[-2].mean():.1f}, QB weight {b[-1].mean():.2f}")
