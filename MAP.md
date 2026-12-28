@@ -12,7 +12,8 @@ Find the row for your task and open only those files. Current state: `STATE.md`.
 | Dashboard | `polytrader/dashboard.py`, `dashboard_template.html`. Traders tab: `polytrader/trader_bets.py`; Extended tab: `backtest/extended.py`. `trader-bets.yml` runs both daily into the `trader-bets` branch |
 | Who the bot may copy | `backtest/records.py` writes `state/records.json` |
 | Betting ideas and their tests | `backtest/ideas/`, `live_test.py`, `engine.py`; skill `run-backtest` |
-| **Results of every test, ranked** | `results.csv`: one row a test, edited in place. `run` says how to redo it (removed scripts come back with `git show`) |
+| **Model results, ranked** | `results.csv`: CBB, NHL and tennis at Polymarket US prices with the API fee, one row a test, edited in place |
+| Score a model at Polymarket US prices | `models/polymarket.py` (CBB, NHL); prices in `data/nhl/us_prices.csv.gz`, `data/cbb/us_prices_2026.csv.gz` (last season), `data/cbb/us_prices/` |
 | Model paper bets | `models/model_bets.py` (hourly, `model-bets.yml`) |
 | NFL model | `models/nfl/predict.py`, `stakes.py` (locked playoff seeds) |
 | NFL model with no betting lines | `models/nfl/independent.py` -> `state/nfl_independent.csv` (`nfl-independent.yml`); saved inputs `ir`, `salaries` in `data/nfl/`; 2026 opening and closing spreads in `open_lines.csv` |

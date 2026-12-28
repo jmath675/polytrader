@@ -1,31 +1,22 @@
-rank,confidence,test,bet,prices,bets,roi_pct,plus_minus,data,note,run
-1,high,CBB best picks,"spreads and totals, 60%+ chance","sportsbook opener, -110 assumed",5168,15.9,1.3,"2013-27, each season learned from earlier ones",60.7% right. Edge fades within hours,models/cbb/v4.py walk
-2,high,CBB player props,"3%+ expected profit, mostly unders",sportsbook opener,2541,6.9,2.1,"2026-27 to Dec 27, unseen",2025-26 made 12.4%. Limits are small,models/cbb/props.py test
-3,medium,NBA player props,"model and books blended, 54.8%+ sure, 5%+ return",best of 6 sportsbooks,4496,7.7,,"odd seasons, cutoff set on even ones",This season's plain version made 0.7%,branch claude/pensive-cray-cwgt0m models/nba/alternating.py
-4,medium,NBA player props,"5%+ edge, 15 minutes before tip",Polymarket,7610,3.1,,Oct 20-Dec 26 2026,"Real prices, big sample; size for sale unknown",branch claude/pensive-cray-cwgt0m models/nba/alternating.py
-5,medium,NBA totals,"7.7+ points off, no lineup news","sportsbook opener, -110 assumed",367,13.4,,"odd seasons, cutoff set on even ones","5+ points off: 57.9% right of 1,169",branch claude/pensive-cray-cwgt0m models/nba/alternating.py
-6,medium,Tennis game spreads,"3c+ expected profit, 1 hour before",Polymarket US,815,6.2,2.6,"Jul-Nov 2026, months already seen once","1.4% at 3 hours, -0.8% at 6. No spreads listed since Nov 17",models/tennis/model.py
-7,medium,NHL moneyline,4%+ expected profit,sportsbook opener,3379,5.1,1.8,each season learned from earlier ones,"2.7% at the close, nothing in recent seasons there",models/nhl/model.py
-8,medium,NHL totals,4%+ expected profit,sportsbook opener,4683,2.8,1.4,each season learned from earlier ones,-1.1% at the close,models/nhl/model.py
-9,medium,Copy: price_gap,"0.6c+ record, US price 2c+ under theirs",Polymarket US,272,3.6,0.9,"old bets, scored at the closing price",Real money on. Hundreds of rules tried on these bets,python -m backtest.live_test --old price_gap
-10,medium,Copy: early_bets,"0.5c+ record, 24+ hours before the game",Polymarket US,191,3.8,1.2,"old bets, scored at the closing price",Real money on. Hundreds of rules tried on these bets,python -m backtest.live_test --old early_bets
-11,medium,Copy: top_record,"1c+ record, US price 1c+ under theirs",Polymarket US,384,2.6,0.7,"old bets, scored at the closing price",Real money on. Hundreds of rules tried on these bets,python -m backtest.live_test --old top_record
-12,low,NFL half / full result,"3c+ under fair value, 1 hour before",Polymarket US,235,78.7,,2026 weeks 1-15,"t 2.2, missed its preset bar of 2.8. 25% in the later weeks, prices may be tiny orders",git show ad06f82:models/tests/round3.py
-13,low,NFL team first-half totals,"6c+ under the main lines, 24 hours before",Polymarket US,56,64,,2026 weeks 1-15,"24 games, best of about 60 cuts; 18% at 3 hours",git show ad06f82:models/nfl/tests/nfl_thin.py
-14,low,NFL winning margin band,"3c+ under fair value, 1 hour before",Polymarket US,220,5.8,,2026 weeks 1-15,"t 0.4, loses if you pay 2c more",git show ad06f82:models/tests/round3.py
-15,low,"NFL spreads, no lines used",3+ points off,"sportsbook close, -110 assumed",399,7.7,4.7,odd seasons since 2010,56.4% right; newer work on it finds no proven edge,models/nfl/independent.py
-16,low,Podcast picks (paper),every pick with a market,Polymarket US,14,22.5,,2026 weeks 13-16,14 bets,state/experts.csv
-17,low,NFL cheap spread rungs (paper: nfl_ladder),5c+ off the game's other spreads,Polymarket US,12,1.4,30.9,live paper,12 bets,state/model_summary.csv
-18,low,NFL longshot fade (paper: nfl_longshot),against 3-20c spreads,Polymarket US,244,0.1,2.0,live paper,16 games,state/model_summary.csv
-19,low,CBB vs closing lines,"spreads, 57%+ sure","sportsbook close, -110 assumed",1165,6.5,2.8,"2013-27, each season learned from earlier ones",55.8% right overall but 42% of 85 this season,models/cbb/README.md
-20,low,NFL first halves from the full-game lines,"6c+ cheap, 24 hours before",Polymarket US,56,53.8,,2026 weeks 1-15,24 games; -1% at 3 hours,git show ad06f82:models/nfl/tests/nfl_halves.py
-21,none,CBB early lines (paper: cbb_early),"v2 model, day before",Polymarket US,40,-1.4,14.8,live paper,v3 version 1.0% of 18,state/model_summary.csv
-22,none,CBB totals,"positive expected profit, 12-18 hours before",Polymarket US,,0.3,3.6,2026-27,"0.8% at 18 hours, -0.3% at 12",models/cbb/v4.py
-23,none,CBB spreads,"positive expected profit, 12-18 hours before",Polymarket US,2060,-3.9,2.2,2026-27,The opener edge is gone by the time Polymarket US lists it,models/cbb/v4.py
-24,none,NHL totals at the close,4%+ expected profit,sportsbook close,2767,-1.1,1.8,each season learned from earlier ones,,models/nhl/model.py
-25,none,NHL puck line,4%+ expected profit,sportsbook close,2293,-5.4,2.6,each season learned from earlier ones,,models/nhl/model.py
-26,none,NBA closing spreads and totals,every game,"sportsbook close, -110 assumed",,-5.2,,odd seasons,49.8% and 49.5% right,branch claude/pensive-cray-cwgt0m models/nba/alternating.py
-27,none,CBB first half vs returning starter,3c+ under fair value,Polymarket US,70,-20.3,,2026-27,,git show ad06f82:models/tests/round3.py
-28,none,"NFL angles, trends, matchups, big plays",222 rules plus 14 podcast trends,sportsbook close,,,,"found 1999-2016, judged 2017-26",0 passed,git show ad06f82:models/nfl/tests/nfl_angles.py
-29,none,CBB sportsbook odds vs Polymarket US,"open, close, model, blends",Polymarket US,566,-2.5,,2026-27,Row shown: spread vs opener; the bigger rows all lost,git show ad06f82:models/cbb/tests/book_weights.py
-30,none,Copying before Dec 28 (all paper books),all traders followed,Polymarket,,-3.7,,"live paper, Dec 3-28","$15,398 lost on $411,390",state/fills
+rank,confidence,test,when,bets,roi_pct,plus_minus,this_season,value_at_final_book_line,note,run
+1,medium,Tennis game spreads,1h,815,6.2,2.6,6.2 +- 2.6 (815),,Main hour. No spreads listed since Nov 17,models/tennis/model.py
+2,medium,CBB winner,24h,341,10.0,4.8,-4.4 +- 7.6 (101),12.3 +- 0.9; this season 3.0 +- 0.8,Main hour. Last season's market was softer,models/polymarket.py cbb
+3,low,CBB winner,12h,491,9.3,3.9,-6.5 +- 7.7 (111),8.0 +- 0.7; this season 0.3 +- 0.7,,models/polymarket.py cbb
+4,low,NHL winner,24h,76,7.7,10.3,0.7 +- 16.9 (27),3.9 +- 1.4; this season -1.5 +- 0.7,Main hour,models/polymarket.py nhl
+5,low,NHL puck line 1.5,24h,53,12.9,15.4,15.2 +- 18.1 (42),,Main hour,models/polymarket.py nhl
+6,low,CBB totals,12h,104,3.6,9.6,9.9 +- 10.5 (86),0.9 +- 0.9; this season 0.5 +- 1.0,,models/polymarket.py cbb
+7,none,Tennis game spreads,3h,556,1.4,3.7,1.4 +- 3.7 (556),,,models/tennis/model.py
+8,none,Tennis game spreads,6h,466,-0.8,3.9,-0.8 +- 3.9 (466),,,models/tennis/model.py
+9,none,CBB winner,1h,550,8.1,4.0,-4.1 +- 7.4 (118),1.8 +- 0.5; this season -2.4 +- 0.4,,models/polymarket.py cbb
+10,none,CBB spreads,24h,116,-1.0,8.7,-0.1 +- 8.7 (115),-2.3 +- 1.0,Main hour,models/polymarket.py cbb
+11,none,CBB spreads,12h,410,0.7,4.8,0.0 +- 5.0 (386),-1.6 +- 0.5,,models/polymarket.py cbb
+12,none,CBB spreads,1h,506,-7.0,4.5,-8.7 +- 4.9 (441),-3.9 +- 0.2,,models/polymarket.py cbb
+13,none,CBB totals,24h,15,-24.1,25.2,-32.3 +- 25.7 (14),2.9 +- 2.9,Main hour. Too few bets,models/polymarket.py cbb
+14,none,CBB totals,1h,232,-10.0,6.7,-12.2 +- 7.5 (189),-2.8 +- 0.5,,models/polymarket.py cbb
+15,none,NHL winner,12h,88,-2.3,9.5,-1.8 +- 16.4 (30),0.3 +- 1.1,,models/polymarket.py nhl
+16,none,NHL winner,1h,111,12.2,8.5,-7.6 +- 14.8 (40),-0.4 +- 0.9,,models/polymarket.py nhl
+17,none,NHL puck line 1.5,12h,126,-1.2,9.3,4.0 +- 12.9 (73),,,models/polymarket.py nhl
+18,none,NHL puck line 1.5,1h,205,0.6,7.2,4.7 +- 10.1 (119),,,models/polymarket.py nhl
+19,none,NHL totals,24h,23,-14.8,20.7,-9.6 +- 31.1 (11),1.2 +- 2.6,Main hour. Too few bets,models/polymarket.py nhl
+20,none,NHL totals,12h,67,1.5,12.0,27.6 +- 25.8 (16),-4.7 +- 1.3,,models/polymarket.py nhl
+21,none,NHL totals,1h,83,-22.7,10.9,-27.2 +- 19.2 (30),-8.1 +- 1.0,,models/polymarket.py nhl

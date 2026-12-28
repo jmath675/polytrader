@@ -110,7 +110,7 @@ def tennis_prices(first=dt.date(2026, 7, 1)):
             off = 0
             while True:
                 p = N.get("events", limit=100, offset=off, tagSlug=tag, endDateMin=f"{d}T00:00:00Z", endDateMax=f"{d + dt.timedelta(3)}T00:00:00Z").get("events") or []
-                slugs |= {e["slug"] for e in p if re.fullmatch(rf"{tag}-[a-z0-9]+-[a-z0-9]+-\d{{4}}-\d\d-\d\d", e["slug"])}; off += 100
+                slugs |= {e["slug"] for e in p if re.fullmatch(rf"(aec-)?{tag}-[a-z0-9]+-[a-z0-9]+-\d{{4}}-\d\d-\d\d", e["slug"])}; off += 100
                 if len(p) < 100: break
             d += dt.timedelta(3)
     print("tennis events", len(slugs)); keep = ("tennis_match_winner", "tennis_match_games_spread", "tennis_match_total_games", "tennis_match_sets_spread")
@@ -153,6 +153,37 @@ def tennis_pinnacle(src="https://raw.githubusercontent.com/sumeetamin/tennis-his
     o = pd.DataFrame({"start": d.date, "tour": d.genre, "level": d.categorie, "tournament": d.tournoi, "surface": d.surface.str.split().str[0].map({"dur": "Hard", "terre": "Clay", "gazon": "Grass", "moquette": "Hard"}), "p1": d.joueur1, "p2": d.joueur2, "won": (d.vainqueur_id == d.joueur1_id) * 1, "score": d.score,
                       "open1": d.cote1_ouverture, "open2": d.cote2_ouverture, "close1": d.cote1_cloture, "close2": d.cote2_cloture})
     o.to_csv("data/tennis/pinnacle.csv.gz", index=False); print("pinnacle", len(o), o.start.min(), o.start.max(), o.isna().mean().round(2).to_dict())
+
+
+
+def us_games(tag, first, last, out, hours):
+    """Polymarket US: prices to buy each side of every full-game market (winner, spread, total) of a league, by hours before the game, one row a market, as in models/cbb/us_prices.py."""
+    sys.path.insert(0, "models/nfl"); import us_prices as N
+    N.HOURS = hours; N.S.mount("https://", N.requests.adapters.HTTPAdapter(pool_maxsize=24)); days = [first + dt.timedelta(n) for n in range((last - first).days + 1)]
+    def slugs(d):
+        off, o = 0, {}
+        while True:
+            p = N.get("events", limit=100, offset=off, tagSlug=tag, endDateMin=f"{d}T00:00:00Z", endDateMax=f"{d + dt.timedelta(1)}T00:00:00Z").get("events") or []
+            o |= {e["slug"]: e for e in p if re.fullmatch(rf"(aec-)?{tag}-[a-z0-9]+-[a-z0-9]+-\d{{4}}-\d\d-\d\d", e["slug"])}; off += 100
+            if len(p) < 100: return o
+    def row(a):
+        e, m, kind = a; start = int(dt.datetime.fromisoformat(m["gameStartTime"].replace("Z", "+00:00")).timestamp()); t = [x["name"] for x in e.get("teams") or []] + [None, None]
+        h = N.get("price-history", symbol=m["slug"], fidelity=5, **{"timestamp.startTimestamp": start - 49 * 3600, "timestamp.endTimestamp": start})
+        return {"event": e["slug"], "tip": m["gameStartTime"], "team1": t[0], "team2": t[1], "slug": m["slug"], "type": kind, "title": m.get("title"), "line": m.get("line"), "won": pd.to_numeric(m["outcomePrices"].strip("[]").split(",")[0].strip('" ')), **N.at_hours(h.get("history") or [], start)}
+    def kind(m):
+        k = m["sportsMarketType"]
+        if re.search("half|quarter|period|player|team_total|points|race|overtime", k): return None
+        return "winner" if k == "moneyline" or k.endswith("full_game_winner") else "spread" if "spread" in k else "total" if "total" in k else None
+    with ThreadPoolExecutor(24) as ex:
+        S = {k: v for o in ex.map(slugs, days) for k, v in o.items()}; ev = list(ex.map(lambda s: (N.get("events", slug=s).get("events") or [S[s]])[0], sorted(S)))      # before March 2026 only the listing is left, with the winner market
+        seen = pd.Series([m["sportsMarketType"] for e in ev for m in e.get("markets") or []]).value_counts()
+        ms = [(e, m, kind(m)) for e in ev for m in e.get("markets") or [] if kind(m) and m.get("gameStartTime") and m.get("closed")]; print(tag, len(ev), "games", len(ms), "markets", seen.head(12).to_dict(), flush=True)
+        d = pd.DataFrame(list(ex.map(row, ms))).dropna(subset=["l_0", "s_0"], how="all")
+    d.to_csv(out, index=False); print("saved", len(d), d.type.value_counts().to_dict(), d.tip.min(), d.tip.max())
+
+
+def nhl_us(): us_games("nhl", dt.date(2025, 10, 28), dt.datetime.now(dt.timezone.utc).date(), "data/nhl/us_prices.csv.gz", [48, 36, 24, 18, 12, 9, 6, 4, 3, 2, 1, .5, 0])
+def cbb_us(): us_games("cbb", dt.date(2025, 11, 1), dt.date(2026, 4, 10), "data/cbb/us_prices_2026.csv.gz", [48, 36, 27, 24, 21, 18, 15, 12, 9, 6, 5, 4, 3, 2, 1, .5, 0])
 
 
 if __name__ == "__main__":
