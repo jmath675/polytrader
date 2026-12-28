@@ -20,12 +20,15 @@ jobs:
       - run: pip install -r requirements.txt pandas numpy
       - run: python tools/test_nfl_independent.py
       - if: github.event_name == 'push'
-        run: python models/nfl/independent.py data
-      - run: python models/nfl/independent.py
+        run: |
+          for i in 1 2 3; do python models/nfl/independent.py data && exit 0; sleep 30; done; exit 1   # downloads sometimes fail briefly
+      - run: |
+          for i in 1 2 3; do python models/nfl/independent.py && exit 0; sleep 30; done; exit 1   # downloads sometimes fail briefly
       - name: Commit
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "polytrader-bot"
           git config user.email "polytrader-bot@users.noreply.github.com"
-          git add state/nfl_independent.csv data/nfl/ir.csv.gz data/nfl/team_rates.csv.gz data/nfl/salaries.csv.gz
+          git add state/nfl_independent.csv data/nfl/ir.csv.gz data/nfl/salaries.csv.gz
           git diff --cached --quiet || git commit -qm "nfl independent model $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3 4; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 10; done
