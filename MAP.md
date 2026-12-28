@@ -13,6 +13,7 @@ Find the row for your task and open only those files. Current state: `STATE.md`.
 | Who the bot may copy | `backtest/records.py` writes `state/records.json` |
 | Betting ideas and their tests | `backtest/ideas/`, `live_test.py`, `engine.py`; skill `run-backtest` |
 | **Model results, ranked** | `results.csv`: CBB, NHL and tennis at Polymarket US prices with the API fee, one row a test, edited in place |
+| Kalshi's May-June 2026 ATP spreads (background only) | `data/tennis/kalshi_prices.csv.gz`, scored by `python models/tennis/model.py kalshi` |
 | Score a model at Polymarket US prices | `models/polymarket.py` (CBB, NHL); prices in `data/nhl/us_prices.csv.gz`, `data/cbb/us_prices_2026.csv.gz` (last season), `data/cbb/us_prices/` |
 | Model paper bets | `models/model_bets.py` (hourly, `model-bets.yml`) |
 | NFL model | `models/nfl/predict.py`, `stakes.py` (locked playoff seeds) |

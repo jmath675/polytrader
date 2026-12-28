@@ -1,6 +1,6 @@
 rank,confidence,test,when,bets,roi_pct,plus_minus,this_season,value_at_final_book_line,note,run
-1,medium,Tennis game spreads,1h,815,6.2,2.6,6.2 +- 2.6 (815),,No spreads listed since Nov 17,models/tennis/model.py
-2,medium,CBB winner,24h,341,10.0,4.8,-4.4 +- 7.6 (101),12.3 +- 0.9; this season 3.0 +- 0.8,Last season's market was softer,models/polymarket.py cbb
+1,medium,CBB winner,24h,341,10.0,4.8,-4.4 +- 7.6 (101),12.3 +- 0.9; this season 3.0 +- 0.8,Last season's market was softer,models/polymarket.py cbb
+2,low,Tennis game spreads,1h,815,6.2,2.6,6.2 +- 2.6 (815),,"Failed its one check: -9.9 +- 12.3 on 65 men's bets, May-June 2026, at Kalshi prices. No spreads listed since Nov 17",models/tennis/model.py
 3,low,CBB winner,12h,491,9.3,3.9,-6.5 +- 7.7 (111),8.0 +- 0.7; this season 0.3 +- 0.7,,models/polymarket.py cbb
 4,low,CBB winner,6h,568,5.3,3.9,-5.6 +- 7.3 (125),,,models/polymarket.py cbb
 5,low,NHL winner,24h,76,7.7,10.3,0.7 +- 16.9 (27),3.9 +- 1.4; this season -1.5 +- 0.7,,models/polymarket.py nhl
