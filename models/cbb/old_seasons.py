@@ -41,7 +41,7 @@ def sbr(path, start):
     d["o"], d["c"], d["pts"] = val("Open"), val("Close"), val("Final")
     a, b = d.iloc[0::2].reset_index(drop=True), d.iloc[1::2].reset_index(drop=True)
     a = a.iloc[:len(b)]
-    out = pd.DataFrame({"a": a.Team, "b": b.Team, "a_pts": a.pts, "b_pts": b.pts, "md": pd.to_numeric(a.Date), "ok": a.Rot + 1 == b.Rot})
+    out = pd.DataFrame({"a": a.Team, "b": b.Team, "a_pts": a.pts, "b_pts": b.pts, "md": pd.to_numeric(a.Date, errors="coerce").fillna(0), "ok": pd.to_numeric(a.Rot, errors="coerce") + 1 == pd.to_numeric(b.Rot, errors="coerce")})
     out["day"] = pd.to_datetime((start + (out.md < 800)).astype(str) + out.md.astype(int).astype(str).str.zfill(4), format="%Y%m%d", errors="coerce")
     for k, n in (("o", "open"), ("c", "close")):
         x, y = a[k], b[k]
