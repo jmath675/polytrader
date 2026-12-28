@@ -16,7 +16,7 @@ import re
 import time
 
 from shared import api
-from shared.us import _us_pick, us_match
+from shared.us import _us_cache, _us_pick, us_match
 from . import bench, conflict, config as C
 from . import pauses, live_orders, sectors, cashout
 
@@ -237,6 +237,7 @@ def first_time(pf, ckey, tr):
 def live_trades(pf):
     """0: trades seen on the live feed (about 1s after they happen), handled right away. Also called between a full cycle's slow steps."""
     queued = drain_queue()
+    if queued: _us_cache.clear()   # fresh US prices for every batch
     for wallet, tr in queued:
         for bname, cfg in C.BOOKS.items():
             names = {w.lower(): (w, n) for w, n in book_wallets(bname, cfg).items()}

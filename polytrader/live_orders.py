@@ -288,6 +288,17 @@ def credit(bk, p, pnl):
         bk.setdefault("by_strategy", {})[s] = bk.get("by_strategy", {}).get(s, 0.0) + pnl
 
 
+def check_health(bk, slip_c):
+    """Kill switch: are real buys filling near the US price we chose them at? Judged on the last slip_bets buys, after each one."""
+    n, most = C.REAL["slip_bets"], C.REAL["slip_max_c"]
+    bk["slips"] = (bk.get("slips", []) + [round(slip_c, 2)])[-n:]
+    avg = sum(bk["slips"]) / len(bk["slips"])
+    print(f"health: last {len(bk['slips'])} real buys filled {avg:+.2f}c from the expected price (stop above {most:+.1f}c, from {n} buys)")
+    if len(bk["slips"]) == n and avg > most + 1e-9:
+        bk["slips"] = []   # once Josh deletes STOP it takes n new buys to judge again
+        halt(f"health check: the last {n} real buys cost {avg:.2f}c more than expected on average (limit {most}c)")
+
+
 def buy(pf, pid, base, us_slug, long, paper_px, log_fill, stake=None, max_px=None):
     """Copy one live-book BUY with real money (or a dry run). base = run.handle's fill row base.
     stake defaults to config.REAL["stake"]. max_px = the most we pay, by default the trader's own price."""
@@ -366,6 +377,7 @@ def buy(pf, pid, base, us_slug, long, paper_px, log_fill, stake=None, max_px=Non
         log_fill({**base, "book": book_name(), "action": "BUY", "our_price": round(our_px, 4), "shares": round(fq, 2),
                   "usdc": round(cost, 2), "fee": round(fee, 4), "us_listed": True, "us_market": us_slug,
                   "us_price": paper_px, "note": f"{status} {oid}".strip()})
+        if live(): check_health(bk, (our_px - paper_px) * 100)
 
 
 def follow_sells(pf, log_fill, queued=None):

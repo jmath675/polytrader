@@ -24,6 +24,7 @@ you do steps 1-6 yourself. Claude never sets the live switch or handles your key
 | All open real bets | $900 |
 | Daily loss stop (no new buys rest of day; bot's realized P&L only, manual trades ignored) | $150 |
 | Strategy stop: no new buys for a strategy once its closed real bets are down this much in total (a bet two strategies picked counts for both) | $300 |
+| Health check: average cost of the last 20 real buys over the US price the bot saw when it chose them (sets STOP; after you delete it, 20 new buys before it judges again) | 1c |
 | Account floor (sets STOP) | $1,600 |
 | Gap between orders | 2 s |
 

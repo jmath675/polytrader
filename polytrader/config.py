@@ -53,6 +53,8 @@ REAL = {
     "max_open_usd": 900,    # cost of all open real bets
     "day_loss_stop": 150,   # no new buys after the bot's realized P&L drops this much since the day's first order (manual trades ignored)
     "strategy_stop": 300,   # REAL (Dec 28 user): a strategy whose closed real bets are down this much in total buys no more until Josh says so
+    "slip_bets": 20,        # REAL (Dec 28 user), health monitor: once the last 20 real buys cost on average more than...
+    "slip_max_c": 1.0,      # ...1c above the US price the bot saw when it chose them, set the STOP file. 20 new buys before it judges again
     "floor": 1600,          # account value below this sets the STOP file (needs a human to restart)
     "min_gap_s": 2,         # seconds between orders
 }
