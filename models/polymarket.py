@@ -1,6 +1,7 @@
 """Every model's bets at real Polymarket US prices, API fee included: the only place we can trade. Sportsbook seasons are for learning only.
 One rule for all, set before any result was seen: the buy prices of the two sides add up to 100-106c, each is 5-95c, our chance is within 15c of
-the price, and expected profit after the fee is 3c+. One bet per game, market and hour: the best one. Displayed prices; how many shares were for sale is unknown.
+the price, and expected profit after the fee is 3c+. One bet per game, market and hour: the best one. Four hours are scored and none was
+picked as the main one beforehand, so the best hour is partly luck. Displayed prices; how many shares were for sale is unknown.
 Our chance = the market's own price moved by the model's correction, learned on earlier seasons only at sportsbook openers.
 Usage: python models/polymarket.py nhl|cbb        (tennis: models/tennis/model.py)"""
 import glob, os, sys
