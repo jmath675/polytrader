@@ -24,11 +24,20 @@ MAKER_ORDER_TTL_MIN = 30            # resting limit order at the trader's price 
 US_MODE = True
 
 
-# Paper books. Empty since Dec 27 (Josh: "I want to start clean"). Dropped books hold their open bets to settlement.
+# Paper books. Books dropped Dec 27 (Josh: "I want to start clean") hold their open bets to settlement.
 # A book is a dict of the options run.handle reads; earlier ones are in git history before that date.
-BOOKS = {}
+# Dec 28 (Josh: "put 1,2,3 all into live betting", flat bets): each is also a test in backtest/ideas/. They copy a bettor's first taken buy of an
+# outcome as soon as we see it, when their record in that sport is above min_record cents and the US ask is 1c+ (gap: 2c+) under their price.
+_RECORD = {"start_cash": 10000.0, "stake": 15.0, "mode": "taker", "source": "records", "us_price_gate": True, "max_under": 0.05 + 1e-9,
+           "taker_only": True, "pregame_only": True, "min_minutes_before": 7, "sports_only": True, "one_per_game": True}
+BOOKS = {"top_record": {**_RECORD, "min_record": 1.0, "us_price_tolerance": -0.01},
+         "early_bets": {**_RECORD, "min_record": 0.5, "us_price_tolerance": -0.01, "min_hours_before": 24},
+         "price_gap": {**_RECORD, "min_record": 0.6, "us_price_tolerance": -0.02}}
+RECORDS_MAX_AGE_D = 15   # bettor records refresh on Tuesdays; two missed weeks = copy nobody
+POLL_S = 300             # backup poll of every bettor's trades; the live feed is the fast path
 SLICE_SOURCES = ("scout_slices", "scout_pairs", "scout_sports", "scout_both", "scout_close")
-LIVE_BOOKS = {}   # books whose bets are copied with real money: name -> why
+LIVE_BOOKS = {"top_record": "Best records: 1c+ past edge, US price 1c+ cheaper", "early_bets": "24+ hours before the game, US price 1c+ cheaper",
+              "price_gap": "US price 2c+ cheaper"}   # only bet real money while NEW_REAL_BUYS is True. Books whose bets are copied with real money: name -> why
 # Dec 24 (user chose "Stop real copying, paper only"): False = no new real or dry-run buys. Open real bets still follow their
 # trader's sells and settle.
 NEW_REAL_BUYS = False

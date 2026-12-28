@@ -93,7 +93,7 @@ assert {x["wallet"]: x["last50"] for x in cold} == {"0xc": -.1, "0xd": .5}   # t
 # closing-price picks: 50+ copies, average gain above the average fee, most gain first; a copy without a close still counts as a copy
 G5 = SC.pick_close({("0xa", "nba"): [(2.0, 1.6)] * 60, ("0xb", "nba"): [(3.0, 1.6)] * 49, ("0xc", "nfl"): [(1.5, 1.6)] * 90, ("0xd", "cbb"): [(4.0, 1.6)] * 30 + [(None, 1.6)] * 20, ("0xe", "nhl"): [(None, 1.6)] * 80}, {"0xa": "A"})
 assert [(x["wallet"], x["clv_c"]) for x in G5] == [("0xd", 4.0), ("0xa", 2.0)]
-assert not C.BOOKS and not C.LIVE_BOOKS and not C.NEW_REAL_BUYS   # clean start (Dec 27): nothing is copied until a new book is added
+assert set(C.BOOKS) == set(C.LIVE_BOOKS) == {"top_record", "early_bets", "price_gap"} and {b["stake"] for b in C.BOOKS.values()} == {C.REAL["stake"]}   # flat bets
 b = {"start_cash": 1e4, "stake": 10.0, "mode": "taker", "source": "scout_pairs", "us_price_gate": True, "skip_in_game": True, "skip_if_other_side": True,
      "taker_only": True, "min_minutes_before": 15, "pregame_only": True, "sports_only": True, "one_per_game": True, "max_under": 0.05 + 1e-9}
 C.LIVE_BOOKS = {"pairs_usgate": "test book"}
@@ -110,7 +110,7 @@ for i, (ev, px) in enumerate((("nba-a-b-2030-01-01", .5), ("cbb-a-b-2030-01-01",
     run.handle(held, "pairs_usgate", b, "0xa", "A", {"side": "BUY", "token_id": str(i), "condition_id": f"c{i}", "price": px, "size": 10,
                "timestamp": run.now_ts(), "title": "A vs. B", "outcome": "X", "event_slug": ev, "slug": ev, "transaction_hash": str(i)})
 held_n = [p.get("event_slug") for p in held["positions"].values()]
-assert held_n == ["cbb-a-b-2030-01-01"] and [x[0] for x in bought] == held_n and not bought[0][2], (held_n, bought)  # one real order, default stake   # not the NBA bet, not above their price or 5c+ under it, and one bet a game
+assert held_n == ["cbb-a-b-2030-01-01"] and [x[0] for x in bought] == held_n and bought[0][2] == {"max_px": .5}, (held_n, bought)  # one real order, default stake, up to their price   # not the NBA bet, not above their price or 5c+ under it, and one bet a game
 print("ok, live pairs")
 # live scout score: copies at or up to 5c under the trader's price count, a far cheaper (fake) ask never does
 U.match, _ask = (lambda e, m: ("x", "long")), {}
