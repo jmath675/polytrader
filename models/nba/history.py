@@ -1,10 +1,13 @@
 """NBA box scores for the 1999-00 to 2013-14 seasons from ESPN -> data/nba/games_early.csv.gz + box_<season>.csv.gz (same columns
-as pull.py), and 2022-23 closing lines (ESPN consensus) -> data/nba/lines_espn_2023.csv.gz. Run once by the nba-history workflow."""
+as pull.py), and 2022-23 closing lines (ESPN consensus) -> data/nba/lines_espn_2023.csv.gz,
+and sportsbook player props since 2023-24 (Action Network) -> data/nba/book_props_<season>.csv.gz. Run once by the nba-history workflow."""
 import os, time
 from concurrent.futures import ThreadPoolExecutor
 import pandas as pd, requests
 
 D, B = "data/nba", "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/"
+AN = "https://api.actionnetwork.com/web/v2/scoreboard/nba/markets?bookIds=15,30,49,68,69,71,75,79&customPickTypes=%s&date=%s"
+KIND = {"pts": "core_bet_type_27_points", "reb": "core_bet_type_23_rebounds", "ast": "core_bet_type_26_assists", "fg3": "core_bet_type_21_3fgm"}
 NUM = {"minutes": "minutes", "points": "points", "offensiveRebounds": "offensive_rebounds", "defensiveRebounds": "defensive_rebounds",
        "assists": "assists", "steals": "steals", "blocks": "blocks", "turnovers": "turnovers", "fouls": "fouls", "plusMinus": "plus_minus"}
 PAIR = {"fieldGoals": "field_goals", "threePointFieldGoals": "three_point_field_goals", "freeThrows": "free_throws"}
@@ -52,6 +55,20 @@ def lines(i):
             return dict(game_id=i, close_spread=p.get("spread"), close_total=p.get("overUnder"), details=p.get("details"))
 
 
+
+def props(job):
+    """Every sportsbook's last pre-game player prop lines on one US date. Book 15 = average of books, 30 = opening lines."""
+    day, (stat, kind) = job; r = get(AN % (kind, day)); who = {p["id"]: p["full_name"] for p in r.get("players") or []}; tip, out = {g["id"]: g["start_time"] for g in r.get("games") or []}, {}
+    def walk(o):
+        if isinstance(o, dict) and o.get("player_id") and "odds" in o:
+            if o.get("type") == kind and not o.get("is_live") and o.get("side") in ("over", "under"):
+                k = (day, stat, o["event_id"], o["player_id"], o["book_id"], o["value"]); out.setdefault(k, {})[o["side"]] = o["odds"]
+        elif isinstance(o, (dict, list)):
+            for v in (o.values() if isinstance(o, dict) else o): walk(v)
+    walk(r)
+    return [dict(date=k[0], stat=k[1], tip=tip.get(k[2]), player=who.get(k[3]), book=k[4], line=k[5], over=v.get("over"), under=v.get("under")) for k, v in out.items()]
+
+
 if __name__ == "__main__":
     with ThreadPoolExecutor(12) as ex:
         for y in range(2000, 2015):
@@ -63,6 +80,13 @@ if __name__ == "__main__":
             path = f"{D}/games_early.csv.gz"
             pd.concat([pd.read_csv(path) if os.path.exists(path) else pd.DataFrame(), pd.DataFrame(g)]).to_csv(path, index=False)
             print(y, len(g), "games,", len({r["game_id"] for r in b}), "with box scores", flush=True)
-        G = pd.read_csv(f"{D}/games.csv.gz"); ids = G[(G.season == 2023) & (G.status == "STATUS_FINAL")].game_id
-        l = pd.DataFrame([r for r in ex.map(lines, ids) if r])
-        l.to_csv(f"{D}/lines_espn_2023.csv.gz", index=False); print("2023 lines", len(l))
+        G = pd.read_csv(f"{D}/games.csv.gz"); G = G[G.status == "STATUS_FINAL"]
+        if not os.path.exists(f"{D}/lines_espn_2023.csv.gz"):
+            pd.DataFrame([r for r in ex.map(lines, G[G.season == 2023].game_id) if r]).to_csv(f"{D}/lines_espn_2023.csv.gz", index=False)
+        G["day"] = pd.to_datetime(G.tip, utc=True, format="mixed").dt.tz_convert("America/New_York").dt.strftime("%Y%m%d")
+    with ThreadPoolExecutor(6) as ex:
+        for y in range(2024, 2028):
+            path = f"{D}/book_props_{y}.csv.gz"
+            if os.path.exists(path): continue
+            p = pd.DataFrame([r for x in ex.map(props, [(d, k) for d in sorted(set(G.day[G.season == y])) for k in KIND.items()]) for r in x])
+            p.to_csv(path, index=False); print(y, len(p), "prop lines,", p.date.nunique(), "days", flush=True)
