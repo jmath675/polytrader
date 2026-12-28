@@ -2,6 +2,7 @@
 1. The match-winner price says who is better. table() adds what it misses: Elo by surface, and three habits from each player's past matches:
    winning by more games than the price implied (dom), playing closer or more lopsided matches than expected (tight), and playing long matches (long).
 2. cover(): for each handicap, one regression turns those into a chance (LINES, learned on 2010 on).
+Checked at Polymarket US 1 hour out (507 bets, +11.1% +- 3.9): positive in all 5 months; bought half an hour later +7.3%, at the start -0.3%. Displayed prices, size unknown.
 Only earlier days are used. Usage: python models/tennis/model.py -> learn on even years 2010-20, score odd years and 2022-26, then Polymarket US prices."""
 import os
 os.environ.setdefault("OMP_NUM_THREADS", "1"); os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
@@ -108,7 +109,7 @@ def prices(d):
     for n in ("1", "2"): ev["p" + n] = [next((known[k] for k in key(x, t) if k in known), None) for x, t in zip(ev["team" + n], ev.tour)]
     ev["bo5"] = ev.event.map(m[m.type == "match_total_games"].groupby("event").line.max()).ge(33) & (ev.tour == "atp") * 1.0; ev["day"] = pd.to_datetime(ev.start, utc=True).dt.tz_localize(None).dt.normalize()
     ev = ev[ev.p1.notna() & ev.p2.notna()]; rows = ev[["event", "tour", "p1", "p2", "day"]].assign(bo5=ev.bo5.astype(float), surf="Hard", done=False, q=np.nan, won=np.nan)
-    x = table(pd.concat([d, rows]).sort_values("day", kind="stable").reset_index(drop=True)); x.attrs = {}; x = x[x.event.notna()].set_index("event")[["bo5", "wta", "elo", "tight", "n", "day", "tour"]]
+    x = table(pd.concat([d, rows]).sort_values("day", kind="stable").reset_index(drop=True)); x.attrs = {}; x = x[x.event.notna()].set_index("event")[["bo5", "wta", "elo", "tight", "dom", "long", "margin", "n", "day", "tour"]]
     s = m[m.type == "match_games_spread"].merge(x, left_on="event", right_index=True); w = ev.set_index("event")
     return s, w
 
