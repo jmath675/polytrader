@@ -2,7 +2,7 @@
 1. The match-winner price says who is better. table() adds what it misses: Elo by surface, and three habits from each player's past matches:
    winning by more games than the price implied (dom), playing closer or more lopsided matches than expected (tight), and playing long matches (long).
 2. cover(): for each handicap, one regression turns those into a chance (LINES, learned on 2010 on).
-Checked at Polymarket US 1 hour out (507 bets, +11.1% +- 3.9): positive in all 5 months; bought half an hour later +7.3%, at the start -0.3%. Displayed prices, size unknown.
+Polymarket US 1 hour out: 465 bets, +7.5% +- 3.7; bought half an hour later +4.5%, at the start -2.1%; at 3h +0.4%, at 6h -2.7%. Displayed prices, size unknown.
 Only earlier days are used. Usage: python models/tennis/model.py -> learn on even years 2010-20, score odd years and 2022-26, then Polymarket US prices."""
 import os
 os.environ.setdefault("OMP_NUM_THREADS", "1"); os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
@@ -117,7 +117,8 @@ def prices(d):
 def bets(s, w, W, h, habits=HABITS):
     """One bet a match: the side and handicap with the most expected profit at the prices h hours before the start."""
     s = s.assign(l=s[f"l_{h}"], s_=s[f"s_{h}"]); a, b = s.event.map(w[f"l_{h}"]), s.event.map(w[f"s_{h}"]); mid = (a + 100 - b) / 200
-    s = s.assign(q=lg(mid.clip(.02, .98))); ok = (a + b - 100).between(0, WIDTH) & (s.l + s.s_ - 100).between(0, WIDTH) & s.line.isin(LINES) & (s.n >= 10); s = s[ok].copy(); s["surf"] = "H"
+    # a quote of 0-4c is an empty book, not a price
+    s = s.assign(q=lg(mid.clip(.02, .98))); ok = (a + b - 100).between(0, WIDTH) & (s.l + s.s_ - 100).between(0, WIDTH) & s.l.between(5, 95) & s.s_.between(5, 95) & s.line.isin(LINES) & (s.n >= 10); s = s[ok].copy(); s["surf"] = "H"
     s["p"] = np.nan
     for L in LINES: k = s.line == L; s.loc[k, "p"] = cover(s[k], W, L, habits) if k.any() else np.nan
     fee = lambda c: FEE * c * (100 - c) / 100; el, es = 100 * s.p - s.l - fee(s.l), 100 * (1 - s.p) - s.s_ - fee(s.s_); long = el >= es
