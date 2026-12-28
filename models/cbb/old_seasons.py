@@ -88,7 +88,8 @@ def web():
         r = requests.get(f"https://www.sportsbookreviewsonline.com/scoresoddsarchives/ncaa-basketball-{s - 1}-{s % 100}/", headers={"User-Agent": "Mozilla/5.0"}, timeout=90)
         print(s, r.status_code, len(r.content))
         if not r.ok: continue
-        t = max(pd.read_html(io.StringIO(r.text)), key=len)
+        try: t = max(pd.read_html(io.StringIO(r.text), flavor="lxml"), key=len)
+        except ValueError as x: print(s, "no table on the page:", x); continue
         if "Team" not in [str(c).strip() for c in t.columns]: t = t.iloc[1:].set_axis([str(c).strip() for c in t.iloc[0]], axis=1).reset_index(drop=True)
         print(list(t.columns), len(t)); g = v4.load(s); x = match(sbr(t, s - 1), g.assign(day=g.day.dt.tz_localize(None))); print(s, "games", len(g), "matched", len(x), "open", x.open_spread.notna().sum(), "close", x.close_spread.notna().sum())
         rows.append(x.assign(season=s))
