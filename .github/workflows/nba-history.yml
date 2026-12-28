@@ -1,0 +1,24 @@
+name: nba-history
+# One-off: NBA box scores 2000-2014 and 2022-23 closing lines (models/nba/history.py).
+on:
+  push:
+    paths: ["models/nba/history.py"]
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q requests pandas numpy
+      - run: python models/nba/history.py
+      - name: Commit
+        run: |
+          git config user.name "polytrader-bot"
+          git config user.email "polytrader-bot@users.noreply.github.com"
+          git add data/nba
+          git diff --cached --quiet || git commit -qm "nba history"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 10; done
