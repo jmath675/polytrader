@@ -1,6 +1,12 @@
 """CBB player props: Action Network's saved lines (free, no key, from Nov 2024), and a model that prices them.
 pull(): every player's line and odds at each book, one call per day and stat -> data/cbb/hist_props.csv.gz
-project(): expected minutes x per-minute rate for every player before every game, with our own projected score and who he plays"""
+project(): expected minutes x per-minute rate for every player before every game, with our own projected score and who he plays
+learn(), chance(): 1. a regression per stat turns that into a projection (fit on player games, no betting lines needed)
+                   2. chance of the over = the book's own chance + a weight x (projection - line) + how much books lean to the over
+Only the "open" line is used to learn and test: whether the consensus and BetMGM records exist depends on how the game went, which fakes an edge.
+Usage: python models/cbb/props.py test -> learn on 2023-24 (projection) and 2024-25 (lines), score 2025-26 and 2026-27 (about 1 minute)"""
+import os
+os.environ.setdefault("OMP_NUM_THREADS", "1"); os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import sys, time
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np, pandas as pd, requests
@@ -81,3 +87,79 @@ def project(d, last, lines):
     d = d.merge(t[["event_id", "team_id"] + [p + c for p in ("opp_", "own_") for c in BASE]], on=["event_id", "team_id"], how="left")
     d["env"] = np.log(d.team_pts / d.own_points)
     return d
+
+
+def norm(s): return " ".join(w for w in "".join(c if c.isalnum() or c == " " else "" for c in str(s).lower().replace("-", " ")).split() if w not in ("jr", "sr", "ii", "iii", "iv"))
+
+
+def attach(p, d):
+    """Prop lines + the player's row in d (project()), matched on day and name. Names shared by two players that day are dropped."""
+    a = d.assign(key=d.name.map(norm), day=d.day.dt.strftime("%Y-%m-%d")); a = a[~a.duplicated(["day", "key"], keep=False)]
+    return p.assign(key=p.player.map(norm)).merge(a.drop(columns=["name", "home", "season"], errors="ignore").assign(at_home=a.home), on=["day", "key"], how="inner")
+
+
+pay = lambda o: np.where(o > 0, o / 100, 100 / -o)      # profit on $1 at American odds
+def feats(x, c):
+    z = x["x_" + c]
+    return np.column_stack([z, z * x.env, z * x["opp_" + c], z * x.blowout / 10, z * x.at_home, x["r_" + c] * 20, x.xstart]).astype(float)
+
+
+def priced(m, book="open"):
+    """Lines of one book with odds on both sides, and the book's own chance of the over."""
+    m = m[(m.book == book) & m["stat"].isin(BASE) & m.env.notna() & m.over.between(-250, 250) & m.under.between(-250, 250)].copy()
+    a, b = 1 / (1 + pay(m.over)), 1 / (1 + pay(m.under)); m["fair"] = a / (a + b); return m
+
+
+def add_gap(m, W):
+    m["proj"] = np.nan
+    for c in BASE: k = m["stat"] == c; m.loc[k, "proj"] = v4.use(feats(m[k], c), W["proj"][c])
+    m["gap"] = (m.proj - m.line) / np.sqrt(m.line + .5)      # in units of how much the stat swings
+    return m
+
+
+def learn(d, m):
+    """d = project() rows to fit the projection on, m = priced() rows with results (real) to fit the edge on."""
+    d = d[(d.n >= 3) & (d.xmin >= 15) & d.env.notna()].assign(at_home=lambda x: x.home)
+    W = {"proj": {c: v4.ridge(feats(d, c), d[c].to_numpy(float), 1.0) for c in BASE}, "edge": {}}
+    m = add_gap(m[m.real != m.line].copy(), W)
+    for c in BASE: q = m[m["stat"] == c]; W["edge"][c] = v4.ridge(q[["gap"]].to_numpy(float), ((q.real > q.line) - q.fair).to_numpy(float), 200.0)
+    return W
+
+
+def chance(m, W):
+    """Adds p_over, the side to take, and its expected profit per $1."""
+    m = add_gap(m.copy(), W); m["p_over"] = np.nan
+    for c in BASE: k = m["stat"] == c; m.loc[k, "p_over"] = (m.fair[k] + v4.use(m.loc[k, ["gap"]].to_numpy(float), W["edge"][c])).clip(.02, .98)
+    a, b = m.p_over * (1 + pay(m.over)) - 1, (1 - m.p_over) * (1 + pay(m.under)) - 1
+    m["side"], m["ev"] = np.where(a >= b, "over", "under"), np.maximum(a, b); return m
+
+
+def profit(m):
+    """Per $1 on m.side. A push returns the stake."""
+    won = np.where(m.side == "over", m.real > m.line, m.real < m.line)
+    return np.where(m.real == m.line, 0, np.where(won, np.where(m.side == "over", pay(m.over), pay(m.under)), -1))
+
+
+def history(seasons, weights):
+    """project() for past seasons, with v4's lines as they'd have been before each game."""
+    g = v4.all_features(*v4.setup(seasons=list(seasons)), seasons=list(seasons)); g["margin"], g["total"] = v4.price(g, weights); g = g.set_index("event_id")
+    p = pd.read_csv("data/cbb/hist_player_seasons.csv.gz")
+    return pd.concat([project(logs(s), p[p.season == s - 1], g).assign(season=s) for s in seasons], ignore_index=True)
+
+
+def results(m):
+    m["real"] = np.select([m["stat"] == c for c in BASE], [m[c] for c in BASE], np.nan); return m
+
+
+if __name__ == "__main__" and "test" in sys.argv:
+    g = v4.all_features(*v4.setup(seasons=v4.EVEN, pre_years=v4.EVEN), seasons=v4.EVEN)
+    d = history([2024, 2025, 2026, 2027], v4.learn(g)); p = pd.read_csv(FILE)
+    lines = lambda s, book="open": results(priced(attach(p[p.season == s], d[d.season == s]), book))
+    W = learn(d[d.season == 2024], lines(2025))
+    for s in (2026, 2027):
+        for book in ("open", "bet365"):
+            m = chance(lines(s, book), W); m["roi"] = profit(m)
+            for e in ((.03, .06, .1) if book == "open" else (.03,)):
+                k = m[(m.ev > e) & (m.real != m.line)]; t = k.groupby("day").roi.agg(["sum", "size"]); r = t["sum"].sum() / t["size"].sum()
+                print(s, f"{book:6s} EV over {e:.0%}: {len(k)} picks, right {(k.roi > 0).mean() * 100:.1f}%, ROI {r * 100:.1f}% +- {np.sqrt(((t['sum'] - r * t['size']) ** 2).sum()) / t['size'].sum() * 100:.1f}, unders {(k.side == 'under').mean() * 100:.0f}%",
+                      {c: (len(q), f"{q.roi.mean() * 100:.1f}%") for c, q in k.groupby("stat")} if e == .03 else "")
