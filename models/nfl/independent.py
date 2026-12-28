@@ -1,6 +1,7 @@
 """NFL spreads with no betting lines as inputs -> state/nfl_independent.csv. No bets. Spreads are home margins (+ = home favored).
-Spread = half ratings from past margins (with home field and QB value) + half ratings from success rate and special teams, then sack and turnover
-matchups (each offense against the other defense), missing non-QB players by salary, rest and locked seeds.
+Spread = team ratings from past margins + a little of the ratings from success rate and special teams, QB value, home field, sack matchup (each
+offense against the other defense), rest, missing non-QB players by salary and locked seeds. The weights are the ones that best matched closing lines
+on the training seasons: lines are far less noisy than results, and the weights also predicted results better on the test seasons.
 Ratings use the current and 4 past seasons. Settings were picked on even seasons 2000-2022 only (`train`). Odd seasons 2001-2021 are the test set
 (`test`): look at it once, then it is used up. 2023 on was used by an earlier version. Before 2012 the QB is the one who actually started, so games
 where a team changed QB are left out of the scores there.
@@ -13,16 +14,17 @@ from stakes import locked
 
 DATA, OUT = "data/nfl/%s.csv.gz", "state/nfl_independent.csv"
 TRAIN, TEST = range(2000, 2023, 2), range(2001, 2022, 2)
-HL, OFF, YEARS = 300.0, 0.7, 4       # half-life in days, discount per past season, past seasons used
-LAM, MATCH_LAM, QB_PEN = 8.0, 10.0, 1.0   # shrinkage of the ratings, of the matchup ratings, and of the QB weight
+HL, OFF, YEARS = 300.0, 0.5, 4       # half-life in days, discount per past season, past seasons used
+LAM, MATCH_LAM, QB_PEN = 3.0, 10.0, 1.0   # shrinkage of the ratings, of the matchup ratings, and of the QB weight
 SUCCESS, SPECIAL = 87.0, 0.89          # points per unit of success-rate margin, per special-teams EPA
-MIX = 0.5                            # share of the success-rate ratings
-EXTRA = dict(gap_sacks=-0.45, gap_turnovers=-0.9, out=-15.0, short=-0.5, bye=0.2, lock=-2.5)   # points per unit
+MARGIN_W, SUCCESS_W, QB_W = 0.69, 0.14, 0.73   # weights of the two ratings and of the QB gap
+HOME, HOME_TREND = 2.29, -0.042      # home field in 2011 and its change per season
+EXTRA = dict(gap_sacks=-1.29, out=-15.0, short=-0.47, bye=0.15, lock=-2.5)   # points per unit
 SALARY_CAP, NO_SALARY = 0.05, 0.005  # a missing player counts for his yearly pay as a share of the salary cap, at most 5% (0.75 points)
 NORMAL_WEEK = 6.5                    # days between kickoffs; less is a short week (Sunday night to Thursday night = 4.0)
 MIN_GAP = 1.5                        # points of disagreement with the book before the file names a side
 STRONG = (4, 3.0)                    # strong sides: from this week on, at this gap. Picked on the training seasons (56% of 513)
-STATS, KEY = ["sacks", "turnovers"], ["season", "week", "team"]
+STATS, KEY = ["sacks"], ["season", "week", "team"]
 
 
 def rest(g):
@@ -45,7 +47,7 @@ def prepare(g, team, qb, qb_cols):
         g[out + "_sum"] = (np.array(x) + np.array(y)) * N.DB_PER_GAME
     g["short"], g["bye"] = rest(g)
     t = team.replace({"posteam": N.MOVED}).drop_duplicates(["game_id", "posteam"]).set_index(["game_id", "posteam"])
-    t = pd.DataFrame({"success": t.success / t.plays, "special": t.st_epa, "sacks": t.sacks / t.dropbacks, "turnovers": (t.interceptions + t.fumbles_lost) / t.plays, "epa": t.epa / t.plays})
+    t = pd.DataFrame({"success": t.success / t.plays, "special": t.st_epa, "sacks": t.sacks / t.dropbacks, "epa": t.epa / t.plays})
     h, a = (t.reindex(pd.MultiIndex.from_arrays([g.game_id, g[f"{s}_team"]])) for s in ("home", "away"))
     for k in STATS + ["epa"]:
         g[f"home_{k}"], g[f"away_{k}"] = h[k].values, a[k].values
@@ -113,7 +115,9 @@ def matchups(te, done, asof, season):
 def predict(te, done, asof, season):
     teams, b = fit(done, asof, season)
     d = te.join(matchups(te, done, asof, season))
-    d["base"] = matrix(te, "qb_exp", teams) @ b @ [1 - MIX, MIX]
+    X = matrix(te, "qb_exp", teams)
+    team = X[:, :-2] @ b[:-2]
+    d["base"] = MARGIN_W * team[:, 0] + SUCCESS_W * team[:, 1] + QB_W * X[:, -1] * b[-1, 0] + X[:, -2] * (HOME + HOME_TREND * (season - 2011))
     return d.assign(pred=final(d)), b
 
 
@@ -263,7 +267,7 @@ def main():
         "pred_total": d.pred_total.round(1), "book_total": d.total_line, "total_side": np.where((d.week < T.FIRST_WEEK) | ~(abs(over) >= T.MIN_GAP), "", np.where(over > 0, "over", "under")),
         "injuries": (EXTRA["out"] * d.out).round(1), "rest": (EXTRA["short"] * d.short + EXTRA["bye"] * d.bye).round(1),
         "matchups": sum(EXTRA[f"gap_{k}"] * d[f"gap_{k}"] for k in STATS).round(1)}), old, now), g)
-    print(f"{len(d)} games; home field {b[-2].mean():.1f}, QB weight {b[-1].mean():.2f}")
+    print(f"{len(d)} games; home field {HOME + HOME_TREND * (season - 2011):.1f}, QB weight {QB_W * b[-1, 0]:.2f}")
 
 
 if __name__ == "__main__":

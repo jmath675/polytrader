@@ -22,7 +22,7 @@ assert np.allclose(I.fit(late, asof, 2025, s)[1], b)                         # l
 assert np.allclose(I.fit(g.assign(spread_line=50.0), asof, 2025, s)[1], b)   # nor can betting lines
 f = lambda **kw: float(I.final(pd.DataFrame([{"base": 3.0, **{k: 0.0 for k in I.EXTRA}, **kw}])).iloc[0])
 assert f() == 3 and f(out=0.05) < 3 and f(short=2.5) < 3 < f(bye=7.0) and f(lock=1.0) < 3   # injuries, short week, locked seed hurt; a bye helps
-assert f(gap_sacks=0.5) < 3 and f(gap_turnovers=0.5) < 3                                      # so do taking sacks and giving the ball away
+assert f(gap_sacks=0.5) < 3                                                                   # so does taking sacks
 
 # rest: home plays Sunday 8:20pm then Thursday 8:15pm (4 days), away had Sunday 1pm 11 days before
 g = pd.DataFrame([["H", "B", "2025-09-14", "20:20"], ["C", "A", "2025-09-07", "20:15"], ["H", "A", "2025-09-18", "20:15"]], columns=["home_team", "away_team", "gameday", "gametime"])

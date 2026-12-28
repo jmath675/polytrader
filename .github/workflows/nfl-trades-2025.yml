@@ -1,0 +1,29 @@
+name: nfl-trades-2025
+# One-off: every NFL trade on Polymarket US in the 2025 season, from the exchange's public log (0.4 GB) -> data/nfl/trades_2025.csv.gz (time, market, price, size).
+on:
+  push:
+    paths: [".github/workflows/nfl-trades-2025.yml"]
+permissions: {contents: write}
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull
+        run: |
+          u=https://www.polymarketexchange.com/files/time-and-sales
+          curl -sSf --retry 5 -A Mozilla/5.0 $u/manifest.json | python -c "import json,sys; print(*sorted(f['filename'] for f in json.load(sys.stdin)['files'] if f['filename'] < '20260215'), sep='\n')" > /tmp/files
+          mkdir /tmp/t
+          one() { curl -sSf --retry 5 -A Mozilla/5.0 "$1/$2" -o "/tmp/t/$2"; }
+          export -f one
+          xargs -P 4 -I{} bash -c "one $u {}" < /tmp/files
+          cat /tmp/t/*.csv | awk -F, '$2 ~ /^(aec|asc)-nfl-/ {print substr($1, 1, 19) substr($1, length($1) - 5) "," $2 "," $3 "," $4}' | gzip -9 > data/nfl/trades_2025.csv.gz
+          wc -l /tmp/files; zcat data/nfl/trades_2025.csv.gz | wc -l; ls -l data/nfl/trades_2025.csv.gz
+      - name: Commit
+        run: |
+          git config user.name "polytrader-bot"
+          git config user.email "polytrader-bot@users.noreply.github.com"
+          git add data/nfl/trades_2025.csv.gz
+          git commit -qm "nfl 2025 trades"
+          for i in 1 2 3 4; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 10; done
