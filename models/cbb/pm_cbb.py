@@ -2,7 +2,7 @@
 - data/cbb/pm_markets_<season>.csv: per game, the moneyline and the most-traded spread rung (token for the named team).
 - data/cbb/pm_prices_<season>.csv.gz: price history of those tokens, last 48h before tip.
 Usage: python models/cbb/pm_cbb.py [season]   (season = end year, default 2027)"""
-import csv, gzip, json, re, sys, time, requests, pandas as pd
+import csv, gzip, json, os, re, sys, time, requests, pandas as pd
 from concurrent.futures import ThreadPoolExecutor
 SEASON = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 2027
 D = "data/cbb"; S = requests.Session(); S.headers["Accept-Encoding"] = "gzip"
@@ -89,14 +89,29 @@ def history(r):
     j = get("https://data-api.polymarket.com/v2/prices-history", {"tokenId": r.token, "start": k - 2 * 86400, "end": k})
     return [] if not j else [(r.token, x["timestamp"], x["price"]) for x in j.get("data", [])]
 
+def saved(path, before, done, days=2):
+    """{token: price rows} from the last run, for games that tipped off 2+ days ago at the same tip time: those can't change."""
+    if not before: return {}
+    ok = {r.token for r in done.itertuples() if str(r.tip) == before.get(r.token) and pd.Timestamp(r.tip) < pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=days)}
+    out = {}
+    with gzip.open(path, "rt", newline="") as f:
+        for r in csv.DictReader(f):
+            if r["token"] in ok: out.setdefault(r["token"], []).append((r["token"], r["t"], r["p"]))
+    return out
+
 if __name__ == "__main__":
     if "--rematch" in sys.argv:  # re-run matching on saved markets only
         m = match(pd.read_csv(f"{D}/pm_markets_{SEASON}.csv", dtype={"token": str})); m.to_csv(f"{D}/pm_markets_{SEASON}.csv", index=False); sys.exit()
+    M, P = f"{D}/pm_markets_{SEASON}.csv", f"{D}/pm_prices_{SEASON}.csv.gz"
+    before = pd.read_csv(M, dtype=str).set_index("token").tip.to_dict() if os.path.exists(M) and os.path.exists(P) else {}
     m = match(markets(events()))
-    m.to_csv(f"{D}/pm_markets_{SEASON}.csv", index=False)
+    m.to_csv(M, index=False)
     done = m[m.tip.notna() & (pd.to_datetime(m.tip, utc=True) < pd.Timestamp.now(tz="UTC"))]
-    with ThreadPoolExecutor(5) as ex, gzip.open(f"{D}/pm_prices_{SEASON}.csv.gz", "wt", newline="") as f:
+    old = saved(P, before, done)
+    print(len(old), "games' prices already saved", flush=True)
+    with ThreadPoolExecutor(5) as ex, gzip.open(P + ".tmp", "wt", newline="") as f:
         w = csv.writer(f); w.writerow(["token", "t", "p"])
-        for n, rows in enumerate(ex.map(history, done.itertuples())):
+        for n, rows in enumerate(ex.map(lambda r: old.get(r.token) or history(r), done.itertuples())):
             w.writerows(rows)
             if n % 1000 == 0: print("prices", n, len(done), flush=True)
+    os.replace(P + ".tmp", P)   # only a complete file replaces the old one

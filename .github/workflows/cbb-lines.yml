@@ -12,10 +12,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.12", cache: pip}
-      - run: pip install requests pandas numpy
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |   # skip big folders this job never reads
+            /*
+            !/state/fills/
+            !/state/fills_archive/
+            !/archive/
+            !/backtest/*.gz
+            !/data/nba/
+            !/data/nfl/
+            !/data/odds/
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -q uv && uv pip install --system -q requests pandas numpy
       - run: python models/cbb/v4.py lines
       - run: python models/cbb/props.py live
       - name: Commit
@@ -25,5 +36,5 @@ jobs:
           git config user.email "polytrader-bot@users.noreply.github.com"
           for f in model_lines model_picks prop_picks; do [ ! -f data/cbb/$f.csv ] || git add data/cbb/$f.csv; done
           git diff --cached --quiet || git commit -qm "cbb lines $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3 4; do git pull --rebase -X theirs -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; git rebase --abort || true; sleep 10; done
-          exit 1
+          for i in 1 2 3 4 5; do git pull --rebase --autostash -X theirs -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; git rebase --abort 2>/dev/null || true; sleep $((i * 3)); done
+          exit 1   # not saved: go red

@@ -11,7 +11,16 @@ jobs:
     runs-on: ubuntu-latest
     outputs: {dates: "${{ steps.l.outputs.dates }}"}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |   # skip big folders this job never reads
+            /*
+            !/state/fills/
+            !/state/fills_archive/
+            !/archive/
+            !/backtest/*.gz
+            !/data/
       - id: l
         run: |
           d='${{ github.event.inputs.dates }}'
@@ -28,12 +37,21 @@ jobs:
         model: ${{ fromJson(github.event.inputs.models) }}
         date: ${{ fromJson(needs.list.outputs.dates) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |   # skip big folders this job never reads
+            /*
+            !/state/fills/
+            !/state/fills_archive/
+            !/archive/
+            !/backtest/*.gz
+            !/data/
       - run: curl -fsSL https://ollama.com/install.sh | sh
       - run: |
           (ollama serve > /tmp/ollama.log 2>&1 &) ; for i in $(seq 1 30); do curl -s localhost:11434 && break; sleep 2; done
           ollama pull ${{ matrix.model }}
-      - run: pip install requests && python tools/llm_extract.py "${{ matrix.model }}" ${{ matrix.date }}
+      - run: pip install -q uv && uv pip install --system -q requests && python tools/llm_extract.py "${{ matrix.model }}" ${{ matrix.date }}
       - uses: actions/upload-artifact@v4
         with: {name: "llm-${{ strategy.job-index }}", path: state/llm/, if-no-files-found: ignore}
   commit:
@@ -41,7 +59,16 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |   # skip big folders this job never reads
+            /*
+            !/state/fills/
+            !/state/fills_archive/
+            !/archive/
+            !/backtest/*.gz
+            !/data/
       - uses: actions/download-artifact@v4
         with: {path: /tmp/llm, pattern: "llm-*", merge-multiple: true}
       - run: |
@@ -50,4 +77,5 @@ jobs:
           git config user.email "polytrader-bot@users.noreply.github.com"
           git add state/llm
           git diff --cached --quiet || git commit -m "llm extraction results"
-          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 10; done
+          for i in 1 2 3 4 5; do git pull --rebase --autostash -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; git rebase --abort 2>/dev/null || true; sleep $((i * 3)); done
+          exit 1   # not saved: go red

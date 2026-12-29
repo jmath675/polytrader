@@ -16,8 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -75,6 +75,16 @@ jobs:
           curl -sf -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${{ github.repository }}/actions/workflows/model-bets.yml/dispatches" \
             -d '{"ref":"main"}' && echo "model bets requested"
+          # hourly paper logs and order books, and CBB lines at their set hours: GitHub drops most of their cron runs too (Dec 29: about 2 a day ran)
+          ask() { curl -sf -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/$1/dispatches" -d "$2" && echo "$1 requested" || echo "$1 request failed"; }
+          h=$(date -u +%H); m=$(date -u +%m)
+          case $m in 10|11|12|01|02|03|04|05|06)
+            ask nba-paper.yml '{"ref":"main"}'
+            case $h in 17|18|19|20|21|22|23|00|01|02|03) ask nba-data.yml '{"ref":"main","inputs":{"step":"books"}}' ;; esac ;;
+          esac
+          case $m in 12|01|02) ask nfl-real-books.yml '{"ref":"main"}' ;; esac
+          case $m-$h in 11-00|11-03|11-16|11-19|11-22|12-00|12-03|12-16|12-19|12-22|0[1-4]-00|0[1-4]-03|0[1-4]-16|0[1-4]-19|0[1-4]-22) ask cbb-lines.yml '{"ref":"main"}' ;; esac
           # trader + sport pairs, real money and paper: same weekly check on state/scout_pairs.json
           last=$(python -c "import json;print(json.load(open('state/scout_pairs.json'))['updated_utc'][:10])" 2>/dev/null || echo 2000-01-01)
           busy=0
