@@ -8,6 +8,7 @@ Find the row for your task and open only those files. Current state: `STATE.md`.
 | Live loop: see trades, copy, settle | `polytrader/run.py`, `live.py`, `fills.py`, `us_prices.py` |
 | Shared: Polymarket calls, US market matching, fee | `shared/api.py`, `us.py`, `__init__.py` |
 | Real orders and limits | `polytrader/live_orders.py`, `config.py` (`REAL`), spec in `GO_LIVE.md` |
+| Josh's own bets through the API (`python3 tools/portal.py`, runs on his computer) | `tools/portal.py`, `portal.html` |
 | Which traders and books | `polytrader/config.py` (`BOOKS`, `LIVE_BOOKS`), `scout.py`, `trust.py`, `conviction.py`, `sectors.py` |
 | Dashboard | `polytrader/dashboard.py`, `dashboard_template.html`. Traders tab: `polytrader/trader_bets.py`; Extended tab: `backtest/extended.py`. `trader-bets.yml` runs both daily into the `trader-bets` branch |
 | Who the bot may copy | `backtest/records.py` writes `state/records.json` |
