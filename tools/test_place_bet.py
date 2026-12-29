@@ -101,9 +101,11 @@ for _ in range(400):
     bk = {"bids": [px(mid - .001 * i - .001, random.choice([.01, 5, 80])) for i in range(1, 30)], "offers": [px(mid + .001 * i + .001, random.choice([.01, 5, 80])) for i in range(1, 30)]}
     cases.append([bk, {"long": random.random() < .5, "buy": random.random() < .5, "rest": random.random() < .3, "amount": round(random.uniform(1, 100), 2)}])
 JS = """
-const fs=require('fs'),inp=JSON.parse(fs.readFileSync(0));eval(inp.core+`;globalThis.X={sideLabel,heading,parseBet,matches,build}`);
+const fs=require('fs'),inp=JSON.parse(fs.readFileSync(0));eval(inp.core+`;globalThis.X={sideLabel,heading,parseBet,matches,build,addBet,toSend,mostCost}`);
+const adds=[];let T=[];for(const g of ["a","b","a",..."cdefghijk"]){try{T=X.addBet(T,{slug:g});adds.push(T.length)}catch(e){adds.push(0)}}
 const top=t=>{const b=X.parseBet(t),m=X.matches(inp.ev,b);return [b,m.map(x=>x.slug+'|'+x.label)]};
-console.log(JSON.stringify({typed:inp.typed.map(top),built:inp.cases.map(([k,b])=>{const m=inp.ev[0].markets[0];try{return X.build(m,k,b)}catch(e){return {err:e.message}}})}))"""
+const bs=inp.cases.filter(([k,b])=>b.buy).map(([k,b])=>[X.build(inp.ev[0].markets[0],k,b),b]);
+console.log(JSON.stringify({adds,cost:bs.map(([r,b])=>[X.mostCost([r]),r.total,b.amount]),send:X.toSend(bs[0][0],' 12.5 '),all:X.toSend({...bs[0][0],buy:false,all:true},'').amount,typed:inp.typed.map(top),built:inp.cases.map(([k,b])=>{const m=inp.ev[0].markets[0];try{return X.build(m,k,b)}catch(e){return {err:e.message}}})}))"""
 html = open(os.path.join(ROOT, "polytrader", "bet.html"), encoding="utf-8").read()
 core = re.search(r'<script id="core">(.*?)</script>', html, re.S)[1]
 TYPED = ["Chiefs +1.5 $25", "chargers -1.5 at 52.5c $10", "over 44.5 chiefs $20", "u44.5 chargers", "sell chiefs ml $20", "chiefs", "mahomes 250+ passing yards $5 rest", "chiefs 1h +1.5", "chiefs -9.5"]
@@ -126,5 +128,10 @@ for (bk, c), r in zip(cases, out["built"]):   # what the page shows is what the 
         assert r["total"] <= c["amount"] + .005
     n += 1
 assert n > 300, n
+# ticket: one bet a market, 10 at most, and the total shown is never less than what the bets can cost
+assert out["adds"] == [1, 2, 0, 3, 4, 5, 6, 7, 8, 9, 10, 0], out["adds"]
+assert all(total <= most + 1e-9 and most <= amount + 1e-6 for most, total, amount in out["cost"])
+s = out["send"]
+assert P.parse(env(**{f"BET_{k.upper()}": v for k, v in s.items()}))["amount"] == 12.5 and s["action"] == "buy" and out["all"] == ""
 assert f"MAX_BET={P.MAX_BET}" in core
 print(f"place_bet: all checks pass ({n} page orders match the Action)")

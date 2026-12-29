@@ -8,7 +8,7 @@
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}a{color:var(--go)}
 header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 16px;max-width:1100px;margin:auto}h1{font-size:18px;margin:0}
 main{max-width:1100px;margin:auto;padding:0 12px calc(32px + env(safe-area-inset-bottom));display:grid;gap:12px;grid-template-columns:minmax(0,1fr);align-items:start}
-@media(min-width:860px){main{grid-template-columns:minmax(0,1fr) 370px}#find{grid-row:1/span 9}#lock,#msgs,#slip{grid-column:2}}
+@media(min-width:860px){main{grid-template-columns:minmax(0,1fr) 370px}#find{grid-row:1/span 9}#lock,#msgs,#slip,#ticket{grid-column:2}}
 section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}h2{font-size:16px;margin:0 0 8px}p{margin:6px 0}
 input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px;width:100%;min-width:0}
 button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;cursor:pointer;touch-action:manipulation}
@@ -22,7 +22,7 @@ dl{display:grid;grid-template-columns:1fr auto;gap:5px 12px;margin:12px 0}dt{col
 .warn{color:var(--warn)}.bad{color:var(--bad)}.pick{font-size:19px;font-weight:650;margin:2px 0}.item{border-top:1px solid var(--line);padding:9px 0;display:flex;gap:10px;justify-content:space-between;align-items:center}
 </style></head><body>
 <header><a href="./">Dashboard</a><h1>Place a bet</h1><button id="forget" hidden>Forget token</button></header>
-<main><section id="lock" hidden></section><div id="msgs" aria-live="polite"></div><section id="slip" hidden></section>
+<main><section id="lock" hidden></section><div id="msgs" aria-live="polite"></div><section id="slip" hidden></section><section id="ticket" hidden></section>
 <section id="find"><form class="row" id="sf"><input id="q" aria-label="Type a bet" placeholder="Chiefs -7.5 $25" autocapitalize="off" autocomplete="off"><button class="go">Find</button></form>
 <p class="dim">Try "over 44.5 chiefs $20", "lakers ml $15 at 52c" or "sell chiefs -7.5".</p><div class="row chips" id="chips"></div><div id="list"></div></section></main>
 <script id="core">
@@ -89,6 +89,12 @@ async function review(b){const s=encodeURIComponent(b.slug),[{market:m},{marketD
  if(m.status!=="MARKET_STATUS_OPEN"||bk.state!=="MARKET_STATE_OPEN")throw new Bad("This market isn't open for trading right now.");
  if(b.buy&&b.amount>MAX_BET)throw new Bad(`The limit is $${MAX_BET} a bet.`);
  const all=!b.buy&&b.amount==null,r=build(m,bk,all?{...b,amount:1}:b);r.all=all;if(all&&!b.rest)r.warn=["Sells what it can at "+r4(r.limit*100)+"c or better. Anything left stays yours."];r.expires=Date.now()+60000;return r}
+// ---- ticket: separate bets sent together. One bet a market, so two sells can't use the same contracts and two sides can't cancel out
+const MAX_TICKET=10;
+function addBet(T,b){if(T.some(x=>x.slug===b.slug))throw new Bad("This market is already in your ticket. Remove that bet first.");if(T.length>=MAX_TICKET)throw new Bad(`A ticket holds up to ${MAX_TICKET} bets.`);return[...T,b]}
+const toSend=(r,amount)=>({action:r.buy?"buy":"sell",market:r.slug,side:r.long?"yes":"no",price:r.limit.toFixed(4),amount:r.all?"":String(amount).trim(),rest:String(r.rest)});
+// most the buys can cost if every contract fills at its limit, fee included
+const mostCost=rs=>rs.filter(r=>r.buy).reduce((a,r)=>a+r.qty*(r.limit+(r.rest?0:feeAt(r.limit))),0);
 </script>
 <script>
 const $=i=>document.getElementById(i),PENDING="betpending",TOK="ghTok";let S=null,seq=0,rev=0,back=0;
@@ -117,7 +123,7 @@ async function start(inputs,what){const show=card(what),j={id:crypto.randomUUID(
  show("Sent to GitHub. This takes about 20 seconds...");return follow(j,show)}
 function tokenView(){const L=$("lock"),t=tok();L.hidden=!!t;$("forget").hidden=!t;if(t){L.replaceChildren();return}const i=el("input",{type:"password",required:true,autocomplete:"off"});
  L.replaceChildren(el("h2",{},"Connect GitHub"),el("p",{className:"dim"},"Paste the token the Sectors tab uses, or make a fine-grained one for polytrader only, with Actions set to read and write. Anyone who has it can place bets of up to $"+MAX_BET+" each."),
-  el("form",{onsubmit:e=>{e.preventDefault();localStorage.setItem(TOK,i.value.trim());tokenView();if(S)slip()}},el("label",{},"GitHub token",i),el("button",{className:"go wide"},"Save on this device")))}
+  el("form",{onsubmit:e=>{e.preventDefault();localStorage.setItem(TOK,i.value.trim());tokenView();if(S)slip();ticket()}},el("label",{},"GitHub token",i),el("button",{className:"go wide"},"Save on this device")))}
 // ---- find
 const events=async(q,n)=>((await gw("/search",{query:q,limit:n,status:"active"})).events||[]).filter(e=>!e.closed);
 async function typed(t){const b=parseBet(t),n=++seq,L=$("list");if(!b.query){L.replaceChildren(el("p",{className:"bad"},"Add a team, player or league."));return}L.textContent="Finding it...";
@@ -146,17 +152,39 @@ function slip(){rev++;const B=$("slip");B.hidden=!S;if(!S)return;const out=el("d
   el("label",{},S.buy?`Most to spend, fee included ($, up to ${MAX_BET})`:"Contracts to sell (blank = all you hold)",a),el("label",{},(S.buy?"Highest":"Lowest")+" price in cents (optional)",l),el("button",{className:"go wide"},"Review")),out,
   el("button",{className:"wide",disabled:!tok(),onclick:()=>{const s=S;if(confirm("Cancel all your resting orders in this market?"))start({action:"cancel",market:s.slug,side:s.long?"yes":"no"},"Cancel orders: "+s.name)}},"Cancel my resting orders here"))}
 const num=s=>/^\s*\d*\.?\d+\s*$|^\s*\d+\.\s*$/.test(String(s))?Number(s):NaN;
+const ask=b=>{const limit=String(b.limit).trim()===""?null:num(b.limit)/100;if(Number.isNaN(limit))throw new Bad("Type the price as cents, like 52.5.");
+ return review({slug:b.slug,long:b.long,buy:b.buy,rest:b.rest,amount:!b.buy&&String(b.amount).trim()===""?null:num(b.amount),limit})};
 async function check(out){const me=S,n=++rev;out.textContent="Checking the book...";try{
- const limit=String(me.limit).trim()===""?null:num(me.limit)/100;if(Number.isNaN(limit))throw new Bad("Type the price as cents, like 52.5.");
- const r=await review({slug:me.slug,long:me.long,buy:me.buy,rest:me.rest,amount:!me.buy&&String(me.amount).trim()===""?null:num(me.amount),limit});if(n!==rev)return;
+ const r=await ask(me);if(n!==rev)return;
  const d=(k,v)=>[el("dt",{},k),el("dd",{},v)],go=el("button",{className:"go wide",disabled:!tok()||!r.fillQty},tok()?(r.buy?"Place buy":"Place sell"):"Connect GitHub above first");
  go.onclick=()=>{if(Date.now()>r.expires){go.disabled=true;go.textContent="Expired: review again";return}go.disabled=true;
-  start({action:r.buy?"buy":"sell",market:r.slug,side:r.long?"yes":"no",price:r.limit.toFixed(4),amount:r.all?"":String(me.amount).trim(),rest:String(r.rest)},(r.buy?"Buy ":"Sell ")+r.side);
+  start(toSend(r,me.amount),(r.buy?"Buy ":"Sell ")+r.side+" \u00b7 "+me.name);
   S=null;slip();$("msgs").scrollIntoView({block:"start"})};
+ const add=el("button",{className:"wide",onclick:()=>{try{edit(t=>addBet(t,{slug:me.slug,name:me.name,label:r.side,long:me.long,buy:me.buy,rest:me.rest,amount:me.amount,limit:me.limit,seen:r.limit}))}catch(e){add.replaceWith(el("p",{className:"bad"},say(e)));return}
+  S=null;slip();$("ticket").scrollIntoView({block:"start"})}},"Add to ticket");
  out.replaceChildren(el("dl",{},...d("Side",r.side),...d("Contracts",r.all?"All you hold":r.fillQty+(r.fillQty<r.qty?" of "+r.qty:"")),...(r.rest?[]:d("Average price",c(r.avg))),...d(r.rest?"Your price":"Limit",c(r.limit)),...(r.all?[]:[...d("API fee",usd(r.fee)),...(r.rest?[]:d("App fee (base tier)",usd(r.appFee))),...d(r.buy?"Cost with fee":"You get after fee",usd(r.total))]),...(r.buy?d("Pays if it wins",usd(r.fillQty)):[]),...(r.until?d("Expires",when(r.until)):[])),
-  ...r.warn.map(w=>el("p",{className:"warn"},w)),go);setTimeout(()=>{if(go.isConnected&&!go.disabled){go.disabled=true;go.textContent="Expired: review again"}},60000)}catch(e){if(n===rev)fail(out,e)}}
+  ...r.warn.map(w=>el("p",{className:"warn"},w)),go,add);setTimeout(()=>{if(go.isConnected&&!go.disabled){go.disabled=true;go.textContent="Expired: review again"}},60000)}catch(e){if(n===rev)fail(out,e)}}
+// ---- ticket view: list, then a fresh price for every bet, then one button sends them all
+const TICKET="betticket";const stored=()=>{try{return JSON.parse(localStorage.getItem(TICKET))||[]}catch{return[]}};let T=stored(),trev=0;
+// every change starts from what's saved and only changes are saved, so another tab can't bring back bets already sent
+const edit=f=>{T=f(stored());localStorage.setItem(TICKET,JSON.stringify(T));ticket()};addEventListener("storage",e=>{if(e.key===TICKET||e.key===null){T=stored();ticket()}});
+function ticket(rs){const n=++trev,B=$("ticket");B.hidden=!T.length;if(!T.length)return;
+ const row=(b,i)=>{const x=rs&&rs[i],q=x&&x.r;return el("div",{className:"item"},el("div",{},el("strong",{},(b.buy?"Buy ":"Sell ")+b.label),el("div",{className:"dim"},b.name),
+   el("div",{},q?(q.all?"All you hold":q.fillQty+" contracts")+" at "+c(q.rest?q.limit:q.avg)+(q.all?"":(q.buy?", cost ":", you get ")+usd(q.total))+(q.rest?" (resting)":", limit "+c(q.limit)):(b.buy?"$"+b.amount:String(b.amount).trim()===""?"All you hold":b.amount+" contracts")+(b.rest?", resting":"")),
+   q&&Math.abs(q.limit-b.seen)>=.0005?el("div",{className:"warn"},"Limit was "+c(b.seen)+" when you added it."):null,...(q?q.warn:[]).map(w=>el("div",{className:"warn"},w)),x&&x.err?el("div",{className:"bad"},"Won't be sent: "+x.err):null),
+  el("button",{"aria-label":"Remove "+b.label,onclick:()=>{edit(t=>t.filter(y=>y.slug!==b.slug))}},"Remove"))};
+ const ok=rs?rs.filter(x=>x.r):[],R=ok.map(x=>x.r),many=k=>k+(k===1?" bet":" bets"),buys=R.filter(q=>q.buy),main=el("button",{className:"go wide"},"Review ticket"),again=el("button",{className:"wide",hidden:!rs},"Refresh prices");
+ const load=async()=>{main.disabled=again.disabled=true;main.textContent="Checking every price...";const now=T,res=await Promise.all(now.map(async b=>{try{const r=await ask(b);return r.fillQty?{b,r}:{b,err:"nothing would fill at this price right now."}}catch(e){return{b,err:say(e)}}}));if(n===trev)ticket(res)};
+ main.onclick=again.onclick=load;
+ if(rs){main.textContent=!tok()?"Connect GitHub above first":ok.length?"Place "+many(ok.length):"Nothing to place";main.disabled=!tok()||!ok.length;
+  main.onclick=()=>{if(n!==trev)return;if(R.some(q=>Date.now()>q.expires)){load();return}if(JSON.stringify(stored())!==JSON.stringify(T)){T=stored();ticket();return} // changed or sent in another tab
+   const sent=ok.map(x=>x.b.slug);edit(t=>t.filter(b=>!sent.includes(b.slug))); // off the ticket before sending, so a second tap can't send them again
+   for(const x of ok)start(toSend(x.r,x.b.amount),(x.r.buy?"Buy ":"Sell ")+x.r.side+" \u00b7 "+x.b.name);$("msgs").scrollIntoView({block:"start"})};
+  setTimeout(()=>{if(n===trev){main.textContent="Prices are old: refresh";main.onclick=load}},60000)}
+ B.replaceChildren(el("div",{className:"row sp"},el("h2",{},"Ticket: "+many(T.length)),el("button",{onclick:()=>{if(confirm("Remove every bet from the ticket?")){edit(()=>[])}}},"Clear")),el("p",{className:"dim"},"Separate bets, not a parlay. Each one wins or loses on its own."),...T.map(row),
+  buys.length?el("dl",{},el("dt",{},"Estimated cost"),el("dd",{},usd(buys.reduce((a,q)=>a+q.total,0))),el("dt",{},"Most it can cost"),el("dd",{},usd(mostCost(R)))):null,main,again)}
 if(top!==self)document.body.textContent="Open this page directly.";else{
- $("sf").onsubmit=e=>{e.preventDefault();$("q").blur();typed($("q").value)};$("forget").onclick=()=>{localStorage.removeItem(TOK);tokenView();if(S)slip()};
+ $("sf").onsubmit=e=>{e.preventDefault();$("q").blur();typed($("q").value)};$("forget").onclick=()=>{localStorage.removeItem(TOK);tokenView();if(S)slip();ticket()};
  $("chips").append(...["NFL","CBB","NBA","CFB","NHL"].map(x=>el("button",{onclick:()=>league(x.toLowerCase())},x)));
- tokenView();for(const j of pend())follow(j,card(j.what));league("nfl")}
+ tokenView();ticket();for(const j of pend())follow(j,card(j.what));league("nfl")}
 </script></body></html>
