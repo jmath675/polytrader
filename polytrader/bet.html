@@ -28,7 +28,7 @@ dl{display:grid;grid-template-columns:1fr auto;gap:5px 12px;margin:12px 0}dt{col
 <script id="core">
 // Finds a bet typed in plain words on Polymarket US and shows its price. The place-bet Action sends the order with the key kept in GitHub.
 // API taker fee 0.0695 x p x (1-p); the app's base rate is 0.11. Tested by tools/test_place_bet.py.
-const GW="https://gateway.polymarket.us/v1",GH="https://api.github.com/repos/jmath675/polytrader",FEE=.0695,APP_FEE=.11,MAX_BET=100;
+const GW="https://gateway.polymarket.us/v1",GH="https://api.github.com/repos/jmath675/polytrader",FEE=.0695,APP_FEE=.11;
 class Bad extends Error{}
 const r4=x=>Math.round(x*1e4)/1e4,feeAt=p=>FEE*p*(1-p),amt=x=>Number((x||{}).value||0);
 // ---- names: a spread market's title can describe the OTHER side, so spreads use the side's own team
@@ -87,7 +87,6 @@ function matches(events,b){const out=[];for(const e of events)for(const m of ope
 async function gw(path,q){const r=await fetch(GW+path+(q?"?"+new URLSearchParams(q):""),{cache:"no-store",credentials:"omit",signal:AbortSignal.timeout(15000)});if(!r.ok)throw new Bad(`Polymarket error ${r.status}. Try again.`);return r.json()}
 async function review(b){const s=encodeURIComponent(b.slug),[{market:m},{marketData:bk}]=await Promise.all([gw("/market/slug/"+s),gw("/markets/"+s+"/book")]);
  if(m.status!=="MARKET_STATUS_OPEN"||bk.state!=="MARKET_STATE_OPEN")throw new Bad("This market isn't open for trading right now.");
- if(b.buy&&b.amount>MAX_BET)throw new Bad(`The limit is $${MAX_BET} a bet.`);
  const all=!b.buy&&b.amount==null,r=build(m,bk,all?{...b,amount:1}:b);r.all=all;if(all&&!b.rest)r.warn=["Sells what it can at "+r4(r.limit*100)+"c or better. Anything left stays yours."];r.expires=Date.now()+60000;return r}
 // ---- ticket: separate bets sent together. One bet a market, so two sells can't use the same contracts and two sides can't cancel out
 const MAX_TICKET=10;
@@ -122,7 +121,7 @@ async function start(inputs,what){const show=card(what),j={id:crypto.randomUUID(
  if(r&&!r.ok&&r.status<500){unpend(j.id);show(r.status===401||r.status===403||r.status===404?"Not sent: GitHub refused the token. It needs Actions read and write on polytrader.":`Not sent: GitHub error ${r.status}.`,true,true);return}
  show("Sent to GitHub. This takes about 20 seconds...");return follow(j,show)}
 function tokenView(){const L=$("lock"),t=tok();L.hidden=!!t;$("forget").hidden=!t;if(t){L.replaceChildren();return}const i=el("input",{type:"password",required:true,autocomplete:"off"});
- L.replaceChildren(el("h2",{},"Connect GitHub"),el("p",{className:"dim"},"Paste the token the Sectors tab uses, or make a fine-grained one for polytrader only, with Actions set to read and write. Anyone who has it can place bets of up to $"+MAX_BET+" each."),
+ L.replaceChildren(el("h2",{},"Connect GitHub"),el("p",{className:"dim"},"Paste the token the Sectors tab uses, or make a fine-grained one for polytrader only, with Actions set to read and write. Anyone who has it can bet your whole balance."),
   el("form",{onsubmit:e=>{e.preventDefault();localStorage.setItem(TOK,i.value.trim());tokenView();if(S)slip();ticket()}},el("label",{},"GitHub token",i),el("button",{className:"go wide"},"Save on this device")))}
 // ---- find
 const events=async(q,n)=>((await gw("/search",{query:q,limit:n,status:"active"})).events||[]).filter(e=>!e.closed);
@@ -149,7 +148,7 @@ function slip(){rev++;const B=$("slip");B.hidden=!S;if(!S)return;const out=el("d
   el("div",{className:"row",style:"margin-top:10px"},...[[true,"Buy"],[false,"Sell"]].map(([b,t])=>el("button",{style:"flex:1","aria-pressed":String(S.buy===b),onclick:()=>{S.buy=b;S.amount=S.limit="";slip()}},t))),
   el("form",{onsubmit:e=>{e.preventDefault();check(out)}},el("div",{className:"row",style:"margin-top:10px"},mode(false,S.buy?"Buy now":"Sell now"),mode(true,"Rest, no fee")),
   el("p",{className:"dim"},S.rest?"Waits at your price and pays no taker fee. It may never fill. Expires at game start.":"Fills right away at your limit or better, and anything left is cancelled."),
-  el("label",{},S.buy?`Most to spend, fee included ($, up to ${MAX_BET})`:"Contracts to sell (blank = all you hold)",a),el("label",{},(S.buy?"Highest":"Lowest")+" price in cents (optional)",l),el("button",{className:"go wide"},"Review")),out,
+  el("label",{},S.buy?"Most to spend, fee included ($)":"Contracts to sell (blank = all you hold)",a),el("label",{},(S.buy?"Highest":"Lowest")+" price in cents (optional)",l),el("button",{className:"go wide"},"Review")),out,
   el("button",{className:"wide",disabled:!tok(),onclick:()=>{const s=S;if(confirm("Cancel all your resting orders in this market?"))start({action:"cancel",market:s.slug,side:s.long?"yes":"no"},"Cancel orders: "+s.name)}},"Cancel my resting orders here"))}
 const num=s=>/^\s*\d*\.?\d+\s*$|^\s*\d+\.\s*$/.test(String(s))?Number(s):NaN;
 const ask=b=>{const limit=String(b.limit).trim()===""?null:num(b.limit)/100;if(Number.isNaN(limit))throw new Bad("Type the price as cents, like 52.5.");

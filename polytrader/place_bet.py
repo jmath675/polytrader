@@ -1,14 +1,14 @@
 """Places ONE of Josh's own bets, started from the dashboard's bet page (bet.html) through .github/workflows/place-bet.yml.
 
-Not part of the bot: it ignores the bot's switch, STOP file and caps, and writes nothing. Its own guards: at most MAX_BET a
-bet, a request older than 3 minutes is refused (a delayed run can't buy at an old price), a re-run never sends again,
+Not part of the bot: it ignores the bot's switch, STOP file and caps, and writes nothing. No dollar cap (Josh, Dec 29).
+Its own guards: a request older than 3 minutes is refused (a delayed run can't buy at an old price), a re-run never sends again,
 and nothing is retried. The result is printed as a GitHub notice, which the bet page reads."""
 import math, os, re, sys, time, uuid
 from datetime import datetime, timezone
 import requests
 from . import live_orders as L
 
-MAX_BET, MAX_AGE_S = 100, 180
+MAX_AGE_S = 180
 UNKNOWN = "Polymarket didn't confirm this order, so it may or may not have gone through. Check the Polymarket app before trying again."
 
 
@@ -29,8 +29,6 @@ def build(m, r, held=0.0, now=None):
     if buy:
         if r["amount"] is None:
             raise Bad("No amount given.")
-        if r["amount"] > MAX_BET:
-            raise Bad(f"${r['amount']:g} is above the ${MAX_BET} limit per bet.")
         b = L.build_buy(slug, long, r["price"], tick, step, r["amount"])
         if not b:
             raise Bad("That amount is below the smallest order.")
