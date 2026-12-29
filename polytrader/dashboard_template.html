@@ -91,6 +91,7 @@ header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-conten
 .verdict .fr, .verdict .faxis { max-width: 720px; }
 .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin: 0 0 16px; position: sticky; top: 0; z-index: 4; background: var(--page, var(--bg, #f6f6f4)); }
 .tabs button { font: inherit; font-size: 14px; font-weight: 500; padding: 10px 14px; min-height: 44px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--text-secondary); cursor: pointer; }
+.betlink { margin-left: auto; margin-right: 10px; padding: 10px 14px; min-height: 44px; border-radius: 8px; background: var(--live); color: var(--page); font-weight: 600; text-decoration: none; white-space: nowrap; }
 .tabs button[aria-selected="true"] { color: var(--text-primary); border-bottom-color: var(--line); }
 .tabs .count { font-weight: 500; color: var(--text-muted); }
 .tab[hidden] { display: none; }
@@ -276,6 +277,7 @@ footer { margin-top: 32px; font-size: 12px; color: var(--text-muted); max-width:
     <h1>Polytrader</h1>
     <p id="meta"></p>
     </div>
+    <a class="betlink" href="bet.html">Place a bet</a>
     <div class="seg theme" role="group" aria-label="Theme">
       <button data-t="light" aria-pressed="false">Light</button>
       <button data-t="dark" aria-pressed="false">Dark</button>
