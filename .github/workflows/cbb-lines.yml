@@ -18,12 +18,15 @@ jobs:
       - run: pip install requests pandas numpy
       - run: python models/cbb/v4.py lines
       - run: python models/cbb/props.py live
+      - run: python models/cbb/paper.py numbers      # the frozen paper test: our numbers before each bet
       - name: Commit
         if: always()
         run: |
           git config user.name "polytrader-bot"
           git config user.email "polytrader-bot@users.noreply.github.com"
           for f in model_lines model_picks prop_picks; do [ ! -f data/cbb/$f.csv ] || git add data/cbb/$f.csv; done
+          [ ! -d data/cbb/paper_numbers ] || git add data/cbb/paper_numbers
+          [ ! -f data/cbb/paper_shares.csv ] || git add data/cbb/paper_shares.csv
           git diff --cached --quiet || git commit -qm "cbb lines $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3 4; do git pull --rebase -X theirs -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; git rebase --abort || true; sleep 10; done
           exit 1

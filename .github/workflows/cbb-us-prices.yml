@@ -18,11 +18,14 @@ jobs:
         with: {python-version: "3.12", cache: pip}
       - run: pip install -r requirements.txt pandas numpy
       - run: python models/cbb/us_prices.py
+      - run: python models/cbb/paper.py settle      # the frozen paper test: bets and results
+        if: always()
       - name: Commit
         run: |
           git config user.name "polytrader-bot"
           git config user.email "polytrader-bot@users.noreply.github.com"
           du -sh data/cbb/us_prices
           git add data/cbb/us_prices
+          [ ! -f data/cbb/paper_bets.csv ] || git add data/cbb/paper_bets.csv
           git diff --cached --quiet || git commit -qm "cbb us prices $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3 4; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 10; done
