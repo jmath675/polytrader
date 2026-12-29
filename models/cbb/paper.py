@@ -8,8 +8,8 @@ Usage: python models/cbb/paper.py numbers   -> save our numbers for coming games
        python models/cbb/paper.py freeze    -> how paper_weights.json was made"""
 import datetime as dt, glob, json, os, sys, time
 sys.path[:0] = ["models", "models/cbb"]
+import polymarket as P      # first: it limits numpy to one thread, or the parallel steps crawl
 import numpy as np, pandas as pd
-import polymarket as P
 START, BETS, STAKE = "2026-12-30", (("winner", "m", "24"), ("total", "t", "12")), 100
 D, NUM, WEIGHTS = "data/cbb/", "data/cbb/paper_numbers/", "models/cbb/paper_weights.json"
 
@@ -35,7 +35,7 @@ def find(u, r, w, start=START):
     import pm_cbb
     kind = {"full_game_winner": "winner", "full_game_total": "total"}; u = u.assign(type=u.type.map(kind)); u = u[u.type.notna() & (u.tip >= start)]
     if u.empty: return u
-    g = r.drop_duplicates("event_id", keep="last").assign(date=lambda x: x.tip, home_name=lambda x: x.home_name, away_name=lambda x: x.away_name, event_id=lambda x: x.event_id.astype(str))
+    g = r.drop_duplicates("event_id", keep="last").assign(date=lambda x: x.tip, home_name=lambda x: x.home, away_name=lambda x: x.away, event_id=lambda x: x.event_id.astype(str))
     ev = u[["event", "tip", "team1", "team2"]].drop_duplicates("event").rename(columns={"team1": "team", "team2": "other"})
     ev = pm_cbb.match(ev, g).dropna(subset=["event_id"]); ev["event_id"] = ev.event_id.astype(int); u = u.merge(ev[["event", "event_id", "team_is_home"]], on="event"); out = []
     for name, a, h in BETS:
@@ -46,7 +46,7 @@ def find(u, r, w, start=START):
         q = pd.merge_asof(q, r.assign(made=pd.to_datetime(r.made, utc=True).astype("datetime64[ns, UTC]")).drop(columns=["tip"]).sort_values("made"), left_on="by", right_on="made", by="event_id").sort_values("i").reset_index(drop=True)
         flip = np.where(y.team_is_home.astype(bool), 1, -1) if a == "m" else np.ones(len(y)); c = chance(q, pd.Series(flip * num.reindex(y.event).to_numpy()), w, a)
         out.append(P.bets(y.assign(p=P.cdf(P.inv(y.mid) + flip * P.inv(c)), made=q.made.to_numpy(), hour=h)))
-    return pd.concat(out)
+    return pd.concat(out) if out else u.iloc[:0]
 
 
 def numbers():
@@ -57,7 +57,7 @@ def numbers():
     up["neutral"] = up.neutral.astype(str).eq("True"); up[["home_id", "away_id", "event_id"]] = up[["home_id", "away_id", "event_id"]].astype(int)
     (tab, ends, W), ok = v4.setup(v4.LIVE, pre_years=v4.EVEN), v4.d1(v4.LIVE); up = up[up.home_id.isin(ok) & up.away_id.isin(ok)]; tab["player_seasons"] = v4.v3.add_rosters(tab["player_seasons"], v4.LIVE, ok)
     d = v4.features(v4.LIVE, v4.slim(tab, v4.LIVE), ends, W, up); d = d[d.event_id.isin(up.event_id)].reset_index(drop=True)
-    names = up.set_index("event_id"); r = rows(d, json.load(open(WEIGHTS))); r = r.assign(home_name=r.event_id.map(names.home_name), away_name=r.event_id.map(names.away_name), made=now.strftime("%Y-%m-%dT%H:%M:%SZ")); r["tip"] = r.event_id.map(names.date)
+    names = up.set_index("event_id"); r = rows(d, json.load(open(WEIGHTS))); r = r.assign(made=now.strftime("%Y-%m-%dT%H:%M:%SZ")); r["tip"] = r.event_id.map(names.date)
     os.makedirs(NUM, exist_ok=True); f = f"{NUM}{now.date()}.csv.gz"; old = [pd.read_csv(f)] if os.path.exists(f) else []; pd.concat(old + [r.round(4)]).to_csv(f, index=False); print(len(r), "games' numbers saved")
 
 
