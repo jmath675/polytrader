@@ -81,13 +81,15 @@ const open2=e=>(e.markets||[]).filter(m=>m.status==="MARKET_STATUS_OPEN"&&(m.mar
 function matches(events,b){const out=[];for(const e of events)for(const m of open2(e))for(const s of m.sides){
  if(b.ml&&!/winner/.test(m.type))continue;const L=toks(s.label),A=new Set([...L,...toks(m.name),...toks(e.title),...m.type.split("_")]);let hit=0,ok=true;
  for(const w of b.words){const inL=L.includes(w);if(/^[+-]\d|^(over|under|yes|no)$/.test(w)?!inL:!inL&&!A.has(w)){ok=false;break}if(inL)hit++}
- if(ok)out.push({event:e.title,start:e.startTime,slug:m.slug,name:m.name,...s,hit,rank:rank(m.type)})}
+ if(ok)out.push({event:e.title,start:e.startTime,slug:m.slug,name:m.name,sides:m.sides,...s,hit,rank:rank(m.type)})}
  return out.sort((a,b)=>b.hit-a.hit||a.rank-b.rank||String(a.start).localeCompare(String(b.start))||Math.abs((a.px??1)-.5)-Math.abs((b.px??1)-.5)).slice(0,12)}
 // ---- network
 async function gw(path,q){const r=await fetch(GW+path+(q?"?"+new URLSearchParams(q):""),{cache:"no-store",credentials:"omit",signal:AbortSignal.timeout(15000)});if(!r.ok)throw new Bad(`Polymarket error ${r.status}. Try again.`);return r.json()}
 async function review(b){const s=encodeURIComponent(b.slug),[{market:m},{marketData:bk}]=await Promise.all([gw("/market/slug/"+s),gw("/markets/"+s+"/book")]);
  if(m.status!=="MARKET_STATUS_OPEN"||bk.state!=="MARKET_STATE_OPEN")throw new Bad("This market isn't open for trading right now.");
  const all=!b.buy&&b.amount==null,r=build(m,bk,all?{...b,amount:1}:b);r.all=all;if(all&&!b.rest)r.warn=["Sells what it can at "+r4(r.limit*100)+"c or better. Anything left stays yours."];r.expires=Date.now()+60000;return r}
+// the same bet on the other side of the market: the typed price was for the first side, so it's dropped; so are contracts to sell
+const flip=(b,long)=>b.long===long?b:{...b,long,label:b.sides.find(s=>s.long===long).label,limit:"",amount:b.buy?b.amount:""};
 // ---- ticket: separate bets sent together. One bet a market, so two sells can't use the same contracts and two sides can't cancel out
 const MAX_TICKET=10;
 function addBet(T,b){if(T.some(x=>x.slug===b.slug))throw new Bad("This market is already in your ticket. Remove that bet first.");if(T.length>=MAX_TICKET)throw new Bad(`A ticket holds up to ${MAX_TICKET} bets.`);return[...T,b]}
@@ -137,7 +139,7 @@ async function openEvent(slug,goBack){const n=++seq,L=$("list");L.textContent="L
  const box=el("div"),f=el("input",{placeholder:"Filter: player, total, spread...","aria-label":"Filter markets",oninput:()=>draw()}),mid=m=>Math.abs((m.sides[0].px??1)-.5);
  function draw(){const w=f.value.toLowerCase().split(/\s+/).filter(Boolean),g={};for(const m of ms){const s=(m.name+" "+m.type+" "+m.sides.map(x=>x.label).join(" ")).toLowerCase();if(w.every(x=>s.includes(x)))(g[m.type]??=[]).push(m)}
   box.replaceChildren(...Object.keys(g).sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b)).map(t=>el("details",{open:w.length>0||rank(t)===0||rank(t)===3},el("summary",{},t.replace(/^(football|basketball|baseball|hockey|soccer)_/,"").replaceAll("_"," ")+" ("+g[t].length+")"),
-   ...g[t].sort((a,b)=>mid(a)-mid(b)).map(m=>el("div",{className:"mk"},el("div",{},m.name),el("div",{className:"row"},...m.sides.map(s=>el("button",{onclick:()=>pick({slug:m.slug,name:e.title+" · "+m.name,long:s.long,label:s.label,buy:true})},el("span",{},s.label),el("span",{},c(s.px))))))))))}
+   ...g[t].sort((a,b)=>mid(a)-mid(b)).map(m=>el("div",{className:"mk"},el("div",{},m.name),el("div",{className:"row"},...m.sides.map(s=>el("button",{onclick:()=>pick({slug:m.slug,name:e.title+" · "+m.name,long:s.long,label:s.label,sides:m.sides,buy:true})},el("span",{},s.label),el("span",{},c(s.px))))))))))}
  draw();L.replaceChildren(el("button",{onclick:goBack},"Back"),el("p",{className:"pick"},e.title),el("p",{className:"dim"},when(e.startTime)),f,box)}catch(e){if(n===seq)fail(L,e)}}
 // ---- bet slip
 function pick(s){back=scrollY;S={rest:false,amount:"",limit:"",...s};slip();$("slip").scrollIntoView({block:"start"})}
@@ -145,6 +147,7 @@ function slip(){rev++;const B=$("slip");B.hidden=!S;if(!S)return;const out=el("d
  const a=el("input",{type:"text",inputMode:"decimal",value:S.amount,oninput:e=>{S.amount=e.target.value;stale()}}),l=el("input",{type:"text",inputMode:"decimal",value:S.limit,placeholder:S.rest?"Best current price":"Whatever fills the amount",oninput:e=>{S.limit=e.target.value;stale()}});
  const mode=(r,t)=>el("button",{type:"button",style:"flex:1","aria-pressed":String(S.rest===r),onclick:()=>{S.rest=r;slip()}},t);
  B.replaceChildren(el("div",{className:"row sp"},el("h2",{},S.buy?"Buy":"Sell"),el("button",{onclick:()=>{S=null;slip();scrollTo(0,back)}},"Close")),el("div",{className:"pick"},S.label),el("div",{className:"dim"},S.name),
+  el("div",{className:"row",style:"margin-top:10px;align-items:stretch",role:"group","aria-label":"Side"},...S.sides.map(s=>el("button",{style:"flex:1;min-width:0","aria-pressed":String(s.long===S.long),onclick:()=>{S=flip(S,s.long);slip()}},s.label+" ",el("span",{style:"white-space:nowrap"},c(s.px))))),
   el("div",{className:"row",style:"margin-top:10px"},...[[true,"Buy"],[false,"Sell"]].map(([b,t])=>el("button",{style:"flex:1","aria-pressed":String(S.buy===b),onclick:()=>{S.buy=b;S.amount=S.limit="";slip()}},t))),
   el("form",{onsubmit:e=>{e.preventDefault();check(out)}},el("div",{className:"row",style:"margin-top:10px"},mode(false,S.buy?"Buy now":"Sell now"),mode(true,"Rest, no fee")),
   el("p",{className:"dim"},S.rest?"Waits at your price and pays no taker fee. It may never fill. Expires at game start.":"Fills right away at your limit or better, and anything left is cancelled."),
