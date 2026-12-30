@@ -148,10 +148,6 @@ def min_minutes_before(m):
     return lambda b, e: b.hours_before >= m / 60
 
 
-def price_band(lo, hi):
-    return lambda b, e: b.price.between(lo, hi)
-
-
 def both(*fs):
     return lambda b, e: np.logical_and.reduce([f(b, e) for f in fs])
 

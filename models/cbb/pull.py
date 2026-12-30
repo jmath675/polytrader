@@ -1,8 +1,7 @@
 """Raw pull of free CBB data into data/cbb/ (committed back to the research branch by the workflow).
-- Torvik season files: team ratings (end of season) and super_sked (every game with Torvik's pre-game line and result), 2015-2027
 - ESPN scoreboard: every D1 game per day with the listed spread/total/moneyline, 2019-2027 seasons -> espn_games_<season>.csv
-- CBBD games + betting lines when CBBD_API_KEY is set
-Torvik 'year' = the season's end year (2027 = the 2026-27 season)."""
+- Open and close lines per game from ESPN (espn_odds)
+Season = its end year (2027 = the 2026-27 season)."""
 import csv, datetime as dt, gzip, os, sys, time, requests
 from concurrent.futures import ThreadPoolExecutor
 H = {"User-Agent": "Mozilla/5.0 (research script)"}
@@ -20,12 +19,6 @@ def get(url, headers=None, params=None):
     return None
 def save(path, content):
     with gzip.open(os.path.join(OUT, path + ".gz"), "wb") as f: f.write(content)
-def torvik():
-    for y in range(2015, 2028):
-        for name in ("team_results", "super_sked"):
-            r = get(f"https://barttorvik.com/{y}_{name}.csv")
-            if r is not None and len(r.content) > 100:
-                save(f"torvik_{name}_{y}.csv", r.content); print("torvik", name, y, len(r.content))
 def espn_day(d):
     r = get("https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard",
             params={"dates": d.strftime("%Y%m%d"), "groups": 50, "limit": 500})
@@ -58,26 +51,7 @@ def espn():
         with gzip.open(p, "wt", newline="") as f:
             w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
         print("espn", season, len(rows), "games,", sum(1 for r in rows if r["spread"] is not None), "with a spread")
-def cbbd():
-    key = os.environ.get("CBBD_API_KEY")
-    if not key: print("CBBD_API_KEY not set: skipping CBBD"); return
-    A = {"Authorization": f"Bearer {key}", "Accept": "application/json"}
-    for y in range(2015, 2028):
-        for ep in ("lines", "games"):
-            r = get(f"https://api.collegebasketballdata.com/{ep}", A, {"season": y})
-            if r is not None: save(f"cbbd_{ep}_{y}.json", r.content); print("cbbd", ep, y, len(r.content))
 CORE = "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/events/{0}/competitions/{0}/odds"
-def espn_odds_probe():
-    import json
-    for eid in ("401706962", "401720000", "401575000", "401480000", "401380000", "401820000"):
-        r = get(CORE.format(eid))
-        print("core odds", eid, None if r is None else r.status_code)
-        if r is not None: print(json.dumps(r.json())[:2500])
-def torvik_probe():
-    for u in ("https://barttorvik.com/2026_team_results.csv", "https://barttorvik.com/trank.php?year=2026&csv=1"):
-        try:
-            r = requests.get(u, headers=H, timeout=60); print("torvik probe", u, r.status_code, len(r.content), r.content[:200])
-        except Exception as e: print("ERR", e)
 def _strip(x):
     if isinstance(x, dict): return {k: _strip(v) for k, v in x.items() if k not in ("$ref", "links", "team")}
     if isinstance(x, list): return [_strip(v) for v in x]

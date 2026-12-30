@@ -1,0 +1,37 @@
+name: sports-history
+# One-off downloads for the NHL and tennis models (models/history.py). Runs the steps listed in models/history_steps.txt when that file changes.
+on:
+  push:
+    paths: [models/history_steps.txt]
+    branches-ignore: [main]
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  steps:
+    runs-on: ubuntu-latest
+    outputs: {list: "${{ steps.s.outputs.list }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        run: echo "list=$(python3 -c "import json;print(json.dumps(open('models/history_steps.txt').read().split()))")" >> "$GITHUB_OUTPUT"
+  pull:
+    needs: steps
+    if: needs.steps.outputs.list != '["none"]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: {fail-fast: false, matrix: {step: "${{ fromJSON(needs.steps.outputs.list) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install requests pandas numpy openpyxl xlrd lxml
+      - run: mkdir -p data/nhl data/tennis && python models/history.py ${{ matrix.step }} 2>&1 | tail -70
+        shell: bash -eo pipefail {0}
+      - name: Commit
+        run: |
+          git config user.name "polytrader-bot"
+          git config user.email "polytrader-bot@users.noreply.github.com"
+          git add data/nhl data/tennis
+          git diff --cached --quiet || git commit -qm "sports history: ${{ matrix.step }}"
+          for i in 1 2 3 4 5 6; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; git rebase --abort || true; sleep $((RANDOM % 15 + 5)); done
+          exit 1

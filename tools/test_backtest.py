@@ -147,7 +147,6 @@ new, ids = H.split_new(keep, [keep[4]], old)
 assert [(e["wallet"], e["timestamp"]) for e in new] == [("a", 5), ("a", 6), ("c", 5)] and ids == {"nba-x": 7}   # p and q share a key: no number
 assert H.number_events(["nba-x", "nba-y", "nba-x", "nba-y"], ids, 10) == [7, 10, 7, 10]
 
-import numpy as np
 # pull_history --sides: prices land on their own row; a key that fits two bets stays empty
 old = pd.DataFrame({"trader": ["0xaaaaaaaa"] * 3, "ts": [1, 2, 2], "price": [.5, .4, .4], "title": ["nba ml"] * 3})
 bet = {"wallet": "0xaaaaaaaabb", "timestamp": 1, "price": .5, "event_slug": "nba-a-b", "smt": "ml", "us_slug": "m", "us_side": "long"}

@@ -3,7 +3,7 @@ pts_home = mu + hca*(not neutral) + off_home - def_away ; pts_away = mu + off_aw
 Ratings shrink toward a prior = last season's end-of-season ratings x carry (0 for new teams).
 Walk-forward: refit every `step` days using only games before that date; predict the next block.
 Output: data/cbb/preds_<season>.csv with predicted margin and total for every game."""
-import gzip, sys, numpy as np, pandas as pd
+import sys, numpy as np, pandas as pd
 D = "data/cbb"
 def finals(season):
     g = pd.read_csv(f"{D}/espn_games_{season}.csv.gz", parse_dates=["date"])

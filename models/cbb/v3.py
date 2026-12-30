@@ -234,9 +234,8 @@ if __name__ == "__main__":
     real = pd.concat([R.load(s) for s in out]).set_index("event_id")
     d["margin"] = d.event_id.map(real.home_score - real.away_score); d["total"] = d.event_id.map(real.home_score + real.away_score)
     x = d.merge(pd.concat([pd.read_csv(f"data/cbb/lines_{s}.csv.gz") for s in range(2024, 2028)]), on="event_id")
-    x["v2"] = x.event_id.map(pd.read_csv("data/cbb/preds_v2_all.csv.gz").set_index("event_id").cal_margin)
-    x = x.dropna(subset=["close_spread", "v2"]); mae = lambda e: e.abs().mean()
+    x = x.dropna(subset=["close_spread"]); mae = lambda e: e.abs().mean()
     for s, y in x.groupby("season"):
         print(s, len(y), f"margin miss {mae(y.margin - y.pred_margin):.3f}, total {mae(y.total - y.pred_total):.3f}")
-    print(f"2024-27, n {len(x)}: margin miss v3 {mae(x.margin - x.pred_margin):.3f}, v2 {mae(x.margin - x.v2):.3f}, open {mae(x.margin + x.open_spread):.3f}, "
+    print(f"2024-27, n {len(x)}: margin miss v3 {mae(x.margin - x.pred_margin):.3f}, open {mae(x.margin + x.open_spread):.3f}, "
           f"close {mae(x.margin + x.close_spread):.3f}; total v3 {mae(x.total - x.pred_total):.3f}, close {mae(x.total - x.close_total):.3f}")

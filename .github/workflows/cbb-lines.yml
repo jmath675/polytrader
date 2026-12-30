@@ -32,12 +32,16 @@ jobs:
       - run: python models/cbb/props.py live
       - if: ${{ !cancelled() }}   # its own paper log: a failure above must not stop it
         run: python tools/test_cbb_stats_spread.py && python models/cbb/stats_spread.py live
+      - if: ${{ !cancelled() }}   # the frozen paper test (paper.py): our numbers before each bet
+        run: python models/cbb/paper.py numbers
       - name: Commit
         if: always()
         run: |
           git config user.name "polytrader-bot"
           git config user.email "polytrader-bot@users.noreply.github.com"
           for f in model_lines model_picks prop_picks stat_picks stat_picks_summary; do [ ! -f data/cbb/$f.csv ] || git add data/cbb/$f.csv; done
+          [ ! -d data/cbb/paper_numbers ] || git add data/cbb/paper_numbers
+          [ ! -f data/cbb/paper_shares.csv ] || git add data/cbb/paper_shares.csv
           git diff --cached --quiet || git commit -qm "cbb lines $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3 4 5; do git pull --rebase --autostash -X theirs -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; git rebase --abort 2>/dev/null || true; sleep $((i * 3)); done
           exit 1   # not saved: go red

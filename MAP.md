@@ -14,6 +14,12 @@ Find the row for your task and open only those files. Current state: `STATE.md`.
 | Who the bot may copy | `backtest/records.py` writes `state/records.json` |
 | NFL model ideas ranked, with ROI at Polymarket US prices after fees | `results.csv` |
 | Betting ideas and their tests | `backtest/ideas/`, `live_test.py`, `engine.py`; skill `run-backtest` |
+| **CBB, NHL and tennis results, ranked** | `results_sports.csv`: CBB, NHL and tennis at Polymarket US prices with the API fee, one row a test, edited in place |
+| Kalshi's May-June 2026 ATP spreads (background only) | `data/tennis/kalshi_prices.csv.gz`, scored by `python models/tennis/model.py kalshi` |
+| CBB paper test (frozen) | `models/cbb/paper.py`, bets and results in `data/cbb/paper_bets.csv` |
+| Score a model at Polymarket US prices | `models/polymarket.py` (CBB, NHL); prices in `data/nhl/us_prices.csv.gz`, `data/cbb/us_prices_2026.csv.gz` (last season), `data/cbb/us_prices/` |
+| NHL model | `models/nhl/model.py` (moneyline, puck line, totals), `data.py` (joins lines, expected goals); data by `models/history.py` (`sports-history.yml`) |
+| Tennis game spreads | `models/tennis/model.py`; Polymarket US prices Jul-Nov 2026 in `data/tennis/us_prices.csv.gz`, sportsbook odds, surface and scores since 2021 in `pinnacle.csv.gz` (Valuebetennis, CC BY 4.0) |
 | Model paper bets | `models/model_bets.py` (hourly, `model-bets.yml`) |
 | NFL model | `models/nfl/predict.py`, `stakes.py` (locked playoff seeds) |
 | NFL models with no betting lines | `models/nfl/independent.py` and `totals.py` -> `state/nfl_independent.csv`; `props.py` -> `state/nfl_props.csv` (`nfl-independent.yml`); saved inputs `ir`, `salaries`, `player_games` in `data/nfl/`; 2026 opening and closing spreads in `open_lines.csv`, 2025 Polymarket US trades in `trades_2025.csv.gz`, 2025 Kalshi prop prices in `kalshi_props_2025.csv.gz` |
