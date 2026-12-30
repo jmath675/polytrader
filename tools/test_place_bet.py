@@ -31,7 +31,7 @@ o = P.build(M, req("sell", "no", .47, None), held=30)
 assert o["intent"] == "ORDER_INTENT_SELL_SHORT" and o["price"]["value"] == "0.5300" and o["quantity"] == 30
 assert bad(P.build, M, req("sell", amount=31.0), held=30) and bad(P.build, M, req("sell", amount=None), held=0)
 nan = float("nan")
-assert all(bad(P.build, M, req(amount=x)) for x in (100.01, 0, -5, nan, None, .001)) and all(bad(P.build, M, req(price=x)) for x in (nan, 1.2, 0))
+assert all(bad(P.build, M, req(amount=x)) for x in (0, -5, nan, float("inf"), None, .001)) and all(bad(P.build, M, req(price=x)) for x in (nan, 1.2, 0))
 
 # --- requests: old, re-run or odd ones are refused ---
 env = lambda **k: {"BET_ACTION": "buy", "BET_MARKET": "m", "BET_SIDE": "no", "BET_PRICE": "0.51", "BET_AMOUNT": "20", "BET_REST": "false",
@@ -133,5 +133,6 @@ assert out["adds"] == [1, 2, 0, 3, 4, 5, 6, 7, 8, 9, 10, 0], out["adds"]
 assert all(total <= most + 1e-9 and most <= amount + 1e-6 for most, total, amount in out["cost"])
 s = out["send"]
 assert P.parse(env(**{f"BET_{k.upper()}": v for k, v in s.items()}))["amount"] == 12.5 and s["action"] == "buy" and out["all"] == ""
-assert f"MAX_BET={P.MAX_BET}" in core
+big = P.build(M, req(amount=2500.0))["quantity"]   # no dollar cap, and still never over the amount asked
+assert 2499 < big * (.53 + .0695 * .53 * .47) <= 2500
 print(f"place_bet: all checks pass ({n} page orders match the Action)")
