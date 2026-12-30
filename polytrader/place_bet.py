@@ -97,7 +97,9 @@ def send(order):
         px = sum(float(e["lastShares"]) * float(e["lastPx"]["value"]) for e in fills) / qty
         px = px if order["intent"].endswith("LONG") else 1 - px
         fee = sum(float((e.get("commissionNotionalCollected") or {}).get("value") or 0) for e in fills)
-        return f"Filled {qty:g} of {order['quantity']:g} contracts at {px * 100:.1f}c. Fee ${fee:.2f}."
+        n = lambda x: f"{x:.2f}".rstrip("0").rstrip(".")   # not :g, which turns big sizes into 1e+06
+        end = f"Total cost ${qty * px + fee:.2f}. Pays ${qty:.2f} if it wins." if "_BUY_" in order["intent"] else f"You get ${qty * px - fee:.2f}."
+        return f"Filled {n(qty)} of {n(order['quantity'])} contracts at {px * 100:.1f}c. Fee ${fee:.2f}. {end}"
     except (Bad, requests.RequestException, ValueError, KeyError, TypeError, AttributeError):
         return UNKNOWN
 

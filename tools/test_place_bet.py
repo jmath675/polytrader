@@ -65,6 +65,8 @@ def go(reply, **k):
     return out
 fill = {"type": "EXECUTION_TYPE_FILL", "lastShares": "10", "lastPx": {"value": "0.49"}, "commissionNotionalCollected": {"value": "0.17"}}
 assert go(R(200, {"id": "1", "executions": [{"type": "EXECUTION_TYPE_NEW"}, fill]})).startswith("Filled 10 of ") and "at 51.0c. Fee $0.17" in go(R(200, {"id": "1", "executions": [fill]}))
+assert go(R(200, {"id": "1", "executions": [fill]})).endswith("Total cost $5.27. Pays $10.00 if it wins.")
+assert go(R(200, {"id": "1", "executions": [{**fill, "lastShares": "1234567.8"}]})).startswith("Filled 1234567.8 of ")
 assert posts[0]["synchronousExecution"] is True and posts[0]["price"]["value"] == "0.4900"
 assert "Nothing filled" in go(R(200, {"id": "1", "executions": [{"type": "EXECUTION_TYPE_CANCELED"}]}))
 for r in (R(200, {"id": "1"}), R(200, {"id": "1", "executions": [{"type": "EXECUTION_TYPE_NEW"}]}), R(503, {}), requests.Timeout(), R(200, {"executions": [{"lastShares": "5"}]})):
@@ -101,15 +103,18 @@ for _ in range(400):
     bk = {"bids": [px(mid - .001 * i - .001, random.choice([.01, 5, 80])) for i in range(1, 30)], "offers": [px(mid + .001 * i + .001, random.choice([.01, 5, 80])) for i in range(1, 30)]}
     cases.append([bk, {"long": random.random() < .5, "buy": random.random() < .5, "rest": random.random() < .3, "amount": round(random.uniform(1, 100), 2)}])
 JS = """
-const fs=require('fs'),inp=JSON.parse(fs.readFileSync(0));eval(inp.core+`;globalThis.X={sideLabel,heading,parseBet,matches,build,addBet,toSend,mostCost}`);
+const fs=require('fs'),inp=JSON.parse(fs.readFileSync(0));eval(inp.core+`;globalThis.X={sideLabel,heading,parseBet,matches,build,addBet,toSend,mostCost,flip,verdict}`);
 const adds=[];let T=[];for(const g of ["a","b","a",..."cdefghijk"]){try{T=X.addBet(T,{slug:g});adds.push(T.length)}catch(e){adds.push(0)}}
 const top=t=>{const b=X.parseBet(t),m=X.matches(inp.ev,b);return [b,m.map(x=>x.slug+'|'+x.label)]};
 const bs=inp.cases.filter(([k,b])=>b.buy).map(([k,b])=>[X.build(inp.ev[0].markets[0],k,b),b]);
-console.log(JSON.stringify({adds,cost:bs.map(([r,b])=>[X.mostCost([r]),r.total,b.amount]),send:X.toSend(bs[0][0],' 12.5 '),all:X.toSend({...bs[0][0],buy:false,all:true},'').amount,typed:inp.typed.map(top),built:inp.cases.map(([k,b])=>{const m=inp.ev[0].markets[0];try{return X.build(m,k,b)}catch(e){return {err:e.message}}})}))"""
+const pk=X.matches(inp.ev,X.parseBet("chiefs +1.5"))[0],f=X.flip({...pk,buy:true,amount:"25",limit:"52"},false);
+console.log(JSON.stringify({verdict:inp.lines.map(t=>X.verdict(t)),cancel:["Cancel sent for 2 of 2","Cancel sent for 0 of 2","Cancel sent for 0 of 0","Nothing was sent. Polymarket said (500)"].map(t=>X.verdict(t,true)[0].slice(0,9)),flip:[pk.long,f.long,f.label,f.slug===pk.slug,f.amount,f.limit,X.flip({...pk,buy:false,amount:"9",limit:""},false).amount],adds,cost:bs.map(([r,b])=>[X.mostCost([r]),r.total,b.amount]),send:X.toSend(bs[0][0],' 12.5 '),all:X.toSend({...bs[0][0],buy:false,all:true},'').amount,typed:inp.typed.map(top),built:inp.cases.map(([k,b])=>{const m=inp.ev[0].markets[0];try{return X.build(m,k,b)}catch(e){return {err:e.message}}})}))"""
 html = open(os.path.join(ROOT, "polytrader", "bet.html"), encoding="utf-8").read()
 core = re.search(r'<script id="core">(.*?)</script>', html, re.S)[1]
 TYPED = ["Chiefs +1.5 $25", "chargers -1.5 at 52.5c $10", "over 44.5 chiefs $20", "u44.5 chargers", "sell chiefs ml $20", "chiefs", "mahomes 250+ passing yards $5 rest", "chiefs 1h +1.5", "chiefs -9.5"]
-p = subprocess.run(["node", "-e", JS], input=json.dumps({"core": core, "ev": EV, "typed": TYPED, "cases": cases}), capture_output=True, text=True)
+LINES = ["Filled 10 of 10 contracts at 51c.", "Filled 5 of 10 contracts at 51c.", "Resting: 10 contracts are up at your price.", P.UNKNOWN,
+         "Sent, but it isn't in your open orders.", "GitHub didn't report a result.", "Nothing filled, so no money moved.", "Not placed. Polymarket said (400): Filled"]
+p = subprocess.run(["node", "-e", JS], input=json.dumps({"core": core, "ev": EV, "typed": TYPED, "lines": LINES, "cases": cases}), capture_output=True, text=True)
 assert p.returncode == 0, p.stderr[-800:]
 out = json.loads(p.stdout)
 first = [m[0] if m else None for _, m in out["typed"]]
@@ -128,6 +133,11 @@ for (bk, c), r in zip(cases, out["built"]):   # what the page shows is what the 
         assert r["total"] <= c["amount"] + .005
     n += 1
 assert n > 300, n
+assert [v[1] for v in out["verdict"]] == ["good", "warn", "warn", "bad", "bad", "bad", "bad", "bad"]   # only a full fill is confirmed
+assert [v[0][:9] for v in out["verdict"][3:]] == ["Not confi"] * 3 + ["Not place"] * 2
+assert out["cancel"] == ["Cancel se", "Not all c", "No restin", "Not cance"], out["cancel"]
+# switching sides keeps the market and the dollars, and drops the price typed for the first side
+assert out["flip"] == [True, False, "Los Angeles Chargers -1.5", True, "25", "", ""], out["flip"]
 # ticket: one bet a market, 10 at most, and the total shown is never less than what the bets can cost
 assert out["adds"] == [1, 2, 0, 3, 4, 5, 6, 7, 8, 9, 10, 0], out["adds"]
 assert all(total <= most + 1e-9 and most <= amount + 1e-6 for most, total, amount in out["cost"])
