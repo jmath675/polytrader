@@ -10,7 +10,7 @@ Find the row for your task and open only those files. Current state: `STATE.md`.
 | Real orders and limits | `polytrader/live_orders.py`, `config.py` (`REAL`), spec in `GO_LIVE.md` |
 | Josh's own bets from the dashboard (`bet.html` starts `place-bet.yml`, which sends one order) | `polytrader/bet.html`, `place_bet.py` |
 | Which traders and books | `polytrader/config.py` (`BOOKS`, `LIVE_BOOKS`), `scout.py`, `trust.py`, `conviction.py`, `sectors.py` |
-| Dashboard | `polytrader/dashboard.py`, `dashboard_template.html`. Traders tab: `polytrader/trader_bets.py`; Extended tab: `backtest/extended.py`. `trader-bets.yml` runs both daily into the `trader-bets` branch |
+| Dashboard | `polytrader/dashboard.py`, `dashboard_template.html`. Traders tab: `polytrader/trader_bets.py`; Extended tab: `backtest/extended.py`; Team Trends tab: `models/trends.py` (all games with a closing line, not our traders' bets). `trader-bets.yml` runs all three daily into the `trader-bets` branch |
 | Who the bot may copy | `backtest/records.py` writes `state/records.json` |
 | NFL model ideas ranked, with ROI at Polymarket US prices after fees | `results.csv` |
 | Betting ideas and their tests | `backtest/ideas/`, `live_test.py`, `engine.py`; skill `run-backtest` |
@@ -26,7 +26,7 @@ Find the row for your task and open only those files. Current state: `STATE.md`.
 | Saved data (don't re-download) | Where |
 |---|---|
 | Bot state, written by Actions | `state/` |
-| Game history | NFL 1999+ `data/nfl/`, CBB 2003+ `data/cbb/hist_*`, NBA 2015+ `data/nba/` (built by `models/{nfl,cbb}/history.py`, `models/nba/pull.py`) |
+| Game history | NFL 1999+ `data/nfl/`, CBB 2003+ `data/cbb/hist_*`, NBA 2015+ `data/nba/`, NHL 2023-24+ `data/nhl/` (`models/nhl/pull.py`) (others built by `models/{nfl,cbb}/history.py`, `models/nba/pull.py`) |
 | Polymarket US prices, daily | `data/{nfl,cbb,nba}/us_prices/` (NFL covers every market of each 2026 game) |
 | Real order books (created by the first job run) | `data/nfl/real_books.csv`, `data/nba/books.csv` |
 | Sportsbook line moves, daily | `data/odds/` (CBB, NFL) |
