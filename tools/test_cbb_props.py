@@ -25,4 +25,10 @@ assert np.allclose(a.loc[k, "x_points"], b.loc[k, "x_points"], rtol=.02) and b.l
 # grading: played and over, played and under, sat out, not played yet
 k = P.grade(pd.DataFrame({"event_id": [1, 1, 1, 9], "athlete_id": [0, 1, 77, 0], "stat": "points", "side": "over", "line": [4.5, 8.5, 3.5, 3.5]}), d)
 assert k.result.tolist() == ["win", "loss", "void", ""], k.result.tolist()
+
+# last price before tip-off: same book, only games that haven't started, and nothing else changes
+k = pd.DataFrame({"event_id": [1, 1, 2], "athlete_id": [5, 6, 5], "stat": "points", "side": ["under", "over", "under"], "line": [9.5, 8.5, 7.5], "odds": -110., "book": "bet365", "result": ""})
+m = pd.DataFrame({"event_id": [1, 1, 1], "athlete_id": [5, 5, 6], "stat": "points", "line": [8.5, 9., 8.5], "over": [-105., 100., -120.], "under": [-125., -110., 100.], "book": ["bet365", "fanduel", "bet365"]})
+c = P.last_price(k, m.astype({"event_id": float, "athlete_id": float}), "t1"); assert c.last_line.tolist()[:2] == [8.5, 8.5] and c.last_odds.tolist()[:2] == [-125, -120] and c.last_utc.tolist()[:2] == ["t1", "t1"] and c.last_line.isna()[2] and c[list(k)].equals(k)
+c = P.last_price(c, m.iloc[2:].assign(line=9.5), "t2"); assert c.last_line.tolist()[:2] == [8.5, 9.5] and c.last_utc.tolist()[:2] == ["t1", "t2"]   # no new price: the older one stays
 print("cbb props ok")

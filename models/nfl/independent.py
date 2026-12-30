@@ -1,6 +1,7 @@
 """NFL spreads with no betting lines as inputs -> state/nfl_independent.csv. No bets. Spreads are home margins (+ = home favored).
-Spread = half ratings from past margins (with home field and QB value) + half ratings from success rate and special teams, then sack and turnover
-matchups (each offense against the other defense), missing non-QB players by salary, rest and locked seeds.
+Spread = team ratings from past margins + a little of the ratings from success rate and special teams, QB value, home field, sack matchup (each
+offense against the other defense), rest, missing non-QB players by salary and locked seeds. The weights are the ones that best matched closing lines
+on the training seasons: lines are far less noisy than results, and the weights also predicted results better on the test seasons.
 Ratings use the current and 4 past seasons. Settings were picked on even seasons 2000-2022 only (`train`). Odd seasons 2001-2021 are the test set
 (`test`): look at it once, then it is used up. 2023 on was used by an earlier version. Before 2012 the QB is the one who actually started, so games
 where a team changed QB are left out of the scores there.
@@ -13,15 +14,17 @@ from stakes import locked
 
 DATA, OUT = "data/nfl/%s.csv.gz", "state/nfl_independent.csv"
 TRAIN, TEST = range(2000, 2023, 2), range(2001, 2022, 2)
-HL, OFF, YEARS = 300.0, 0.7, 4       # half-life in days, discount per past season, past seasons used
-LAM, MATCH_LAM, QB_PEN = 8.0, 10.0, 1.0   # shrinkage of the ratings, of the matchup ratings, and of the QB weight
+HL, OFF, YEARS = 300.0, 0.5, 4       # half-life in days, discount per past season, past seasons used
+LAM, MATCH_LAM, QB_PEN = 3.0, 10.0, 1.0   # shrinkage of the ratings, of the matchup ratings, and of the QB weight
 SUCCESS, SPECIAL = 87.0, 0.89          # points per unit of success-rate margin, per special-teams EPA
-MIX = 0.5                            # share of the success-rate ratings
-EXTRA = dict(gap_sacks=-0.45, gap_turnovers=-0.9, out=-15.0, short=-0.5, bye=0.2, lock=-2.5)   # points per unit
+MARGIN_W, SUCCESS_W, QB_W = 0.69, 0.14, 0.73   # weights of the two ratings and of the QB gap
+HOME, HOME_TREND = 2.29, -0.042      # home field in 2011 and its change per season
+EXTRA = dict(gap_sacks=-1.29, out=-15.0, short=-0.47, bye=0.15, lock=-2.5)   # points per unit
 SALARY_CAP, NO_SALARY = 0.05, 0.005  # a missing player counts for his yearly pay as a share of the salary cap, at most 5% (0.75 points)
 NORMAL_WEEK = 6.5                    # days between kickoffs; less is a short week (Sunday night to Thursday night = 4.0)
 MIN_GAP = 1.5                        # points of disagreement with the book before the file names a side
-STATS, KEY = ["sacks", "turnovers"], ["season", "week", "team"]
+STRONG = (4, 3.0)                    # strong sides: from this week on, at this gap. Picked on the training seasons (56% of 513)
+STATS, KEY = ["sacks"], ["season", "week", "team"]
 
 
 def rest(g):
@@ -36,16 +39,17 @@ def rest(g):
 
 def prepare(g, team, qb, qb_cols):
     """Adds the QB gap in points (actual and expected starter), rest, the success margin and per-play stats. qb_cols = (home, away) expected QB columns.
-    team = one row per game and offense: plays, dropbacks, success, sacks, interceptions, fumbles_lost, st_epa."""
+    team = one row per game and offense: plays, dropbacks, epa, success, sacks, interceptions, fumbles_lost, st_epa."""
     g = g.reset_index(drop=True)
     for out, cols in (("qb_act", ("home_qb_id", "away_qb_id")), ("qb_exp", qb_cols)):
         x, y = N.qb_values(g.assign(home_qb=g[cols[0]], away_qb=g[cols[1]]), qb, g)
         g[out] = (np.array(x) - np.array(y)) * N.DB_PER_GAME
+        g[out + "_sum"] = (np.array(x) + np.array(y)) * N.DB_PER_GAME
     g["short"], g["bye"] = rest(g)
     t = team.replace({"posteam": N.MOVED}).drop_duplicates(["game_id", "posteam"]).set_index(["game_id", "posteam"])
-    t = pd.DataFrame({"success": t.success / t.plays, "special": t.st_epa, "sacks": t.sacks / t.dropbacks, "turnovers": (t.interceptions + t.fumbles_lost) / t.plays})
+    t = pd.DataFrame({"success": t.success / t.plays, "special": t.st_epa, "sacks": t.sacks / t.dropbacks, "epa": t.epa / t.plays})
     h, a = (t.reindex(pd.MultiIndex.from_arrays([g.game_id, g[f"{s}_team"]])) for s in ("home", "away"))
-    for k in STATS:
+    for k in STATS + ["epa"]:
         g[f"home_{k}"], g[f"away_{k}"] = h[k].values, a[k].values
     m = SUCCESS * (h.success.values - a.success.values) + SPECIAL * (h.special.values - a.special.values)
     return g.assign(steady=np.where(np.isnan(m), g.result, m))   # no play-by-play yet: use the score
@@ -111,7 +115,9 @@ def matchups(te, done, asof, season):
 def predict(te, done, asof, season):
     teams, b = fit(done, asof, season)
     d = te.join(matchups(te, done, asof, season))
-    d["base"] = matrix(te, "qb_exp", teams) @ b @ [1 - MIX, MIX]
+    X = matrix(te, "qb_exp", teams)
+    team = X[:, :-2] @ b[:-2]
+    d["base"] = MARGIN_W * team[:, 0] + SUCCESS_W * team[:, 1] + QB_W * X[:, -1] * b[-1, 0] + X[:, -2] * (HOME + HOME_TREND * (season - 2011))
     return d.assign(pred=final(d)), b
 
 
@@ -175,17 +181,18 @@ def scored(d):
 def report(d, name):
     gap = d.pred - d.spread_line
     won, y = (d.result - d.spread_line) * np.sign(gap), d.result - d.spread_line
-    def hit(k):
-        w = won[(abs(gap) >= k) & (won != 0)]
-        return f"{(w > 0).mean():.1%} +- {50 / len(w) ** .5:.1f} of {len(w)}"
+    def hit(k, when=True):
+        w = won[(abs(gap) >= k) & (won != 0) & when]
+        return f"{(w > 0).mean():.1%} +- {50 / max(len(w), 1) ** .5:.1f} of {len(w)}"
     print(f"{name}: {len(d)} games, avg miss {abs(d.result - d.pred).mean():.2f} (closing line {abs(y).mean():.2f}); points won per point of gap "
-          f"{(gap * y).sum() / (gap ** 2).sum():+.2f}; wins vs closing line: all {hit(0)}; 1.5+ {hit(1.5)}; 3+ {hit(3)}")
+          f"{(gap * y).sum() / (gap ** 2).sum():+.2f}; wins vs closing line: all {hit(0)}; 1.5+ {hit(1.5)}; 3+ {hit(3)}; strong {hit(STRONG[1], d.week >= STRONG[0])}")
 
 
 def evaluate(seasons):
     d = scored(walk(history(max(seasons)), seasons))
     report(d[d.season >= 2010], "2010 on")
-    report(d[d.season < 2010], "before 2010")
+    if min(seasons) < 2010:
+        report(d[d.season < 2010], "before 2010")
     return d
 
 
@@ -197,17 +204,27 @@ def current(season):
     key = ["game_id", "season", "week", "posteam"]
     st = p[p.play_type.isin(["punt", "kickoff", "field_goal", "extra_point"])].groupby(key).epa.sum().rename("st_epa")
     p = p[p.play_type.isin(["pass", "run"])]
-    team = p.groupby(key).agg(plays=("epa", "size"), dropbacks=("qb_dropback", "sum"), success=("success", "sum"), interceptions=("interception", "sum"),
+    team = p.groupby(key).agg(plays=("epa", "size"), dropbacks=("qb_dropback", "sum"), epa=("epa", "sum"), success=("success", "sum"), interceptions=("interception", "sum"),
                               fumbles_lost=("fumble_lost", "sum"), sacks=("sack", "sum")).join(st).fillna({"st_epa": 0}).reset_index()
     return team, p[p.qb_dropback == 1].groupby(key + ["id"]).agg(name=("name", "last"), dropbacks=("epa", "size"), epa=("epa", "sum")).reset_index()
 
 
-def main():
-    now, g = pd.Timestamp.now(tz="UTC"), N.load_games()
+def first_seen(new, old, now):
+    """Keeps the first line and prediction saved for each game (the early-week bet), next to the latest ones."""
+    first = pd.DataFrame({"game_id": new.game_id, "first_at": now.strftime("%Y-%m-%dT%H:%MZ"), "first_line": new.book_margin, "first_pred": new.pred_margin})
+    first = first[first.first_line.notna()]
+    if "first_at" in old:
+        kept = old.loc[old.first_at.notna(), first.columns]
+        first = pd.concat([kept, first[~first.game_id.isin(kept.game_id)]])
+    return new.merge(first, on="game_id", how="left")
+
+
+def live(now):
+    """(every game of the last seasons ready for predict(), rows of the next 8 days, this season's injured reserve, injury report and snaps), or None."""
+    g = N.load_games()
     up = N.upcoming(g, now)
-    N.PREDS = OUT
     if up.empty:
-        N.save_preds(pd.DataFrame(columns=["game_id", "start_utc"]), g); print("no games in the next 8 days"); return
+        return None
     season = int(up.season.max())
     g = g[g.season >= season - YEARS].reset_index(drop=True)
     up = N.upcoming(g, now)
@@ -223,18 +240,34 @@ def main():
     ir = reserve([season])
     ir = pd.concat([ir] + [ir[ir.week == ir.week.max()].assign(week=w) for w in up.week.unique() if w > ir.week.max()])   # next week's list is not out yet
     snaps = pd.concat([pd.read_csv(f"{N.NV}/snap_counts/snap_counts_{y}.csv") for y in (season - 1, season)])
-    g["out"] = missing(g, pd.read_csv(f"{N.NV}/injuries/injuries_{season}.csv"), ir, snaps, player_ids(), salaries())
+    inj = pd.read_csv(f"{N.NV}/injuries/injuries_{season}.csv")
+    g["out"] = missing(g, inj, ir, snaps, player_ids(), salaries())
     this = g[g.season == season]
     lh, la = locked(this)
     g["lock"] = pd.Series(lh - la, this.index).reindex(g.index).fillna(0)
-    d, b = predict(g.loc[up.index].assign(start=up.start), g[g.result.notna()], now.tz_localize(None).normalize() + pd.Timedelta(days=1), season)
+    return g, up, ir, inj, snaps
+
+
+def main():
+    import totals as T
+    now = pd.Timestamp.now(tz="UTC")
+    N.PREDS, old = OUT, pd.read_csv(OUT) if os.path.exists(OUT) else pd.DataFrame()
+    got = live(now)
+    if got is None:
+        N.save_preds(pd.DataFrame(columns=["game_id", "start_utc"]), N.load_games()); print("no games in the next 8 days"); return
+    g, up = got[:2]
+    season, done, day = int(up.season.max()), g[g.result.notna()], now.tz_localize(None).normalize() + pd.Timedelta(days=1)
+    d, b = predict(g.loc[up.index].assign(start=up.start), done, day, season)
+    d["pred_total"] = T.final(T.inputs(N.add_weather(d, now), done, day, season))
     gap = d.pred - d.spread_line
     side = np.where(gap >= MIN_GAP, d.home_team, np.where(gap <= -MIN_GAP, d.away_team, ""))
-    N.save_preds(pd.DataFrame({"game_id": d.game_id, "start_utc": d.start.dt.strftime("%Y-%m-%dT%H:%MZ"), "week": d.week, "away": d.away_team, "home": d.home_team,
-        "pred_margin": d.pred.round(1), "book_margin": d.spread_line, "side": side, "away_qb": d.away_name, "home_qb": d.home_name,
+    over = d.pred_total - d.total_line
+    N.save_preds(first_seen(pd.DataFrame({"game_id": d.game_id, "start_utc": d.start.dt.strftime("%Y-%m-%dT%H:%MZ"), "week": d.week, "away": d.away_team, "home": d.home_team,
+        "pred_margin": d.pred.round(1), "book_margin": d.spread_line, "side": side, "strong": (d.week >= STRONG[0]) & (abs(gap) >= STRONG[1]), "away_qb": d.away_name, "home_qb": d.home_name,
+        "pred_total": d.pred_total.round(1), "book_total": d.total_line, "total_side": np.where((d.week < T.FIRST_WEEK) | ~(abs(over) >= T.MIN_GAP), "", np.where(over > 0, "over", "under")),
         "injuries": (EXTRA["out"] * d.out).round(1), "rest": (EXTRA["short"] * d.short + EXTRA["bye"] * d.bye).round(1),
-        "matchups": sum(EXTRA[f"gap_{k}"] * d[f"gap_{k}"] for k in STATS).round(1)}), g)
-    print(f"{len(d)} games; home field {b[-2].mean():.1f}, QB weight {b[-1].mean():.2f}")
+        "matchups": sum(EXTRA[f"gap_{k}"] * d[f"gap_{k}"] for k in STATS).round(1)}), old, now), g)
+    print(f"{len(d)} games; home field {HOME + HOME_TREND * (season - 2011):.1f}, QB weight {QB_W * b[-1, 0]:.2f}")
 
 
 if __name__ == "__main__":

@@ -69,6 +69,7 @@ DROP_MIN_SETTLED = 20
 DROP_MAX_ROI = -0.10
 
 _S = requests.Session()
+_S.mount("https://", requests.adapters.HTTPAdapter(pool_maxsize=32))   # keep one open connection per thread
 _S.headers["User-Agent"] = "polytrader-sandbox/0.1"
 
 
@@ -162,7 +163,7 @@ def us_events(since_ts, until_ts):
     b = dt.datetime.fromtimestamp(until_ts, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     out, off = {}, 0
     while True:
-        with ThreadPoolExecutor(8) as ex:
+        with ThreadPoolExecutor(16) as ex:
             pages = list(ex.map(lambda o: get(US_GW, {"limit": 100, "offset": o, "endDateMin": a, "endDateMax": b}), range(off, off + 4000, 100)))
         for p in pages:
             for e in (p or {}).get("events") or []:
@@ -184,7 +185,7 @@ def us_market_candidates(since_ts, log=print, evs=None):
         d = get(f"{GAMMA}/events", {"slug": s})
         return [(s, m["conditionId"]) for m in (d[0].get("markets") or [] if d else [])
                 if m.get("conditionId") and float(m.get("volume") or 0) >= US_MIN_VOL]
-    with ThreadPoolExecutor(8) as ex:
+    with ThreadPoolExecutor(16) as ex:
         jobs = [j for js in ex.map(conds, slugs) for j in js]
     log(f"{len(jobs)} markets with ${US_MIN_VOL:,}+ volume")
 
@@ -192,7 +193,7 @@ def us_market_candidates(since_ts, log=print, evs=None):
         d = get(f"{DATA}/trades", {"condition": j[1], "limit": 500, "filter_amount": US_MIN_BET, "filter_type": "CASH", "side": "BUY"}) or {}
         return j[0], {(r["proxy_wallet"], r.get("name") or r.get("pseudonym") or "") for r in d.get("data", [])}
     seen, names = collections.defaultdict(set), {}
-    with ThreadPoolExecutor(8) as ex:
+    with ThreadPoolExecutor(16) as ex:
         for s, ws in ex.map(big, jobs):
             for w, n in ws:
                 seen[w].add(s); names[w] = n or names.get(w, "")
@@ -231,7 +232,7 @@ def markets(conds):
     for closed in ("true", "false"):
         todo = [c for c in conds if c not in mk]
         batches = [todo[i:i + 40] for i in range(0, len(todo), 40)]
-        with ThreadPoolExecutor(8) as ex:
+        with ThreadPoolExecutor(16) as ex:
             for ms in ex.map(lambda b: get(f"{GAMMA}/markets", [("condition_ids", c) for c in b] + [("closed", closed), ("limit", 100)]), batches):
                 for m in ms or []:
                     mk[m["conditionId"]] = {
@@ -396,7 +397,7 @@ def score(entries, mk, as_of, lookback=LOOKBACK_DAYS, replay=True, log=print, re
     if C.US_MODE:  # only bets we could place on Polymarket US
         pre = {w: xs for w, xs in by_w.items() if len(xs) >= MIN_COPIES and sum(x["flat"] for x in xs) / len(xs) > S1_MIN_RET}
         slugs = sorted({x["event_slug"] for xs in pre.values() for x in xs if x.get("event_slug")} - set(US_CACHE))
-        with ThreadPoolExecutor(8) as ex:
+        with ThreadPoolExecutor(16) as ex:
             list(ex.map(us_listed, slugs))
         by_w = {w: [x for x in xs if US_CACHE.get(x.get("event_slug"))] for w, xs in pre.items()}
     s1 = {w: xs for w, xs in by_w.items() if len(xs) >= MIN_COPIES and sum(x["flat"] for x in xs) / len(xs) > S1_MIN_RET}
@@ -406,9 +407,9 @@ def score(entries, mk, as_of, lookback=LOOKBACK_DAYS, replay=True, log=print, re
     copy_fn = real_copy
     if C.US_MODE and US_REAL_PRICES:  # Dec 14: score on real Polymarket US asks with the live price gate
         from .us_prices import real_copy_us as copy_fn
-    with ThreadPoolExecutor(8) as ex:
+    with ThreadPoolExecutor(16) as ex:
         res = list(ex.map(lambda j: copy_fn(j[1], mk[j[1]["condition_id"]]), jobs))
-    with ThreadPoolExecutor(8) as ex:  # warm the closing-price cache in parallel
+    with ThreadPoolExecutor(16) as ex:  # warm the closing-price cache in parallel
         list(ex.map(lambda j: closing_value(j[1], mk[j[1]["condition_id"]]), jobs))
     for (w, x), r in zip(jobs, res):  # Dec 15: per trader x sport gated US copy results (slices book)
         if r[0]:
@@ -482,7 +483,7 @@ def keep_sticky(old_pool, pool, now, log=print):
     gone = {w: v for w, v in old_pool.items() if w not in pool}
     if not gone: return
     since = now - STICKY_DAYS * 86400
-    with ThreadPoolExecutor(8) as ex:
+    with ThreadPoolExecutor(16) as ex:
         ents = [e for es in ex.map(lambda w: entries_for(w, since), list(gone)) for e in es]
     mk = markets(sorted({e["condition_id"] for e in ents}))
     st = score(ents, mk, now, lookback=STICKY_DAYS, return_all=True, log=lambda *a: None)
@@ -502,7 +503,7 @@ def main():
     log(f"{len(cands)} candidates from the all-time ($1M+), monthly and weekly boards")
     since = now - LOOKBACK_DAYS * 86400
     ents = []
-    with ThreadPoolExecutor(8) as ex:
+    with ThreadPoolExecutor(16) as ex:
         for i, es in enumerate(ex.map(lambda c: entries_for(c["wallet"], since), cands)):
             ents += es
             if i % 100 == 0: log(i, len(ents))
@@ -549,7 +550,7 @@ def main_clv():
         cands.setdefault(c["wallet"], c)
     log(f"{len(cands)} candidates (boards + US markets)")
     ents = []
-    with ThreadPoolExecutor(8) as ex:
+    with ThreadPoolExecutor(16) as ex:
         for i, es in enumerate(ex.map(lambda w: entries_for(w, since), list(cands))):
             if len(es) <= MAX_ENTRIES: ents += es  # skip bots / market makers
             if i % 200 == 0: log(i, len(ents))
@@ -590,7 +591,7 @@ def main_us():
         cands.setdefault(c["wallet"], c)
     log(f"{len(cands)} candidates (boards + US markets)")
     ents = []
-    with ThreadPoolExecutor(8) as ex:
+    with ThreadPoolExecutor(16) as ex:
         for i, es in enumerate(ex.map(lambda w: entries_for(w, since), list(cands))):
             if len(es) <= MAX_ENTRIES: ents += es
             else: log(f"skipped {es[0]['wallet']}: {len(es)} entries, over the {MAX_ENTRIES} cap")
@@ -660,7 +661,7 @@ def main_pairs():
     log = lambda *a: print(*a, flush=True)
     names = {c["wallet"]: c["name"] for c in candidates() + us_market_candidates(since, log=log, evs=us_events(since, now))}
     ents = []
-    with ThreadPoolExecutor(8) as ex:
+    with ThreadPoolExecutor(16) as ex:
         for es in ex.map(lambda w: entries_for(w, since), list(names)):
             if len(es) <= PAIR_MAX_ENTRIES: ents += es
             else: log(f"skipped {es[0]['wallet']}: {len(es)} entries, over the {PAIR_MAX_ENTRIES} cap")
@@ -674,7 +675,7 @@ def main_pairs():
     jobs.sort(key=lambda j: ts_of(mk[j[1]["condition_id"]]["game_start"]))   # oldest game first, for last50
     log(f"{len(ents)} entries, {len(jobs)} to price on Polymarket US")
     copies, filled, gains = {}, [], {}
-    with ThreadPoolExecutor(8) as ex:
+    with ThreadPoolExecutor(16) as ex:
         for (k, e), (ok, ret) in zip(jobs, ex.map(lambda j: real_copy_us(j[1], mk[j[1]["condition_id"]]), jobs)):
             if ok: copies.setdefault(k, []).append(ret); filled.append((k, e))
         filled = [j for j in filled if len(copies[j[0]]) >= PAIR_MIN_COPIES]
@@ -701,7 +702,7 @@ def main_millionaires():
     cands = {c["wallet"]: c for c in candidates(all_n=M_BOARD_N, all_min=M_MIN_PNL, periods=("all",))}
     log(f"{len(cands)} all-time ${M_MIN_PNL:,.0f}+ candidates")
     ents = []
-    with ThreadPoolExecutor(8) as ex:
+    with ThreadPoolExecutor(16) as ex:
         for es in ex.map(lambda w: entries_for(w, since), list(cands)):
             ents += es
     mk = markets(sorted({e["condition_id"] for e in ents}))
@@ -745,7 +746,7 @@ def main_elections():
     log(f"{len(pol)} US election events in {E_LOOKBACK_DAYS} days")
     cands = {c["wallet"]: c for c in us_market_candidates(since, log, evs=pol)}
     ents = []
-    with ThreadPoolExecutor(8) as ex:
+    with ThreadPoolExecutor(16) as ex:
         for es in ex.map(lambda w: entries_for(w, since), list(cands)):
             ents += [e for e in es if is_election(e)]
     mk = markets(sorted({e["condition_id"] for e in ents}))

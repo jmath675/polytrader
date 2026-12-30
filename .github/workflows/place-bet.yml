@@ -1,0 +1,36 @@
+name: place-bet
+# Josh's own bets. The dashboard's bet page (polytrader/bet.html) starts this; polytrader/place_bet.py sends one order.
+# The repo is public, so each run's inputs and result are too.
+run-name: bet ${{ inputs.id }}
+on:
+  workflow_dispatch:
+    inputs:
+      action: {description: "buy, sell or cancel", required: true, type: choice, options: [buy, sell, cancel]}
+      market: {description: "Polymarket US market slug", required: true, type: string}
+      side: {description: "yes or no", required: true, type: choice, options: ["yes", "no"]}
+      price: {description: "Worst price for this side, 0.01-0.99", required: false, type: string}
+      amount: {description: "Dollars to buy, contracts to sell (blank = all)", required: false, type: string}
+      rest: {description: "Wait at this price, no taker fee", required: false, type: string, default: "false"}
+      sent_at: {description: "Unix seconds when you asked (refused after 3 minutes)", required: true, type: string}
+      id: {description: "Filled in by the bet page", required: false, type: string}
+permissions: {contents: read}
+jobs:
+  bet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: "polytrader\nshared", persist-credentials: false}
+      - run: python3 -c "import requests, cryptography" 2>/dev/null || pip install -q --break-system-packages requests cryptography
+      - name: Place the bet
+        env:
+          POLYMARKET_KEY_ID: ${{ secrets.POLYMARKET_KEY_ID }}
+          POLYMARKET_SECRET_KEY: ${{ secrets.POLYMARKET_SECRET_KEY }}
+          BET_ACTION: ${{ inputs.action }}
+          BET_MARKET: ${{ inputs.market }}
+          BET_SIDE: ${{ inputs.side }}
+          BET_PRICE: ${{ inputs.price }}
+          BET_AMOUNT: ${{ inputs.amount }}
+          BET_REST: ${{ inputs.rest }}
+          BET_SENT_AT: ${{ inputs.sent_at }}
+        run: python3 -m polytrader.place_bet

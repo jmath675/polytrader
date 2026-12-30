@@ -4,8 +4,8 @@ import sys, os, tempfile, json
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import requests
 from polytrader import live_orders as L, config as C
-import time
-WAITS = []; L.time = type('Clock', (), {'time': staticmethod(time.time), 'sleep': staticmethod(WAITS.append)})   # no real waiting between fake orders
+waits = []
+L.time.sleep = waits.append   # note the 2s gaps between orders instead of sitting through them
 
 # --- price/qty math: price.value is the YES price; NO buys round so we never pay above the trader ---
 o, qty, pay, cost = L.build_buy("s", True, 0.5379, 0.001, 1, 10)
@@ -211,5 +211,5 @@ bk["positions"] = {"0xDropped:tok": pos()}; sent.clear(); now_size[0] = 950.0   
 trades[:] = [T("BUY", 100, t0 + 5, "b1"), T("SELL", 50, t0 + 60, "s1"), T("BUY", 900, int(_t.time()) - 30, "b2")]
 L.follow_sells(pf, fills.append); assert not sent                                                     # waits for the size to catch up
 os.environ.pop("POLYMARKET_LIVE_TRADING")
-assert WAITS and max(WAITS) <= C.REAL["min_gap_s"]                                                    # orders are spaced out
 print("follow sells ok")
+assert waits and all(0 < w <= C.REAL["min_gap_s"] for w in waits), waits   # orders sent back to back do wait out the gap

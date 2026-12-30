@@ -5,7 +5,7 @@ on:
     - cron: "10 15,21 * * *"   # morning, and after the afternoon injury reports
     - cron: "10 16 * * 0"      # Sunday, before the early games
   push:
-    paths: ["models/nfl/**", "!models/nfl/tests/**", ".github/workflows/nfl-model.yml"]
+    paths: ["models/nfl/**", ".github/workflows/nfl-model.yml"]
   workflow_dispatch:
 concurrency: {group: "nfl-model-${{ github.ref }}", cancel-in-progress: false}
 permissions: {contents: write}
@@ -14,10 +14,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.12", cache: pip}
-      - run: pip install -r requirements.txt pandas numpy
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |   # skip big folders this job never reads
+            /*
+            !/state/fills/
+            !/state/fills_archive/
+            !/archive/
+            !/backtest/*.gz
+            !/data/nba/
+            !/data/cbb/
+            !/data/odds/
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -q uv && uv pip install --system -q -r requirements.txt pandas numpy
       - run: python tools/test_nfl_preds.py
       - run: python models/nfl/predict.py
       - name: Commit
@@ -26,4 +37,5 @@ jobs:
           git config user.email "polytrader-bot@users.noreply.github.com"
           git add state/nfl_preds.csv state/nfl_ratings.csv
           git diff --cached --quiet || git commit -qm "nfl model $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3 4; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 10; done
+          for i in 1 2 3 4 5; do git pull --rebase --autostash -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; git rebase --abort 2>/dev/null || true; sleep $((i * 3)); done
+          exit 1   # not saved: go red

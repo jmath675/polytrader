@@ -15,7 +15,11 @@ jobs:
   save:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |   # skip big folders this job never reads
+            /state/sectors.json
       - name: Write state/sectors.json and commit
         env: {OFF: "${{ github.event.inputs.sectors_off }}"}
         run: |
@@ -30,4 +34,5 @@ jobs:
           git config user.email "polytrader-bot@users.noreply.github.com"
           git add state/sectors.json
           git diff --cached --quiet || git commit -m "sectors off: ${OFF:-none}"
-          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 10; done
+          for i in 1 2 3 4 5; do git pull --rebase --autostash -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; git rebase --abort 2>/dev/null || true; sleep $((i * 3)); done
+          exit 1   # not saved: go red

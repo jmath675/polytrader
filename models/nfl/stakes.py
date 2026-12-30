@@ -64,6 +64,7 @@ def locked(g, sims=1500):
             W, P = tables(todo.home_team, todo.away_team, rng.choice([-1, 1], len(todo)))
             place = {t: i for conf in seeds(W0 + W, P0 + P, rng) for i, t in enumerate(conf[:slots])}
             for t in range(32): seen[t].add(place.get(t, slots))   # slots = misses the playoffs
+            if all(len(x) > 1 or slots in x for x in seen): break   # nobody can still be locked
         lock = {t for t in TEAMS if len(seen[NO[t]]) == 1 and slots not in seen[NO[t]]}
         for i, side in enumerate(("home_team", "away_team")):
             out[i][g.index.get_indexer(end.index)] = end[side].isin(lock)

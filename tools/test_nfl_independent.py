@@ -22,12 +22,12 @@ assert np.allclose(I.fit(late, asof, 2025, s)[1], b)                         # l
 assert np.allclose(I.fit(g.assign(spread_line=50.0), asof, 2025, s)[1], b)   # nor can betting lines
 f = lambda **kw: float(I.final(pd.DataFrame([{"base": 3.0, **{k: 0.0 for k in I.EXTRA}, **kw}])).iloc[0])
 assert f() == 3 and f(out=0.05) < 3 and f(short=2.5) < 3 < f(bye=7.0) and f(lock=1.0) < 3   # injuries, short week, locked seed hurt; a bye helps
-assert f(gap_sacks=0.5) < 3 and f(gap_turnovers=0.5) < 3                                      # so do taking sacks and giving the ball away
+assert f(gap_sacks=0.5) < 3                                                                   # so does taking sacks
 
 # rest: home plays Sunday 8:20pm then Thursday 8:15pm (4 days), away had Sunday 1pm 11 days before
 g = pd.DataFrame([["H", "B", "2025-09-14", "20:20"], ["C", "A", "2025-09-07", "20:15"], ["H", "A", "2025-09-18", "20:15"]], columns=["home_team", "away_team", "gameday", "gametime"])
 g = g.assign(season=2025, game_id=list("123"), gameday=pd.to_datetime(g.gameday), home_qb_id="x", away_qb_id="x")
-team = pd.DataFrame([dict(game_id="1", posteam=t, plays=60, dropbacks=40, success=k, sacks=2, interceptions=1, fumbles_lost=0, st_epa=e) for t, k, e in (("H", 30, 2.0), ("B", 24, 0.0))])
+team = pd.DataFrame([dict(game_id="1", posteam=t, plays=60, dropbacks=40, epa=5.0, success=k, sacks=2, interceptions=1, fumbles_lost=0, st_epa=e) for t, k, e in (("H", 30, 2.0), ("B", 24, 0.0))])
 qb = pd.DataFrame(dict(season=[2025], game_id=["1"], id=["x"], epa=[1.0], dropbacks=[30]))
 g["result"] = 3.0
 d = I.prepare(g, team, qb, ("home_qb_id", "away_qb_id")); p = d.iloc[2]
@@ -51,4 +51,9 @@ rows = [dict(season=2025, gameday=pd.Timestamp("2025-01-01") + pd.Timedelta(days
 g = pd.DataFrame(rows); te, day = g.iloc[[250]], g.gameday[250]
 late = g.copy(); late.loc[250:, "home_sacks"] = 99
 assert np.allclose(I.matchups(te, g, day, 2025), I.matchups(te, late, day, 2025))
+# the first line and prediction of a game are kept when a later run changes them; games with no line yet wait for one
+now, new = pd.Timestamp("2026-12-29T15:00Z"), pd.DataFrame(dict(game_id=["a", "b"], pred_margin=[3.0, 1.0], book_margin=[2.5, np.nan]))
+one = I.first_seen(new, pd.DataFrame(), now)
+two = I.first_seen(new.assign(pred_margin=[5.0, 1.0], book_margin=[4.5, -1.0]), one, now + pd.Timedelta(days=1)).set_index("game_id")
+assert two.first_line["a"] == 2.5 and two.first_pred["a"] == 3.0 and two.book_margin["a"] == 4.5 and two.first_line["b"] == -1.0
 print("ok")

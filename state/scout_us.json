@@ -1,191 +1,29 @@
 {
- "updated_utc": "2026-12-22 20:54",
+ "updated_utc": "2026-12-29 01:28",
  "rule": "50+ copies on real Polymarket US asks (price gate, API fee) in 60d, return > 10%",
  "lookback_days": 60,
  "pool": {
-  "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6": {
-   "name": "K00ldr4g0n",
-   "boards": [
-    "week"
-   ],
-   "copies": 315,
-   "fill": 0.5,
-   "ret": 0.1271,
-   "t": 1.61,
-   "per_day": 5.25,
-   "ret_per_30d": 3.6187,
-   "exp_profit_per_day_at_10": 6.67,
-   "flat_ret": 0.087,
-   "skip_slices": [],
-   "strong_slices": [
-    "cbb moneyline",
-    "nba moneyline"
-   ],
-   "clv_c": 1.85,
-   "clv_n": 653,
-   "admitted_by": "US copy return",
-   "first_scouted": "2026-12-22"
-  },
   "0x2b344112f63e69a2e411b0cb7f200cbc0051176e": {
-   "name": "MAGATheeStallion",
+   "name": "iknowkungfu",
    "boards": [
     "month",
     "week"
    ],
-   "copies": 212,
-   "fill": 0.67,
-   "ret": 0.1386,
-   "t": 1.84,
-   "per_day": 3.53,
-   "ret_per_30d": 5.4582,
-   "exp_profit_per_day_at_10": 4.9,
-   "flat_ret": 0.0441,
+   "copies": 171,
+   "fill": 0.64,
+   "ret": 0.1564,
+   "t": 2.1,
+   "per_day": 2.85,
+   "ret_per_30d": 6.1301,
+   "exp_profit_per_day_at_10": 4.46,
+   "flat_ret": 0.0917,
    "skip_slices": [
     "cbb spread",
-    "cfb moneyline"
-   ],
-   "strong_slices": [],
-   "clv_c": 0.46,
-   "clv_n": 320,
-   "admitted_by": "US copy return",
-   "first_scouted": "2026-12-22"
-  },
-  "0xec31979eb472b4dbf924a150af38c835b3ee845a": {
-   "name": "a5us80t",
-   "boards": [
-    "us_markets"
-   ],
-   "copies": 224,
-   "fill": 0.83,
-   "ret": 0.1218,
-   "t": 1.85,
-   "per_day": 3.73,
-   "ret_per_30d": 5.5587,
-   "exp_profit_per_day_at_10": 4.55,
-   "flat_ret": 0.0784,
-   "skip_slices": [
-    "cbb spread",
-    "cfb spread",
-    "nba moneyline",
-    "nba spread",
-    "nba total",
-    "nfl spread",
-    "nfl total"
-   ],
-   "strong_slices": [],
-   "clv_c": -1.18,
-   "clv_n": 281,
-   "admitted_by": "US copy return",
-   "first_scouted": "2026-12-22"
-  },
-  "0xa4697a5b38a3da3d7bb70f13eedfa5611bf10782": {
-   "name": "asuka7",
-   "boards": [
-    "week"
-   ],
-   "copies": 218,
-   "fill": 0.85,
-   "ret": 0.123,
-   "t": 1.71,
-   "per_day": 3.63,
-   "ret_per_30d": 14.503,
-   "exp_profit_per_day_at_10": 4.47,
-   "flat_ret": 0.0883,
-   "skip_slices": [],
-   "strong_slices": [],
-   "clv_c": 0.15,
-   "clv_n": 264,
-   "admitted_by": "US copy return",
-   "first_scouted": "2026-12-22"
-  },
-  "0x1d3a805284bc8029cd6acd06d5a2b8b2b1807b63": {
-   "name": "hurpdurp",
-   "boards": [
-    "us_markets"
-   ],
-   "copies": 69,
-   "fill": 0.68,
-   "ret": 0.3508,
-   "t": 2.89,
-   "per_day": 1.15,
-   "ret_per_30d": 13.2577,
-   "exp_profit_per_day_at_10": 4.03,
-   "flat_ret": 0.1321,
-   "skip_slices": [],
-   "strong_slices": [],
-   "clv_c": 0.64,
-   "clv_n": 104,
-   "admitted_by": "US copy return",
-   "first_scouted": "2026-12-22"
-  },
-  "0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": {
-   "name": "double6",
-   "boards": [
-    "us_markets"
-   ],
-   "copies": 51,
-   "fill": 0.82,
-   "ret": 0.4487,
-   "t": 1.93,
-   "per_day": 0.85,
-   "ret_per_30d": 44.9983,
-   "exp_profit_per_day_at_10": 3.81,
-   "flat_ret": 0.2475,
-   "skip_slices": [
-    "nba moneyline"
-   ],
-   "strong_slices": [],
-   "clv_c": -0.42,
-   "clv_n": 64,
-   "admitted_by": "US copy return",
-   "first_scouted": "2026-12-22"
-  },
-  "0x42477970683d4d0a52ec7082fee5d760cc5591c4": {
-   "name": "omnibus-424779",
-   "boards": [
-    "us_markets"
-   ],
-   "copies": 76,
-   "fill": 0.49,
-   "ret": 0.2814,
-   "t": 2.24,
-   "per_day": 1.27,
-   "ret_per_30d": 9.6996,
-   "exp_profit_per_day_at_10": 3.56,
-   "flat_ret": 0.1893,
-   "skip_slices": [
-    "epl moneyline",
-    "nba moneyline",
-    "nba total",
-    "nfl moneyline",
     "nfl spread"
    ],
    "strong_slices": [],
-   "clv_c": -0.83,
-   "clv_n": 158,
-   "admitted_by": "US copy return",
-   "first_scouted": "2026-12-22"
-  },
-  "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": {
-   "name": "betabot",
-   "boards": [
-    "week"
-   ],
-   "copies": 183,
-   "fill": 0.49,
-   "ret": 0.107,
-   "t": 1.26,
-   "per_day": 3.05,
-   "ret_per_30d": 3.9699,
-   "exp_profit_per_day_at_10": 3.26,
-   "flat_ret": 0.0728,
-   "skip_slices": [
-    "cbb total",
-    "nba total"
-   ],
-   "strong_slices": [],
-   "clv_c": 0.07,
-   "clv_n": 546,
+   "clv_c": 0.48,
+   "clv_n": 274,
    "admitted_by": "US copy return",
    "first_scouted": "2026-12-22"
   },
@@ -194,20 +32,20 @@
    "boards": [
     "us_markets"
    ],
-   "copies": 64,
+   "copies": 65,
    "fill": 0.74,
-   "ret": 0.3023,
-   "t": 1.25,
-   "per_day": 1.07,
-   "ret_per_30d": 21.4559,
-   "exp_profit_per_day_at_10": 3.22,
-   "flat_ret": 0.0986,
+   "ret": 0.2946,
+   "t": 1.23,
+   "per_day": 1.08,
+   "ret_per_30d": 20.6596,
+   "exp_profit_per_day_at_10": 3.19,
+   "flat_ret": 0.0669,
    "skip_slices": [
     "nba moneyline"
    ],
    "strong_slices": [],
-   "clv_c": -0.03,
-   "clv_n": 87,
+   "clv_c": -0.15,
+   "clv_n": 99,
    "admitted_by": "US copy return",
    "first_scouted": "2026-12-22"
   },
@@ -216,228 +54,296 @@
    "boards": [
     "us_markets"
    ],
-   "copies": 75,
-   "fill": 0.82,
-   "ret": 0.2364,
-   "t": 2.01,
-   "per_day": 1.25,
-   "ret_per_30d": 28.2049,
-   "exp_profit_per_day_at_10": 2.96,
-   "flat_ret": 0.1965,
+   "copies": 77,
+   "fill": 0.81,
+   "ret": 0.2264,
+   "t": 1.96,
+   "per_day": 1.28,
+   "ret_per_30d": 27.0171,
+   "exp_profit_per_day_at_10": 2.91,
+   "flat_ret": 0.1798,
    "skip_slices": [
     "nba moneyline",
     "nba spread"
    ],
    "strong_slices": [],
-   "clv_c": -0.8,
-   "clv_n": 92,
+   "clv_c": -0.79,
+   "clv_n": 96,
    "admitted_by": "US copy return",
    "first_scouted": "2026-12-14"
   },
-  "0x4a6d4967aefa4b8469f6738265e6a886438452a6": {
-   "name": "VEYROON",
+  "0x42477970683d4d0a52ec7082fee5d760cc5591c4": {
+   "name": "omnibus-424779",
    "boards": [
     "us_markets"
    ],
-   "copies": 93,
-   "fill": 0.71,
-   "ret": 0.16,
-   "t": 2.06,
-   "per_day": 1.55,
-   "ret_per_30d": 11.7827,
-   "exp_profit_per_day_at_10": 2.48,
-   "flat_ret": 0.0688,
+   "copies": 70,
+   "fill": 0.49,
+   "ret": 0.2467,
+   "t": 1.95,
+   "per_day": 1.17,
+   "ret_per_30d": 8.2607,
+   "exp_profit_per_day_at_10": 2.88,
+   "flat_ret": 0.148,
    "skip_slices": [
-    "acle moneyline",
-    "bra moneyline",
-    "bun moneyline",
+    "epl moneyline",
     "nba moneyline",
-    "sea moneyline"
+    "nba total",
+    "nfl moneyline",
+    "nfl spread"
    ],
    "strong_slices": [],
-   "clv_c": -0.3,
-   "clv_n": 131,
+   "clv_c": -0.81,
+   "clv_n": 147,
    "admitted_by": "US copy return",
    "first_scouted": "2026-12-22"
   },
-  "0xd2655a6685532f307475a7387cb7324514905521": {
-   "name": "tirelesstracker",
+  "0x3e04fbc51adb75418129f6ce2091ae633070564d": {
+   "name": "roldy",
+   "boards": [
+    "month"
+   ],
+   "copies": 111,
+   "fill": 0.44,
+   "ret": 0.1543,
+   "t": 1.65,
+   "per_day": 1.85,
+   "ret_per_30d": 3.619,
+   "exp_profit_per_day_at_10": 2.85,
+   "flat_ret": 0.112,
+   "skip_slices": [],
+   "strong_slices": [],
+   "clv_c": 0.81,
+   "clv_n": 253,
+   "admitted_by": "US copy return",
+   "first_scouted": "2026-12-29"
+  },
+  "0x73e83485b8e20b70c53c27bef8ba4c62575dcd6f": {
+   "name": "betabot",
+   "boards": [
+    "week"
+   ],
+   "copies": 160,
+   "fill": 0.43,
+   "ret": 0.1056,
+   "t": 1.3,
+   "per_day": 2.67,
+   "ret_per_30d": 4.8605,
+   "exp_profit_per_day_at_10": 2.82,
+   "flat_ret": 0.0742,
+   "skip_slices": [
+    "cbb total",
+    "nba total"
+   ],
+   "strong_slices": [],
+   "clv_c": 0.43,
+   "clv_n": 547,
+   "admitted_by": "US copy return",
+   "first_scouted": "2026-12-22"
+  },
+  "0xe6953214b110bdaebb473952e69a8c50d47f538e": {
+   "name": "DamnGreenCommunists",
    "boards": [
     "us_markets"
    ],
-   "copies": 51,
-   "fill": 0.85,
-   "ret": 0.2896,
-   "t": 1.5,
-   "per_day": 0.85,
-   "ret_per_30d": 6.7831,
-   "exp_profit_per_day_at_10": 2.46,
-   "flat_ret": 0.1973,
+   "copies": 85,
+   "fill": 0.52,
+   "ret": 0.1959,
+   "t": 0.91,
+   "per_day": 1.42,
+   "ret_per_30d": 23.4513,
+   "exp_profit_per_day_at_10": 2.77,
+   "flat_ret": 0.2059,
    "skip_slices": [
-    "nfl moneyline"
+    "nba total"
    ],
    "strong_slices": [],
-   "clv_c": -0.79,
-   "clv_n": 59,
+   "clv_c": -0.45,
+   "clv_n": 198,
    "admitted_by": "US copy return",
-   "first_scouted": "2026-12-22"
+   "first_scouted": "2026-12-29"
+  },
+  "0x7ee99713959d52a34b3c6f82abacf1705beb20a2": {
+   "name": "0x7ee99713",
+   "boards": [
+    "us_markets"
+   ],
+   "copies": 61,
+   "fill": 0.77,
+   "ret": 0.2552,
+   "t": 1.49,
+   "per_day": 1.02,
+   "ret_per_30d": 23.3732,
+   "exp_profit_per_day_at_10": 2.59,
+   "flat_ret": 0.1199,
+   "skip_slices": [
+    "epl moneyline",
+    "nfl moneyline",
+    "ucl moneyline"
+   ],
+   "strong_slices": [],
+   "clv_c": -0.75,
+   "clv_n": 89,
+   "admitted_by": "US copy return",
+   "first_scouted": "2026-12-29"
   },
   "0xa2958cde9d8bdcd15d3b218783bac30790e35a26": {
    "name": "PRINTWORKSHOP",
    "boards": [
     "us_markets"
    ],
-   "copies": 51,
-   "fill": 0.74,
-   "ret": 0.2699,
-   "t": 1.89,
-   "per_day": 0.85,
-   "ret_per_30d": 6.3325,
-   "exp_profit_per_day_at_10": 2.29,
-   "flat_ret": 0.0785,
+   "copies": 59,
+   "fill": 0.76,
+   "ret": 0.2619,
+   "t": 1.99,
+   "per_day": 0.98,
+   "ret_per_30d": 6.0232,
+   "exp_profit_per_day_at_10": 2.58,
+   "flat_ret": 0.0902,
    "skip_slices": [
+    "nba moneyline",
     "nba spread",
     "nba total"
    ],
    "strong_slices": [],
-   "clv_c": -0.67,
-   "clv_n": 69,
+   "clv_c": -0.77,
+   "clv_n": 80,
    "admitted_by": "US copy return",
    "first_scouted": "2026-12-22"
   },
-  "0xf3a6ac44c5c90ff2b4afa4459f71acc2e57971bd": {
-   "name": "scootergene",
-   "boards": [
-    "month",
-    "week"
-   ],
-   "copies": 52,
-   "fill": 0.3,
-   "ret": 0.2527,
-   "t": 1.54,
-   "per_day": 0.87,
-   "ret_per_30d": 14.4107,
-   "exp_profit_per_day_at_10": 2.19,
-   "flat_ret": 0.0602,
-   "skip_slices": [
-    "cbb moneyline",
-    "cfb spread",
-    "nba moneyline"
-   ],
-   "strong_slices": [],
-   "clv_c": 0.87,
-   "clv_n": 197,
-   "admitted_by": "US copy return",
-   "first_scouted": "2026-12-22"
-  },
-  "0xd0e583f76a339219339d3c17f019460ab7839105": {
-   "name": "yu6618",
+  "0xf34e8eaf8bd42d5fad88d19af57370881a17391f": {
+   "name": "sickomoooo",
    "boards": [
     "us_markets"
    ],
-   "copies": 52,
-   "fill": 0.61,
-   "ret": 0.2503,
-   "t": 1.88,
-   "per_day": 0.87,
-   "ret_per_30d": 22.6669,
-   "exp_profit_per_day_at_10": 2.17,
-   "flat_ret": 0.0722,
+   "copies": 63,
+   "fill": 0.78,
+   "ret": 0.2265,
+   "t": 1.72,
+   "per_day": 1.05,
+   "ret_per_30d": 7.6049,
+   "exp_profit_per_day_at_10": 2.38,
+   "flat_ret": 0.0768,
    "skip_slices": [
-    "nba total"
+    "nba moneyline",
+    "nba spread"
    ],
    "strong_slices": [],
-   "clv_c": 0.2,
-   "clv_n": 86,
+   "clv_c": -0.98,
+   "clv_n": 83,
    "admitted_by": "US copy return",
-   "first_scouted": "2026-12-22"
+   "first_scouted": "2026-12-29"
+  },
+  "0x6c23242f0c3cdd75836f01e109fb81d0b39998ad": {
+   "name": "speedrun-to-zero",
+   "boards": [
+    "us_markets"
+   ],
+   "copies": 76,
+   "fill": 0.64,
+   "ret": 0.174,
+   "t": 1.66,
+   "per_day": 1.27,
+   "ret_per_30d": 18.3162,
+   "exp_profit_per_day_at_10": 2.2,
+   "flat_ret": 0.0424,
+   "skip_slices": [
+    "nfl spread",
+    "nfl total"
+   ],
+   "strong_slices": [],
+   "clv_c": 0.02,
+   "clv_n": 123,
+   "admitted_by": "US copy return",
+   "first_scouted": "2026-12-29"
+  },
+  "0xa080dadd87036ad01dbf5e9c254b0c3dbdba234f": {
+   "name": "bands1",
+   "boards": [
+    "us_markets"
+   ],
+   "copies": 67,
+   "fill": 0.6,
+   "ret": 0.1932,
+   "t": 1.7,
+   "per_day": 1.12,
+   "ret_per_30d": 5.1626,
+   "exp_profit_per_day_at_10": 2.16,
+   "flat_ret": 0.0798,
+   "skip_slices": [],
+   "strong_slices": [],
+   "clv_c": 1.11,
+   "clv_n": 117,
+   "admitted_by": "US copy return",
+   "first_scouted": "2026-12-21"
   },
   "0x30e1ffee3ea0fbd1e904bc715cb4504dead2510b": {
    "name": "Aceplus3",
    "boards": [
     "us_markets"
    ],
-   "copies": 91,
-   "fill": 0.87,
-   "ret": 0.1394,
-   "t": 0.97,
-   "per_day": 1.52,
-   "ret_per_30d": 6.7827,
-   "exp_profit_per_day_at_10": 2.11,
-   "flat_ret": 0.0315,
+   "copies": 78,
+   "fill": 0.86,
+   "ret": 0.1628,
+   "t": 1.03,
+   "per_day": 1.3,
+   "ret_per_30d": 7.3579,
+   "exp_profit_per_day_at_10": 2.12,
+   "flat_ret": 0.0077,
    "skip_slices": [
     "nba moneyline"
    ],
    "strong_slices": [],
-   "clv_c": -0.9,
-   "clv_n": 105,
+   "clv_c": -0.7,
+   "clv_n": 95,
    "admitted_by": "US copy return",
    "first_scouted": "2026-12-14"
   },
-  "0x021c7df18153e2636e368e85f0cedb34c245232f": {
-   "name": "0x021C7Df18153E2636e368e85F0Cedb34C245232f-1767207000808",
+  "0xcf6a714618a328c608a1c70cb62a31a6bef3f9d0": {
+   "name": "KnureKnume",
    "boards": [
     "us_markets"
    ],
-   "copies": 65,
+   "copies": 90,
    "fill": 0.83,
-   "ret": 0.1894,
-   "t": 1.78,
-   "per_day": 1.08,
-   "ret_per_30d": 18.6397,
-   "exp_profit_per_day_at_10": 2.05,
-   "flat_ret": 0.2009,
+   "ret": 0.1414,
+   "t": 1.51,
+   "per_day": 1.5,
+   "ret_per_30d": 6.4547,
+   "exp_profit_per_day_at_10": 2.12,
+   "flat_ret": 0.026,
    "skip_slices": [
-    "cfb spread",
-    "nba spread"
+    "nhl moneyline"
    ],
    "strong_slices": [],
-   "clv_c": -0.33,
-   "clv_n": 78,
-   "admitted_by": "US copy return",
-   "first_scouted": "2026-12-21"
-  },
-  "0xa080dadd87036ad01dbf5e9c254b0c3dbdba234f": {
-   "name": "bands1",
-   "boards": [
-    "month"
-   ],
-   "copies": 69,
-   "fill": 0.61,
-   "ret": 0.177,
-   "t": 1.59,
-   "per_day": 1.15,
-   "ret_per_30d": 4.9587,
-   "exp_profit_per_day_at_10": 2.04,
-   "flat_ret": 0.0771,
-   "skip_slices": [],
-   "strong_slices": [],
-   "clv_c": 0.86,
-   "clv_n": 117,
-   "admitted_by": "US copy return",
-   "first_scouted": "2026-12-21"
-  },
-  "0x9ac1b39372b486e96e8d0882f553ff8230cfd5a6": {
-   "name": "YKBFN",
-   "boards": [
-    "us_markets"
-   ],
-   "copies": 53,
-   "fill": 0.87,
-   "ret": 0.23,
-   "t": 1.61,
-   "per_day": 0.88,
-   "ret_per_30d": 26.4231,
-   "exp_profit_per_day_at_10": 2.03,
-   "flat_ret": 0.072,
-   "skip_slices": [
-    "nba moneyline"
-   ],
-   "strong_slices": [],
-   "clv_c": -0.65,
-   "clv_n": 61,
+   "clv_c": -0.45,
+   "clv_n": 110,
    "admitted_by": "US copy return",
    "first_scouted": "2026-12-22"
+  },
+  "0x2e5a2fdbfda425caa408f8f225b13bf3bca30122": {
+   "name": "0x2E5a2FDbFda425CAa408F8F225B13Bf3bcA30122-1768234166698",
+   "boards": [
+    "us_markets"
+   ],
+   "copies": 67,
+   "fill": 0.91,
+   "ret": 0.1817,
+   "t": 0.84,
+   "per_day": 1.12,
+   "ret_per_30d": 13.0433,
+   "exp_profit_per_day_at_10": 2.03,
+   "flat_ret": 0.1033,
+   "skip_slices": [
+    "epl moneyline",
+    "nba moneyline",
+    "ucl moneyline"
+   ],
+   "strong_slices": [],
+   "clv_c": -0.72,
+   "clv_n": 75,
+   "admitted_by": "US copy return",
+   "first_scouted": "2026-12-29"
   },
   "0x3dd4ba9f9aa3b9de1ce743bf8c4ba4c86ac21b50": {
    "name": "fri3dch1cken",
@@ -445,142 +351,252 @@
     "us_markets"
    ],
    "copies": 77,
-   "fill": 0.78,
+   "fill": 0.77,
    "ret": 0.1551,
    "t": 1.71,
    "per_day": 1.28,
    "ret_per_30d": 11.6856,
    "exp_profit_per_day_at_10": 1.99,
-   "flat_ret": 0.0909,
+   "flat_ret": 0.08,
    "skip_slices": [
     "nba moneyline"
    ],
    "strong_slices": [],
    "clv_c": -0.24,
-   "clv_n": 98,
+   "clv_n": 99,
    "admitted_by": "US copy return",
    "first_scouted": "2026-12-16"
   },
-  "0xcf6a714618a328c608a1c70cb62a31a6bef3f9d0": {
-   "name": "KnureKnume",
+  "0xc22ad9494543d16942015432135021743782a35c": {
+   "name": "CCP6969",
    "boards": [
     "us_markets"
    ],
-   "copies": 95,
-   "fill": 0.82,
-   "ret": 0.1182,
-   "t": 1.29,
-   "per_day": 1.58,
-   "ret_per_30d": 5.5758,
-   "exp_profit_per_day_at_10": 1.87,
-   "flat_ret": 0.0001,
-   "skip_slices": [
-    "nhl moneyline"
-   ],
-   "strong_slices": [],
-   "clv_c": -0.48,
-   "clv_n": 118,
-   "admitted_by": "US copy return",
-   "first_scouted": "2026-12-22"
-  },
-  "0xf5d4c1341267162afc3749908631087db95aa077": {
-   "name": "0xf5D4c1341267162aFc3749908631087Db95aA077-1733340338312",
-   "boards": [
-    "us_markets"
-   ],
-   "copies": 71,
-   "fill": 0.87,
-   "ret": 0.1574,
-   "t": 0.92,
-   "per_day": 1.18,
-   "ret_per_30d": 16.9634,
-   "exp_profit_per_day_at_10": 1.86,
-   "flat_ret": 0.0724,
+   "copies": 85,
+   "fill": 0.64,
+   "ret": 0.1258,
+   "t": 0.72,
+   "per_day": 1.42,
+   "ret_per_30d": 10.402,
+   "exp_profit_per_day_at_10": 1.78,
+   "flat_ret": 0.0663,
    "skip_slices": [
     "nba moneyline",
-    "nba total"
+    "nba spread"
    ],
    "strong_slices": [],
-   "clv_c": -0.81,
-   "clv_n": 82,
+   "clv_c": -0.42,
+   "clv_n": 145,
    "admitted_by": "US copy return",
-   "first_scouted": "2026-12-22"
+   "first_scouted": "2026-12-29"
   },
-  "0x2879ded7fe05df00eddbb2fba412a0d30964411a": {
-   "name": "chongchong37",
+  "0x021c7df18153e2636e368e85f0cedb34c245232f": {
+   "name": "0x021C7Df18153E2636e368e85F0Cedb34C245232f-1767207000808",
    "boards": [
-    "month"
+    "us_markets"
    ],
-   "copies": 63,
-   "fill": 0.78,
-   "ret": 0.1764,
-   "t": 1.42,
-   "per_day": 1.05,
-   "ret_per_30d": 17.4188,
-   "exp_profit_per_day_at_10": 1.85,
-   "flat_ret": 0.1098,
+   "copies": 76,
+   "fill": 0.84,
+   "ret": 0.1396,
+   "t": 1.39,
+   "per_day": 1.27,
+   "ret_per_30d": 14.1029,
+   "exp_profit_per_day_at_10": 1.77,
+   "flat_ret": 0.1616,
    "skip_slices": [
-    "nba total"
+    "nba spread"
    ],
    "strong_slices": [],
-   "clv_c": -0.04,
-   "clv_n": 81,
+   "clv_c": -0.41,
+   "clv_n": 90,
    "admitted_by": "US copy return",
-   "first_scouted": "2026-12-14"
+   "first_scouted": "2026-12-21"
+  },
+  "0x7b88161f737e26b60bc86a3adf9089aaf1285d08": {
+   "name": "Ajwritescrypt0",
+   "boards": [
+    "us_markets"
+   ],
+   "copies": 61,
+   "fill": 0.84,
+   "ret": 0.1666,
+   "t": 1.22,
+   "per_day": 1.02,
+   "ret_per_30d": 19.9928,
+   "exp_profit_per_day_at_10": 1.69,
+   "flat_ret": 0.0841,
+   "skip_slices": [
+    "nfl moneyline",
+    "nfl spread",
+    "nfl total"
+   ],
+   "strong_slices": [],
+   "clv_c": -0.45,
+   "clv_n": 78,
+   "admitted_by": "US copy return",
+   "first_scouted": "2026-12-29"
+  },
+  "0x6a417ef3ce4c45a0579fdeffdd82609ed36ee8d5": {
+   "name": "JUNGLEKingAgent",
+   "boards": [
+    "us_markets"
+   ],
+   "copies": 91,
+   "fill": 0.87,
+   "ret": 0.1117,
+   "t": 1.38,
+   "per_day": 1.52,
+   "ret_per_30d": 11.4819,
+   "exp_profit_per_day_at_10": 1.69,
+   "flat_ret": 0.1107,
+   "skip_slices": [
+    "nfl moneyline",
+    "nfl spread"
+   ],
+   "strong_slices": [],
+   "clv_c": -0.4,
+   "clv_n": 106,
+   "admitted_by": "US copy return",
+   "first_scouted": "2026-12-29"
   },
   "0xeb4efd30fe320d938e511a1298c751fe10c7c3c3": {
    "name": "TheShortLong",
    "boards": [
     "us_markets"
    ],
-   "copies": 70,
-   "fill": 0.89,
-   "ret": 0.1557,
-   "t": 1.19,
-   "per_day": 1.17,
-   "ret_per_30d": 13.5596,
-   "exp_profit_per_day_at_10": 1.82,
-   "flat_ret": 0.1423,
+   "copies": 65,
+   "fill": 0.88,
+   "ret": 0.1381,
+   "t": 1.11,
+   "per_day": 1.08,
+   "ret_per_30d": 12.1907,
+   "exp_profit_per_day_at_10": 1.5,
+   "flat_ret": 0.1223,
    "skip_slices": [
     "nfl moneyline"
    ],
    "strong_slices": [],
-   "clv_c": -0.45,
-   "clv_n": 79,
+   "clv_c": -0.57,
+   "clv_n": 81,
    "admitted_by": "US copy return",
    "first_scouted": "2026-12-21"
   },
-  "0xdcf4f9c0f639058c07bc541594b8c2a2cbf8ed65": {
-   "name": "MazalsTov",
+  "0xccd81fbd3395dc43a0531f8484b21c2462daf4de": {
+   "name": "0F62",
    "boards": [
     "us_markets"
    ],
-   "copies": 71,
-   "fill": 0.73,
-   "ret": 0.1438,
-   "t": 1.26,
-   "per_day": 1.18,
-   "ret_per_30d": 3.4503,
-   "exp_profit_per_day_at_10": 1.7,
-   "flat_ret": 0.0823,
+   "copies": 63,
+   "fill": 0.41,
+   "ret": 0.139,
+   "t": 0.92,
+   "per_day": 1.05,
+   "ret_per_30d": 15.4489,
+   "exp_profit_per_day_at_10": 1.46,
+   "flat_ret": 0.0691,
    "skip_slices": [
+    "epl moneyline",
+    "nba moneyline"
+   ],
+   "strong_slices": [],
+   "clv_c": -0.68,
+   "clv_n": 165,
+   "admitted_by": "US copy return",
+   "first_scouted": "2026-12-29"
+  },
+  "0x8e7e9d6a3a56208e06f47808fb0edd4291db4949": {
+   "name": "tefg",
+   "boards": [
+    "us_markets"
+   ],
+   "copies": 85,
+   "fill": 0.63,
+   "ret": 0.1018,
+   "t": 1.03,
+   "per_day": 1.42,
+   "ret_per_30d": 3.2695,
+   "exp_profit_per_day_at_10": 1.44,
+   "flat_ret": 0.1435,
+   "skip_slices": [
+    "nba spread",
+    "nba total",
+    "nhl moneyline"
+   ],
+   "strong_slices": [],
+   "clv_c": -0.56,
+   "clv_n": 137,
+   "admitted_by": "US copy return",
+   "first_scouted": "2026-12-29"
+  },
+  "0x31f32370d87d914b6906ccdd5ed14154f66f0eac": {
+   "name": "reflected9890",
+   "boards": [
+    "us_markets"
+   ],
+   "copies": 76,
+   "fill": 0.36,
+   "ret": 0.1104,
+   "t": 0.8,
+   "per_day": 1.27,
+   "ret_per_30d": 13.2257,
+   "exp_profit_per_day_at_10": 1.4,
+   "flat_ret": 0.0943,
+   "skip_slices": [
+    "bun moneyline",
+    "epl moneyline",
+    "ere moneyline",
+    "lal moneyline",
+    "par1 moneyline",
+    "sea moneyline",
+    "spl moneyline",
+    "swe2 moneyline",
+    "uru1 moneyline"
+   ],
+   "strong_slices": [],
+   "clv_c": -0.65,
+   "clv_n": 210,
+   "admitted_by": "US copy return",
+   "first_scouted": "2026-12-29"
+  },
+  "0x54ce7dd357766fc3255645e55ef41edd51cc9f80": {
+   "name": "mde4life1986",
+   "boards": [
+    "month",
+    "week"
+   ],
+   "copies": 56,
+   "fill": 0.39,
+   "ret": 0.1398,
+   "t": 1.16,
+   "per_day": 0.93,
+   "ret_per_30d": 2.8965,
+   "exp_profit_per_day_at_10": 1.31,
+   "flat_ret": 0.0996,
+   "skip_slices": [
+    "cbb total",
+    "nba moneyline",
     "nfl spread"
    ],
    "strong_slices": [],
-   "clv_c": -1.18,
-   "clv_n": 97,
+   "clv_c": 1.0,
+   "clv_n": 238,
    "admitted_by": "US copy return",
-   "first_scouted": "2026-12-21"
+   "first_scouted": "2026-12-29"
   }
  },
  "previous": {
-  "0xe8c4d68aff65b38cac46987b9b65e01eb47d395d": "JAMJAMJAM4",
-  "0x4ff6d9b319f89d049ff30b3a1c58dbfd4ab8128d": "PM4AGG",
-  "0xa3566f3411369de654e2c83e9fa10392b83bcb94": "ubetteruuuu",
-  "0xedbb42bbfc9ad660396989a0aafebdb724f8c766": "localhost.3000",
-  "0x361361da1313e396077d39ec8031d25568bf79e1": "GenericUser1234",
-  "0x382006beaa666c00b1393e4c17c0d4ef145affc3": "paulps2",
-  "0x4879023a1026a9ecd88065a8eb7fcb92a29586c0": "oldfishwin",
-  "0x7f84b263a2f8b32e51455c6d005cac7f503db057": "ay118"
+  "0x42b53f1fa44a03de5f9cb8586fa13ef5ac1cb5b6": "K00ldr4g0n",
+  "0xec31979eb472b4dbf924a150af38c835b3ee845a": "a5us80t",
+  "0xa4697a5b38a3da3d7bb70f13eedfa5611bf10782": "asuka7",
+  "0x1d3a805284bc8029cd6acd06d5a2b8b2b1807b63": "hurpdurp",
+  "0xbc651060abb7c5f99988c352c8f4f8b2fb2696c8": "double6",
+  "0x4a6d4967aefa4b8469f6738265e6a886438452a6": "VEYROON",
+  "0xd2655a6685532f307475a7387cb7324514905521": "tirelesstracker",
+  "0xf3a6ac44c5c90ff2b4afa4459f71acc2e57971bd": "scootergene",
+  "0xd0e583f76a339219339d3c17f019460ab7839105": "yu6618",
+  "0x9ac1b39372b486e96e8d0882f553ff8230cfd5a6": "YKBFN",
+  "0xf5d4c1341267162afc3749908631087db95aa077": "0xf5D4c1341267162aFc3749908631087Db95aA077-1733340338312",
+  "0x2879ded7fe05df00eddbb2fba412a0d30964411a": "chongchong37",
+  "0xdcf4f9c0f639058c07bc541594b8c2a2cbf8ed65": "MazalsTov"
  }
 }

@@ -311,7 +311,7 @@ def main():
     us = set(slugs)
     if A.wide: A.max_entries = 20_000  # the live cap is 6,000 per 120 days, applied later from n120
     get = (lambda w: slim(entries(w), us)) if A.wide else entries   # slim before saving: a full year of raw entries is too big
-    ents = [e for es in chunked("wallet_entries", wallets, get, threads=8, chunk=200).values() for e in es]
+    ents = [e for es in chunked("wallet_entries", wallets, get, chunk=200).values() for e in es]
     cs = sorted({e["condition_id"] for e in ents})
     mk = {}
     for v in chunked("markets", [",".join(cs[i:i + 40]) for i in range(0, len(cs), 40)], lambda b: S.markets(b.split(","))).values():
