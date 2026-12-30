@@ -139,7 +139,7 @@ header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-conten
 .heat.tm th button { background: none; color: var(--text-secondary); padding: 2px; } .heat.tm th[aria-sort] button { color: var(--text-primary); font-weight: 600; text-decoration: underline; }
 .tmr { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr) 104px; gap: 12px; align-items: center; padding: 5px 8px; max-width: 776px; font-variant-numeric: tabular-nums; } .tmr span:last-child { white-space: nowrap; }
 .tmr .bar { position: relative; height: 14px; border-radius: 4px; background: var(--grid); } .tmr .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--line); } .tmr .bar u { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--text-primary); }
-.twon { --t: var(--k3); } .tfav { --t: var(--k4); } .tdog { --t: var(--k2); } .tmr:is(.twon, .tfav, .tdog), .heat.tm th:is(.twon, .tfav, .tdog) { background: color-mix(in srgb, var(--t) 13%, var(--surface-1)); } .tmr:is(.twon, .tfav, .tdog) .bar i { background: var(--t); } .tmr:is(.twon, .tfav, .tdog) .bar { background: color-mix(in srgb, var(--t) 22%, var(--surface-1)); }
+.twon { --t: var(--k3); } .tcov { --t: var(--k1); } .tover { --t: light-dark(#c2378f, #e069b4); } .tfav { --t: var(--k4); } .tdog { --t: var(--k2); } .tmr.tint, .heat.tm th.tint { background: color-mix(in srgb, var(--t) 13%, var(--surface-1)); } .tmr.tint .bar i { background: var(--t); } .tmr.tint .bar { background: color-mix(in srgb, var(--t) 22%, var(--surface-1)); }
 .tmr.in span:first-child { padding-left: 16px; color: var(--text-secondary); } .heat.tm .grp td { background: none; height: auto; } .heat.tm .grp th { text-align: center; border-bottom: 1px solid var(--border); }
 #tmCtl { margin: 0 0 12px; } #tmCtl[hidden], #tmMore[hidden] { display: none; }
 .fgrp { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin: 16px 0 0; }
@@ -1055,12 +1055,12 @@ function loadExtended(j) {
 let TM = null;
 const TMS = { lg: "NBA", span: null, team: null, sort: [3, -1], all: false };
 const TM_COLS = {   // column in trends.json: [heading group, short heading, name in the one-team list]
-  won: ["Won game", "Total", "Won game"], won_fav: ["Won game", "Favorite", "As favorite", 1], won_dog: ["Won game", "Underdog", "As underdog", 1], cov: ["Covered", "Total", "Covered"],
+  won: ["Won game", "Total", "Won game"], won_fav: ["Won game", "Favorite", "Favorite", 1], won_dog: ["Won game", "Underdog", "Underdog", 1], cov: ["Covered", "Total", "Covered"],
   cov_fav: ["Covered as favorite", "Total", "Covered as favorite"], cov_fav_home: ["Covered as favorite", "Home", "Home", 1], cov_fav_away: ["Covered as favorite", "Away", "Away", 1],
   cov_dog: ["Covered as underdog", "Total", "Covered as underdog"], cov_dog_home: ["Covered as underdog", "Home", "Home", 1], cov_dog_away: ["Covered as underdog", "Away", "Away", 1],
   cov_home: ["Covered", "Home", "Covered at home"], cov_road: ["Covered", "Away", "Covered on road"], over: ["Totals", "Over", "Went over"] };
 let TM_USE = [];
-const tmTint = g => g === "Won game" ? " twon" : g === "Covered as favorite" ? " tfav" : g === "Covered as underdog" ? " tdog" : "";
+const tmTint = g => " tint " + { "Won game": "twon", Covered: "tcov", "Covered as favorite": "tfav", "Covered as underdog": "tdog", Totals: "tover" }[g];
 const tmPct = r => r[0] + r[1] ? r[0] / (r[0] + r[1]) * 100 : null, tmRec = r => r[0] + "-" + r[1] + (r[2] ? "-" + r[2] : "");
 function loadTrends(j) {
   TM = j; TM_USE = j.cols.map(c => TM_COLS[c]); $("tmCtl").hidden = $("tmAll").hidden = false;
