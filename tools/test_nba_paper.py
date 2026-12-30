@@ -29,7 +29,7 @@ for c in ("win", "pnl"): L[c] = L[c].astype(float)
 Z = P.settle(L, G, B, {"s": 0., "refund": .45})
 assert Z.status.tolist() == ["settled", "void", "settled", "void", "settled", "settled", "void", "open", "open"]
 assert np.allclose(Z.pnl[:7], [.9, 0, .9, 0, -1, .6, -.1])
-q = P.summary(Z).set_index("test"); assert q.settled.to_dict() == {"1": 1, "2": 1, "3": 2, "4": 1, "5": 1} and q.open["2"] == 1 and abs(q.roi["5"] - .25) < 1e-9
+q = P.summary(Z).set_index("test"); assert q.settled.to_dict() == {"1": 1, "2": 1, "3": 2, "4": 1, "5": 1, "6": 0, "7": 0, "8": 0} and q.open["2"] == 1 and abs(q.roi["5"] - .25) < 1e-9
 
 # an upcoming game: inputs from the past only, ratings untouched, but the next game knows the team played
 def box(i, t, pts): return [dict(game_id=i, team_id=t, athlete_id=10 * t + j, athlete_display_name=f"P {t}{j}", starter=j < 5, minutes=30., points=pts, reb=5., assists=3., value=9., offensive_rebounds=1., turnovers=1., field_goals_attempted=10.,
@@ -44,4 +44,34 @@ e = P.expected(past, G[~G.future], u, {"star man"}); assert len(e) == 30 and 10 
 assert set(P.expected(past, G[~G.future], u, set(), {10: {13, 14, 15, 16, 17, 23, 24, 25, 26, 27}}).query("game_id == 10 and starter").athlete_id) == {13, 14, 15, 16, 17, 23, 24, 25, 26, 27}   # confirmed starters win
 g, p = A.features(G, pd.concat([past, e])); a, b = g[g.game_id == 10].iloc[0], g[g.game_id == 11].iloc[0]
 assert a.h_off == b.h_off and a.a_def == b.a_def and b.h_rest == 1 and b.h_last7 == a.h_last7 and a.h_miss_min > 20 and p[p.game_id == 11].s_pts.nunique() == p[p.game_id == 10].s_pts.nunique()
+
+# shooting totals: inputs only use games finished two or more days earlier, and an unplayed game gets the same inputs as in the history
+import shooting as X
+rng = np.random.default_rng(0); days = pd.date_range("2025-11-01", periods=40)
+G = pd.DataFrame([dict(game_id=i, season=2026, date=days[i // 2], home_id=1 + i % 2 * 2, away_id=2 + i % 2 * 2, home_score=110, away_score=100) for i in range(80)])   # 4 teams, 2 games a day
+C = ["points", "field_goals_made", "field_goals_attempted", "three_point_field_goals_made", "three_point_field_goals_attempted", "free_throws_made", "free_throws_attempted", "offensive_rebounds", "defensive_rebounds", "turnovers"]
+B = pd.DataFrame([dict(game_id=i, team_id=t, **dict(zip(C, m + rng.integers(0, 6, 10)))) for i in range(80) for t in ((1, 2), (3, 4))[i % 2] for m in [np.array([105, 38, 85, 10, 32, 16, 20, 9, 32, 11])]])
+at = lambda g, b: X.inputs(g, b, G[G.game_id == 60].assign(line=220.))[X.COLS].to_numpy()
+late = B.copy(); late.loc[late.game_id >= 58, C] += 9; early = B.copy(); early.loc[early.game_id == 56, "three_point_field_goals_made"] += 9
+full = at(G, B); assert full.shape == (1, len(X.COLS)) and np.allclose(full, at(G, late)) and np.allclose(full, at(G[G.game_id < 58], B[B.game_id < 58])) and not np.allclose(full, at(G, early))
+assert len(X.inputs(G, B, G[G.game_id < 22].assign(line=220.))) == 0 and len(X.inputs(G, B, G[G.game_id == 22].assign(line=220.))) == 1   # 10 games each first
+
+u = pd.DataFrame([dict(game_id=60, season=2026, date=days[30], tip=days[30], hours=20., home="A", away="B", home_id=1, away_id=2, home_name="Los Angeles Clippers", away_name="Portland Trail Blazers")]); base = lambda r: dict(game_id=r.game_id)
+lines = {60: {"68": (220.5, -110, -110), "69": (221.5, -110, -110), "30": (219.5, -110, -110)}}; keep = X.score
+for z, want in ((2., ("6|7", "over", 220.5, "open")), (-1.3, ("6", "under", 221.5, "open")), (.5, ("", "over", 220.5, "pass"))):
+    X.score = lambda M, g: [z]; q = P.shooting(u, lines, base, lambda s: (G, B))[0]; assert (q["tags"], q["side"], q["line"], q["status"]) == want
+X.score = keep
+assert P.shooting(u, lines, base, lambda s: 1 / 0)[0]["status"] == "error"
+
+usd = lambda v: {"value": str(v)}
+mk = lambda s, l, b, a: dict(slug=s, line=l, sportsMarketType="basketball_team_full_game_total", bestBidQuote=usd(b), bestAskQuote=usd(a), closed=False)
+ms = [mk("a", 218.5, .55, .57), mk("b", 220.5, .49, .51), mk("c", 222.5, .43, .45)]
+import pull
+pull.events = lambda d: [(dict(teams=[dict(name="LA Clippers"), dict(name="Portland Trail Blazers")]), ms)]
+pull.N = type("N", (), dict(get=staticmethod(lambda s: dict(marketData=dict(bids=[dict(px=usd(.49), qty="1000")], offers=[dict(px=usd(.52), qty="1000")])))))
+for side, a in (("over", .52), ("under", .51)):
+    q = P.shooting_us(u, {60: side}, base)[0]; assert (q["slug"], q["line"], q["side"]) == ("b", 220.5, side) and abs(1 / q["dec"] - a - P.FEE * a * (1 - a)) < 1e-4
+assert P.even_total([mk("a", 200.5, .9, .92)], pull.cents) is None and P.shooting_us(u, {}, base) == []
+Z = P.settle(pd.DataFrame([row(log="shooting", tags="6|7", side="under", line=211.5, game_id=60), row(log="shooting_us", tags="8", side="over", line=209.5, slug="b", game_id=60), row(log="shooting_us", tags="8", side="over", line=210.5, slug="b", game_id=60)]).astype(dict(win=float, pnl=float)), G, B.assign(athlete_id=1, minutes=30.), {})
+assert Z.win.tolist() == [1, 1, 0]
 print("nba paper tests ok")

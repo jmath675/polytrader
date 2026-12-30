@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: "7,22,37,52 * * 10-12,1-6 *"
   push:
-    paths: ["models/nba/paper.py", "models/nba/alternating.py", ".github/workflows/nba-paper.yml"]
+    paths: ["models/nba/paper.py", "models/nba/alternating.py", "models/nba/shooting.py", ".github/workflows/nba-paper.yml"]
   workflow_dispatch:
 concurrency: {group: "nba-paper-${{ github.ref }}", cancel-in-progress: false}
 permissions: {contents: write}

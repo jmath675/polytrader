@@ -4,16 +4,18 @@ Rules frozen Dec 28, 2026, judged on return at 100 and 300 settled bets each:
   books       8-50 minutes before tip-off, player props at the best of 6 sportsbooks: model and book odds blended
               tag 3: 5%+ expected return and 54.8%+ sure. Tag 4: 3%+ expected return, price within 2% of the books' average (drops outdated prices)
   polymarket  same time, Polymarket US props: model 60%+ sure and 5c+ over the ask and fee, priced at what $15 costs in the real order book   tag 5
-Tags 1 and 2, and 3 and 4, share bets: they are not separate evidence. A row with status pass = game checked, nothing to bet.
+  shooting    added Dec 30, 2026: at the same first posting, shooting.py's most confident 20% of over/unders, at the sportsbooks' best line   tag 6, and 7 if in the top 10%
+  shooting_us the same picks the first time Polymarket US lists the game's total: the line nearest 50c, priced at what $15 costs after the fee   tag 8
+Tags 1 and 2, 3 and 4, and 6 to 8, share bets: they are not separate evidence. A row with status pass = game checked, nothing to bet.
 Usage: python models/nba/paper.py [freeze]   (freeze refits on even seasons and rewrites data/nba/paper_model.json.gz; that starts a new test)"""
 import datetime as dt, gzip, json, os, sys, time
 import numpy as np, pandas as pd
 sys.path.insert(0, "models/nba")
-import alternating as A, history as H
+import alternating as A, history as H, shooting as X
 
 LOG, SUMMARY, MODEL = "state/nba_paper.csv", "state/nba_paper_summary.csv", "data/nba/paper_model.json.gz"
 FIELDS = ["placed_utc", "log", "tags", "game_id", "date", "tip", "hours", "game", "athlete_id", "player", "stat", "side", "line", "book", "slug", "prob", "fair", "dec", "opener", "lineup", "status", "win", "pnl"]
-NAMES = {"1": "Totals 7.7+ off opener", "2": "Totals 5+ off opener", "3": "Props blend, 54.8%+ sure", "4": "Props blend, outlier prices removed", "5": "Polymarket props, 60%+ sure"}
+NAMES = {"1": "Totals 7.7+ off opener", "2": "Totals 5+ off opener", "3": "Props blend, 54.8%+ sure", "4": "Props blend, outlier prices removed", "5": "Polymarket props, 60%+ sure", "6": "Shooting totals at opener, top 20%", "7": "Shooting totals at opener, top 10%", "8": "Shooting totals, Polymarket US, top 20%"}
 BOARD = "https://api.actionnetwork.com/web/v2/scoreboard/nba?bookIds=15,30,49,68,69,71,75,79&date=%s"
 FEE, REAL = .0695, ("49", "68", "69", "71", "75", "79")
 NOTEAM = [c for c in A.TOTAL if not any(w in c for w in ("lineup", "miss", "start"))]
@@ -128,6 +130,44 @@ def totals(M, u, g, lines, base):
     return rows
 
 
+def shooting(u, lines, base, load=A.load):
+    """Tags 6 and 7. Never stops the other logs: if it fails, the games are logged as errors."""
+    x = u[u.game_id.isin(lines)]; books = {i: {k: v for k, v in lines[i].items() if k in REAL} for i in x.game_id}; rows = []
+    try:
+        G, B = load(int(x.season.min())); G = G[~G.game_id.isin(x.game_id)]
+        g = X.inputs(G, B[B.game_id.isin(G.game_id)], x[["game_id", "season", "date", "home_id", "away_id"]].assign(line=[float(np.median([v[0] for v in books[i].values()])) for i in x.game_id]))
+        with gzip.open(X.MODEL, "rt") as f: s = dict(zip(g.game_id, X.score(json.load(f), g))) if len(g) else {}
+    except Exception as e: print("shooting failed:", repr(e)[:200]); return [base(r) | dict(log="shooting", tags="", status="error") for r in x.itertuples()]
+    for r in x.itertuples():
+        if r.game_id not in s: rows.append(base(r) | dict(log="shooting", tags="", status="pass")); continue   # under 10 games played
+        z = s[r.game_id]; side, line, b, dec, _ = pick_total(float(np.median([v[0] for v in books[r.game_id].values()])) + np.sign(z), books[r.game_id])
+        rows.append(base(r) | dict(log="shooting", tags="6|7" if abs(z) >= X.HIGH else "6" if abs(z) >= X.CUT else "", side=side, line=line, book=b, prob=round(z, 3), dec=round(dec, 4), status="open" if abs(z) >= X.CUT else "pass"))
+    return rows
+
+
+def even_total(ms, cents):
+    """The open full-game total priced nearest 50c, or None."""
+    q = [(abs((cents(m["bestBidQuote"]) + cents(m["bestAskQuote"])) / 2 - 50), m["slug"], m) for m in ms
+         if m["sportsMarketType"].endswith("team_full_game_total") and not m.get("closed") and cents(m.get("bestBidQuote")) and cents(m.get("bestAskQuote"))]
+    return min(q)[2] if q and min(q)[0] <= 10 else None
+
+
+def shooting_us(u, picks, base):
+    """Tag 8. picks = {game_id: over or under}."""
+    import pull
+    rows, left = [], u[u.game_id.isin(picks)]
+    for d, x in left.groupby("date"):
+        for e, ms in pull.events(d.date()):
+            who = {n["name"].split()[-1] for n in e.get("teams", [])}; hit = [r for r in x.itertuples() if {r.home_name.split()[-1], r.away_name.split()[-1]} == who]
+            m = even_total(ms, pull.cents) if hit else None
+            if not m: continue
+            r, over = hit[0], picks[hit[0].game_id] == "over"; b = pull.N.get(f"markets/{m['slug']}/book").get("marketData") or {}
+            lv = [(pull.cents(q["px"]), float(q["qty"])) for q in b.get("offers") or []] if over else [(100 - pull.cents(q["px"]), float(q["qty"])) for q in b.get("bids") or []]
+            c = pull.fill([q for q in lv if q[0] > 0]); a = c / 100 if c else None
+            rows.append(base(r) | dict(log="shooting_us", tags="8", side=picks[r.game_id], line=float(m["line"]), slug=m["slug"], dec=round(1 / (a + FEE * a * (1 - a)), 4) if c else None, status="open" if c else "unfillable"))
+    return rows
+
+
 def chances(M, p):
     import lightgbm as lgb
     for k, m in M["props"].items(): p["q_" + k] = lgb.Booster(model_str=m["trees"]).predict(p[m["cols"]].astype(float))
@@ -193,7 +233,7 @@ def settle(L, G, B, won):
             if r.slug not in won: continue
             pay = won[r.slug] if r.side == "yes" else 1 - won[r.slug]; L.loc[i, ["win", "pnl", "status"]] = [pay, round(pay * r.dec - 1, 4), "settled" if pay in (0, 1) else "void"]; continue
         if r.game_id not in score.index or r.game_id not in boxed: continue
-        if r.log == "totals": y = score.home_score[r.game_id] + score.away_score[r.game_id]
+        if r.log in ("totals", "shooting", "shooting_us"): y = score.home_score[r.game_id] + score.away_score[r.game_id]
         else:
             k = (r.game_id, r.athlete_id); y = box.at[k, col[r.stat]] if k in box.index and box.at[k, "minutes"] > 0 else None   # didn't play: stake back
         d = 0 if y is None else (y - r.line) * (1 if r.side == "over" else -1)
@@ -230,7 +270,7 @@ def main(now=None):
             with gzip.open(MODEL, "rt") as f: M = json.load(f)
             out, src = out_players(now) if len(soon) else (set(), "not needed"); print("injuries:", src, len(out), "out")
             g, p = inputs(u, out, five=five)
-            if lines: rows += totals(M, new, g, lines, base)
+            if lines: rows += totals(M, new, g, lines, base) + shooting(new, lines, base)
             if len(soon):
                 p = chances(M, A.prop_inputs(p[p.game_id.isin(soon.game_id)])); by = {r.game_id: base(r) | dict(lineup="confirmed" if r.game_id in five else "guessed") for r in soon.itertuples()}
                 for log, f in (("books", books), ("polymarket", polymarket)):
@@ -242,6 +282,10 @@ def main(now=None):
                         rows.append(by[z["game_id"]] | dict(log=log, tags=z.get("tags", "5"), athlete_id=z["athlete_id"], player=z["name"], stat=z["stat"], side=z["side"], line=z["line"], book=z.get("book"), slug=z.get("slug"),
                                                             prob=round(z["blend"] if log == "books" else z["prob"], 4), fair=round(z["fair"], 4) if "fair" in z else None, dec=round(z["dec"], 4), status=z.get("status", "open")))
                     rows += [by[i] | dict(log=log, tags="", status="pass") for i in left.game_id.unique() if not len(S) or i not in set(S.game_id)]
+    want = {r["game_id"]: r["side"] for r in [*L[(L.log == "shooting") & L.tags.isin(["6", "6|7"])].to_dict("records"), *(r for r in rows if r["log"] == "shooting" and r["tags"])] if r["game_id"] not in seen("shooting_us")}
+    if len(u) and want:
+        try: rows += shooting_us(u, want, base)
+        except Exception as e: print("shooting_us failed, will retry:", repr(e)[:200])
     if rows: L = pd.concat([L, pd.DataFrame(rows)], ignore_index=True) if len(L) else pd.DataFrame(rows)
     L = L.reindex(columns=FIELDS)
     if (L.status == "open").any(): L = settle(L, *A.load(now.year - 1), payouts(L))
