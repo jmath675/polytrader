@@ -5,7 +5,7 @@ import numpy as np, pandas as pd
 
 FIRST = 2019   # oldest season shown, by the year it ends (NFL: the year it starts, from 2018)
 NFL_MOVED = {"OAK": "LV", "SD": "LAC", "STL": "LA"}
-COLS = ["won", "won_fav", "won_dog", "cov", "cov_fav", "cov_fav_home", "cov_fav_away", "cov_dog", "cov_dog_home", "cov_dog_away", "over"]   # neutral-court games count only in the totals
+COLS = ["won", "won_fav", "won_dog", "cov", "cov_fav", "cov_fav_home", "cov_fav_away", "cov_dog", "cov_dog_home", "cov_dog_away", "over", "over_home", "over_away"]   # neutral-court games count only in the totals
 
 
 def frame(g, date, spread, total, fav=None):
@@ -75,7 +75,7 @@ def rec(v):
 
 def record(d):
     f, u, h, a, c = d.fav == 1, d.fav == -1, d["at"] == "home", d["at"] == "away", d["cov"]
-    return [rec(v) for v in (d.won, d.won[f], d.won[u], c, c[f], c[f & h], c[f & a], c[u], c[u & h], c[u & a], d.over)]
+    return [rec(v) for v in (d.won, d.won[f], d.won[u], c, c[f], c[f & h], c[f & a], c[u], c[u & h], c[u & a], d.over, d.over[h], d.over[a])]
 
 
 def hot(d, col, need):

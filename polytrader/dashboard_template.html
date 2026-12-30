@@ -1059,7 +1059,7 @@ const TM_COLS = {   // column in trends.json: [group, group inside it, table hea
   cov: ["Covered", "", "Total", "Covered", 0, "tcov"], cov_home: ["Covered", "", "Home", "Home", 1, "tcov"], cov_road: ["Covered", "", "Away", "Away", 1, "tcov"],
   cov_fav: ["Covered", "Favorite", "Total", "Favorite", 1, "tfav"], cov_fav_home: ["Covered", "Favorite", "Home", "Home", 2, "tfav"], cov_fav_away: ["Covered", "Favorite", "Away", "Away", 2, "tfav"],
   cov_dog: ["Covered", "Underdog", "Total", "Underdog", 1, "tdog"], cov_dog_home: ["Covered", "Underdog", "Home", "Home", 2, "tdog"], cov_dog_away: ["Covered", "Underdog", "Away", "Away", 2, "tdog"],
-  over: ["Totals", "", "Over", "Went over", 0, "tover"] };
+  over: ["Went over", "", "Total", "Went over", 0, "tover"], over_home: ["Went over", "", "Home", "Home", 1, "tover"], over_away: ["Went over", "", "Away", "Away", 1, "tover"] };
 let TM_USE = [];
 const tmPct = r => r[0] + r[1] ? r[0] / (r[0] + r[1]) * 100 : null, tmRec = r => r[0] + "-" + r[1] + (r[2] ? "-" + r[2] : "");
 function loadTrends(j) {
