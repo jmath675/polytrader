@@ -17,7 +17,7 @@ Find the row for your task and open only those files. Current state: `STATE.md`.
 | Model paper bets | `models/model_bets.py` (hourly, `model-bets.yml`) |
 | NFL model | `models/nfl/predict.py`, `stakes.py` (locked playoff seeds) |
 | NFL models with no betting lines | `models/nfl/independent.py` and `totals.py` -> `state/nfl_independent.csv`; `props.py` -> `state/nfl_props.csv` (`nfl-independent.yml`); saved inputs `ir`, `salaries`, `player_games` in `data/nfl/`; 2026 opening and closing spreads in `open_lines.csv`, 2025 Polymarket US trades in `trades_2025.csv.gz`, 2025 Kalshi prop prices in `kalshi_props_2025.csv.gz` |
-| CBB model | `models/cbb/v4.py` (spreads, totals: `data/cbb/model_lines.csv`, `model_picks.csv`), `props.py` (player props: `prop_picks.csv`), `v3.py` (behind the paper bets), `README.md` |
+| CBB model | `models/cbb/v4.py` (spreads, totals: `data/cbb/model_lines.csv`, `model_picks.csv`), `props.py` (player props: `prop_picks.csv`), `stats_spread.py` (spreads from season stats, paper: `stat_picks.csv`), `v3.py` (behind the paper bets), `README.md` |
 | NBA model | `models/nba/pull.py`, `predict.py` |
 | NBA model on alternating seasons, its paper logs | `models/nba/alternating.py` (inputs, models, tests), `paper.py` (logs), `shooting.py` (opening totals from season shooting stats), `history.py` (2000-2014 box scores, sportsbook props since 2023-24) |
 | Podcasts, experts | skill `podcast-picks` |

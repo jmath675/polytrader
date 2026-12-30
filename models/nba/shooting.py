@@ -26,7 +26,7 @@ def team_games(G, B):
     return b.merge(G[["game_id", "season", "date"]], on="game_id").sort_values(["date", "game_id"]).reset_index(drop=True)
 
 
-def inputs(G, B, games):
+def inputs(G, B, games, least=MIN):
     """games: game_id, season, date, home_id, away_id, line (the over/under to beat). Adds COLS, from games finished LAG+ days earlier. Rows without enough games are dropped."""
     t = team_games(G, B); cols = OWN + ["al_" + c for c in OWN if c != "pace"]
     day = t.groupby(["season", "date"])[OWN].agg(["sum", "size"]); lg = pd.DataFrame({c: day[c]["sum"] for c in OWN}).assign(k=day[OWN[0]]["size"]).groupby("season").cumsum()
@@ -37,7 +37,7 @@ def inputs(G, B, games):
     for w in ("home", "away"):
         x = pd.merge_asof(x, s.rename(columns={"date": "asof", "team_id": w + "_id", **{c: f"{w}_{c}" for c in cols + ["n"]}}).sort_values("asof"), on="asof", by=[w + "_id", "season"])
         for c in cols: x[f"{w}_{c}"] = (x[f"{w}_{c}"] - x[f"{w}_n"] * x["lg_" + c.removeprefix("al_")]) / (x[f"{w}_n"] + SHRINK)
-    x = x[(x.home_n >= MIN) & (x.away_n >= MIN)].copy()
+    x = x[(x.home_n >= least) & (x.away_n >= least)].copy()
     for c in cols: x["s_" + c] = x["home_" + c] + x["away_" + c]
     a, b = x.home_eff + x.away_al_eff, x.away_eff + x.home_al_eff   # each offense against the defense it faces
     x["m_low"], x["m_high"] = np.minimum(a, b), np.maximum(a, b)

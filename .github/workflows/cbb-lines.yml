@@ -19,12 +19,14 @@ jobs:
       - run: pip install requests pandas numpy
       - run: python models/cbb/v4.py lines
       - run: python models/cbb/props.py live
+      - if: ${{ !cancelled() }}   # its own paper log: a failure above must not stop it
+        run: python tools/test_cbb_stats_spread.py && python models/cbb/stats_spread.py live
       - name: Commit
         if: always()
         run: |
           git config user.name "polytrader-bot"
           git config user.email "polytrader-bot@users.noreply.github.com"
-          for f in model_lines model_picks prop_picks; do [ ! -f data/cbb/$f.csv ] || git add data/cbb/$f.csv; done
+          for f in model_lines model_picks prop_picks stat_picks stat_picks_summary; do [ ! -f data/cbb/$f.csv ] || git add data/cbb/$f.csv; done
           git diff --cached --quiet || git commit -qm "cbb lines $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3 4; do git pull --rebase -X theirs -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; git rebase --abort || true; sleep 10; done
           exit 1
