@@ -27,4 +27,5 @@ assert np.allclose(P.lineups(g, late)[29], full[29])                            
 
 gg = pd.DataFrame(dict(home_id=[1] * 20, away_id=[2] * 20, season=[2026] * 20))
 gap = P.line_gap(np.zeros(20), np.full(20, 4.), gg, -1); assert gap[0] == 0 and 2 < gap[-1] <= 4.01      # learns that the line rates team 1 higher
+L = P.load()[2]; assert L.columns.is_unique and L.game_id.is_unique and L.game_id.notna().all()   # the saved lines files still fit together
 print("nba tests ok")

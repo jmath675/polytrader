@@ -8,24 +8,25 @@ Find the row for your task and open only those files. Current state: `STATE.md`.
 | Live loop: see trades, copy, settle | `polytrader/run.py`, `live.py`, `fills.py`, `us_prices.py` |
 | Shared: Polymarket calls, US market matching, fee | `shared/api.py`, `us.py`, `__init__.py` |
 | Real orders and limits | `polytrader/live_orders.py`, `config.py` (`REAL`), spec in `GO_LIVE.md` |
+| Josh's own bets from the dashboard (`bet.html` starts `place-bet.yml`, which sends one order) | `polytrader/bet.html`, `place_bet.py` |
 | Which traders and books | `polytrader/config.py` (`BOOKS`, `LIVE_BOOKS`), `scout.py`, `trust.py`, `conviction.py`, `sectors.py` |
-| Dashboard | `polytrader/dashboard.py`, `dashboard_template.html`. Traders tab: `polytrader/trader_bets.py`; Extended tab: `backtest/extended.py`. `trader-bets.yml` runs both daily into the `trader-bets` branch |
+| Dashboard | `polytrader/dashboard.py`, `dashboard_template.html`. Traders tab: `polytrader/trader_bets.py`; Extended tab: `backtest/extended.py`; Team Trends tab: `models/trends.py` (all games with a closing line, not our traders' bets). `trader-bets.yml` runs all three daily into the `trader-bets` branch |
 | Who the bot may copy | `backtest/records.py` writes `state/records.json` |
 | NFL model ideas ranked, with ROI at Polymarket US prices after fees | `results.csv` |
 | Betting ideas and their tests | `backtest/ideas/`, `live_test.py`, `engine.py`; skill `run-backtest` |
 | Model paper bets | `models/model_bets.py` (hourly, `model-bets.yml`) |
 | NFL model | `models/nfl/predict.py`, `stakes.py` (locked playoff seeds) |
 | NFL models with no betting lines | `models/nfl/independent.py` and `totals.py` -> `state/nfl_independent.csv`; `props.py` -> `state/nfl_props.csv` (`nfl-independent.yml`); saved inputs `ir`, `salaries`, `player_games` in `data/nfl/`; 2026 opening and closing spreads in `open_lines.csv`, 2025 Polymarket US trades in `trades_2025.csv.gz`, 2025 Kalshi prop prices in `kalshi_props_2025.csv.gz` |
-| CBB model | `models/cbb/v4.py` (spreads, totals: `data/cbb/model_lines.csv`, `model_picks.csv`), `props.py` (player props: `prop_picks.csv`), `v3.py` (behind the paper bets), `README.md` |
+| CBB model | `models/cbb/v4.py` (spreads, totals: `data/cbb/model_lines.csv`, `model_picks.csv`), `props.py` (player props: `prop_picks.csv`), `stats_spread.py` (spreads from season stats, paper: `stat_picks.csv`), `v3.py` (behind the paper bets), `README.md` |
 | NBA model | `models/nba/pull.py`, `predict.py` |
-| NBA model on alternating seasons, its paper logs | `models/nba/alternating.py` (inputs, models, tests), `paper.py` (logs), `history.py` (2000-2014 box scores, sportsbook props since 2023-24) |
+| NBA model on alternating seasons, its paper logs | `models/nba/alternating.py` (inputs, models, tests), `paper.py` (logs), `shooting.py` (opening totals from season shooting stats), `history.py` (2000-2014 box scores, sportsbook props since 2023-24) |
 | Podcasts, experts | skill `podcast-picks` |
 | Tests | `tools/test_*.py` |
 
 | Saved data (don't re-download) | Where |
 |---|---|
 | Bot state, written by Actions | `state/` |
-| Game history | NFL 1999+ `data/nfl/`, CBB 2003+ `data/cbb/hist_*`, NBA 2015+ `data/nba/` (built by `models/{nfl,cbb}/history.py`, `models/nba/pull.py`) |
+| Game history | NFL 1999+ `data/nfl/`, CBB 2003+ `data/cbb/hist_*`, NBA 2015+ `data/nba/`, NHL 2023-24+ `data/nhl/` (`models/nhl/pull.py`) (others built by `models/{nfl,cbb}/history.py`, `models/nba/pull.py`) |
 | Polymarket US prices, daily | `data/{nfl,cbb,nba}/us_prices/` (NFL covers every market of each 2026 game) |
 | Real order books (created by the first job run) | `data/nfl/real_books.csv`, `data/nba/books.csv` |
 | Sportsbook line moves, daily | `data/odds/` (CBB, NFL) |

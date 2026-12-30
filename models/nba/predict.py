@@ -23,7 +23,7 @@ def load():
     b = pd.concat(pd.read_csv(f"{D}/{f}", low_memory=False) for f in sorted(os.listdir(D)) if f.startswith("box_"))
     b[STATS + ["minutes"]] = b[STATS + ["minutes"]].apply(pd.to_numeric, errors="coerce").fillna(0)
     b["play"] = ((b.minutes > 0) | b.reason.fillna("").str.upper().str.startswith("COACH")).astype(float)   # on the bench by choice = available
-    L = pd.concat(pd.read_csv(f"{D}/{f}") for f in sorted(os.listdir(D)) if re.fullmatch(r"lines_\d{4}\.csv\.gz", f))   # not lines_all or lines_espn_*, which name their columns differently
+    L = pd.concat(pd.read_csv(f"{D}/{f}") for f in sorted(os.listdir(D)) if f.startswith("lines_2"))   # lines_all and lines_espn have other columns
     L = L.dropna(subset=["close_spread"]).drop_duplicates("event_id").rename(columns={"event_id": "game_id"})
     return g.sort_values(["date", "game_id"]).reset_index(drop=True), b[b.game_id.isin(g.game_id)], L[["game_id", "open_spread", "close_spread", "open_total", "close_total"]]
 

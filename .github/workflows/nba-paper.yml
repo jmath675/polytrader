@@ -1,17 +1,19 @@
 name: nba-paper
-# Paper logs for the NBA model (models/nba/paper.py): opening totals and player props. No real orders. Every 15 minutes; most runs find nothing new and stop.
+# Paper logs for the NBA model (models/nba/paper.py): opening totals and player props. No real orders. Most checks find nothing new.
+# GitHub's cron skips most runs, so each run checks every ~10 minutes for ~50 minutes, then starts the next one (like run.yml).
+# It also starts cbb-lines when its last run is 3+ hours old. The cron is only the backup.
 on:
   schedule:
-    - cron: "7,22,37,52 * * 10-12,1-6 *"
+    - cron: "22 * * 10-12,1-6 *"
   push:
-    paths: ["models/nba/paper.py", "models/nba/alternating.py", ".github/workflows/nba-paper.yml"]
+    paths: ["models/nba/paper.py", "models/nba/alternating.py", "models/nba/shooting.py", ".github/workflows/nba-paper.yml"]
   workflow_dispatch:
 concurrency: {group: "nba-paper-${{ github.ref }}", cancel-in-progress: false}
-permissions: {contents: write}
+permissions: {contents: write, actions: write}
 jobs:
   log:
     runs-on: ubuntu-latest
-    timeout-minutes: 14
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v5
         with:
@@ -28,12 +30,31 @@ jobs:
       - uses: actions/setup-python@v6
         with: {python-version: "3.12"}
       - run: pip install -q uv && uv pip install --system -q -r requirements.txt pandas numpy scipy lightgbm pypdf
-      - run: python tools/test_nba_paper.py && python models/nba/paper.py
-      - name: Commit
+      - run: python tools/test_nba_paper.py
+      - name: Check every 10 minutes and commit (once on a branch)
         run: |
           git config user.name "polytrader-bot"
           git config user.email "polytrader-bot@users.noreply.github.com"
-          git add state/nba_paper.csv state/nba_paper_summary.csv
-          git diff --cached --quiet || git commit -qm "nba paper $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3 4 5; do git pull --rebase --autostash -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; git rebase --abort 2>/dev/null || true; sleep $((i * 3)); done
-          exit 1   # not saved: go red
+          end=$(( $(date +%s) + 50 * 60 )); bad=0
+          while true; do
+            timeout 600 python models/nba/paper.py || { echo "::error::paper.py failed"; bad=1; }
+            git add state/nba_paper.csv state/nba_paper_summary.csv
+            git diff --cached --quiet || git commit -qm "nba paper $(date -u +%Y-%m-%dT%H:%MZ)"
+            for i in 1 2 3 4 5; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; git rebase --abort 2>/dev/null || true; sleep 10; done
+            [ "$GITHUB_REF_NAME" = main ] && [ $(( $(date +%s) + 600 )) -lt "$end" ] || break
+            sleep 600
+          done
+          exit $bad
+      - name: Start the CBB job if it is due, then the next run
+        if: ${{ !cancelled() && github.ref_name == 'main' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FAILED: ${{ job.status == 'failure' }}
+        run: |
+          W=repos/${{ github.repository }}/actions/workflows; m=$(date -u +%-m)
+          if [ "$m" -ge 11 ] || [ "$m" -le 4 ]; then
+            last=$(gh api "$W/cbb-lines.yml/runs?per_page=1" -q '.workflow_runs[0].created_at' || date -u +%FT%TZ)
+            [ $(( $(date +%s) - $(date -d "$last" +%s) )) -lt 10800 ] || { gh api -X POST $W/cbb-lines.yml/dispatches -f ref=main && echo "cbb-lines started"; }
+          fi
+          [ "$FAILED" = true ] && sleep 600   # don't spin when something is broken
+          if [ "$m" -ge 10 ] || [ "$m" -le 6 ]; then gh api -X POST $W/nba-paper.yml/dispatches -f ref=main && echo "next run started"; fi
