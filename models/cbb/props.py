@@ -6,7 +6,8 @@ learn(), chance(): 1. a regression per stat turns that into a projection (fit on
 Only the "open" line is used to learn and test: whether the consensus and BetMGM records exist depends on how the game went, which fakes an edge.
 Usage: python models/cbb/props.py test -> learn on 2023-24 (projection) and 2024-25 (lines), score 2025-26 and 2026-27 (about 1 minute)
        python models/cbb/props.py fit  -> props_weights.json, from every season (never backtest with it)
-       python models/cbb/props.py live -> data/cbb/prop_picks.csv: today's and tomorrow's picks, logged once and graded (needs model_lines.csv from v4.py lines)"""
+       python models/cbb/props.py live -> data/cbb/prop_picks.csv: today's and tomorrow's picks, logged once and graded, with the same book's last line
+                                           and odds before tip-off (needs model_lines.csv from v4.py lines)"""
 import os
 os.environ.setdefault("OMP_NUM_THREADS", "1"); os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import json, sys, time
@@ -156,7 +157,7 @@ def results(m):
 def live(days=2):
     """Picks at each player's best price among the books that have him. Only games v4 has a line for."""
     now = pd.Timestamp.now(tz="UTC"); today = (now - pd.Timedelta(hours=10)).tz_localize(None).floor("D")
-    got = [x for x in (day_lines(today + pd.Timedelta(days=i), c) for i in range(days) for c in BASE) if x is not None]
+    now_lines = pd.DataFrame(); got = [x for x in (day_lines(today + pd.Timedelta(days=i), c) for i in range(days) for c in BASE) if x is not None]
     g = pd.read_csv("data/cbb/model_lines.csv"); g["tip"] = pd.to_datetime(g.date, utc=True); g = g[g.tip > now]
     d, e = logs(v4.LIVE), pd.read_csv(f"data/cbb/espn_games_{v4.LIVE}.csv.gz").drop_duplicates("event_id").set_index("event_id"); new = pd.DataFrame()
     if got and len(g):
@@ -169,6 +170,7 @@ def live(days=2):
         x = project(pd.concat([d, up], ignore_index=True), hist[hist.season == v4.LIVE - 1], g.assign(margin=g.margin_exact, total=g.total_exact).set_index("event_id"))
         m = attach(pd.concat(got), x[x["min"].isna()]); W = json.load(open(WEIGHTS))
         m = pd.concat([priced(m, b) for b in BOOKS.values() if b not in ("consensus", "open")])
+        now_lines = m
         if len(m):
             m = chance(m, W).sort_values("ev", ascending=False).drop_duplicates(["event_id", "athlete_id", "stat"]); print(len(m), "player lines priced")
             m["odds"] = np.where(m.side == "over", m.over, m.under); m["chance"] = np.where(m.side == "over", m.p_over, 1 - m.p_over)
@@ -176,8 +178,17 @@ def live(days=2):
     old = pd.read_csv(PICKS) if os.path.exists(PICKS) else new.iloc[:0]
     k = pd.concat([x for x in (old, new) if len(x)]) if len(old) or len(new) else new
     if k.empty: return print("no prop picks")
-    k = grade(k.drop_duplicates(["event_id", "athlete_id", "stat"]).reset_index(drop=True), d); k.to_csv(PICKS, index=False)
+    k = grade(k.drop_duplicates(["event_id", "athlete_id", "stat"]).reset_index(drop=True), d); k = last_price(k, now_lines, f"{now:%Y-%m-%dT%H:%MZ}"); k.to_csv(PICKS, index=False)
     z = k[k.result.isin(["win", "loss"])]; print(f"{len(new)} picks now, {len(k)} logged, graded {(z.result == 'win').sum()}-{(z.result == 'loss').sum()}")
+
+
+def last_price(k, m, now):
+    """The picked book's newest line and our side's odds. m only holds games that haven't started, so the last one kept is the closing price."""
+    k = k.copy()
+    for c, t in (("last_line", float), ("last_odds", float), ("last_utc", object)): k[c] = k[c].astype(t) if c in k else pd.Series(np.nan, k.index, dtype=t)
+    if not len(m): return k
+    key = ["event_id", "athlete_id", "stat", "book"]; x = m.drop_duplicates(key).set_index(key).reindex(pd.MultiIndex.from_frame(k[key])); f = x.line.notna().to_numpy()
+    k.loc[f, "last_line"] = x.line.to_numpy()[f]; k.loc[f, "last_odds"] = np.where(k.side == "over", x.over, x.under)[f]; k.loc[f, "last_utc"] = now; return k
 
 
 def grade(k, d):
