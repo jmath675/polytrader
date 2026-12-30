@@ -140,7 +140,7 @@ header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-conten
 .tmr { display: grid; grid-template-columns: minmax(0, 150px) minmax(0, 1fr) 104px; gap: 12px; align-items: center; padding: 5px 8px; max-width: 776px; font-variant-numeric: tabular-nums; } .tmr span:last-child { white-space: nowrap; }
 .tmr .bar { position: relative; height: 14px; border-radius: 4px; background: var(--grid); } .tmr .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--line); } .tmr .bar u { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--text-primary); }
 .twon { --t: var(--k3); } .tcov { --t: var(--k1); } .tover { --t: light-dark(#c2378f, #e069b4); } .tfav { --t: var(--k4); } .tdog { --t: var(--k2); } .tmr.tint, .heat.tm th.tint { background: color-mix(in srgb, var(--t) 13%, var(--surface-1)); } .tmr.tint .bar i { background: var(--t); } .tmr.tint .bar { background: color-mix(in srgb, var(--t) 22%, var(--surface-1)); }
-.tmr.in span:first-child { padding-left: 16px; color: var(--text-secondary); } .heat.tm .grp td { background: none; height: auto; } .heat.tm .grp th { text-align: center; border-bottom: 1px solid var(--border); }
+.tmr.in0 span:first-child { font-weight: 600; } .tmr.in1 span:first-child { padding-left: 16px; } .tmr.in2 span:first-child { padding-left: 32px; color: var(--text-secondary); } .tmr.rail { box-shadow: inset 3px 0 0 var(--k1); } .heat.tm .grp td { background: none; height: auto; } .heat.tm .grp th { text-align: center; border-bottom: 1px solid var(--border); }
 #tmCtl { margin: 0 0 12px; } #tmCtl[hidden], #tmMore[hidden] { display: none; }
 .fgrp { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin: 16px 0 0; }
 .cardhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
@@ -1054,13 +1054,13 @@ function loadExtended(j) {
 // ---------- team trends tab: models/trends.py, every game with a line, not only our traders' bets ----------
 let TM = null;
 const TMS = { lg: "NBA", span: null, team: null, sort: [3, -1], all: false };
-const TM_COLS = {   // column in trends.json: [heading group, short heading, name in the one-team list]
-  won: ["Won game", "Total", "Won game"], won_fav: ["Won game", "Favorite", "Favorite", 1], won_dog: ["Won game", "Underdog", "Underdog", 1], cov: ["Covered", "Total", "Covered"],
-  cov_fav: ["Covered as favorite", "Total", "Covered as favorite"], cov_fav_home: ["Covered as favorite", "Home", "Home", 1], cov_fav_away: ["Covered as favorite", "Away", "Away", 1],
-  cov_dog: ["Covered as underdog", "Total", "Covered as underdog"], cov_dog_home: ["Covered as underdog", "Home", "Home", 1], cov_dog_away: ["Covered as underdog", "Away", "Away", 1],
-  cov_home: ["Covered", "Home", "Covered at home"], cov_road: ["Covered", "Away", "Covered on road"], over: ["Totals", "Over", "Went over"] };
+const TM_COLS = {   // column in trends.json: [group, group inside it, table heading, name in the one-team list, indent, tint]
+  won: ["Won game", "", "Total", "Won game", 0, "twon"], won_fav: ["Won game", "", "Favorite", "Favorite", 1, "twon"], won_dog: ["Won game", "", "Underdog", "Underdog", 1, "twon"],
+  cov: ["Covered", "", "Total", "Covered", 0, "tcov"], cov_home: ["Covered", "", "Home", "Home", 1, "tcov"], cov_road: ["Covered", "", "Away", "Away", 1, "tcov"],
+  cov_fav: ["Covered", "Favorite", "Total", "Favorite", 1, "tfav"], cov_fav_home: ["Covered", "Favorite", "Home", "Home", 2, "tfav"], cov_fav_away: ["Covered", "Favorite", "Away", "Away", 2, "tfav"],
+  cov_dog: ["Covered", "Underdog", "Total", "Underdog", 1, "tdog"], cov_dog_home: ["Covered", "Underdog", "Home", "Home", 2, "tdog"], cov_dog_away: ["Covered", "Underdog", "Away", "Away", 2, "tdog"],
+  over: ["Totals", "", "Over", "Went over", 0, "tover"] };
 let TM_USE = [];
-const tmTint = g => " tint " + { "Won game": "twon", Covered: "tcov", "Covered as favorite": "tfav", "Covered as underdog": "tdog", Totals: "tover" }[g];
 const tmPct = r => r[0] + r[1] ? r[0] / (r[0] + r[1]) * 100 : null, tmRec = r => r[0] + "-" + r[1] + (r[2] ? "-" + r[2] : "");
 function loadTrends(j) {
   TM = j; TM_USE = j.cols.map(c => TM_COLS[c]); $("tmCtl").hidden = $("tmAll").hidden = false;
@@ -1083,17 +1083,20 @@ function renderTrends() {
   const L = TM.leagues[TMS.lg], T = L.spans[TMS.span], [k, dir] = TMS.sort, one = T[TMS.team];
   $("tmLg").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.g === TMS.lg)));
   $("tmSub").textContent = `Every ${TMS.lg} game with a closing line through ${L.to}, whether or not our traders bet on it.`;
-  $("tmOne").innerHTML = TM_USE.map(([g, , n, sub], i) => { const p = tmPct(one[i]);
-    return `<div class="tmr${sub ? " in" : ""}${tmTint(g)}"><span>${n}</span><div class="bar"><i style="width:${p ?? 0}%"></i><u></u></div><span><b>${p == null ? "–" : Math.round(p) + "%"}</b> ${tmRec(one[i])}</span></div>`; }).join("");
+  $("tmOne").innerHTML = TM_USE.map(([g, , , n, deep, tint], i) => { const p = tmPct(one[i]);
+    return `<div class="tmr tint ${tint} in${deep}${g === "Covered" ? " rail" : ""}"><span>${n}</span><div class="bar"><i style="width:${p ?? 0}%"></i><u></u></div><span><b>${p == null ? "–" : Math.round(p) + "%"}</b> ${tmRec(one[i])}</span></div>`; }).join("");
   const nhl = TMS.lg === "NHL", h = L.hot[nhl ? "over" : "cov"], gaps = Object.entries(L.missing).map(([y, n]) => `${y - 1}-${y.slice(2)} (${n})`);
   $("tmNote").textContent = (nhl ? "Cover means beating the 1.5-goal puck line, so underdogs cover most games at a higher price. The moneyline decides who is the favorite. " : "Cover means beating the closing spread. At usual odds a bet needs about 52.4%. ")
     + `Past records are a weak guide: teams at 60% or more so far in a season ${nhl ? "went over" : "covered"} again in ${h[0]}% of their next games (${h[1].toLocaleString()} games).`
     + (gaps.length && TMS.span.startsWith("Since") ? ` Games with no saved line are left out: ${gaps.join(", ")}.` : "");
   const v = r => tmPct(r) ?? -1, rows = Object.entries(T).sort((a, b) => k < 0 ? dir * -a[0].localeCompare(b[0]) : dir * (v(a[1][k]) - v(b[1][k])) || b[1][3][0] - a[1][3][0]);
   const avg = TM_USE.map((_, i) => { let w = 0, n = 0; for (const r of Object.values(T)) { w += r[i][0]; n += r[i][0] + r[i][1]; } return n ? w / n * 100 : 50; });   // color against the league: NHL underdogs cover well over 50%
-  const grp = []; for (const [g] of TM_USE) grp.length && grp.at(-1)[0] === g ? grp.at(-1)[1]++ : grp.push([g, 1]);
+  const runs = f => { const o = []; for (const c of TM_USE) o.length && o.at(-1)[0] === f(c) ? o.at(-1)[1]++ : o.push([f(c), 1, c]); return o; };   // neighbouring columns under one heading
+  const nested = g => TM_USE.some(c => c[0] === g && c[1]);
   const head = (n, i, tint = "") => `<th class="${tint}"${i < 0 ? ' scope="col"' : ""}${i === k ? ` aria-sort="${(dir < 0) === (i >= 0) ? "descending" : "ascending"}"` : ""}><button data-k="${i}">${n}</button></th>`;
-  $("tmTable").innerHTML = `<thead><tr class="grp"><td></td>${grp.map(([g, n]) => `<th class="${tmTint(g)}" colspan="${n}">${g}</th>`).join("")}</tr><tr>${head("Team", -1)}${TM_USE.map((c, i) => head(c[1], i, tmTint(c[0]))).join("")}</tr></thead><tbody>` + rows.slice(0, TMS.all ? rows.length : 32).map(([t, r]) => `<tr><th scope="row">${esc(t)}</th>${r.map((x, i) => {
+  $("tmTable").innerHTML = `<thead><tr class="grp"><td rowspan="2"></td>${runs(c => c[0]).map(([g, n, c]) => `<th class="tint ${c[5]}" colspan="${n}"${nested(g) ? "" : ' rowspan="2"'}>${g}</th>`).join("")}</tr>`
+    + `<tr class="grp">${runs(c => c[0] + "|" + c[1]).filter(([, , c]) => nested(c[0])).map(([, n, c]) => `<th class="tint ${c[5]}" colspan="${n}">${c[1]}</th>`).join("")}</tr>`
+    + `<tr>${head("Team", -1)}${TM_USE.map((c, i) => head(c[2], i, "tint " + c[5])).join("")}</tr></thead><tbody>` + rows.slice(0, TMS.all ? rows.length : 32).map(([t, r]) => `<tr><th scope="row">${esc(t)}</th>${r.map((x, i) => {
     const p = tmPct(x); if (p == null) return "<td>–</td>";
     const few = x[0] + x[1] < 10, a = few ? 0 : Math.min(Math.abs(p - avg[i]) / 25, 1) * 60;
     return `<td class="${few ? "few" : ""}" style="--c:var(--${p < avg[i] ? "neg" : "pos"});--a:${a.toFixed(0)}%"><b>${Math.round(p)}%</b>${tmRec(x)}</td>`; }).join("")}</tr>`).join("") + "</tbody>";
