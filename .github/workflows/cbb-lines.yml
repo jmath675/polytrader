@@ -1,6 +1,7 @@
 name: cbb-lines
 # Our CBB lines, picks 1.5+ points off the book, and player prop picks (models/cbb/v4.py, props.py). Paper only: writes files, places nothing.
 # Runs around when openers post (evening US) and through game day, because the edge on openers fades within hours.
+# nba-paper.yml also starts it whenever the last run is 3+ hours old, because this cron often gets skipped.
 on:
   schedule:
     - cron: "20 0,3,16,19,22 * 1-4,11,12 *"
