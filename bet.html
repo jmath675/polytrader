@@ -1,0 +1,198 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Place a bet</title>
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<!-- This page can only contact Polymarket US prices and GitHub. The Polymarket key stays in GitHub Actions. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://gateway.polymarket.us https://api.github.com; form-action 'none'; base-uri 'none'">
+<style>
+:root{color-scheme:light dark;--bg:#f6f7f5;--card:#fff;--ink:#17201b;--dim:#5d6a62;--line:#d9dfda;--go:#0b6b43;--goink:#fff;--warn:#8a4b00;--bad:#a92323}
+@media(prefers-color-scheme:dark){:root{--bg:#111613;--card:#1a211d;--ink:#e8eeea;--dim:#9aa8a0;--line:#2d3731;--go:#5fd09b;--goink:#08251a;--warn:#f0b45c;--bad:#ff8d85}}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}a{color:var(--go)}
+header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 16px;max-width:1100px;margin:auto}h1{font-size:18px;margin:0}
+main{max-width:1100px;margin:auto;padding:0 12px calc(32px + env(safe-area-inset-bottom));display:grid;gap:12px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:860px){main{grid-template-columns:minmax(0,1fr) 370px}#find{grid-row:1/span 9}#lock,#msgs,#slip,#ticket{grid-column:2}}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}h2{font-size:16px;margin:0 0 8px}p{margin:6px 0}
+input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px;width:100%;min-width:0}
+button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.5}:focus-visible{outline:2px solid var(--go);outline-offset:1px}
+.go,button[aria-pressed=true]{background:var(--go);color:var(--goink);border-color:var(--go);font-weight:600}.wide{width:100%;margin-top:12px}
+.row{display:flex;gap:8px;align-items:center}.sp{justify-content:space-between}.chips{flex-wrap:wrap;margin:10px 0}.dim{color:var(--dim);font-size:14px}
+.ev,.mk button{display:flex;justify-content:space-between;gap:8px;text-align:left;font-variant-numeric:tabular-nums}.ev{width:100%;margin-bottom:6px}
+.mk{border-top:1px solid var(--line);padding:10px 0}.mk .row{margin-top:6px;align-items:stretch}.mk button{flex:1;min-width:0}
+summary{cursor:pointer;padding:12px 0;font-weight:600;border-top:1px solid var(--line)}label{display:block;margin:10px 0 0;font-size:14px;color:var(--dim)}label input{margin-top:4px;color:var(--ink);font-size:16px}
+dl{display:grid;grid-template-columns:1fr auto;gap:5px 12px;margin:12px 0}dt{color:var(--dim)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.card{margin-bottom:8px}.goodcard,.warncard,.badcard{border-width:2px}.goodcard{border-color:var(--go)}.goodcard .pick{color:var(--go)}.warncard{border-color:var(--warn)}.warncard .pick{color:var(--warn)}.badcard{border-color:var(--bad)}.badcard .pick{color:var(--bad)}
+.warn{color:var(--warn)}.bad{color:var(--bad)}.pick{font-size:19px;font-weight:650;margin:2px 0}.item{border-top:1px solid var(--line);padding:9px 0;display:flex;gap:10px;justify-content:space-between;align-items:center}
+</style></head><body>
+<header><a href="./">Dashboard</a><h1>Place a bet</h1><button id="forget" hidden>Forget token</button></header>
+<main><section id="lock" hidden></section><div id="msgs" aria-live="polite"></div><section id="slip" hidden></section><section id="ticket" hidden></section>
+<section id="find"><form class="row" id="sf"><input id="q" aria-label="Type a bet" placeholder="Bills -1000000 $25" autocapitalize="off" autocomplete="off"><button class="go">Find</button></form>
+<p class="dim">Try "over 44.5 chiefs $20", "lakers ml $15 at 52c" or "sell chiefs -7.5".</p><div class="row chips" id="chips"></div><div id="list"></div></section></main>
+<script id="core">
+// Finds a bet typed in plain words on Polymarket US and shows its price. The place-bet Action sends the order with the key kept in GitHub.
+// API taker fee 0.0695 x p x (1-p); the app's base rate is 0.11. Tested by tools/test_place_bet.py.
+const GW="https://gateway.polymarket.us/v1",GH="https://api.github.com/repos/jmath675/polytrader",FEE=.0695,APP_FEE=.11;
+class Bad extends Error{}
+const r4=x=>Math.round(x*1e4)/1e4,feeAt=p=>FEE*p*(1-p),amt=x=>Number((x||{}).value||0);
+// ---- names: a spread market's title can describe the OTHER side, so spreads use the side's own team
+function sideLabel(m,long){const s=m.marketSides.find(s=>!!s.long===long),d=s.description||(long?"Yes":"No");
+ if(/^[+-]\d+(\.\d+)?$/.test(d)){const t=(s.team||{}).name;return t?t+" "+(Number(d)>0?"+":"")+Number(d):d+" (team unknown)"}return d}
+function heading(m){const t=m.sportsMarketType||"";return t.includes("spread")?"Spread, "+t.replace(/^[a-z]+_(team|game)_|_spread$/g,"").replaceAll("_"," "):m.title||m.question||m.slug}
+// ---- order math. price.value sent to Polymarket is always the YES price
+function levels(book,long,buy){const o=((long===buy?book.offers:book.bids)||[]).map(r=>[r4(long?amt(r.px):1-amt(r.px)),Number(r.qty)]);return o.sort((a,b)=>buy?a[0]-b[0]:b[0]-a[0])}
+function worstNeeded(lv,buy,amount){let left=amount;for(const[p,q]of lv){left-=buy?q*(p+feeAt(p)):q;if(left<=1e-9)return p}return lv.length?lv.at(-1)[0]:null}
+function simulate(lv,buy,limit,qty){let got=0,usd=0,sh=0;for(const[p,q]of lv){if(got>=qty-1e-9||(buy?p>limit+1e-9:p<limit-1e-9))break;const n=Math.min(q,qty-got);got+=n;usd+=n*p;sh+=n*p*(1-p)}return{qty:r4(got),avg:got?usd/got:null,fee:FEE*sh,app:APP_FEE*sh}}
+function build(m,book,{long,buy,rest,amount,limit},now=Date.now()){ // amount = most dollars to spend (buy) or contracts (sell); limit = our side's price. The Action rebuilds the order the same way (place_bet.py)
+ if(!(Number.isFinite(amount)&&amount>0))throw new Bad("Enter an amount above 0.");
+ if(limit!=null&&!(limit>=.01&&limit<=.99))throw new Bad("The price must be between 1 and 99 cents.");
+ const tick=Number(m.orderPriceMinTickSize),step=Number(m.minimumTradeQty),lv=levels(book,long,buy),own=levels(book,long,!buy);
+ if(!(tick>0&&step>0))throw new Bad("Polymarket didn't give this market's price step.");
+ if(limit==null)limit=rest?(own.length?own[0][0]:null):worstNeeded(lv,buy,amount);
+ if(limit==null)throw new Bad(rest?"No price to match: type one.":"Nobody is quoting this side. Set your own price and rest it.");
+ // round toward us: a buy never pays more than the limit, a sell never gets less
+ const down=x=>Math.floor(x/tick+1e-9)*tick,up=x=>Math.ceil(x/tick-1e-9)*tick;
+ const yes=long?(buy?down(limit):up(limit)):(buy?up(1-limit):down(1-limit));
+ if(!(yes>=.01-1e-9&&yes<=.99+1e-9))throw new Bad("The price must be between 1 and 99 cents.");
+ const pay=r4(long?yes:1-yes),qty=r4(Math.floor((buy?amount/(pay+(rest?0:feeAt(pay))):amount)/step+1e-9)*step);
+ if(!(qty>0))throw new Bad("That's below the smallest order.");
+ const warn=[],c=x=>r4(x*100)+"c";let until=null,f;
+ if(rest){if(lv.length&&(buy?pay>=lv[0][0]-1e-9:pay<=lv[0][0]+1e-9))throw new Bad(`That price would trade right away (best is ${c(lv[0][0])}). Use a ${buy?"lower":"higher"} price, or choose Now.`);
+  if(m.gameStartTime&&Date.parse(m.gameStartTime)>now)until=m.gameStartTime;
+  else warn.push("The start time has passed or isn't known, so this order stays up until you cancel it.");
+  f={qty,avg:pay,fee:0,app:0}}
+ else{f=simulate(lv,buy,pay,qty);
+  if(!f.qty)warn.push("Nothing would fill at this price right now.");else if(f.qty<qty-1e-6)warn.push(`Only about ${f.qty} of ${qty} contracts would fill. The rest is cancelled.`);
+  if(f.qty&&Math.abs(pay-lv[0][0])>.03+1e-9)warn.push(`Your limit is ${c(Math.abs(pay-lv[0][0]))} worse than the best price: the book is thin.`)}
+ const gross=f.qty?f.qty*f.avg:0;
+ return{slug:m.slug,long,buy,rest,qty,limit:pay,fillQty:f.qty,avg:f.avg,fee:f.fee,appFee:f.app,total:buy?gross+f.fee:gross-f.fee,until,warn,market:heading(m),side:sideLabel(m,long)}}
+// ---- plain words -> what to look for. "chiefs -7.5 $25 at 52c", "sell under 44.5 bills", "lakers ml $10 rest"
+function parseBet(t){let s=" "+t.toLowerCase().replace(/[\u2212\u2013]/g,"-").replace(/,/g," ")+" ";const r={buy:true,rest:false,amount:"",limit:""};
+ const take=(re,f)=>{s=s.replace(re,(...m)=>{f(m);return" "})};
+ take(/\s(buy|bet|sell)(?=\s)/,m=>r.buy=m[1]!=="sell");take(/\s(rest|resting)(?=\s)/,()=>r.rest=true);
+ take(/\$\s*(\d+(?:\.\d+)?)/,m=>r.amount=m[1]);take(/\s(\d+(?:\.\d+)?)\s*(?:dollars|bucks)(?=\s)/,m=>r.amount=m[1]);
+ take(/\s(?:at|@)\s*(\d+(?:\.\d+)?)\s*(?:c|\u00a2|cents)?(?=\s)/,m=>r.limit=m[1]);
+ take(/\s(ml|moneyline|to win)(?=\s)/,()=>r.ml=true);
+ for(const[a,b]of[["1h","first half"],["2h","second half"],["1q","first quarter"],["2q","second quarter"],["3q","third quarter"],["4q","fourth quarter"]])s=s.replace(new RegExp("\\s"+a+"(?=\\s)")," "+b);
+ s=s.replace(/\so(\d)/," over $1").replace(/\su(\d)/," under $1");r.words=s.split(/\s+/).filter(w=>w&&!["on","the","for","in","of","vs","vs.","points","spread"].includes(w));
+ if(!r.buy)r.amount=""; // sells are in contracts, so typed dollars don't carry over
+ // team and player words drive the search; lines and bet types only narrow the results
+ r.query=r.words.filter(w=>!/\d/.test(w)&&!/^(over|under|yes|no|total|first|second|third|fourth|half|quarter)$/.test(w)).join(" ");return r}
+const rank=t=>/full_game_winner/.test(t)?0:/team_full_game_spread/.test(t)?1:/team_full_game_total/.test(t)?2:/futures/.test(t)?3:/player/.test(t)?4:5;
+const toks=s=>s.toLowerCase().split(/[^a-z0-9.+-]+/).filter(Boolean);
+const compact=m=>({slug:m.slug,name:heading(m),type:m.sportsMarketType||"other",sides:[true,false].map(long=>{const s=m.marketSides.find(s=>!!s.long===long);return{long,label:sideLabel(m,long),px:s.quote?amt(s.quote):null}})});
+const open2=e=>(e.markets||[]).filter(m=>m.status==="MARKET_STATUS_OPEN"&&(m.marketSides||[]).length===2).map(compact);
+function matches(events,b){const out=[];for(const e of events)for(const m of open2(e))for(const s of m.sides){
+ if(b.ml&&!/winner/.test(m.type))continue;const L=toks(s.label),A=new Set([...L,...toks(m.name),...toks(e.title),...m.type.split("_")]);let hit=0,ok=true;
+ for(const w of b.words){const inL=L.includes(w);if(/^[+-]\d|^(over|under|yes|no)$/.test(w)?!inL:!inL&&!A.has(w)){ok=false;break}if(inL)hit++}
+ if(ok)out.push({event:e.title,start:e.startTime,slug:m.slug,name:m.name,sides:m.sides,...s,hit,rank:rank(m.type)})}
+ return out.sort((a,b)=>b.hit-a.hit||a.rank-b.rank||String(a.start).localeCompare(String(b.start))||Math.abs((a.px??1)-.5)-Math.abs((b.px??1)-.5)).slice(0,12)}
+// ---- the confirmation: [headline, good|warn|bad] for a result line from place_bet.py or this page
+function verdict(t,cancel){if(cancel){const k=/^Cancel sent for (\d+) of (\d+)/.exec(t);return!k?["Not cancelled: check the Polymarket app","bad"]:k[2]==="0"?["No resting orders here","warn"]:k[1]===k[2]?["Cancel sent","good"]:["Not all cancelled: check the Polymarket app","bad"]}
+ const f=/^Filled ([\d.]+) of ([\d.]+)/.exec(t);if(f)return Number(f[1])<Number(f[2])?["Partly filled","warn"]:["Bet confirmed","good"];
+ if(/^Resting/.test(t))return["Order is up, not filled yet","warn"];
+ if(/^(Polymarket didn't confirm|Sent, but|GitHub didn't report)/.test(t))return["Not confirmed: check the Polymarket app","bad"];return["Not placed","bad"]}
+// ---- network
+async function gw(path,q){const r=await fetch(GW+path+(q?"?"+new URLSearchParams(q):""),{cache:"no-store",credentials:"omit",signal:AbortSignal.timeout(15000)});if(!r.ok)throw new Bad(`Polymarket error ${r.status}. Try again.`);return r.json()}
+async function review(b){const s=encodeURIComponent(b.slug),[{market:m},{marketData:bk}]=await Promise.all([gw("/market/slug/"+s),gw("/markets/"+s+"/book")]);
+ if(m.status!=="MARKET_STATUS_OPEN"||bk.state!=="MARKET_STATE_OPEN")throw new Bad("This market isn't open for trading right now.");
+ const all=!b.buy&&b.amount==null,r=build(m,bk,all?{...b,amount:1}:b);r.all=all;if(all&&!b.rest)r.warn=["Sells what it can at "+r4(r.limit*100)+"c or better. Anything left stays yours."];r.expires=Date.now()+60000;return r}
+// the same bet on the other side of the market: the typed price was for the first side, so it's dropped; so are contracts to sell
+const flip=(b,long)=>b.long===long?b:{...b,long,label:b.sides.find(s=>s.long===long).label,limit:"",amount:b.buy?b.amount:""};
+// ---- ticket: separate bets sent together. One bet a market, so two sells can't use the same contracts and two sides can't cancel out
+const MAX_TICKET=10;
+function addBet(T,b){if(T.some(x=>x.slug===b.slug))throw new Bad("This market is already in your ticket. Remove that bet first.");if(T.length>=MAX_TICKET)throw new Bad(`A ticket holds up to ${MAX_TICKET} bets.`);return[...T,b]}
+const toSend=(r,amount)=>({action:r.buy?"buy":"sell",market:r.slug,side:r.long?"yes":"no",price:r.limit.toFixed(4),amount:r.all?"":String(amount).trim(),rest:String(r.rest)});
+// most the buys can cost if every contract fills at its limit, fee included
+const mostCost=rs=>rs.filter(r=>r.buy).reduce((a,r)=>a+r.qty*(r.limit+(r.rest?0:feeAt(r.limit))),0);
+</script>
+<script>
+const $=i=>document.getElementById(i),PENDING="betpending",TOK="ghTok";let S=null,seq=0,rev=0,back=0;
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a))n.startsWith("on")?e[n]=v:n in e&&n!=="style"?e[n]=v:e.setAttribute(n,v);e.append(...k.filter(x=>x!=null));return e};
+const c=p=>p==null?"no price":Math.round(p*1000)/10+"c",usd=x=>"$"+x.toFixed(2),when=t=>t?new Date(t).toLocaleString([],{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"";
+const say=e=>e instanceof Bad?e.message:e.name==="TimeoutError"||e instanceof TypeError?"No connection. Try again.":"Something went wrong ("+e.name+").",fail=(n,e)=>n.replaceChildren(el("p",{className:"bad"},say(e)));
+const wait=ms=>new Promise(f=>setTimeout(f,ms)),tok=()=>localStorage.getItem(TOK)||"";
+// ---- GitHub: start the Action, then read its one-line result
+const gh=(path,o={},auth=true)=>fetch(GH+path,{cache:"no-store",signal:AbortSignal.timeout(15000),...o,headers:{Accept:"application/vnd.github+json",...(auth?{Authorization:"Bearer "+tok()}:{})}});
+async function read(path){let r=await gh(path);if(r.status===401||r.status===403||r.status===404)r=await gh(path,{},false);if(!r.ok)throw Error(r.status);return r.json()} // the repo is public, so a token without this permission can still read
+function card(what){const h=el("div",{className:"pick",hidden:true}),t=el("p",{},"Starting..."),n=el("section",{className:"card"},h,el("strong",{},what),t);$("msgs").prepend(n);return(text,done)=>{t.textContent=text;if(done){const[head,tone]=verdict(text,what.startsWith("Cancel orders"));h.textContent=(tone==="good"?"\u2713 ":"")+head;h.hidden=false;n.classList.add(tone+"card")}if(done)n.append(el("button",{onclick:()=>n.remove()},"OK"))}}
+const pend=()=>{try{return JSON.parse(localStorage.getItem(PENDING))||[]}catch{return[]}},setPend=l=>localStorage.setItem(PENDING,JSON.stringify(l)),unpend=id=>setPend(pend().filter(x=>x.id!==id));
+const LOST="GitHub didn't report a result. The bet may or may not have gone through: check the Polymarket app before trying again.";
+async function follow(j,show){let run=null;for(;;){const age=Date.now()-j.t;let absent=false;try{ // absent = GitHub's list reaches back past this bet and it isn't there
+  if(!run){const l=(await read("/actions/workflows/place-bet.yml/runs?event=workflow_dispatch&per_page=100")).workflow_runs;run=l.find(r=>r.display_title==="bet "+j.id)||null;absent=!run&&(l.length<100||Date.parse(l.at(-1).created_at)<j.t);if(run)show("Placing...")}
+  else run=await read("/actions/runs/"+run.id);
+  if(run&&run.status==="completed"){const job=(await read(`/actions/runs/${run.id}/jobs`)).jobs[0],a=(await read(`/check-runs/${job.id}/annotations`)).find(a=>a.title==="bet");
+   if(a||age>300000){show(a?a.message:LOST,true);break}}
+ }catch{}
+ if(absent&&age>240000){show("GitHub never started this, so nothing was sent.",true);break}
+ if(age>600000){show(LOST,true);break}
+ await wait(run?2500:3000)}unpend(j.id)}
+async function start(inputs,what){const show=card(what),j={id:crypto.randomUUID(),what,t:Date.now()};setPend([...pend(),j]);let r;
+ try{r=await gh("/actions/workflows/place-bet.yml/dispatches",{method:"POST",body:JSON.stringify({ref:"main",inputs:{...inputs,id:j.id,sent_at:String(Math.floor(j.t/1000))}})})}catch{} // no answer: it may have started, so follow it anyway
+ if(r&&!r.ok&&r.status<500){unpend(j.id);show(r.status===401||r.status===403||r.status===404?"Not sent: GitHub refused the token. It needs Actions read and write on polytrader.":`Not sent: GitHub error ${r.status}.`,true);return}
+ show("Sent to GitHub. This takes about 20 seconds...");return follow(j,show)}
+function tokenView(){const L=$("lock"),t=tok();L.hidden=!!t;$("forget").hidden=!t;if(t){L.replaceChildren();return}const i=el("input",{type:"password",required:true,autocomplete:"off"});
+ L.replaceChildren(el("h2",{},"Connect GitHub"),el("p",{className:"dim"},"Paste the token the Sectors tab uses, or make a fine-grained one for polytrader only, with Actions set to read and write. Anyone who has it can bet your whole balance."),
+  el("form",{onsubmit:e=>{e.preventDefault();localStorage.setItem(TOK,i.value.trim());tokenView();if(S)slip();ticket()}},el("label",{},"GitHub token",i),el("button",{className:"go wide"},"Save on this device")))}
+// ---- find
+const events=async(q,n)=>((await gw("/search",{query:q,limit:n,status:"active"})).events||[]).filter(e=>!e.closed);
+async function typed(t){const b=parseBet(t),n=++seq,L=$("list");if(!b.query){L.replaceChildren(el("p",{className:"bad"},"Add a team, player or league."));return}L.textContent="Finding it...";
+ try{const found=(await events(b.query,12)).sort((x,y)=>String(x.startTime).localeCompare(String(y.startTime))),game=e=>/\d{4}-\d\d-\d\d$/.test(e.slug);
+  const full=await Promise.all([...found.filter(game),...found.filter(e=>!game(e))].slice(0,5).map(async e=>((await gw("/events",{slug:e.slug})).events||[])[0]||e));if(n!==seq)return;
+  const ms=matches(full,b),list=found.map(e=>evButton(e,()=>typed(t)));
+  L.replaceChildren(...(ms.length?[el("p",{className:"dim"},"Tap the one you mean"),...ms.map(m=>el("button",{className:"ev",onclick:()=>pick({...m,name:m.event+" \u00b7 "+m.name,buy:b.buy,rest:b.rest,amount:b.amount,limit:b.limit})},el("span",{},el("strong",{},m.label),el("span",{className:"dim",style:"display:block"},m.name+" \u00b7 "+m.event+" \u00b7 "+when(m.start))),el("span",{},c(m.px))))]:[el("p",{},"No exact match.")]),...(list.length?[el("p",{className:"dim"},"Or open a game"),...list]:[]))}catch(e){if(n===seq)fail(L,e)}}
+const evButton=(e,b)=>el("button",{className:"ev",onclick:()=>openEvent(e.slug,b)},el("span",{},e.title),el("span",{className:"dim"},when(e.startTime)));
+async function league(q){const n=++seq,L=$("list");L.textContent="Loading...";try{const r=await events(q,30);if(n!==seq)return;L.replaceChildren(...(r.length?r.map(e=>evButton(e,()=>league(q))):[el("p",{className:"dim"},"Nothing open.")]))}catch(e){if(n===seq)fail(L,e)}}
+async function openEvent(slug,goBack){const n=++seq,L=$("list");L.textContent="Loading...";try{const e=((await gw("/events",{slug})).events||[])[0];if(n!==seq)return;if(!e)throw new Bad("Event not found.");
+ const ms=open2(e);
+ const box=el("div"),f=el("input",{placeholder:"Filter: player, total, spread...","aria-label":"Filter markets",oninput:()=>draw()}),mid=m=>Math.abs((m.sides[0].px??1)-.5);
+ function draw(){const w=f.value.toLowerCase().split(/\s+/).filter(Boolean),g={};for(const m of ms){const s=(m.name+" "+m.type+" "+m.sides.map(x=>x.label).join(" ")).toLowerCase();if(w.every(x=>s.includes(x)))(g[m.type]??=[]).push(m)}
+  box.replaceChildren(...Object.keys(g).sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b)).map(t=>el("details",{open:w.length>0||rank(t)===0||rank(t)===3},el("summary",{},t.replace(/^(football|basketball|baseball|hockey|soccer)_/,"").replaceAll("_"," ")+" ("+g[t].length+")"),
+   ...g[t].sort((a,b)=>mid(a)-mid(b)).map(m=>el("div",{className:"mk"},el("div",{},m.name),el("div",{className:"row"},...m.sides.map(s=>el("button",{onclick:()=>pick({slug:m.slug,name:e.title+" · "+m.name,long:s.long,label:s.label,sides:m.sides,buy:true})},el("span",{},s.label),el("span",{},c(s.px))))))))))}
+ draw();L.replaceChildren(el("button",{onclick:goBack},"Back"),el("p",{className:"pick"},e.title),el("p",{className:"dim"},when(e.startTime)),f,box)}catch(e){if(n===seq)fail(L,e)}}
+// ---- bet slip
+function pick(s){back=scrollY;S={rest:false,amount:"",limit:"",...s};slip();$("slip").scrollIntoView({block:"start"})}
+function slip(){rev++;const B=$("slip");B.hidden=!S;if(!S)return;const out=el("div"),stale=()=>{rev++;out.replaceChildren()};
+ const a=el("input",{type:"text",inputMode:"decimal",value:S.amount,oninput:e=>{S.amount=e.target.value;stale()}}),l=el("input",{type:"text",inputMode:"decimal",value:S.limit,placeholder:S.rest?"Best current price":"Whatever fills the amount",oninput:e=>{S.limit=e.target.value;stale()}});
+ const mode=(r,t)=>el("button",{type:"button",style:"flex:1","aria-pressed":String(S.rest===r),onclick:()=>{S.rest=r;slip()}},t);
+ B.replaceChildren(el("div",{className:"row sp"},el("h2",{},S.buy?"Buy":"Sell"),el("button",{onclick:()=>{S=null;slip();scrollTo(0,back)}},"Close")),el("div",{className:"pick"},S.label),el("div",{className:"dim"},S.name),
+  el("div",{className:"row",style:"margin-top:10px;align-items:stretch",role:"group","aria-label":"Side"},...S.sides.map(s=>el("button",{style:"flex:1;min-width:0","aria-pressed":String(s.long===S.long),onclick:()=>{S=flip(S,s.long);slip()}},s.label+" ",el("span",{style:"white-space:nowrap"},c(s.px))))),
+  el("div",{className:"row",style:"margin-top:10px"},...[[true,"Buy"],[false,"Sell"]].map(([b,t])=>el("button",{style:"flex:1","aria-pressed":String(S.buy===b),onclick:()=>{S.buy=b;S.amount=S.limit="";slip()}},t))),
+  el("form",{onsubmit:e=>{e.preventDefault();check(out)}},el("div",{className:"row",style:"margin-top:10px"},mode(false,S.buy?"Buy now":"Sell now"),mode(true,"Rest, no fee")),
+  el("p",{className:"dim"},S.rest?"Waits at your price and pays no taker fee. It may never fill. Expires at game start.":"Fills right away at your limit or better, and anything left is cancelled."),
+  el("label",{},S.buy?"Most to spend, fee included ($)":"Contracts to sell (blank = all you hold)",a),el("label",{},(S.buy?"Highest":"Lowest")+" price in cents (optional)",l),el("button",{className:"go wide"},"Review")),out,
+  el("button",{className:"wide",disabled:!tok(),onclick:()=>{const s=S;if(confirm("Cancel all your resting orders in this market?"))start({action:"cancel",market:s.slug,side:s.long?"yes":"no"},"Cancel orders: "+s.name)}},"Cancel my resting orders here"))}
+const num=s=>/^\s*\d*\.?\d+\s*$|^\s*\d+\.\s*$/.test(String(s))?Number(s):NaN;
+const ask=b=>{const limit=String(b.limit).trim()===""?null:num(b.limit)/100;if(Number.isNaN(limit))throw new Bad("Type the price as cents, like 52.5.");
+ return review({slug:b.slug,long:b.long,buy:b.buy,rest:b.rest,amount:!b.buy&&String(b.amount).trim()===""?null:num(b.amount),limit})};
+async function check(out){const me=S,n=++rev;out.textContent="Checking the book...";try{
+ const r=await ask(me);if(n!==rev)return;
+ const d=(k,v)=>[el("dt",{},k),el("dd",{},v)],go=el("button",{className:"go wide",disabled:!tok()||!r.fillQty},tok()?(r.buy?"Place buy":"Place sell"):"Connect GitHub above first");
+ go.onclick=()=>{if(Date.now()>r.expires){go.disabled=true;go.textContent="Expired: review again";return}go.disabled=true;
+  start(toSend(r,me.amount),(r.buy?"Buy ":"Sell ")+r.side+" \u00b7 "+me.name);
+  S=null;slip();$("msgs").scrollIntoView({block:"start"})};
+ const add=el("button",{className:"wide",onclick:()=>{try{edit(t=>addBet(t,{slug:me.slug,name:me.name,label:r.side,long:me.long,buy:me.buy,rest:me.rest,amount:me.amount,limit:me.limit,seen:r.limit}))}catch(e){add.replaceWith(el("p",{className:"bad"},say(e)));return}
+  S=null;slip();$("ticket").scrollIntoView({block:"start"})}},"Add to ticket");
+ out.replaceChildren(el("dl",{},...d("Side",r.side),...d("Contracts",r.all?"All you hold":r.fillQty+(r.fillQty<r.qty?" of "+r.qty:"")),...(r.rest?[]:d("Average price",c(r.avg))),...d(r.rest?"Your price":"Limit",c(r.limit)),...(r.all?[]:[...d("API fee",usd(r.fee)),...(r.rest?[]:d("App fee (base tier)",usd(r.appFee))),...d(r.buy?"Cost with fee":"You get after fee",usd(r.total))]),...(r.buy?d("Pays if it wins",usd(r.fillQty)):[]),...(r.until?d("Expires",when(r.until)):[])),
+  ...r.warn.map(w=>el("p",{className:"warn"},w)),go,add);setTimeout(()=>{if(go.isConnected&&!go.disabled){go.disabled=true;go.textContent="Expired: review again"}},60000)}catch(e){if(n===rev)fail(out,e)}}
+// ---- ticket view: list, then a fresh price for every bet, then one button sends them all
+const TICKET="betticket";const stored=()=>{try{return JSON.parse(localStorage.getItem(TICKET))||[]}catch{return[]}};let T=stored(),trev=0;
+// every change starts from what's saved and only changes are saved, so another tab can't bring back bets already sent
+const edit=f=>{T=f(stored());localStorage.setItem(TICKET,JSON.stringify(T));ticket()};addEventListener("storage",e=>{if(e.key===TICKET||e.key===null){T=stored();ticket()}});
+function ticket(rs){const n=++trev,B=$("ticket");B.hidden=!T.length;if(!T.length)return;
+ const row=(b,i)=>{const x=rs&&rs[i],q=x&&x.r;return el("div",{className:"item"},el("div",{},el("strong",{},(b.buy?"Buy ":"Sell ")+b.label),el("div",{className:"dim"},b.name),
+   el("div",{},q?(q.all?"All you hold":q.fillQty+" contracts")+" at "+c(q.rest?q.limit:q.avg)+(q.all?"":(q.buy?", cost ":", you get ")+usd(q.total))+(q.rest?" (resting)":", limit "+c(q.limit)):(b.buy?"$"+b.amount:String(b.amount).trim()===""?"All you hold":b.amount+" contracts")+(b.rest?", resting":"")),
+   q&&Math.abs(q.limit-b.seen)>=.0005?el("div",{className:"warn"},"Limit was "+c(b.seen)+" when you added it."):null,...(q?q.warn:[]).map(w=>el("div",{className:"warn"},w)),x&&x.err?el("div",{className:"bad"},"Won't be sent: "+x.err):null),
+  el("button",{"aria-label":"Remove "+b.label,onclick:()=>{edit(t=>t.filter(y=>y.slug!==b.slug))}},"Remove"))};
+ const ok=rs?rs.filter(x=>x.r):[],R=ok.map(x=>x.r),many=k=>k+(k===1?" bet":" bets"),buys=R.filter(q=>q.buy),main=el("button",{className:"go wide"},"Review ticket"),again=el("button",{className:"wide",hidden:!rs},"Refresh prices");
+ const load=async()=>{main.disabled=again.disabled=true;main.textContent="Checking every price...";const now=T,res=await Promise.all(now.map(async b=>{try{const r=await ask(b);return r.fillQty?{b,r}:{b,err:"nothing would fill at this price right now."}}catch(e){return{b,err:say(e)}}}));if(n===trev)ticket(res)};
+ main.onclick=again.onclick=load;
+ if(rs){main.textContent=!tok()?"Connect GitHub above first":ok.length?"Place "+many(ok.length):"Nothing to place";main.disabled=!tok()||!ok.length;
+  main.onclick=()=>{if(n!==trev)return;if(R.some(q=>Date.now()>q.expires)){load();return}if(JSON.stringify(stored())!==JSON.stringify(T)){T=stored();ticket();return} // changed or sent in another tab
+   const sent=ok.map(x=>x.b.slug);edit(t=>t.filter(b=>!sent.includes(b.slug))); // off the ticket before sending, so a second tap can't send them again
+   for(const x of ok)start(toSend(x.r,x.b.amount),(x.r.buy?"Buy ":"Sell ")+x.r.side+" \u00b7 "+x.b.name);$("msgs").scrollIntoView({block:"start"})};
+  setTimeout(()=>{if(n===trev){main.textContent="Prices are old: refresh";main.onclick=load}},60000)}
+ B.replaceChildren(el("div",{className:"row sp"},el("h2",{},"Ticket: "+many(T.length)),el("button",{onclick:()=>{if(confirm("Remove every bet from the ticket?")){edit(()=>[])}}},"Clear")),el("p",{className:"dim"},"Separate bets, not a parlay. Each one wins or loses on its own."),...T.map(row),
+  buys.length?el("dl",{},el("dt",{},"Estimated cost"),el("dd",{},usd(buys.reduce((a,q)=>a+q.total,0))),el("dt",{},"Most it can cost"),el("dd",{},usd(mostCost(R)))):null,main,again)}
+if(top!==self)document.body.textContent="Open this page directly.";else{
+ $("sf").onsubmit=e=>{e.preventDefault();$("q").blur();typed($("q").value)};$("forget").onclick=()=>{localStorage.removeItem(TOK);tokenView();if(S)slip();ticket()};
+ $("chips").append(...["NFL","CBB","NBA","CFB","NHL"].map(x=>el("button",{onclick:()=>league(x.toLowerCase())},x)));
+ tokenView();ticket();for(const j of pend())follow(j,card(j.what));league("nfl")}
+</script></body></html>
